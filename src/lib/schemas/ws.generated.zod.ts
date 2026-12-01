@@ -592,6 +592,7 @@ export const TickDataSchema = z
     origin: z.enum(['live', 'replay']),
     replay_window_start: z.iso.datetime().nullable().optional(),
     replay_window_end: z.iso.datetime().nullable().optional(),
+    source_at: z.iso.datetime().nullable().optional(),
   })
   .strict()
 

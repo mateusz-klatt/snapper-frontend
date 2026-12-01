@@ -406,6 +406,7 @@ export type IsExtendedHours = boolean | null;
 export type Origin3 = "live" | "replay";
 export type ReplayWindowStart3 = string | null;
 export type ReplayWindowEnd3 = string | null;
+export type SourceAt = string | null;
 export type Type47 = "trade";
 export type Topic48 = string | null;
 export type Exchange12 = "kraken" | "kraken_futures" | "kraken_equities" | "walutomat" | "polygon";
@@ -1351,6 +1352,7 @@ export interface TickData {
   origin?: Origin3;
   replay_window_start?: ReplayWindowStart3;
   replay_window_end?: ReplayWindowEnd3;
+  source_at?: SourceAt;
 }
 export interface TradeData {
   type: Type47;
