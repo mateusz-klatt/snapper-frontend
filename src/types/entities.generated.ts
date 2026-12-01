@@ -1010,6 +1010,7 @@ export interface Tick {
   origin?: Origin
   replayWindowStart?: Date | null
   replayWindowEnd?: Date | null
+  sourceAt?: Date | null
 }
 
 /**
