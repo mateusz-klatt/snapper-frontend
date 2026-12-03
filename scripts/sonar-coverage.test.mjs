@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { EventEmitter } from 'node:events'
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
@@ -13,6 +14,7 @@ import {
   screenshotOutputDirectory,
   setProcessExitCode as setScreenshotExitCode,
 } from './build-screenshot-index.mjs'
+import { runBundleBudget, runBundleBudgetIfMain } from './check-bundle-budget.mjs'
 import {
   checkI18n,
   isAllowlisted,
@@ -79,6 +81,120 @@ after(async () => {
   await Promise.all(
     temporaryDirectories.map(directory => rm(directory, { recursive: true, force: true }))
   )
+})
+
+async function bundleBudgetRoot() {
+  const root = await makeTemporaryDirectory('snapper-bundle-budget-')
+  const catalog = join(root, 'src', 'locales', 'en')
+
+  await put(join(catalog, 'alerts.json'), '{}')
+  await put(join(catalog, 'notes.md'), 'This is not a locale namespace.')
+
+  return root
+}
+
+function bundleBytes(name, kibibytes) {
+  return createHash('shake256', { outputLength: kibibytes * 1024 })
+    .update(name)
+    .digest()
+}
+
+test('bundle budget distinguishes a missing build from an empty JavaScript build', async context => {
+  const root = await bundleBudgetRoot()
+  const assets = join(root, 'dist', 'assets')
+  const error = context.mock.method(console, 'error', () => {})
+
+  assert.equal(runBundleBudget(root), 2)
+  assert.ok(error.mock.calls[0].arguments[0].startsWith(`Cannot read ${assets}:`))
+  assert.deepEqual(error.mock.calls[1].arguments, ['Run `pnpm build` first.'])
+
+  error.mock.resetCalls()
+  await put(join(assets, 'style.css'), 'body {}')
+  assert.equal(runBundleBudget(root), 2)
+  assert.deepEqual(
+    error.mock.calls.map(call => call.arguments[0]),
+    [`No JS files in ${assets}`]
+  )
+})
+
+test('bundle budget reports sorted gzip sizes and counts locale chunks separately', async context => {
+  const root = await bundleBudgetRoot()
+  const assets = join(root, 'dist', 'assets')
+  const log = context.mock.method(console, 'log', () => {})
+  const error = context.mock.method(console, 'error', () => {})
+
+  await put(join(assets, 'a-app.js'), bundleBytes('a-app', 4))
+  await put(join(assets, 'notes-readable.js'), ' '.repeat(91 * 1024))
+  await put(join(assets, 'alerts-1a2B.js'), bundleBytes('alerts', 90))
+  await put(join(assets, 'style.css'), bundleBytes('style', 90))
+
+  assert.equal(runBundleBudget(root), 0)
+  assert.equal(error.mock.callCount(), 0)
+  assert.deepEqual(
+    log.mock.calls.map(call => call.arguments[0]),
+    [
+      'Bundle size report (gzipped):',
+      '    90 kB  alerts-1a2B.js  (raw 90 kB) [locale]',
+      '     4 kB  a-app.js  (raw 4 kB)',
+      '     0 kB  notes-readable.js  (raw 91 kB)',
+      '',
+      'Largest chunk: 4 kB gzip  (a-app.js)',
+      'Total JS (excl. locales): 4 kB gzip',
+      'Locale chunks (lazy):     90 kB gzip',
+      '',
+      'OK: within budget',
+    ]
+  )
+})
+
+test('bundle budget fails each gzip limit independently and reports both breaches', async context => {
+  const log = context.mock.method(console, 'log', () => {})
+  const error = context.mock.method(console, 'error', () => {})
+  const totalOnly = Array(7).fill(70)
+  const cases = [
+    { sizes: [81], breaches: ['largest chunk'] },
+    { sizes: totalOnly, breaches: ['total JS'] },
+    { sizes: [81, ...totalOnly], breaches: ['largest chunk', 'total JS'] },
+  ]
+
+  for (const { sizes, breaches } of cases) {
+    const root = await bundleBudgetRoot()
+
+    await Promise.all(
+      sizes.map((size, index) => {
+        const name = `app-${index}.js`
+
+        return put(join(root, 'dist', 'assets', name), bundleBytes(name, size))
+      })
+    )
+    error.mock.resetCalls()
+    log.mock.resetCalls()
+
+    assert.equal(runBundleBudget(root), 1)
+    assert.equal(error.mock.callCount(), breaches.length)
+    assert.ok(!log.mock.calls.some(call => call.arguments[0] === 'OK: within budget'))
+    for (const [index, breach] of breaches.entries()) {
+      assert.ok(error.mock.calls[index].arguments[0].startsWith(`FAIL: ${breach} `))
+    }
+  }
+})
+
+test('bundle budget only sets the process exit code when used as a CLI', () => {
+  const originalExitCode = process.exitCode
+
+  runBundleBudgetIfMain(false, () => assert.fail('an import must not run the CLI'))
+  assert.equal(process.exitCode, originalExitCode)
+
+  try {
+    runBundleBudgetIfMain(true, root => {
+      assert.equal(resolve(root), resolve(import.meta.dirname, '..'))
+
+      return 2
+    })
+    assert.equal(process.exitCode, 2)
+  } finally {
+    process.exitCode = originalExitCode
+  }
 })
 
 test('screenshot index renders every locale and screen and reports failures', async () => {
