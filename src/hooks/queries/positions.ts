@@ -102,8 +102,8 @@ export const useCreateBracket = () => {
   return useMutation<ExecutionPlanResponse, Error, BracketCreateBody>({
     mutationFn: body => createBracket(body),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.positionsAll })
-      queryClient.invalidateQueries({ queryKey: queryKeys.ordersAll })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.positionsAll })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.ordersAll })
     },
   })
 }
@@ -114,9 +114,9 @@ export const useCreateTrailingStop = () => {
   return useMutation<ExecutionPlanResponse, Error, TrailingStopCreateBody>({
     mutationFn: body => createTrailingStop(body),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.positionsAll })
-      queryClient.invalidateQueries({ queryKey: queryKeys.ordersAll })
-      queryClient.invalidateQueries({ queryKey: queryKeys.trailingStopAll })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.positionsAll })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.ordersAll })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.trailingStopAll })
     },
   })
 }

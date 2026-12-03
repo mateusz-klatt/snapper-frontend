@@ -76,7 +76,7 @@ export const useHandoverScopeGrant = () => {
   return useMutation<HandoverScopeGrantResponse, Error, HandoverScopeGrantBody>({
     mutationFn: data => handoverScopeGrant(data),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.scopeGrantsAll })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.scopeGrantsAll })
     },
   })
 }

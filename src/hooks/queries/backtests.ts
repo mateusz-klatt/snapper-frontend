@@ -98,7 +98,7 @@ export const useCreateBacktest = () => {
   return useMutation({
     mutationFn: (body: Parameters<typeof createBacktest>[0]) => createBacktest(body),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.backtestsAll })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.backtestsAll })
     },
   })
 }
@@ -134,7 +134,9 @@ export const useCreateBacktestComparison = () => {
   return useMutation({
     mutationFn: (body: BacktestCompareBody) => createBacktestComparison(body),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.backtestCompareListForWallet(walletId) })
+      void queryClient.invalidateQueries({
+        queryKey: queryKeys.backtestCompareListForWallet(walletId),
+      })
     },
   })
 }
@@ -145,7 +147,7 @@ export const useCancelBacktest = () => {
   return useMutation({
     mutationFn: (runId: string) => cancelBacktest(runId),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.backtestsAll })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.backtestsAll })
     },
   })
 }
@@ -156,7 +158,7 @@ export const useRerunBacktest = () => {
   return useMutation({
     mutationFn: (runId: string) => rerunBacktest(runId),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.backtestsAll })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.backtestsAll })
     },
   })
 }

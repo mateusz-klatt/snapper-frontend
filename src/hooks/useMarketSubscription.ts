@@ -28,7 +28,7 @@ export function useMarketSubscription(options: MarketSubscriptionOptions): boole
 
     const topic = buildMarketTopic('candles', instrument, exchange, timeframe)
 
-    queryClient.invalidateQueries({
+    void queryClient.invalidateQueries({
       queryKey: ['market', 'cache', 'candles', exchange, instrument, timeframe],
     })
 

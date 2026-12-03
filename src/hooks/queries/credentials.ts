@@ -40,7 +40,7 @@ export const useCreateCredential = () => {
   >({
     mutationFn: ({ walletPublicId, data }) => createCredential(walletPublicId, data),
     onSuccess: (_data, variables) => {
-      queryClient.invalidateQueries({
+      void queryClient.invalidateQueries({
         queryKey: queryKeys.credentialsForWallet(variables.walletPublicId),
       })
     },
@@ -58,7 +58,7 @@ export const useRotateCredential = () => {
     mutationFn: ({ walletPublicId, credentialPublicId, data }) =>
       rotateCredential(walletPublicId, credentialPublicId, data),
     onSuccess: (_data, variables) => {
-      queryClient.invalidateQueries({
+      void queryClient.invalidateQueries({
         queryKey: queryKeys.credentialsForWallet(variables.walletPublicId),
       })
     },
@@ -80,10 +80,10 @@ export const useSetCredentialReconciliationMethod = () => {
     mutationFn: ({ walletPublicId, credentialPublicId, data }) =>
       setCredentialReconciliationMethod(walletPublicId, credentialPublicId, data),
     onSuccess: (_data, variables) => {
-      queryClient.invalidateQueries({
+      void queryClient.invalidateQueries({
         queryKey: queryKeys.credentialsForWallet(variables.walletPublicId),
       })
-      queryClient.invalidateQueries({ queryKey: queryKeys.portfolioAccountsAll })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.portfolioAccountsAll })
     },
   })
 }
