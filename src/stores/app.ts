@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import type { Query } from '@tanstack/react-query'
+import type { InvalidateQueryFilters, Query } from '@tanstack/react-query'
 import { subscribeWithSelector } from 'zustand/middleware'
 import { apiClient } from '../lib/apiClient'
 import { queryClient } from '../lib/queryClient'
@@ -72,6 +72,12 @@ const matchesConfirmedReadScope = (key: readonly unknown[], confirmed: ScopeSele
     fields['operatorPublicId'] === confirmed.operator &&
     fields['walletPublicId'] === confirmed.wallet
   )
+}
+
+const invalidateAppQueries = (filters: InvalidateQueryFilters): void => {
+  queryClient
+    .invalidateQueries(filters)
+    .catch((error: unknown) => console.error('Failed to invalidate application queries:', error))
 }
 
 const refetchConfirmedReads = (unchanged?: ScopeSelection): void => {
@@ -233,7 +239,7 @@ export const useAppStore = create<AppStore>()(
     clearAsOf: () => {
       scopeSelectionVersion += 1
       apiClient.setTimeTravelAsOf(null)
-      queryClient.invalidateQueries({ refetchType: 'none' })
+      invalidateAppQueries({ refetchType: 'none' })
       set({ asOf: null, isTimeTraveling: false })
       refetchConfirmedReads()
     },
@@ -243,7 +249,7 @@ export const useAppStore = create<AppStore>()(
 
       if (version !== walletSelectionVersion) return
 
-      queryClient.invalidateQueries({ refetchType: 'none' })
+      invalidateAppQueries({ refetchType: 'none' })
 
       if (version !== walletSelectionVersion) return
 
@@ -258,7 +264,7 @@ export const useAppStore = create<AppStore>()(
 
       if (version !== walletSelectionVersion) return
 
-      queryClient.invalidateQueries({ refetchType: 'none' })
+      invalidateAppQueries({ refetchType: 'none' })
 
       if (version !== walletSelectionVersion) return
 
@@ -288,7 +294,7 @@ export const useAppStore = create<AppStore>()(
       if (!accepted) return
 
       apiClient.setWalletScope(nextWalletId)
-      queryClient.invalidateQueries({ refetchType: 'none' })
+      invalidateAppQueries({ refetchType: 'none' })
       set({ currentWalletPublicId: nextWalletId })
       refetchConfirmedReads()
     },
@@ -330,7 +336,7 @@ export const useAppStore = create<AppStore>()(
       apiClient.setOperatorScope(next.operator)
       apiClient.setWalletScope(next.wallet)
       apiClient.setTimeTravelAsOf(next.asOf)
-      queryClient.invalidateQueries({ refetchType: 'none' })
+      invalidateAppQueries({ refetchType: 'none' })
       set({
         currentOperatorPublicId: next.operator,
         currentWalletPublicId: next.wallet,
@@ -352,7 +358,7 @@ export const useAppStore = create<AppStore>()(
       const persisted = await persistDefaultLanguageToBackend(locale)
 
       if (persisted) {
-        queryClient.invalidateQueries({ queryKey: queryKeys.relatedInstrumentsAll })
+        invalidateAppQueries({ queryKey: queryKeys.relatedInstrumentsAll })
       }
     },
     setFinancialColorPreference: (preference: FinancialColorPreference) => {

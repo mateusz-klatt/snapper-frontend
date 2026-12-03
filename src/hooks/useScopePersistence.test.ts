@@ -24,7 +24,11 @@ vi.mock('../lib/apiClient', () => ({
 }))
 
 vi.mock('../lib/queryClient', () => ({
-  queryClient: { cancelQueries: vi.fn(), invalidateQueries: vi.fn(), refetchQueries: vi.fn() },
+  queryClient: {
+    cancelQueries: vi.fn(),
+    invalidateQueries: vi.fn().mockResolvedValue(undefined),
+    refetchQueries: vi.fn(),
+  },
 }))
 
 const refreshToken = vi.hoisted(() => vi.fn<() => Promise<void>>())

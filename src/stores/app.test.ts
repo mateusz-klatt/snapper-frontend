@@ -156,6 +156,23 @@ describe('useAppStore', () => {
       expect(useAppStore.getState().asOf).toBeNull()
       expect(useAppStore.getState().isTimeTraveling).toBe(false)
     })
+
+    it('reports an invalidation failure while switching to live mode synchronously', async () => {
+      const error = new Error('Cache invalidation failed')
+      const report = vi.spyOn(console, 'error').mockImplementation(() => {})
+      const invalidate = vi.spyOn(queryClient, 'invalidateQueries').mockRejectedValueOnce(error)
+
+      useAppStore.getState().setAsOf('2026-03-15T10:00:00Z')
+
+      useAppStore.getState().clearAsOf()
+
+      expect(invalidate).toHaveBeenNthCalledWith(1, { refetchType: 'none' })
+      expect(useAppStore.getState().asOf).toBeNull()
+      expect(useAppStore.getState().isTimeTraveling).toBe(false)
+      await vi.waitFor(() =>
+        expect(report).toHaveBeenCalledWith('Failed to invalidate application queries:', error)
+      )
+    })
   })
   describe('setCurrentOperatorPublicId', () => {
     it('sets operator ID and clears wallet ID', () => {

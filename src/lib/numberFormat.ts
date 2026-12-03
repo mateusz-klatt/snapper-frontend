@@ -169,7 +169,11 @@ export const quantityFractionDigits = (value: number, quantityDecimals: number |
     .toFixed(MAX_QUANTITY_DECIMALS)
     .replace(/^\d+\./, '')
 
-  return fraction.replace(/0+$/, '').length
+  let digits = fraction.length
+
+  while (digits > 0 && fraction[digits - 1] === '0') digits -= 1
+
+  return digits
 }
 
 export const priceFractionDigits = (
