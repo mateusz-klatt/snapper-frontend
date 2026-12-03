@@ -24,7 +24,7 @@ const EXPECTED_JOB_PERMISSIONS = {
   'audit.yml': { 'pnpm-audit': { contents: 'read' } },
   'ci.yml': { check: { contents: 'read' } },
   'dependabot-auto-merge.yml': {
-    'auto-merge': { contents: 'write', 'pull-requests': 'write' },
+    'auto-merge': { actions: 'read', contents: 'write', 'pull-requests': 'read' },
   },
   'e2e.yml': { playwright: { contents: 'read' } },
   'gitleaks.yml': {
