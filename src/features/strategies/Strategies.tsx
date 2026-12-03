@@ -314,7 +314,7 @@ export const Strategies: React.FC = () => {
         }
 
         setStrategyModalOpen(false)
-        queryClient.invalidateQueries({ queryKey: ['strategies'] })
+        void queryClient.invalidateQueries({ queryKey: ['strategies'] })
       } catch (error) {
         const message = error instanceof Error ? error.message : t('toast.unknownError')
 
@@ -492,7 +492,7 @@ export const Strategies: React.FC = () => {
               duration: 3000,
               icon: '🚀',
             })
-            queryClient.invalidateQueries({ queryKey: ['strategies'] })
+            void queryClient.invalidateQueries({ queryKey: ['strategies'] })
           },
           onError: (error: Error) => {
             setActiveStrategyProcess(null)
@@ -537,7 +537,7 @@ export const Strategies: React.FC = () => {
               duration: 3000,
               icon: '✋',
             })
-            queryClient.invalidateQueries({ queryKey: ['strategies'] })
+            void queryClient.invalidateQueries({ queryKey: ['strategies'] })
           },
           onError: (error: Error) => {
             const errorMessage = error.message.toLowerCase()

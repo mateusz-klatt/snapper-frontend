@@ -24,7 +24,7 @@ export const useInvalidatingMutation = <TData, TVariables>({
     onSuccess: (data, variables) => {
       const queryKey = typeof invalidate === 'function' ? invalidate(data, variables) : invalidate
 
-      queryClient.invalidateQueries({ queryKey })
+      void queryClient.invalidateQueries({ queryKey })
     },
   })
 }

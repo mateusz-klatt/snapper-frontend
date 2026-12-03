@@ -56,7 +56,7 @@ export const useCreateAiDelegate = () => {
       return createAiDelegate(body)
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.aiDelegates() })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.aiDelegates() })
     },
     gcTime: 0,
   })
@@ -75,8 +75,8 @@ export const useUpdateAiDelegateCaps = () => {
       return updateAiDelegateCaps(publicId, body)
     },
     onSuccess: (_data, variables) => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.aiDelegates() })
-      queryClient.invalidateQueries({ queryKey: queryKeys.aiDelegate(variables.publicId) })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.aiDelegates() })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.aiDelegate(variables.publicId) })
     },
   })
 }
@@ -94,8 +94,8 @@ export const useDeactivateAiDelegate = () => {
       return deactivateAiDelegate(publicId)
     },
     onSuccess: (_data, publicId) => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.aiDelegates() })
-      queryClient.invalidateQueries({ queryKey: queryKeys.aiDelegate(publicId) })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.aiDelegates() })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.aiDelegate(publicId) })
     },
   })
 }

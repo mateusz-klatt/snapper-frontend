@@ -45,13 +45,15 @@ export const useStartProcessByName = () => {
     retry: 2,
     retryDelay: attemptIndex => Math.min(1000 * 2 ** attemptIndex, 30000),
     onSuccess: (_data, variables) => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.processStatus })
-      queryClient.invalidateQueries({ queryKey: queryKeys.processRuntimeForName(variables.name) })
-      queryClient.invalidateQueries({ queryKey: queryKeys.configuredProcessesAll })
-      queryClient.invalidateQueries({ queryKey: queryKeys.processSummaryAll })
-      queryClient.invalidateQueries({ queryKey: queryKeys.strategiesAll })
-      queryClient.invalidateQueries({ queryKey: queryKeys.availableProcesses })
-      queryClient.invalidateQueries({ queryKey: queryKeys.processRunsAll })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.processStatus })
+      void queryClient.invalidateQueries({
+        queryKey: queryKeys.processRuntimeForName(variables.name),
+      })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.configuredProcessesAll })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.processSummaryAll })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.strategiesAll })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.availableProcesses })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.processRunsAll })
     },
   })
 }
@@ -64,13 +66,15 @@ export const useStopProcessByName = () => {
     retry: 2,
     retryDelay: attemptIndex => Math.min(1000 * 2 ** attemptIndex, 30000),
     onSuccess: (_data, variables) => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.processStatus })
-      queryClient.invalidateQueries({ queryKey: queryKeys.processRuntimeForName(variables.name) })
-      queryClient.invalidateQueries({ queryKey: queryKeys.configuredProcessesAll })
-      queryClient.invalidateQueries({ queryKey: queryKeys.processSummaryAll })
-      queryClient.invalidateQueries({ queryKey: queryKeys.strategiesAll })
-      queryClient.invalidateQueries({ queryKey: queryKeys.availableProcesses })
-      queryClient.invalidateQueries({ queryKey: queryKeys.processRunsAll })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.processStatus })
+      void queryClient.invalidateQueries({
+        queryKey: queryKeys.processRuntimeForName(variables.name),
+      })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.configuredProcessesAll })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.processSummaryAll })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.strategiesAll })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.availableProcesses })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.processRunsAll })
     },
   })
 }
@@ -84,13 +88,15 @@ export const usePatchProcessDesiredState = () => {
     retry: 2,
     retryDelay: attemptIndex => Math.min(1000 * 2 ** attemptIndex, 30000),
     onSuccess: (_data, variables) => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.processStatus })
-      queryClient.invalidateQueries({ queryKey: queryKeys.processRuntimeForName(variables.name) })
-      queryClient.invalidateQueries({ queryKey: queryKeys.configuredProcessesAll })
-      queryClient.invalidateQueries({ queryKey: queryKeys.processSummaryAll })
-      queryClient.invalidateQueries({ queryKey: queryKeys.strategiesAll })
-      queryClient.invalidateQueries({ queryKey: queryKeys.availableProcesses })
-      queryClient.invalidateQueries({ queryKey: queryKeys.processRunsAll })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.processStatus })
+      void queryClient.invalidateQueries({
+        queryKey: queryKeys.processRuntimeForName(variables.name),
+      })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.configuredProcessesAll })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.processSummaryAll })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.strategiesAll })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.availableProcesses })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.processRunsAll })
     },
   })
 }
@@ -104,10 +110,10 @@ export const useUpdateProcessConfig = () => {
     retry: 2,
     retryDelay: attemptIndex => Math.min(1000 * 2 ** attemptIndex, 30000),
     onSuccess: (_data, variables) => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.configuredProcessesAll })
-      queryClient.invalidateQueries({ queryKey: queryKeys.processSummaryAll })
-      queryClient.invalidateQueries({ queryKey: queryKeys.strategiesAll })
-      queryClient.invalidateQueries({
+      void queryClient.invalidateQueries({ queryKey: queryKeys.configuredProcessesAll })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.processSummaryAll })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.strategiesAll })
+      void queryClient.invalidateQueries({
         queryKey: queryKeys.processRuntimeForName(variables.name),
       })
     },
@@ -182,11 +188,11 @@ export const useCreateProcessConfig = () => {
   return useMutation<ProcessCreateResponse, Error, ProcessCreateBody>({
     mutationFn: body => createProcessConfig(body),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.configuredProcessesAll })
-      queryClient.invalidateQueries({ queryKey: queryKeys.processSummaryAll })
-      queryClient.invalidateQueries({ queryKey: queryKeys.strategiesAll })
-      queryClient.invalidateQueries({ queryKey: queryKeys.availableProcesses })
-      queryClient.invalidateQueries({ queryKey: queryKeys.processRunsAll })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.configuredProcessesAll })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.processSummaryAll })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.strategiesAll })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.availableProcesses })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.processRunsAll })
     },
   })
 }
