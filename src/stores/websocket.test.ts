@@ -537,28 +537,50 @@ describe('websocket store', () => {
     expect(state.error).toBe('Synchronous connect error')
     shouldThrowOnConnect = false
   })
-  it('uses fallback error message for non-Error connect failures', async () => {
-    const connectError = { code: 'CONNECT_FAIL' }
-    const customClient = {
-      connect: vi.fn(() => {
+  it.each([{ code: 'CONNECT_FAIL' }, undefined])(
+    'rejects with a fallback Error when client.connect throws %j',
+    async (connectError: unknown) => {
+      const client = createMockClient()
+
+      client.isConnected.mockReturnValue(true)
+      client.connect.mockImplementationOnce(() => {
         throw connectError
-      }),
-      disconnect: vi.fn(),
-      subscribe: vi.fn(),
-      unsubscribe: vi.fn(),
-      isConnected: vi.fn(() => true),
-      onConnection: vi.fn(() => () => {}),
-      onMessage: vi.fn(),
+      })
+      useWebSocketStore.setState({ wsClient: client as unknown as WebSocketClient })
+
+      const connectPromise = useWebSocketStore.getState().connect('ws://test')
+
+      await expect(connectPromise).rejects.toBeInstanceOf(Error)
+      await expect(connectPromise).rejects.toMatchObject({
+        message: 'Connection failed',
+        cause: connectError,
+      })
+      expect(useWebSocketStore.getState()).toMatchObject({
+        isConnected: false,
+        isConnecting: false,
+        error: 'Connection failed',
+      })
     }
+  )
+  it('normalizes non-Error failures during listener registration', async () => {
+    const client = createMockClient()
+    const reason = { code: 'LISTENER_FAIL' }
 
-    useWebSocketStore.setState({
-      wsClient: customClient as unknown as WebSocketClient,
+    client.isConnected.mockReturnValue(true)
+    client.onMessage.mockImplementationOnce(() => {
+      throw reason
     })
-    await expect(useWebSocketStore.getState().connect('ws://test')).rejects.toBe(connectError)
-    const state = useWebSocketStore.getState()
+    useWebSocketStore.setState({ wsClient: client as unknown as WebSocketClient })
 
-    expect(state.isConnecting).toBe(false)
-    expect(state.error).toBe('Connection failed')
+    await expect(useWebSocketStore.getState().connect('ws://test')).rejects.toMatchObject({
+      message: 'Connection failed',
+      cause: reason,
+    })
+    expect(useWebSocketStore.getState()).toMatchObject({
+      isConnected: false,
+      isConnecting: false,
+      error: 'Connection failed',
+    })
   })
   it('cancels pending attempt A on disconnect so it cannot overwrite attempt B state', async () => {
     const attemptA = useWebSocketStore.getState().connect('ws://first')
@@ -638,9 +660,10 @@ describe('websocket store', () => {
   })
   it('rejects connect immediately when a terminal failure occurs', async () => {
     const connectPromise = useWebSocketStore.getState().connect('ws://test')
+    const failure = new WebSocketTerminalError('HTTP 400')
 
-    mockClient.triggerTerminalFailure(new WebSocketTerminalError('HTTP 400'))
-    await expect(connectPromise).rejects.toThrow('HTTP 400')
+    mockClient.triggerTerminalFailure(failure)
+    await expect(connectPromise).rejects.toBe(failure)
     expect(useWebSocketStore.getState()).toMatchObject({
       isConnecting: false,
       error: 'HTTP 400',

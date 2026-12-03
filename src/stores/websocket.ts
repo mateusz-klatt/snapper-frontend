@@ -22,6 +22,8 @@ type WindowWithWsCallback = typeof globalThis & { wsDisconnectCallback?: () => v
 const noop = (): void => undefined
 const isClientReady = (client: WebSocketClient): boolean =>
   client.isReady?.() ?? client.isConnected()
+const asConnectionError = (reason: unknown): Error =>
+  reason instanceof Error ? reason : new Error('Connection failed', { cause: reason })
 
 export const useWebSocketStore = create<WebSocketState>((set, get) => {
   const win = globalThis as WindowWithWsCallback
@@ -99,7 +101,7 @@ export const useWebSocketStore = create<WebSocketState>((set, get) => {
             cancelPendingConnect = null
           }
 
-          const finish = (outcome?: unknown) => {
+          const finish = (outcome?: Error) => {
             if (settled) return
 
             settled = true
@@ -157,7 +159,7 @@ export const useWebSocketStore = create<WebSocketState>((set, get) => {
             if (isClientReady(activeClient)) markReady()
             else timeoutId = setTimeout(() => finish(new Error('Connection timeout')), 10000)
           } catch (error) {
-            finish(error)
+            finish(asConnectionError(error))
           }
         })
 
@@ -165,17 +167,17 @@ export const useWebSocketStore = create<WebSocketState>((set, get) => {
           set({ isConnecting: false })
         }
       } catch (error) {
+        const failure = asConnectionError(error)
+
         if (attemptId === connectGeneration) {
           unbindClientEvents()
           set(state => ({
             isConnecting: false,
-            error:
-              state.terminalFailure?.message ??
-              (error instanceof Error ? error.message : 'Connection failed'),
+            error: state.terminalFailure?.message ?? failure.message,
           }))
         }
 
-        throw error
+        throw failure
       }
     },
     disconnect: () => {

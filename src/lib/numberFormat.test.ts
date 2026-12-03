@@ -139,6 +139,11 @@ describe('quantityFractionDigits', () => {
     expect(quantityFractionDigits(2.5, null)).toBe(1)
     expect(quantityFractionDigits(9.99999993923e-9, null)).toBe(8)
   })
+
+  it('counts leading and internal fractional zeros but trims trailing zeros', () => {
+    expect(quantityFractionDigits(2, null)).toBe(0)
+    expect(quantityFractionDigits(-0.00102, null)).toBe(5)
+  })
 })
 
 describe('priceFractionDigits', () => {
