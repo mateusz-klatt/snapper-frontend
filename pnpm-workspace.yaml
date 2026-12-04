@@ -15,3 +15,11 @@ allowBuilds:
 
 patchedDependencies:
   brace-expansion@5.0.12: patches/brace-expansion@5.0.12.patch
+minimumReleaseAgeExclude:
+  - '@babel/code-frame@7.29.17'
+  - '@babel/compat-data@7.29.17'
+  - '@babel/helper-compilation-targets@7.29.17'
+  - '@babel/helper-globals@7.29.17'
+  - '@babel/helper-string-parser@7.29.17'
+  - '@babel/helper-validator-identifier@7.29.17'
+  - '@babel/helper-validator-option@7.29.17'
