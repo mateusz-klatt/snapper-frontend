@@ -143,7 +143,8 @@
     "errorCodes": {
       "instrumentMarketDataOnly": "Cet instrument est en observation uniquement — passez vos ordres sur un instrument capable d'exécution.",
       "unknownInstrument": "Cet instrument n'est pas reconnu. Rechargez la liste et réessayez.",
-      "capsViolation": "Cet ordre dépasserait les plafonds de sécurité de votre compte. Vérifiez vos paramètres de risque et réessayez."
+      "capsViolation": "Cet ordre dépasserait les plafonds de sécurité de votre compte. Vérifiez vos paramètres de risque et réessayez.",
+      "idempotencyKeyReused": "Cet ordre a déjà été soumis. Vérifiez vos ordres avant de réessayer."
     }
   }
 }

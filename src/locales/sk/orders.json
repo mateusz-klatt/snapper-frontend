@@ -143,7 +143,8 @@
     "errorCodes": {
       "instrumentMarketDataOnly": "Tento inštrument je iba na pozorovanie — pokyny zadávajte na inštrumente, ktorý umožňuje vykonanie pokynov.",
       "unknownInstrument": "Tento inštrument nebol rozpoznaný. Znova načítajte zoznam a skúste to znova.",
-      "capsViolation": "Tento pokyn by prekročil bezpečnostné limity účtu. Skontrolujte nastavenia rizika a skúste to znova."
+      "capsViolation": "Tento pokyn by prekročil bezpečnostné limity účtu. Skontrolujte nastavenia rizika a skúste to znova.",
+      "idempotencyKeyReused": "Tento príkaz už bol odoslaný. Pred ďalším pokusom skontrolujte Príkazy."
     }
   }
 }

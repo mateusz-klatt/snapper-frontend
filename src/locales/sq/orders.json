@@ -143,7 +143,8 @@
     "errorCodes": {
       "instrumentMarketDataOnly": "Ky instrument është vetëm për vëzhgim — vendosni urdhra në një instrument të aftë për ekzekutim.",
       "unknownInstrument": "Ky instrument nuk njihet. Ringarkoni listën dhe provoni përsëri.",
-      "capsViolation": "Ky urdhër do të tejkalonte kufijtë e sigurisë së llogarisë. Rishikoni cilësimet e rrezikut dhe riprovoni."
+      "capsViolation": "Ky urdhër do të tejkalonte kufijtë e sigurisë së llogarisë. Rishikoni cilësimet e rrezikut dhe riprovoni.",
+      "idempotencyKeyReused": "Ky urdhër është dërguar tashmë. Kontrolloni Urdhrat përpara se të provoni sërish."
     }
   }
 }

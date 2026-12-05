@@ -143,7 +143,8 @@
     "errorCodes": {
       "instrumentMarketDataOnly": "Þessi gerningur er aðeins til athugunar — leggðu fyrirmæli inn á gerning sem styður framkvæmd.",
       "unknownInstrument": "Þessi gerningur er ekki þekktur. Endurhlaðið listann og reynið aftur.",
-      "capsViolation": "Þessi fyrirmæli myndu fara yfir öryggismörk reiknings. Yfirfarið áhættustillingar og reynið aftur."
+      "capsViolation": "Þessi fyrirmæli myndu fara yfir öryggismörk reiknings. Yfirfarið áhættustillingar og reynið aftur.",
+      "idempotencyKeyReused": "Þessi pöntun hefur þegar verið send. Athugaðu Pantanir áður en þú reynir aftur."
     }
   }
 }
