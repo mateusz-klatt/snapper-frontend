@@ -143,7 +143,8 @@
     "errorCodes": {
       "instrumentMarketDataOnly": "此品種僅可觀察 — 請在支援執行的品種上下單。",
       "unknownInstrument": "無法識別此品種。請重新載入列表後重試。",
-      "capsViolation": "此訂單會超過你的帳戶安全上限。請檢查風險設定後重試。"
+      "capsViolation": "此訂單會超過你的帳戶安全上限。請檢查風險設定後重試。",
+      "idempotencyKeyReused": "此訂單已提交。請先查看訂單，再重試。"
     }
   }
 }

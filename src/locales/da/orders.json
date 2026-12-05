@@ -143,7 +143,8 @@
     "errorCodes": {
       "instrumentMarketDataOnly": "Dette instrument er observation-only — placér ordrer på et instrument med ordreudførsel.",
       "unknownInstrument": "Dette instrument genkendes ikke. Genindlæs listen, og prøv igen.",
-      "capsViolation": "Denne ordre vil overskride kontoens sikkerhedsgrænser. Gennemgå risikoindstillingerne, og prøv igen."
+      "capsViolation": "Denne ordre vil overskride kontoens sikkerhedsgrænser. Gennemgå risikoindstillingerne, og prøv igen.",
+      "idempotencyKeyReused": "Denne ordre er allerede afgivet. Tjek Ordrer, før du prøver igen."
     }
   }
 }

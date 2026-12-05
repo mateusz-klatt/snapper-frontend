@@ -143,7 +143,8 @@
     "errorCodes": {
       "instrumentMarketDataOnly": "Šis instruments ir tikai novērošanai — izvietojiet rīkojumus instrumentā, kas atbalsta izpildi.",
       "unknownInstrument": "Šis instruments nav atpazīts. Pārlādējiet sarakstu un mēģiniet vēlreiz.",
-      "capsViolation": "Šis rīkojums pārsniegtu konta drošības limitus. Pārskatiet riska iestatījumus un mēģiniet vēlreiz."
+      "capsViolation": "Šis rīkojums pārsniegtu konta drošības limitus. Pārskatiet riska iestatījumus un mēģiniet vēlreiz.",
+      "idempotencyKeyReused": "Šis rīkojums jau ir iesniegts. Pirms mēģināt vēlreiz, pārbaudiet Rīkojumus."
     }
   }
 }

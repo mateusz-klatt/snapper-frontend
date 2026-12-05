@@ -7,7 +7,8 @@
  * bracket/trailing-stop dialogs when they branch on
  * ``APIError.details.error_code``.
  *
- * Keys must stay in sync with the backend's capability guard. Unknown
+ * Keys must stay in sync with the backend capability guard and the
+ * ``idempotency_key_reused`` 409 from order creation. Unknown
  * codes fall back to ``APIError.message`` which already carries the
  * ``reason`` from the structured 422 detail.
  */
@@ -15,6 +16,7 @@ export const ORDER_ERROR_CODE_KEYS = {
   instrument_market_data_only: 'instrumentMarketDataOnly',
   unknown_instrument: 'unknownInstrument',
   caps_violation: 'capsViolation',
+  idempotency_key_reused: 'idempotencyKeyReused',
 } as const
 
 type OrderErrorCode = keyof typeof ORDER_ERROR_CODE_KEYS

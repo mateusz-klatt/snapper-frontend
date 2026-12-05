@@ -143,7 +143,8 @@
     "errorCodes": {
       "instrumentMarketDataOnly": "Công cụ này chỉ để quan sát — hãy đặt lệnh trên công cụ có khả năng khớp lệnh.",
       "unknownInstrument": "Công cụ này không được nhận diện. Tải lại danh sách và thử lại.",
-      "capsViolation": "Lệnh này sẽ vượt giới hạn an toàn của tài khoản. Kiểm tra cài đặt rủi ro rồi thử lại."
+      "capsViolation": "Lệnh này sẽ vượt giới hạn an toàn của tài khoản. Kiểm tra cài đặt rủi ro rồi thử lại.",
+      "idempotencyKeyReused": "Lệnh này đã được gửi. Hãy kiểm tra Lệnh trước khi thử lại."
     }
   }
 }

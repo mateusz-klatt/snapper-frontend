@@ -143,7 +143,8 @@
     "errorCodes": {
       "instrumentMarketDataOnly": "Tämä instrumentti on vain havainnointiin — tee toimeksianto toteutuksia tukevalla instrumentilla.",
       "unknownInstrument": "Tätä instrumenttia ei tunnisteta. Lataa lista uudelleen ja yritä uudestaan.",
-      "capsViolation": "Tämä toimeksianto ylittäisi tilisi turvarajat. Tarkista riskiasetukset ja yritä uudestaan."
+      "capsViolation": "Tämä toimeksianto ylittäisi tilisi turvarajat. Tarkista riskiasetukset ja yritä uudestaan.",
+      "idempotencyKeyReused": "Tämä toimeksianto on jo lähetetty. Tarkista Toimeksiannot ennen kuin yrität uudelleen."
     }
   }
 }

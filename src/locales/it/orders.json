@@ -143,7 +143,8 @@
     "errorCodes": {
       "instrumentMarketDataOnly": "Questo strumento è di sola osservazione — invia ordini su uno strumento abilitato all'esecuzione.",
       "unknownInstrument": "Questo strumento non è riconosciuto. Ricarica la lista e riprova.",
-      "capsViolation": "Questo ordine supererebbe i limiti di sicurezza del tuo account. Verifica le impostazioni di rischio e riprova."
+      "capsViolation": "Questo ordine supererebbe i limiti di sicurezza del tuo account. Verifica le impostazioni di rischio e riprova.",
+      "idempotencyKeyReused": "Questo ordine è già stato inviato. Controlla Ordini prima di riprovare."
     }
   }
 }

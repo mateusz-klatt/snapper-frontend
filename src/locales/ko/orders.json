@@ -143,7 +143,8 @@
     "errorCodes": {
       "instrumentMarketDataOnly": "이 종목은 관측 전용입니다 — 체결 가능한 종목에서 주문하세요.",
       "unknownInstrument": "이 종목을 인식할 수 없습니다. 목록을 새로고침한 뒤 다시 시도하세요.",
-      "capsViolation": "이 주문은 계정 안전 한도를 초과합니다. 리스크 설정을 확인한 뒤 다시 시도하세요."
+      "capsViolation": "이 주문은 계정 안전 한도를 초과합니다. 리스크 설정을 확인한 뒤 다시 시도하세요.",
+      "idempotencyKeyReused": "이 주문은 이미 제출되었습니다. 다시 시도하기 전에 주문 목록을 확인하세요."
     }
   }
 }

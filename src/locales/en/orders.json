@@ -143,7 +143,8 @@
     "errorCodes": {
       "instrumentMarketDataOnly": "This instrument is observation-only — place orders on an execution-capable instrument.",
       "unknownInstrument": "This instrument is not recognised. Reload the list and try again.",
-      "capsViolation": "This order would exceed your account safety caps. Review your risk settings and retry."
+      "capsViolation": "This order would exceed your account safety caps. Review your risk settings and retry.",
+      "idempotencyKeyReused": "This order was already submitted. Check Orders before trying again."
     }
   }
 }

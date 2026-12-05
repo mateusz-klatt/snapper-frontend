@@ -143,7 +143,8 @@
     "errorCodes": {
       "instrumentMarketDataOnly": "Ten instrument służy tylko do obserwacji — wybierz instrument, na którym można składać zlecenia.",
       "unknownInstrument": "Ten instrument nie jest rozpoznany. Odśwież listę i spróbuj ponownie.",
-      "capsViolation": "To zlecenie przekroczyłoby limity bezpieczeństwa konta. Sprawdź ustawienia ryzyka i spróbuj ponownie."
+      "capsViolation": "To zlecenie przekroczyłoby limity bezpieczeństwa konta. Sprawdź ustawienia ryzyka i spróbuj ponownie.",
+      "idempotencyKeyReused": "To zlecenie zostało już złożone. Sprawdź Zlecenia, zanim spróbujesz ponownie."
     }
   }
 }

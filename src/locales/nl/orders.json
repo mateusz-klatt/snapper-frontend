@@ -143,7 +143,8 @@
     "errorCodes": {
       "instrumentMarketDataOnly": "Dit instrument is alleen voor observatie — plaats orders op een uitvoerbaar instrument.",
       "unknownInstrument": "Dit instrument wordt niet herkend. Herlaad de lijst en probeer opnieuw.",
-      "capsViolation": "Deze order zou uw account-veiligheidscaps overschrijden. Controleer uw risico-instellingen en probeer opnieuw."
+      "capsViolation": "Deze order zou uw account-veiligheidscaps overschrijden. Controleer uw risico-instellingen en probeer opnieuw.",
+      "idempotencyKeyReused": "Deze order is al ingediend. Controleer Orders voordat je het opnieuw probeert."
     }
   }
 }

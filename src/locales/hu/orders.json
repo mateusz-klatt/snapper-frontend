@@ -143,7 +143,8 @@
     "errorCodes": {
       "instrumentMarketDataOnly": "Ez az instrumentum csak megfigyelésre szolgál — megbízást végrehajtásra alkalmas instrumentumon helyezzen el.",
       "unknownInstrument": "Ez az instrumentum nem ismert. Töltse újra a listát, majd próbálja újra.",
-      "capsViolation": "Ez a megbízás túllépné a fiók biztonsági limitjeit. Ellenőrizze a kockázati beállításokat, majd próbálja újra."
+      "capsViolation": "Ez a megbízás túllépné a fiók biztonsági limitjeit. Ellenőrizze a kockázati beállításokat, majd próbálja újra.",
+      "idempotencyKeyReused": "Ezt a megbízást már elküldték. Ellenőrizze a Megbízásokat, mielőtt újra próbálkozik."
     }
   }
 }
