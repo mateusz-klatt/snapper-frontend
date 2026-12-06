@@ -20,7 +20,8 @@
       "maxOpenOrders": "מקסימום פקודות פתוחות",
       "maxDailyUsd": "מקסימום USD יומי",
       "status": "סטטוס",
-      "actions": "פעולות"
+      "actions": "פעולות",
+      "tokenExpires": "תפוגת האסימון"
     },
     "status": {
       "active": "פעיל",
@@ -28,7 +29,15 @@
     },
     "default": "ברירת מחדל",
     "details": "פרטים",
-    "viewAriaLabel": "הצג נציג {{label}}"
+    "viewAriaLabel": "הצג נציג {{label}}",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "אין אסימון",
+      "noneHint": "לא רשום אסימון גישה שלא בוטל, למשל עבור נציג שמשתמש ב-OAuth בלבד.",
+      "expired": "פג תוקף",
+      "soon": "יפוג בקרוב",
+      "rotateHint": "כדי להחליף את האסימון, צרו נציג חדש, העבירו את לקוח ה-MCP לאסימון שלו ולאחר מכן בטלו את הנציג הזה."
+    }
   },
   "wizard": {
     "title": "צור נציג AI",

@@ -20,7 +20,8 @@
       "maxOpenOrders": "Max. ordres ouverts",
       "maxDailyUsd": "Max. journalier USD",
       "status": "Statut",
-      "actions": "Actions"
+      "actions": "Actions",
+      "tokenExpires": "Expiration du jeton"
     },
     "status": {
       "active": "Actif",
@@ -28,7 +29,15 @@
     },
     "default": "défaut",
     "details": "Détails",
-    "viewAriaLabel": "Afficher le délégué {{label}}"
+    "viewAriaLabel": "Afficher le délégué {{label}}",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "Aucun jeton",
+      "noneHint": "Aucun jeton d’accès non révoqué n’est enregistré, par exemple pour un délégué OAuth uniquement.",
+      "expired": "Expiré",
+      "soon": "Expire bientôt",
+      "rotateHint": "Pour remplacer le jeton, créez un nouveau délégué, passez votre client MCP à son jeton, puis révoquez ce délégué."
+    }
   },
   "wizard": {
     "title": "Créer un délégué IA",

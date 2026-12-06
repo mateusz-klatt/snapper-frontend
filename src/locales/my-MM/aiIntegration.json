@@ -20,7 +20,8 @@
       "maxOpenOrders": "အများဆုံး ဖွင့်ထားသည့် အော်ဒါ",
       "maxDailyUsd": "နေ့စဉ် USD အများဆုံး",
       "status": "အခြေအနေ",
-      "actions": "လုပ်ဆောင်ချက်များ"
+      "actions": "လုပ်ဆောင်ချက်များ",
+      "tokenExpires": "Token သက်တမ်းကုန်ချိန်"
     },
     "status": {
       "active": "လှုပ်ရှားနေသည်",
@@ -28,7 +29,15 @@
     },
     "default": "မူလသတ်မှတ်ချက်",
     "details": "အသေးစိတ်",
-    "viewAriaLabel": "Delegate {{label}} ကို ကြည့်ပါ"
+    "viewAriaLabel": "Delegate {{label}} ကို ကြည့်ပါ",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "Token မရှိပါ",
+      "noneHint": "မရုပ်သိမ်းရသေးသော access token မှတ်တမ်းမရှိပါ၊ ဥပမာ OAuth သာသုံးသော delegate အတွက်။",
+      "expired": "သက်တမ်းကုန်ပြီ",
+      "soon": "မကြာမီ သက်တမ်းကုန်မည်",
+      "rotateHint": "Token ကို အစားထိုးရန် delegate အသစ်ဖန်တီးပြီး MCP client ကို ၎င်း၏ token သို့ ပြောင်းကာ ဤ delegate ကို ရုပ်သိမ်းပါ။"
+    }
   },
   "wizard": {
     "title": "AI delegate ဖန်တီးပါ",

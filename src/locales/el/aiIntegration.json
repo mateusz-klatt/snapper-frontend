@@ -20,7 +20,8 @@
       "maxOpenOrders": "Μέγ. ανοικτές εντολές",
       "maxDailyUsd": "Μέγ. ημερήσιο USD",
       "status": "Κατάσταση",
-      "actions": "Ενέργειες"
+      "actions": "Ενέργειες",
+      "tokenExpires": "Λήξη token"
     },
     "status": {
       "active": "Ενεργό",
@@ -28,7 +29,15 @@
     },
     "default": "προεπιλογή",
     "details": "Λεπτομέρειες",
-    "viewAriaLabel": "Προβολή delegate {{label}}"
+    "viewAriaLabel": "Προβολή delegate {{label}}",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "Χωρίς token",
+      "noneHint": "Δεν έχει καταγραφεί μη ανακληθέν token πρόσβασης, π.χ. για delegate μόνο με OAuth.",
+      "expired": "Έληξε",
+      "soon": "Λήγει σύντομα",
+      "rotateHint": "Για να αντικαταστήσετε το token, δημιουργήστε νέο delegate, μεταφέρετε τον πελάτη MCP στο token του και μετά ανακαλέστε αυτόν τον delegate."
+    }
   },
   "wizard": {
     "title": "Δημιουργία AI delegate",

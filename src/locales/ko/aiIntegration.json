@@ -20,7 +20,8 @@
       "maxOpenOrders": "최대 오픈 주문",
       "maxDailyUsd": "일일 최대 USD",
       "status": "상태",
-      "actions": "작업"
+      "actions": "작업",
+      "tokenExpires": "토큰 만료"
     },
     "status": {
       "active": "활성",
@@ -28,7 +29,15 @@
     },
     "default": "기본값",
     "details": "상세",
-    "viewAriaLabel": "델리게이트 {{label}} 보기"
+    "viewAriaLabel": "델리게이트 {{label}} 보기",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "토큰 없음",
+      "noneHint": "철회되지 않은 액세스 토큰이 기록되어 있지 않습니다(예: OAuth 전용 델리게이트).",
+      "expired": "만료됨",
+      "soon": "곧 만료",
+      "rotateHint": "토큰을 교체하려면 새 델리게이트를 만들고 MCP 클라이언트를 그 토큰으로 바꾼 다음 이 델리게이트를 철회하세요."
+    }
   },
   "wizard": {
     "title": "AI 델리게이트 생성",

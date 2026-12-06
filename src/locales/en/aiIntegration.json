@@ -20,7 +20,8 @@
       "maxOpenOrders": "Max open orders",
       "maxDailyUsd": "Max daily USD",
       "status": "Status",
-      "actions": "Actions"
+      "actions": "Actions",
+      "tokenExpires": "Token expires"
     },
     "status": {
       "active": "Active",
@@ -28,7 +29,15 @@
     },
     "default": "default",
     "details": "Details",
-    "viewAriaLabel": "View delegate {{label}}"
+    "viewAriaLabel": "View delegate {{label}}",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "No token",
+      "noneHint": "No unrevoked access token is recorded, for example for an OAuth-only delegate.",
+      "expired": "Expired",
+      "soon": "Expires soon",
+      "rotateHint": "To replace the token, create a new delegate, move your MCP client to its token, then revoke this delegate."
+    }
   },
   "wizard": {
     "title": "Create AI delegate",

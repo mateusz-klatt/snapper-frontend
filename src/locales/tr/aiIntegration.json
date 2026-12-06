@@ -20,7 +20,8 @@
       "maxOpenOrders": "Maks. açık emir",
       "maxDailyUsd": "Maks. günlük USD",
       "status": "Durum",
-      "actions": "Eylemler"
+      "actions": "Eylemler",
+      "tokenExpires": "Token bitişi"
     },
     "status": {
       "active": "Aktif",
@@ -28,7 +29,15 @@
     },
     "default": "varsayılan",
     "details": "Ayrıntılar",
-    "viewAriaLabel": "{{label}} delegesini görüntüle"
+    "viewAriaLabel": "{{label}} delegesini görüntüle",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "Token yok",
+      "noneHint": "İptal edilmemiş erişim tokenı kaydı yok; örneğin yalnızca OAuth kullanan bir delege için.",
+      "expired": "Süresi doldu",
+      "soon": "Yakında sona eriyor",
+      "rotateHint": "Tokenı değiştirmek için yeni bir delege oluşturun, MCP istemcinizi onun tokenına geçirin, ardından bu delegeyi iptal edin."
+    }
   },
   "wizard": {
     "title": "AI delegesi oluştur",

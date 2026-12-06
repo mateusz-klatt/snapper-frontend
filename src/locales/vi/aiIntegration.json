@@ -20,7 +20,8 @@
       "maxOpenOrders": "Số lệnh mở tối đa",
       "maxDailyUsd": "USD tối đa/ngày",
       "status": "Trạng thái",
-      "actions": "Thao tác"
+      "actions": "Thao tác",
+      "tokenExpires": "Token hết hạn"
     },
     "status": {
       "active": "Đang hoạt động",
@@ -28,7 +29,15 @@
     },
     "default": "mặc định",
     "details": "Chi tiết",
-    "viewAriaLabel": "Xem delegate {{label}}"
+    "viewAriaLabel": "Xem delegate {{label}}",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "Không có token",
+      "noneHint": "Không có token truy cập chưa thu hồi nào được ghi nhận, ví dụ với delegate chỉ dùng OAuth.",
+      "expired": "Đã hết hạn",
+      "soon": "Sắp hết hạn",
+      "rotateHint": "Để thay token, hãy tạo delegate mới, chuyển MCP client sang token của delegate đó, rồi thu hồi delegate này."
+    }
   },
   "wizard": {
     "title": "Tạo delegate AI",

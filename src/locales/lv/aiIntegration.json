@@ -20,7 +20,8 @@
       "maxOpenOrders": "Maks. atvērtie rīkojumi",
       "maxDailyUsd": "Maks. dienas USD",
       "status": "Statuss",
-      "actions": "Darbības"
+      "actions": "Darbības",
+      "tokenExpires": "Tokena derīgums"
     },
     "status": {
       "active": "Aktīvs",
@@ -28,7 +29,15 @@
     },
     "default": "noklusējums",
     "details": "Informācija",
-    "viewAriaLabel": "Skatīt delegātu {{label}}"
+    "viewAriaLabel": "Skatīt delegātu {{label}}",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "Nav tokena",
+      "noneHint": "Nav reģistrēts neviens neatsaukts piekļuves tokens, piemēram, tikai OAuth delegātam.",
+      "expired": "Beidzies",
+      "soon": "Drīz beigsies",
+      "rotateHint": "Lai nomainītu tokenu, izveidojiet jaunu delegātu, pārslēdziet MCP klientu uz tā tokenu un pēc tam atsauciet šo delegātu."
+    }
   },
   "wizard": {
     "title": "Izveidot AI delegātu",

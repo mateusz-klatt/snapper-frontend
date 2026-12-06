@@ -20,7 +20,8 @@
       "maxOpenOrders": "Max. počet otvorených pokynov",
       "maxDailyUsd": "Max. denný USD",
       "status": "Stav",
-      "actions": "Akcie"
+      "actions": "Akcie",
+      "tokenExpires": "Platnosť tokenu"
     },
     "status": {
       "active": "Aktívny",
@@ -28,7 +29,15 @@
     },
     "default": "predvolené",
     "details": "Podrobnosti",
-    "viewAriaLabel": "Zobraziť delegáta {{label}}"
+    "viewAriaLabel": "Zobraziť delegáta {{label}}",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "Žiadny token",
+      "noneHint": "Nie je evidovaný žiadny neodvolaný prístupový token, napr. pri delegátovi len s OAuth.",
+      "expired": "Vypršal",
+      "soon": "Čoskoro vyprší",
+      "rotateHint": "Ak chcete token vymeniť, vytvorte nového delegáta, prepnite klienta MCP na jeho token a potom tohto delegáta odvolajte."
+    }
   },
   "wizard": {
     "title": "Vytvoriť delegáta AI",

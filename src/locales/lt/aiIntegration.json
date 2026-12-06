@@ -20,7 +20,8 @@
       "maxOpenOrders": "Maks. atvirų pavedimų",
       "maxDailyUsd": "Maks. dienos USD",
       "status": "Būsena",
-      "actions": "Veiksmai"
+      "actions": "Veiksmai",
+      "tokenExpires": "Prieigos rakto galiojimas"
     },
     "status": {
       "active": "Aktyvus",
@@ -28,7 +29,15 @@
     },
     "default": "numatyta",
     "details": "Išsamiau",
-    "viewAriaLabel": "Peržiūrėti delegatą {{label}}"
+    "viewAriaLabel": "Peržiūrėti delegatą {{label}}",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "Nėra prieigos rakto",
+      "noneHint": "Neužregistruotas joks neatšauktas prieigos raktas, pvz., tik OAuth naudojančiam delegatui.",
+      "expired": "Pasibaigęs",
+      "soon": "Netrukus baigsis",
+      "rotateHint": "Norėdami pakeisti prieigos raktą, sukurkite naują delegatą, perjunkite MCP klientą į jo prieigos raktą ir tada atšaukite šį delegatą."
+    }
   },
   "wizard": {
     "title": "Sukurti AI delegatą",

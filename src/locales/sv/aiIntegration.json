@@ -20,7 +20,8 @@
       "maxOpenOrders": "Max öppna ordrar",
       "maxDailyUsd": "Max dagligt USD",
       "status": "Status",
-      "actions": "Åtgärder"
+      "actions": "Åtgärder",
+      "tokenExpires": "Token går ut"
     },
     "status": {
       "active": "Aktiv",
@@ -28,7 +29,15 @@
     },
     "default": "standard",
     "details": "Detaljer",
-    "viewAriaLabel": "Visa delegat {{label}}"
+    "viewAriaLabel": "Visa delegat {{label}}",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "Ingen token",
+      "noneHint": "Ingen icke återkallad åtkomsttoken är registrerad, till exempel för en delegat som bara använder OAuth.",
+      "expired": "Utgången",
+      "soon": "Går snart ut",
+      "rotateHint": "Byt ut token genom att skapa en ny delegat, flytta din MCP-klient till dess token och sedan återkalla den här delegaten."
+    }
   },
   "wizard": {
     "title": "Skapa AI-delegat",

@@ -20,7 +20,8 @@
       "maxOpenOrders": "Maks. otwartych zleceń",
       "maxDailyUsd": "Maks. dzienny USD",
       "status": "Status",
-      "actions": "Akcje"
+      "actions": "Akcje",
+      "tokenExpires": "Wygaśnięcie tokenu"
     },
     "status": {
       "active": "Aktywne",
@@ -28,7 +29,15 @@
     },
     "default": "domyślnie",
     "details": "Szczegóły",
-    "viewAriaLabel": "Wyświetl delegata {{label}}"
+    "viewAriaLabel": "Wyświetl delegata {{label}}",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "Brak tokenu",
+      "noneHint": "Nie zarejestrowano żadnego nieodwołanego tokenu dostępu, np. dla delegata korzystającego tylko z OAuth.",
+      "expired": "Wygasł",
+      "soon": "Wkrótce wygaśnie",
+      "rotateHint": "Aby wymienić token, utwórz nowego delegata, przełącz klienta MCP na jego token, a następnie odwołaj tego delegata."
+    }
   },
   "wizard": {
     "title": "Utwórz delegata AI",
