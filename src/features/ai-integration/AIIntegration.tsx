@@ -5,6 +5,7 @@ import { LiveOnlyNotice } from '../../components/LiveOnlyNotice'
 import { Button, EmptyState } from '../../components/ui'
 import { CreateDelegateWizard } from './CreateDelegateWizard'
 import { DelegateDetailView } from './DelegateDetailView'
+import { DelegateTokenExpiry } from './DelegateTokenExpiry'
 import { useAiDelegates } from '../../hooks/queries/ai-delegates'
 import { useFeatureFlags } from '../../hooks/queries/feature-flags'
 import { useIsReadOnly } from '../../hooks/useIsReadOnly'
@@ -131,6 +132,7 @@ function DelegateList({
             <th className='px-4 py-2 font-semibold'>{t('list.columns.maxOpenOrders')}</th>
             <th className='px-4 py-2 font-semibold'>{t('list.columns.maxDailyUsd')}</th>
             <th className='px-4 py-2 font-semibold'>{t('list.columns.status')}</th>
+            <th className='px-4 py-2 font-semibold'>{t('list.columns.tokenExpires')}</th>
             <th className='px-4 py-2 font-semibold text-right'>{t('list.columns.actions')}</th>
           </tr>
         </thead>
@@ -154,6 +156,9 @@ function DelegateList({
                 >
                   {d.is_active ? t('list.status.active') : t('list.status.revoked')}
                 </span>
+              </td>
+              <td className='px-4 py-2'>
+                <DelegateTokenExpiry isActive={d.is_active} expiresAt={d.token_expires_at} />
               </td>
               <td className='px-4 py-2 text-right'>
                 <button

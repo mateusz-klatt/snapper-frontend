@@ -20,7 +20,8 @@
       "maxOpenOrders": "Maks. otvorenih naloga",
       "maxDailyUsd": "Maks. dnevno USD",
       "status": "Status",
-      "actions": "Radnje"
+      "actions": "Radnje",
+      "tokenExpires": "Istek tokena"
     },
     "status": {
       "active": "Aktivan",
@@ -28,7 +29,15 @@
     },
     "default": "zadano",
     "details": "Detalji",
-    "viewAriaLabel": "Prikaži delegata {{label}}"
+    "viewAriaLabel": "Prikaži delegata {{label}}",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "Nema tokena",
+      "noneHint": "Nije zabilježen nijedan neopozvani pristupni token, npr. za delegata koji koristi samo OAuth.",
+      "expired": "Istekao",
+      "soon": "Uskoro istječe",
+      "rotateHint": "Za zamjenu tokena izradite novog delegata, prebacite MCP klijent na njegov token, a zatim opozovite ovog delegata."
+    }
   },
   "wizard": {
     "title": "Stvori AI delegata",

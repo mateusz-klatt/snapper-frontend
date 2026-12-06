@@ -20,7 +20,8 @@
       "maxOpenOrders": "Pinakamaraming bukas na order",
       "maxDailyUsd": "Pinakamataas na arawang halaga sa USD",
       "status": "Katayuan",
-      "actions": "Mga aksyon"
+      "actions": "Mga aksyon",
+      "tokenExpires": "Pag-expire ng token"
     },
     "status": {
       "active": "Aktibo",
@@ -28,7 +29,15 @@
     },
     "default": "paunang itinakda",
     "details": "Detalye",
-    "viewAriaLabel": "Tingnan ang delegate {{label}}"
+    "viewAriaLabel": "Tingnan ang delegate {{label}}",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "Walang token",
+      "noneHint": "Walang naitalang access token na hindi binawi, halimbawa para sa delegate na OAuth lang.",
+      "expired": "Expired na",
+      "soon": "Malapit nang mag-expire",
+      "rotateHint": "Para palitan ang token, gumawa ng bagong delegate, ilipat ang iyong MCP client sa token nito, saka bawiin ang delegate na ito."
+    }
   },
   "wizard": {
     "title": "Gumawa ng AI delegate",

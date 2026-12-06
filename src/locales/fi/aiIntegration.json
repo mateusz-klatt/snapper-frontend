@@ -20,7 +20,8 @@
       "maxOpenOrders": "Avoimet toimeksiannot enintään",
       "maxDailyUsd": "Päivittäinen USD enintään",
       "status": "Tila",
-      "actions": "Toiminnot"
+      "actions": "Toiminnot",
+      "tokenExpires": "Token vanhenee"
     },
     "status": {
       "active": "Aktiivinen",
@@ -28,7 +29,15 @@
     },
     "default": "oletus",
     "details": "Tiedot",
-    "viewAriaLabel": "Näytä delegaatti {{label}}"
+    "viewAriaLabel": "Näytä delegaatti {{label}}",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "Ei tokenia",
+      "noneHint": "Perumatonta käyttötokenia ei ole tallennettu, esimerkiksi pelkkää OAuthia käyttävälle delegaatille.",
+      "expired": "Vanhentunut",
+      "soon": "Vanhenee pian",
+      "rotateHint": "Vaihda token luomalla uusi delegaatti, siirtämällä MCP-asiakas sen tokeniin ja perumalla sitten tämä delegaatti."
+    }
   },
   "wizard": {
     "title": "Luo AI-delegaatti",

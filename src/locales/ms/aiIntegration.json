@@ -20,7 +20,8 @@
       "maxOpenOrders": "Maks pesanan terbuka",
       "maxDailyUsd": "Maks USD harian",
       "status": "Status",
-      "actions": "Tindakan"
+      "actions": "Tindakan",
+      "tokenExpires": "Token tamat tempoh"
     },
     "status": {
       "active": "Aktif",
@@ -28,7 +29,15 @@
     },
     "default": "lalai",
     "details": "Butiran",
-    "viewAriaLabel": "Lihat delegat {{label}}"
+    "viewAriaLabel": "Lihat delegat {{label}}",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "Tiada token",
+      "noneHint": "Tiada token akses yang belum dibatalkan direkodkan, contohnya untuk delegat OAuth sahaja.",
+      "expired": "Tamat tempoh",
+      "soon": "Akan tamat tempoh",
+      "rotateHint": "Untuk menggantikan token, cipta delegat baharu, alihkan klien MCP anda ke tokennya, kemudian batalkan delegat ini."
+    }
   },
   "wizard": {
     "title": "Cipta delegat AI",

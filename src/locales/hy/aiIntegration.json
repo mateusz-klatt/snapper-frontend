@@ -20,7 +20,8 @@
       "maxOpenOrders": "Առավելագույն բաց հանձնարարականներ",
       "maxDailyUsd": "Առավելագույն օրական USD",
       "status": "Վիճակ",
-      "actions": "Գործողություններ"
+      "actions": "Գործողություններ",
+      "tokenExpires": "Token-ի ժամկետ"
     },
     "status": {
       "active": "Ակտիվ",
@@ -28,7 +29,15 @@
     },
     "default": "լռելյայն",
     "details": "Մանրամասներ",
-    "viewAriaLabel": "Դիտել {{label}} դելեգատը"
+    "viewAriaLabel": "Դիտել {{label}} դելեգատը",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "Token չկա",
+      "noneHint": "Չչեղարկված մուտքի token գրանցված չէ, օրինակ՝ միայն OAuth օգտագործող դելեգատի համար։",
+      "expired": "Ժամկետն անցել է",
+      "soon": "Շուտով կլրանա",
+      "rotateHint": "Token-ը փոխարինելու համար ստեղծեք նոր դելեգատ, MCP հաճախորդը տեղափոխեք նրա token-ին, ապա չեղարկեք այս դելեգատը։"
+    }
   },
   "wizard": {
     "title": "Ստեղծել AI դելեգատ",
