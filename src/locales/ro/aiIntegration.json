@@ -36,7 +36,7 @@
       "noneHint": "Nu este înregistrat niciun token de acces nerevocat, de exemplu pentru un delegat doar OAuth.",
       "expired": "Expirat",
       "soon": "Expiră în curând",
-      "rotateHint": "Pentru a înlocui tokenul, creează un delegat nou, mută clientul MCP pe tokenul acestuia, apoi revocă acest delegat."
+      "rotateHint": "Pentru a înlocui tokenul, creați un delegat nou, mutați clientul MCP pe tokenul acestuia, apoi revocați acest delegat."
     }
   },
   "wizard": {

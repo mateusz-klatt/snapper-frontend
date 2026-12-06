@@ -33,10 +33,10 @@
     "tokenExpiry": {
       "inactive": "—",
       "none": "Intet token",
-      "noneHint": "Der er ikke registreret noget ikke-tilbagekaldt adgangstoken, fx for en delegeret, der kun bruger OAuth.",
+      "noneHint": "Der er ikke registreret noget ikke-tilbagekaldt adgangstoken, fx for en delegat, der kun bruger OAuth.",
       "expired": "Udløbet",
       "soon": "Udløber snart",
-      "rotateHint": "Opret en ny delegeret, skift din MCP-klient til dens token, og tilbagekald derefter denne delegerede for at udskifte tokenet."
+      "rotateHint": "For at udskifte tokenet skal du oprette en ny delegat, skifte din MCP-klient til dens token og derefter tilbagekalde denne delegat."
     }
   },
   "wizard": {

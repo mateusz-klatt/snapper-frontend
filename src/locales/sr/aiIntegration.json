@@ -21,7 +21,7 @@
       "maxDailyUsd": "Maks. dnevno USD",
       "status": "Status",
       "actions": "Radnje",
-      "tokenExpires": "Истек токена"
+      "tokenExpires": "Istek tokena"
     },
     "status": {
       "active": "Aktivan",
@@ -32,11 +32,11 @@
     "viewAriaLabel": "Prikaži delegata {{label}}",
     "tokenExpiry": {
       "inactive": "—",
-      "none": "Нема токена",
-      "noneHint": "Није забележен ниједан неопозвани приступни токен, нпр. за делегата који користи само OAuth.",
-      "expired": "Истекао",
-      "soon": "Ускоро истиче",
-      "rotateHint": "Да бисте заменили токен, направите новог делегата, пребаците MCP клијент на његов токен, а затим опозовите овог делегата."
+      "none": "Nema tokena",
+      "noneHint": "Nije zabeležen nijedan neopozvani pristupni token, npr. za delegata koji koristi samo OAuth.",
+      "expired": "Istekao",
+      "soon": "Uskoro ističe",
+      "rotateHint": "Da biste zamenili token, kreirajte novog delegata, prebacite MCP klijent na njegov token, a zatim opozovite ovog delegata."
     }
   },
   "wizard": {

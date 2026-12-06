@@ -21,7 +21,7 @@
       "maxDailyUsd": "Maks. dienos USD",
       "status": "Būsena",
       "actions": "Veiksmai",
-      "tokenExpires": "Žetono galiojimas"
+      "tokenExpires": "Prieigos rakto galiojimas"
     },
     "status": {
       "active": "Aktyvus",
@@ -32,11 +32,11 @@
     "viewAriaLabel": "Peržiūrėti delegatą {{label}}",
     "tokenExpiry": {
       "inactive": "—",
-      "none": "Nėra žetono",
-      "noneHint": "Neužregistruotas joks neatšauktas prieigos žetonas, pvz., tik OAuth naudojančiam įgaliotiniui.",
+      "none": "Nėra prieigos rakto",
+      "noneHint": "Neužregistruotas joks neatšauktas prieigos raktas, pvz., tik OAuth naudojančiam delegatui.",
       "expired": "Pasibaigęs",
       "soon": "Netrukus baigsis",
-      "rotateHint": "Norėdami pakeisti žetoną, sukurkite naują įgaliotinį, perjunkite MCP klientą į jo žetoną ir tada atšaukite šį įgaliotinį."
+      "rotateHint": "Norėdami pakeisti prieigos raktą, sukurkite naują delegatą, perjunkite MCP klientą į jo prieigos raktą ir tada atšaukite šį delegatą."
     }
   },
   "wizard": {

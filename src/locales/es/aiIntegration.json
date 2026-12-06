@@ -36,7 +36,7 @@
       "noneHint": "No hay ningún token de acceso sin revocar registrado, por ejemplo para un delegado solo OAuth.",
       "expired": "Caducado",
       "soon": "Caduca pronto",
-      "rotateHint": "Para sustituir el token, crea un delegado nuevo, cambia tu cliente MCP a su token y después revoca este delegado."
+      "rotateHint": "Para sustituir el token, cree un delegado nuevo, cambie su cliente MCP a su token y después revoque este delegado."
     }
   },
   "wizard": {

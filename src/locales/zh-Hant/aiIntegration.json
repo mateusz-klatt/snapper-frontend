@@ -33,10 +33,10 @@
     "tokenExpiry": {
       "inactive": "—",
       "none": "無權杖",
-      "noneHint": "未記錄任何未撤銷的存取權杖，例如僅使用 OAuth 的委派。",
+      "noneHint": "未記錄任何未撤銷的存取權杖，例如僅使用 OAuth 的委託。",
       "expired": "已過期",
       "soon": "即將過期",
-      "rotateHint": "若要更換權杖，請建立新的委派，將 MCP 用戶端切換到其權杖，然後撤銷此委派。"
+      "rotateHint": "若要更換權杖，請建立新的委託，將 MCP 用戶端切換到其權杖，然後撤銷此委託。"
     }
   },
   "wizard": {

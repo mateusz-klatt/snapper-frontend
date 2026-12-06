@@ -33,10 +33,10 @@
     "tokenExpiry": {
       "inactive": "—",
       "none": "Không có token",
-      "noneHint": "Không có token truy cập chưa thu hồi nào được ghi nhận, ví dụ với người được ủy quyền chỉ dùng OAuth.",
+      "noneHint": "Không có token truy cập chưa thu hồi nào được ghi nhận, ví dụ với delegate chỉ dùng OAuth.",
       "expired": "Đã hết hạn",
       "soon": "Sắp hết hạn",
-      "rotateHint": "Để thay token, hãy tạo người được ủy quyền mới, chuyển ứng dụng MCP sang token của họ, rồi thu hồi người được ủy quyền này."
+      "rotateHint": "Để thay token, hãy tạo delegate mới, chuyển ứng dụng MCP sang token của delegate đó, rồi thu hồi delegate này."
     }
   },
   "wizard": {

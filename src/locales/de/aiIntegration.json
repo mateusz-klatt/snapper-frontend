@@ -36,7 +36,7 @@
       "noneHint": "Es ist kein nicht widerrufenes Zugriffstoken erfasst, z. B. bei einem reinen OAuth-Delegierten.",
       "expired": "Abgelaufen",
       "soon": "Läuft bald ab",
-      "rotateHint": "Um das Token zu ersetzen, erstelle einen neuen Delegierten, stelle deinen MCP-Client auf dessen Token um und widerrufe dann diesen Delegierten."
+      "rotateHint": "Um das Token zu ersetzen, erstellen Sie einen neuen Delegierten, stellen Sie Ihren MCP-Client auf dessen Token um und widerrufen Sie dann diesen Delegierten."
     }
   },
   "wizard": {

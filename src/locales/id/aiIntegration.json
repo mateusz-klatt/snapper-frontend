@@ -33,10 +33,10 @@
     "tokenExpiry": {
       "inactive": "—",
       "none": "Tidak ada token",
-      "noneHint": "Tidak ada token akses yang belum dicabut tercatat, misalnya untuk delegasi yang hanya memakai OAuth.",
+      "noneHint": "Tidak ada token akses yang belum dicabut tercatat, misalnya untuk delegat yang hanya memakai OAuth.",
       "expired": "Kedaluwarsa",
       "soon": "Segera kedaluwarsa",
-      "rotateHint": "Untuk mengganti token, buat delegasi baru, pindahkan klien MCP Anda ke tokennya, lalu cabut delegasi ini."
+      "rotateHint": "Untuk mengganti token, buat delegat baru, pindahkan klien MCP Anda ke tokennya, lalu cabut delegat ini."
     }
   },
   "wizard": {

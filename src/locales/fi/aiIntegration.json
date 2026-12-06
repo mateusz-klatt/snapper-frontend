@@ -21,7 +21,7 @@
       "maxDailyUsd": "Päivittäinen USD enintään",
       "status": "Tila",
       "actions": "Toiminnot",
-      "tokenExpires": "Tunnus vanhenee"
+      "tokenExpires": "Token vanhenee"
     },
     "status": {
       "active": "Aktiivinen",
@@ -32,11 +32,11 @@
     "viewAriaLabel": "Näytä delegaatti {{label}}",
     "tokenExpiry": {
       "inactive": "—",
-      "none": "Ei tunnusta",
-      "noneHint": "Peruuttamatonta käyttötunnusta ei ole tallennettu, esimerkiksi pelkkää OAuthia käyttävälle valtuutetulle.",
+      "none": "Ei tokenia",
+      "noneHint": "Perumatonta käyttötokenia ei ole tallennettu, esimerkiksi pelkkää OAuthia käyttävälle delegaatille.",
       "expired": "Vanhentunut",
       "soon": "Vanhenee pian",
-      "rotateHint": "Vaihda tunnus luomalla uusi valtuutettu, siirtämällä MCP-asiakas sen tunnukseen ja peruuttamalla sitten tämä valtuutettu."
+      "rotateHint": "Vaihda token luomalla uusi delegaatti, siirtämällä MCP-asiakas sen tokeniin ja perumalla sitten tämä delegaatti."
     }
   },
   "wizard": {

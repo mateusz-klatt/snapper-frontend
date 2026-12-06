@@ -33,10 +33,10 @@
     "tokenExpiry": {
       "inactive": "—",
       "none": "Geen token",
-      "noneHint": "Er is geen niet-ingetrokken toegangstoken geregistreerd, bijvoorbeeld bij een gedelegeerde die alleen OAuth gebruikt.",
+      "noneHint": "Er is geen niet-ingetrokken toegangstoken geregistreerd, bijvoorbeeld bij een delegate die alleen OAuth gebruikt.",
       "expired": "Verlopen",
       "soon": "Verloopt binnenkort",
-      "rotateHint": "Om het token te vervangen: maak een nieuwe gedelegeerde, zet je MCP-client over op diens token en trek daarna deze gedelegeerde in."
+      "rotateHint": "Om het token te vervangen: maak een nieuwe delegate aan, zet je MCP-client over op diens token en trek daarna deze delegate in."
     }
   },
   "wizard": {

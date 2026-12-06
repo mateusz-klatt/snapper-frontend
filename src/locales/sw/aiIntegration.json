@@ -33,10 +33,10 @@
     "tokenExpiry": {
       "inactive": "—",
       "none": "Hakuna tokeni",
-      "noneHint": "Hakuna tokeni ya ufikiaji isiyobatilishwa iliyorekodiwa, kwa mfano kwa mwakilishi anayetumia OAuth pekee.",
+      "noneHint": "Hakuna tokeni ya ufikiaji isiyobatilishwa iliyorekodiwa, kwa mfano kwa mjumbe anayetumia OAuth pekee.",
       "expired": "Imeisha muda",
       "soon": "Inaisha hivi karibuni",
-      "rotateHint": "Ili kubadilisha tokeni, unda mwakilishi mpya, hamishia mteja wako wa MCP kwenye tokeni yake, kisha batilisha mwakilishi huyu."
+      "rotateHint": "Ili kubadilisha tokeni, unda mjumbe mpya, hamishia mteja wako wa MCP kwenye tokeni yake, kisha batilisha mjumbe huyu."
     }
   },
   "wizard": {

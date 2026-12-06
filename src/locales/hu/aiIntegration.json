@@ -36,7 +36,7 @@
       "noneHint": "Nincs nyilvántartott, vissza nem vont hozzáférési token, például csak OAuth-ot használó delegált esetén.",
       "expired": "Lejárt",
       "soon": "Hamarosan lejár",
-      "rotateHint": "A token cseréjéhez hozz létre új delegáltat, állítsd át az MCP-klienst annak tokenjére, majd vond vissza ezt a delegáltat."
+      "rotateHint": "A token cseréjéhez hozzon létre új delegáltat, állítsa át az MCP-klienst annak tokenjére, majd vonja vissza ezt a delegáltat."
     }
   },
   "wizard": {

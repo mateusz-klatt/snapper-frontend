@@ -21,7 +21,7 @@
       "maxDailyUsd": "Maks. dienas USD",
       "status": "Statuss",
       "actions": "Darbības",
-      "tokenExpires": "Marķiera derīgums"
+      "tokenExpires": "Tokena derīgums"
     },
     "status": {
       "active": "Aktīvs",
@@ -32,11 +32,11 @@
     "viewAriaLabel": "Skatīt delegātu {{label}}",
     "tokenExpiry": {
       "inactive": "—",
-      "none": "Nav marķiera",
-      "noneHint": "Nav reģistrēts neviens neatsaukts piekļuves marķieris, piemēram, tikai OAuth deleģētajam.",
+      "none": "Nav tokena",
+      "noneHint": "Nav reģistrēts neviens neatsaukts piekļuves tokens, piemēram, tikai OAuth delegātam.",
       "expired": "Beidzies",
       "soon": "Drīz beigsies",
-      "rotateHint": "Lai nomainītu marķieri, izveidojiet jaunu deleģēto, pārslēdziet MCP klientu uz tā marķieri un pēc tam atsauciet šo deleģēto."
+      "rotateHint": "Lai nomainītu tokenu, izveidojiet jaunu delegātu, pārslēdziet MCP klientu uz tā tokenu un pēc tam atsauciet šo delegātu."
     }
   },
   "wizard": {

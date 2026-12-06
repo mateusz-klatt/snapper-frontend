@@ -30,12 +30,12 @@ describe('DelegateTokenExpiry', () => {
 
   it('explains a missing token without claiming it expired', () => {
     render(<DelegateTokenExpiry isActive expiresAt={null} nowMs={NOW} />)
+    const hint = 'No unrevoked access token is recorded, for example for an OAuth-only delegate.'
     const cell = screen.getByText('No token')
 
-    expect(cell).toHaveAttribute(
-      'title',
-      'No unrevoked access token is recorded, for example for an OAuth-only delegate.'
-    )
+    expect(cell).toHaveAttribute('title', hint)
+    expect(screen.getByText(hint)).toHaveClass('sr-only')
+    expect(screen.queryByText('Expired')).not.toBeInTheDocument()
   })
 
   it('shows only the date for a token far from expiry', () => {
@@ -59,6 +59,7 @@ describe('DelegateTokenExpiry', () => {
     const badge = screen.getByText('Expired')
 
     expect(badge.className).toContain('bg-loss-50')
+    expect(screen.getByText(ROTATE_HINT)).toHaveClass('sr-only')
     expect(badge.closest('[title]')).toHaveAttribute('title', ROTATE_HINT)
   })
 

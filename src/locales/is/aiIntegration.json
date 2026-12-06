@@ -21,7 +21,7 @@
       "maxDailyUsd": "Hámarks daglegt USD",
       "status": "Staða",
       "actions": "Aðgerðir",
-      "tokenExpires": "Tóki rennur út"
+      "tokenExpires": "Token rennur út"
     },
     "status": {
       "active": "Virkt",
@@ -32,11 +32,11 @@
     "viewAriaLabel": "Skoða delegate {{label}}",
     "tokenExpiry": {
       "inactive": "—",
-      "none": "Enginn tóki",
-      "noneHint": "Enginn óafturkallaður aðgangstóki er skráður, t.d. fyrir fulltrúa sem notar aðeins OAuth.",
-      "expired": "Útrunninn",
+      "none": "Ekkert token",
+      "noneHint": "Ekkert óafturkallað aðgangstoken er skráð, t.d. fyrir delegate sem notar aðeins OAuth.",
+      "expired": "Útrunnið",
       "soon": "Rennur brátt út",
-      "rotateHint": "Til að skipta um tóka skaltu búa til nýjan fulltrúa, færa MCP-biðlarann á tóka hans og afturkalla svo þennan fulltrúa."
+      "rotateHint": "Til að skipta um token skaltu búa til nýjan delegate, færa MCP-biðlarann á token hans og afturkalla svo þennan delegate."
     }
   },
   "wizard": {

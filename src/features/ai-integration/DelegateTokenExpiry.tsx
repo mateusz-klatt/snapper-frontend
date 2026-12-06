@@ -25,9 +25,12 @@ export function DelegateTokenExpiry({
   }
 
   if (state === 'none') {
+    const noneHint = t('list.tokenExpiry.noneHint')
+
     return (
-      <span className='text-muted-600' title={t('list.tokenExpiry.noneHint')}>
+      <span className='text-muted-600' title={noneHint}>
         {t('list.tokenExpiry.none')}
+        <span className='sr-only'>{` ${noneHint}`}</span>
       </span>
     )
   }
