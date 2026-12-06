@@ -5444,6 +5444,7 @@ const _PendingReviewSummaryItemRawSchema = z
     fanout_after: z.iso.datetime(),
     instrument: z.string().nullable().optional(),
     signal_envelope: z.record(z.string(), z.any()).nullable().optional(),
+    can_decide: z.boolean(),
   })
   .strict()
 
