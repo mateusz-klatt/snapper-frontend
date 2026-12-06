@@ -2743,6 +2743,7 @@ export type Components = {
             source_venue_event_id?: number | null | undefined;
             position_cycle_public_id?: string | null | undefined;
             wallet_public_id: string;
+            can_protect?: boolean | null | undefined;
         };
         PositionDisplayFields: {
             is_dust?: boolean;
