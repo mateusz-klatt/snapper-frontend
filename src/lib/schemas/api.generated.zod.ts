@@ -5953,6 +5953,7 @@ const _DelegateReadRawSchema = z
     created_at: z.iso.datetime(),
     is_active: z.boolean(),
     caps: DelegateCapsBodySchema,
+    token_expires_at: z.iso.datetime().nullable().optional(),
   })
   .strict()
 

@@ -1573,6 +1573,7 @@ export type Components = {
             created_at: string;
             is_active: boolean;
             caps: Components["schemas"]["DelegateCapsBody"];
+            token_expires_at?: string | null | undefined;
         };
         DelegateResponse: {
             type: "delegate_response";
