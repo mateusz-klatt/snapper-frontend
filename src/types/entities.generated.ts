@@ -583,6 +583,7 @@ export interface Order {
   pairedGroupSize?: number | null
   pairedGroupIndex?: number | null
   pairedGroupPolicy?: PairedGroupPolicy | null
+  idempotencyKey?: string | null
 }
 
 /**
