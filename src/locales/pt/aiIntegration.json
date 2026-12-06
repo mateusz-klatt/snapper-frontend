@@ -20,7 +20,8 @@
       "maxOpenOrders": "Máx. ordens abertas",
       "maxDailyUsd": "Máx. diário em USD",
       "status": "Status",
-      "actions": "Ações"
+      "actions": "Ações",
+      "tokenExpires": "Expiração do token"
     },
     "status": {
       "active": "Ativo",
@@ -28,7 +29,15 @@
     },
     "default": "padrão",
     "details": "Detalhes",
-    "viewAriaLabel": "Ver delegado {{label}}"
+    "viewAriaLabel": "Ver delegado {{label}}",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "Sem token",
+      "noneHint": "Não há nenhum token de acesso não revogado registrado, por exemplo para um delegado apenas OAuth.",
+      "expired": "Expirado",
+      "soon": "Expira em breve",
+      "rotateHint": "Para substituir o token, crie um novo delegado, mude seu cliente MCP para o token dele e depois revogue este delegado."
+    }
   },
   "wizard": {
     "title": "Criar delegado de IA",

@@ -20,7 +20,8 @@
       "maxOpenOrders": "Maks. urdhra të hapur",
       "maxDailyUsd": "Maks. ditor në USD",
       "status": "Status",
-      "actions": "Veprime"
+      "actions": "Veprime",
+      "tokenExpires": "Skadimi i tokenit"
     },
     "status": {
       "active": "Aktiv",
@@ -28,7 +29,15 @@
     },
     "default": "parazgjedhur",
     "details": "Detaje",
-    "viewAriaLabel": "Shiko delegatin {{label}}"
+    "viewAriaLabel": "Shiko delegatin {{label}}",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "Pa token",
+      "noneHint": "Nuk është regjistruar asnjë token qasjeje i parevokuar, p.sh. për një delegat vetëm me OAuth.",
+      "expired": "Ka skaduar",
+      "soon": "Skadon së shpejti",
+      "rotateHint": "Për ta zëvendësuar tokenin, krijoni një delegat të ri, kaloni klientin MCP te tokeni i tij dhe pastaj revokoni këtë delegat."
+    }
   },
   "wizard": {
     "title": "Krijo delegat AI",

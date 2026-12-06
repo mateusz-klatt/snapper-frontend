@@ -20,7 +20,8 @@
       "maxOpenOrders": "Maks. atvirų pavedimų",
       "maxDailyUsd": "Maks. dienos USD",
       "status": "Būsena",
-      "actions": "Veiksmai"
+      "actions": "Veiksmai",
+      "tokenExpires": "Žetono galiojimas"
     },
     "status": {
       "active": "Aktyvus",
@@ -28,7 +29,15 @@
     },
     "default": "numatyta",
     "details": "Išsamiau",
-    "viewAriaLabel": "Peržiūrėti delegatą {{label}}"
+    "viewAriaLabel": "Peržiūrėti delegatą {{label}}",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "Nėra žetono",
+      "noneHint": "Neužregistruotas joks neatšauktas prieigos žetonas, pvz., tik OAuth naudojančiam įgaliotiniui.",
+      "expired": "Pasibaigęs",
+      "soon": "Netrukus baigsis",
+      "rotateHint": "Norėdami pakeisti žetoną, sukurkite naują įgaliotinį, perjunkite MCP klientą į jo žetoną ir tada atšaukite šį įgaliotinį."
+    }
   },
   "wizard": {
     "title": "Sukurti AI delegatą",

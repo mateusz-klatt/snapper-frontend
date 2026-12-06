@@ -20,7 +20,8 @@
       "maxOpenOrders": "Nyitott megbízások max.",
       "maxDailyUsd": "Napi USD max.",
       "status": "Állapot",
-      "actions": "Műveletek"
+      "actions": "Műveletek",
+      "tokenExpires": "Token lejárata"
     },
     "status": {
       "active": "Aktív",
@@ -28,7 +29,15 @@
     },
     "default": "alapértelmezett",
     "details": "Részletek",
-    "viewAriaLabel": "{{label}} delegált megtekintése"
+    "viewAriaLabel": "{{label}} delegált megtekintése",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "Nincs token",
+      "noneHint": "Nincs nyilvántartott, vissza nem vont hozzáférési token, például csak OAuth-ot használó delegált esetén.",
+      "expired": "Lejárt",
+      "soon": "Hamarosan lejár",
+      "rotateHint": "A token cseréjéhez hozz létre új delegáltat, állítsd át az MCP-klienst annak tokenjére, majd vond vissza ezt a delegáltat."
+    }
   },
   "wizard": {
     "title": "AI-delegált létrehozása",

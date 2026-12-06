@@ -20,7 +20,8 @@
       "maxOpenOrders": "Max. offene Orders",
       "maxDailyUsd": "Max. täglich USD",
       "status": "Status",
-      "actions": "Aktionen"
+      "actions": "Aktionen",
+      "tokenExpires": "Token läuft ab"
     },
     "status": {
       "active": "Aktiv",
@@ -28,7 +29,15 @@
     },
     "default": "Standard",
     "details": "Details",
-    "viewAriaLabel": "Delegierten {{label}} anzeigen"
+    "viewAriaLabel": "Delegierten {{label}} anzeigen",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "Kein Token",
+      "noneHint": "Es ist kein nicht widerrufenes Zugriffstoken erfasst, z. B. bei einem reinen OAuth-Delegierten.",
+      "expired": "Abgelaufen",
+      "soon": "Läuft bald ab",
+      "rotateHint": "Um das Token zu ersetzen, erstelle einen neuen Delegierten, stelle deinen MCP-Client auf dessen Token um und widerrufe dann diesen Delegierten."
+    }
   },
   "wizard": {
     "title": "KI-Delegierten erstellen",

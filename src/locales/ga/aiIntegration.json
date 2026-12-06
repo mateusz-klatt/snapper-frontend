@@ -20,7 +20,8 @@
       "maxOpenOrders": "Uasmhéid orduithe oscailte",
       "maxDailyUsd": "Uasmhéid laethúil USD",
       "status": "Stádas",
-      "actions": "Gníomhartha"
+      "actions": "Gníomhartha",
+      "tokenExpires": "Éagann an comhartha"
     },
     "status": {
       "active": "Gníomhach",
@@ -28,7 +29,15 @@
     },
     "default": "réamhshocrú",
     "details": "Sonraí",
-    "viewAriaLabel": "Féach ar thoscaire {{label}}"
+    "viewAriaLabel": "Féach ar thoscaire {{label}}",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "Gan chomhartha",
+      "noneHint": "Níl aon chomhartha rochtana neamhchúlghairthe taifeadta, mar shampla do thoscaire OAuth amháin.",
+      "expired": "As feidhm",
+      "soon": "Éagfaidh go luath",
+      "rotateHint": "Chun an comhartha a athsholáthar, cruthaigh toscaire nua, aistrigh do chliant MCP chuig a chomhartha, ansin cúlghair an toscaire seo."
+    }
   },
   "wizard": {
     "title": "Cruthaigh toscaire AI",

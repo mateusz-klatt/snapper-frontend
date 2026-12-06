@@ -20,7 +20,8 @@
       "maxOpenOrders": "Max. openstaande orders",
       "maxDailyUsd": "Max. dagelijks USD",
       "status": "Status",
-      "actions": "Acties"
+      "actions": "Acties",
+      "tokenExpires": "Token verloopt"
     },
     "status": {
       "active": "Actief",
@@ -28,7 +29,15 @@
     },
     "default": "standaard",
     "details": "Details",
-    "viewAriaLabel": "Bekijk delegate {{label}}"
+    "viewAriaLabel": "Bekijk delegate {{label}}",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "Geen token",
+      "noneHint": "Er is geen niet-ingetrokken toegangstoken geregistreerd, bijvoorbeeld bij een gedelegeerde die alleen OAuth gebruikt.",
+      "expired": "Verlopen",
+      "soon": "Verloopt binnenkort",
+      "rotateHint": "Om het token te vervangen: maak een nieuwe gedelegeerde, zet je MCP-client over op diens token en trek daarna deze gedelegeerde in."
+    }
   },
   "wizard": {
     "title": "AI-delegate aanmaken",

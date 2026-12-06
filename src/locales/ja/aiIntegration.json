@@ -20,7 +20,8 @@
       "maxOpenOrders": "最大未決注文数",
       "maxDailyUsd": "1日最大USD",
       "status": "ステータス",
-      "actions": "操作"
+      "actions": "操作",
+      "tokenExpires": "トークンの有効期限"
     },
     "status": {
       "active": "アクティブ",
@@ -28,7 +29,15 @@
     },
     "default": "デフォルト",
     "details": "詳細",
-    "viewAriaLabel": "デリゲート {{label}} を表示"
+    "viewAriaLabel": "デリゲート {{label}} を表示",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "トークンなし",
+      "noneHint": "取り消されていないアクセストークンは記録されていません（OAuth のみのデリゲートなど）。",
+      "expired": "期限切れ",
+      "soon": "まもなく期限切れ",
+      "rotateHint": "トークンを置き換えるには、新しいデリゲートを作成し、MCP クライアントをそのトークンに切り替えてから、このデリゲートを取り消してください。"
+    }
   },
   "wizard": {
     "title": "AIデリゲートを作成",

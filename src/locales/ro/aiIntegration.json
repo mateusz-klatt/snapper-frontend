@@ -20,7 +20,8 @@
       "maxOpenOrders": "Ordine deschise max.",
       "maxDailyUsd": "USD zilnic max.",
       "status": "Stare",
-      "actions": "Acțiuni"
+      "actions": "Acțiuni",
+      "tokenExpires": "Expirarea tokenului"
     },
     "status": {
       "active": "Activ",
@@ -28,7 +29,15 @@
     },
     "default": "implicit",
     "details": "Detalii",
-    "viewAriaLabel": "Vizualizați delegatul {{label}}"
+    "viewAriaLabel": "Vizualizați delegatul {{label}}",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "Fără token",
+      "noneHint": "Nu este înregistrat niciun token de acces nerevocat, de exemplu pentru un delegat doar OAuth.",
+      "expired": "Expirat",
+      "soon": "Expiră în curând",
+      "rotateHint": "Pentru a înlocui tokenul, creează un delegat nou, mută clientul MCP pe tokenul acestuia, apoi revocă acest delegat."
+    }
   },
   "wizard": {
     "title": "Creați delegat AI",

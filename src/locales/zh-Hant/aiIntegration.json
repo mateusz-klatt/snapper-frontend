@@ -20,7 +20,8 @@
       "maxOpenOrders": "最大未完成訂單數",
       "maxDailyUsd": "每日最大 USD",
       "status": "狀態",
-      "actions": "操作"
+      "actions": "操作",
+      "tokenExpires": "權杖到期"
     },
     "status": {
       "active": "活躍",
@@ -28,7 +29,15 @@
     },
     "default": "預設",
     "details": "詳情",
-    "viewAriaLabel": "檢視委託 {{label}}"
+    "viewAriaLabel": "檢視委託 {{label}}",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "無權杖",
+      "noneHint": "未記錄任何未撤銷的存取權杖，例如僅使用 OAuth 的委派。",
+      "expired": "已過期",
+      "soon": "即將過期",
+      "rotateHint": "若要更換權杖，請建立新的委派，將 MCP 用戶端切換到其權杖，然後撤銷此委派。"
+    }
   },
   "wizard": {
     "title": "建立 AI 委託",

@@ -20,7 +20,8 @@
       "maxOpenOrders": "Hámarksfjöldi opinna fyrirmæla",
       "maxDailyUsd": "Hámarks daglegt USD",
       "status": "Staða",
-      "actions": "Aðgerðir"
+      "actions": "Aðgerðir",
+      "tokenExpires": "Tóki rennur út"
     },
     "status": {
       "active": "Virkt",
@@ -28,7 +29,15 @@
     },
     "default": "sjálfgefið",
     "details": "Upplýsingar",
-    "viewAriaLabel": "Skoða delegate {{label}}"
+    "viewAriaLabel": "Skoða delegate {{label}}",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "Enginn tóki",
+      "noneHint": "Enginn óafturkallaður aðgangstóki er skráður, t.d. fyrir fulltrúa sem notar aðeins OAuth.",
+      "expired": "Útrunninn",
+      "soon": "Rennur brátt út",
+      "rotateHint": "Til að skipta um tóka skaltu búa til nýjan fulltrúa, færa MCP-biðlarann á tóka hans og afturkalla svo þennan fulltrúa."
+    }
   },
   "wizard": {
     "title": "Búa til AI delegate",

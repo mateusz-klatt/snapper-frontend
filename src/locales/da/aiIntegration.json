@@ -20,7 +20,8 @@
       "maxOpenOrders": "Maks. åbne ordrer",
       "maxDailyUsd": "Maks. daglig USD",
       "status": "Status",
-      "actions": "Handlinger"
+      "actions": "Handlinger",
+      "tokenExpires": "Token udløber"
     },
     "status": {
       "active": "Aktiv",
@@ -28,7 +29,15 @@
     },
     "default": "standard",
     "details": "Detaljer",
-    "viewAriaLabel": "Vis delegat {{label}}"
+    "viewAriaLabel": "Vis delegat {{label}}",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "Intet token",
+      "noneHint": "Der er ikke registreret noget ikke-tilbagekaldt adgangstoken, fx for en delegeret, der kun bruger OAuth.",
+      "expired": "Udløbet",
+      "soon": "Udløber snart",
+      "rotateHint": "Opret en ny delegeret, skift din MCP-klient til dens token, og tilbagekald derefter denne delegerede for at udskifte tokenet."
+    }
   },
   "wizard": {
     "title": "Opret AI-delegat",

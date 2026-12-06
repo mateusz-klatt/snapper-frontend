@@ -20,7 +20,8 @@
       "maxOpenOrders": "最大未结订单数",
       "maxDailyUsd": "每日最大 USD",
       "status": "状态",
-      "actions": "操作"
+      "actions": "操作",
+      "tokenExpires": "令牌到期"
     },
     "status": {
       "active": "活跃",
@@ -28,7 +29,15 @@
     },
     "default": "默认",
     "details": "详情",
-    "viewAriaLabel": "查看委托 {{label}}"
+    "viewAriaLabel": "查看委托 {{label}}",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "无令牌",
+      "noneHint": "未记录任何未撤销的访问令牌，例如仅使用 OAuth 的委托。",
+      "expired": "已过期",
+      "soon": "即将过期",
+      "rotateHint": "要更换令牌，请创建新的委托，将 MCP 客户端切换到其令牌，然后撤销此委托。"
+    }
   },
   "wizard": {
     "title": "创建 AI 委托",

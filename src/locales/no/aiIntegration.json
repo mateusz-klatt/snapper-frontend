@@ -20,7 +20,8 @@
       "maxOpenOrders": "Maks åpne ordre",
       "maxDailyUsd": "Maks daglig USD",
       "status": "Status",
-      "actions": "Handlinger"
+      "actions": "Handlinger",
+      "tokenExpires": "Token utløper"
     },
     "status": {
       "active": "Aktiv",
@@ -28,7 +29,15 @@
     },
     "default": "standard",
     "details": "Detaljer",
-    "viewAriaLabel": "Vis delegat {{label}}"
+    "viewAriaLabel": "Vis delegat {{label}}",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "Ingen token",
+      "noneHint": "Det er ikke registrert noe ikke-tilbakekalt tilgangstoken, for eksempel for en delegat som bare bruker OAuth.",
+      "expired": "Utløpt",
+      "soon": "Utløper snart",
+      "rotateHint": "For å bytte token: opprett en ny delegat, flytt MCP-klienten til dens token, og tilbakekall deretter denne delegaten."
+    }
   },
   "wizard": {
     "title": "Opprett AI-delegat",
