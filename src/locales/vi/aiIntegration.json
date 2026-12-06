@@ -36,7 +36,7 @@
       "noneHint": "Không có token truy cập chưa thu hồi nào được ghi nhận, ví dụ với delegate chỉ dùng OAuth.",
       "expired": "Đã hết hạn",
       "soon": "Sắp hết hạn",
-      "rotateHint": "Để thay token, hãy tạo delegate mới, chuyển ứng dụng MCP sang token của delegate đó, rồi thu hồi delegate này."
+      "rotateHint": "Để thay token, hãy tạo delegate mới, chuyển MCP client sang token của delegate đó, rồi thu hồi delegate này."
     }
   },
   "wizard": {
