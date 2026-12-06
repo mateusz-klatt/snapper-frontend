@@ -715,6 +715,7 @@ export interface Position {
   sourceVenueEventId?: number | null
   positionCyclePublicId?: string | null
   walletPublicId?: string
+  canProtect?: boolean | null
   isDust?: boolean
   quantityDecimals?: number | null
   priceDecimals?: number | null

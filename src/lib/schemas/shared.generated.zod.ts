@@ -450,6 +450,7 @@ export const PositionDataSchema = z
     source_venue_event_id: z.number().int().nullable().optional(),
     position_cycle_public_id: z.string().nullable().optional(),
     wallet_public_id: z.string(),
+    can_protect: z.boolean().nullable().optional(),
   })
   .extend(PositionDisplayFieldsSchema.shape)
   .strict()
