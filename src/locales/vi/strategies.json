@@ -133,12 +133,15 @@
     "walletLabel": "Ví",
     "walletPlaceholder": "Chọn ví",
     "paperAnnotation": " (mô phỏng)",
-    "refUserLabel": "Chủ sở hữu chiến lược (người dùng)",
+    "refUserLabel": "Người dùng",
     "refOperatorLabel": "Tham chiếu nhà vận hành",
     "refWalletLabel": "Tham chiếu ví",
     "referencePlaceholder": "Chọn",
-    "scopeHelp": "Chủ sở hữu được xác định theo tên người dùng và phạm vi được kiểm tra với nhà vận hành đã chọn khi chiến lược khởi chạy.",
-    "noOperatorsWarning": "Chưa có nhà vận hành nào. Tạo một nhà vận hành và một cấp quyền phạm vi trước khi khởi chạy chiến lược có phạm vi."
+    "scopeHelp": "Khi khởi chạy chiến lược, tên người dùng được tra cứu trong phạm vi của nhà vận hành đã chọn.",
+    "noOperatorsWarning": "Chưa có nhà vận hành nào. Tạo một nhà vận hành và một cấp quyền phạm vi trước khi khởi chạy chiến lược có phạm vi.",
+    "refAiReviewerLabel": "Người đánh giá AI (người dùng)",
+    "refAiReviewerHelp": "Chọn một đại diện hoặc người đánh giá AI đang hoạt động để xử lý yêu cầu đánh giá của chiến lược này.",
+    "referenceUnavailable": "{{value}} (không khả dụng)"
   },
   "editScopeModal": {
     "title": "Chỉnh sửa phạm vi chiến lược",

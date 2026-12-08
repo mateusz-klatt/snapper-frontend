@@ -1,13 +1,13 @@
 {
   "page": {
     "title": "Integracja AI",
-    "subtitle": "Zarządzaj delegatami AI łączącymi się ze Snapperem przez MCP.",
+    "subtitle": "Zarządzaj delegatami i researcherami AI, którzy łączą się ze Snapperem przez MCP.",
     "loading": "Ładowanie integracji AI…",
     "createDelegate": "Utwórz delegata"
   },
   "disabled": {
     "title": "Integracja AI jest wyłączona",
-    "message": "Włącz flagę funkcji w Ustawieniach → Flagi funkcji, aby zarządzać delegatami AI."
+    "message": "Włącz flagę integracji AI w ustawieniach, aby zarządzać delegatami i researcherami AI."
   },
   "list": {
     "loadingDelegates": "Ładowanie delegatów…",
@@ -37,7 +37,10 @@
       "expired": "Wygasł",
       "soon": "Wkrótce wygaśnie",
       "rotateHint": "Aby wymienić token, utwórz nowego delegata, przełącz klienta MCP na jego token, a następnie odwołaj tego delegata."
-    }
+    },
+    "title": "Delegaci AI",
+    "activeLimit": "Aktywni: {{count}} / {{limit}}",
+    "loadError": "Nie udało się wczytać delegatów."
   },
   "wizard": {
     "title": "Utwórz delegata AI",
@@ -186,5 +189,25 @@
         "message": "Nie udało się załadować prośby o autoryzację. Spróbuj ponownie później."
       }
     }
+  },
+  "researchers": {
+    "title": "Researcherzy AI",
+    "create": "Utwórz researchera",
+    "createTitle": "Utwórz researchera AI",
+    "createError": "Nie udało się utworzyć researchera.",
+    "loading": "Wczytywanie researcherów…",
+    "loadError": "Nie udało się wczytać researcherów.",
+    "emptyTitle": "Brak researcherów AI",
+    "emptyMessage": "Researcherzy używają MCP do odczytu danych i przesyłania analiz.",
+    "loadingDetail": "Wczytywanie researchera…",
+    "notFound": "Nie znaleziono researchera lub jest on niedostępny.",
+    "viewAriaLabel": "Pokaż researchera {{label}}",
+    "revokeTitle": "Odwołać researchera „{{label}}”?",
+    "revokeMessage": "Tokeny researchera zostaną odwołane, a jego sesje zamknięte. Tej operacji nie można cofnąć.",
+    "revokedToast": "Researcher odwołany",
+    "revokeError": "Nie udało się odwołać researchera",
+    "snippetHelp": "Użyj tego tokenu dostępu w konfiguracji klienta MCP researchera.",
+    "noTokenHint": "Brak zarejestrowanego aktywnego tokenu dostępu.",
+    "rotateHint": "Aby wymienić token, utwórz nowego researchera, skonfiguruj jego token w kliencie MCP i odwołaj tego researchera."
   }
 }

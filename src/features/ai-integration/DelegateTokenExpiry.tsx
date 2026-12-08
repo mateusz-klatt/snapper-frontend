@@ -9,12 +9,14 @@ interface DelegateTokenExpiryProps {
   isActive: boolean
   expiresAt: string | null | undefined
   nowMs?: number
+  researcher?: boolean
 }
 
 export function DelegateTokenExpiry({
   isActive,
   expiresAt,
   nowMs,
+  researcher = false,
 }: Readonly<DelegateTokenExpiryProps>): React.ReactElement {
   const { t, i18n } = useTranslation('aiIntegration')
   const [renderedAt] = useState(() => Date.now())
@@ -25,7 +27,7 @@ export function DelegateTokenExpiry({
   }
 
   if (state === 'none') {
-    const noneHint = t('list.tokenExpiry.noneHint')
+    const noneHint = t(researcher ? 'researchers.noTokenHint' : 'list.tokenExpiry.noneHint')
 
     return (
       <span className='text-muted-600' title={noneHint}>
@@ -42,7 +44,7 @@ export function DelegateTokenExpiry({
   }
 
   const label = state === 'expired' ? t('list.tokenExpiry.expired') : t('list.tokenExpiry.soon')
-  const hint = t('list.tokenExpiry.rotateHint')
+  const hint = t(researcher ? 'researchers.rotateHint' : 'list.tokenExpiry.rotateHint')
 
   return (
     <span className='inline-flex items-center gap-2' title={hint}>

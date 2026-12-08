@@ -133,12 +133,15 @@
     "walletLabel": "Cartera",
     "walletPlaceholder": "Selecciona una cartera",
     "paperAnnotation": " (simulado)",
-    "refUserLabel": "Propietario de la estrategia (usuario)",
+    "refUserLabel": "Usuario",
     "refOperatorLabel": "Referencia del operador",
     "refWalletLabel": "Referencia de la cartera",
     "referencePlaceholder": "Seleccionar",
-    "scopeHelp": "El propietario se resuelve por nombre de usuario y se valida su ámbito contra el operador seleccionado cuando se lanza la estrategia.",
-    "noOperatorsWarning": "Aún no existen operadores. Cree un operador y una concesión de ámbito antes de lanzar una estrategia con ámbito."
+    "scopeHelp": "Al iniciar la estrategia, los nombres de usuario se resuelven en el ámbito del operador seleccionado.",
+    "noOperatorsWarning": "Aún no existen operadores. Cree un operador y una concesión de ámbito antes de lanzar una estrategia con ámbito.",
+    "refAiReviewerLabel": "Revisor de IA (usuario)",
+    "refAiReviewerHelp": "Selecciona un delegado o revisor de IA activo para atender las solicitudes de revisión de esta estrategia.",
+    "referenceUnavailable": "{{value}} (no disponible)"
   },
   "editScopeModal": {
     "title": "Editar el ámbito de la estrategia",

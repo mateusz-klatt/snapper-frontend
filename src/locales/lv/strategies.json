@@ -133,12 +133,15 @@
     "walletLabel": "Maks",
     "walletPlaceholder": "Atlasiet maku",
     "paperAnnotation": " (demo)",
-    "refUserLabel": "Stratēģijas īpašnieks (lietotājs)",
+    "refUserLabel": "Lietotājs",
     "refOperatorLabel": "Operatora atsauce",
     "refWalletLabel": "Maka atsauce",
     "referencePlaceholder": "Atlasīt",
-    "scopeHelp": "Īpašnieks tiek noteikts pēc lietotājvārda, un stratēģijas palaišanas laikā viņa tvērums tiek pārbaudīts pret atlasīto operatoru.",
-    "noOperatorsWarning": "Operatoru vēl nav. Pirms stratēģijas ar tvērumu palaišanas izveidojiet operatoru un tvēruma piešķīrumu."
+    "scopeHelp": "Palaižot stratēģiju, lietotājvārdi tiek meklēti izvēlētā operatora tvērumā.",
+    "noOperatorsWarning": "Operatoru vēl nav. Pirms stratēģijas ar tvērumu palaišanas izveidojiet operatoru un tvēruma piešķīrumu.",
+    "refAiReviewerLabel": "MI pārskatītājs (lietotājs)",
+    "refAiReviewerHelp": "Izvēlieties aktīvu MI deleģēto lietotāju vai pārskatītāju, kas apstrādās šīs stratēģijas pārskatīšanas pieprasījumus.",
+    "referenceUnavailable": "{{value}} (nav pieejams)"
   },
   "editScopeModal": {
     "title": "Rediģēt stratēģijas tvērumu",

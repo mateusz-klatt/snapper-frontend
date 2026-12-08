@@ -1,13 +1,13 @@
 {
   "page": {
     "title": "Comhtháthú AI",
-    "subtitle": "Bainistigh toscairí AI a nascann le Snapper trí MCP.",
+    "subtitle": "Bainistigh toscairí agus taighdeoirí IS a nascann le Snapper trí MCP.",
     "loading": "Comhtháthú AI á lódáil…",
     "createDelegate": "Cruthaigh toscaire"
   },
   "disabled": {
     "title": "Tá comhtháthú AI díchumasaithe",
-    "message": "Cumasaigh an bhratach ghné i Socruithe → Bratacha Gnéithe chun toscairí AI a bhainistiú."
+    "message": "Cumasaigh comhtháthú IS sna socruithe chun toscairí agus taighdeoirí IS a bhainistiú."
   },
   "list": {
     "loadingDelegates": "Toscairí á lódáil…",
@@ -37,7 +37,10 @@
       "expired": "As feidhm",
       "soon": "Éagfaidh go luath",
       "rotateHint": "Chun an comhartha a athsholáthar, cruthaigh toscaire nua, aistrigh do chliant MCP chuig a chomhartha, ansin cúlghair an toscaire seo."
-    }
+    },
+    "title": "Toscairí IS",
+    "activeLimit": "Gníomhach: {{count}} / {{limit}}",
+    "loadError": "Níorbh fhéidir na toscairí a lódáil."
   },
   "wizard": {
     "title": "Cruthaigh toscaire AI",
@@ -186,5 +189,25 @@
         "message": "Níorbh fhéidir an t-iarratas ar údarú a lódáil. Bain triail eile as ar ball."
       }
     }
+  },
+  "researchers": {
+    "title": "Taighdeoirí IS",
+    "create": "Cruthaigh taighdeoir",
+    "createTitle": "Cruthaigh taighdeoir IS",
+    "createError": "Níorbh fhéidir an taighdeoir a chruthú.",
+    "loading": "Taighdeoirí á lódáil…",
+    "loadError": "Níorbh fhéidir na taighdeoirí a lódáil.",
+    "emptyTitle": "Níl aon taighdeoirí IS ann fós",
+    "emptyMessage": "Úsáideann taighdeoirí MCP chun sonraí a léamh agus anailísí a chur isteach.",
+    "loadingDetail": "Taighdeoir á lódáil…",
+    "notFound": "Níor aimsíodh an taighdeoir nó níl sé ar fáil.",
+    "viewAriaLabel": "Féach ar an taighdeoir {{label}}",
+    "revokeTitle": "Rochtain an taighdeora “{{label}}” a chúlghairm?",
+    "revokeMessage": "Cúlghairmfear na comharthaí rochtana agus dúnfar na seisiúin. Ní féidir an gníomh seo a chealú.",
+    "revokedToast": "Cúlghaireadh rochtain an taighdeora",
+    "revokeError": "Níorbh fhéidir rochtain an taighdeora a chúlghairm.",
+    "snippetHelp": "Úsáid an comhartha rochtana seo i gcumraíocht chliant MCP an taighdeora.",
+    "noTokenHint": "Níl aon chomhartha rochtana cláraithe nach bhfuil cúlghairthe.",
+    "rotateHint": "Chun an comhartha a athsholáthar, cruthaigh taighdeoir nua, cumraigh a chomhartha sa chliant MCP agus cúlghair rochtain an taighdeora seo."
   }
 }

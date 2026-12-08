@@ -1,13 +1,13 @@
 {
   "page": {
     "title": "Integrazione AI",
-    "subtitle": "Gestisci i delegati AI che si connettono a Snapper tramite MCP.",
+    "subtitle": "Gestisci i delegati e i ricercatori IA che si collegano a Snapper tramite MCP.",
     "loading": "Caricamento integrazione AI…",
     "createDelegate": "Crea delegato"
   },
   "disabled": {
     "title": "L'integrazione AI è disabilitata",
-    "message": "Abilita il feature flag in Impostazioni → Feature Flag per gestire i delegati AI."
+    "message": "Abilita l’integrazione IA nelle impostazioni per gestire delegati e ricercatori IA."
   },
   "list": {
     "loadingDelegates": "Caricamento delegati…",
@@ -37,7 +37,10 @@
       "expired": "Scaduto",
       "soon": "Scade a breve",
       "rotateHint": "Per sostituire il token, crea un nuovo delegato, passa il client MCP al suo token, quindi revoca questo delegato."
-    }
+    },
+    "title": "Delegati IA",
+    "activeLimit": "{{count}} / {{limit}} attivi",
+    "loadError": "Impossibile caricare i delegati."
   },
   "wizard": {
     "title": "Crea delegato AI",
@@ -186,5 +189,25 @@
         "message": "Impossibile caricare la richiesta di autorizzazione. Riprova più tardi."
       }
     }
+  },
+  "researchers": {
+    "title": "Ricercatori IA",
+    "create": "Crea ricercatore",
+    "createTitle": "Crea ricercatore IA",
+    "createError": "Impossibile creare il ricercatore.",
+    "loading": "Caricamento dei ricercatori…",
+    "loadError": "Impossibile caricare i ricercatori.",
+    "emptyTitle": "Nessun ricercatore IA",
+    "emptyMessage": "I ricercatori usano MCP per leggere dati e inviare analisi.",
+    "loadingDetail": "Caricamento del ricercatore…",
+    "notFound": "Ricercatore non trovato o non disponibile.",
+    "viewAriaLabel": "Visualizza il ricercatore {{label}}",
+    "revokeTitle": "Revocare il ricercatore «{{label}}»?",
+    "revokeMessage": "I suoi token verranno revocati e le sessioni chiuse. L’operazione è irreversibile.",
+    "revokedToast": "Ricercatore revocato",
+    "revokeError": "Impossibile revocare il ricercatore.",
+    "snippetHelp": "Usa questo token di accesso nella configurazione del client MCP del ricercatore.",
+    "noTokenHint": "Non è registrato alcun token di accesso non revocato.",
+    "rotateHint": "Per sostituire il token, crea un nuovo ricercatore, configura il client MCP con il suo token e revoca questo ricercatore."
   }
 }

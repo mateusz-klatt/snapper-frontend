@@ -1,13 +1,13 @@
 {
   "page": {
     "title": "Integrare AI",
-    "subtitle": "Gestionați delegații AI care se conectează la Snapper prin MCP.",
+    "subtitle": "Gestionează delegații și cercetătorii AI care se conectează la Snapper prin MCP.",
     "loading": "Se încarcă integrarea AI…",
     "createDelegate": "Creați delegat"
   },
   "disabled": {
     "title": "Integrarea AI este dezactivată",
-    "message": "Activați feature flagul din Setări → Feature Flags pentru a gestiona delegații AI."
+    "message": "Activează integrarea AI în setări pentru a gestiona delegații și cercetătorii AI."
   },
   "list": {
     "loadingDelegates": "Se încarcă delegații…",
@@ -37,7 +37,10 @@
       "expired": "Expirat",
       "soon": "Expiră în curând",
       "rotateHint": "Pentru a înlocui tokenul, creați un delegat nou, mutați clientul MCP pe tokenul acestuia, apoi revocați acest delegat."
-    }
+    },
+    "title": "Delegați AI",
+    "activeLimit": "{{count}} / {{limit}} activi",
+    "loadError": "Delegații nu au putut fi încărcați."
   },
   "wizard": {
     "title": "Creați delegat AI",
@@ -186,5 +189,25 @@
         "message": "Cererea de autorizare nu a putut fi încărcată. Încercați din nou mai târziu."
       }
     }
+  },
+  "researchers": {
+    "title": "Cercetători AI",
+    "create": "Creează cercetător",
+    "createTitle": "Creează cercetător AI",
+    "createError": "Cercetătorul nu a putut fi creat.",
+    "loading": "Se încarcă cercetătorii…",
+    "loadError": "Cercetătorii nu au putut fi încărcați.",
+    "emptyTitle": "Încă nu există cercetători AI",
+    "emptyMessage": "Cercetătorii folosesc MCP pentru a citi date și a trimite analize.",
+    "loadingDetail": "Se încarcă cercetătorul…",
+    "notFound": "Cercetătorul nu a fost găsit sau nu este disponibil.",
+    "viewAriaLabel": "Vezi cercetătorul {{label}}",
+    "revokeTitle": "Revoci cercetătorul „{{label}}”?",
+    "revokeMessage": "Tokenurile vor fi revocate, iar sesiunile închise. Acțiunea este ireversibilă.",
+    "revokedToast": "Cercetător revocat",
+    "revokeError": "Cercetătorul nu a putut fi revocat.",
+    "snippetHelp": "Folosește acest token de acces în configurația clientului MCP al cercetătorului.",
+    "noTokenHint": "Nu este înregistrat niciun token de acces nerevocat.",
+    "rotateHint": "Pentru a înlocui tokenul, creează alt cercetător, configurează clientul MCP cu tokenul lui și revocă acest cercetător."
   }
 }

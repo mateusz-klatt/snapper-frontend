@@ -1,13 +1,13 @@
 {
   "page": {
     "title": "Integrasyon ng AI",
-    "subtitle": "I-manage ang AI delegates na kumokonekta sa Snapper gamit ang MCP.",
+    "subtitle": "Pamahalaan ang mga delegado at mananaliksik ng AI na kumokonekta sa Snapper sa pamamagitan ng MCP.",
     "loading": "Nilo-load ang AI integration…",
     "createDelegate": "Gumawa ng delegate"
   },
   "disabled": {
     "title": "Naka-disable ang AI Integration",
-    "message": "I-enable ang feature flag sa Mga Setting → Feature Flags para ma-manage ang AI delegates."
+    "message": "I-enable ang integrasyon ng AI sa mga setting para pamahalaan ang mga delegado at mananaliksik ng AI."
   },
   "list": {
     "loadingDelegates": "Nilo-load ang delegates…",
@@ -37,7 +37,10 @@
       "expired": "Expired na",
       "soon": "Malapit nang mag-expire",
       "rotateHint": "Para palitan ang token, gumawa ng bagong delegate, ilipat ang iyong MCP client sa token nito, saka bawiin ang delegate na ito."
-    }
+    },
+    "title": "Mga delegado ng AI",
+    "activeLimit": "Aktibo: {{count}} / {{limit}}",
+    "loadError": "Hindi na-load ang mga delegado."
   },
   "wizard": {
     "title": "Gumawa ng AI delegate",
@@ -186,5 +189,25 @@
         "message": "Hindi ma-load ang kahilingan sa pahintulot. Subukan muli mamaya."
       }
     }
+  },
+  "researchers": {
+    "title": "Mga mananaliksik ng AI",
+    "create": "Gumawa ng mananaliksik",
+    "createTitle": "Gumawa ng mananaliksik ng AI",
+    "createError": "Hindi nagawa ang mananaliksik.",
+    "loading": "Nilo-load ang mga mananaliksik…",
+    "loadError": "Hindi na-load ang mga mananaliksik.",
+    "emptyTitle": "Wala pang mga mananaliksik ng AI",
+    "emptyMessage": "Gumagamit ang mga mananaliksik ng MCP para magbasa ng data at magsumite ng pagsusuri.",
+    "loadingDetail": "Nilo-load ang mananaliksik…",
+    "notFound": "Hindi nahanap o hindi available ang mananaliksik.",
+    "viewAriaLabel": "Tingnan ang mananaliksik na {{label}}",
+    "revokeTitle": "Bawiin ang access ng mananaliksik na “{{label}}”?",
+    "revokeMessage": "Babawiin ang mga token at isasara ang mga session ng mananaliksik. Hindi na ito maa-undo.",
+    "revokedToast": "Binawi ang access ng mananaliksik",
+    "revokeError": "Hindi nabawi ang access ng mananaliksik.",
+    "snippetHelp": "Gamitin ang access token na ito sa configuration ng MCP client ng mananaliksik.",
+    "noTokenHint": "Walang nakatalang access token na hindi pa nababawi.",
+    "rotateHint": "Para palitan ang token, gumawa ng bagong mananaliksik, i-configure ang token nito sa MCP client, at bawiin ang access ng kasalukuyang mananaliksik."
   }
 }

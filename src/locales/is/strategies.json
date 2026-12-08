@@ -133,12 +133,15 @@
     "walletLabel": "Veski",
     "walletPlaceholder": "Veldu veski",
     "paperAnnotation": " (sýndarviðskipti)",
-    "refUserLabel": "Eigandi stefnu (notandi)",
+    "refUserLabel": "Notandi",
     "refOperatorLabel": "Tilvísun rekstraraðila",
     "refWalletLabel": "Tilvísun veskis",
     "referencePlaceholder": "Veldu",
-    "scopeHelp": "Eigandinn er fundinn út frá notandanafni og umfang hans er athugað gagnvart völdum rekstraraðila þegar stefnan er ræst.",
-    "noOperatorsWarning": "Engir rekstraraðilar eru til enn. Búðu til rekstraraðila og umfangsheimild áður en þú ræsir stefnu með umfangi."
+    "scopeHelp": "Þegar stefnan er ræst er flett upp notendanöfnum innan umfangs valins rekstraraðila.",
+    "noOperatorsWarning": "Engir rekstraraðilar eru til enn. Búðu til rekstraraðila og umfangsheimild áður en þú ræsir stefnu með umfangi.",
+    "refAiReviewerLabel": "Gervigreindarmatsaðili (notandi)",
+    "refAiReviewerHelp": "Veldu virkan gervigreindarfulltrúa eða -matsaðila til að sinna matsbeiðnum þessarar stefnu.",
+    "referenceUnavailable": "{{value}} (ekki tiltækt)"
   },
   "editScopeModal": {
     "title": "Breyta umfangi stefnu",

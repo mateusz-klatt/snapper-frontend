@@ -133,12 +133,15 @@
     "walletLabel": "Wallet",
     "walletPlaceholder": "Seleziona un wallet",
     "paperAnnotation": " (demo)",
-    "refUserLabel": "Proprietario della strategia (utente)",
+    "refUserLabel": "Utente",
     "refOperatorLabel": "Riferimento operatore",
     "refWalletLabel": "Riferimento wallet",
     "referencePlaceholder": "Seleziona",
-    "scopeHelp": "Il proprietario viene risolto tramite nome utente e il suo ambito viene verificato rispetto all'operatore selezionato quando la strategia viene avviata.",
-    "noOperatorsWarning": "Non esistono ancora operatori. Crea un operatore e una concessione di ambito prima di avviare una strategia con ambito."
+    "scopeHelp": "All’avvio della strategia, i nomi utente vengono risolti nell’ambito dell’operatore selezionato.",
+    "noOperatorsWarning": "Non esistono ancora operatori. Crea un operatore e una concessione di ambito prima di avviare una strategia con ambito.",
+    "refAiReviewerLabel": "Revisore IA (utente)",
+    "refAiReviewerHelp": "Seleziona un delegato o un revisore IA attivo per gestire le richieste di revisione di questa strategia.",
+    "referenceUnavailable": "{{value}} (non disponibile)"
   },
   "editScopeModal": {
     "title": "Modifica l'ambito della strategia",

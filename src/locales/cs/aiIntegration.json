@@ -1,13 +1,13 @@
 {
   "page": {
     "title": "Integrace AI",
-    "subtitle": "Správa AI delegátů, kteří se připojují k aplikaci Snapper přes MCP.",
+    "subtitle": "Spravujte delegáty a výzkumníky AI připojené ke Snapperu přes MCP.",
     "loading": "Načítání integrace AI…",
     "createDelegate": "Vytvořit delegáta"
   },
   "disabled": {
     "title": "Integrace AI je vypnutá",
-    "message": "Pro správu AI delegátů zapněte feature flag v Nastavení → Feature Flags."
+    "message": "Pro správu delegátů a výzkumníků AI zapněte v nastavení integraci AI."
   },
   "list": {
     "loadingDelegates": "Načítání delegátů…",
@@ -37,7 +37,10 @@
       "expired": "Vypršel",
       "soon": "Brzy vyprší",
       "rotateHint": "Chcete-li token vyměnit, vytvořte nového delegáta, přepněte klienta MCP na jeho token a poté tohoto delegáta odvolejte."
-    }
+    },
+    "title": "Delegáti AI",
+    "activeLimit": "Aktivní: {{count}} / {{limit}}",
+    "loadError": "Delegáty se nepodařilo načíst."
   },
   "wizard": {
     "title": "Vytvořit AI delegáta",
@@ -186,5 +189,25 @@
         "message": "Žádost o autorizaci se nepodařilo načíst. Zkuste to znovu později."
       }
     }
+  },
+  "researchers": {
+    "title": "Výzkumníci AI",
+    "create": "Vytvořit výzkumníka",
+    "createTitle": "Vytvořit výzkumníka AI",
+    "createError": "Výzkumníka se nepodařilo vytvořit.",
+    "loading": "Načítání výzkumníků…",
+    "loadError": "Výzkumníky se nepodařilo načíst.",
+    "emptyTitle": "Zatím žádní výzkumníci AI",
+    "emptyMessage": "Výzkumníci přes MCP čtou data a odesílají analýzy.",
+    "loadingDetail": "Načítání výzkumníka…",
+    "notFound": "Výzkumník nebyl nalezen nebo není dostupný.",
+    "viewAriaLabel": "Zobrazit výzkumníka {{label}}",
+    "revokeTitle": "Odvolat výzkumníka „{{label}}“?",
+    "revokeMessage": "Tokeny výzkumníka budou zneplatněny a jeho relace ukončeny. Tuto akci nelze vrátit.",
+    "revokedToast": "Výzkumník odvolán",
+    "revokeError": "Výzkumníka se nepodařilo odvolat.",
+    "snippetHelp": "Použijte tento přístupový token v konfiguraci klienta MCP výzkumníka.",
+    "noTokenHint": "Není evidován žádný nezneplatněný přístupový token.",
+    "rotateHint": "Chcete-li token vyměnit, vytvořte nového výzkumníka, nastavte jeho token v klientovi MCP a odvolejte tohoto výzkumníka."
   }
 }

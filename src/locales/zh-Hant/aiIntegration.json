@@ -1,13 +1,13 @@
 {
   "page": {
     "title": "AI 整合",
-    "subtitle": "管理透過 MCP 連線至 Snapper 的 AI 委託身份。",
+    "subtitle": "管理透過 MCP 連線至 Snapper 的 AI 委派帳戶和 AI 研究員。",
     "loading": "正在載入 AI 整合…",
     "createDelegate": "建立委託"
   },
   "disabled": {
     "title": "AI 整合已停用",
-    "message": "在 設定 → 功能開關 中啟用此功能後，才能管理 AI 委託身份。"
+    "message": "在設定中啟用 AI 整合功能，即可管理 AI 委派帳戶和研究員。"
   },
   "list": {
     "loadingDelegates": "正在載入委託…",
@@ -37,7 +37,10 @@
       "expired": "已過期",
       "soon": "即將過期",
       "rotateHint": "若要更換權杖，請建立新的委託，將 MCP 用戶端切換到其權杖，然後撤銷此委託。"
-    }
+    },
+    "title": "AI 委派帳戶",
+    "activeLimit": "使用中：{{count}} / {{limit}}",
+    "loadError": "無法載入委派帳戶。"
   },
   "wizard": {
     "title": "建立 AI 委託",
@@ -186,5 +189,25 @@
         "message": "無法載入授權請求。請稍後重試。"
       }
     }
+  },
+  "researchers": {
+    "title": "AI 研究員",
+    "create": "建立研究員",
+    "createTitle": "建立 AI 研究員",
+    "createError": "無法建立研究員。",
+    "loading": "正在載入研究員列表…",
+    "loadError": "無法載入研究員列表。",
+    "emptyTitle": "尚無 AI 研究員",
+    "emptyMessage": "研究員透過 MCP 讀取資料並提交分析。",
+    "loadingDetail": "正在載入研究員…",
+    "notFound": "找不到研究員，或研究員無法使用。",
+    "viewAriaLabel": "檢視研究員 {{label}}",
+    "revokeTitle": "要撤銷研究員「{{label}}」的存取權嗎？",
+    "revokeMessage": "研究員的權杖將遭撤銷，工作階段也將結束。此操作無法復原。",
+    "revokedToast": "研究員的存取權已撤銷",
+    "revokeError": "無法撤銷研究員的存取權。",
+    "snippetHelp": "請在研究員的 MCP 用戶端設定中使用此存取權杖。",
+    "noTokenHint": "未記錄任何尚未撤銷的存取權杖。",
+    "rotateHint": "如需更換權杖，請建立新的研究員，在 MCP 用戶端設定其權杖，再撤銷目前研究員的存取權。"
   }
 }

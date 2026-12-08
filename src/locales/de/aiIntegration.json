@@ -1,13 +1,13 @@
 {
   "page": {
     "title": "KI-Integration",
-    "subtitle": "KI-Delegierte verwalten, die sich über MCP mit Snapper verbinden.",
+    "subtitle": "KI-Delegierte und KI-Forschende verwalten, die Snapper über MCP nutzen.",
     "loading": "KI-Integration wird geladen…",
     "createDelegate": "Delegierten erstellen"
   },
   "disabled": {
     "title": "KI-Integration ist deaktiviert",
-    "message": "Aktivieren Sie das Feature-Flag unter Einstellungen → Feature-Flags, um KI-Delegierte zu verwalten."
+    "message": "Aktivieren Sie die KI-Integration in den Einstellungen, um KI-Delegierte und KI-Forschende zu verwalten."
   },
   "list": {
     "loadingDelegates": "Delegierte werden geladen…",
@@ -37,7 +37,10 @@
       "expired": "Abgelaufen",
       "soon": "Läuft bald ab",
       "rotateHint": "Um das Token zu ersetzen, erstellen Sie einen neuen Delegierten, stellen Sie Ihren MCP-Client auf dessen Token um und widerrufen Sie dann diesen Delegierten."
-    }
+    },
+    "title": "KI-Delegierte",
+    "activeLimit": "{{count}} / {{limit}} aktiv",
+    "loadError": "Delegierte konnten nicht geladen werden."
   },
   "wizard": {
     "title": "KI-Delegierten erstellen",
@@ -186,5 +189,25 @@
         "message": "Die Autorisierungsanfrage konnte nicht geladen werden. Versuchen Sie es später erneut."
       }
     }
+  },
+  "researchers": {
+    "title": "KI-Forschende",
+    "create": "Forschenden-Zugang erstellen",
+    "createTitle": "KI-Forschenden-Zugang erstellen",
+    "createError": "Der Forschenden-Zugang konnte nicht erstellt werden.",
+    "loading": "Forschende werden geladen…",
+    "loadError": "Forschende konnten nicht geladen werden.",
+    "emptyTitle": "Noch keine KI-Forschenden",
+    "emptyMessage": "Forschende lesen Daten und reichen Analysen über MCP ein.",
+    "loadingDetail": "Forschenden-Zugang wird geladen…",
+    "notFound": "Forschenden-Zugang nicht gefunden oder nicht verfügbar.",
+    "viewAriaLabel": "Forschenden-Zugang {{label}} anzeigen",
+    "revokeTitle": "Forschenden-Zugang „{{label}}“ widerrufen?",
+    "revokeMessage": "Die Token werden widerrufen und die Sitzungen geschlossen. Das lässt sich nicht rückgängig machen.",
+    "revokedToast": "Forschenden-Zugang widerrufen",
+    "revokeError": "Der Forschenden-Zugang konnte nicht widerrufen werden.",
+    "snippetHelp": "Verwenden Sie dieses Zugriffstoken in der MCP-Clientkonfiguration des Forschenden-Zugangs.",
+    "noTokenHint": "Es ist kein nicht widerrufenes Zugriffstoken erfasst.",
+    "rotateHint": "Erstellen Sie für einen Tokenwechsel einen neuen Forschenden-Zugang, konfigurieren Sie dessen Token im MCP-Client und widerrufen Sie diesen Zugang."
   }
 }

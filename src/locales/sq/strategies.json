@@ -133,12 +133,15 @@
     "walletLabel": "Portofol",
     "walletPlaceholder": "Zgjidhni një portofol",
     "paperAnnotation": " (demo)",
-    "refUserLabel": "Pronari i strategjisë (përdorues)",
+    "refUserLabel": "Përdorues",
     "refOperatorLabel": "Referencë operatori",
     "refWalletLabel": "Referencë portofoli",
     "referencePlaceholder": "Zgjidh",
-    "scopeHelp": "Pronari përcaktohet nga emri i përdoruesit dhe fushëveprimi i tij kontrollohet ndaj operatorit të zgjedhur kur niset strategjia.",
-    "noOperatorsWarning": "Ende nuk ka operatorë. Krijoni një operator dhe një dhënie fushëveprimi përpara se të nisni një strategji me fushëveprim."
+    "scopeHelp": "Kur nis strategjia, emrat e përdoruesve kërkohen brenda fushës së operatorit të zgjedhur.",
+    "noOperatorsWarning": "Ende nuk ka operatorë. Krijoni një operator dhe një dhënie fushëveprimi përpara se të nisni një strategji me fushëveprim.",
+    "refAiReviewerLabel": "Shqyrtues i IA-së (përdorues)",
+    "refAiReviewerHelp": "Zgjidhni një delegat ose shqyrtues aktiv të IA-së për kërkesat e shqyrtimit të kësaj strategjie.",
+    "referenceUnavailable": "{{value}} (nuk disponohet)"
   },
   "editScopeModal": {
     "title": "Modifiko fushëveprimin e strategjisë",

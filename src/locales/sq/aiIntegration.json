@@ -1,13 +1,13 @@
 {
   "page": {
     "title": "Integrimi AI",
-    "subtitle": "Menaxhoni delegatët AI që lidhen me Snapper përmes MCP.",
+    "subtitle": "Menaxhoni delegatët dhe studiuesit e IA-së që lidhen me Snapper përmes MCP.",
     "loading": "Duke ngarkuar integrimin AI…",
     "createDelegate": "Krijo delegat"
   },
   "disabled": {
     "title": "Integrimi AI është çaktivizuar",
-    "message": "Aktivizoni flamurin e veçorisë te Cilësime → Feature Flags për të menaxhuar delegatët AI."
+    "message": "Aktivizoni integrimin e IA-së te cilësimet për të menaxhuar delegatët dhe studiuesit e IA-së."
   },
   "list": {
     "loadingDelegates": "Duke ngarkuar delegatët…",
@@ -37,7 +37,10 @@
       "expired": "Ka skaduar",
       "soon": "Skadon së shpejti",
       "rotateHint": "Për ta zëvendësuar tokenin, krijoni një delegat të ri, kaloni klientin MCP te tokeni i tij dhe pastaj revokoni këtë delegat."
-    }
+    },
+    "title": "Delegatë të IA-së",
+    "activeLimit": "Aktivë: {{count}} / {{limit}}",
+    "loadError": "Delegatët nuk u ngarkuan."
   },
   "wizard": {
     "title": "Krijo delegat AI",
@@ -186,5 +189,25 @@
         "message": "Kërkesa për autorizim nuk mund të ngarkohej. Provoni përsëri më vonë."
       }
     }
+  },
+  "researchers": {
+    "title": "Studiues të IA-së",
+    "create": "Krijo studiues",
+    "createTitle": "Krijo studiues të IA-së",
+    "createError": "Studiuesi nuk u krijua.",
+    "loading": "Po ngarkohen studiuesit…",
+    "loadError": "Studiuesit nuk u ngarkuan.",
+    "emptyTitle": "Nuk ka ende studiues të IA-së",
+    "emptyMessage": "Studiuesit përdorin MCP për të lexuar të dhëna dhe për të dërguar analiza.",
+    "loadingDetail": "Po ngarkohet studiuesi…",
+    "notFound": "Studiuesi nuk u gjet ose nuk është i disponueshëm.",
+    "viewAriaLabel": "Shiko studiuesin {{label}}",
+    "revokeTitle": "T’i revokohet qasja studiuesit «{{label}}»?",
+    "revokeMessage": "Shenjat e qasjes do të revokohen dhe sesionet do të mbyllen. Veprimi nuk mund të zhbëhet.",
+    "revokedToast": "Qasja e studiuesit u revokua",
+    "revokeError": "Qasja e studiuesit nuk u revokua.",
+    "snippetHelp": "Përdoreni këtë shenjë qasjeje në konfigurimin e klientit MCP të studiuesit.",
+    "noTokenHint": "Nuk ka asnjë shenjë qasjeje të regjistruar që nuk është revokuar.",
+    "rotateHint": "Për të zëvendësuar shenjën, krijoni një studiues të ri, konfiguroni shenjën e tij në klientin MCP dhe revokoni qasjen e këtij studiuesi."
   }
 }

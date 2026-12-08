@@ -1,13 +1,13 @@
 {
   "page": {
     "title": "Integração de IA",
-    "subtitle": "Gerencie delegados de IA que se conectam ao Snapper via MCP.",
+    "subtitle": "Gerencie os delegados e pesquisadores de IA que se conectam ao Snapper via MCP.",
     "loading": "Carregando integração de IA…",
     "createDelegate": "Criar delegado"
   },
   "disabled": {
     "title": "Integração de IA desativada",
-    "message": "Ative a feature flag em Configurações → Feature Flags para gerenciar delegados de IA."
+    "message": "Ative a integração de IA nas configurações para gerenciar delegados e pesquisadores de IA."
   },
   "list": {
     "loadingDelegates": "Carregando delegados…",
@@ -37,7 +37,10 @@
       "expired": "Expirado",
       "soon": "Expira em breve",
       "rotateHint": "Para substituir o token, crie um novo delegado, mude seu cliente MCP para o token dele e depois revogue este delegado."
-    }
+    },
+    "title": "Delegados de IA",
+    "activeLimit": "{{count}} / {{limit}} ativos",
+    "loadError": "Não foi possível carregar os delegados."
   },
   "wizard": {
     "title": "Criar delegado de IA",
@@ -186,5 +189,25 @@
         "message": "Não foi possível carregar a solicitação de autorização. Tente novamente mais tarde."
       }
     }
+  },
+  "researchers": {
+    "title": "Pesquisadores de IA",
+    "create": "Criar pesquisador",
+    "createTitle": "Criar pesquisador de IA",
+    "createError": "Não foi possível criar o pesquisador.",
+    "loading": "Carregando pesquisadores…",
+    "loadError": "Não foi possível carregar os pesquisadores.",
+    "emptyTitle": "Ainda não há pesquisadores de IA",
+    "emptyMessage": "Pesquisadores usam MCP para ler dados e enviar análises.",
+    "loadingDetail": "Carregando pesquisador…",
+    "notFound": "Pesquisador não encontrado ou indisponível.",
+    "viewAriaLabel": "Ver pesquisador {{label}}",
+    "revokeTitle": "Revogar o pesquisador “{{label}}”?",
+    "revokeMessage": "Os tokens serão revogados e as sessões encerradas. Esta ação é irreversível.",
+    "revokedToast": "Pesquisador revogado",
+    "revokeError": "Não foi possível revogar o pesquisador.",
+    "snippetHelp": "Use este token de acesso na configuração do cliente MCP do pesquisador.",
+    "noTokenHint": "Nenhum token de acesso não revogado está registrado.",
+    "rotateHint": "Para substituir o token, crie outro pesquisador, configure o cliente MCP com o token dele e revogue este pesquisador."
   }
 }

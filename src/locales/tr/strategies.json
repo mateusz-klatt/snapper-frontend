@@ -133,12 +133,15 @@
     "walletLabel": "Cüzdan",
     "walletPlaceholder": "Bir cüzdan seçin",
     "paperAnnotation": " (demo)",
-    "refUserLabel": "Strateji sahibi (kullanıcı)",
+    "refUserLabel": "Kullanıcı",
     "refOperatorLabel": "Operatör referansı",
     "refWalletLabel": "Cüzdan referansı",
     "referencePlaceholder": "Seç",
-    "scopeHelp": "Sahip kullanıcı adına göre çözümlenir ve strateji başlatıldığında kapsamı seçili operatöre göre denetlenir.",
-    "noOperatorsWarning": "Henüz operatör yok. Kapsamlı bir strateji başlatmadan önce bir operatör ve kapsam izni oluşturun."
+    "scopeHelp": "Strateji başlatıldığında kullanıcı adları, seçilen operatörün kapsamında çözümlenir.",
+    "noOperatorsWarning": "Henüz operatör yok. Kapsamlı bir strateji başlatmadan önce bir operatör ve kapsam izni oluşturun.",
+    "refAiReviewerLabel": "Yapay zekâ inceleyicisi (kullanıcı)",
+    "refAiReviewerHelp": "Bu stratejinin inceleme isteklerini karşılayacak etkin bir yapay zekâ delegesi veya inceleyicisi seçin.",
+    "referenceUnavailable": "{{value}} (kullanılamıyor)"
   },
   "editScopeModal": {
     "title": "Strateji kapsamını düzenle",

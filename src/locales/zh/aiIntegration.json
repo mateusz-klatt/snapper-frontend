@@ -1,13 +1,13 @@
 {
   "page": {
     "title": "AI 集成",
-    "subtitle": "管理通过 MCP 连接到 Snapper 的 AI 委托身份。",
+    "subtitle": "管理通过 MCP 连接到 Snapper 的 AI 委托和 AI 研究员。",
     "loading": "正在加载 AI 集成…",
     "createDelegate": "创建委托"
   },
   "disabled": {
     "title": "AI 集成已禁用",
-    "message": "在 设置 → 功能开关 中启用此功能后，才能管理 AI 委托身份。"
+    "message": "在设置中启用 AI 集成功能，以管理 AI 委托和研究员。"
   },
   "list": {
     "loadingDelegates": "正在加载委托…",
@@ -37,7 +37,10 @@
       "expired": "已过期",
       "soon": "即将过期",
       "rotateHint": "要更换令牌，请创建新的委托，将 MCP 客户端切换到其令牌，然后撤销此委托。"
-    }
+    },
+    "title": "AI 委托",
+    "activeLimit": "活跃：{{count}} / {{limit}}",
+    "loadError": "无法加载委托。"
   },
   "wizard": {
     "title": "创建 AI 委托",
@@ -186,5 +189,25 @@
         "message": "无法加载授权请求。请稍后重试。"
       }
     }
+  },
+  "researchers": {
+    "title": "AI 研究员",
+    "create": "创建研究员",
+    "createTitle": "创建 AI 研究员",
+    "createError": "无法创建研究员。",
+    "loading": "正在加载研究员列表…",
+    "loadError": "无法加载研究员列表。",
+    "emptyTitle": "暂无 AI 研究员",
+    "emptyMessage": "研究员通过 MCP 读取数据并提交分析。",
+    "loadingDetail": "正在加载研究员…",
+    "notFound": "未找到研究员，或研究员不可用。",
+    "viewAriaLabel": "查看研究员 {{label}}",
+    "revokeTitle": "要撤销研究员“{{label}}”的访问权限吗？",
+    "revokeMessage": "研究员的令牌将被撤销，会话将被关闭。此操作无法撤销。",
+    "revokedToast": "研究员的访问权限已撤销",
+    "revokeError": "无法撤销研究员的访问权限。",
+    "snippetHelp": "在研究员的 MCP 客户端配置中使用此访问令牌。",
+    "noTokenHint": "没有记录尚未撤销的访问令牌。",
+    "rotateHint": "如需更换令牌，请创建新研究员，在 MCP 客户端配置其令牌，然后撤销当前研究员的访问权限。"
   }
 }

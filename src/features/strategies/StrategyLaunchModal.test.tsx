@@ -43,7 +43,7 @@ const mockSchemaPayload = (payload: Record<string, unknown>): void => {
 const mockCatalogues = (options?: {
   operators?: { public_id: string; label: string }[]
   wallets?: { public_id: string; label: string; is_paper?: boolean }[]
-  users?: { public_id: string; username: string }[]
+  users?: { public_id: string; username: string; is_active?: boolean; role?: string }[]
 }): void => {
   vi.mocked(useOperators).mockReturnValue({
     data: options?.operators ? { payload: options.operators } : undefined,
@@ -740,7 +740,7 @@ describe('StrategyLaunchModal', () => {
     mockCatalogues({
       operators: [{ public_id: 'op-1', label: 'desk' }],
       wallets: [{ public_id: 'w-1', label: 'paper', is_paper: true }],
-      users: [{ public_id: 'u-1', username: 'alice' }],
+      users: [{ public_id: 'u-1', username: 'alice', is_active: true, role: 'ai_delegate' }],
     })
     renderWithProviders(
       <StrategyLaunchModal
@@ -754,7 +754,7 @@ describe('StrategyLaunchModal', () => {
       expect(screen.getByText('Scope')).toBeTruthy()
       expect(screen.getByLabelText('Operator')).toBeTruthy()
       expect(screen.getByLabelText('Wallet')).toBeTruthy()
-      expect(screen.getByLabelText('Strategy owner (user)')).toBeTruthy()
+      expect(screen.getByLabelText('AI reviewer (user)')).toBeTruthy()
     })
   })
 
@@ -764,7 +764,9 @@ describe('StrategyLaunchModal', () => {
       default_mode: 'thread',
       reference_identity_params: { ai_review_user_public_id: 'user' },
     })
-    mockCatalogues({ users: [{ public_id: 'u-1', username: 'alice' }] })
+    mockCatalogues({
+      users: [{ public_id: 'u-1', username: 'alice', is_active: true, role: 'ai_delegate' }],
+    })
     renderWithProviders(
       <StrategyLaunchModal
         open={true}
@@ -788,7 +790,7 @@ describe('StrategyLaunchModal', () => {
     mockCatalogues({
       operators: [{ public_id: 'op-1', label: 'desk' }],
       wallets: [{ public_id: 'w-1', label: 'paper', is_paper: true }],
-      users: [{ public_id: 'u-1', username: 'alice' }],
+      users: [{ public_id: 'u-1', username: 'alice', is_active: true, role: 'ai_delegate' }],
     })
     renderWithProviders(
       <StrategyLaunchModal
@@ -819,7 +821,7 @@ describe('StrategyLaunchModal', () => {
         { public_id: 'w-1', label: 'paper', is_paper: true },
         { public_id: 'w-2', label: 'live', is_paper: false },
       ],
-      users: [{ public_id: 'u-1', username: 'alice' }],
+      users: [{ public_id: 'u-1', username: 'alice', is_active: true, role: 'ai_delegate' }],
     })
     renderWithProviders(
       <StrategyLaunchModal
@@ -831,7 +833,7 @@ describe('StrategyLaunchModal', () => {
     )
     await user.selectOptions(await screen.findByLabelText('Operator'), 'op-1')
     await user.selectOptions(screen.getByLabelText('Wallet'), 'w-1')
-    await user.selectOptions(screen.getByLabelText('Strategy owner (user)'), 'label:alice')
+    await user.selectOptions(screen.getByLabelText('AI reviewer (user)'), 'label:alice')
     await user.type(screen.getByPlaceholderText(/Describe purpose or parameters/i), 'scoped note')
     await user.click(screen.getByText('Register strategy'))
     await waitFor(() => {
@@ -910,7 +912,7 @@ describe('StrategyLaunchModal', () => {
     mockCatalogues({
       operators: [{ public_id: 'op-1', label: 'desk' }],
       wallets: [{ public_id: 'w-1', label: 'paper', is_paper: true }],
-      users: [{ public_id: 'u-1', username: 'alice' }],
+      users: [{ public_id: 'u-1', username: 'alice', is_active: true, role: 'ai_delegate' }],
     })
     renderWithProviders(
       <StrategyLaunchModal
@@ -922,7 +924,7 @@ describe('StrategyLaunchModal', () => {
     )
     await user.selectOptions(await screen.findByLabelText('Operator'), 'op-1')
     await user.selectOptions(screen.getByLabelText('Wallet'), 'w-1')
-    await user.selectOptions(screen.getByLabelText('Strategy owner (user)'), 'label:alice')
+    await user.selectOptions(screen.getByLabelText('AI reviewer (user)'), 'label:alice')
     await user.click(screen.getByText('Register strategy'))
     await waitFor(() => {
       expect(mockOnSubmit).toHaveBeenCalledWith(

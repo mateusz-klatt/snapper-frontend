@@ -3,22 +3,56 @@ import { toast } from 'react-hot-toast'
 import { useTranslation } from 'react-i18next'
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog'
 import { useDeactivateAiDelegate } from '../../hooks/queries/ai-delegates'
-import type { DelegateRead } from '../../types/api'
+import { useDeactivateAiResearcher } from '../../hooks/queries/ai-researchers'
+import type { DelegateRead, ResearcherRead } from '../../types/api'
 import { useAuth } from '../../stores/auth'
 import { useIsReadOnly } from '../../hooks/useIsReadOnly'
 import { Permission } from '../../types/permissions.generated'
 
-export function RevokeConfirmDialog({
-  delegate,
-  open,
-  onClose,
-}: Readonly<{
-  delegate: DelegateRead
+interface RevokeDialogProps {
   open: boolean
   onClose: () => void
-}>): React.ReactElement {
-  const { t } = useTranslation('aiIntegration')
+}
+
+export function RevokeConfirmDialog({
+  delegate,
+  ...props
+}: Readonly<RevokeDialogProps & { delegate: DelegateRead }>): React.ReactElement {
   const deactivate = useDeactivateAiDelegate()
+
+  return <PrincipalRevokeDialog principal={delegate} revoke={deactivate.mutateAsync} {...props} />
+}
+
+export function ResearcherRevokeConfirmDialog({
+  researcher,
+  ...props
+}: Readonly<RevokeDialogProps & { researcher: ResearcherRead }>): React.ReactElement {
+  const deactivate = useDeactivateAiResearcher()
+
+  return (
+    <PrincipalRevokeDialog
+      principal={researcher}
+      revoke={deactivate.mutateAsync}
+      researchOnly
+      {...props}
+    />
+  )
+}
+
+function PrincipalRevokeDialog({
+  principal,
+  revoke,
+  researchOnly = false,
+  open,
+  onClose,
+}: Readonly<
+  RevokeDialogProps & {
+    principal: Pick<DelegateRead, 'public_id' | 'label'>
+    revoke: (publicId: string) => Promise<unknown>
+    researchOnly?: boolean
+  }
+>): React.ReactElement {
+  const { t } = useTranslation('aiIntegration')
   const { hasPermission } = useAuth()
   const readOnly = useIsReadOnly()
   const hasManagePermission = hasPermission(Permission.MANAGE_AI_INTEGRATION)
@@ -36,14 +70,19 @@ export function RevokeConfirmDialog({
     if (!hasPermission(Permission.MANAGE_AI_INTEGRATION) || readOnly) return
 
     try {
-      await deactivate.mutateAsync(delegate.public_id)
+      await revoke(principal.public_id)
 
       if (!mountedRef.current) return
-      toast.success(t('revokeDialog.toast.delegateRevoked'))
+      toast.success(
+        t(researchOnly ? 'researchers.revokedToast' : 'revokeDialog.toast.delegateRevoked')
+      )
       onClose()
     } catch (err) {
       if (!mountedRef.current) return
-      const msg = err instanceof Error ? err.message : t('revokeDialog.toast.failedToRevoke')
+      const msg =
+        err instanceof Error
+          ? err.message
+          : t(researchOnly ? 'researchers.revokeError' : 'revokeDialog.toast.failedToRevoke')
 
       toast.error(msg)
     }
@@ -52,8 +91,10 @@ export function RevokeConfirmDialog({
   return (
     <ConfirmDialog
       open={open && hasManagePermission}
-      title={t('revokeDialog.title', { label: delegate.label })}
-      message={t('revokeDialog.message')}
+      title={t(researchOnly ? 'researchers.revokeTitle' : 'revokeDialog.title', {
+        label: principal.label,
+      })}
+      message={t(researchOnly ? 'researchers.revokeMessage' : 'revokeDialog.message')}
       confirmText={t('revokeDialog.confirm')}
       cancelText={t('revokeDialog.cancel')}
       variant='danger'

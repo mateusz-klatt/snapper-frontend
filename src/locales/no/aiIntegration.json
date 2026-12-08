@@ -1,13 +1,13 @@
 {
   "page": {
     "title": "AI-integrasjon",
-    "subtitle": "Administrer AI-delegater som kobler til Snapper via MCP.",
+    "subtitle": "Administrer AI-delegater og AI-forskere som kobler til Snapper via MCP.",
     "loading": "Laster AI-integrasjon…",
     "createDelegate": "Opprett delegat"
   },
   "disabled": {
     "title": "AI-integrasjon er deaktivert",
-    "message": "Aktiver feature flag i Innstillinger → Feature Flags for å administrere AI-delegater."
+    "message": "Aktiver AI-integrasjonen i innstillingene for å administrere AI-delegater og AI-forskere."
   },
   "list": {
     "loadingDelegates": "Laster delegater…",
@@ -37,7 +37,10 @@
       "expired": "Utløpt",
       "soon": "Utløper snart",
       "rotateHint": "For å bytte token: opprett en ny delegat, flytt MCP-klienten til dens token, og tilbakekall deretter denne delegaten."
-    }
+    },
+    "title": "AI-delegater",
+    "activeLimit": "{{count}} / {{limit}} aktive",
+    "loadError": "Kunne ikke laste inn delegatene."
   },
   "wizard": {
     "title": "Opprett AI-delegat",
@@ -186,5 +189,25 @@
         "message": "Autorisasjonsforespørselen kunne ikke lastes. Prøv igjen senere."
       }
     }
+  },
+  "researchers": {
+    "title": "AI-forskere",
+    "create": "Opprett forsker",
+    "createTitle": "Opprett AI-forsker",
+    "createError": "Kunne ikke opprette forskeren.",
+    "loading": "Laster inn forskere…",
+    "loadError": "Kunne ikke laste inn forskerne.",
+    "emptyTitle": "Ingen AI-forskere ennå",
+    "emptyMessage": "Forskere bruker MCP til å lese data og sende inn analyser.",
+    "loadingDetail": "Laster inn forsker…",
+    "notFound": "Forskeren ble ikke funnet eller er utilgjengelig.",
+    "viewAriaLabel": "Vis forskeren {{label}}",
+    "revokeTitle": "Tilbakekalle forskeren «{{label}}»?",
+    "revokeMessage": "Forskerens tokener tilbakekalles og øktene lukkes. Dette kan ikke angres.",
+    "revokedToast": "Forskeren er tilbakekalt",
+    "revokeError": "Kunne ikke tilbakekalle forskeren.",
+    "snippetHelp": "Bruk dette tilgangstokenet i forskerens MCP-klientkonfigurasjon.",
+    "noTokenHint": "Det er ikke registrert noe tilgangstoken som ikke er tilbakekalt.",
+    "rotateHint": "Opprett en ny forsker for å bytte token, sett opp MCP-klienten med det nye tokenet og tilbakekall denne forskeren."
   }
 }

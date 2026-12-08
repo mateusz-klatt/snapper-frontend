@@ -133,12 +133,15 @@
     "walletLabel": "Dompet",
     "walletPlaceholder": "Pilih dompet",
     "paperAnnotation": " (simulasi)",
-    "refUserLabel": "Pemilik strategi (pengguna)",
+    "refUserLabel": "Pengguna",
     "refOperatorLabel": "Rujukan operator",
     "refWalletLabel": "Rujukan dompet",
     "referencePlaceholder": "Pilih",
-    "scopeHelp": "Pemilik diselesaikan melalui nama pengguna dan skopnya disemak terhadap operator yang dipilih apabila strategi dilancarkan.",
-    "noOperatorsWarning": "Belum ada operator. Cipta operator dan geran skop sebelum melancarkan strategi berskop."
+    "scopeHelp": "Apabila strategi dimulakan, nama pengguna dicari dalam skop pengendali yang dipilih.",
+    "noOperatorsWarning": "Belum ada operator. Cipta operator dan geran skop sebelum melancarkan strategi berskop.",
+    "refAiReviewerLabel": "Penyemak AI (pengguna)",
+    "refAiReviewerHelp": "Pilih pewakil atau penyemak AI yang aktif untuk mengendalikan permintaan semakan strategi ini.",
+    "referenceUnavailable": "{{value}} (tidak tersedia)"
   },
   "editScopeModal": {
     "title": "Edit skop strategi",

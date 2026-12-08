@@ -1,13 +1,13 @@
 {
   "page": {
     "title": "AI samþætting",
-    "subtitle": "Stýra AI delegates sem tengjast Snapper í gegnum MCP.",
+    "subtitle": "Stjórnaðu gervigreindarfulltrúum og -rannsakendum sem tengjast Snapper með MCP.",
     "loading": "Hleð AI samþættingu…",
     "createDelegate": "Búa til delegate"
   },
   "disabled": {
     "title": "AI samþætting er óvirk",
-    "message": "Virkjaðu feature flag í Stillingar → Feature Flags til að stýra AI delegates."
+    "message": "Virkjaðu gervigreindarsamþættingu í stillingum til að stjórna gervigreindarfulltrúum og -rannsakendum."
   },
   "list": {
     "loadingDelegates": "Hleð delegates…",
@@ -37,7 +37,10 @@
       "expired": "Útrunnið",
       "soon": "Rennur brátt út",
       "rotateHint": "Til að skipta um token skaltu búa til nýjan delegate, færa MCP-biðlarann á token hans og afturkalla svo þennan delegate."
-    }
+    },
+    "title": "Gervigreindarfulltrúar",
+    "activeLimit": "Virkir: {{count}} / {{limit}}",
+    "loadError": "Ekki tókst að hlaða fulltrúum."
   },
   "wizard": {
     "title": "Búa til AI delegate",
@@ -186,5 +189,25 @@
         "message": "Ekki tókst að hlaða heimildarbeiðninni. Reyndu aftur síðar."
       }
     }
+  },
+  "researchers": {
+    "title": "Gervigreindarrannsakendur",
+    "create": "Stofna rannsakanda",
+    "createTitle": "Stofna gervigreindarrannsakanda",
+    "createError": "Ekki tókst að stofna rannsakanda.",
+    "loading": "Hleð rannsakendum…",
+    "loadError": "Ekki tókst að hlaða rannsakendum.",
+    "emptyTitle": "Engir gervigreindarrannsakendur enn",
+    "emptyMessage": "Rannsakendur nota MCP til að lesa gögn og skila greiningum.",
+    "loadingDetail": "Hleð rannsakanda…",
+    "notFound": "Rannsakandi fannst ekki eða er ekki tiltækur.",
+    "viewAriaLabel": "Skoða rannsakanda {{label}}",
+    "revokeTitle": "Afturkalla aðgang rannsakandans „{{label}}“?",
+    "revokeMessage": "Aðgangslyklar verða afturkallaðir og lotum lokað. Ekki er hægt að afturkalla aðgerðina.",
+    "revokedToast": "Aðgangur rannsakanda afturkallaður",
+    "revokeError": "Ekki tókst að afturkalla aðgang rannsakanda.",
+    "snippetHelp": "Notaðu þennan aðgangslykil í stillingum MCP-biðlara rannsakandans.",
+    "noTokenHint": "Enginn aðgangslykill er skráður sem ekki hefur verið afturkallaður.",
+    "rotateHint": "Til að skipta um lykil skaltu stofna nýjan rannsakanda, stilla lykil hans í MCP-biðlaranum og afturkalla aðgang þessa rannsakanda."
   }
 }

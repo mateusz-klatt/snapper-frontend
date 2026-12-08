@@ -1,13 +1,13 @@
 {
   "page": {
     "title": "AI integracija",
-    "subtitle": "Valdykite AI delegatus, kurie jungiasi prie Snapper per MCP.",
+    "subtitle": "Valdykite DI delegatus ir tyrėjus, kurie prie „Snapper“ jungiasi per MCP.",
     "loading": "Įkeliama AI integracija…",
     "createDelegate": "Sukurti delegatą"
   },
   "disabled": {
     "title": "AI integracija išjungta",
-    "message": "Įjunkite funkcijos vėliavą skiltyje Nustatymai → Funkcijų vėliavos, kad galėtumėte valdyti AI delegatus."
+    "message": "Norėdami valdyti DI delegatus ir tyrėjus, nustatymuose įjunkite DI integraciją."
   },
   "list": {
     "loadingDelegates": "Įkeliami delegatai…",
@@ -37,7 +37,10 @@
       "expired": "Pasibaigęs",
       "soon": "Netrukus baigsis",
       "rotateHint": "Norėdami pakeisti prieigos raktą, sukurkite naują delegatą, perjunkite MCP klientą į jo prieigos raktą ir tada atšaukite šį delegatą."
-    }
+    },
+    "title": "DI delegatai",
+    "activeLimit": "Aktyvūs: {{count}} / {{limit}}",
+    "loadError": "Nepavyko įkelti delegatų."
   },
   "wizard": {
     "title": "Sukurti AI delegatą",
@@ -186,5 +189,25 @@
         "message": "Nepavyko įkelti leidimo užklausos. Bandykite dar kartą vėliau."
       }
     }
+  },
+  "researchers": {
+    "title": "DI tyrėjai",
+    "create": "Sukurti tyrėją",
+    "createTitle": "Sukurti DI tyrėją",
+    "createError": "Nepavyko sukurti tyrėjo.",
+    "loading": "Įkeliami tyrėjai…",
+    "loadError": "Nepavyko įkelti tyrėjų.",
+    "emptyTitle": "DI tyrėjų dar nėra",
+    "emptyMessage": "Tyrėjai per MCP skaito duomenis ir teikia analizes.",
+    "loadingDetail": "Įkeliamas tyrėjas…",
+    "notFound": "Tyrėjas nerastas arba nepasiekiamas.",
+    "viewAriaLabel": "Peržiūrėti tyrėją {{label}}",
+    "revokeTitle": "Atšaukti tyrėjo „{{label}}“ prieigą?",
+    "revokeMessage": "Prieigos raktai bus atšaukti, o sesijos uždarytos. Veiksmo negalima atšaukti.",
+    "revokedToast": "Tyrėjo prieiga atšaukta",
+    "revokeError": "Nepavyko atšaukti tyrėjo prieigos.",
+    "snippetHelp": "Naudokite šį prieigos raktą tyrėjo MCP kliento konfigūracijoje.",
+    "noTokenHint": "Neužregistruota neatšauktų prieigos raktų.",
+    "rotateHint": "Norėdami pakeisti raktą, sukurkite naują tyrėją, sukonfigūruokite jo raktą MCP kliente ir atšaukite šio tyrėjo prieigą."
   }
 }

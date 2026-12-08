@@ -133,12 +133,15 @@
     "walletLabel": "钱包",
     "walletPlaceholder": "选择钱包",
     "paperAnnotation": " (模拟)",
-    "refUserLabel": "策略所有者（用户）",
+    "refUserLabel": "用户",
     "refOperatorLabel": "操作员引用",
     "refWalletLabel": "钱包引用",
     "referencePlaceholder": "选择",
-    "scopeHelp": "所有者会按用户名解析，并在策略启动时根据所选操作员检查范围。",
-    "noOperatorsWarning": "尚无操作员。启动有范围的策略之前，请创建一个操作员和一个范围授权。"
+    "scopeHelp": "启动策略时，将在所选操作员的范围内查找用户名。",
+    "noOperatorsWarning": "尚无操作员。启动有范围的策略之前，请创建一个操作员和一个范围授权。",
+    "refAiReviewerLabel": "AI 审核员（用户）",
+    "refAiReviewerHelp": "选择一个活跃的 AI 委托或 AI 审核员，处理此策略的审核请求。",
+    "referenceUnavailable": "{{value}}（不可用）"
   },
   "editScopeModal": {
     "title": "编辑策略范围",

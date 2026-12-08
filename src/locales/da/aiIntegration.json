@@ -1,13 +1,13 @@
 {
   "page": {
     "title": "AI-integration",
-    "subtitle": "Administrer AI-delegater, der forbinder til Snapper via MCP.",
+    "subtitle": "Administrer AI-delegerede og AI-forskere, der forbinder til Snapper via MCP.",
     "loading": "Indlæser AI-integration…",
     "createDelegate": "Opret delegat"
   },
   "disabled": {
     "title": "AI-integration er deaktiveret",
-    "message": "Aktivér feature flaget under Indstillinger → Feature Flags for at administrere AI-delegater."
+    "message": "Aktivér AI-integrationen i indstillingerne for at administrere AI-delegerede og AI-forskere."
   },
   "list": {
     "loadingDelegates": "Indlæser delegater…",
@@ -37,7 +37,10 @@
       "expired": "Udløbet",
       "soon": "Udløber snart",
       "rotateHint": "For at udskifte tokenet skal du oprette en ny delegat, skifte din MCP-klient til dens token og derefter tilbagekalde denne delegat."
-    }
+    },
+    "title": "AI-delegerede",
+    "activeLimit": "{{count}} / {{limit}} aktive",
+    "loadError": "De delegerede kunne ikke indlæses."
   },
   "wizard": {
     "title": "Opret AI-delegat",
@@ -186,5 +189,25 @@
         "message": "Anmodningen om godkendelse kunne ikke indlæses. Prøv igen senere."
       }
     }
+  },
+  "researchers": {
+    "title": "AI-forskere",
+    "create": "Opret forsker",
+    "createTitle": "Opret AI-forsker",
+    "createError": "Forskeren kunne ikke oprettes.",
+    "loading": "Indlæser forskere…",
+    "loadError": "Forskerne kunne ikke indlæses.",
+    "emptyTitle": "Ingen AI-forskere endnu",
+    "emptyMessage": "Forskere bruger MCP til at læse data og indsende analyser.",
+    "loadingDetail": "Indlæser forsker…",
+    "notFound": "Forskeren blev ikke fundet eller er ikke tilgængelig.",
+    "viewAriaLabel": "Vis forskeren {{label}}",
+    "revokeTitle": "Tilbagekald forskeren ”{{label}}”?",
+    "revokeMessage": "Forskerens tokens tilbagekaldes, og sessionerne lukkes. Handlingen kan ikke fortrydes.",
+    "revokedToast": "Forskeren er tilbagekaldt",
+    "revokeError": "Forskeren kunne ikke tilbagekaldes.",
+    "snippetHelp": "Brug dette adgangstoken i forskerens MCP-klientkonfiguration.",
+    "noTokenHint": "Der er ikke registreret et adgangstoken, som ikke er tilbagekaldt.",
+    "rotateHint": "Opret en ny forsker for at skifte token, konfigurér MCP-klienten med den nye token, og tilbagekald denne forsker."
   }
 }

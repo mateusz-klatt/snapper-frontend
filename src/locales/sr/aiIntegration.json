@@ -1,13 +1,13 @@
 {
   "page": {
     "title": "AI integracija",
-    "subtitle": "Upravljanje AI delegatima koji se povezuju sa Snapperom preko MCP-a.",
+    "subtitle": "Управљајте AI делегатима и истраживачима који се повезују са Snapper-ом преко MCP-а.",
     "loading": "Učitavanje AI integracije…",
     "createDelegate": "Kreiraj delegata"
   },
   "disabled": {
     "title": "AI integracija je onemogućena",
-    "message": "Omogućite feature flag u Podešavanja → Feature Flags za upravljanje AI delegatima."
+    "message": "Укључите AI интеграцију у подешавањима да бисте управљали AI делегатима и истраживачима."
   },
   "list": {
     "loadingDelegates": "Učitavanje delegata…",
@@ -37,7 +37,10 @@
       "expired": "Istekao",
       "soon": "Uskoro ističe",
       "rotateHint": "Da biste zamenili token, kreirajte novog delegata, prebacite MCP klijent na njegov token, a zatim opozovite ovog delegata."
-    }
+    },
+    "title": "AI делегати",
+    "activeLimit": "Активни: {{count}} / {{limit}}",
+    "loadError": "Учитавање делегата није успело."
   },
   "wizard": {
     "title": "Kreiraj AI delegata",
@@ -186,5 +189,25 @@
         "message": "Zahtev za autorizaciju nije bilo moguće učitati. Pokušajte ponovo kasnije."
       }
     }
+  },
+  "researchers": {
+    "title": "AI истраживачи",
+    "create": "Направи истраживача",
+    "createTitle": "Направи AI истраживача",
+    "createError": "Прављење истраживача није успело.",
+    "loading": "Учитавање истраживача…",
+    "loadError": "Учитавање истраживача није успело.",
+    "emptyTitle": "Још нема AI истраживача",
+    "emptyMessage": "Истраживачи преко MCP-а читају податке и шаљу анализе.",
+    "loadingDetail": "Учитавање истраживача…",
+    "notFound": "Истраживач није пронађен или није доступан.",
+    "viewAriaLabel": "Прикажи истраживача {{label}}",
+    "revokeTitle": "Опозвати истраживача „{{label}}”?",
+    "revokeMessage": "Токени ће бити опозвани, а сесије затворене. Радња се не може поништити.",
+    "revokedToast": "Истраживач је опозван",
+    "revokeError": "Опозив истраживача није успео.",
+    "snippetHelp": "Употребите овај приступни токен у конфигурацији MCP клијента истраживача.",
+    "noTokenHint": "Није забележен ниједан неопозван приступни токен.",
+    "rotateHint": "За замену токена направите новог истраживача, подесите његов токен у MCP клијенту и опозовите овог истраживача."
   }
 }

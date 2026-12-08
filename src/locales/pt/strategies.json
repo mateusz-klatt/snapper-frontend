@@ -133,12 +133,15 @@
     "walletLabel": "Carteira",
     "walletPlaceholder": "Selecione uma carteira",
     "paperAnnotation": " (simulação)",
-    "refUserLabel": "Proprietário da estratégia (usuário)",
+    "refUserLabel": "Usuário",
     "refOperatorLabel": "Referência do operador",
     "refWalletLabel": "Referência da carteira",
     "referencePlaceholder": "Selecionar",
-    "scopeHelp": "O proprietário é resolvido pelo nome de usuário e tem o escopo verificado em relação ao operador selecionado quando a estratégia é iniciada.",
-    "noOperatorsWarning": "Ainda não existem operadores. Crie um operador e uma concessão de escopo antes de iniciar uma estratégia com escopo."
+    "scopeHelp": "Ao iniciar a estratégia, os nomes de usuário são resolvidos no escopo do operador selecionado.",
+    "noOperatorsWarning": "Ainda não existem operadores. Crie um operador e uma concessão de escopo antes de iniciar uma estratégia com escopo.",
+    "refAiReviewerLabel": "Revisor de IA (usuário)",
+    "refAiReviewerHelp": "Selecione um delegado ou revisor de IA ativo para atender às solicitações de revisão desta estratégia.",
+    "referenceUnavailable": "{{value}} (indisponível)"
   },
   "editScopeModal": {
     "title": "Editar o escopo da estratégia",

@@ -133,12 +133,15 @@
     "walletLabel": "Lommebok",
     "walletPlaceholder": "Velg en lommebok",
     "paperAnnotation": " (demo)",
-    "refUserLabel": "Strategieier (bruker)",
+    "refUserLabel": "Bruker",
     "refOperatorLabel": "Operatørreferanse",
     "refWalletLabel": "Lommebokreferanse",
     "referencePlaceholder": "Velg",
-    "scopeHelp": "Eieren bestemmes ut fra brukernavn, og omfanget kontrolleres mot valgt operatør når strategien startes.",
-    "noOperatorsWarning": "Det finnes ingen operatører ennå. Opprett en operatør og en omfangstildeling før du starter en strategi med omfang."
+    "scopeHelp": "Når strategien starter, slås brukernavn opp innenfor den valgte operatørens område.",
+    "noOperatorsWarning": "Det finnes ingen operatører ennå. Opprett en operatør og en omfangstildeling før du starter en strategi med omfang.",
+    "refAiReviewerLabel": "AI-vurderer (bruker)",
+    "refAiReviewerHelp": "Velg en aktiv AI-delegat eller AI-vurderer til å håndtere strategiens forespørsler om vurdering.",
+    "referenceUnavailable": "{{value}} (utilgjengelig)"
   },
   "editScopeModal": {
     "title": "Rediger strategiens omfang",

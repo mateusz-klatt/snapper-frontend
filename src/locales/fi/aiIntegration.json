@@ -1,13 +1,13 @@
 {
   "page": {
     "title": "AI-integraatio",
-    "subtitle": "Hallitse AI-delegaatteja, jotka yhdistyvät Snapperiin MCP:n kautta.",
+    "subtitle": "Hallinnoi Snapperiin MCP:n kautta yhdistäviä tekoälydelegaatteja ja -tutkijoita.",
     "loading": "Ladataan AI-integraatiota…",
     "createDelegate": "Luo delegaatti"
   },
   "disabled": {
     "title": "AI-integraatio on poistettu käytöstä",
-    "message": "Ota ominaisuuslippu käyttöön kohdassa Asetukset → Ominaisuusliput, jotta voit hallita AI-delegaatteja."
+    "message": "Ota tekoälyintegraatio käyttöön asetuksissa, jotta voit hallinnoida tekoälydelegaatteja ja -tutkijoita."
   },
   "list": {
     "loadingDelegates": "Ladataan delegaatteja…",
@@ -37,7 +37,10 @@
       "expired": "Vanhentunut",
       "soon": "Vanhenee pian",
       "rotateHint": "Vaihda token luomalla uusi delegaatti, siirtämällä MCP-asiakas sen tokeniin ja perumalla sitten tämä delegaatti."
-    }
+    },
+    "title": "Tekoälydelegaatit",
+    "activeLimit": "{{count}} / {{limit}} aktiivisena",
+    "loadError": "Delegaatteja ei voitu ladata."
   },
   "wizard": {
     "title": "Luo AI-delegaatti",
@@ -186,5 +189,25 @@
         "message": "Valtuutuspyyntöä ei voitu ladata. Yritä myöhemmin uudelleen."
       }
     }
+  },
+  "researchers": {
+    "title": "Tekoälytutkijat",
+    "create": "Luo tutkija",
+    "createTitle": "Luo tekoälytutkija",
+    "createError": "Tutkijaa ei voitu luoda.",
+    "loading": "Ladataan tutkijoita…",
+    "loadError": "Tutkijoita ei voitu ladata.",
+    "emptyTitle": "Ei vielä tekoälytutkijoita",
+    "emptyMessage": "Tutkijat lukevat tietoja ja lähettävät analyysejä MCP:n kautta.",
+    "loadingDetail": "Ladataan tutkijaa…",
+    "notFound": "Tutkijaa ei löydy tai se ei ole käytettävissä.",
+    "viewAriaLabel": "Näytä tutkija {{label}}",
+    "revokeTitle": "Peruutetaanko tutkijan ”{{label}}” käyttöoikeus?",
+    "revokeMessage": "Tutkijan tunnukset peruutetaan ja istunnot suljetaan. Toimintoa ei voi kumota.",
+    "revokedToast": "Tutkijan käyttöoikeus peruutettu",
+    "revokeError": "Tutkijan käyttöoikeuden peruutus epäonnistui.",
+    "snippetHelp": "Käytä tätä käyttöoikeustunnusta tutkijan MCP-asiakasohjelman määrityksissä.",
+    "noTokenHint": "Peruuttamatonta käyttöoikeustunnusta ei ole kirjattu.",
+    "rotateHint": "Vaihda tunnus luomalla uusi tutkija, määrittämällä sen tunnus MCP-asiakasohjelmaan ja peruuttamalla nykyisen tutkijan käyttöoikeus."
   }
 }

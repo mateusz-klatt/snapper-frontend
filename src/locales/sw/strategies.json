@@ -133,12 +133,15 @@
     "walletLabel": "Pochi",
     "walletPlaceholder": "Chagua pochi",
     "paperAnnotation": " (karatasi)",
-    "refUserLabel": "Mmiliki wa mkakati (mtumiaji)",
+    "refUserLabel": "Mtumiaji",
     "refOperatorLabel": "Rejeleo la mwendeshaji",
     "refWalletLabel": "Rejeleo la pochi",
     "referencePlaceholder": "Chagua",
-    "scopeHelp": "Mmiliki hutambuliwa kwa jina la mtumiaji na upeo wake hukaguliwa dhidi ya mwendeshaji aliyechaguliwa mkakati unapoanzishwa.",
-    "noOperatorsWarning": "Bado hakuna waendeshaji. Unda mwendeshaji na ruhusa ya upeo kabla ya kuanzisha mkakati wenye upeo."
+    "scopeHelp": "Mkakati unapoanzishwa, majina ya watumiaji hutafutwa katika wigo wa mwendeshaji aliyechaguliwa.",
+    "noOperatorsWarning": "Bado hakuna waendeshaji. Unda mwendeshaji na ruhusa ya upeo kabla ya kuanzisha mkakati wenye upeo.",
+    "refAiReviewerLabel": "Mkaguzi wa AI (mtumiaji)",
+    "refAiReviewerHelp": "Chagua mjumbe au mkaguzi wa AI aliye amilifu ili kushughulikia maombi ya ukaguzi wa mkakati huu.",
+    "referenceUnavailable": "{{value}} (haipatikani)"
   },
   "editScopeModal": {
     "title": "Hariri upeo wa mkakati",

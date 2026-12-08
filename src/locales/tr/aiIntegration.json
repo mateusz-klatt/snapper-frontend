@@ -1,13 +1,13 @@
 {
   "page": {
     "title": "AI Entegrasyonu",
-    "subtitle": "MCP üzerinden Snapper'a bağlanan AI delegelerini yönetin.",
+    "subtitle": "Snapper’a MCP üzerinden bağlanan yapay zekâ delegelerini ve araştırmacılarını yönetin.",
     "loading": "AI entegrasyonu yükleniyor…",
     "createDelegate": "Delege oluştur"
   },
   "disabled": {
     "title": "AI Entegrasyonu devre dışı",
-    "message": "AI delegelerini yönetmek için Ayarlar → Özellik Bayrakları içinde özellik bayrağını etkinleştirin."
+    "message": "Yapay zekâ delegelerini ve araştırmacılarını yönetmek için Ayarlar’da yapay zekâ entegrasyonunu etkinleştirin."
   },
   "list": {
     "loadingDelegates": "Delegeler yükleniyor…",
@@ -37,7 +37,10 @@
       "expired": "Süresi doldu",
       "soon": "Yakında sona eriyor",
       "rotateHint": "Tokenı değiştirmek için yeni bir delege oluşturun, MCP istemcinizi onun tokenına geçirin, ardından bu delegeyi iptal edin."
-    }
+    },
+    "title": "Yapay zekâ delegeleri",
+    "activeLimit": "{{count}} / {{limit}} etkin",
+    "loadError": "Delegeler yüklenemedi."
   },
   "wizard": {
     "title": "AI delegesi oluştur",
@@ -186,5 +189,25 @@
         "message": "Yetkilendirme isteği yüklenemedi. Daha sonra tekrar deneyin."
       }
     }
+  },
+  "researchers": {
+    "title": "Yapay zekâ araştırmacıları",
+    "create": "Araştırmacı oluştur",
+    "createTitle": "Yapay zekâ araştırmacısı oluştur",
+    "createError": "Araştırmacı oluşturulamadı.",
+    "loading": "Araştırmacılar yükleniyor…",
+    "loadError": "Araştırmacılar yüklenemedi.",
+    "emptyTitle": "Henüz yapay zekâ araştırmacısı yok",
+    "emptyMessage": "Araştırmacılar MCP ile veri okur ve analiz gönderir.",
+    "loadingDetail": "Araştırmacı yükleniyor…",
+    "notFound": "Araştırmacı bulunamadı veya kullanılamıyor.",
+    "viewAriaLabel": "{{label}} araştırmacısını göster",
+    "revokeTitle": "“{{label}}” araştırmacısının erişimi iptal edilsin mi?",
+    "revokeMessage": "Araştırmacının erişim belirteçleri iptal edilir ve oturumları kapatılır. Bu işlem geri alınamaz.",
+    "revokedToast": "Araştırmacının erişimi iptal edildi",
+    "revokeError": "Araştırmacının erişimi iptal edilemedi.",
+    "snippetHelp": "Bu erişim belirtecini araştırmacının MCP istemcisi yapılandırmasında kullanın.",
+    "noTokenHint": "İptal edilmemiş bir erişim belirteci kayıtlı değil.",
+    "rotateHint": "Belirteci değiştirmek için yeni bir araştırmacı oluşturun, belirtecini MCP istemcisine tanımlayın ve bu araştırmacının erişimini iptal edin."
   }
 }

@@ -133,12 +133,15 @@
     "walletLabel": "ဝေါလက်",
     "walletPlaceholder": "ဝေါလက် တစ်ခုကို ရွေးပါ",
     "paperAnnotation": " (စာရွက်)",
-    "refUserLabel": "ဗျူဟာပိုင်ရှင် (အသုံးပြုသူ)",
+    "refUserLabel": "အသုံးပြုသူ",
     "refOperatorLabel": "လုပ်ဆောင်သူ ကိုးကားချက်",
     "refWalletLabel": "ဝေါလက် ကိုးကားချက်",
     "referencePlaceholder": "ရွေးပါ",
-    "scopeHelp": "ပိုင်ရှင်ကို username ဖြင့် resolve လုပ်ပြီး ဗျူဟာကို launch လုပ်သည့်အခါ ရွေးထားသော operator နှင့် scope စစ်ဆေးသည်။",
-    "noOperatorsWarning": "Operator မရှိသေးပါ။ scoped ဗျူဟာ ကို launch မလုပ်မီ operator တစ်ခုနှင့် scope grant တစ်ခု ဖန်တီးပါ။"
+    "scopeHelp": "မဟာဗျူဟာ စတင်ချိန်တွင် ရွေးထားသော အော်ပရေတာ၏ နယ်ပယ်အတွင်း အသုံးပြုသူအမည်များကို ရှာဖွေသည်။",
+    "noOperatorsWarning": "Operator မရှိသေးပါ။ scoped ဗျူဟာ ကို launch မလုပ်မီ operator တစ်ခုနှင့် scope grant တစ်ခု ဖန်တီးပါ။",
+    "refAiReviewerLabel": "AI ပြန်လည်သုံးသပ်သူ (အသုံးပြုသူ)",
+    "refAiReviewerHelp": "ဤမဟာဗျူဟာ၏ ပြန်လည်သုံးသပ်မှု တောင်းဆိုချက်များကို ကိုင်တွယ်ရန် အသုံးပြုနေသည့် AI ကိုယ်စားလှယ် သို့မဟုတ် ပြန်လည်သုံးသပ်သူကို ရွေးပါ။",
+    "referenceUnavailable": "{{value}} (အသုံးပြု၍မရပါ)"
   },
   "editScopeModal": {
     "title": "ဗျူဟာ Scope ကို တည်းဖြတ်ရန်",
