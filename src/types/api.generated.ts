@@ -174,6 +174,25 @@ type OpenApiPathItem<T, P = {
     [M in Exclude<"get" | "put" | "post" | "delete" | "options" | "head" | "patch" | "trace", keyof T>]?: never;
 };
 
+type UserProfileFields = {
+    type: "user_profile";
+    sequence_id: number;
+    public_id: string;
+    timestamp: string;
+    session_id: string;
+    topic?: string | null | undefined;
+    username: string;
+    email?: string | null | undefined;
+    role: Components["schemas"]["UserRole"];
+    is_active: boolean;
+    created_at: string;
+    operator_public_ids: string[];
+    primary_operator_public_id?: string | null | undefined;
+    active_wallet_public_id?: string | null | undefined;
+    default_language?: string | null | undefined;
+    effective_permissions: Components["schemas"]["Permission"][];
+};
+
 export type Paths = {
     "/api/auth/login": OpenApiPathItem<{
         post: OpenApiOperationLoginApiAuthLoginPost;
@@ -3628,23 +3647,7 @@ export type Components = {
             topic?: string | null | undefined;
             payload: Components["schemas"]["UserAlertDefaultInfo"];
         };
-        UserDirectoryProfile: {
-            type: "user_profile";
-            sequence_id: number;
-            public_id: string;
-            timestamp: string;
-            session_id: string;
-            topic?: string | null | undefined;
-            username: string;
-            email?: string | null | undefined;
-            role: Components["schemas"]["UserRole"];
-            is_active: boolean;
-            created_at: string;
-            operator_public_ids: string[];
-            primary_operator_public_id?: string | null | undefined;
-            active_wallet_public_id?: string | null | undefined;
-            default_language?: string | null | undefined;
-            effective_permissions: Components["schemas"]["Permission"][];
+        UserDirectoryProfile: UserProfileFields & {
             has_active_delegate_registration: boolean;
         };
         UserDirectoryResponse: {
@@ -3667,23 +3670,7 @@ export type Components = {
             payload: Components["schemas"]["UserProfile"][];
             count: number;
         };
-        UserProfile: {
-            type: "user_profile";
-            sequence_id: number;
-            public_id: string;
-            timestamp: string;
-            session_id: string;
-            topic?: string | null | undefined;
-            username: string;
-            email?: string | null | undefined;
-            role: Components["schemas"]["UserRole"];
-            is_active: boolean;
-            created_at: string;
-            operator_public_ids: string[];
-            primary_operator_public_id?: string | null | undefined;
-            active_wallet_public_id?: string | null | undefined;
-            default_language?: string | null | undefined;
-            effective_permissions: Components["schemas"]["Permission"][];
+        UserProfile: UserProfileFields & {
             delegate_public_id?: string | null | undefined;
         };
         UserResponse: {

@@ -3822,24 +3822,27 @@ export const UserAlertDefaultResponseSchema =
     Components['schemas']['UserAlertDefaultResponse']
   >
 
-const _UserDirectoryProfileRawSchema = z
-  .object({
-    type: z.literal('user_profile'),
-    sequence_id: z.number().int(),
-    public_id: z.string(),
-    timestamp: z.iso.datetime(),
-    session_id: z.string(),
-    topic: z.string().nullable().optional(),
-    username: z.string(),
-    email: z.string().nullable().optional(),
-    role: UserRoleSchema,
-    is_active: z.boolean(),
-    created_at: z.iso.datetime(),
-    operator_public_ids: z.array(z.string()),
-    primary_operator_public_id: z.string().nullable().optional(),
-    active_wallet_public_id: z.string().nullable().optional(),
-    default_language: z.string().nullable().optional(),
-    effective_permissions: z.array(PermissionSchema),
+const _UserDirectoryProfileUserProfileFieldsSchema = z.object({
+  type: z.literal('user_profile'),
+  sequence_id: z.number().int(),
+  public_id: z.string(),
+  timestamp: z.iso.datetime(),
+  session_id: z.string(),
+  topic: z.string().nullable().optional(),
+  username: z.string(),
+  email: z.string().nullable().optional(),
+  role: UserRoleSchema,
+  is_active: z.boolean(),
+  created_at: z.iso.datetime(),
+  operator_public_ids: z.array(z.string()),
+  primary_operator_public_id: z.string().nullable().optional(),
+  active_wallet_public_id: z.string().nullable().optional(),
+  default_language: z.string().nullable().optional(),
+  effective_permissions: z.array(PermissionSchema),
+})
+
+const _UserDirectoryProfileRawSchema = _UserDirectoryProfileUserProfileFieldsSchema
+  .extend({
     has_active_delegate_registration: z.boolean(),
   })
   .strict()
@@ -3848,24 +3851,8 @@ export const UserDirectoryProfileSchema = _UserDirectoryProfileRawSchema as unkn
   Components['schemas']['UserDirectoryProfile']
 >
 
-const _UserProfileRawSchema = z
-  .object({
-    type: z.literal('user_profile'),
-    sequence_id: z.number().int(),
-    public_id: z.string(),
-    timestamp: z.iso.datetime(),
-    session_id: z.string(),
-    topic: z.string().nullable().optional(),
-    username: z.string(),
-    email: z.string().nullable().optional(),
-    role: UserRoleSchema,
-    is_active: z.boolean(),
-    created_at: z.iso.datetime(),
-    operator_public_ids: z.array(z.string()),
-    primary_operator_public_id: z.string().nullable().optional(),
-    active_wallet_public_id: z.string().nullable().optional(),
-    default_language: z.string().nullable().optional(),
-    effective_permissions: z.array(PermissionSchema),
+const _UserProfileRawSchema = _UserDirectoryProfileUserProfileFieldsSchema
+  .extend({
     delegate_public_id: z.string().nullable().optional(),
   })
   .strict()
