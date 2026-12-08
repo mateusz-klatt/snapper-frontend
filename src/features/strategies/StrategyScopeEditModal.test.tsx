@@ -6,6 +6,8 @@ import { StrategyScopeEditModal, type StrategyScopeEditTarget } from './Strategy
 import { useProcessSchema, useUpdateProcessConfig } from '../../hooks/queries/processes'
 import { useOperators, useWallets } from '../../hooks/queries/wallets'
 import { useUsers } from '../../hooks/queries/users'
+import type { UserDirectoryProfile } from '../../types/api'
+import { Permission } from '../../types/permissions.generated'
 import { useIsReadOnly } from '../../hooks/useIsReadOnly'
 
 const mockHasPermission = vi.fn<(permission: string) => boolean>(() => true)
@@ -37,12 +39,32 @@ const WALLETS = [
   { public_id: 'wal-paper-uuid', label: 'paper', is_paper: true },
   { public_id: 'wal-live-uuid', label: 'live', is_paper: false },
 ]
-const USERS = [{ public_id: 'usr-bob-uuid', username: 'bob', is_active: true, role: 'ai_delegate' }]
+
+type PickerUser = Pick<
+  UserDirectoryProfile,
+  | 'public_id'
+  | 'username'
+  | 'is_active'
+  | 'role'
+  | 'effective_permissions'
+  | 'has_active_delegate_registration'
+>
+
+const USERS: PickerUser[] = [
+  {
+    public_id: 'usr-bob-uuid',
+    username: 'bob',
+    is_active: true,
+    role: 'ai_delegate',
+    effective_permissions: [Permission.SUBMIT_AI_REVIEW_DECISION],
+    has_active_delegate_registration: true,
+  },
+]
 
 const mockCatalogues = (options?: {
   operators?: { public_id: string; label: string }[]
   wallets?: { public_id: string; label: string; is_paper?: boolean }[]
-  users?: { public_id: string; username: string; is_active?: boolean; role?: string }[]
+  users?: PickerUser[]
 }): void => {
   vi.mocked(useOperators).mockReturnValue({
     data: options?.operators ? { payload: options.operators } : undefined,
@@ -177,6 +199,14 @@ describe('StrategyScopeEditModal', () => {
     )
   })
 
+  it('disables saving while the scope catalogues load', () => {
+    mockCatalogues()
+    renderWithProviders(<StrategyScopeEditModal open onClose={onClose} target={TARGET} />)
+
+    expect(screen.getByRole('button', { name: 'Save scope' })).toBeDisabled()
+    expect(screen.queryByRole('combobox', { name: 'AI reviewer (user)' })).not.toBeInTheDocument()
+  })
+
   it('saves the scope and shows the restart-required banner on success', () => {
     const mutate = vi.fn((_vars, opts?: { onSuccess?: () => void }) => opts?.onSuccess?.())
 
@@ -250,7 +280,7 @@ describe('StrategyScopeEditModal', () => {
     await waitFor(() => expect(save.disabled).toBe(false))
   })
 
-  it('keeps a stale reviewer visible and offers only active reviewer accounts', () => {
+  it('keeps a stale reviewer visible and requires active accounts with review registration and permission', () => {
     const staleTarget = {
       ...TARGET,
       parameters: { ...TARGET.parameters, params: { ai_review_user_public_id: 'label:missing' } },
@@ -261,9 +291,38 @@ describe('StrategyScopeEditModal', () => {
       wallets: WALLETS,
       users: [
         ...USERS,
-        { public_id: 'legacy-id', username: 'legacy', is_active: true, role: 'ai_reviewer' },
-        { public_id: 'inactive-id', username: 'inactive', is_active: false, role: 'ai_delegate' },
-        { public_id: 'admin-id', username: 'admin', is_active: true, role: 'admin' },
+        {
+          public_id: 'legacy-id',
+          username: 'legacy',
+          is_active: true,
+          role: 'ai_reviewer',
+          effective_permissions: [Permission.SUBMIT_AI_REVIEW_DECISION],
+          has_active_delegate_registration: true,
+        },
+        {
+          public_id: 'admin-id',
+          username: 'admin',
+          is_active: true,
+          role: 'admin',
+          effective_permissions: [Permission.SUBMIT_AI_REVIEW_DECISION],
+          has_active_delegate_registration: false,
+        },
+        {
+          public_id: 'inactive-id',
+          username: 'inactive',
+          is_active: false,
+          role: 'ai_delegate',
+          effective_permissions: [Permission.SUBMIT_AI_REVIEW_DECISION],
+          has_active_delegate_registration: false,
+        },
+        {
+          public_id: 'unpermitted-id',
+          username: 'unpermitted',
+          is_active: true,
+          role: 'ai_delegate',
+          effective_permissions: [Permission.READ_AI_REVIEWS],
+          has_active_delegate_registration: true,
+        },
       ],
     })
     renderWithProviders(<StrategyScopeEditModal open onClose={onClose} target={staleTarget} />)
@@ -273,7 +332,9 @@ describe('StrategyScopeEditModal', () => {
     expect(screen.getByRole('option', { name: 'label:missing (unavailable)' })).toBeDisabled()
     expect(screen.getByRole('option', { name: 'bob' })).toBeInTheDocument()
     expect(screen.getByRole('option', { name: 'legacy' })).toBeInTheDocument()
-    expect(screen.queryByRole('option', { name: /^(inactive|admin)$/ })).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('option', { name: /^(admin|inactive|unpermitted)$/ })
+    ).not.toBeInTheDocument()
     expect(reviewer).toHaveAccessibleDescription(/review requests/)
   })
 

@@ -3822,24 +3822,37 @@ export const UserAlertDefaultResponseSchema =
     Components['schemas']['UserAlertDefaultResponse']
   >
 
-const _UserProfileRawSchema = z
-  .object({
-    type: z.literal('user_profile'),
-    sequence_id: z.number().int(),
-    public_id: z.string(),
-    timestamp: z.iso.datetime(),
-    session_id: z.string(),
-    topic: z.string().nullable().optional(),
-    username: z.string(),
-    email: z.string().nullable().optional(),
-    role: UserRoleSchema,
-    is_active: z.boolean(),
-    created_at: z.iso.datetime(),
-    operator_public_ids: z.array(z.string()),
-    primary_operator_public_id: z.string().nullable().optional(),
-    active_wallet_public_id: z.string().nullable().optional(),
-    default_language: z.string().nullable().optional(),
-    effective_permissions: z.array(PermissionSchema),
+const _UserDirectoryProfileUserProfileFieldsSchema = z.object({
+  type: z.literal('user_profile'),
+  sequence_id: z.number().int(),
+  public_id: z.string(),
+  timestamp: z.iso.datetime(),
+  session_id: z.string(),
+  topic: z.string().nullable().optional(),
+  username: z.string(),
+  email: z.string().nullable().optional(),
+  role: UserRoleSchema,
+  is_active: z.boolean(),
+  created_at: z.iso.datetime(),
+  operator_public_ids: z.array(z.string()),
+  primary_operator_public_id: z.string().nullable().optional(),
+  active_wallet_public_id: z.string().nullable().optional(),
+  default_language: z.string().nullable().optional(),
+  effective_permissions: z.array(PermissionSchema),
+})
+
+const _UserDirectoryProfileRawSchema = _UserDirectoryProfileUserProfileFieldsSchema
+  .extend({
+    has_active_delegate_registration: z.boolean(),
+  })
+  .strict()
+
+export const UserDirectoryProfileSchema = _UserDirectoryProfileRawSchema as unknown as z.ZodType<
+  Components['schemas']['UserDirectoryProfile']
+>
+
+const _UserProfileRawSchema = _UserDirectoryProfileUserProfileFieldsSchema
+  .extend({
     delegate_public_id: z.string().nullable().optional(),
   })
   .strict()
@@ -5056,6 +5069,23 @@ const _DbStatsResponseRawSchema = z
 
 export const DbStatsResponseSchema = _DbStatsResponseRawSchema as unknown as z.ZodType<
   Components['schemas']['DbStatsResponse']
+>
+
+const _UserDirectoryResponseRawSchema = z
+  .object({
+    type: z.literal('user_list'),
+    sequence_id: z.number().int(),
+    public_id: z.string(),
+    timestamp: z.iso.datetime(),
+    session_id: z.string(),
+    topic: z.string().nullable().optional(),
+    payload: z.array(UserDirectoryProfileSchema),
+    count: z.number().int(),
+  })
+  .strict()
+
+export const UserDirectoryResponseSchema = _UserDirectoryResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['UserDirectoryResponse']
 >
 
 const _LoginDataRawSchema = z
@@ -6685,6 +6715,7 @@ export type UnderlyingInstrumentListResponse =
   Components['schemas']['UnderlyingInstrumentListResponse']
 export type UserAlertDefaultListResponse = Components['schemas']['UserAlertDefaultListResponse']
 export type UserAlertDefaultResponse = Components['schemas']['UserAlertDefaultResponse']
+export type UserDirectoryProfile = Components['schemas']['UserDirectoryProfile']
 export type UserProfile = Components['schemas']['UserProfile']
 export type CreateUserBody = Components['schemas']['CreateUserBody']
 export type UpdateUserBody = Components['schemas']['UpdateUserBody']
@@ -6761,6 +6792,7 @@ export type SystemMetricsResponse = Components['schemas']['SystemMetricsResponse
 export type SystemMetricsHistoryResponse = Components['schemas']['SystemMetricsHistoryResponse']
 export type HandoverScopeGrantResponse = Components['schemas']['HandoverScopeGrantResponse']
 export type DbStatsResponse = Components['schemas']['DbStatsResponse']
+export type UserDirectoryResponse = Components['schemas']['UserDirectoryResponse']
 export type LoginData = Components['schemas']['LoginData']
 export type RefreshData = Components['schemas']['RefreshData']
 export type UserListResponse = Components['schemas']['UserListResponse']
