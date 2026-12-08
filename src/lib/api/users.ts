@@ -1,12 +1,12 @@
 import { apiClient } from '../apiClient'
 import { validateResponse } from '../schemas/api'
 import {
-  UserListResponseSchema,
+  UserDirectoryResponseSchema,
   UserResponseSchema,
   MessageResponseSchema,
 } from '../schemas/api.generated.zod'
 import type {
-  UserListResponse,
+  UserDirectoryResponse,
   UserResponse,
   CreateUserBody,
   UpdateUserBody,
@@ -31,10 +31,10 @@ export async function changePassword(
   return validateResponse(data, MessageResponseSchema, '/auth/users/:id/change-password')
 }
 
-export async function listUsers(includeInactive: boolean): Promise<UserListResponse> {
+export async function listUsers(includeInactive: boolean): Promise<UserDirectoryResponse> {
   const data = await apiClient.getJSON(`/api/auth/users?include_inactive=${includeInactive}`)
 
-  return validateResponse(data, UserListResponseSchema, '/auth/users')
+  return validateResponse(data, UserDirectoryResponseSchema, '/auth/users')
 }
 
 export async function createUser(body: CreateUserBody): Promise<UserResponse> {

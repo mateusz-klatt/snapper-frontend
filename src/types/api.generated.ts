@@ -3628,6 +3628,35 @@ export type Components = {
             topic?: string | null | undefined;
             payload: Components["schemas"]["UserAlertDefaultInfo"];
         };
+        UserDirectoryProfile: {
+            type: "user_profile";
+            sequence_id: number;
+            public_id: string;
+            timestamp: string;
+            session_id: string;
+            topic?: string | null | undefined;
+            username: string;
+            email?: string | null | undefined;
+            role: Components["schemas"]["UserRole"];
+            is_active: boolean;
+            created_at: string;
+            operator_public_ids: string[];
+            primary_operator_public_id?: string | null | undefined;
+            active_wallet_public_id?: string | null | undefined;
+            default_language?: string | null | undefined;
+            effective_permissions: Components["schemas"]["Permission"][];
+            has_active_delegate_registration: boolean;
+        };
+        UserDirectoryResponse: {
+            type: "user_list";
+            sequence_id: number;
+            public_id: string;
+            timestamp: string;
+            session_id: string;
+            topic?: string | null | undefined;
+            payload: Components["schemas"]["UserDirectoryProfile"][];
+            count: number;
+        };
         UserListResponse: {
             type: "user_list";
             sequence_id: number;
@@ -4624,7 +4653,7 @@ export interface Operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Components["schemas"]["UserListResponse"];
+                    "application/json": Components["schemas"]["UserDirectoryResponse"];
                 };
             };
             422: {

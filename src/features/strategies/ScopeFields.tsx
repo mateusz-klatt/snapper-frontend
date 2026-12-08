@@ -1,6 +1,6 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
-import type { OperatorInfo, UserProfile, WalletInfo } from '../../types/api'
+import type { OperatorInfo, UserDirectoryProfile, WalletInfo } from '../../types/api'
 import { Permission } from '../../types/permissions.generated'
 
 const SCOPE_SELECT_CLASS =
@@ -10,7 +10,7 @@ const buildReferenceOptions = (
   kind: string,
   operators: readonly OperatorInfo[],
   wallets: readonly WalletInfo[],
-  users: readonly UserProfile[],
+  users: readonly UserDirectoryProfile[],
   paperAnnotation: string,
   selected: string
 ): { value: string; label: string }[] => {
@@ -39,7 +39,7 @@ interface ScopeFieldsProps {
   referenceEntries: ReadonlyArray<readonly [string, string]>
   operators: readonly OperatorInfo[]
   wallets: readonly WalletInfo[]
-  users: readonly UserProfile[]
+  users: readonly UserDirectoryProfile[]
   operatorId: string
   walletId: string
   referenceValues: Readonly<Record<string, string>>
@@ -137,7 +137,7 @@ export const ScopeFields: React.FC<Readonly<ScopeFieldsProps>> = ({
             ? users.filter(
                 user =>
                   user.is_active &&
-                  Boolean(user.delegate_public_id) &&
+                  user.has_active_delegate_registration &&
                   user.effective_permissions.includes(Permission.SUBMIT_AI_REVIEW_DECISION)
               )
             : users,

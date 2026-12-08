@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AlertTriangle } from 'lucide-react'
 import { Modal } from '../../components/ui/Modal'
-import type { OperatorInfo, UserProfile, WalletInfo } from '../../types/api'
+import type { OperatorInfo, UserDirectoryProfile, WalletInfo } from '../../types/api'
 import { useProcessSchema, useUpdateProcessConfig } from '../../hooks/queries/processes'
 import { useOperators, useWallets } from '../../hooks/queries/wallets'
 import { useUsers } from '../../hooks/queries/users'
@@ -67,7 +67,10 @@ export const StrategyScopeEditModal: React.FC<Readonly<StrategyScopeEditModalPro
     [operatorsData?.payload]
   )
   const wallets = useMemo<WalletInfo[]>(() => walletsData?.payload ?? [], [walletsData?.payload])
-  const users = useMemo<UserProfile[]>(() => usersData?.payload ?? [], [usersData?.payload])
+  const users = useMemo<UserDirectoryProfile[]>(
+    () => usersData?.payload ?? [],
+    [usersData?.payload]
+  )
   const template = target?.template ?? ''
   const processSchema = useProcessSchema(template, {
     enabled: open && hasConfigurePermission && template.length > 0,

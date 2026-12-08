@@ -115,6 +115,7 @@ describe('user management API methods', () => {
             created_at: '2024-01-01T00:00:00Z',
             operator_public_ids: [],
             effective_permissions: [],
+            has_active_delegate_registration: false,
           },
         ],
         count: 1,
@@ -123,6 +124,8 @@ describe('user management API methods', () => {
     const result = await listUsers(true)
 
     expect(result.payload).toHaveLength(1)
+    expect(result.payload[0]).toHaveProperty('has_active_delegate_registration', false)
+    expect(result.payload[0]).not.toHaveProperty('delegate_public_id')
     expect(mockFetch).toHaveBeenCalledWith(
       '/api/auth/users?include_inactive=true',
       expect.objectContaining({ method: 'GET' })

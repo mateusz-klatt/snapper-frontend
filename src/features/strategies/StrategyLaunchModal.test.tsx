@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
 import { StrategyLaunchModal } from './StrategyLaunchModal'
-import type { AvailableProcess, UserProfile } from '../../types/api'
+import type { AvailableProcess, UserDirectoryProfile } from '../../types/api'
 import { useProcessSchema } from '../../hooks/queries/processes'
 import { useOperators, useWallets } from '../../hooks/queries/wallets'
 import { useUsers } from '../../hooks/queries/users'
@@ -42,8 +42,12 @@ const mockSchemaPayload = (payload: Record<string, unknown>): void => {
 }
 
 type PickerUser = Pick<
-  UserProfile,
-  'public_id' | 'username' | 'is_active' | 'effective_permissions' | 'delegate_public_id'
+  UserDirectoryProfile,
+  | 'public_id'
+  | 'username'
+  | 'is_active'
+  | 'effective_permissions'
+  | 'has_active_delegate_registration'
 >
 
 const REVIEWERS: PickerUser[] = [
@@ -52,7 +56,7 @@ const REVIEWERS: PickerUser[] = [
     username: 'alice',
     is_active: true,
     effective_permissions: [Permission.SUBMIT_AI_REVIEW_DECISION],
-    delegate_public_id: 'delegate-alice',
+    has_active_delegate_registration: true,
   },
 ]
 

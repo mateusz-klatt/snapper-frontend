@@ -6,7 +6,7 @@ import { StrategyScopeEditModal, type StrategyScopeEditTarget } from './Strategy
 import { useProcessSchema, useUpdateProcessConfig } from '../../hooks/queries/processes'
 import { useOperators, useWallets } from '../../hooks/queries/wallets'
 import { useUsers } from '../../hooks/queries/users'
-import type { UserProfile } from '../../types/api'
+import type { UserDirectoryProfile } from '../../types/api'
 import { Permission } from '../../types/permissions.generated'
 import { useIsReadOnly } from '../../hooks/useIsReadOnly'
 
@@ -41,8 +41,13 @@ const WALLETS = [
 ]
 
 type PickerUser = Pick<
-  UserProfile,
-  'public_id' | 'username' | 'is_active' | 'role' | 'effective_permissions' | 'delegate_public_id'
+  UserDirectoryProfile,
+  | 'public_id'
+  | 'username'
+  | 'is_active'
+  | 'role'
+  | 'effective_permissions'
+  | 'has_active_delegate_registration'
 >
 
 const USERS: PickerUser[] = [
@@ -52,7 +57,7 @@ const USERS: PickerUser[] = [
     is_active: true,
     role: 'ai_delegate',
     effective_permissions: [Permission.SUBMIT_AI_REVIEW_DECISION],
-    delegate_public_id: 'delegate-bob',
+    has_active_delegate_registration: true,
   },
 ]
 
@@ -194,6 +199,14 @@ describe('StrategyScopeEditModal', () => {
     )
   })
 
+  it('disables saving while the scope catalogues load', () => {
+    mockCatalogues()
+    renderWithProviders(<StrategyScopeEditModal open onClose={onClose} target={TARGET} />)
+
+    expect(screen.getByRole('button', { name: 'Save scope' })).toBeDisabled()
+    expect(screen.queryByRole('combobox', { name: 'AI reviewer (user)' })).not.toBeInTheDocument()
+  })
+
   it('saves the scope and shows the restart-required banner on success', () => {
     const mutate = vi.fn((_vars, opts?: { onSuccess?: () => void }) => opts?.onSuccess?.())
 
@@ -284,7 +297,7 @@ describe('StrategyScopeEditModal', () => {
           is_active: true,
           role: 'ai_reviewer',
           effective_permissions: [Permission.SUBMIT_AI_REVIEW_DECISION],
-          delegate_public_id: 'delegate-legacy',
+          has_active_delegate_registration: true,
         },
         {
           public_id: 'admin-id',
@@ -292,7 +305,7 @@ describe('StrategyScopeEditModal', () => {
           is_active: true,
           role: 'admin',
           effective_permissions: [Permission.SUBMIT_AI_REVIEW_DECISION],
-          delegate_public_id: null,
+          has_active_delegate_registration: false,
         },
         {
           public_id: 'inactive-id',
@@ -300,7 +313,7 @@ describe('StrategyScopeEditModal', () => {
           is_active: false,
           role: 'ai_delegate',
           effective_permissions: [Permission.SUBMIT_AI_REVIEW_DECISION],
-          delegate_public_id: 'delegate-inactive',
+          has_active_delegate_registration: false,
         },
         {
           public_id: 'unpermitted-id',
@@ -308,7 +321,7 @@ describe('StrategyScopeEditModal', () => {
           is_active: true,
           role: 'ai_delegate',
           effective_permissions: [Permission.READ_AI_REVIEWS],
-          delegate_public_id: 'delegate-unpermitted',
+          has_active_delegate_registration: true,
         },
       ],
     })
