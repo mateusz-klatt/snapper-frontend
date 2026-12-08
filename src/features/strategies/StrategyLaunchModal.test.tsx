@@ -4,10 +4,11 @@ import userEvent from '@testing-library/user-event'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
 import { StrategyLaunchModal } from './StrategyLaunchModal'
-import type { AvailableProcess } from '../../types/api'
+import type { AvailableProcess, UserProfile } from '../../types/api'
 import { useProcessSchema } from '../../hooks/queries/processes'
 import { useOperators, useWallets } from '../../hooks/queries/wallets'
 import { useUsers } from '../../hooks/queries/users'
+import { Permission } from '../../types/permissions.generated'
 
 const mockHasPermission = vi.fn<(permission: string) => boolean>(() => true)
 
@@ -40,10 +41,25 @@ const mockSchemaPayload = (payload: Record<string, unknown>): void => {
   } as never)
 }
 
+type PickerUser = Pick<
+  UserProfile,
+  'public_id' | 'username' | 'is_active' | 'effective_permissions' | 'delegate_public_id'
+>
+
+const REVIEWERS: PickerUser[] = [
+  {
+    public_id: 'u-1',
+    username: 'alice',
+    is_active: true,
+    effective_permissions: [Permission.SUBMIT_AI_REVIEW_DECISION],
+    delegate_public_id: 'delegate-alice',
+  },
+]
+
 const mockCatalogues = (options?: {
   operators?: { public_id: string; label: string }[]
   wallets?: { public_id: string; label: string; is_paper?: boolean }[]
-  users?: { public_id: string; username: string; is_active?: boolean; role?: string }[]
+  users?: PickerUser[]
 }): void => {
   vi.mocked(useOperators).mockReturnValue({
     data: options?.operators ? { payload: options.operators } : undefined,
@@ -740,7 +756,7 @@ describe('StrategyLaunchModal', () => {
     mockCatalogues({
       operators: [{ public_id: 'op-1', label: 'desk' }],
       wallets: [{ public_id: 'w-1', label: 'paper', is_paper: true }],
-      users: [{ public_id: 'u-1', username: 'alice', is_active: true, role: 'ai_delegate' }],
+      users: REVIEWERS,
     })
     renderWithProviders(
       <StrategyLaunchModal
@@ -765,7 +781,7 @@ describe('StrategyLaunchModal', () => {
       reference_identity_params: { ai_review_user_public_id: 'user' },
     })
     mockCatalogues({
-      users: [{ public_id: 'u-1', username: 'alice', is_active: true, role: 'ai_delegate' }],
+      users: REVIEWERS,
     })
     renderWithProviders(
       <StrategyLaunchModal
@@ -790,7 +806,7 @@ describe('StrategyLaunchModal', () => {
     mockCatalogues({
       operators: [{ public_id: 'op-1', label: 'desk' }],
       wallets: [{ public_id: 'w-1', label: 'paper', is_paper: true }],
-      users: [{ public_id: 'u-1', username: 'alice', is_active: true, role: 'ai_delegate' }],
+      users: REVIEWERS,
     })
     renderWithProviders(
       <StrategyLaunchModal
@@ -821,7 +837,7 @@ describe('StrategyLaunchModal', () => {
         { public_id: 'w-1', label: 'paper', is_paper: true },
         { public_id: 'w-2', label: 'live', is_paper: false },
       ],
-      users: [{ public_id: 'u-1', username: 'alice', is_active: true, role: 'ai_delegate' }],
+      users: REVIEWERS,
     })
     renderWithProviders(
       <StrategyLaunchModal
@@ -912,7 +928,7 @@ describe('StrategyLaunchModal', () => {
     mockCatalogues({
       operators: [{ public_id: 'op-1', label: 'desk' }],
       wallets: [{ public_id: 'w-1', label: 'paper', is_paper: true }],
-      users: [{ public_id: 'u-1', username: 'alice', is_active: true, role: 'ai_delegate' }],
+      users: REVIEWERS,
     })
     renderWithProviders(
       <StrategyLaunchModal

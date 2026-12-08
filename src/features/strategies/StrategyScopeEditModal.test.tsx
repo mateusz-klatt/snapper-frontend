@@ -6,6 +6,8 @@ import { StrategyScopeEditModal, type StrategyScopeEditTarget } from './Strategy
 import { useProcessSchema, useUpdateProcessConfig } from '../../hooks/queries/processes'
 import { useOperators, useWallets } from '../../hooks/queries/wallets'
 import { useUsers } from '../../hooks/queries/users'
+import type { UserProfile } from '../../types/api'
+import { Permission } from '../../types/permissions.generated'
 import { useIsReadOnly } from '../../hooks/useIsReadOnly'
 
 const mockHasPermission = vi.fn<(permission: string) => boolean>(() => true)
@@ -37,12 +39,27 @@ const WALLETS = [
   { public_id: 'wal-paper-uuid', label: 'paper', is_paper: true },
   { public_id: 'wal-live-uuid', label: 'live', is_paper: false },
 ]
-const USERS = [{ public_id: 'usr-bob-uuid', username: 'bob', is_active: true, role: 'ai_delegate' }]
+
+type PickerUser = Pick<
+  UserProfile,
+  'public_id' | 'username' | 'is_active' | 'role' | 'effective_permissions' | 'delegate_public_id'
+>
+
+const USERS: PickerUser[] = [
+  {
+    public_id: 'usr-bob-uuid',
+    username: 'bob',
+    is_active: true,
+    role: 'ai_delegate',
+    effective_permissions: [Permission.SUBMIT_AI_REVIEW_DECISION],
+    delegate_public_id: 'delegate-bob',
+  },
+]
 
 const mockCatalogues = (options?: {
   operators?: { public_id: string; label: string }[]
   wallets?: { public_id: string; label: string; is_paper?: boolean }[]
-  users?: { public_id: string; username: string; is_active?: boolean; role?: string }[]
+  users?: PickerUser[]
 }): void => {
   vi.mocked(useOperators).mockReturnValue({
     data: options?.operators ? { payload: options.operators } : undefined,
@@ -250,7 +267,7 @@ describe('StrategyScopeEditModal', () => {
     await waitFor(() => expect(save.disabled).toBe(false))
   })
 
-  it('keeps a stale reviewer visible and offers only active reviewer accounts', () => {
+  it('keeps a stale reviewer visible and requires active accounts with review registration and permission', () => {
     const staleTarget = {
       ...TARGET,
       parameters: { ...TARGET.parameters, params: { ai_review_user_public_id: 'label:missing' } },
@@ -261,9 +278,38 @@ describe('StrategyScopeEditModal', () => {
       wallets: WALLETS,
       users: [
         ...USERS,
-        { public_id: 'legacy-id', username: 'legacy', is_active: true, role: 'ai_reviewer' },
-        { public_id: 'inactive-id', username: 'inactive', is_active: false, role: 'ai_delegate' },
-        { public_id: 'admin-id', username: 'admin', is_active: true, role: 'admin' },
+        {
+          public_id: 'legacy-id',
+          username: 'legacy',
+          is_active: true,
+          role: 'ai_reviewer',
+          effective_permissions: [Permission.SUBMIT_AI_REVIEW_DECISION],
+          delegate_public_id: 'delegate-legacy',
+        },
+        {
+          public_id: 'admin-id',
+          username: 'admin',
+          is_active: true,
+          role: 'admin',
+          effective_permissions: [Permission.SUBMIT_AI_REVIEW_DECISION],
+          delegate_public_id: null,
+        },
+        {
+          public_id: 'inactive-id',
+          username: 'inactive',
+          is_active: false,
+          role: 'ai_delegate',
+          effective_permissions: [Permission.SUBMIT_AI_REVIEW_DECISION],
+          delegate_public_id: 'delegate-inactive',
+        },
+        {
+          public_id: 'unpermitted-id',
+          username: 'unpermitted',
+          is_active: true,
+          role: 'ai_delegate',
+          effective_permissions: [Permission.READ_AI_REVIEWS],
+          delegate_public_id: 'delegate-unpermitted',
+        },
       ],
     })
     renderWithProviders(<StrategyScopeEditModal open onClose={onClose} target={staleTarget} />)
@@ -273,7 +319,9 @@ describe('StrategyScopeEditModal', () => {
     expect(screen.getByRole('option', { name: 'label:missing (unavailable)' })).toBeDisabled()
     expect(screen.getByRole('option', { name: 'bob' })).toBeInTheDocument()
     expect(screen.getByRole('option', { name: 'legacy' })).toBeInTheDocument()
-    expect(screen.queryByRole('option', { name: /^(inactive|admin)$/ })).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('option', { name: /^(admin|inactive|unpermitted)$/ })
+    ).not.toBeInTheDocument()
     expect(reviewer).toHaveAccessibleDescription(/review requests/)
   })
 

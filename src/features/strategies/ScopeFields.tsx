@@ -1,8 +1,7 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
-import type { OperatorInfo, UserProfile, UserRole, WalletInfo } from '../../types/api'
-
-const REVIEWER_ROLES = new Set<UserRole>(['ai_delegate', 'ai_reviewer'])
+import type { OperatorInfo, UserProfile, WalletInfo } from '../../types/api'
+import { Permission } from '../../types/permissions.generated'
 
 const SCOPE_SELECT_CLASS =
   'w-full px-3 py-2 bg-alpine-50 border border-dark-600 rounded-md text-alpine-900 focus:outline-hidden focus:ring-2 focus:ring-brand-500'
@@ -135,7 +134,12 @@ export const ScopeFields: React.FC<Readonly<ScopeFieldsProps>> = ({
           operators,
           wallets,
           isReviewer
-            ? users.filter(user => user.is_active && REVIEWER_ROLES.has(user.role))
+            ? users.filter(
+                user =>
+                  user.is_active &&
+                  Boolean(user.delegate_public_id) &&
+                  user.effective_permissions.includes(Permission.SUBMIT_AI_REVIEW_DECISION)
+              )
             : users,
           t('launchModal.paperAnnotation'),
           selected
