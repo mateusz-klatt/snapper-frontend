@@ -133,12 +133,15 @@
     "walletLabel": "Peňaženka",
     "walletPlaceholder": "Vyberte peňaženku",
     "paperAnnotation": " (demo)",
-    "refUserLabel": "Vlastník stratégie (používateľ)",
+    "refUserLabel": "Používateľ",
     "refOperatorLabel": "Referencia operátora",
     "refWalletLabel": "Referencia peňaženky",
     "referencePlaceholder": "Vybrať",
-    "scopeHelp": "Vlastník sa určí podľa používateľského mena a pri spustení stratégie sa jeho rozsah skontroluje voči vybranému operátorovi.",
-    "noOperatorsWarning": "Zatiaľ neexistujú žiadni operátori. Pred spustením stratégie s rozsahom vytvorte operátora a udelenie rozsahu."
+    "scopeHelp": "Pri spustení stratégie sa používateľské mená vyhľadávajú v rozsahu vybraného operátora.",
+    "noOperatorsWarning": "Zatiaľ neexistujú žiadni operátori. Pred spustením stratégie s rozsahom vytvorte operátora a udelenie rozsahu.",
+    "refAiReviewerLabel": "Recenzent AI (používateľ)",
+    "refAiReviewerHelp": "Vyberte aktívneho delegáta alebo recenzenta AI, ktorý bude vybavovať žiadosti tejto stratégie o posúdenie.",
+    "referenceUnavailable": "{{value}} (nedostupné)"
   },
   "editScopeModal": {
     "title": "Upraviť rozsah stratégie",

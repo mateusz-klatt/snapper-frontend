@@ -5,7 +5,10 @@ interface SnapperEnvBlock {
   SNAPPER_ACCESS_TOKEN: string
 }
 
-export function buildMcpConfigSnippet(payload: DelegateCreatedPayload, origin: string): string {
+export function buildMcpConfigSnippet(
+  payload: Pick<DelegateCreatedPayload, 'access_token'>,
+  origin: string
+): string {
   const env: SnapperEnvBlock = {
     SNAPPER_BASE_URL: `${origin}/api/mcp`,
     SNAPPER_ACCESS_TOKEN: payload.access_token,

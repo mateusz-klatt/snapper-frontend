@@ -1,13 +1,13 @@
 {
   "page": {
     "title": "Intégration IA",
-    "subtitle": "Gérez les délégués IA qui se connectent à Snapper via MCP.",
+    "subtitle": "Gérez les délégués et les chercheurs IA qui se connectent à Snapper via MCP.",
     "loading": "Chargement de l'intégration IA…",
     "createDelegate": "Créer un délégué"
   },
   "disabled": {
     "title": "L'intégration IA est désactivée",
-    "message": "Activez le feature flag dans Paramètres → Feature Flags pour gérer les délégués IA."
+    "message": "Activez l’intégration IA dans les paramètres pour gérer les délégués et les chercheurs IA."
   },
   "list": {
     "loadingDelegates": "Chargement des délégués…",
@@ -37,7 +37,10 @@
       "expired": "Expiré",
       "soon": "Expire bientôt",
       "rotateHint": "Pour remplacer le jeton, créez un nouveau délégué, passez votre client MCP à son jeton, puis révoquez ce délégué."
-    }
+    },
+    "title": "Délégués IA",
+    "activeLimit": "{{count}} / {{limit}} actifs",
+    "loadError": "Impossible de charger les délégués."
   },
   "wizard": {
     "title": "Créer un délégué IA",
@@ -186,5 +189,25 @@
         "message": "La demande d’autorisation n’a pas pu être chargée. Réessayez plus tard."
       }
     }
+  },
+  "researchers": {
+    "title": "Chercheurs IA",
+    "create": "Créer un chercheur",
+    "createTitle": "Créer un chercheur IA",
+    "createError": "Impossible de créer le chercheur.",
+    "loading": "Chargement des chercheurs…",
+    "loadError": "Impossible de charger les chercheurs.",
+    "emptyTitle": "Aucun chercheur IA pour le moment",
+    "emptyMessage": "Les chercheurs utilisent MCP pour lire des données et soumettre des analyses.",
+    "loadingDetail": "Chargement du chercheur…",
+    "notFound": "Chercheur introuvable ou indisponible.",
+    "viewAriaLabel": "Voir le chercheur {{label}}",
+    "revokeTitle": "Révoquer le chercheur « {{label}} » ?",
+    "revokeMessage": "Ses jetons seront révoqués et ses sessions fermées. Cette action est irréversible.",
+    "revokedToast": "Chercheur révoqué",
+    "revokeError": "Impossible de révoquer le chercheur.",
+    "snippetHelp": "Utilisez ce jeton d’accès dans la configuration du client MCP du chercheur.",
+    "noTokenHint": "Aucun jeton d’accès non révoqué n’est enregistré.",
+    "rotateHint": "Pour remplacer le jeton, créez un chercheur, configurez le client MCP avec son jeton, puis révoquez ce chercheur."
   }
 }

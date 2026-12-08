@@ -133,6 +133,8 @@ export const queryKeys = {
   featureFlags: () => ['feature-flags'] as const,
   aiDelegates: () => ['ai-delegates'] as const,
   aiDelegate: (publicId: string) => ['ai-delegates', publicId] as const,
+  aiResearchers: () => ['ai-researchers'] as const,
+  aiResearcher: (publicId: string) => ['ai-researchers', publicId] as const,
   pendingAiReviews: (
     userPublicId: string | null,
     walletPublicId: string | null,

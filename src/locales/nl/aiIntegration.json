@@ -1,13 +1,13 @@
 {
   "page": {
     "title": "AI-integratie",
-    "subtitle": "Beheer AI-delegates die via MCP met Snapper verbinden.",
+    "subtitle": "Beheer AI-delegaten en AI-onderzoekers die via MCP met Snapper verbinden.",
     "loading": "AI-integratie laden…",
     "createDelegate": "Delegate aanmaken"
   },
   "disabled": {
     "title": "AI-integratie is uitgeschakeld",
-    "message": "Schakel de feature flag in Instellingen → Feature Flags in om AI-delegates te beheren."
+    "message": "Schakel AI-integratie in de instellingen in om AI-delegaten en AI-onderzoekers te beheren."
   },
   "list": {
     "loadingDelegates": "Delegates laden…",
@@ -37,7 +37,10 @@
       "expired": "Verlopen",
       "soon": "Verloopt binnenkort",
       "rotateHint": "Om het token te vervangen: maak een nieuwe delegate aan, zet uw MCP-client over op diens token en trek daarna deze delegate in."
-    }
+    },
+    "title": "AI-delegaten",
+    "activeLimit": "{{count}} / {{limit}} actief",
+    "loadError": "Kan de delegaten niet laden."
   },
   "wizard": {
     "title": "AI-delegate aanmaken",
@@ -186,5 +189,25 @@
         "message": "Het autorisatieverzoek kon niet worden geladen. Probeer het later opnieuw."
       }
     }
+  },
+  "researchers": {
+    "title": "AI-onderzoekers",
+    "create": "Onderzoeker aanmaken",
+    "createTitle": "AI-onderzoeker aanmaken",
+    "createError": "Kan de onderzoeker niet aanmaken.",
+    "loading": "Onderzoekers laden…",
+    "loadError": "Kan de onderzoekers niet laden.",
+    "emptyTitle": "Nog geen AI-onderzoekers",
+    "emptyMessage": "Onderzoekers gebruiken MCP om gegevens te lezen en analyses in te dienen.",
+    "loadingDetail": "Onderzoeker laden…",
+    "notFound": "Onderzoeker niet gevonden of niet beschikbaar.",
+    "viewAriaLabel": "Onderzoeker {{label}} bekijken",
+    "revokeTitle": "Onderzoeker ‘{{label}}’ intrekken?",
+    "revokeMessage": "De tokens worden ingetrokken en de sessies gesloten. Dit kan niet ongedaan worden gemaakt.",
+    "revokedToast": "Onderzoeker ingetrokken",
+    "revokeError": "Kan de onderzoeker niet intrekken.",
+    "snippetHelp": "Gebruik dit toegangstoken in de MCP-clientconfiguratie van de onderzoeker.",
+    "noTokenHint": "Er is geen niet-ingetrokken toegangstoken geregistreerd.",
+    "rotateHint": "Maak voor een nieuw token een onderzoeker aan, stel zijn token in de MCP-client in en trek deze onderzoeker in."
   }
 }

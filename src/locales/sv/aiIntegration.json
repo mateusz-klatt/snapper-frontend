@@ -1,13 +1,13 @@
 {
   "page": {
     "title": "AI-integration",
-    "subtitle": "Hantera AI-delegater som ansluter till Snapper via MCP.",
+    "subtitle": "Hantera AI-delegater och AI-forskare som ansluter till Snapper via MCP.",
     "loading": "Laddar AI-integration…",
     "createDelegate": "Skapa delegat"
   },
   "disabled": {
     "title": "AI-integration är inaktiverad",
-    "message": "Aktivera feature flag i Inställningar → Feature Flags för att hantera AI-delegater."
+    "message": "Aktivera AI-integrationen i inställningarna för att hantera AI-delegater och AI-forskare."
   },
   "list": {
     "loadingDelegates": "Laddar delegater…",
@@ -37,7 +37,10 @@
       "expired": "Utgången",
       "soon": "Går snart ut",
       "rotateHint": "Byt ut token genom att skapa en ny delegat, flytta din MCP-klient till dess token och sedan återkalla den här delegaten."
-    }
+    },
+    "title": "AI-delegater",
+    "activeLimit": "{{count}} / {{limit}} aktiva",
+    "loadError": "Det gick inte att läsa in delegaterna."
   },
   "wizard": {
     "title": "Skapa AI-delegat",
@@ -186,5 +189,25 @@
         "message": "Auktoriseringsbegäran kunde inte laddas. Försök igen senare."
       }
     }
+  },
+  "researchers": {
+    "title": "AI-forskare",
+    "create": "Skapa forskare",
+    "createTitle": "Skapa AI-forskare",
+    "createError": "Det gick inte att skapa forskaren.",
+    "loading": "Läser in forskare…",
+    "loadError": "Det gick inte att läsa in forskarna.",
+    "emptyTitle": "Inga AI-forskare ännu",
+    "emptyMessage": "Forskare använder MCP för att läsa data och lämna in analyser.",
+    "loadingDetail": "Läser in forskaren…",
+    "notFound": "Forskaren hittades inte eller är inte tillgänglig.",
+    "viewAriaLabel": "Visa forskaren {{label}}",
+    "revokeTitle": "Återkalla forskaren ”{{label}}”?",
+    "revokeMessage": "Forskarens token återkallas och sessionerna stängs. Åtgärden går inte att ångra.",
+    "revokedToast": "Forskaren återkallades",
+    "revokeError": "Det gick inte att återkalla forskaren.",
+    "snippetHelp": "Använd denna åtkomsttoken i forskarens MCP-klientkonfiguration.",
+    "noTokenHint": "Ingen åtkomsttoken som fortfarande gäller finns registrerad.",
+    "rotateHint": "Skapa en ny forskare för att byta token, konfigurera MCP-klienten med den nya token och återkalla den här forskaren."
   }
 }

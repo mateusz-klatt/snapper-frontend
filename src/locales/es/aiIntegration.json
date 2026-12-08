@@ -1,13 +1,13 @@
 {
   "page": {
     "title": "Integración con IA",
-    "subtitle": "Gestione los delegados de IA que se conectan a Snapper mediante MCP.",
+    "subtitle": "Gestiona los delegados e investigadores de IA que se conectan a Snapper mediante MCP.",
     "loading": "Cargando integración con IA…",
     "createDelegate": "Crear delegado"
   },
   "disabled": {
     "title": "La integración con IA está deshabilitada",
-    "message": "Habilite el indicador de funcionalidad en Configuración → Indicadores de funcionalidad para gestionar los delegados de IA."
+    "message": "Activa la integración de IA en Ajustes para gestionar delegados e investigadores de IA."
   },
   "list": {
     "loadingDelegates": "Cargando delegados…",
@@ -37,7 +37,10 @@
       "expired": "Caducado",
       "soon": "Caduca pronto",
       "rotateHint": "Para sustituir el token, cree un delegado nuevo, cambie su cliente MCP a su token y después revoque este delegado."
-    }
+    },
+    "title": "Delegados de IA",
+    "activeLimit": "{{count}} / {{limit}} activos",
+    "loadError": "No se pudieron cargar los delegados."
   },
   "wizard": {
     "title": "Crear delegado de IA",
@@ -186,5 +189,25 @@
         "message": "No se pudo cargar la solicitud de autorización. Inténtelo de nuevo más tarde."
       }
     }
+  },
+  "researchers": {
+    "title": "Investigadores de IA",
+    "create": "Crear investigador",
+    "createTitle": "Crear investigador de IA",
+    "createError": "No se pudo crear el investigador.",
+    "loading": "Cargando investigadores…",
+    "loadError": "No se pudieron cargar los investigadores.",
+    "emptyTitle": "Aún no hay investigadores de IA",
+    "emptyMessage": "Los investigadores usan MCP para leer datos y enviar análisis.",
+    "loadingDetail": "Cargando investigador…",
+    "notFound": "Investigador no encontrado o no disponible.",
+    "viewAriaLabel": "Ver investigador {{label}}",
+    "revokeTitle": "¿Revocar al investigador «{{label}}»?",
+    "revokeMessage": "Se revocarán sus tokens y se cerrarán sus sesiones. Esta acción es irreversible.",
+    "revokedToast": "Investigador revocado",
+    "revokeError": "No se pudo revocar al investigador.",
+    "snippetHelp": "Usa este token de acceso en la configuración del cliente MCP del investigador.",
+    "noTokenHint": "No hay ningún token de acceso sin revocar registrado.",
+    "rotateHint": "Para sustituir el token, crea un investigador, configura su token en el cliente MCP y revoca a este investigador."
   }
 }

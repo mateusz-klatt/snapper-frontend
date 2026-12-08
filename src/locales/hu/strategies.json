@@ -133,12 +133,15 @@
     "walletLabel": "Tárca",
     "walletPlaceholder": "Válasszon tárcát",
     "paperAnnotation": " (demó)",
-    "refUserLabel": "Stratégia tulajdonosa (felhasználó)",
+    "refUserLabel": "Felhasználó",
     "refOperatorLabel": "Operátor hivatkozása",
     "refWalletLabel": "Tárca hivatkozása",
     "referencePlaceholder": "Válasszon",
-    "scopeHelp": "A tulajdonost felhasználónév alapján azonosítjuk, és a stratégia indításakor ellenőrizzük a hatókörét a kiválasztott operátorral szemben.",
-    "noOperatorsWarning": "Még nincsenek operátorok. Hozzon létre egy operátort és egy hatókör-hozzárendelést, mielőtt hatókörrel rendelkező stratégiát indít."
+    "scopeHelp": "A stratégia indításakor a felhasználónevek feloldása a kiválasztott operátor hatókörében történik.",
+    "noOperatorsWarning": "Még nincsenek operátorok. Hozzon létre egy operátort és egy hatókör-hozzárendelést, mielőtt hatókörrel rendelkező stratégiát indít.",
+    "refAiReviewerLabel": "AI-felülvizsgáló (felhasználó)",
+    "refAiReviewerHelp": "Válasszon aktív AI-delegáltat vagy AI-felülvizsgálót a stratégia felülvizsgálati kérelmeinek kezeléséhez.",
+    "referenceUnavailable": "{{value}} (nem érhető el)"
   },
   "editScopeModal": {
     "title": "Stratégia hatókörének szerkesztése",

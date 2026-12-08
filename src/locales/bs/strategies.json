@@ -133,12 +133,15 @@
     "walletLabel": "Novčanik",
     "walletPlaceholder": "Odaberite novčanik",
     "paperAnnotation": " (demo)",
-    "refUserLabel": "Vlasnik strategije (korisnik)",
+    "refUserLabel": "Korisnik",
     "refOperatorLabel": "Referenca operatora",
     "refWalletLabel": "Referenca novčanika",
     "referencePlaceholder": "Odaberi",
-    "scopeHelp": "Vlasnik se razrješava prema korisničkom imenu i provjerava po opsegu u odnosu na odabranog operatora kada se strategija pokrene.",
-    "noOperatorsWarning": "Još nema operatora. Kreirajte operatora i dodjelu opsega prije pokretanja strategije s opsegom."
+    "scopeHelp": "Pri pokretanju strategije, korisnička imena se traže u opsegu odabranog operatera.",
+    "noOperatorsWarning": "Još nema operatora. Kreirajte operatora i dodjelu opsega prije pokretanja strategije s opsegom.",
+    "refAiReviewerLabel": "AI recenzent (korisnik)",
+    "refAiReviewerHelp": "Odaberite aktivnog AI delegata ili recenzenta za zahtjeve ove strategije za recenziju.",
+    "referenceUnavailable": "{{value}} (nedostupno)"
   },
   "editScopeModal": {
     "title": "Uredi opseg strategije",

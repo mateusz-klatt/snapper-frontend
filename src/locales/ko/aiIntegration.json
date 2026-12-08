@@ -1,13 +1,13 @@
 {
   "page": {
     "title": "AI 연동",
-    "subtitle": "MCP를 통해 Snapper에 연결되는 AI 델리게이트를 관리합니다.",
+    "subtitle": "MCP를 통해 Snapper에 연결하는 AI 대리인과 AI 연구원을 관리합니다.",
     "loading": "AI 연동 로딩 중…",
     "createDelegate": "델리게이트 생성"
   },
   "disabled": {
     "title": "AI 연동이 비활성화됨",
-    "message": "AI 델리게이트를 관리하려면 설정 → 기능 플래그에서 기능 플래그를 활성화하세요."
+    "message": "AI 대리인과 연구원을 관리하려면 설정에서 AI 연동을 활성화하세요."
   },
   "list": {
     "loadingDelegates": "델리게이트 로딩 중…",
@@ -37,7 +37,10 @@
       "expired": "만료됨",
       "soon": "곧 만료",
       "rotateHint": "토큰을 교체하려면 새 델리게이트를 만들고 MCP 클라이언트를 그 토큰으로 바꾼 다음 이 델리게이트를 철회하세요."
-    }
+    },
+    "title": "AI 대리인",
+    "activeLimit": "활성: {{count}} / {{limit}}",
+    "loadError": "대리인을 불러올 수 없습니다."
   },
   "wizard": {
     "title": "AI 델리게이트 생성",
@@ -186,5 +189,25 @@
         "message": "승인 요청을 불러오지 못했습니다. 나중에 다시 시도하세요."
       }
     }
+  },
+  "researchers": {
+    "title": "AI 연구원",
+    "create": "연구원 만들기",
+    "createTitle": "AI 연구원 만들기",
+    "createError": "연구원을 만들 수 없습니다.",
+    "loading": "연구원 목록을 불러오는 중…",
+    "loadError": "연구원 목록을 불러올 수 없습니다.",
+    "emptyTitle": "아직 AI 연구원이 없습니다",
+    "emptyMessage": "연구원은 MCP로 데이터를 읽고 분석을 제출합니다.",
+    "loadingDetail": "연구원을 불러오는 중…",
+    "notFound": "연구원을 찾을 수 없거나 사용할 수 없습니다.",
+    "viewAriaLabel": "연구원 {{label}} 보기",
+    "revokeTitle": "연구원 ‘{{label}}’의 접근 권한을 철회할까요?",
+    "revokeMessage": "연구원의 토큰이 철회되고 세션이 종료됩니다. 이 작업은 취소할 수 없습니다.",
+    "revokedToast": "연구원의 접근 권한을 철회했습니다",
+    "revokeError": "연구원의 접근 권한을 철회할 수 없습니다.",
+    "snippetHelp": "연구원의 MCP 클라이언트 구성에서 이 액세스 토큰을 사용하세요.",
+    "noTokenHint": "철회되지 않은 액세스 토큰이 기록되어 있지 않습니다.",
+    "rotateHint": "토큰을 교체하려면 새 연구원을 만들고 MCP 클라이언트에 새 토큰을 설정한 뒤 이 연구원의 접근 권한을 철회하세요."
   }
 }

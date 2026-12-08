@@ -133,12 +133,15 @@
     "walletLabel": "Portofel",
     "walletPlaceholder": "Selectați un portofel",
     "paperAnnotation": " (demo)",
-    "refUserLabel": "Proprietarul strategiei (utilizator)",
+    "refUserLabel": "Utilizator",
     "refOperatorLabel": "Referință operator",
     "refWalletLabel": "Referință portofel",
     "referencePlaceholder": "Selectați",
-    "scopeHelp": "Proprietarul este rezolvat după numele de utilizator, iar domeniul său este verificat față de operatorul selectat la lansarea strategiei.",
-    "noOperatorsWarning": "Nu există încă operatori. Creați un operator și o acordare de domeniu înainte de a lansa o strategie cu domeniu."
+    "scopeHelp": "La pornirea strategiei, numele de utilizator sunt căutate în domeniul operatorului selectat.",
+    "noOperatorsWarning": "Nu există încă operatori. Creați un operator și o acordare de domeniu înainte de a lansa o strategie cu domeniu.",
+    "refAiReviewerLabel": "Evaluator AI (utilizator)",
+    "refAiReviewerHelp": "Alege un delegat sau evaluator AI activ care să gestioneze cererile de evaluare ale strategiei.",
+    "referenceUnavailable": "{{value}} (indisponibil)"
   },
   "editScopeModal": {
     "title": "Editați domeniul strategiei",

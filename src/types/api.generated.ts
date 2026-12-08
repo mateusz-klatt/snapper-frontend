@@ -42,6 +42,7 @@ type OpenApiOperationCreateTrailingStopApiTrailingStopsPost = Operations["create
 type OpenApiOperationCreateUserApiAuthUsersPost = Operations["create_user_api_auth_users_post"];
 type OpenApiOperationCreateWalletApiWalletsPost = Operations["create_wallet_api_wallets_post"];
 type OpenApiOperationDeactivateDelegateApiAiDelegatesDelegatePublicIdDeactivatePost = Operations["deactivate_delegate_api_ai_delegates__delegate_public_id__deactivate_post"];
+type OpenApiOperationDeactivateResearcherApiAiResearchersResearcherPublicIdDeactivatePost = Operations["deactivate_researcher_api_ai_researchers__researcher_public_id__deactivate_post"];
 type OpenApiOperationDeactivateUserApiAuthUsersUserIdDeactivatePost = Operations["deactivate_user_api_auth_users__user_id__deactivate_post"];
 type OpenApiOperationDeleteDeviceApiDevicesDevicePublicIdDelete = Operations["delete_device_api_devices__device_public_id__delete"];
 type OpenApiOperationDenyConsentApiMcpOauthConsentDenyPost = Operations["deny_consent_api_mcp_oauth_consent_deny_post"];
@@ -88,6 +89,7 @@ type OpenApiOperationGetProcessSummaryApiProcessesSummaryGet = Operations["get_p
 type OpenApiOperationGetPublicFeatureFlagsApiSettingsFeaturesGet = Operations["get_public_feature_flags_api_settings_features_get"];
 type OpenApiOperationGetPushBetaUsersApiSettingsPushBetaUsersGet = Operations["get_push_beta_users_api_settings_push_beta_users_get"];
 type OpenApiOperationGetRelatedInstrumentsApiInstrumentsExchangeNativeSymbolRelatedGet = Operations["_get_related_instruments_api_instruments__exchange___native_symbol__related_get"];
+type OpenApiOperationGetResearcherApiAiResearchersResearcherPublicIdGet = Operations["get_researcher_api_ai_researchers__researcher_public_id__get"];
 type OpenApiOperationGetRetentionMetricsApiMetricsRetentionGet = Operations["get_retention_metrics_api_metrics_retention_get"];
 type OpenApiOperationGetSettingCategoriesApiSettingsCategoriesGet = Operations["get_setting_categories_api_settings_categories_get"];
 type OpenApiOperationGetSignalsApiSignalsGet = Operations["get_signals_api_signals_get"];
@@ -122,6 +124,7 @@ type OpenApiOperationListOperatorsApiOperatorsGet = Operations["list_operators_a
 type OpenApiOperationListPairedExecutionIncidentsApiPairedExecutionIncidentsGet = Operations["list_paired_execution_incidents_api_paired_execution_incidents_get"];
 type OpenApiOperationListPendingAiReviewsApiAiReviewsPendingGet = Operations["list_pending_ai_reviews_api_ai_reviews_pending_get"];
 type OpenApiOperationListProcessRunsApiProcessesRunsGet = Operations["list_process_runs_api_processes_runs_get"];
+type OpenApiOperationListResearchersApiAiResearchersGet = Operations["list_researchers_api_ai_researchers_get"];
 type OpenApiOperationListScopeGrantsApiScopeGrantsGet = Operations["list_scope_grants_api_scope_grants_get"];
 type OpenApiOperationListStrategiesApiStrategiesGet = Operations["list_strategies_api_strategies_get"];
 type OpenApiOperationListStrategyClassesApiBacktestsStrategyClassesGet = Operations["list_strategy_classes_api_backtests_strategy_classes_get"];
@@ -244,7 +247,14 @@ export type Paths = {
         post: OpenApiOperationDeactivateDelegateApiAiDelegatesDelegatePublicIdDeactivatePost;
     }>;
     "/api/ai-researchers": OpenApiPathItem<{
+        get: OpenApiOperationListResearchersApiAiResearchersGet;
         post: OpenApiOperationCreateResearcherApiAiResearchersPost;
+    }>;
+    "/api/ai-researchers/{researcher_public_id}": OpenApiPathItem<{
+        get: OpenApiOperationGetResearcherApiAiResearchersResearcherPublicIdGet;
+    }>;
+    "/api/ai-researchers/{researcher_public_id}/deactivate": OpenApiPathItem<{
+        post: OpenApiOperationDeactivateResearcherApiAiResearchersResearcherPublicIdDeactivatePost;
     }>;
     "/api/ai-reviews/{review_public_id}/decision": OpenApiPathItem<{
         post: OpenApiOperationSubmitAiReviewDecisionRouteApiAiReviewsReviewPublicIdDecisionPost;
@@ -1564,6 +1574,7 @@ export type Components = {
             topic?: string | null | undefined;
             payload: Components["schemas"]["DelegateRead"][];
             count: number;
+            active_limit?: number | null | undefined;
         };
         DelegateRead: {
             public_id: string;
@@ -3091,6 +3102,17 @@ export type Components = {
             topic?: string | null | undefined;
             payload: Components["schemas"]["ResearcherCreatedPayload"];
         };
+        ResearcherListResponse: {
+            type: "researcher_list";
+            sequence_id: number;
+            public_id: string;
+            timestamp: string;
+            session_id: string;
+            topic?: string | null | undefined;
+            payload: Components["schemas"]["ResearcherRead"][];
+            count: number;
+            active_limit?: number | null | undefined;
+        };
         ResearcherRead: {
             public_id: string;
             username: string;
@@ -3098,6 +3120,16 @@ export type Components = {
             created_by_user_public_id: string;
             created_at: string;
             is_active: boolean;
+            token_expires_at?: string | null | undefined;
+        };
+        ResearcherResponse: {
+            type: "researcher_response";
+            sequence_id: number;
+            public_id: string;
+            timestamp: string;
+            session_id: string;
+            topic?: string | null | undefined;
+            payload: Components["schemas"]["ResearcherRead"];
         };
         RestRateData: {
             type: "rest_rate";
@@ -3987,6 +4019,15 @@ export type Components = {
         ResearcherCreateBody: {
             label: string;
             permissions?: Components["schemas"]["Permission"][] | null;
+        };
+        ResearcherDeactivateRequest: {
+            type?: "researcher_deactivate_request";
+            sequence_id: number;
+            public_id: string;
+            timestamp: string;
+            session_id: string;
+            topic?: string | null;
+            payload: Components["schemas"]["DelegateDeactivateBody"];
         };
         AiReviewDecisionCommand: {
             type?: "ai_review_decision_command";
@@ -5207,6 +5248,25 @@ export interface Operations {
             };
         };
     };
+    list_researchers_api_ai_researchers_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["ResearcherListResponse"];
+                };
+            };
+        };
+    };
     create_researcher_api_ai_researchers_post: {
         parameters: {
             query?: never;
@@ -5226,6 +5286,80 @@ export interface Operations {
                 };
                 content: {
                     "application/json": Components["schemas"]["ResearcherCreatedResponse"];
+                };
+            };
+        };
+    };
+    get_researcher_api_ai_researchers__researcher_public_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                researcher_public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["ResearcherResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    deactivate_researcher_api_ai_researchers__researcher_public_id__deactivate_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                researcher_public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": Components["schemas"]["ResearcherDeactivateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["ResearcherResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["HTTPValidationError"];
                 };
             };
         };

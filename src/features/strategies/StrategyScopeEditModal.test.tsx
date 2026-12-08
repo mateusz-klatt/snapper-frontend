@@ -37,12 +37,12 @@ const WALLETS = [
   { public_id: 'wal-paper-uuid', label: 'paper', is_paper: true },
   { public_id: 'wal-live-uuid', label: 'live', is_paper: false },
 ]
-const USERS = [{ public_id: 'usr-bob-uuid', username: 'bob' }]
+const USERS = [{ public_id: 'usr-bob-uuid', username: 'bob', is_active: true, role: 'ai_delegate' }]
 
 const mockCatalogues = (options?: {
   operators?: { public_id: string; label: string }[]
   wallets?: { public_id: string; label: string; is_paper?: boolean }[]
-  users?: { public_id: string; username: string }[]
+  users?: { public_id: string; username: string; is_active?: boolean; role?: string }[]
 }): void => {
   vi.mocked(useOperators).mockReturnValue({
     data: options?.operators ? { payload: options.operators } : undefined,
@@ -143,7 +143,7 @@ describe('StrategyScopeEditModal', () => {
     expect(screen.getByText(/p7_heartbeat_consult_btc_1h/)).toBeInTheDocument()
     expect((screen.getByLabelText('Operator') as HTMLSelectElement).value).toBe('op-default-uuid')
     expect((screen.getByLabelText('Wallet') as HTMLSelectElement).value).toBe('wal-paper-uuid')
-    const refSelect = screen.getByLabelText('Strategy owner (user)') as HTMLSelectElement
+    const refSelect = screen.getByLabelText('AI reviewer (user)') as HTMLSelectElement
 
     expect(refSelect.value).toBe('label:bob')
   })
@@ -244,15 +244,62 @@ describe('StrategyScopeEditModal', () => {
     const save = screen.getByRole('button', { name: 'Save scope' }) as HTMLButtonElement
 
     expect(save.disabled).toBe(true)
-    fireEvent.change(screen.getByLabelText('Strategy owner (user)'), {
+    fireEvent.change(screen.getByLabelText('AI reviewer (user)'), {
       target: { value: 'label:bob' },
     })
     await waitFor(() => expect(save.disabled).toBe(false))
   })
 
+  it('keeps a stale reviewer visible and offers only active reviewer accounts', () => {
+    const staleTarget = {
+      ...TARGET,
+      parameters: { ...TARGET.parameters, params: { ai_review_user_public_id: 'label:missing' } },
+    }
+
+    mockCatalogues({
+      operators: OPERATORS,
+      wallets: WALLETS,
+      users: [
+        ...USERS,
+        { public_id: 'legacy-id', username: 'legacy', is_active: true, role: 'ai_reviewer' },
+        { public_id: 'inactive-id', username: 'inactive', is_active: false, role: 'ai_delegate' },
+        { public_id: 'admin-id', username: 'admin', is_active: true, role: 'admin' },
+      ],
+    })
+    renderWithProviders(<StrategyScopeEditModal open onClose={onClose} target={staleTarget} />)
+    const reviewer = screen.getByLabelText('AI reviewer (user)')
+
+    expect(reviewer).toHaveValue('label:missing')
+    expect(screen.getByRole('option', { name: 'label:missing (unavailable)' })).toBeDisabled()
+    expect(screen.getByRole('option', { name: 'bob' })).toBeInTheDocument()
+    expect(screen.getByRole('option', { name: 'legacy' })).toBeInTheDocument()
+    expect(screen.queryByRole('option', { name: /^(inactive|admin)$/ })).not.toBeInTheDocument()
+    expect(reviewer).toHaveAccessibleDescription(/review requests/)
+  })
+
+  it('resolves a persisted reviewer public ID to the active reviewer name', () => {
+    const target = {
+      ...TARGET,
+      parameters: { ...TARGET.parameters, params: { ai_review_user_public_id: 'usr-bob-uuid' } },
+    }
+
+    renderWithProviders(<StrategyScopeEditModal open onClose={onClose} target={target} />)
+    expect(screen.getByLabelText('AI reviewer (user)')).toHaveValue('usr-bob-uuid')
+    expect(screen.getByRole('option', { name: 'bob' })).toBeEnabled()
+  })
+
+  it('keeps other user references generic', () => {
+    mockSchema({ alternate_user_public_id: 'user' })
+    renderWithProviders(<StrategyScopeEditModal open onClose={onClose} target={TARGET} />)
+    const user = screen.getByLabelText('User')
+
+    expect(user).not.toHaveAttribute('aria-describedby')
+    expect(screen.getByRole('option', { name: 'bob' })).toBeInTheDocument()
+  })
+
   it('falls back to an empty reference map when the schema has no reference params', () => {
     mockSchema(null)
     renderWithProviders(<StrategyScopeEditModal open onClose={onClose} target={TARGET} />)
-    expect(screen.queryByLabelText('Strategy owner (user)')).not.toBeInTheDocument()
+    expect(screen.queryByLabelText('AI reviewer (user)')).not.toBeInTheDocument()
   })
 })

@@ -1,13 +1,13 @@
 {
   "page": {
     "title": "Tích hợp AI",
-    "subtitle": "Quản lý các delegate AI kết nối với Snapper qua MCP.",
+    "subtitle": "Quản lý các đại diện AI và nhà nghiên cứu AI kết nối với Snapper qua MCP.",
     "loading": "Đang tải tích hợp AI…",
     "createDelegate": "Tạo delegate"
   },
   "disabled": {
     "title": "Tích hợp AI đang bị tắt",
-    "message": "Bật feature flag trong Cài đặt → Feature Flags để quản lý delegate AI."
+    "message": "Bật tích hợp AI trong phần cài đặt để quản lý đại diện và nhà nghiên cứu AI."
   },
   "list": {
     "loadingDelegates": "Đang tải delegate…",
@@ -37,7 +37,10 @@
       "expired": "Đã hết hạn",
       "soon": "Sắp hết hạn",
       "rotateHint": "Để thay token, hãy tạo delegate mới, chuyển MCP client sang token của delegate đó, rồi thu hồi delegate này."
-    }
+    },
+    "title": "Đại diện AI",
+    "activeLimit": "Đang hoạt động: {{count}} / {{limit}}",
+    "loadError": "Không tải được danh sách đại diện."
   },
   "wizard": {
     "title": "Tạo delegate AI",
@@ -186,5 +189,25 @@
         "message": "Không thể tải yêu cầu cấp quyền. Vui lòng thử lại sau."
       }
     }
+  },
+  "researchers": {
+    "title": "Nhà nghiên cứu AI",
+    "create": "Tạo nhà nghiên cứu",
+    "createTitle": "Tạo nhà nghiên cứu AI",
+    "createError": "Không tạo được nhà nghiên cứu.",
+    "loading": "Đang tải danh sách nhà nghiên cứu…",
+    "loadError": "Không tải được danh sách nhà nghiên cứu.",
+    "emptyTitle": "Chưa có nhà nghiên cứu AI",
+    "emptyMessage": "Nhà nghiên cứu dùng MCP để đọc dữ liệu và gửi phân tích.",
+    "loadingDetail": "Đang tải nhà nghiên cứu…",
+    "notFound": "Không tìm thấy nhà nghiên cứu hoặc nhà nghiên cứu không khả dụng.",
+    "viewAriaLabel": "Xem nhà nghiên cứu {{label}}",
+    "revokeTitle": "Thu hồi quyền truy cập của nhà nghiên cứu “{{label}}”?",
+    "revokeMessage": "Mã truy cập sẽ bị thu hồi và các phiên sẽ bị đóng. Không thể hoàn tác thao tác này.",
+    "revokedToast": "Đã thu hồi quyền truy cập của nhà nghiên cứu",
+    "revokeError": "Không thể thu hồi quyền truy cập của nhà nghiên cứu.",
+    "snippetHelp": "Dùng mã truy cập này trong cấu hình ứng dụng khách MCP của nhà nghiên cứu.",
+    "noTokenHint": "Không có mã truy cập chưa bị thu hồi nào được ghi nhận.",
+    "rotateHint": "Để thay mã, hãy tạo nhà nghiên cứu mới, cấu hình mã mới trong ứng dụng khách MCP rồi thu hồi quyền truy cập của nhà nghiên cứu này."
   }
 }

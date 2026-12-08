@@ -1,13 +1,13 @@
 {
   "page": {
     "title": "AI-integráció",
-    "subtitle": "A Snapperhez MCP-n keresztül csatlakozó AI-delegáltak kezelése.",
+    "subtitle": "Kezelje az MCP-n keresztül a Snapperhez csatlakozó AI-delegáltakat és AI-kutatókat.",
     "loading": "AI-integráció betöltése…",
     "createDelegate": "Delegált létrehozása"
   },
   "disabled": {
     "title": "Az AI-integráció le van tiltva",
-    "message": "Az AI-delegáltak kezeléséhez engedélyezze a funkciójelzőt a Beállítások → Funkciójelzők alatt."
+    "message": "Az AI-delegáltak és AI-kutatók kezeléséhez engedélyezze az AI-integrációt a beállításokban."
   },
   "list": {
     "loadingDelegates": "Delegáltak betöltése…",
@@ -37,7 +37,10 @@
       "expired": "Lejárt",
       "soon": "Hamarosan lejár",
       "rotateHint": "A token cseréjéhez hozzon létre új delegáltat, állítsa át az MCP-klienst annak tokenjére, majd vonja vissza ezt a delegáltat."
-    }
+    },
+    "title": "AI-delegáltak",
+    "activeLimit": "Aktív: {{count}} / {{limit}}",
+    "loadError": "A delegáltak betöltése nem sikerült."
   },
   "wizard": {
     "title": "AI-delegált létrehozása",
@@ -186,5 +189,25 @@
         "message": "Nem sikerült betölteni az engedélyezési kérelmet. Próbálja újra később."
       }
     }
+  },
+  "researchers": {
+    "title": "AI-kutatók",
+    "create": "Kutató létrehozása",
+    "createTitle": "AI-kutató létrehozása",
+    "createError": "A kutató létrehozása nem sikerült.",
+    "loading": "Kutatók betöltése…",
+    "loadError": "A kutatók betöltése nem sikerült.",
+    "emptyTitle": "Még nincsenek AI-kutatók",
+    "emptyMessage": "A kutatók az MCP-n keresztül olvasnak adatokat és küldenek elemzéseket.",
+    "loadingDetail": "Kutató betöltése…",
+    "notFound": "A kutató nem található vagy nem érhető el.",
+    "viewAriaLabel": "{{label}} kutató megtekintése",
+    "revokeTitle": "Visszavonja a(z) „{{label}}” kutató hozzáférését?",
+    "revokeMessage": "A rendszer visszavonja a tokeneket, és lezárja a munkameneteket. A művelet nem vonható vissza.",
+    "revokedToast": "A kutató hozzáférése visszavonva",
+    "revokeError": "A kutató hozzáférésének visszavonása nem sikerült.",
+    "snippetHelp": "Használja ezt a hozzáférési tokent a kutató MCP-kliensének beállításaiban.",
+    "noTokenHint": "Nincs nyilvántartott, vissza nem vont hozzáférési token.",
+    "rotateHint": "A token cseréjéhez hozzon létre új kutatót, állítsa be a tokenjét az MCP-kliensben, majd vonja vissza a jelenlegi kutató hozzáférését."
   }
 }

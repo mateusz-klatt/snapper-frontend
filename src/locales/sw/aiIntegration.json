@@ -1,13 +1,13 @@
 {
   "page": {
     "title": "Muunganisho wa AI",
-    "subtitle": "Simamia wajumbe wa AI wanaounganisha na Snapper kupitia MCP.",
+    "subtitle": "Dhibiti wajumbe na watafiti wa AI wanaounganishwa na Snapper kupitia MCP.",
     "loading": "Inapakia muunganisho wa AI…",
     "createDelegate": "Unda mjumbe"
   },
   "disabled": {
     "title": "Muunganisho wa AI umezimwa",
-    "message": "Washa feature flag kwenye Mipangilio → Feature Flags ili kusimamia wajumbe wa AI."
+    "message": "Washa ujumuishaji wa AI katika mipangilio ili kudhibiti wajumbe na watafiti wa AI."
   },
   "list": {
     "loadingDelegates": "Inapakia wajumbe…",
@@ -37,7 +37,10 @@
       "expired": "Imeisha muda",
       "soon": "Inaisha hivi karibuni",
       "rotateHint": "Ili kubadilisha tokeni, unda mjumbe mpya, hamishia mteja wako wa MCP kwenye tokeni yake, kisha batilisha mjumbe huyu."
-    }
+    },
+    "title": "Wajumbe wa AI",
+    "activeLimit": "Amilifu: {{count}} / {{limit}}",
+    "loadError": "Imeshindwa kupakia wajumbe."
   },
   "wizard": {
     "title": "Unda mjumbe wa AI",
@@ -186,5 +189,25 @@
         "message": "Ombi la idhini halikuweza kupakiwa. Jaribu tena baadaye."
       }
     }
+  },
+  "researchers": {
+    "title": "Watafiti wa AI",
+    "create": "Unda mtafiti",
+    "createTitle": "Unda mtafiti wa AI",
+    "createError": "Imeshindwa kuunda mtafiti.",
+    "loading": "Inapakia orodha ya watafiti…",
+    "loadError": "Imeshindwa kupakia orodha ya watafiti.",
+    "emptyTitle": "Bado hakuna watafiti wa AI",
+    "emptyMessage": "Watafiti hutumia MCP kusoma data na kuwasilisha uchambuzi.",
+    "loadingDetail": "Inapakia mtafiti…",
+    "notFound": "Mtafiti hakupatikana au hapatikani.",
+    "viewAriaLabel": "Tazama mtafiti {{label}}",
+    "revokeTitle": "Batilisha ufikiaji wa mtafiti “{{label}}”?",
+    "revokeMessage": "Tokeni za mtafiti zitabatilishwa na vipindi vyake vitafungwa. Hatua hii haiwezi kutenduliwa.",
+    "revokedToast": "Ufikiaji wa mtafiti umebatilishwa",
+    "revokeError": "Imeshindwa kubatilisha ufikiaji wa mtafiti.",
+    "snippetHelp": "Tumia tokeni hii ya ufikiaji katika usanidi wa kiteja cha MCP cha mtafiti.",
+    "noTokenHint": "Hakuna tokeni isiyobatilishwa ya ufikiaji iliyorekodiwa.",
+    "rotateHint": "Ili kubadilisha tokeni, unda mtafiti mpya, sanidi tokeni yake katika kiteja cha MCP, kisha batilisha ufikiaji wa mtafiti huyu."
   }
 }

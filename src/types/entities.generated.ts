@@ -1360,6 +1360,19 @@ export interface ResearcherCreate {
 }
 
 /**
+ * ResearcherDeactivate request entity.
+ * Use with researcherDeactivateToAPI() transform.
+ */
+export interface ResearcherDeactivate {
+  sequenceId: number
+  publicId: string
+  timestamp: Date
+  sessionId: string
+  topic?: string | null
+  payload: Record<string, unknown>
+}
+
+/**
  * AiReviewDecision request entity.
  * Use with aiReviewDecisionToAPI() transform.
  */

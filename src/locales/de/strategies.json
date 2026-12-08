@@ -133,12 +133,15 @@
     "walletLabel": "Wallet",
     "walletPlaceholder": "Wallet auswählen",
     "paperAnnotation": " (Simulation)",
-    "refUserLabel": "Strategieeigentümer (Benutzer)",
+    "refUserLabel": "Benutzer",
     "refOperatorLabel": "Operator-Referenz",
     "refWalletLabel": "Wallet-Referenz",
     "referencePlaceholder": "Auswählen",
-    "scopeHelp": "Der Eigentümer wird über den Benutzernamen aufgelöst und beim Start der Strategie gegen den ausgewählten Operator auf den Scope geprüft.",
-    "noOperatorsWarning": "Es sind noch keine Operatoren vorhanden. Erstellen Sie einen Operator und eine Scope-Freigabe, bevor Sie eine Strategie mit Scope starten."
+    "scopeHelp": "Beim Start der Strategie werden Benutzernamen im Geltungsbereich des ausgewählten Operators aufgelöst.",
+    "noOperatorsWarning": "Es sind noch keine Operatoren vorhanden. Erstellen Sie einen Operator und eine Scope-Freigabe, bevor Sie eine Strategie mit Scope starten.",
+    "refAiReviewerLabel": "KI-Reviewer (Benutzer)",
+    "refAiReviewerHelp": "Wählen Sie einen aktiven KI-Delegierten oder KI-Reviewer für die Prüfanforderungen dieser Strategie.",
+    "referenceUnavailable": "{{value}} (nicht verfügbar)"
   },
   "editScopeModal": {
     "title": "Strategie-Scope bearbeiten",

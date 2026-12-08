@@ -7,7 +7,11 @@ import type { DelegateCreatedPayload } from '../../types/api'
 
 export function ConfigSnippetGenerator({
   payload,
-}: Readonly<{ payload: DelegateCreatedPayload }>): React.ReactElement {
+  researcher = false,
+}: Readonly<{
+  payload: Pick<DelegateCreatedPayload, 'access_token'>
+  researcher?: boolean
+}>): React.ReactElement {
   const { t } = useTranslation('aiIntegration')
   const [copied, setCopied] = useState(false)
   const copiedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -66,7 +70,9 @@ export function ConfigSnippetGenerator({
           value={snippet}
           className='w-full font-mono text-xs p-3 rounded-lg border border-dark-600 bg-dark-700 text-muted-100'
         />
-        <p className='mt-2 text-xs text-muted-600'>{t('snippet.snippetHelp')}</p>
+        <p className='mt-2 text-xs text-muted-600'>
+          {researcher ? t('researchers.snippetHelp') : t('snippet.snippetHelp')}
+        </p>
       </div>
 
       <div className='flex items-center justify-between'>

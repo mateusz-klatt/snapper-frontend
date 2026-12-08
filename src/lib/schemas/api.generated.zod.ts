@@ -1548,6 +1548,7 @@ const _ResearcherReadRawSchema = z
     created_by_user_public_id: z.string(),
     created_at: z.iso.datetime(),
     is_active: z.boolean(),
+    token_expires_at: z.iso.datetime().nullable().optional(),
   })
   .strict()
 
@@ -3420,6 +3421,41 @@ export const ResearcherCreatedPayloadSchema =
     Components['schemas']['ResearcherCreatedPayload']
   >
 
+const _ResearcherListResponseRawSchema = z
+  .object({
+    type: z.literal('researcher_list'),
+    sequence_id: z.number().int(),
+    public_id: z.string(),
+    timestamp: z.iso.datetime(),
+    session_id: z.string(),
+    topic: z.string().nullable().optional(),
+    payload: z.array(ResearcherReadSchema),
+    count: z.number().int(),
+    active_limit: z.number().int().nullable().optional(),
+  })
+  .strict()
+
+export const ResearcherListResponseSchema =
+  _ResearcherListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['ResearcherListResponse']
+  >
+
+const _ResearcherResponseRawSchema = z
+  .object({
+    type: z.literal('researcher_response'),
+    sequence_id: z.number().int(),
+    public_id: z.string(),
+    timestamp: z.iso.datetime(),
+    session_id: z.string(),
+    topic: z.string().nullable().optional(),
+    payload: ResearcherReadSchema,
+  })
+  .strict()
+
+export const ResearcherResponseSchema = _ResearcherResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['ResearcherResponse']
+>
+
 const _RestRateDataRawSchema = z
   .object({
     type: z.literal('rest_rate'),
@@ -4102,6 +4138,23 @@ const _DelegateDeactivateRequestRawSchema = z
 export const DelegateDeactivateRequestSchema =
   _DelegateDeactivateRequestRawSchema as unknown as z.ZodType<
     Components['schemas']['DelegateDeactivateRequest']
+  >
+
+const _ResearcherDeactivateRequestRawSchema = z
+  .object({
+    type: z.literal('researcher_deactivate_request').optional(),
+    sequence_id: z.number().int(),
+    public_id: z.string(),
+    timestamp: z.iso.datetime(),
+    session_id: z.string(),
+    topic: z.string().nullable().optional(),
+    payload: DelegateDeactivateBodySchema,
+  })
+  .strict()
+
+export const ResearcherDeactivateRequestSchema =
+  _ResearcherDeactivateRequestRawSchema as unknown as z.ZodType<
+    Components['schemas']['ResearcherDeactivateRequest']
   >
 
 const _AiReviewDecisionCommandRawSchema = z
@@ -6254,6 +6307,7 @@ const _DelegateListResponseRawSchema = z
     topic: z.string().nullable().optional(),
     payload: z.array(DelegateReadSchema),
     count: z.number().int(),
+    active_limit: z.number().int().nullable().optional(),
   })
   .strict()
 
@@ -6607,6 +6661,8 @@ export type SetCredentialReconciliationMethodBody =
   Components['schemas']['SetCredentialReconciliationMethodBody']
 export type RelatedInstrumentsGroup = Components['schemas']['RelatedInstrumentsGroup']
 export type ResearcherCreatedPayload = Components['schemas']['ResearcherCreatedPayload']
+export type ResearcherListResponse = Components['schemas']['ResearcherListResponse']
+export type ResearcherResponse = Components['schemas']['ResearcherResponse']
 export type RestRateData = Components['schemas']['RestRateData']
 export type RetentionRunData = Components['schemas']['RetentionRunData']
 export type ContinuousSeriesPartialResponse =
@@ -6648,6 +6704,7 @@ export type SettingUpdate = Components['schemas']['SettingUpdate']
 export type UpdatePushBetaUsersCommand = Components['schemas']['UpdatePushBetaUsersCommand']
 export type RemoveSettingRequest = Components['schemas']['RemoveSettingRequest']
 export type DelegateDeactivateRequest = Components['schemas']['DelegateDeactivateRequest']
+export type ResearcherDeactivateRequest = Components['schemas']['ResearcherDeactivateRequest']
 export type AiReviewDecisionCommand = Components['schemas']['AiReviewDecisionCommand']
 export type UpdateUserAlertDefaultCommand = Components['schemas']['UpdateUserAlertDefaultCommand']
 export type RegisterAndroidDeviceCommand = Components['schemas']['RegisterAndroidDeviceCommand']

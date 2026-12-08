@@ -133,12 +133,15 @@
     "walletLabel": "Lompakko",
     "walletPlaceholder": "Valitse lompakko",
     "paperAnnotation": " (demo)",
-    "refUserLabel": "Strategian omistaja (käyttäjä)",
+    "refUserLabel": "Käyttäjä",
     "refOperatorLabel": "Operaattorin viite",
     "refWalletLabel": "Lompakon viite",
     "referencePlaceholder": "Valitse",
-    "scopeHelp": "Omistaja ratkaistaan käyttäjänimen perusteella ja hänen scope-oikeutensa tarkistetaan valittua operaattoria vasten strategian käynnistyessä.",
-    "noOperatorsWarning": "Operaattoreita ei ole vielä. Luo operaattori ja scope-valtuutus ennen scoped-strategian käynnistämistä."
+    "scopeHelp": "Strategian käynnistyessä käyttäjänimet haetaan valitun operaattorin piiristä.",
+    "noOperatorsWarning": "Operaattoreita ei ole vielä. Luo operaattori ja scope-valtuutus ennen scoped-strategian käynnistämistä.",
+    "refAiReviewerLabel": "Tekoälyarvioija (käyttäjä)",
+    "refAiReviewerHelp": "Valitse aktiivinen tekoälydelegaatti tai -arvioija käsittelemään strategian arviointipyynnöt.",
+    "referenceUnavailable": "{{value}} (ei käytettävissä)"
   },
   "editScopeModal": {
     "title": "Muokkaa strategian scopea",

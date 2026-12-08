@@ -1,13 +1,13 @@
 {
   "page": {
     "title": "Integrasi AI",
-    "subtitle": "Urus delegat AI yang bersambung ke Snapper melalui MCP.",
+    "subtitle": "Urus pewakil dan penyelidik AI yang disambungkan ke Snapper melalui MCP.",
     "loading": "Memuatkan integrasi AI…",
     "createDelegate": "Cipta delegat"
   },
   "disabled": {
     "title": "Integrasi AI dinyahdayakan",
-    "message": "Dayakan feature flag dalam Tetapan → Feature Flags untuk mengurus delegat AI."
+    "message": "Dayakan penyepaduan AI dalam tetapan untuk mengurus pewakil dan penyelidik AI."
   },
   "list": {
     "loadingDelegates": "Memuatkan delegat…",
@@ -37,7 +37,10 @@
       "expired": "Tamat tempoh",
       "soon": "Akan tamat tempoh",
       "rotateHint": "Untuk menggantikan token, cipta delegat baharu, alihkan klien MCP anda ke tokennya, kemudian batalkan delegat ini."
-    }
+    },
+    "title": "Pewakil AI",
+    "activeLimit": "Aktif: {{count}} / {{limit}}",
+    "loadError": "Pewakil tidak dapat dimuatkan."
   },
   "wizard": {
     "title": "Cipta delegat AI",
@@ -186,5 +189,25 @@
         "message": "Permintaan kebenaran tidak dapat dimuatkan. Cuba lagi kemudian."
       }
     }
+  },
+  "researchers": {
+    "title": "Penyelidik AI",
+    "create": "Cipta penyelidik",
+    "createTitle": "Cipta penyelidik AI",
+    "createError": "Penyelidik tidak dapat dicipta.",
+    "loading": "Memuatkan senarai penyelidik…",
+    "loadError": "Senarai penyelidik tidak dapat dimuatkan.",
+    "emptyTitle": "Belum ada penyelidik AI",
+    "emptyMessage": "Penyelidik menggunakan MCP untuk membaca data dan menyerahkan analisis.",
+    "loadingDetail": "Memuatkan penyelidik…",
+    "notFound": "Penyelidik tidak ditemui atau tidak tersedia.",
+    "viewAriaLabel": "Lihat penyelidik {{label}}",
+    "revokeTitle": "Batalkan akses penyelidik “{{label}}”?",
+    "revokeMessage": "Token akses akan dibatalkan dan sesi akan ditutup. Tindakan ini tidak boleh dibuat asal.",
+    "revokedToast": "Akses penyelidik dibatalkan",
+    "revokeError": "Akses penyelidik tidak dapat dibatalkan.",
+    "snippetHelp": "Gunakan token akses ini dalam konfigurasi klien MCP penyelidik.",
+    "noTokenHint": "Tiada token akses yang belum dibatalkan direkodkan.",
+    "rotateHint": "Untuk menggantikan token, cipta penyelidik baharu, konfigurasikan tokennya pada klien MCP, kemudian batalkan akses penyelidik ini."
   }
 }

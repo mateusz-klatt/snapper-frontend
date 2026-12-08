@@ -133,12 +133,15 @@
     "walletLabel": "Portfel",
     "walletPlaceholder": "Wybierz portfel",
     "paperAnnotation": " (demo)",
-    "refUserLabel": "Właściciel strategii (użytkownik)",
+    "refUserLabel": "Użytkownik",
     "refOperatorLabel": "Referencja operatora",
     "refWalletLabel": "Referencja portfela",
     "referencePlaceholder": "Wybierz",
-    "scopeHelp": "Właściciel jest ustalany na podstawie nazwy użytkownika, a podczas uruchamiania strategii jego zakres jest sprawdzany względem wybranego operatora.",
-    "noOperatorsWarning": "Nie ma jeszcze operatorów. Utwórz operatora i nadanie zakresu przed uruchomieniem strategii z zakresem."
+    "scopeHelp": "Podczas uruchamiania strategii użytkownicy wybrani według nazwy są wyszukiwani w zakresie wybranego operatora.",
+    "noOperatorsWarning": "Nie ma jeszcze operatorów. Utwórz operatora i nadanie zakresu przed uruchomieniem strategii z zakresem.",
+    "refAiReviewerLabel": "Recenzent AI (użytkownik)",
+    "refAiReviewerHelp": "Wybierz aktywnego delegata lub recenzenta AI, który będzie odpowiadać na prośby tej strategii o recenzję.",
+    "referenceUnavailable": "{{value}} (niedostępny)"
   },
   "editScopeModal": {
     "title": "Edytuj zakres strategii",

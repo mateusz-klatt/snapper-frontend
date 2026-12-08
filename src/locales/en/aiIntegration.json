@@ -1,13 +1,13 @@
 {
   "page": {
     "title": "AI Integration",
-    "subtitle": "Manage AI delegates that connect to Snapper via MCP.",
+    "subtitle": "Manage AI delegates and researchers that connect to Snapper via MCP.",
     "loading": "Loading AI integration…",
     "createDelegate": "Create delegate"
   },
   "disabled": {
     "title": "AI Integration is disabled",
-    "message": "Enable the feature flag in Settings → Feature Flags to manage AI delegates."
+    "message": "Enable the AI integration feature flag in Settings to manage AI delegates and researchers."
   },
   "list": {
     "loadingDelegates": "Loading delegates…",
@@ -37,7 +37,10 @@
       "expired": "Expired",
       "soon": "Expires soon",
       "rotateHint": "To replace the token, create a new delegate, move your MCP client to its token, then revoke this delegate."
-    }
+    },
+    "title": "AI delegates",
+    "activeLimit": "{{count}} / {{limit}} active",
+    "loadError": "Could not load delegates."
   },
   "wizard": {
     "title": "Create AI delegate",
@@ -186,5 +189,25 @@
         "message": "The authorization request could not be loaded. Try again later."
       }
     }
+  },
+  "researchers": {
+    "title": "AI researchers",
+    "create": "Create researcher",
+    "createTitle": "Create AI researcher",
+    "createError": "Could not create researcher.",
+    "loading": "Loading researchers…",
+    "loadError": "Could not load researchers.",
+    "emptyTitle": "No AI researchers yet",
+    "emptyMessage": "Researchers use MCP to read data and submit research.",
+    "loadingDetail": "Loading researcher…",
+    "notFound": "Researcher not found or unavailable.",
+    "viewAriaLabel": "View researcher {{label}}",
+    "revokeTitle": "Revoke researcher \"{{label}}\"?",
+    "revokeMessage": "This revokes the researcher’s tokens and closes its sessions. This cannot be undone.",
+    "revokedToast": "Researcher revoked",
+    "revokeError": "Failed to revoke researcher",
+    "snippetHelp": "Use this access token in the researcher’s MCP client configuration.",
+    "noTokenHint": "No unrevoked access token is recorded.",
+    "rotateHint": "To replace the token, create a new researcher, move your MCP client to its token, then revoke this researcher."
   }
 }

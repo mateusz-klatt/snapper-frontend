@@ -133,12 +133,15 @@
     "walletLabel": "Portefeuille",
     "walletPlaceholder": "Sélectionner un portefeuille",
     "paperAnnotation": " (démo)",
-    "refUserLabel": "Propriétaire de la stratégie (utilisateur)",
+    "refUserLabel": "Utilisateur",
     "refOperatorLabel": "Référence de l’opérateur",
     "refWalletLabel": "Référence du portefeuille",
     "referencePlaceholder": "Sélectionner",
-    "scopeHelp": "Le propriétaire est résolu par nom d’utilisateur et son périmètre est vérifié par rapport à l’opérateur sélectionné au lancement de la stratégie.",
-    "noOperatorsWarning": "Aucun opérateur n’existe encore. Créez un opérateur et une autorisation de périmètre avant de lancer une stratégie avec périmètre."
+    "scopeHelp": "Au lancement de la stratégie, les noms d’utilisateur sont résolus dans le périmètre de l’opérateur sélectionné.",
+    "noOperatorsWarning": "Aucun opérateur n’existe encore. Créez un opérateur et une autorisation de périmètre avant de lancer une stratégie avec périmètre.",
+    "refAiReviewerLabel": "Réviseur IA (utilisateur)",
+    "refAiReviewerHelp": "Sélectionnez un délégué ou un réviseur IA actif pour traiter les demandes de révision de cette stratégie.",
+    "referenceUnavailable": "{{value}} (indisponible)"
   },
   "editScopeModal": {
     "title": "Modifier le périmètre de la stratégie",
