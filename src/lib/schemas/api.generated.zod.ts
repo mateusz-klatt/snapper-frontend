@@ -857,6 +857,51 @@ export const LimitsMetricsSchema = _LimitsMetricsRawSchema as unknown as z.ZodTy
   Components['schemas']['LimitsMetrics']
 >
 
+const _LiveHaltCancelResultRawSchema = z
+  .object({
+    target_command_public_id: z.string(),
+    client_order_id: z.string(),
+    exchange: z.string(),
+    instrument: z.string(),
+    target_status: z.string(),
+    cancel_command_public_id: z.string().nullable(),
+    cancel_status: z.string().nullable(),
+    cancel_error: z.string().nullable(),
+    attempt: z.number().int(),
+    outcome: z.enum(['requested', 'pending', 'failed', 'unrequested']),
+  })
+  .strict()
+
+export const LiveHaltCancelResultSchema = _LiveHaltCancelResultRawSchema as unknown as z.ZodType<
+  Components['schemas']['LiveHaltCancelResult']
+>
+
+const _LiveHaltRequestRawSchema = z
+  .object({
+    reason: z.string().min(1).max(256),
+  })
+  .strict()
+
+export const LiveHaltRequestSchema = _LiveHaltRequestRawSchema as unknown as z.ZodType<
+  Components['schemas']['LiveHaltRequest']
+>
+
+const _LiveHaltStateRawSchema = z
+  .object({
+    latched: z.boolean(),
+    latch_public_id: z.string().nullable().optional(),
+    reason: z.string().nullable().optional(),
+    actor_kind: z.string().nullable().optional(),
+    actor: z.string().nullable().optional(),
+    latched_at: z.iso.datetime().nullable().optional(),
+    changed_at: z.iso.datetime().nullable().optional(),
+  })
+  .strict()
+
+export const LiveHaltStateSchema = _LiveHaltStateRawSchema as unknown as z.ZodType<
+  Components['schemas']['LiveHaltState']
+>
+
 const _MarketDataCoverageExchangeRawSchema = z
   .object({
     exchange: z.string(),
@@ -2941,6 +2986,19 @@ export const MarketFeedHealthPayloadSchema =
   _MarketFeedHealthPayloadRawSchema as unknown as z.ZodType<
     Components['schemas']['MarketFeedHealthPayload']
   >
+
+const _LiveHaltSweepReportRawSchema = z
+  .object({
+    state: LiveHaltStateSchema,
+    already_latched: z.boolean(),
+    results: z.array(LiveHaltCancelResultSchema),
+    sweep_error: z.string().nullable().optional(),
+  })
+  .strict()
+
+export const LiveHaltSweepReportSchema = _LiveHaltSweepReportRawSchema as unknown as z.ZodType<
+  Components['schemas']['LiveHaltSweepReport']
+>
 
 const _MarketDataCoveragePayloadRawSchema = z
   .object({
@@ -6502,6 +6560,9 @@ export type InstrumentFeedHealthRowSchema = Components['schemas']['InstrumentFee
 export type InstrumentListResponse = Components['schemas']['InstrumentListResponse']
 export type JsonPrimitive = Components['schemas']['JsonPrimitive']
 export type LimitsMetrics = Components['schemas']['LimitsMetrics']
+export type LiveHaltCancelResult = Components['schemas']['LiveHaltCancelResult']
+export type LiveHaltRequest = Components['schemas']['LiveHaltRequest']
+export type LiveHaltState = Components['schemas']['LiveHaltState']
 export type MarketDataCoverageExchange = Components['schemas']['MarketDataCoverageExchange']
 export type MemoryMetrics = Components['schemas']['MemoryMetrics']
 export type MessageResponse = Components['schemas']['MessageResponse']
@@ -6659,6 +6720,7 @@ export type InstrumentCapabilityListResponse =
 export type InstrumentDetailListResponse = Components['schemas']['InstrumentDetailListResponse']
 export type MarketFeedHealthPayload = Components['schemas']['MarketFeedHealthPayload']
 export type JsonValue = Components['schemas']['JsonValue']
+export type LiveHaltSweepReport = Components['schemas']['LiveHaltSweepReport']
 export type MarketDataCoveragePayload = Components['schemas']['MarketDataCoveragePayload']
 export type NotificationDeviceListResponse = Components['schemas']['NotificationDeviceListResponse']
 export type NotificationDeviceResponse = Components['schemas']['NotificationDeviceResponse']

@@ -1191,6 +1191,14 @@ export interface TopicMetric {
 
 
 /**
+ * LiveHalt request entity.
+ * Use with liveHaltToAPI() transform.
+ */
+export interface LiveHalt {
+  reason: string
+}
+
+/**
  * Login request entity.
  * Use with loginToAPI() transform.
  */
