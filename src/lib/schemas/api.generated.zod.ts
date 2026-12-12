@@ -876,30 +876,41 @@ export const LiveHaltCancelResultSchema = _LiveHaltCancelResultRawSchema as unkn
   Components['schemas']['LiveHaltCancelResult']
 >
 
-const _LiveHaltRequestRawSchema = z
+const _LiveHaltResetRequestRawSchema = z
   .object({
     reason: z.string().min(1).max(256),
+    episode_id: z.string().min(1).max(64),
   })
   .strict()
 
-export const LiveHaltRequestSchema = _LiveHaltRequestRawSchema as unknown as z.ZodType<
-  Components['schemas']['LiveHaltRequest']
+export const LiveHaltResetRequestSchema = _LiveHaltResetRequestRawSchema as unknown as z.ZodType<
+  Components['schemas']['LiveHaltResetRequest']
 >
 
 const _LiveHaltStateRawSchema = z
   .object({
     latched: z.boolean(),
-    latch_public_id: z.string().nullable().optional(),
-    reason: z.string().nullable().optional(),
-    actor_kind: z.string().nullable().optional(),
-    actor: z.string().nullable().optional(),
-    latched_at: z.iso.datetime().nullable().optional(),
-    changed_at: z.iso.datetime().nullable().optional(),
+    episode_id: z.string().nullable(),
+    reason: z.string(),
+    actor_kind: z.string(),
+    actor: z.string(),
+    latched_at: z.iso.datetime().nullable(),
+    changed_at: z.iso.datetime(),
   })
   .strict()
 
 export const LiveHaltStateSchema = _LiveHaltStateRawSchema as unknown as z.ZodType<
   Components['schemas']['LiveHaltState']
+>
+
+const _LiveHaltStopRequestRawSchema = z
+  .object({
+    reason: z.string().min(1).max(256),
+  })
+  .strict()
+
+export const LiveHaltStopRequestSchema = _LiveHaltStopRequestRawSchema as unknown as z.ZodType<
+  Components['schemas']['LiveHaltStopRequest']
 >
 
 const _MarketDataCoverageExchangeRawSchema = z
@@ -1135,6 +1146,8 @@ const _PermissionRawSchema = z.enum([
   'read:notifications',
   'manage:notification_devices',
   'manage:paired_execution',
+  'stop:live_trading',
+  'reset:live_halt',
 ])
 
 export const PermissionSchema = _PermissionRawSchema as unknown as z.ZodType<
@@ -2116,6 +2129,7 @@ const _UserAlertDefaultBodyRawSchema = z
       'margin_warning',
       'critical_system_error',
       'drift',
+      'live_halt_latched',
     ]),
     enabled: z.boolean().optional(),
     min_priority: z.enum(['low', 'medium', 'high']).optional(),
@@ -2204,6 +2218,7 @@ const _DeviceAlertPrefBodyRawSchema = z
       'margin_warning',
       'critical_system_error',
       'drift',
+      'live_halt_latched',
     ]),
     operator_public_id: z.string().nullable().optional(),
     wallet_public_id: z.string().nullable().optional(),
@@ -6561,8 +6576,9 @@ export type InstrumentListResponse = Components['schemas']['InstrumentListRespon
 export type JsonPrimitive = Components['schemas']['JsonPrimitive']
 export type LimitsMetrics = Components['schemas']['LimitsMetrics']
 export type LiveHaltCancelResult = Components['schemas']['LiveHaltCancelResult']
-export type LiveHaltRequest = Components['schemas']['LiveHaltRequest']
+export type LiveHaltResetRequest = Components['schemas']['LiveHaltResetRequest']
 export type LiveHaltState = Components['schemas']['LiveHaltState']
+export type LiveHaltStopRequest = Components['schemas']['LiveHaltStopRequest']
 export type MarketDataCoverageExchange = Components['schemas']['MarketDataCoverageExchange']
 export type MemoryMetrics = Components['schemas']['MemoryMetrics']
 export type MessageResponse = Components['schemas']['MessageResponse']

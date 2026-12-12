@@ -110,7 +110,8 @@ export type AlertType =
   | "position_stop_loss_fired"
   | "margin_warning"
   | "critical_system_error"
-  | "drift";
+  | "drift"
+  | "live_halt_latched";
 export type Priority = "low" | "medium" | "high";
 export type DedupKey = string | null;
 export type ThreadKey = string | null;
@@ -219,6 +220,7 @@ export type ExpiryAt1 = string | null;
 export type Type24 = "order_cancel";
 export type Topic25 = string | null;
 export type Exchange4 = "paper" | "kraken" | "kraken_futures" | "walutomat";
+export type CommandPublicId = string | null;
 export type OperatorPublicId3 = string | null;
 export type UserPublicId1 = string | null;
 export type Type25 = "order";
@@ -984,6 +986,7 @@ export interface OrderCancelData {
   instrument: string;
   exchange_order_id: string;
   client_order_id: string;
+  command_public_id?: CommandPublicId;
   wallet_public_id?: string;
   operator_public_id?: OperatorPublicId3;
   user_public_id?: UserPublicId1;

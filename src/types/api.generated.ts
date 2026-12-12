@@ -153,7 +153,7 @@ type OpenApiOperationSetProcessDesiredStateApiProcessesNameDesiredStatePatch = O
 type OpenApiOperationSetPushBetaUsersApiSettingsPushBetaUsersPost = Operations["set_push_beta_users_api_settings_push_beta_users_post"];
 type OpenApiOperationSetSettingApiSettingsKeySetPost = Operations["set_setting_api_settings__key__set_post"];
 type OpenApiOperationStartProcessApiProcessesNameStartPost = Operations["start_process_api_processes__name__start_post"];
-type OpenApiOperationStopLiveTradingApiLiveHaltStopPost = Operations["stop_live_trading_api_live_halt_stop_post"];
+type OpenApiOperationStopLiveOrdersApiLiveHaltStopPost = Operations["stop_live_orders_api_live_halt_stop_post"];
 type OpenApiOperationStopProcessApiProcessesNameStopPost = Operations["stop_process_api_processes__name__stop_post"];
 type OpenApiOperationSubmitAiReviewDecisionRouteApiAiReviewsReviewPublicIdDecisionPost = Operations["submit_ai_review_decision_route_api_ai_reviews__review_public_id__decision_post"];
 type OpenApiOperationSweepOrphanCyclesApiPositionCyclesSweepOrphansPost = Operations["sweep_orphan_cycles_api_position_cycles_sweep_orphans_post"];
@@ -593,7 +593,7 @@ export type Paths = {
         get: OpenApiOperationGetLiveHaltStatusApiLiveHaltStatusGet;
     }>;
     "/api/live-halt/stop": OpenApiPathItem<{
-        post: OpenApiOperationStopLiveTradingApiLiveHaltStopPost;
+        post: OpenApiOperationStopLiveOrdersApiLiveHaltStopPost;
     }>;
     "/api/live-halt/reset": OpenApiPathItem<{
         post: OpenApiOperationResetLiveTradingApiLiveHaltResetPost;
@@ -2103,17 +2103,21 @@ export type Components = {
             attempt: number;
             outcome: "requested" | "pending" | "failed" | "unrequested";
         };
-        LiveHaltRequest: {
+        LiveHaltResetRequest: {
             reason: string;
+            episode_id: string;
         };
         LiveHaltState: {
             latched: boolean;
-            latch_public_id?: string | null | undefined;
-            reason?: string | null | undefined;
-            actor_kind?: string | null | undefined;
-            actor?: string | null | undefined;
-            latched_at?: string | null | undefined;
-            changed_at?: string | null | undefined;
+            episode_id: string | null;
+            reason: string;
+            actor_kind: string;
+            actor: string;
+            latched_at: string | null;
+            changed_at: string;
+        };
+        LiveHaltStopRequest: {
+            reason: string;
         };
         LiveHaltSweepReport: {
             state: Components["schemas"]["LiveHaltState"];
@@ -2489,7 +2493,7 @@ export type Components = {
             signal_envelope?: Record<string, unknown> | null | undefined;
             can_decide: boolean;
         };
-        Permission: "read:market_data" | "read:market_views" | "submit:market_view" | "submit:ai_review_decision" | "read:orders" | "create:orders" | "cancel:orders" | "read:positions" | "manage:positions" | "read:account_state" | "read:strategies" | "read:signals" | "start:strategies" | "stop:strategies" | "configure:strategies" | "read:system_status" | "manage:runtime_diagnostics" | "read:processes" | "manage:processes" | "read:ai_reviews" | "read:ai_integration" | "manage:ai_integration" | "read:system_settings" | "configure:system" | "read:users" | "manage:users" | "manage:self_account" | "read:desk_memberships" | "manage:desk_memberships" | "read:wallet_credentials" | "manage:wallet_credentials" | "read:scope_grants" | "manage:scope_grants" | "read:all_scopes" | "read:position_cycles" | "initialize:pnl_anchors" | "impersonate:operator" | "read:backtests" | "create:backtest_comparisons" | "manage:backtests" | "read:notifications" | "manage:notification_devices" | "manage:paired_execution";
+        Permission: "read:market_data" | "read:market_views" | "submit:market_view" | "submit:ai_review_decision" | "read:orders" | "create:orders" | "cancel:orders" | "read:positions" | "manage:positions" | "read:account_state" | "read:strategies" | "read:signals" | "start:strategies" | "stop:strategies" | "configure:strategies" | "read:system_status" | "manage:runtime_diagnostics" | "read:processes" | "manage:processes" | "read:ai_reviews" | "read:ai_integration" | "manage:ai_integration" | "read:system_settings" | "configure:system" | "read:users" | "manage:users" | "manage:self_account" | "read:desk_memberships" | "manage:desk_memberships" | "read:wallet_credentials" | "manage:wallet_credentials" | "read:scope_grants" | "manage:scope_grants" | "read:all_scopes" | "read:position_cycles" | "initialize:pnl_anchors" | "impersonate:operator" | "read:backtests" | "create:backtest_comparisons" | "manage:backtests" | "read:notifications" | "manage:notification_devices" | "manage:paired_execution" | "stop:live_trading" | "reset:live_halt";
         PnlAiDecisionMarkerData: {
             kind: "ai_decision";
             marker_time: string;
@@ -4110,7 +4114,7 @@ export type Components = {
             payload: Components["schemas"]["UserAlertDefaultBody"];
         };
         UserAlertDefaultBody: {
-            alert_type: "order_fill_full" | "order_rejected" | "order_unknown" | "position_stop_loss_fired" | "margin_warning" | "critical_system_error" | "drift";
+            alert_type: "order_fill_full" | "order_rejected" | "order_unknown" | "position_stop_loss_fired" | "margin_warning" | "critical_system_error" | "drift" | "live_halt_latched";
             enabled?: boolean;
             min_priority?: "low" | "medium" | "high";
         };
@@ -4257,7 +4261,7 @@ export type Components = {
             payload: Components["schemas"]["DeviceAlertPrefBody"];
         };
         DeviceAlertPrefBody: {
-            alert_type: "order_fill_full" | "order_rejected" | "order_unknown" | "position_stop_loss_fired" | "margin_warning" | "critical_system_error" | "drift";
+            alert_type: "order_fill_full" | "order_rejected" | "order_unknown" | "position_stop_loss_fired" | "margin_warning" | "critical_system_error" | "drift" | "live_halt_latched";
             operator_public_id?: string | null;
             wallet_public_id?: string | null;
             enabled?: boolean;
@@ -9010,7 +9014,7 @@ export interface Operations {
             };
         };
     };
-    stop_live_trading_api_live_halt_stop_post: {
+    stop_live_orders_api_live_halt_stop_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -9019,7 +9023,7 @@ export interface Operations {
         };
         requestBody: {
             content: {
-                "application/json": Components["schemas"]["LiveHaltRequest"];
+                "application/json": Components["schemas"]["LiveHaltStopRequest"];
             };
         };
         responses: {
@@ -9050,7 +9054,7 @@ export interface Operations {
         };
         requestBody: {
             content: {
-                "application/json": Components["schemas"]["LiveHaltRequest"];
+                "application/json": Components["schemas"]["LiveHaltResetRequest"];
             };
         };
         responses: {

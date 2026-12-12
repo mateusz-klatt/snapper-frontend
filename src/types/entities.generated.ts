@@ -149,7 +149,7 @@ export interface AlertEvent {
   userPublicId: string
   operatorPublicId?: string | null
   walletPublicId?: string | null
-  alertType: 'order_fill_full' | 'order_rejected' | 'order_unknown' | 'position_stop_loss_fired' | 'margin_warning' | 'critical_system_error' | 'drift'
+  alertType: 'order_fill_full' | 'order_rejected' | 'order_unknown' | 'position_stop_loss_fired' | 'margin_warning' | 'critical_system_error' | 'drift' | 'live_halt_latched'
   priority?: 'low' | 'medium' | 'high'
   isSafetyCritical?: boolean
   title: string
@@ -541,6 +541,7 @@ export interface OrderCancel {
   instrument: string
   exchangeOrderId: string
   clientOrderId: string
+  commandPublicId?: string | null
   walletPublicId?: string
   operatorPublicId?: string | null
   userPublicId?: string | null
@@ -1191,10 +1192,19 @@ export interface TopicMetric {
 
 
 /**
- * LiveHalt request entity.
- * Use with liveHaltToAPI() transform.
+ * LiveHaltReset request entity.
+ * Use with liveHaltResetToAPI() transform.
  */
-export interface LiveHalt {
+export interface LiveHaltReset {
+  reason: string
+  episodeId: string
+}
+
+/**
+ * LiveHaltStop request entity.
+ * Use with liveHaltStopToAPI() transform.
+ */
+export interface LiveHaltStop {
   reason: string
 }
 
