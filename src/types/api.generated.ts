@@ -1943,6 +1943,26 @@ export type Components = {
         HTTPValidationError: {
             detail?: Components["schemas"]["ValidationError"][];
         };
+        HaltOpenPosition: {
+            wallet_public_id: string;
+            instrument: string;
+            side: "long" | "short";
+            quantity: number;
+        };
+        HaltProtection: {
+            protective_cancels_state: "pending" | "known" | "unknown";
+            cancelled_protective_orders?: Components["schemas"]["HaltProtectiveCancel"][] | null | undefined;
+            open_positions?: Components["schemas"]["HaltOpenPosition"][] | null | undefined;
+        };
+        HaltProtectiveCancel: {
+            wallet_public_id: string | null;
+            exchange: string;
+            instrument: string;
+            client_order_id: string | null;
+            exchange_order_id: string | null;
+            order_type: string;
+            reduce_only: boolean;
+        };
         HandoverScopeGrantResponse: {
             type: "handover_scope_grant_response";
             sequence_id: number;
@@ -2124,6 +2144,7 @@ export type Components = {
             already_latched: boolean;
             results: Components["schemas"]["LiveHaltCancelResult"][];
             sweep_error?: string | null | undefined;
+            protection: Components["schemas"]["HaltProtection"];
         };
         LoginData: {
             type: "login";

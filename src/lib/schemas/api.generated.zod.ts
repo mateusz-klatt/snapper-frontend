@@ -796,6 +796,35 @@ export const GcMetricsSchema = _GcMetricsRawSchema as unknown as z.ZodType<
   Components['schemas']['GcMetrics']
 >
 
+const _HaltOpenPositionRawSchema = z
+  .object({
+    wallet_public_id: z.string(),
+    instrument: z.string(),
+    side: z.enum(['long', 'short']),
+    quantity: z.number(),
+  })
+  .strict()
+
+export const HaltOpenPositionSchema = _HaltOpenPositionRawSchema as unknown as z.ZodType<
+  Components['schemas']['HaltOpenPosition']
+>
+
+const _HaltProtectiveCancelRawSchema = z
+  .object({
+    wallet_public_id: z.string().nullable(),
+    exchange: z.string(),
+    instrument: z.string(),
+    client_order_id: z.string().nullable(),
+    exchange_order_id: z.string().nullable(),
+    order_type: z.string(),
+    reduce_only: z.boolean(),
+  })
+  .strict()
+
+export const HaltProtectiveCancelSchema = _HaltProtectiveCancelRawSchema as unknown as z.ZodType<
+  Components['schemas']['HaltProtectiveCancel']
+>
+
 const _HealthTopicsRawSchema = z
   .object({
     active: z.number().int(),
@@ -2953,6 +2982,18 @@ export const GapDetectionStatsSchema = _GapDetectionStatsRawSchema as unknown as
   Components['schemas']['GapDetectionStats']
 >
 
+const _HaltProtectionRawSchema = z
+  .object({
+    protective_cancels_state: z.enum(['pending', 'known', 'unknown']),
+    cancelled_protective_orders: z.array(HaltProtectiveCancelSchema).nullable().optional(),
+    open_positions: z.array(HaltOpenPositionSchema).nullable().optional(),
+  })
+  .strict()
+
+export const HaltProtectionSchema = _HaltProtectionRawSchema as unknown as z.ZodType<
+  Components['schemas']['HaltProtection']
+>
+
 const _InstrumentCapabilityListResponseRawSchema = z
   .object({
     type: z.literal('instrument_capability_list'),
@@ -3001,19 +3042,6 @@ export const MarketFeedHealthPayloadSchema =
   _MarketFeedHealthPayloadRawSchema as unknown as z.ZodType<
     Components['schemas']['MarketFeedHealthPayload']
   >
-
-const _LiveHaltSweepReportRawSchema = z
-  .object({
-    state: LiveHaltStateSchema,
-    already_latched: z.boolean(),
-    results: z.array(LiveHaltCancelResultSchema),
-    sweep_error: z.string().nullable().optional(),
-  })
-  .strict()
-
-export const LiveHaltSweepReportSchema = _LiveHaltSweepReportRawSchema as unknown as z.ZodType<
-  Components['schemas']['LiveHaltSweepReport']
->
 
 const _MarketDataCoveragePayloadRawSchema = z
   .object({
@@ -4771,6 +4799,20 @@ const _HealthCheckDataRawSchema = z
 
 export const HealthCheckDataSchema = _HealthCheckDataRawSchema as unknown as z.ZodType<
   Components['schemas']['HealthCheckData']
+>
+
+const _LiveHaltSweepReportRawSchema = z
+  .object({
+    state: LiveHaltStateSchema,
+    already_latched: z.boolean(),
+    results: z.array(LiveHaltCancelResultSchema),
+    sweep_error: z.string().nullable().optional(),
+    protection: HaltProtectionSchema,
+  })
+  .strict()
+
+export const LiveHaltSweepReportSchema = _LiveHaltSweepReportRawSchema as unknown as z.ZodType<
+  Components['schemas']['LiveHaltSweepReport']
 >
 
 const _MarketFeedHealthResponseRawSchema = z
@@ -6568,6 +6610,8 @@ export type FxExclusionReason = Components['schemas']['FxExclusionReason']
 export type FxShadowPinMetrics = Components['schemas']['FxShadowPinMetrics']
 export type GapStats = Components['schemas']['GapStats']
 export type GcMetrics = Components['schemas']['GcMetrics']
+export type HaltOpenPosition = Components['schemas']['HaltOpenPosition']
+export type HaltProtectiveCancel = Components['schemas']['HaltProtectiveCancel']
 export type HealthTopics = Components['schemas']['HealthTopics']
 export type InstrumentCapabilityData = Components['schemas']['InstrumentCapabilityData']
 export type InstrumentDetailData = Components['schemas']['InstrumentDetailData']
@@ -6731,12 +6775,12 @@ export type FrontMonthResponse = Components['schemas']['FrontMonthResponse']
 export type ExcludedMarketSnapshotFxInstrument =
   Components['schemas']['ExcludedMarketSnapshotFxInstrument']
 export type GapDetectionStats = Components['schemas']['GapDetectionStats']
+export type HaltProtection = Components['schemas']['HaltProtection']
 export type InstrumentCapabilityListResponse =
   Components['schemas']['InstrumentCapabilityListResponse']
 export type InstrumentDetailListResponse = Components['schemas']['InstrumentDetailListResponse']
 export type MarketFeedHealthPayload = Components['schemas']['MarketFeedHealthPayload']
 export type JsonValue = Components['schemas']['JsonValue']
-export type LiveHaltSweepReport = Components['schemas']['LiveHaltSweepReport']
 export type MarketDataCoveragePayload = Components['schemas']['MarketDataCoveragePayload']
 export type NotificationDeviceListResponse = Components['schemas']['NotificationDeviceListResponse']
 export type NotificationDeviceResponse = Components['schemas']['NotificationDeviceResponse']
@@ -6845,6 +6889,7 @@ export type ConsentRequestResponse = Components['schemas']['ConsentRequestRespon
 export type EgressHealthData = Components['schemas']['EgressHealthData']
 export type MarketSnapshotFreshnessData = Components['schemas']['MarketSnapshotFreshnessData']
 export type HealthCheckData = Components['schemas']['HealthCheckData']
+export type LiveHaltSweepReport = Components['schemas']['LiveHaltSweepReport']
 export type MarketFeedHealthResponse = Components['schemas']['MarketFeedHealthResponse']
 export type JsonObject = Components['schemas']['JsonObject']
 export type MarketDataCoverageResponse = Components['schemas']['MarketDataCoverageResponse']
