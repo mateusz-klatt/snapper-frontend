@@ -3393,6 +3393,7 @@ export type Components = {
             exchange: Exchange;
             side: Side;
             strength: number;
+            max_close_base_qty?: string | null | undefined;
             reason: string;
             price?: number | null | undefined;
             strategy_name?: string | null | undefined;

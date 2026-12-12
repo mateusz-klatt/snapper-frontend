@@ -945,6 +945,7 @@ export interface Signal {
   exchange: Exchange
   side: TradeSide
   strength: number
+  maxCloseBaseQty?: string | null
   reason: string
   price?: number | null
   strategyName?: string | null
