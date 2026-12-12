@@ -602,6 +602,7 @@ export interface OrderEvent {
   instrument: string
   event: 'submitted' | 'accepted' | 'rejected' | 'cancelled' | 'expired' | 'replaced' | 'unknown'
   reason?: string | null
+  cumulativeFilledQuantity?: number | null
   walletPublicId?: string
   operatorPublicId?: string | null
   userPublicId?: string | null
