@@ -378,6 +378,7 @@ export type Type43 = "signal";
 export type Topic44 = string | null;
 export type Exchange10 = "paper" | "kraken" | "kraken_futures" | "walutomat";
 export type Side3 = "buy" | "sell";
+export type MaxCloseBaseQty = string | null;
 export type Price2 = number | null;
 export type StrategyName = string | null;
 export type OperatorPublicId8 = string | null;
@@ -1300,6 +1301,7 @@ export interface SignalData {
   exchange: Exchange10;
   side: Side3;
   strength: number;
+  max_close_base_qty?: MaxCloseBaseQty;
   reason: string;
   price?: Price2;
   strategy_name?: StrategyName;
