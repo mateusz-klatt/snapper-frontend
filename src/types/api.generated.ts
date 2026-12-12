@@ -2125,6 +2125,7 @@ export type Components = {
         };
         LiveHaltResetRequest: {
             reason: string;
+            override_unresolved: boolean;
             episode_id: string;
         };
         LiveHaltState: {

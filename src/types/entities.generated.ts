@@ -1198,6 +1198,7 @@ export interface TopicMetric {
  */
 export interface LiveHaltReset {
   reason: string
+  overrideUnresolved?: boolean
   episodeId: string
 }
 

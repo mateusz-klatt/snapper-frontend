@@ -908,6 +908,7 @@ export const LiveHaltCancelResultSchema = _LiveHaltCancelResultRawSchema as unkn
 const _LiveHaltResetRequestRawSchema = z
   .object({
     reason: z.string().min(1).max(256),
+    override_unresolved: z.boolean(),
     episode_id: z.string().min(1).max(64),
   })
   .strict()
