@@ -101,6 +101,8 @@
     "timeTravelNotice": "عرض تاريخي: يُعرض P&L وفقًا لما كان معلومًا في {{asOf}}.",
     "chart": {
       "title": "P&L عبر الزمن",
+      "changeSince": "تغيّر الربح والخسارة منذ {{time}}، وقت بدء التتبّع.",
+      "firstPoint": "تغيّر الربح والخسارة منذ بدء التتبّع. أول نقطة معروضة: {{time}}.",
       "net": "صافي P&L",
       "realized": "P&L المحقق",
       "unrealized": "P&L غير المحقق",
@@ -228,7 +230,7 @@
     "trailButton": "وقف متحرك",
     "quantity": "الكمية",
     "averageEntry": "متوسط الدخول",
-    "unrealizedPnl": "P&L غير محقق",
+    "unrealizedPnl": "الأرباح أو الخسائر غير المحققة (مقارنةً بمتوسط سعر الدخول)",
     "realizedPnl": "P&L محقق",
     "updated": "تم التحديث {{timestamp}}",
     "mark": "السعر المرجعي",

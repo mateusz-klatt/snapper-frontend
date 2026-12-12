@@ -101,6 +101,8 @@
     "timeTravelNotice": "Historische weergave: toont P&L zoals bekend op {{asOf}}.",
     "chart": {
       "title": "P&L in de tijd",
+      "changeSince": "Verandering in winst en verlies sinds het begin van de registratie op {{time}}.",
+      "firstPoint": "Verandering in winst en verlies sinds het begin van de registratie. Eerste getoonde datapunt: {{time}}.",
       "net": "Netto P&L",
       "realized": "Gerealiseerde P&L",
       "unrealized": "Ongerealiseerde P&L",
@@ -228,7 +230,7 @@
     "trailButton": "Trailing stop",
     "quantity": "Aantal",
     "averageEntry": "Gem. instap",
-    "unrealizedPnl": "Ongerealiseerde P&L",
+    "unrealizedPnl": "Ongerealiseerde winst of verlies (ten opzichte van de gemiddelde instapprijs)",
     "realizedPnl": "Gerealiseerde P&L",
     "updated": "Bijgewerkt {{timestamp}}",
     "mark": "Markprijs",

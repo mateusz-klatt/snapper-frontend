@@ -101,6 +101,8 @@
     "timeTravelNotice": "نمای تاریخی: P&L مطابق اطلاعات موجود در {{asOf}} نمایش داده می‌شود.",
     "chart": {
       "title": "P&L در گذر زمان",
+      "changeSince": "تغییر سود و زیان از {{time}}، زمان آغاز ثبت.",
+      "firstPoint": "تغییر سود و زیان از آغاز ثبت. نخستین نقطهٔ نمایش‌داده‌شده: {{time}}.",
       "net": "P&L خالص",
       "realized": "P&L تحقق‌یافته",
       "unrealized": "P&L تحقق‌نیافته",
@@ -228,7 +230,7 @@
     "trailButton": "تریل",
     "quantity": "مقدار",
     "averageEntry": "میانگین ورود",
-    "unrealizedPnl": "P&L تحقق‌نیافته",
+    "unrealizedPnl": "سود و زیان تحقق‌نیافته (نسبت به میانگین قیمت ورود)",
     "realizedPnl": "P&L تحقق‌یافته",
     "updated": "به‌روزرسانی شد {{timestamp}}",
     "mark": "قیمت مبنا",

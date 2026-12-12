@@ -101,6 +101,8 @@
     "timeTravelNotice": "Historické zobrazenie: P&L podľa stavu známeho k {{asOf}}.",
     "chart": {
       "title": "Vývoj P&L v čase",
+      "changeSince": "Zmena zisku a straty od začiatku sledovania ({{time}}).",
+      "firstPoint": "Zmena zisku a straty od začiatku sledovania. Prvý zobrazený bod: {{time}}.",
       "net": "Čistý P&L",
       "realized": "Realizovaný P&L",
       "unrealized": "Nerealizovaný P&L",
@@ -228,7 +230,7 @@
     "trailButton": "Posuvný stop",
     "quantity": "Množstvo",
     "averageEntry": "Priemerný vstup",
-    "unrealizedPnl": "Nerealizovaný P&L",
+    "unrealizedPnl": "Nerealizovaný zisk alebo strata (oproti priemernej vstupnej cene)",
     "realizedPnl": "Realizovaný P&L",
     "updated": "Aktualizované {{timestamp}}",
     "mark": "Referenčná cena",

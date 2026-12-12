@@ -101,6 +101,8 @@
     "timeTravelNotice": "Historisk visning: viser P&L slik den var kjent på tidspunktet {{asOf}}.",
     "chart": {
       "title": "P&L over tid",
+      "changeSince": "Endring i gevinst og tap siden registreringen startet {{time}}.",
+      "firstPoint": "Endring i gevinst og tap siden registreringen startet. Første viste datapunkt: {{time}}.",
       "net": "Netto P&L",
       "realized": "Realisert P&L",
       "unrealized": "Urealisert P&L",
@@ -228,7 +230,7 @@
     "trailButton": "Trailing stop",
     "quantity": "Antall",
     "averageEntry": "Snitt inngang",
-    "unrealizedPnl": "Urealisert P&L",
+    "unrealizedPnl": "Urealisert gevinst eller tap (mot gjennomsnittlig inngangspris)",
     "realizedPnl": "Realisert P&L",
     "updated": "Oppdatert {{timestamp}}",
     "mark": "Markpris",

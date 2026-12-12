@@ -101,6 +101,8 @@
     "timeTravelNotice": "Historische Ansicht: P&L gemäß Kenntnisstand vom {{asOf}}.",
     "chart": {
       "title": "P&L im Zeitverlauf",
+      "changeSince": "Veränderung von Gewinn und Verlust seit Beginn der Aufzeichnung am {{time}}.",
+      "firstPoint": "Veränderung von Gewinn und Verlust seit Beginn der Aufzeichnung. Erster angezeigter Datenpunkt: {{time}}.",
       "net": "Netto-P&L",
       "realized": "Realisierter P&L",
       "unrealized": "Unrealisierter P&L",
@@ -228,7 +230,7 @@
     "trailButton": "Trailing",
     "quantity": "Menge",
     "averageEntry": "Ø Einstieg",
-    "unrealizedPnl": "Unrealisierter P&L",
+    "unrealizedPnl": "Nicht realisierter Gewinn oder Verlust (gegenüber dem durchschnittlichen Einstiegskurs)",
     "realizedPnl": "Realisierter P&L",
     "updated": "Aktualisiert {{timestamp}}",
     "mark": "Markpreis",

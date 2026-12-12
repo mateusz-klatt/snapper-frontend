@@ -101,6 +101,8 @@
     "timeTravelNotice": "Geçmiş görünüm: {{asOf}} itibarıyla bilinen P&L gösteriliyor.",
     "chart": {
       "title": "Zaman içinde P&L",
+      "changeSince": "Takibin başladığı {{time}} tarihinden bu yana kâr ve zarar değişimi.",
+      "firstPoint": "Takip başladığından bu yana kâr ve zarar değişimi. Gösterilen ilk veri noktası: {{time}}.",
       "net": "Net kâr/zarar",
       "realized": "Gerçekleşmiş P&L",
       "unrealized": "Gerçekleşmemiş P&L",
@@ -228,7 +230,7 @@
     "trailButton": "İz Süren Stop",
     "quantity": "Miktar",
     "averageEntry": "Ort. Giriş",
-    "unrealizedPnl": "Gerçekleşmemiş P&L",
+    "unrealizedPnl": "Gerçekleşmemiş kâr veya zarar (ortalama giriş fiyatına göre)",
     "realizedPnl": "Gerçekleşmiş P&L",
     "updated": "Güncellendi {{timestamp}}",
     "mark": "Mark fiyatı",

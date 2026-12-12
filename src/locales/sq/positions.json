@@ -101,6 +101,8 @@
     "timeTravelNotice": "Pamje historike: shfaqet P&L siç njihej në {{asOf}}.",
     "chart": {
       "title": "P&L me kalimin e kohës",
+      "changeSince": "Ndryshimi i fitimit dhe humbjes që nga fillimi i regjistrimit ({{time}}).",
+      "firstPoint": "Ndryshimi i fitimit dhe humbjes që nga fillimi i regjistrimit. Pika e parë e shfaqur: {{time}}.",
       "net": "P&L neto",
       "realized": "P&L i realizuar",
       "unrealized": "P&L i parealizuar",
@@ -228,7 +230,7 @@
     "trailButton": "Ndjekje",
     "quantity": "Sasi",
     "averageEntry": "Hyrja mes.",
-    "unrealizedPnl": "P&L i parealizuar",
+    "unrealizedPnl": "Fitimi ose humbja e parealizuar (krahasuar me çmimin mesatar të hyrjes)",
     "realizedPnl": "P&L i realizuar",
     "updated": "Përditësuar {{timestamp}}",
     "mark": "Çmim reference",

@@ -101,6 +101,8 @@
     "timeTravelNotice": "Paparan sejarah: menunjukkan P&L seperti yang diketahui pada {{asOf}}.",
     "chart": {
       "title": "P&L mengikut masa",
+      "changeSince": "Perubahan untung rugi sejak rekod bermula pada {{time}}.",
+      "firstPoint": "Perubahan untung rugi sejak rekod bermula. Titik pertama yang dipaparkan: {{time}}.",
       "net": "P&L bersih",
       "realized": "P&L direalisasikan",
       "unrealized": "P&L belum direalisasikan",
@@ -228,7 +230,7 @@
     "trailButton": "Jejak",
     "quantity": "Kuantiti",
     "averageEntry": "Purata Entry",
-    "unrealizedPnl": "P&L Belum Direalisasikan",
+    "unrealizedPnl": "Untung rugi belum direalisasikan (berbanding harga masuk purata)",
     "realizedPnl": "P&L Direalisasikan",
     "updated": "Dikemas kini {{timestamp}}",
     "mark": "Harga rujukan",

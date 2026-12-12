@@ -15,6 +15,7 @@ import { EquityCoverageSummary } from './EquityCoverageSummary'
 import { ExecutionHistoryBanner } from './ExecutionHistoryBanner'
 import { IncompletenessSummary } from './IncompletenessSummary'
 import { PnlChart } from './PnlChart'
+import { formatPnlDateTime } from './pnlDateFormat'
 import { PNL_MARKER_COLORS } from './pnlMarkerStyles'
 
 type TimelineWindow = '24h' | '7d' | '30d' | '90d'
@@ -79,6 +80,7 @@ const VALUATION_CURRENCIES: readonly {
 
 export const PortfolioTimeline: React.FC = () => {
   const { t } = useTranslation('positions')
+  const locale = useAppStore(s => s.locale)
   const walletPublicId = useAppStore(s => s.currentWalletPublicId)
   const asOf = useAppStore(s => s.asOf)
   const operatorPublicId = useAppStore(s => s.currentOperatorPublicId)
@@ -330,17 +332,35 @@ export const PortfolioTimeline: React.FC = () => {
     const series = data as NonNullable<typeof data>
     const latestPoint = points[points.length - 1]
     const coverage = series.equity_coverage
+    const firstRecordedIndex = points.findIndex(
+      point => !point.incompleteness_reasons.some(({ reason }) => reason === 'before_activation')
+    )
+    const firstRecordedPoint = points[firstRecordedIndex]
+    const previousPoint = points[firstRecordedIndex - 1]
+    const firstRecordedTime = Date.parse(firstRecordedPoint?.point_time ?? '')
+    // Consecutive minutes spanning activation identify its exact time, even if valuation is incomplete.
+    const hasExactStart =
+      previousPoint !== undefined &&
+      firstRecordedTime - Date.parse(previousPoint.point_time) === MINUTE_MS
 
     content = (
       <div className='space-y-4'>
         <IncompletenessSummary points={points} />
         <EquityCoverageSummary coverage={coverage} points={points} />
         <section className='rounded-2xl border border-dark-600 bg-alpine-50 p-5'>
+          {Number.isFinite(firstRecordedTime) && (
+            <p className='mb-2 text-sm text-muted-500'>
+              {t(hasExactStart ? 'timeline.chart.changeSince' : 'timeline.chart.firstPoint', {
+                time: formatPnlDateTime(new Date(firstRecordedTime), locale),
+              })}
+            </p>
+          )}
           <PnlChart
             points={points}
             markers={markers}
             showMarkers={showMarkers}
             valuationCcy={series.valuation_ccy}
+            dailyPoints={series.granularity === '1d'}
             equitySampled={coverage.sampled}
             equityVenueScope={coverage.venue_scope}
           />

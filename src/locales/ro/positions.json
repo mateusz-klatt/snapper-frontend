@@ -101,6 +101,8 @@
     "timeTravelNotice": "Vizualizare istorică: se afișează P&L așa cum era cunoscut la {{asOf}}.",
     "chart": {
       "title": "Evoluția P&L",
+      "changeSince": "Variația profitului și a pierderii de la începutul monitorizării ({{time}}).",
+      "firstPoint": "Variația profitului și a pierderii de la începutul monitorizării. Primul punct afișat: {{time}}.",
       "net": "P&L net",
       "realized": "P&L realizat",
       "unrealized": "P&L nerealizat",
@@ -228,7 +230,7 @@
     "trailButton": "Stop dinamic",
     "quantity": "Cantitate",
     "averageEntry": "Intrare medie",
-    "unrealizedPnl": "P&L nerealizat",
+    "unrealizedPnl": "Profit sau pierdere nerealizată (față de prețul mediu de intrare)",
     "realizedPnl": "P&L realizat",
     "updated": "Actualizat {{timestamp}}",
     "mark": "Preț de referință",
