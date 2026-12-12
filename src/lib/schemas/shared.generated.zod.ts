@@ -333,6 +333,7 @@ export const SignalDataSchema = z
     exchange: z.enum(['paper', 'kraken', 'kraken_futures', 'walutomat']),
     side: z.enum(['buy', 'sell']),
     strength: z.number(),
+    max_close_base_qty: z.string().nullable().optional(),
     reason: z.string(),
     price: z.number().nullable().optional(),
     strategy_name: z.string().nullable().optional(),
