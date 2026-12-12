@@ -101,6 +101,8 @@
     "timeTravelNotice": "Vue historique : le P&L est affiché tel qu'il était connu au {{asOf}}.",
     "chart": {
       "title": "Évolution du P&L",
+      "changeSince": "Variation du résultat depuis le {{time}}, date de début du suivi.",
+      "firstPoint": "Variation du résultat depuis le début du suivi. Premier point affiché : {{time}}.",
       "net": "P&L net",
       "realized": "P&L réalisé",
       "unrealized": "P&L latent",
@@ -228,7 +230,7 @@
     "trailButton": "Trailing",
     "quantity": "Quantité",
     "averageEntry": "Prix moyen d'entrée",
-    "unrealizedPnl": "P&L latent",
+    "unrealizedPnl": "Gains ou pertes latents (par rapport au prix moyen d’entrée)",
     "realizedPnl": "P&L réalisé",
     "updated": "Mis à jour {{timestamp}}",
     "mark": "Prix de référence",

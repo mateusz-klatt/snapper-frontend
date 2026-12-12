@@ -101,6 +101,8 @@
     "timeTravelNotice": "ऐतिहासिक दृश्य: {{asOf}} तक ज्ञात P&L दिखाया जा रहा है।",
     "chart": {
       "title": "समय के साथ P&L",
+      "changeSince": "{{time}} से लाभ-हानि में बदलाव, जब रिकॉर्ड रखना शुरू हुआ।",
+      "firstPoint": "रिकॉर्ड रखना शुरू होने के बाद से लाभ-हानि में बदलाव। दिखाया गया पहला बिंदु: {{time}}।",
       "net": "नेट P&L",
       "realized": "प्राप्त P&L",
       "unrealized": "अप्राप्त P&L",
@@ -228,7 +230,7 @@
     "trailButton": "ट्रेल",
     "quantity": "मात्रा",
     "averageEntry": "औसत एंट्री",
-    "unrealizedPnl": "अवास्तविक P&L",
+    "unrealizedPnl": "अप्राप्त लाभ या हानि (औसत प्रवेश मूल्य की तुलना में)",
     "realizedPnl": "वास्तविक P&L",
     "updated": "अपडेट किया गया {{timestamp}}",
     "mark": "मार्क प्राइस",

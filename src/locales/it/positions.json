@@ -101,6 +101,8 @@
     "timeTravelNotice": "Vista storica: P&L mostrato secondo i dati noti al {{asOf}}.",
     "chart": {
       "title": "Andamento del P&L",
+      "changeSince": "Variazione di profitti e perdite dall’inizio del monitoraggio ({{time}}).",
+      "firstPoint": "Variazione di profitti e perdite dall’inizio del monitoraggio. Primo punto visualizzato: {{time}}.",
       "net": "P&L netto",
       "realized": "P&L realizzato",
       "unrealized": "P&L non realizzato",
@@ -228,7 +230,7 @@
     "trailButton": "Trailing",
     "quantity": "Quantità",
     "averageEntry": "Prezzo medio di ingresso",
-    "unrealizedPnl": "P&L non realizzato",
+    "unrealizedPnl": "Profitti o perdite non realizzati (rispetto al prezzo medio di ingresso)",
     "realizedPnl": "P&L realizzato",
     "updated": "Aggiornato {{timestamp}}",
     "mark": "Prezzo di riferimento",

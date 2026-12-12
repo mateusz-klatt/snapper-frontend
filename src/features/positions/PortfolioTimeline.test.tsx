@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react'
 import { PortfolioTimeline } from './PortfolioTimeline'
 import { usePortfolioPnlTimeline } from '../../hooks/queries/portfolio'
 import { useWallets } from '../../hooks/queries/wallets'
+import { getIntlLocale } from '../../i18n/countryLanguages'
 import type { AppLocale } from '../../i18n/types'
 import type {
   PnlEquityCoverageData,
@@ -182,6 +183,22 @@ const noFillSignal: PnlTimelineMarkerData = {
   status: 'no_fill',
 }
 
+const beforeActivation = (time: string): PnlTimelinePointData =>
+  point(time, 'incomplete', [
+    {
+      reason: 'before_activation',
+      withholding_tier: 'untrusted',
+      withholding_scope: 'global',
+      trigger_instrument_public_id: null,
+    },
+  ])
+
+const localDateTime = (time: string): string =>
+  new Intl.DateTimeFormat(getIntlLocale('ie'), {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  }).format(new Date(time))
+
 const UNSAMPLED_COVERAGE: PnlEquityCoverageData = {
   sampled: false,
   venue_scope: null,
@@ -303,6 +320,7 @@ describe('PortfolioTimeline', () => {
 
     expect(screen.getByRole('status')).toHaveAccessibleName('Loading...')
     expect(screen.getByText('Loading P&L timeline…')).toBeInTheDocument()
+    expect(screen.queryByText(/^P&L change since/)).not.toBeInTheDocument()
   })
 
   it('marks retained data as refreshing while preserving its incompleteness evidence', () => {
@@ -334,6 +352,52 @@ describe('PortfolioTimeline', () => {
 
     expect(screen.getByText('No P&L history')).toBeInTheDocument()
     expect(screen.getByText('No P&L points are available for this window.')).toBeInTheDocument()
+    expect(screen.queryByText(/^P&L change since/)).not.toBeInTheDocument()
+  })
+
+  it('uses the evidenced activation minute even when its valuation is incomplete', (): void => {
+    const activation = '2026-07-20T11:58:00Z'
+
+    mockQuery(
+      timeline([
+        beforeActivation('2026-07-20T11:57:00Z'),
+        point(activation, 'incomplete'),
+        point('2026-07-20T11:59:00Z', 'complete'),
+      ])
+    )
+
+    render(<PortfolioTimeline />)
+
+    expect(
+      screen.getByText(`P&L change since ${localDateTime(activation)}, when tracking began.`)
+    ).toBeInTheDocument()
+    expect(screen.getByTestId('pnl-incomplete-badge')).toHaveTextContent('Incomplete points: 2')
+  })
+
+  it('labels the first displayed point when downsampling leaves the activation minute unknown', (): void => {
+    const first = '2026-07-20T11:59:00Z'
+
+    mockQuery({
+      ...timeline([beforeActivation('2026-07-20T11:54:00Z'), point(first, 'complete')]),
+      granularity: '5m',
+    })
+
+    render(<PortfolioTimeline />)
+
+    expect(
+      screen.getByText(
+        `P&L change since tracking began. First point shown: ${localDateTime(first)}.`
+      )
+    ).toBeInTheDocument()
+  })
+
+  it('does not present a start time when all points predate activation', (): void => {
+    mockQuery(timeline([beforeActivation('2026-07-20T11:59:00Z')]))
+
+    render(<PortfolioTimeline />)
+
+    expect(screen.getByTestId('mock-pnl-chart')).toBeInTheDocument()
+    expect(screen.queryByText(/^P&L change since/)).not.toBeInTheDocument()
   })
 
   it('renders the chart, latest contributions, echoed valuation currency, and incomplete count', () => {
@@ -742,6 +806,7 @@ describe('PortfolioTimeline', () => {
     expect(screen.queryByTestId('mock-attribution-breakdown')).not.toBeInTheDocument()
     expect(screen.queryByTestId('mock-contribution-table')).not.toBeInTheDocument()
     expect(screen.queryByText('No P&L history')).not.toBeInTheDocument()
+    expect(screen.queryByText(/^P&L change since/)).not.toBeInTheDocument()
   })
 
   it('surfaces the correction banner whenever the envelope reports a corrected history', () => {

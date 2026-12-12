@@ -101,6 +101,8 @@
     "timeTravelNotice": "Tampilan historis: menampilkan P&L sebagaimana diketahui pada {{asOf}}.",
     "chart": {
       "title": "P&L dari waktu ke waktu",
+      "changeSince": "Perubahan laba rugi sejak pencatatan dimulai pada {{time}}.",
+      "firstPoint": "Perubahan laba rugi sejak awal pencatatan. Titik pertama yang ditampilkan: {{time}}.",
       "net": "P&L Bersih",
       "realized": "P&L Terealisasi",
       "unrealized": "P&L Belum Terealisasi",
@@ -228,7 +230,7 @@
     "trailButton": "Trailing",
     "quantity": "Kuantitas",
     "averageEntry": "Entry Rata-rata",
-    "unrealizedPnl": "P&L Belum Terealisasi",
+    "unrealizedPnl": "Laba rugi belum terealisasi (dibandingkan dengan harga masuk rata-rata)",
     "realizedPnl": "P&L Terealisasi",
     "updated": "Diperbarui {{timestamp}}",
     "mark": "Harga mark",

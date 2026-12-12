@@ -101,6 +101,8 @@
     "timeTravelNotice": "Istorijski prikaz: prikazuje se P&L poznat u trenutku {{asOf}}.",
     "chart": {
       "title": "P&L kroz vreme",
+      "changeSince": "Promena dobiti i gubitka od {{time}}, kada je počelo praćenje.",
+      "firstPoint": "Promena dobiti i gubitka od početka praćenja. Prva prikazana tačka: {{time}}.",
       "net": "Neto P&L",
       "realized": "Realizovani P&L",
       "unrealized": "Nerealizovani P&L",
@@ -228,7 +230,7 @@
     "trailButton": "Trailing",
     "quantity": "Količina",
     "averageEntry": "Prosečan ulaz",
-    "unrealizedPnl": "Nerealizovani P&L",
+    "unrealizedPnl": "Nerealizovana dobit ili gubitak (u odnosu na prosečnu ulaznu cenu)",
     "realizedPnl": "Realizovani P&L",
     "updated": "Ažurirano {{timestamp}}",
     "mark": "Referentna cena",

@@ -101,6 +101,8 @@
     "timeTravelNotice": "Söguleg sýn: P&L miðast við það sem vitað var {{asOf}}.",
     "chart": {
       "title": "P&L yfir tíma",
+      "changeSince": "Breyting á hagnaði og tapi frá upphafi skráningar ({{time}}).",
+      "firstPoint": "Breyting á hagnaði og tapi frá upphafi skráningar. Fyrsti punkturinn á grafinu: {{time}}.",
       "net": "Nettó P&L",
       "realized": "Innleyst P&L",
       "unrealized": "Óinnleyst P&L",
@@ -228,7 +230,7 @@
     "trailButton": "Eltistopp",
     "quantity": "Magn",
     "averageEntry": "Meðalinnkoma",
-    "unrealizedPnl": "Óinnleyst P&L",
+    "unrealizedPnl": "Óinnleystur hagnaður eða tap (miðað við meðalverð við opnun)",
     "realizedPnl": "Innleyst P&L",
     "updated": "Uppfært {{timestamp}}",
     "mark": "Viðmiðunarverð",

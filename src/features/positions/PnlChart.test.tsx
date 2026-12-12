@@ -1,4 +1,5 @@
 import { act, render, screen, within } from '@testing-library/react'
+import { TickMarkType, type ChartOptions, type UTCTimestamp } from 'lightweight-charts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { PnlChart } from './PnlChart'
 import type { AppLocale } from '../../i18n/types'
@@ -67,7 +68,8 @@ const configureSeriesMocks = () => {
   }))
 }
 
-vi.mock('lightweight-charts', () => ({
+vi.mock('lightweight-charts', async importOriginal => ({
+  TickMarkType: (await importOriginal<typeof import('lightweight-charts')>()).TickMarkType,
   createChart: (container: never, options: never) => mockCreateChart(container, options),
   createSeriesMarkers: (series: never, markers: never, options: never) =>
     mockCreateSeriesMarkers(series, markers, options),
@@ -238,6 +240,54 @@ describe('PnlChart', () => {
     expect(mockApplyOptions).toHaveBeenCalledWith({
       leftPriceScale: { visible: false, borderColor: '#e6e3dc' },
     })
+  })
+
+  it('formats local ticks and distinguishes repeated tooltip times across DST', (): void => {
+    const DateTimeFormat = Intl.DateTimeFormat
+    const browserTimeZone = vi
+      .spyOn(Intl, 'DateTimeFormat')
+      .mockImplementation(function (locales, options) {
+        return new DateTimeFormat(locales, { timeZone: 'America/New_York', ...options })
+      })
+
+    try {
+      const beforeFallback = (Date.parse('2026-11-01T05:30:00Z') / 1000) as UTCTimestamp
+      const afterFallback = (Date.parse('2026-11-01T06:30:00Z') / 1000) as UTCTimestamp
+      const utcNewYear = (Date.parse('2027-01-01T00:00:00Z') / 1000) as UTCTimestamp
+
+      render(
+        <PnlChart
+          points={[
+            point('2026-11-01T05:30:00Z', 1, 0, 1),
+            point('2026-11-01T06:30:00Z', 2, 0, 2),
+            point('2027-01-01T00:00:00Z', 3, 0, 3),
+          ]}
+          valuationCcy='USD'
+        />
+      )
+
+      const options = mockApplyOptions.mock.calls
+        .map(([options]) => options as ChartOptions)
+        .find(options => options.localization?.timeFormatter !== undefined)
+      const axis = options?.timeScale.tickMarkFormatter
+      const tooltip = options?.localization.timeFormatter
+
+      expect(axis?.(beforeFallback, TickMarkType.Time, 'en-US')).toMatch(/^01:30\sAM$/)
+      expect(axis?.(afterFallback, TickMarkType.Time, 'en-US')).toMatch(/^01:30\sAM$/)
+      expect(axis?.(afterFallback, TickMarkType.TimeWithSeconds, 'en-US')).toMatch(/^01:30:00\sAM$/)
+      expect(axis?.(utcNewYear, TickMarkType.DayOfMonth, 'en-US')).toBe('Dec 31')
+      expect(axis?.(utcNewYear, TickMarkType.Month, 'en-US')).toBe('Dec')
+      expect(axis?.(utcNewYear, TickMarkType.Year, 'en-US')).toBe('2026')
+      expect(tooltip?.(beforeFallback)).toMatch(/^Nov 1, 2026, 1:30\sAM GMT-4$/)
+      expect(tooltip?.(afterFallback)).toMatch(/^Nov 1, 2026, 1:30\sAM GMT-5$/)
+      expect(setNetData).toHaveBeenCalledWith([
+        { time: beforeFallback, value: 1 },
+        { time: afterFallback, value: 2 },
+        { time: utcNewYear, value: 3 },
+      ])
+    } finally {
+      browserTimeZone.mockRestore()
+    }
   })
 
   it('plots the equity line on the left scale with a whitespace gap and latest-value legend', () => {
@@ -500,7 +550,16 @@ describe('PnlChart', () => {
     expect(within(detail).getByText('Fill')).toBeInTheDocument()
     expect(within(detail).getByText('Executed')).toBeInTheDocument()
     expect(
-      within(detail).getByText(formatDateTime(new Date(fill.marker_time), 'pl'))
+      within(detail).getByText(
+        formatDateTime(new Date(fill.marker_time), 'pl', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+          hour: 'numeric',
+          minute: '2-digit',
+          timeZoneName: 'shortOffset',
+        })
+      )
     ).toBeInTheDocument()
     expect(within(detail).getByText('execution-1')).toBeInTheDocument()
     expect(within(detail).getByText('order-1')).toBeInTheDocument()
