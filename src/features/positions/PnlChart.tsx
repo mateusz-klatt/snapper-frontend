@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import {
   LineSeries,
-  TickMarkType,
   createChart,
   createSeriesMarkers,
   type IChartApi,
@@ -19,7 +18,6 @@ import { useTranslation } from 'react-i18next'
 import { NumericValue } from '../../components/NumericValue'
 import { getIntlLocale } from '../../i18n/countryLanguages'
 import type { AppLocale } from '../../i18n/types'
-import { formatDateTime } from '../../lib/dateFormat'
 import {
   currencyFractionDigits,
   formatMoney,
@@ -33,6 +31,7 @@ import type {
   PnlTimelinePointData,
 } from '../../types/api'
 import { latestSampledPoint } from './equityOverlay'
+import { createPnlTimeFormatters, formatPnlDateTime } from './pnlDateFormat'
 import { PNL_MARKER_COLORS } from './pnlMarkerStyles'
 
 type LineSeriesData = SeriesDataItemTypeMap<Time>['Line'][]
@@ -42,6 +41,7 @@ interface Props {
   markers?: readonly PnlTimelineMarkerData[]
   showMarkers?: boolean
   valuationCcy: string
+  dailyPoints?: boolean
   equitySampled?: boolean
   equityVenueScope?: PnlEquityCoverageData['venue_scope']
   height?: number
@@ -76,25 +76,6 @@ const REALIZED_COLOR = '#22c55e'
 const UNREALIZED_COLOR = '#f97316'
 const EQUITY_COLOR = '#14b8a6'
 const EMPTY_MARKERS: readonly PnlTimelineMarkerData[] = []
-
-const CHART_DATE_TIME_OPTIONS: Intl.DateTimeFormatOptions = {
-  year: 'numeric',
-  month: 'short',
-  day: 'numeric',
-  hour: 'numeric',
-  minute: '2-digit',
-  timeZoneName: 'shortOffset',
-}
-
-const TICK_DATE_TIME_OPTIONS: Record<TickMarkType, Intl.DateTimeFormatOptions> = {
-  [TickMarkType.Year]: { year: 'numeric' },
-  [TickMarkType.Month]: { month: 'short' },
-  [TickMarkType.DayOfMonth]: { month: 'short', day: 'numeric' },
-  [TickMarkType.Time]: { hour: '2-digit', minute: '2-digit' },
-  [TickMarkType.TimeWithSeconds]: { hour: '2-digit', minute: '2-digit', second: '2-digit' },
-}
-
-const chartDate = (time: Time): Date => new Date((time as UTCTimestamp) * 1000)
 
 const toUtc = (iso: string): UTCTimestamp =>
   Math.floor(new Date(iso).getTime() / 1000) as UTCTimestamp
@@ -234,7 +215,7 @@ const MarkerDetail: React.FC<{ marker: PnlTimelineMarkerData; locale: AppLocale 
         <DetailRow label={t('timeline.markers.detail.type')} value={kindLabel} />
         <DetailRow
           label={t('timeline.markers.detail.time')}
-          value={formatDateTime(new Date(marker.marker_time), locale, CHART_DATE_TIME_OPTIONS)}
+          value={formatPnlDateTime(new Date(marker.marker_time), locale)}
         />
         <DetailRow
           label={t('timeline.markers.detail.instrument')}
@@ -319,6 +300,7 @@ export const PnlChart: React.FC<Readonly<Props>> = ({
   markers = EMPTY_MARKERS,
   showMarkers = true,
   valuationCcy,
+  dailyPoints = false,
   equitySampled = false,
   equityVenueScope = null,
   height = 300,
@@ -371,6 +353,7 @@ export const PnlChart: React.FC<Readonly<Props>> = ({
         borderColor: LIGHT_THEME.border,
         timeVisible: true,
         secondsVisible: false,
+        tickMarkMaxCharacterLength: 20,
       },
     })
 
@@ -443,6 +426,7 @@ export const PnlChart: React.FC<Readonly<Props>> = ({
   }, [height])
 
   useEffect(() => {
+    const { tickMarkFormatter, timeFormatter } = createPnlTimeFormatters(locale, dailyPoints)
     const format = (value: number): string =>
       formatMoney(value, {
         locale: getIntlLocale(locale),
@@ -464,17 +448,13 @@ export const PnlChart: React.FC<Readonly<Props>> = ({
     chartRef.current?.applyOptions({
       localization: {
         locale: getIntlLocale(locale),
-        timeFormatter: (time: Time): string =>
-          formatDateTime(chartDate(time), locale, CHART_DATE_TIME_OPTIONS),
+        timeFormatter,
         priceFormatter: (value: BarPrice) => format(value),
         tickmarksPriceFormatter: (values: BarPrice[]) => values.map(value => format(value)),
       },
-      timeScale: {
-        tickMarkFormatter: (time: Time, type: TickMarkType): string =>
-          formatDateTime(chartDate(time), locale, TICK_DATE_TIME_OPTIONS[type]),
-      },
+      timeScale: { tickMarkFormatter },
     })
-  }, [height, locale, valuationCcy])
+  }, [dailyPoints, height, locale, valuationCcy])
 
   useEffect(() => {
     if (!chartRef.current) return

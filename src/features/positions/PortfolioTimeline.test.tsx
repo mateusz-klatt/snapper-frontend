@@ -50,6 +50,7 @@ vi.mock('./PnlChart', () => ({
     markers,
     showMarkers,
     valuationCcy,
+    dailyPoints,
     equitySampled,
     equityVenueScope,
   }: {
@@ -57,10 +58,11 @@ vi.mock('./PnlChart', () => ({
     markers: PnlTimelineMarkerData[]
     showMarkers: boolean
     valuationCcy: string
+    dailyPoints: boolean
     equitySampled: boolean
     equityVenueScope: PnlEquityCoverageData['venue_scope']
   }) => (
-    <div data-testid='mock-pnl-chart'>
+    <div data-testid='mock-pnl-chart' data-daily-points={dailyPoints}>
       {`${points.length}:${markers.length}:${String(showMarkers)}:${valuationCcy}`}
       <span data-testid='mock-pnl-chart-equity'>
         {`${String(equitySampled)}:${String(equityVenueScope)}`}
@@ -195,8 +197,12 @@ const beforeActivation = (time: string): PnlTimelinePointData =>
 
 const localDateTime = (time: string): string =>
   new Intl.DateTimeFormat(getIntlLocale('ie'), {
-    dateStyle: 'medium',
-    timeStyle: 'short',
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZoneName: 'shortOffset',
   }).format(new Date(time))
 
 const UNSAMPLED_COVERAGE: PnlEquityCoverageData = {
@@ -398,6 +404,14 @@ describe('PortfolioTimeline', () => {
 
     expect(screen.getByTestId('mock-pnl-chart')).toBeInTheDocument()
     expect(screen.queryByText(/^P&L change since/)).not.toBeInTheDocument()
+  })
+
+  it('uses the response granularity for daily chart labels', (): void => {
+    mockQuery({ ...timeline([point('2026-07-20T11:59:00Z', 'complete')]), granularity: '1d' })
+
+    render(<PortfolioTimeline />)
+
+    expect(screen.getByTestId('mock-pnl-chart')).toHaveAttribute('data-daily-points', 'true')
   })
 
   it('renders the chart, latest contributions, echoed valuation currency, and incomplete count', () => {

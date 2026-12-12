@@ -5,7 +5,6 @@ import { NativeSelect } from '../../components/NativeSelect'
 import { EmptyState, LoadingSpinner } from '../../components/ui'
 import { usePortfolioPnlTimeline } from '../../hooks/queries/portfolio'
 import { useWallets } from '../../hooks/queries/wallets'
-import { formatDateTime } from '../../lib/dateFormat'
 import { useAppStore } from '../../stores/app'
 import { useAuth } from '../../stores/auth'
 import type { PortfolioPnlGranularity } from '../../types/api'
@@ -16,6 +15,7 @@ import { EquityCoverageSummary } from './EquityCoverageSummary'
 import { ExecutionHistoryBanner } from './ExecutionHistoryBanner'
 import { IncompletenessSummary } from './IncompletenessSummary'
 import { PnlChart } from './PnlChart'
+import { formatPnlDateTime } from './pnlDateFormat'
 import { PNL_MARKER_COLORS } from './pnlMarkerStyles'
 
 type TimelineWindow = '24h' | '7d' | '30d' | '90d'
@@ -351,7 +351,7 @@ export const PortfolioTimeline: React.FC = () => {
           {Number.isFinite(firstRecordedTime) && (
             <p className='mb-2 text-sm text-muted-500'>
               {t(hasExactStart ? 'timeline.chart.changeSince' : 'timeline.chart.firstPoint', {
-                time: formatDateTime(new Date(firstRecordedTime), locale),
+                time: formatPnlDateTime(new Date(firstRecordedTime), locale),
               })}
             </p>
           )}
@@ -360,6 +360,7 @@ export const PortfolioTimeline: React.FC = () => {
             markers={markers}
             showMarkers={showMarkers}
             valuationCcy={series.valuation_ccy}
+            dailyPoints={series.granularity === '1d'}
             equitySampled={coverage.sampled}
             equityVenueScope={coverage.venue_scope}
           />

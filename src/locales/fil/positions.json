@@ -230,7 +230,7 @@
     "trailButton": "Trailing stop",
     "quantity": "Dami",
     "averageEntry": "Avg entry",
-    "unrealizedPnl": "Hindi pa natatamong kita o pagkalugi (kumpara sa karaniwang presyo ng pagpasok)",
+    "unrealizedPnl": "Hindi pa natatamong kita o pagkalugi (kumpara sa average na presyo ng pagpasok)",
     "realizedPnl": "Na-realize na P&L",
     "updated": "Na-update {{timestamp}}",
     "mark": "Presyong batayan",
