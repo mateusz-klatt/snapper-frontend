@@ -101,6 +101,8 @@
     "timeTravelNotice": "Historical view: showing P&L as known at {{asOf}}.",
     "chart": {
       "title": "P&L over time",
+      "changeSince": "P&L change since {{time}}, when tracking began.",
+      "firstPoint": "P&L change since tracking began. First point shown: {{time}}.",
       "net": "Net P&L",
       "realized": "Realized P&L",
       "unrealized": "Unrealized P&L",
@@ -228,7 +230,7 @@
     "trailButton": "Trail",
     "quantity": "Quantity",
     "averageEntry": "Avg Entry",
-    "unrealizedPnl": "Unrealized P&L",
+    "unrealizedPnl": "Unrealized P&L (vs. average entry price)",
     "realizedPnl": "Realized P&L",
     "updated": "Updated {{timestamp}}",
     "mark": "Mark",

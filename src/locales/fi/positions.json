@@ -101,6 +101,8 @@
     "timeTravelNotice": "Historiallinen näkymä: P&L näytetään ajankohtana {{asOf}} tiedettyjen tietojen mukaisesti.",
     "chart": {
       "title": "P&L ajan kuluessa",
+      "changeSince": "Tuloksen muutos seurannan alusta ({{time}}).",
+      "firstPoint": "Tuloksen muutos seurannan alusta. Ensimmäinen näytetty piste: {{time}}.",
       "net": "Netto-P&L",
       "realized": "Realisoitunut P&L",
       "unrealized": "Realisoitumaton P&L",
@@ -228,7 +230,7 @@
     "trailButton": "Liukuva stop",
     "quantity": "Määrä",
     "averageEntry": "Keskim. avaushinta",
-    "unrealizedPnl": "Realisoitumaton P&L",
+    "unrealizedPnl": "Realisoitumaton voitto tai tappio (suhteessa keskimääräiseen avaushintaan)",
     "realizedPnl": "Realisoitunut P&L",
     "updated": "Päivitetty {{timestamp}}",
     "mark": "Mark-hinta",

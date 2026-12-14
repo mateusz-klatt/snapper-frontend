@@ -1,4 +1,5 @@
 import { act, render, screen, within } from '@testing-library/react'
+import { TickMarkType, type ChartOptions, type UTCTimestamp } from 'lightweight-charts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { PnlChart } from './PnlChart'
 import type { AppLocale } from '../../i18n/types'
@@ -36,6 +37,28 @@ const mockUnsubscribeCrosshairMove = vi.fn()
 const mockSubscribeClick = vi.fn()
 const mockUnsubscribeClick = vi.fn()
 
+const timestamp = (iso: string): UTCTimestamp => (Date.parse(iso) / 1000) as UTCTimestamp
+
+const chartTimeOptions = (): ChartOptions | undefined =>
+  mockApplyOptions.mock.calls
+    .map(([options]) => options as ChartOptions)
+    .findLast(options => options.localization?.timeFormatter !== undefined)
+
+const withBrowserTimeZone = (timeZone: string, test: () => void): void => {
+  const DateTimeFormat = Intl.DateTimeFormat
+  const browserTimeZone = vi
+    .spyOn(Intl, 'DateTimeFormat')
+    .mockImplementation(function (locales, options) {
+      return new DateTimeFormat(locales, { timeZone, ...options })
+    })
+
+  try {
+    test()
+  } finally {
+    browserTimeZone.mockRestore()
+  }
+}
+
 const markerPlugin = {
   setMarkers,
   detach: detachMarkers,
@@ -67,7 +90,8 @@ const configureSeriesMocks = () => {
   }))
 }
 
-vi.mock('lightweight-charts', () => ({
+vi.mock('lightweight-charts', async importOriginal => ({
+  TickMarkType: (await importOriginal<typeof import('lightweight-charts')>()).TickMarkType,
   createChart: (container: never, options: never) => mockCreateChart(container, options),
   createSeriesMarkers: (series: never, markers: never, options: never) =>
     mockCreateSeriesMarkers(series, markers, options),
@@ -238,6 +262,136 @@ describe('PnlChart', () => {
     expect(mockApplyOptions).toHaveBeenCalledWith({
       leftPriceScale: { visible: false, borderColor: '#e6e3dc' },
     })
+  })
+
+  it('distinguishes repeated tooltip times across DST without shifting the data', (): void => {
+    withBrowserTimeZone('America/New_York', () => {
+      const beforeFallback = timestamp('2026-11-01T05:30:00Z')
+      const afterFallback = timestamp('2026-11-01T06:30:00Z')
+
+      render(
+        <PnlChart
+          points={[point('2026-11-01T05:30:00Z', 1, 0, 1), point('2026-11-01T06:30:00Z', 2, 0, 2)]}
+          valuationCcy='USD'
+        />
+      )
+
+      const options = chartTimeOptions()
+      const axis = options?.timeScale.tickMarkFormatter
+      const tooltip = options?.localization.timeFormatter
+
+      expect(axis?.(beforeFallback, TickMarkType.Time, 'en-US')).toMatch(/^1:30\sAM$/)
+      expect(axis?.(afterFallback, TickMarkType.Time, 'en-US')).toMatch(/^1:30\sAM$/)
+      expect(axis?.(afterFallback, TickMarkType.TimeWithSeconds, 'en-US')).toMatch(/^1:30:00\sAM$/)
+      expect(tooltip?.(beforeFallback)).toMatch(/^Nov 1, 2026, 1:30\sAM GMT-4$/)
+      expect(tooltip?.(afterFallback)).toMatch(/^Nov 1, 2026, 1:30\sAM GMT-5$/)
+      expect(setNetData).toHaveBeenCalledWith([
+        { time: beforeFallback, value: 1 },
+        { time: afterFallback, value: 2 },
+      ])
+    })
+  })
+
+  it.each([
+    {
+      zone: 'America/New_York',
+      midnight: '2027-01-02T05:00:00Z',
+      newYear: '2027-01-01T05:00:00Z',
+      yearTick: 'Dec 31, 7:00 PM',
+      monthTick: 'Nov 30, 7:00 PM',
+      dailyLabel: 'Dec 31, 2026',
+    },
+    {
+      zone: 'Europe/Warsaw',
+      midnight: '2027-01-01T23:00:00Z',
+      newYear: '2026-12-31T23:00:00Z',
+      yearTick: 'Jan 1, 1:00 AM',
+      monthTick: 'Dec 1, 1:00 AM',
+      dailyLabel: 'Jan 1, 2027',
+    },
+    {
+      zone: 'Asia/Kolkata',
+      midnight: '2027-01-01T18:30:00Z',
+      newYear: '2026-12-31T18:30:00Z',
+      yearTick: 'Jan 1, 5:30 AM',
+      monthTick: 'Dec 1, 5:30 AM',
+      dailyLabel: 'Jan 1, 2027',
+    },
+  ])(
+    'labels calendar boundaries and daily points in $zone',
+    ({ zone, midnight, newYear, yearTick, monthTick, dailyLabel }): void => {
+      withBrowserTimeZone(zone, () => {
+        const { rerender } = render(<PnlChart points={[]} valuationCcy='USD' />)
+        const label = (iso: string, type: TickMarkType): string | undefined =>
+          chartTimeOptions()
+            ?.timeScale.tickMarkFormatter?.(timestamp(iso), type, 'en-US')
+            ?.replace(/\s/g, ' ')
+        const utcMidnight = '2027-01-01T00:00:00Z'
+
+        expect(mockCreateChart.mock.calls[0]?.[1]).toMatchObject({
+          timeScale: { tickMarkMaxCharacterLength: 20 },
+        })
+        expect(label(utcMidnight, TickMarkType.Year)).toBe(yearTick)
+        expect(label(utcMidnight, TickMarkType.DayOfMonth)).toBe(yearTick)
+        expect(label(midnight, TickMarkType.Time)).toBe('Jan 2')
+        expect(label(newYear, TickMarkType.Time)).toBe('Jan 1, 2027')
+        expect(label('2026-12-01T00:00:00Z', TickMarkType.Month)).toBe(monthTick)
+
+        rerender(<PnlChart points={[]} valuationCcy='USD' dailyPoints />)
+
+        expect(label(utcMidnight, TickMarkType.Time)).toBe(dailyLabel)
+        expect(chartTimeOptions()?.localization.timeFormatter?.(timestamp(utcMidnight))).toContain(
+          dailyLabel
+        )
+      })
+    }
+  )
+
+  it('uses the Persian calendar for local year boundaries and isolates RTL canvas dates', (): void => {
+    appState.locale = 'ir'
+
+    withBrowserTimeZone('Asia/Tehran', () => {
+      render(<PnlChart points={[]} valuationCcy='USD' />)
+
+      const options = chartTimeOptions()
+      const axis = options?.timeScale.tickMarkFormatter
+      const tooltip = options?.localization.timeFormatter
+      const nowruz = timestamp('2026-03-20T20:30:00Z')
+      const nextDay = timestamp('2026-03-21T20:30:00Z')
+      const utcNewYear = timestamp('2027-01-01T00:00:00Z')
+      const monthDay = { month: 'short', day: 'numeric' } as const
+      const fullDate = { ...monthDay, year: 'numeric' } as const
+      const clock = { hour: 'numeric', minute: '2-digit' } as const
+
+      const rtlLabel = (time: UTCTimestamp, options: Intl.DateTimeFormatOptions): string => {
+        const format = new Intl.DateTimeFormat('fa-IR', options)
+
+        return `\u2067${format.format(time * 1000)}\u2069`
+      }
+
+      expect(new Intl.DateTimeFormat('fa-IR').resolvedOptions().calendar).toBe('persian')
+      expect(axis?.(nowruz, TickMarkType.Time, 'fa-IR')).toBe(rtlLabel(nowruz, fullDate))
+      expect(axis?.(nextDay, TickMarkType.Time, 'fa-IR')).toBe(rtlLabel(nextDay, monthDay))
+      expect(axis?.(utcNewYear, TickMarkType.Year, 'fa-IR')).toBe(
+        rtlLabel(utcNewYear, { ...monthDay, ...clock })
+      )
+      expect(tooltip?.(utcNewYear)).toBe(
+        rtlLabel(utcNewYear, { ...fullDate, ...clock, timeZoneName: 'shortOffset' })
+      )
+    })
+  })
+
+  it.each(['ae', 'il'] as const)('isolates chart dates for the %s RTL locale', (locale): void => {
+    appState.locale = locale
+    render(<PnlChart points={[]} valuationCcy='USD' />)
+
+    const options = chartTimeOptions()
+    const time = timestamp('2027-01-01T00:00:00Z')
+
+    expect(
+      options?.timeScale.tickMarkFormatter?.(time, TickMarkType.Year, getIntlLocale(locale))
+    ).toMatch(/^\u2067.+\u2069$/)
+    expect(options?.localization.timeFormatter?.(time)).toMatch(/^\u2067.+\u2069$/)
   })
 
   it('plots the equity line on the left scale with a whitespace gap and latest-value legend', () => {
@@ -500,7 +654,16 @@ describe('PnlChart', () => {
     expect(within(detail).getByText('Fill')).toBeInTheDocument()
     expect(within(detail).getByText('Executed')).toBeInTheDocument()
     expect(
-      within(detail).getByText(formatDateTime(new Date(fill.marker_time), 'pl'))
+      within(detail).getByText(
+        formatDateTime(new Date(fill.marker_time), 'pl', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+          hour: 'numeric',
+          minute: '2-digit',
+          timeZoneName: 'shortOffset',
+        })
+      )
     ).toBeInTheDocument()
     expect(within(detail).getByText('execution-1')).toBeInTheDocument()
     expect(within(detail).getByText('order-1')).toBeInTheDocument()

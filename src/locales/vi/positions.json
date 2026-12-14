@@ -101,6 +101,8 @@
     "timeTravelNotice": "Chế độ xem lịch sử: hiển thị P&L theo dữ liệu đã biết tại {{asOf}}.",
     "chart": {
       "title": "P&L theo thời gian",
+      "changeSince": "Mức thay đổi lãi/lỗ kể từ khi bắt đầu theo dõi vào {{time}}.",
+      "firstPoint": "Mức thay đổi lãi/lỗ kể từ khi bắt đầu theo dõi. Điểm dữ liệu đầu tiên hiển thị: {{time}}.",
       "net": "P&L ròng",
       "realized": "P&L đã thực hiện",
       "unrealized": "P&L chưa thực hiện",
@@ -228,7 +230,7 @@
     "trailButton": "Bám giá",
     "quantity": "Số lượng",
     "averageEntry": "Giá vào TB",
-    "unrealizedPnl": "P&L chưa thực hiện",
+    "unrealizedPnl": "Lãi/lỗ chưa thực hiện (so với giá vào lệnh trung bình)",
     "realizedPnl": "P&L đã thực hiện",
     "updated": "Cập nhật {{timestamp}}",
     "mark": "Giá đánh dấu",

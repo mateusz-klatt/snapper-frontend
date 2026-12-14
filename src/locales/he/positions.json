@@ -101,6 +101,8 @@
     "timeTravelNotice": "תצוגה היסטורית: מוצג ה-P&L כפי שהיה ידוע נכון ל-{{asOf}}.",
     "chart": {
       "title": "P&L לאורך זמן",
+      "changeSince": "השינוי ברווח ובהפסד מאז תחילת המעקב ב־{{time}}.",
+      "firstPoint": "השינוי ברווח ובהפסד מאז תחילת המעקב. נקודת הנתונים הראשונה בתצוגה: {{time}}.",
       "net": "P&L נטו",
       "realized": "P&L ממומש",
       "unrealized": "P&L לא ממומש",
@@ -228,7 +230,7 @@
     "trailButton": "סטופ נגרר",
     "quantity": "כמות",
     "averageEntry": "כניסה ממוצעת",
-    "unrealizedPnl": "P&L לא ממומש",
+    "unrealizedPnl": "רווח או הפסד שטרם מומש (ביחס למחיר הכניסה הממוצע)",
     "realizedPnl": "P&L ממומש",
     "updated": "עודכן {{timestamp}}",
     "mark": "מחיר ייחוס",
