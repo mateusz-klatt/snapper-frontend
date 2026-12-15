@@ -171,7 +171,7 @@ describe('Sonar test classification contract', () => {
       'e2e/**,src/test/**,**/*.test.mjs,**/*.test.ts,**/*.test.tsx,**/*.spec.ts,**/*.spec.tsx'
     )
     expect(sonarProperties).not.toMatch(
-      /^sonar\.(?:exclusions|coverage\.exclusions|cpd\.exclusions|issue\.ignore)/m
+      /^\s*sonar\.(?:exclusions|coverage\.exclusions|cpd\.exclusions|issue\.ignore)/m
     )
   })
 })
