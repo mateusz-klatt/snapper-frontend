@@ -32,7 +32,7 @@ const EXPECTED_JOB_PERMISSIONS = {
 } satisfies Record<string, Record<string, Record<string, PermissionLevel>>>
 
 function extractJobBlocks(source: string): Record<string, string[]> {
-  const lines = source.split('\n')
+  const lines = source.split(/\r\n|\r|\n/)
   const jobsIndex = lines.findIndex(line => line === 'jobs:')
   const blocks: Record<string, string[]> = {}
 
@@ -41,6 +41,8 @@ function extractJobBlocks(source: string): Record<string, string[]> {
   let currentJob: string | undefined
 
   for (const line of lines.slice(jobsIndex + 1)) {
+    if (line.trim() === '' || /^\s*#/.test(line)) continue
+
     const jobMatch = /^ {2}([A-Za-z0-9_-]+):\s*$/.exec(line)
 
     if (jobMatch?.[1] !== undefined) {
@@ -157,7 +159,15 @@ describe('workflow security contract', () => {
 const JAVA_LINE_BREAK = /\r\n|\r|\n/
 const CANONICAL_PROPERTY_LINE = /^(sonar\.[A-Za-z0-9_.-]+)=([!-[\]-~]+)$/
 
-const GENERATED_CPD_GLOBS = 'src/types/*.generated.ts,src/lib/schemas/*.generated.zod.ts'
+const GENERATED_CPD_RELATIVE_GLOBS = [
+  '../types/*.generated.ts',
+  '../lib/schemas/*.generated.zod.ts',
+] as const
+
+const toSrcRelativePath = (path: string): string =>
+  path.startsWith('../') ? `src/${path.slice(3)}` : path
+
+const GENERATED_CPD_GLOBS = GENERATED_CPD_RELATIVE_GLOBS.map(toSrcRelativePath).join(',')
 
 const EXPECTED_GENERATED_CPD_FILES = [
   'src/lib/schemas/api.generated.zod.ts',
@@ -169,10 +179,16 @@ const EXPECTED_GENERATED_CPD_FILES = [
   'src/types/ws.generated.ts',
 ] as const
 
+const GENERATED_FILE_BANNER =
+  /\*\s+(?:This file was auto(?:-generated|matically generated) by (?:openapi-typescript|json-schema-to-typescript)\.|DO NOT EDIT - regenerate with: make ui-gen-[a-z-]+\b)/
+
+const hasGeneratorBanner = (source: string): boolean =>
+  GENERATED_FILE_BANNER.test(source.slice(0, 400))
+
 const generatedCpdModules = import.meta.glob(
   ['../types/*.generated.ts', '../lib/schemas/*.generated.zod.ts'],
-  { query: '?raw' }
-)
+  { eager: true, exhaustive: true, import: 'default', query: '?raw' }
+) as Record<string, string>
 
 const PINNED_SONAR_VALUES: Readonly<Record<string, string>> = {
   'sonar.projectKey': 'mateusz-klatt_snapper-frontend',
@@ -247,12 +263,20 @@ describe('Sonar test classification contract', () => {
     expect(sonarPolicyViolations(rawSonarProperties)).toEqual([])
   })
 
-  it('matches only the exact generated files under the approved CPD globs', () => {
-    const matched = Object.keys(generatedCpdModules)
-      .map(path => (path.startsWith('../') ? `src/${path.slice(3)}` : path))
-      .sort()
+  it('matches only the exact generated files with real generator banners under the approved CPD globs', () => {
+    expect(GENERATED_CPD_GLOBS).toBe('src/types/*.generated.ts,src/lib/schemas/*.generated.zod.ts')
 
-    expect(matched).toEqual([...EXPECTED_GENERATED_CPD_FILES])
+    const entries = Object.entries(generatedCpdModules)
+      .map(([path, content]): [string, string] => [toSrcRelativePath(path), content])
+      .sort(([left], [right]) => left.localeCompare(right))
+
+    expect(entries.map(([path]) => path)).toEqual([...EXPECTED_GENERATED_CPD_FILES])
+
+    for (const [path, content] of entries) {
+      expect(hasGeneratorBanner(content), `missing generator banner in ${path}`).toBe(true)
+    }
+
+    expect(hasGeneratorBanner('export const handWritten = 1\n')).toBe(false)
   })
 
   it.each([
@@ -297,7 +321,16 @@ describe('Sonar test classification contract', () => {
     ],
     [
       'a removed coverage report path',
-      rawSonarProperties.replace('sonar.javascript.lcov.reportPaths=coverage/lcov.info\n', ''),
+      rawSonarProperties.replace(
+        /^sonar\.javascript\.lcov\.reportPaths=coverage\/lcov\.info\r?\n/m,
+        ''
+      ),
+    ],
+    [
+      'a removed coverage report path on CRLF checkout',
+      rawSonarProperties
+        .replace(/\r?\n/g, '\r\n')
+        .replace(/^sonar\.javascript\.lcov\.reportPaths=coverage\/lcov\.info\r?\n/m, ''),
     ],
     [
       'a redirected tsconfig path',
@@ -314,6 +347,7 @@ describe('Sonar test classification contract', () => {
       ),
     ],
   ])('rejects %s', (_case, source) => {
+    expect(source).not.toBe(rawSonarProperties)
     expect(sonarPolicyViolations(source)).not.toEqual([])
   })
 })
@@ -372,24 +406,35 @@ const extractStepBlock = (
 
 const scanWorkflowViolations = (source: string): string[] => {
   const lines = source.split(/\r\n|\r|\n/)
+  const activeLines = lines.filter(line => !isBlankOrComment(line))
   const violations: string[] = []
-  const withoutExpressions = source.replace(/\$\{\{[^}]*\}\}/g, '')
+  const withoutExpressions = activeLines.join('\n').replace(/\$\{\{[^}]*\}\}/g, '')
 
   if (/[{\\]/.test(withoutExpressions)) violations.push('flow mapping or escape')
-  if (lines.some(line => /^\s*(?:- )?["']/.test(line))) violations.push('quoted key')
-  if (lines.some(line => /^\s*(?:- )?<</.test(line))) violations.push('merge key')
-  if (lines.some(line => /^ {0,4}env\s*:/.test(line))) violations.push('workflow or job env')
+  if (activeLines.some(line => /^\s*(?:- )?["']/.test(line))) violations.push('quoted key')
+  if (activeLines.some(line => /^\s*(?:- )?<</.test(line))) violations.push('merge key')
+
+  if (activeLines.some(line => /^\s*(?:- )?[?!]/.test(line))) {
+    violations.push('explicit key or YAML tag')
+  }
+
+  if (activeLines.some(line => /^ {0,4}env\s*:/.test(line))) violations.push('workflow or job env')
   if (/GITHUB_(?:ENV|PATH)\b/.test(source)) violations.push('environment-file write')
-  if (lines.some(line => /^\s*(?:- )?uses:\s*\.\//.test(line))) violations.push('local action')
 
-  const scanJobBlock = extractJobBlocks(source)['scan'] ?? []
+  if (activeLines.some(line => /^\s*(?:- )?uses:\s*\.\//.test(line))) {
+    violations.push('local action')
+  }
 
-  if (scanJobBlock.some(line => /^ {4}if\s*:/.test(line))) {
+  if (activeLines.some(line => /^ {4}if\s*:/.test(line))) {
     violations.push('scan job must not be conditional')
   }
 
-  if (scanJobBlock.some(line => /^ {4}continue-on-error\s*:/.test(line))) {
+  if (activeLines.some(line => /^ {4}continue-on-error\s*:/.test(line))) {
     violations.push('scan job must not set continue-on-error')
+  }
+
+  if (activeLines.some(line => /^ {4}needs\s*:/.test(line))) {
+    violations.push('scan job must not declare needs')
   }
 
   const actionIndexes = lines.flatMap((line, index) =>
@@ -530,6 +575,56 @@ describe('Sonar scan step contract', () => {
       scanWorkflow.replace(
         '    runs-on: ubuntu-latest\n',
         '    if: false\n    runs-on: ubuntu-latest\n'
+      ),
+    ],
+    [
+      'a conditional scan job after a column-zero comment',
+      `${scanWorkflow}# trailing note\n    if: false\n`,
+    ],
+    [
+      'continue-on-error on the scan job after a column-zero comment',
+      `${scanWorkflow}# trailing note\n    continue-on-error: true\n`,
+    ],
+    [
+      'a conditional scan job after a bare CR',
+      scanWorkflow.replace(
+        '    runs-on: ubuntu-latest\n',
+        '    runs-on: ubuntu-latest\r    if: false\n'
+      ),
+    ],
+    [
+      'an explicit YAML key for job-level if',
+      scanWorkflow.replace(
+        '    runs-on: ubuntu-latest\n',
+        '    ? if\n    : false\n    runs-on: ubuntu-latest\n'
+      ),
+    ],
+    [
+      'a YAML-tagged job-level if',
+      scanWorkflow.replace(
+        '    runs-on: ubuntu-latest\n',
+        '    !!str if: false\n    runs-on: ubuntu-latest\n'
+      ),
+    ],
+    [
+      'an explicit YAML key for job-level env',
+      scanWorkflow.replace(
+        '    runs-on: ubuntu-latest\n',
+        '    ? env\n    :\n      SONAR_SCANNER_OPTS: -Dsonar.verbose=true\n    runs-on: ubuntu-latest\n'
+      ),
+    ],
+    [
+      'a YAML-tagged job-level env',
+      scanWorkflow.replace(
+        '    runs-on: ubuntu-latest\n',
+        '    !!str env:\n      SONAR_SCANNER_OPTS: -Dsonar.verbose=true\n    runs-on: ubuntu-latest\n'
+      ),
+    ],
+    [
+      'job-level needs on the scan job',
+      scanWorkflow.replace(
+        '    runs-on: ubuntu-latest\n',
+        '    needs: skipped-job\n    runs-on: ubuntu-latest\n'
       ),
     ],
     [
