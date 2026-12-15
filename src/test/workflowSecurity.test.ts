@@ -11,8 +11,6 @@ const workflowModules = import.meta.glob('../../.github/workflows/*.yml', {
 
 const toUnixNewlines = (source: string): string => source.replace(/\r\n/g, '\n')
 
-const sonarProperties = toUnixNewlines(rawSonarProperties)
-
 const workflows = Object.fromEntries(
   Object.entries(workflowModules).map(([path, source]) => [
     path.split('/').at(-1) ?? path,
@@ -113,13 +111,6 @@ function directRunInterpolations(source: string): string[] {
   return interpolations
 }
 
-function propertyValue(name: string): string | undefined {
-  const prefix = `${name}=`
-  const line = sonarProperties.split('\n').find(candidate => candidate.startsWith(prefix))
-
-  return line?.slice(prefix.length)
-}
-
 describe('workflow security contract', () => {
   it('pins every remote action to a full immutable commit SHA', () => {
     const usesLines = Object.values(workflows).flatMap(source =>
@@ -163,48 +154,120 @@ describe('workflow security contract', () => {
   })
 })
 
-const SUPPRESSIVE_SONAR_PROPERTY =
-  /^\s*sonar\.(?:exclusions|coverage\.exclusions|cpd\.exclusions|issue\.ignore).*$/gm
+const JAVA_LINE_BREAK = /\r\n|\r|\n/
+const CANONICAL_PROPERTY_LINE = /^(sonar\.[A-Za-z0-9_.-]+)=([!-[\]-~]+)$/
 
-const GENERATED_CPD_EXCLUSION =
-  'sonar.cpd.exclusions=src/types/*.generated.ts,src/lib/schemas/*.generated.zod.ts'
+const GENERATED_CPD_GLOBS = 'src/types/*.generated.ts,src/lib/schemas/*.generated.zod.ts'
 
-const suppressiveProperties = (source: string): string[] =>
-  (source.match(SUPPRESSIVE_SONAR_PROPERTY) ?? []).map(line => line.trim())
-
-const onlyApprovedSuppression = (source: string): boolean => {
-  const suppressions = suppressiveProperties(source)
-
-  return suppressions.length === 1 && suppressions[0] === GENERATED_CPD_EXCLUSION
+const PINNED_SONAR_VALUES: Readonly<Record<string, string>> = {
+  'sonar.sources': '.',
+  'sonar.tests': '.',
+  'sonar.test.inclusions':
+    'e2e/**,src/test/**,**/*.test.mjs,**/*.test.ts,**/*.test.tsx,**/*.spec.ts,**/*.spec.tsx',
+  'sonar.cpd.exclusions': GENERATED_CPD_GLOBS,
 }
 
-describe('Sonar test classification contract', () => {
-  it('classifies every owned test root without source or coverage suppressions', () => {
-    expect(propertyValue('sonar.sources')).toBe('.')
-    expect(propertyValue('sonar.tests')).toBe('.')
-    expect(propertyValue('sonar.test.inclusions')).toBe(
-      'e2e/**,src/test/**,**/*.test.mjs,**/*.test.ts,**/*.test.tsx,**/*.spec.ts,**/*.spec.tsx'
-    )
-    expect(suppressiveProperties(sonarProperties)).toEqual([GENERATED_CPD_EXCLUSION])
-  })
+const ALLOWED_SONAR_KEYS = new Set([
+  ...Object.keys(PINNED_SONAR_VALUES),
+  'sonar.projectKey',
+  'sonar.organization',
+  'sonar.host.url',
+  'sonar.typescript.tsconfigPaths',
+  'sonar.javascript.environments',
+  'sonar.javascript.lcov.reportPaths',
+  'sonar.typescript.lcov.reportPaths',
+  'sonar.sourceEncoding',
+])
 
-  it('accepts only the exact generated-code duplication exclusion', () => {
-    expect(onlyApprovedSuppression(GENERATED_CPD_EXCLUSION)).toBe(true)
-    expect(onlyApprovedSuppression(`  ${GENERATED_CPD_EXCLUSION}`)).toBe(true)
-    expect(onlyApprovedSuppression('')).toBe(false)
+/**
+ * Parses properties the way java.util.Properties splits lines, but refuses every syntax whose
+ * decoding could differ from the raw text: escapes, continuations, `:` or whitespace separators,
+ * padding around `=`, and a repeated key that would override an earlier value.
+ */
+const parseCanonicalProperties = (source: string): Map<string, string> => {
+  const properties = new Map<string, string>()
+
+  for (const line of source.split(JAVA_LINE_BREAK)) {
+    const stripped = line.replace(/^[ \t\f]+/, '')
+
+    if (stripped === '' || stripped.startsWith('#') || stripped.startsWith('!')) continue
+
+    const match = CANONICAL_PROPERTY_LINE.exec(line)
+
+    if (match === null) throw new Error(`non-canonical Sonar property line: ${line}`)
+
+    const [, key = '', value = ''] = match
+
+    if (properties.has(key)) throw new Error(`duplicate Sonar property: ${key}`)
+    properties.set(key, value)
+  }
+
+  return properties
+}
+
+const sonarPolicyViolations = (source: string): string[] => {
+  let properties: Map<string, string>
+
+  try {
+    properties = parseCanonicalProperties(source)
+  } catch (error) {
+    return [(error as Error).message]
+  }
+
+  return [
+    ...[...properties.keys()]
+      .filter(key => !ALLOWED_SONAR_KEYS.has(key))
+      .map(key => `unexpected key ${key}`),
+    ...Object.entries(PINNED_SONAR_VALUES)
+      .filter(([key, value]) => properties.get(key) !== value)
+      .map(([key]) => `${key} differs from its pinned value`),
+  ]
+}
+
+const withLine = (line: string): string => `${rawSonarProperties}\n${line}\n`
+
+const replacingCpd = (line: string): string =>
+  rawSonarProperties.replace(`sonar.cpd.exclusions=${GENERATED_CPD_GLOBS}`, line)
+
+describe('Sonar test classification contract', () => {
+  it('pins the analysed scope and allows only the generated-code duplication exclusion', () => {
+    expect(sonarPolicyViolations(rawSonarProperties)).toEqual([])
   })
 
   it.each([
-    ['an extra glob', `${GENERATED_CPD_EXCLUSION},src/lib/**`],
-    ['a narrower value', 'sonar.cpd.exclusions=src/types/*.generated.ts'],
-    ['a duplicate entry', `${GENERATED_CPD_EXCLUSION}\n${GENERATED_CPD_EXCLUSION}`],
-    ['a source exclusion', `${GENERATED_CPD_EXCLUSION}\nsonar.exclusions=src/types/**`],
+    ['CRLF line endings', rawSonarProperties.replace(/\r?\n/g, '\r\n')],
+    ['a bang comment', withLine('! sonar.cpd.exclusions=**/*')],
+    ['an indented hash comment', withLine('  # sonar.exclusions=**')],
+    ['a comment ending in a backslash', withLine('# note \\')],
+  ])('reads %s the way Java does', (_case, source) => {
+    expect(sonarPolicyViolations(source)).toEqual([])
+  })
+
+  it.each([
+    ['a unicode escape in a key', withLine('sonar.cpd.exclusion\\u0073=**/*')],
+    ['a unicode escape in a value', replacingCpd('sonar.cpd.exclusions=\\u002a\\u002a')],
     [
-      'an indented coverage exclusion',
-      `${GENERATED_CPD_EXCLUSION}\n  sonar.coverage.exclusions=src/types/**`,
+      'a continuation line',
+      replacingCpd(`sonar.cpd.exclusions=${GENERATED_CPD_GLOBS},\\\n  src/lib/**`),
     ],
-    ['an issue ignore', `${GENERATED_CPD_EXCLUSION}\nsonar.issue.ignore.multicriteria=e1`],
+    ['a duplicate key', withLine('sonar.cpd.exclusions=**/*')],
+    ['an uppercase key', withLine('SONAR.CPD.EXCLUSIONS=**/*')],
+    ['a colon separator', replacingCpd(`sonar.cpd.exclusions:${GENERATED_CPD_GLOBS}`)],
+    ['a whitespace separator', replacingCpd(`sonar.cpd.exclusions ${GENERATED_CPD_GLOBS}`)],
+    ['spaces around equals', replacingCpd(`sonar.cpd.exclusions = ${GENERATED_CPD_GLOBS}`)],
+    ['an indented property', replacingCpd(`  sonar.cpd.exclusions=${GENERATED_CPD_GLOBS}`)],
+    ['an extra glob', replacingCpd(`sonar.cpd.exclusions=${GENERATED_CPD_GLOBS},src/lib/**`)],
+    ['a narrower value', replacingCpd('sonar.cpd.exclusions=src/types/*.generated.ts')],
+    ['a missing duplication exclusion', replacingCpd('')],
+    ['a token threshold', withLine('sonar.cpd.typescript.minimumTokens=999999')],
+    ['a language duplication exclusion', withLine('sonar.cpd.js.exclusions=**')],
+    ['a source inclusion', withLine('sonar.inclusions=src/types/**')],
+    ['a source exclusion', withLine('sonar.exclusions=src/types/**')],
+    ['a coverage exclusion', withLine('sonar.coverage.exclusions=src/types/**')],
+    ['an issue ignore', withLine('sonar.issue.ignore.multicriteria=e1')],
+    ['an unknown key', withLine('sonar.verbose=true')],
+    ['a narrowed source root', rawSonarProperties.replace('sonar.sources=.', 'sonar.sources=src')],
   ])('rejects %s', (_case, source) => {
-    expect(onlyApprovedSuppression(source)).toBe(false)
+    expect(sonarPolicyViolations(source)).not.toEqual([])
   })
 })
