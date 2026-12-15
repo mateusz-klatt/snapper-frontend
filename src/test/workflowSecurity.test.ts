@@ -163,6 +163,21 @@ describe('workflow security contract', () => {
   })
 })
 
+const SUPPRESSIVE_SONAR_PROPERTY =
+  /^\s*sonar\.(?:exclusions|coverage\.exclusions|cpd\.exclusions|issue\.ignore).*$/gm
+
+const GENERATED_CPD_EXCLUSION =
+  'sonar.cpd.exclusions=src/types/*.generated.ts,src/lib/schemas/*.generated.zod.ts'
+
+const suppressiveProperties = (source: string): string[] =>
+  (source.match(SUPPRESSIVE_SONAR_PROPERTY) ?? []).map(line => line.trim())
+
+const onlyApprovedSuppression = (source: string): boolean => {
+  const suppressions = suppressiveProperties(source)
+
+  return suppressions.length === 1 && suppressions[0] === GENERATED_CPD_EXCLUSION
+}
+
 describe('Sonar test classification contract', () => {
   it('classifies every owned test root without source or coverage suppressions', () => {
     expect(propertyValue('sonar.sources')).toBe('.')
@@ -170,8 +185,26 @@ describe('Sonar test classification contract', () => {
     expect(propertyValue('sonar.test.inclusions')).toBe(
       'e2e/**,src/test/**,**/*.test.mjs,**/*.test.ts,**/*.test.tsx,**/*.spec.ts,**/*.spec.tsx'
     )
-    expect(sonarProperties).not.toMatch(
-      /^\s*sonar\.(?:exclusions|coverage\.exclusions|cpd\.exclusions|issue\.ignore)/m
-    )
+    expect(suppressiveProperties(sonarProperties)).toEqual([GENERATED_CPD_EXCLUSION])
+  })
+
+  it('accepts only the exact generated-code duplication exclusion', () => {
+    expect(onlyApprovedSuppression(GENERATED_CPD_EXCLUSION)).toBe(true)
+    expect(onlyApprovedSuppression(`  ${GENERATED_CPD_EXCLUSION}`)).toBe(true)
+    expect(onlyApprovedSuppression('')).toBe(false)
+  })
+
+  it.each([
+    ['an extra glob', `${GENERATED_CPD_EXCLUSION},src/lib/**`],
+    ['a narrower value', 'sonar.cpd.exclusions=src/types/*.generated.ts'],
+    ['a duplicate entry', `${GENERATED_CPD_EXCLUSION}\n${GENERATED_CPD_EXCLUSION}`],
+    ['a source exclusion', `${GENERATED_CPD_EXCLUSION}\nsonar.exclusions=src/types/**`],
+    [
+      'an indented coverage exclusion',
+      `${GENERATED_CPD_EXCLUSION}\n  sonar.coverage.exclusions=src/types/**`,
+    ],
+    ['an issue ignore', `${GENERATED_CPD_EXCLUSION}\nsonar.issue.ignore.multicriteria=e1`],
+  ])('rejects %s', (_case, source) => {
+    expect(onlyApprovedSuppression(source)).toBe(false)
   })
 })
