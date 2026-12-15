@@ -289,6 +289,12 @@ const EXPECTED_SCAN_STEP = [
  * into hidden inputs or env, no workflow- or job-level env, and no `with:` or extra env on the
  * scan step. The parent repository's decoded-YAML contract stays the authority.
  */
+const isBlankOrComment = (line: string): boolean => {
+  const trimmed = line.trim()
+
+  return trimmed === '' || trimmed.startsWith('#')
+}
+
 const scanWorkflowViolations = (source: string): string[] => {
   const lines = source.split(/\r\n|\r|\n/)
   const violations: string[] = []
@@ -298,6 +304,8 @@ const scanWorkflowViolations = (source: string): string[] => {
   if (lines.some(line => /^\s*(?:- )?["']/.test(line))) violations.push('quoted key')
   if (lines.some(line => /^\s*(?:- )?<</.test(line))) violations.push('merge key')
   if (lines.some(line => /^ {0,4}env\s*:/.test(line))) violations.push('workflow or job env')
+  if (/GITHUB_(?:ENV|PATH)\b/.test(source)) violations.push('environment-file write')
+  if (lines.some(line => /^\s*(?:- )?uses:\s*\.\//.test(line))) violations.push('local action')
 
   const actionIndexes = lines.flatMap((line, index) =>
     line.includes('sonarqube-scan-action') ? [index] : []
@@ -310,11 +318,11 @@ const scanWorkflowViolations = (source: string): string[] => {
 
   const start = actionIndex - 1
   const after = lines.findIndex(
-    (line, index) => index > actionIndex && line.trim() !== '' && !line.startsWith('        ')
+    (line, index) => index > actionIndex && !isBlankOrComment(line) && !line.startsWith('        ')
   )
   const step = lines
     .slice(start, after === -1 ? lines.length : after)
-    .filter(line => line.trim() !== '')
+    .filter(line => !isBlankOrComment(line))
     .map(line => (SCAN_ACTION_LINE.test(line) ? '        uses: <scan action>' : line))
 
   if (JSON.stringify(step) !== JSON.stringify(EXPECTED_SCAN_STEP)) {
@@ -326,6 +334,7 @@ const scanWorkflowViolations = (source: string): string[] => {
 
 const scanWorkflow = workflows['sonarcloud.yml'] ?? ''
 const SCAN_ENV_TAIL = '          SONAR_HOST_URL: https://sonarcloud.io\n'
+const PRE_SCAN_ANCHOR = '      - name: SonarQube scan\n'
 const JSON_PARAMS = `'{"sonar.cpd.exclusions":"**/*"}'`
 
 const withScanInput = (line: string): string =>
@@ -373,6 +382,33 @@ describe('Sonar scan step contract', () => {
       scanWorkflow.replace(
         '    runs-on: ubuntu-latest\n',
         `    "e\\x6ev":\n      SONAR_SCANNER_JSON_PARAMS: ${JSON_PARAMS}\n    runs-on: ubuntu-latest\n`
+      ),
+    ],
+    [
+      'a with mapping after a column-zero comment',
+      scanWorkflow.replace(
+        SCAN_ENV_TAIL,
+        `${SCAN_ENV_TAIL}# note\n        with:\n          args: -Dproject.settings=ci/sonar.properties\n`
+      ),
+    ],
+    ...[
+      'cat ci/sonar.env >> "$GITHUB_ENV"',
+      `echo 'SONAR_SCANNER_JSON_PARAMS={"sonar.cpd.exclusions":"**/*"}' >> $GITHUB_ENV`,
+      'echo SONAR_X=1 >> ${GITHUB_ENV}',
+      'echo SONAR_X=1 >> ${{ env.GITHUB_ENV }}',
+      'echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"',
+    ].map((command): [string, string] => [
+      `a pre-scan write: ${command}`,
+      scanWorkflow.replace(
+        PRE_SCAN_ANCHOR,
+        `      - run: |\n          ${command}\n\n${PRE_SCAN_ANCHOR}`
+      ),
+    ]),
+    [
+      'a local action before the scan',
+      scanWorkflow.replace(
+        PRE_SCAN_ANCHOR,
+        `      - uses: ./.github/actions/setup\n\n${PRE_SCAN_ANCHOR}`
       ),
     ],
   ])('rejects %s', (_case, source) => {
