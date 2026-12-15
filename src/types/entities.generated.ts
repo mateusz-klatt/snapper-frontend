@@ -1211,6 +1211,39 @@ export interface LiveHaltStop {
 }
 
 /**
+ * LiveLossFunding request entity.
+ * Use with liveLossFundingToAPI() transform.
+ */
+export interface LiveLossFunding {
+  walletPublicId: string
+  reason: string
+  anchorId: string
+  amountsEur: Record<string, string>
+}
+
+/**
+ * LiveLossReanchor request entity.
+ * Use with liveLossReanchorToAPI() transform.
+ */
+export interface LiveLossReanchor {
+  walletPublicId: string
+  reason: string
+  confirmNoPendingWithdrawals: boolean
+  anchorId: string
+  confirmNewBudget: boolean
+}
+
+/**
+ * LiveLossSeal request entity.
+ * Use with liveLossSealToAPI() transform.
+ */
+export interface LiveLossSeal {
+  walletPublicId: string
+  reason: string
+  confirmNoPendingWithdrawals: boolean
+}
+
+/**
  * Login request entity.
  * Use with loginToAPI() transform.
  */

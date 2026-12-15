@@ -27,6 +27,7 @@ type OpenApiOperationCancelOrderByClientOrderIdApiOrdersByClientOrderIdClientOrd
 type OpenApiOperationCancelTrailingStopApiTrailingStopsPlanPublicIdCancelPost = Operations["cancel_trailing_stop_api_trailing_stops__plan_public_id__cancel_post"];
 type OpenApiOperationChangeUserPasswordApiAuthUsersUserIdChangePasswordPost = Operations["change_user_password_api_auth_users__user_id__change_password_post"];
 type OpenApiOperationCloseOrphanCycleApiPositionCyclesCloseOrphanPost = Operations["close_orphan_cycle_api_position_cycles_close_orphan_post"];
+type OpenApiOperationConfirmLiveLossFundingApiLiveLossConfirmFundingPost = Operations["confirm_live_loss_funding_api_live_loss_confirm_funding_post"];
 type OpenApiOperationConsentRequestApiMcpOauthConsentGet = Operations["consent_request_api_mcp_oauth_consent_get"];
 type OpenApiOperationCreateBacktestApiBacktestsPost = Operations["create_backtest_api_backtests_post"];
 type OpenApiOperationCreateBracketApiExecutionPlansPost = Operations["create_bracket_api_execution_plans_post"];
@@ -76,6 +77,7 @@ type OpenApiOperationGetExecutionsApiExecutionsGet = Operations["get_executions_
 type OpenApiOperationGetFrontMonthApiUnderlyingsTickerFrontMonthGet = Operations["_get_front_month_api_underlyings__ticker__front_month_get"];
 type OpenApiOperationGetInstrumentCapabilitiesApiInstrumentCapabilitiesGet = Operations["get_instrument_capabilities_api_instrument_capabilities_get"];
 type OpenApiOperationGetLiveHaltStatusApiLiveHaltStatusGet = Operations["get_live_halt_status_api_live_halt_status_get"];
+type OpenApiOperationGetLiveLossStatusApiLiveLossStatusGet = Operations["get_live_loss_status_api_live_loss_status_get"];
 type OpenApiOperationGetMarketDataCoverageApiMarketCoverageGet = Operations["get_market_data_coverage_api_market_coverage_get"];
 type OpenApiOperationGetMarketFeedHealthApiMarketFeedHealthGet = Operations["get_market_feed_health_api_market_feed_health_get"];
 type OpenApiOperationGetMarketSnapshotFreshnessApiMetricsMarketSnapshotsFreshnessGet = Operations["get_market_snapshot_freshness_api_metrics_market_snapshots_freshness_get"];
@@ -141,6 +143,7 @@ type OpenApiOperationRefreshTokenApiAuthRefreshPost = Operations["refresh_token_
 type OpenApiOperationRegisterAndroidDeviceApiDevicesAndroidPost = Operations["register_android_device_api_devices_android_post"];
 type OpenApiOperationRegisterDeviceApiDevicesPost = Operations["register_device_api_devices_post"];
 type OpenApiOperationRemoveSettingApiSettingsKeyRemovePost = Operations["remove_setting_api_settings__key__remove_post"];
+type OpenApiOperationReplaceLiveLossAnchorApiLiveLossReAnchorPost = Operations["replace_live_loss_anchor_api_live_loss_re_anchor_post"];
 type OpenApiOperationRerunBacktestApiBacktestsRunIdRerunPost = Operations["rerun_backtest_api_backtests__run_id__rerun_post"];
 type OpenApiOperationResetLiveTradingApiLiveHaltResetPost = Operations["reset_live_trading_api_live_halt_reset_post"];
 type OpenApiOperationRestRateMetricsApiMetricsRestRateGet = Operations["rest_rate_metrics_api_metrics_rest_rate_get"];
@@ -148,6 +151,7 @@ type OpenApiOperationRevokeApiMcpRevokePost = Operations["revoke_api_mcp_revoke_
 type OpenApiOperationRevokeDevicePrefApiDevicesDevicePublicIdPrefsPrefPublicIdRevokePost = Operations["revoke_device_pref_api_devices__device_public_id__prefs__pref_public_id__revoke_post"];
 type OpenApiOperationRevokeScopeGrantApiScopeGrantsGrantPublicIdRevokePost = Operations["revoke_scope_grant_api_scope_grants__grant_public_id__revoke_post"];
 type OpenApiOperationRotateCredentialApiWalletsWalletPublicIdCredentialsCredentialPublicIdRotatePost = Operations["rotate_credential_api_wallets__wallet_public_id__credentials__credential_public_id__rotate_post"];
+type OpenApiOperationSealLiveLossAnchorApiLiveLossSealPost = Operations["seal_live_loss_anchor_api_live_loss_seal_post"];
 type OpenApiOperationSetCredentialReconciliationMethodApiWalletsWalletPublicIdCredentialsCredentialPublicIdReconciliationMethodPut = Operations["set_credential_reconciliation_method_api_wallets__wallet_public_id__credentials__credential_public_id__reconciliation_method_put"];
 type OpenApiOperationSetProcessDesiredStateApiProcessesNameDesiredStatePatch = Operations["set_process_desired_state_api_processes__name__desired_state_patch"];
 type OpenApiOperationSetPushBetaUsersApiSettingsPushBetaUsersPost = Operations["set_push_beta_users_api_settings_push_beta_users_post"];
@@ -597,6 +601,18 @@ export type Paths = {
     }>;
     "/api/live-halt/reset": OpenApiPathItem<{
         post: OpenApiOperationResetLiveTradingApiLiveHaltResetPost;
+    }>;
+    "/api/live-loss/status": OpenApiPathItem<{
+        get: OpenApiOperationGetLiveLossStatusApiLiveLossStatusGet;
+    }>;
+    "/api/live-loss/seal": OpenApiPathItem<{
+        post: OpenApiOperationSealLiveLossAnchorApiLiveLossSealPost;
+    }>;
+    "/api/live-loss/confirm-funding": OpenApiPathItem<{
+        post: OpenApiOperationConfirmLiveLossFundingApiLiveLossConfirmFundingPost;
+    }>;
+    "/api/live-loss/re-anchor": OpenApiPathItem<{
+        post: OpenApiOperationReplaceLiveLossAnchorApiLiveLossReAnchorPost;
     }>;
     "/api/mcp/.well-known/oauth-protected-resource": OpenApiPathItem<{
         get: OpenApiOperationProtectedResourceMetadataApiMcpWellKnownOauthProtectedResourceGet;
@@ -2147,6 +2163,39 @@ export type Components = {
             sweep_error?: string | null | undefined;
             protection: Components["schemas"]["HaltProtection"];
         };
+        LiveLossFundingRequest: {
+            wallet_public_id: string;
+            reason: string;
+            anchor_id: string;
+            amounts_eur: {
+                [key: string]: string;
+            };
+        };
+        LiveLossReanchorRequest: {
+            wallet_public_id: string;
+            reason: string;
+            confirm_no_pending_withdrawals: true;
+            anchor_id: string;
+            confirm_new_budget: true;
+        };
+        LiveLossSealRequest: {
+            wallet_public_id: string;
+            reason: string;
+            confirm_no_pending_withdrawals: true;
+        };
+        LiveLossStatus: {
+            wallet_public_id: string;
+            account_id: string | null;
+            limit_eur: string;
+            anchor: Components["schemas"]["LossAnchorStatus"] | null;
+            loss_eur: string | null;
+            newest_sample: Components["schemas"]["LossSampleStatus"] | null;
+            last_valid_sample: Components["schemas"]["LossSampleStatus"] | null;
+            breach: boolean;
+            blindness: Components["schemas"]["OutageStage"];
+            exposure_block: string | null;
+            pending_funding: Components["schemas"]["LossFundingStatus"][];
+        };
         LoginData: {
             type: "login";
             sequence_id: number;
@@ -2168,6 +2217,45 @@ export type Components = {
             session_id: string;
             topic?: string | null | undefined;
             payload: Components["schemas"]["LoginData"];
+        };
+        LossAnchorStatus: {
+            anchor_id: string;
+            kind: string;
+            equity_eur: string;
+            sealed_at: string;
+            changed_at: string;
+            reason: string;
+            actor: string;
+        };
+        LossFundingStatus: {
+            ledger_id: string;
+            entry_type: string;
+            subtype: string;
+            asset: string;
+            amount: string;
+            fee: string;
+            ledger_time: string;
+            detected_at: string;
+            proposed_eur: string | null;
+            minimum_eur: string;
+        };
+        LossHolding: {
+            asset: string;
+            quantity: string;
+            value_eur: string | null;
+            stale: boolean;
+        };
+        LossSampleStatus: {
+            requested_at: string;
+            age_seconds: number;
+            valid: boolean;
+            invalid_reason: string | null;
+            kraken_eur: string | null;
+            own_eur: string | null;
+            equity_eur: string | null;
+            breach: boolean;
+            exposure: boolean;
+            holdings: Components["schemas"]["LossHolding"][];
         };
         MarketDataCoverageExchange: {
             exchange: string;
@@ -2419,6 +2507,7 @@ export type Components = {
             closed_count: number;
             closed_cycle_ids: string[];
         };
+        OutageStage: "none" | "block" | "latch";
         PairedExecutionIncident: {
             type: "paired_execution_incident";
             sequence_id: number;
@@ -9087,6 +9176,118 @@ export interface Operations {
                 };
                 content: {
                     "application/json": Components["schemas"]["LiveHaltState"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_live_loss_status_api_live_loss_status_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["LiveLossStatus"][];
+                };
+            };
+        };
+    };
+    seal_live_loss_anchor_api_live_loss_seal_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": Components["schemas"]["LiveLossSealRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["LiveLossStatus"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_live_loss_funding_api_live_loss_confirm_funding_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": Components["schemas"]["LiveLossFundingRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["LiveLossStatus"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    replace_live_loss_anchor_api_live_loss_re_anchor_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": Components["schemas"]["LiveLossReanchorRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["LiveLossStatus"];
                 };
             };
             422: {
