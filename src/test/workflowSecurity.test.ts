@@ -164,19 +164,14 @@ describe('workflow security contract', () => {
 })
 
 describe('Sonar test classification contract', () => {
-  it('classifies every owned test root', () => {
+  it('classifies every owned test root without source or coverage suppressions', () => {
     expect(propertyValue('sonar.sources')).toBe('.')
     expect(propertyValue('sonar.tests')).toBe('.')
     expect(propertyValue('sonar.test.inclusions')).toBe(
       'e2e/**,src/test/**,**/*.test.mjs,**/*.test.ts,**/*.test.tsx,**/*.spec.ts,**/*.spec.tsx'
     )
-  })
-
-  it('limits the duplication exception to the generated OpenAPI types', () => {
-    const suppressions = sonarProperties.match(
-      /^sonar\.(?:exclusions|coverage\.exclusions|cpd\.exclusions|issue\.ignore).*$/gm
+    expect(sonarProperties).not.toMatch(
+      /^sonar\.(?:exclusions|coverage\.exclusions|cpd\.exclusions|issue\.ignore)/m
     )
-
-    expect(suppressions).toEqual(['sonar.cpd.exclusions=src/types/api.generated.ts'])
   })
 })
