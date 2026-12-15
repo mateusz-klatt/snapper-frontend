@@ -159,25 +159,38 @@ const CANONICAL_PROPERTY_LINE = /^(sonar\.[A-Za-z0-9_.-]+)=([!-[\]-~]+)$/
 
 const GENERATED_CPD_GLOBS = 'src/types/*.generated.ts,src/lib/schemas/*.generated.zod.ts'
 
+const EXPECTED_GENERATED_CPD_FILES = [
+  'src/lib/schemas/api.generated.zod.ts',
+  'src/lib/schemas/shared.generated.zod.ts',
+  'src/lib/schemas/ws.generated.zod.ts',
+  'src/types/api.generated.ts',
+  'src/types/entities.generated.ts',
+  'src/types/permissions.generated.ts',
+  'src/types/ws.generated.ts',
+] as const
+
+const generatedCpdModules = import.meta.glob(
+  ['../types/*.generated.ts', '../lib/schemas/*.generated.zod.ts'],
+  { query: '?raw' }
+)
+
 const PINNED_SONAR_VALUES: Readonly<Record<string, string>> = {
+  'sonar.projectKey': 'mateusz-klatt_snapper-frontend',
+  'sonar.organization': 'mateusz-klatt',
+  'sonar.host.url': 'https://sonarcloud.io',
   'sonar.sources': '.',
   'sonar.tests': '.',
   'sonar.test.inclusions':
     'e2e/**,src/test/**,**/*.test.mjs,**/*.test.ts,**/*.test.tsx,**/*.spec.ts,**/*.spec.tsx',
   'sonar.cpd.exclusions': GENERATED_CPD_GLOBS,
+  'sonar.typescript.tsconfigPaths': 'tsconfig.json',
+  'sonar.javascript.environments': 'browser,node',
+  'sonar.javascript.lcov.reportPaths': 'coverage/lcov.info',
+  'sonar.typescript.lcov.reportPaths': 'coverage/lcov.info',
+  'sonar.sourceEncoding': 'UTF-8',
 }
 
-const ALLOWED_SONAR_KEYS = new Set([
-  ...Object.keys(PINNED_SONAR_VALUES),
-  'sonar.projectKey',
-  'sonar.organization',
-  'sonar.host.url',
-  'sonar.typescript.tsconfigPaths',
-  'sonar.javascript.environments',
-  'sonar.javascript.lcov.reportPaths',
-  'sonar.typescript.lcov.reportPaths',
-  'sonar.sourceEncoding',
-])
+const ALLOWED_SONAR_KEYS = new Set(Object.keys(PINNED_SONAR_VALUES))
 
 /**
  * Parses properties the way java.util.Properties splits lines, but refuses every syntax whose
@@ -230,8 +243,16 @@ const replacingCpd = (line: string): string =>
   rawSonarProperties.replace(`sonar.cpd.exclusions=${GENERATED_CPD_GLOBS}`, line)
 
 describe('Sonar test classification contract', () => {
-  it('pins the analysed scope and allows only the generated-code duplication exclusion', () => {
+  it('pins the full sonar-project.properties key and value contract', () => {
     expect(sonarPolicyViolations(rawSonarProperties)).toEqual([])
+  })
+
+  it('matches only the exact generated files under the approved CPD globs', () => {
+    const matched = Object.keys(generatedCpdModules)
+      .map(path => (path.startsWith('../') ? `src/${path.slice(3)}` : path))
+      .sort()
+
+    expect(matched).toEqual([...EXPECTED_GENERATED_CPD_FILES])
   })
 
   it.each([
@@ -267,12 +288,39 @@ describe('Sonar test classification contract', () => {
     ['an issue ignore', withLine('sonar.issue.ignore.multicriteria=e1')],
     ['an unknown key', withLine('sonar.verbose=true')],
     ['a narrowed source root', rawSonarProperties.replace('sonar.sources=.', 'sonar.sources=src')],
+    [
+      'a changed coverage report path',
+      rawSonarProperties.replace(
+        'sonar.typescript.lcov.reportPaths=coverage/lcov.info',
+        'sonar.typescript.lcov.reportPaths=fake/lcov.info'
+      ),
+    ],
+    [
+      'a removed coverage report path',
+      rawSonarProperties.replace('sonar.javascript.lcov.reportPaths=coverage/lcov.info\n', ''),
+    ],
+    [
+      'a redirected tsconfig path',
+      rawSonarProperties.replace(
+        'sonar.typescript.tsconfigPaths=tsconfig.json',
+        'sonar.typescript.tsconfigPaths=tsconfig.empty.json'
+      ),
+    ],
+    [
+      'a changed project key',
+      rawSonarProperties.replace(
+        'sonar.projectKey=mateusz-klatt_snapper-frontend',
+        'sonar.projectKey=other_project'
+      ),
+    ],
   ])('rejects %s', (_case, source) => {
     expect(sonarPolicyViolations(source)).not.toEqual([])
   })
 })
 
 const SCAN_ACTION_LINE = /^ {8}uses: SonarSource\/sonarqube-scan-action@[0-9a-f]{40}(?: # \S+)?$/
+const QUALITY_GATE_ACTION_LINE =
+  /^ {8}uses: SonarSource\/sonarqube-quality-gate-action@7a5fffe8e523c40e0c740b6bc2712ab503e52efa(?: # \S+)?$/
 
 const EXPECTED_SCAN_STEP = [
   '      - name: SonarQube scan',
@@ -283,16 +331,43 @@ const EXPECTED_SCAN_STEP = [
   '          SONAR_HOST_URL: https://sonarcloud.io',
 ]
 
+const EXPECTED_QUALITY_GATE_STEP = [
+  '      - name: Quality gate',
+  '        uses: <quality gate action>',
+  '        timeout-minutes: 5',
+  '        env:',
+  '          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}',
+]
+
 /**
  * Without a YAML parser this check keeps the scanner workflow in plain block YAML and pins the
- * scan step line by line: no flow mappings, quoted keys, escapes or merge keys that could decode
- * into hidden inputs or env, no workflow- or job-level env, and no `with:` or extra env on the
- * scan step. The parent repository's decoded-YAML contract stays the authority.
+ * scan and Quality Gate steps line by line: no flow mappings, quoted keys, escapes or merge keys
+ * that could decode into hidden inputs or env, no workflow- or job-level env, no `if:` or
+ * `continue-on-error:` on the scan job, scan step or Quality Gate step, and no `with:` or extra
+ * env on either step. The parent repository's decoded-YAML contract stays the authority.
  */
 const isBlankOrComment = (line: string): boolean => {
   const trimmed = line.trim()
 
   return trimmed === '' || trimmed.startsWith('#')
+}
+
+const extractStepBlock = (
+  lines: string[],
+  actionIndex: number,
+  actionPattern: RegExp,
+  placeholder: string
+): { after: number; start: number; step: string[] } => {
+  const start = actionIndex - 1
+  const after = lines.findIndex(
+    (line, index) => index > actionIndex && !isBlankOrComment(line) && !line.startsWith('        ')
+  )
+  const step = lines
+    .slice(start, after === -1 ? lines.length : after)
+    .filter(line => !isBlankOrComment(line))
+    .map(line => (actionPattern.test(line) ? placeholder : line))
+
+  return { after, start, step }
 }
 
 const scanWorkflowViolations = (source: string): string[] => {
@@ -307,6 +382,16 @@ const scanWorkflowViolations = (source: string): string[] => {
   if (/GITHUB_(?:ENV|PATH)\b/.test(source)) violations.push('environment-file write')
   if (lines.some(line => /^\s*(?:- )?uses:\s*\.\//.test(line))) violations.push('local action')
 
+  const scanJobBlock = extractJobBlocks(source)['scan'] ?? []
+
+  if (scanJobBlock.some(line => /^ {4}if\s*:/.test(line))) {
+    violations.push('scan job must not be conditional')
+  }
+
+  if (scanJobBlock.some(line => /^ {4}continue-on-error\s*:/.test(line))) {
+    violations.push('scan job must not set continue-on-error')
+  }
+
   const actionIndexes = lines.flatMap((line, index) =>
     line.includes('sonarqube-scan-action') ? [index] : []
   )
@@ -316,17 +401,39 @@ const scanWorkflowViolations = (source: string): string[] => {
     return [...violations, 'expected exactly one pinned scan step']
   }
 
-  const start = actionIndex - 1
-  const after = lines.findIndex(
-    (line, index) => index > actionIndex && !isBlankOrComment(line) && !line.startsWith('        ')
+  const scanBlock = extractStepBlock(
+    lines,
+    actionIndex,
+    SCAN_ACTION_LINE,
+    '        uses: <scan action>'
   )
-  const step = lines
-    .slice(start, after === -1 ? lines.length : after)
-    .filter(line => !isBlankOrComment(line))
-    .map(line => (SCAN_ACTION_LINE.test(line) ? '        uses: <scan action>' : line))
 
-  if (JSON.stringify(step) !== JSON.stringify(EXPECTED_SCAN_STEP)) {
+  if (JSON.stringify(scanBlock.step) !== JSON.stringify(EXPECTED_SCAN_STEP)) {
     violations.push('scan step differs from its pinned inputs and env')
+  }
+
+  const gateIndexes = lines.flatMap((line, index) =>
+    line.includes('sonarqube-quality-gate-action') ? [index] : []
+  )
+  const gateIndex = gateIndexes[0] ?? -1
+
+  if (gateIndexes.length !== 1 || !QUALITY_GATE_ACTION_LINE.test(lines[gateIndex] ?? '')) {
+    return [...violations, 'expected exactly one pinned quality gate step']
+  }
+
+  const gateBlock = extractStepBlock(
+    lines,
+    gateIndex,
+    QUALITY_GATE_ACTION_LINE,
+    '        uses: <quality gate action>'
+  )
+
+  if (gateBlock.start !== scanBlock.after) {
+    violations.push('quality gate step must immediately follow the scan step')
+  }
+
+  if (JSON.stringify(gateBlock.step) !== JSON.stringify(EXPECTED_QUALITY_GATE_STEP)) {
+    violations.push('quality gate step differs from its pinned contract')
   }
 
   return violations
@@ -335,6 +442,13 @@ const scanWorkflowViolations = (source: string): string[] => {
 const scanWorkflow = workflows['sonarcloud.yml'] ?? ''
 const SCAN_ENV_TAIL = '          SONAR_HOST_URL: https://sonarcloud.io\n'
 const PRE_SCAN_ANCHOR = '      - name: SonarQube scan\n'
+const GATE_ENV_ANCHOR = '        env:\n          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}\n'
+const GATE_STEP_BLOCK =
+  '\n      - name: Quality gate\n' +
+  '        uses: SonarSource/sonarqube-quality-gate-action@7a5fffe8e523c40e0c740b6bc2712ab503e52efa # v1.2.1\n' +
+  '        timeout-minutes: 5\n' +
+  '        env:\n' +
+  '          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}'
 const JSON_PARAMS = `'{"sonar.cpd.exclusions":"**/*"}'`
 
 const withScanInput = (line: string): string =>
@@ -409,6 +523,57 @@ describe('Sonar scan step contract', () => {
       scanWorkflow.replace(
         PRE_SCAN_ANCHOR,
         `      - uses: ./.github/actions/setup\n\n${PRE_SCAN_ANCHOR}`
+      ),
+    ],
+    [
+      'a conditional scan job',
+      scanWorkflow.replace(
+        '    runs-on: ubuntu-latest\n',
+        '    if: false\n    runs-on: ubuntu-latest\n'
+      ),
+    ],
+    [
+      'continue-on-error on the scan job',
+      scanWorkflow.replace(
+        '    runs-on: ubuntu-latest\n',
+        '    continue-on-error: true\n    runs-on: ubuntu-latest\n'
+      ),
+    ],
+    [
+      'a conditional scan step',
+      scanWorkflow.replace(
+        '        env:\n          GITHUB_TOKEN',
+        '        if: false\n        env:\n          GITHUB_TOKEN'
+      ),
+    ],
+    [
+      'continue-on-error on the scan step',
+      scanWorkflow.replace(
+        '        env:\n          GITHUB_TOKEN',
+        '        continue-on-error: true\n        env:\n          GITHUB_TOKEN'
+      ),
+    ],
+    ['a missing quality gate step', scanWorkflow.replace(GATE_STEP_BLOCK, '')],
+    [
+      'a conditional quality gate step',
+      scanWorkflow.replace(GATE_ENV_ANCHOR, `        if: false\n${GATE_ENV_ANCHOR}`),
+    ],
+    [
+      'continue-on-error on the quality gate step',
+      scanWorkflow.replace(GATE_ENV_ANCHOR, `        continue-on-error: true\n${GATE_ENV_ANCHOR}`),
+    ],
+    [
+      'a with input on the quality gate step',
+      scanWorkflow.replace(
+        GATE_ENV_ANCHOR,
+        `        with:\n          scanMetadataReportFile: ci/report-task.txt\n${GATE_ENV_ANCHOR}`
+      ),
+    ],
+    [
+      'extra env on the quality gate step',
+      scanWorkflow.replace(
+        GATE_ENV_ANCHOR,
+        `${GATE_ENV_ANCHOR}          SONAR_HOST_URL: https://example.test\n`
       ),
     ],
   ])('rejects %s', (_case, source) => {
