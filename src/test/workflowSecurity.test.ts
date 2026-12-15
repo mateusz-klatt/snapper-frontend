@@ -271,3 +271,112 @@ describe('Sonar test classification contract', () => {
     expect(sonarPolicyViolations(source)).not.toEqual([])
   })
 })
+
+const SCAN_ACTION_LINE = /^ {8}uses: SonarSource\/sonarqube-scan-action@[0-9a-f]{40}(?: # \S+)?$/
+
+const EXPECTED_SCAN_STEP = [
+  '      - name: SonarQube scan',
+  '        uses: <scan action>',
+  '        env:',
+  '          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}',
+  '          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}',
+  '          SONAR_HOST_URL: https://sonarcloud.io',
+]
+
+/**
+ * Without a YAML parser this check keeps the scanner workflow in plain block YAML and pins the
+ * scan step line by line: no flow mappings, quoted keys, escapes or merge keys that could decode
+ * into hidden inputs or env, no workflow- or job-level env, and no `with:` or extra env on the
+ * scan step. The parent repository's decoded-YAML contract stays the authority.
+ */
+const scanWorkflowViolations = (source: string): string[] => {
+  const lines = source.split(/\r\n|\r|\n/)
+  const violations: string[] = []
+  const withoutExpressions = source.replace(/\$\{\{[^}]*\}\}/g, '')
+
+  if (/[{\\]/.test(withoutExpressions)) violations.push('flow mapping or escape')
+  if (lines.some(line => /^\s*(?:- )?["']/.test(line))) violations.push('quoted key')
+  if (lines.some(line => /^\s*(?:- )?<</.test(line))) violations.push('merge key')
+  if (lines.some(line => /^ {0,4}env\s*:/.test(line))) violations.push('workflow or job env')
+
+  const actionIndexes = lines.flatMap((line, index) =>
+    line.includes('sonarqube-scan-action') ? [index] : []
+  )
+  const actionIndex = actionIndexes[0] ?? -1
+
+  if (actionIndexes.length !== 1 || !SCAN_ACTION_LINE.test(lines[actionIndex] ?? '')) {
+    return [...violations, 'expected exactly one pinned scan step']
+  }
+
+  const start = actionIndex - 1
+  const after = lines.findIndex(
+    (line, index) => index > actionIndex && line.trim() !== '' && !line.startsWith('        ')
+  )
+  const step = lines
+    .slice(start, after === -1 ? lines.length : after)
+    .filter(line => line.trim() !== '')
+    .map(line => (SCAN_ACTION_LINE.test(line) ? '        uses: <scan action>' : line))
+
+  if (JSON.stringify(step) !== JSON.stringify(EXPECTED_SCAN_STEP)) {
+    violations.push('scan step differs from its pinned inputs and env')
+  }
+
+  return violations
+}
+
+const scanWorkflow = workflows['sonarcloud.yml'] ?? ''
+const SCAN_ENV_TAIL = '          SONAR_HOST_URL: https://sonarcloud.io\n'
+const JSON_PARAMS = `'{"sonar.cpd.exclusions":"**/*"}'`
+
+const withScanInput = (line: string): string =>
+  scanWorkflow.replace(
+    '        env:\n          GITHUB_TOKEN',
+    `        with:\n          ${line}\n        env:\n          GITHUB_TOKEN`
+  )
+
+const withEnv = (scope: 'workflow' | 'job' | 'step', line: string): string => {
+  if (scope === 'workflow') return scanWorkflow.replace('\njobs:\n', `\nenv:\n  ${line}\njobs:\n`)
+
+  if (scope === 'job') {
+    return scanWorkflow.replace(
+      '    runs-on: ubuntu-latest\n',
+      `    env:\n      ${line}\n    runs-on: ubuntu-latest\n`
+    )
+  }
+
+  return scanWorkflow.replace(SCAN_ENV_TAIL, `${SCAN_ENV_TAIL}          ${line}\n`)
+}
+
+describe('Sonar scan step contract', () => {
+  it('runs exactly one scan, in sonarcloud.yml, with only the pinned env', () => {
+    const scanningWorkflows = Object.entries(workflows)
+      .filter(([, source]) => source.includes('sonarqube-scan-action'))
+      .map(([name]) => name)
+
+    expect(scanningWorkflows).toEqual(['sonarcloud.yml'])
+    expect(scanWorkflowViolations(scanWorkflow)).toEqual([])
+  })
+
+  it.each<[string, string]>([
+    ['a settings-file override', withScanInput('args: -Dproject.settings=ci/sonar.properties')],
+    ['a YAML-escaped property override', withScanInput('args: "-D\\x73onar.cpd.exclusions=**/*"')],
+    ['a project base dir', withScanInput('projectBaseDir: src/types')],
+    ...(['SONAR_SCANNER_JSON_PARAMS', 'SONARQUBE_SCANNER_PARAMS'] as const).flatMap(name =>
+      (['workflow', 'job', 'step'] as const).map((scope): [string, string] => [
+        `${name} at ${scope} scope`,
+        withEnv(scope, `${name}: ${JSON_PARAMS}`),
+      ])
+    ),
+    ['SONAR_SCANNER_OPTS on the step', withEnv('step', 'SONAR_SCANNER_OPTS: -Dsonar.verbose=true')],
+    [
+      'a quoted job env key',
+      scanWorkflow.replace(
+        '    runs-on: ubuntu-latest\n',
+        `    "e\\x6ev":\n      SONAR_SCANNER_JSON_PARAMS: ${JSON_PARAMS}\n    runs-on: ubuntu-latest\n`
+      ),
+    ],
+  ])('rejects %s', (_case, source) => {
+    expect(source).not.toBe(scanWorkflow)
+    expect(scanWorkflowViolations(source)).not.toEqual([])
+  })
+})
