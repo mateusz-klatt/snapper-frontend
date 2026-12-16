@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "Totalt",
-    "buy": "Kjøp",
-    "sell": "Salg",
-    "avgStrength": "Snittstyrke"
+    "long": "Lang",
+    "short": "Kort",
+    "flat": "Ingen posisjon"
   },
   "card": {
-    "strength": "Styrke",
+    "target": "Målposisjon",
     "price": "Pris",
     "exchange": "Børs",
     "reason": "Årsak:",
     "noPrice": "I/T"
-  },
-  "strength": {
-    "strong": "Sterk",
-    "medium": "Middels",
-    "weak": "Svak",
-    "veryWeak": "Svært svak"
   },
   "time": {
     "justNow": "Akkurat nå",

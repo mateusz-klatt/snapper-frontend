@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "合計",
-    "buy": "買い",
-    "sell": "売り",
-    "avgStrength": "平均強度"
+    "long": "ロング",
+    "short": "ショート",
+    "flat": "ノーポジション"
   },
   "card": {
-    "strength": "強度",
+    "target": "目標ポジション",
     "price": "価格",
     "exchange": "取引所",
     "reason": "理由:",
     "noPrice": "データなし"
-  },
-  "strength": {
-    "strong": "強い",
-    "medium": "中",
-    "weak": "弱い",
-    "veryWeak": "非常に弱い"
   },
   "time": {
     "justNow": "たった今",

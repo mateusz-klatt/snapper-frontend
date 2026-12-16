@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "Iš viso",
-    "buy": "Pirkimas",
-    "sell": "Pardavimas",
-    "avgStrength": "Vid. stiprumas"
+    "long": "Ilgoji",
+    "short": "Trumpoji",
+    "flat": "Be pozicijos"
   },
   "card": {
-    "strength": "Stiprumas",
+    "target": "Tikslinė pozicija",
     "price": "Kaina",
     "exchange": "Birža",
     "reason": "Priežastis:",
     "noPrice": "Nėra duomenų"
-  },
-  "strength": {
-    "strong": "Stiprus",
-    "medium": "Vidutinis",
-    "weak": "Silpnas",
-    "veryWeak": "Labai silpnas"
   },
   "time": {
     "justNow": "Ką tik",

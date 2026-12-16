@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "Total",
-    "buy": "Buy",
-    "sell": "Sell",
-    "avgStrength": "Avg Strength"
+    "long": "Long",
+    "short": "Short",
+    "flat": "Flat"
   },
   "card": {
-    "strength": "Strength",
+    "target": "Target position",
     "price": "Price",
     "exchange": "Exchange",
     "reason": "Reason:",
     "noPrice": "N/A"
-  },
-  "strength": {
-    "strong": "Strong",
-    "medium": "Medium",
-    "weak": "Weak",
-    "veryWeak": "Very Weak"
   },
   "time": {
     "justNow": "Just now",
