@@ -2143,6 +2143,7 @@ export type Components = {
             reason: string;
             override_unresolved: boolean;
             episode_id: string;
+            release_anchor_ids?: string[];
         };
         LiveHaltState: {
             latched: boolean;
@@ -2167,9 +2168,7 @@ export type Components = {
             wallet_public_id: string;
             reason: string;
             anchor_id: string;
-            amounts_eur: {
-                [key: string]: string;
-            };
+            ledger_ids: string[];
         };
         LiveLossReanchorRequest: {
             wallet_public_id: string;
@@ -2195,6 +2194,7 @@ export type Components = {
             blindness: Components["schemas"]["OutageStage"];
             exposure_block: string | null;
             pending_funding: Components["schemas"]["LossFundingStatus"][];
+            other_account_budgets: Components["schemas"]["OtherAccountBudget"][];
         };
         LoginData: {
             type: "login";
@@ -2237,7 +2237,7 @@ export type Components = {
             ledger_time: string;
             detected_at: string;
             proposed_eur: string | null;
-            minimum_eur: string;
+            minimum_eur: string | null;
         };
         LossHolding: {
             asset: string;
@@ -2506,6 +2506,10 @@ export type Components = {
             topic?: string | null | undefined;
             closed_count: number;
             closed_cycle_ids: string[];
+        };
+        OtherAccountBudget: {
+            account_id: string;
+            anchor: Components["schemas"]["LossAnchorStatus"];
         };
         OutageStage: "none" | "block" | "latch";
         PairedExecutionIncident: {

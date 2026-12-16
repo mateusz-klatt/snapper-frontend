@@ -1200,6 +1200,7 @@ export interface LiveHaltReset {
   reason: string
   overrideUnresolved?: boolean
   episodeId: string
+  releaseAnchorIds?: string[]
 }
 
 /**
@@ -1218,7 +1219,7 @@ export interface LiveLossFunding {
   walletPublicId: string
   reason: string
   anchorId: string
-  amountsEur: Record<string, string>
+  ledgerIds: string[]
 }
 
 /**

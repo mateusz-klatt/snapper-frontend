@@ -910,6 +910,7 @@ const _LiveHaltResetRequestRawSchema = z
     reason: z.string().min(1).max(256),
     override_unresolved: z.boolean(),
     episode_id: z.string().min(1).max(64),
+    release_anchor_ids: z.array(z.string().uuid()).optional(),
   })
   .strict()
 
@@ -948,7 +949,7 @@ const _LiveLossFundingRequestRawSchema = z
     wallet_public_id: z.string().uuid(),
     reason: z.string().min(1).max(256),
     anchor_id: z.string().uuid(),
-    amounts_eur: z.record(z.string(), z.string().max(40)),
+    ledger_ids: z.array(z.string().min(1).max(64)),
   })
   .strict()
 
@@ -1011,7 +1012,7 @@ const _LossFundingStatusRawSchema = z
     ledger_time: z.iso.datetime(),
     detected_at: z.iso.datetime(),
     proposed_eur: z.string().nullable(),
-    minimum_eur: z.string(),
+    minimum_eur: z.string().nullable(),
   })
   .strict()
 
@@ -3139,6 +3140,17 @@ export const MarketFeedHealthPayloadSchema =
     Components['schemas']['MarketFeedHealthPayload']
   >
 
+const _OtherAccountBudgetRawSchema = z
+  .object({
+    account_id: z.string(),
+    anchor: LossAnchorStatusSchema,
+  })
+  .strict()
+
+export const OtherAccountBudgetSchema = _OtherAccountBudgetRawSchema as unknown as z.ZodType<
+  Components['schemas']['OtherAccountBudget']
+>
+
 const _LossSampleStatusRawSchema = z
   .object({
     requested_at: z.iso.datetime(),
@@ -4960,6 +4972,7 @@ const _LiveLossStatusRawSchema = z
     blindness: OutageStageSchema,
     exposure_block: z.string().nullable(),
     pending_funding: z.array(LossFundingStatusSchema),
+    other_account_budgets: z.array(OtherAccountBudgetSchema),
   })
   .strict()
 
@@ -6923,6 +6936,7 @@ export type InstrumentCapabilityListResponse =
 export type InstrumentDetailListResponse = Components['schemas']['InstrumentDetailListResponse']
 export type MarketFeedHealthPayload = Components['schemas']['MarketFeedHealthPayload']
 export type JsonValue = Components['schemas']['JsonValue']
+export type OtherAccountBudget = Components['schemas']['OtherAccountBudget']
 export type LossSampleStatus = Components['schemas']['LossSampleStatus']
 export type MarketDataCoveragePayload = Components['schemas']['MarketDataCoveragePayload']
 export type NotificationDeviceListResponse = Components['schemas']['NotificationDeviceListResponse']
