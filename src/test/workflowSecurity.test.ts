@@ -1,13 +1,17 @@
+import rawPackageJson from '../../package.json?raw'
 import rawSonarProperties from '../../sonar-project.properties?raw'
 import { describe, expect, it } from 'vitest'
 
 type PermissionLevel = 'read' | 'write'
 
-const workflowModules = import.meta.glob('../../.github/workflows/*.yml', {
-  eager: true,
-  import: 'default',
-  query: '?raw',
-}) as Record<string, string>
+const workflowModules = import.meta.glob(
+  ['../../.github/workflows/*.yml', '../../.github/workflows/*.yaml'],
+  {
+    eager: true,
+    import: 'default',
+    query: '?raw',
+  }
+) as Record<string, string>
 
 const toUnixNewlines = (source: string): string => source.replace(/\r\n/g, '\n')
 
@@ -47,6 +51,12 @@ function extractJobBlocks(source: string): Record<string, string[]> {
 
     if (jobMatch?.[1] !== undefined) {
       currentJob = jobMatch[1]
+      blocks[currentJob] = []
+      continue
+    }
+
+    if (/^ {1,3}\S/.test(line)) {
+      currentJob = line.trim()
       blocks[currentJob] = []
       continue
     }
@@ -129,7 +139,7 @@ describe('workflow security contract', () => {
   })
 
   it('keeps exact least-privilege permissions on every job', () => {
-    expect(Object.keys(workflows).sort()).toEqual(Object.keys(EXPECTED_JOB_PERMISSIONS).sort())
+    expect(workflowFileSetViolations(Object.keys(workflows))).toEqual([])
 
     for (const [filename, expectedJobs] of Object.entries(EXPECTED_JOB_PERMISSIONS)) {
       const source = workflows[filename]
@@ -156,19 +166,86 @@ describe('workflow security contract', () => {
   })
 
   it('prevents non-Sonar workflows from spoofing check names or using YAML anchors', () => {
-    for (const [filename, source] of Object.entries(workflows)) {
+    for (const [filename, expectedJobs] of Object.entries(EXPECTED_JOB_PERMISSIONS)) {
       if (filename === 'sonarcloud.yml') continue
-      expect(nonScanWorkflowViolations(source), filename).toEqual([])
+      const source = workflows[filename]
+
+      expect(source, filename).toBeDefined()
+      if (source === undefined) continue
+      expect(nonScanWorkflowViolations(source, Object.keys(expectedJobs)), filename).toEqual([])
     }
 
-    const gitleaks = workflows['gitleaks.yml'] ?? ''
-    const spoofed = gitleaks.replace(
-      '    runs-on: ubuntu-latest\n',
-      '    name: ${{ matrix.check }}\n    strategy:\n      matrix:\n        check: [scan, SonarCloud scan]\n    runs-on: ubuntu-latest\n'
-    )
+    expect(workflowFileSetViolations([...Object.keys(workflows), 'spoof.yaml'])).not.toEqual([])
 
-    expect(spoofed).not.toBe(gitleaks)
-    expect(nonScanWorkflowViolations(spoofed)).not.toEqual([])
+    const gitleaks = workflows['gitleaks.yml'] ?? ''
+    const flowSpoof = `${gitleaks}\n  spoof: {name: SonarCloud scan, runs-on: ubuntu-latest, steps: [run: 'true']}\n`
+
+    expect(Object.keys(extractJobBlocks(flowSpoof)).sort()).not.toEqual(['scan'])
+
+    const cases: Array<[string, string]> = [
+      [
+        'matrix check-name spoof',
+        gitleaks.replace(
+          '    runs-on: ubuntu-latest\n',
+          '    name: ${{ matrix.check }}\n    strategy:\n      matrix:\n        check: [scan, SonarCloud scan]\n    runs-on: ubuntu-latest\n'
+        ),
+      ],
+      [
+        'double-quoted job name key',
+        gitleaks.replace(
+          '    runs-on: ubuntu-latest\n',
+          '    "name": SonarCloud scan\n    runs-on: ubuntu-latest\n'
+        ),
+      ],
+      [
+        'single-quoted job name key',
+        gitleaks.replace(
+          '    runs-on: ubuntu-latest\n',
+          "    'name': SonarCloud scan\n    runs-on: ubuntu-latest\n"
+        ),
+      ],
+      [
+        'escaped quoted job name key',
+        gitleaks.replace(
+          '    runs-on: ubuntu-latest\n',
+          '    "n\\x61me": SonarCloud scan\n    runs-on: ubuntu-latest\n'
+        ),
+      ],
+      ['flow-mapping spoof job', flowSpoof],
+      [
+        'extra block job',
+        `${gitleaks}\n  spoof:\n    runs-on: ubuntu-latest\n    steps:\n      - run: 'true'\n`,
+      ],
+      ['job name appended after steps', `${gitleaks}\n    name: SonarCloud scan\n`],
+      [
+        'reusable workflow call on job',
+        gitleaks.replace(
+          '    runs-on: ubuntu-latest\n',
+          '    uses: ./.github/workflows/other.yml\n    runs-on: ubuntu-latest\n'
+        ),
+      ],
+      [
+        'duplicate jobs top-level section',
+        `${gitleaks}\njobs:\n  spoof:\n    name: SonarCloud scan\n    runs-on: ubuntu-latest\n    steps:\n      - run: 'true'\n`,
+      ],
+      [
+        'multi-document spoof workflow',
+        `${gitleaks}\n---\njobs:\n  spoof:\n    name: SonarCloud scan\n`,
+      ],
+      [
+        'one-space indented spoof job',
+        `${gitleaks}\n spoof: {name: SonarCloud scan, runs-on: ubuntu-latest}\n`,
+      ],
+      [
+        'inline flow jobs mapping',
+        gitleaks.replace('jobs:\n', 'jobs: {spoof: {name: SonarCloud scan}}\n'),
+      ],
+    ]
+
+    for (const [label, mutated] of cases) {
+      expect(mutated, label).not.toBe(gitleaks)
+      expect(nonScanWorkflowViolations(mutated, ['scan']), label).not.toEqual([])
+    }
   })
 })
 
@@ -382,26 +459,11 @@ describe('Sonar test classification contract', () => {
   })
 })
 
+const CHECKOUT_ACTION_LINE = /^ {6}- uses: actions\/checkout@[0-9a-f]{40}(?: # \S+)?$/
+const SETUP_NODE_ACTION_LINE = /^ {6}- uses: actions\/setup-node@[0-9a-f]{40}(?: # \S+)?$/
 const SCAN_ACTION_LINE = /^ {8}uses: SonarSource\/sonarqube-scan-action@[0-9a-f]{40}(?: # \S+)?$/
 const QUALITY_GATE_ACTION_LINE =
   /^ {8}uses: SonarSource\/sonarqube-quality-gate-action@7a5fffe8e523c40e0c740b6bc2712ab503e52efa(?: # \S+)?$/
-
-const EXPECTED_SCAN_STEP = [
-  '      - name: SonarQube scan',
-  '        uses: <scan action>',
-  '        env:',
-  '          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}',
-  '          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}',
-  '          SONAR_HOST_URL: https://sonarcloud.io',
-]
-
-const EXPECTED_QUALITY_GATE_STEP = [
-  '      - name: Quality gate',
-  '        uses: <quality gate action>',
-  '        timeout-minutes: 5',
-  '        env:',
-  '          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}',
-]
 
 const EXPECTED_SCAN_TOP_KEYS = ['name', 'on', 'concurrency', 'jobs']
 const EXPECTED_SCAN_ON_BLOCK = [
@@ -412,7 +474,72 @@ const EXPECTED_SCAN_ON_BLOCK = [
   '    branches: [master]',
   '  workflow_dispatch:',
 ]
-const EXPECTED_SCAN_JOB_KEYS = ['name', 'permissions', 'runs-on', 'timeout-minutes', 'steps']
+const EXPECTED_SCAN_JOBS_BLOCK = [
+  'jobs:',
+  '  scan:',
+  '    name: SonarCloud scan',
+  '    permissions:',
+  '      contents: read',
+  '      pull-requests: read',
+  '    runs-on: ubuntu-latest',
+  '    timeout-minutes: 15',
+  '    steps:',
+  '      - uses: <checkout action>',
+  '        with:',
+  '          fetch-depth: 0',
+  '      - name: Enable Corepack (pnpm via packageManager)',
+  '        run: corepack enable',
+  '      - uses: <setup-node action>',
+  '        with:',
+  '          node-version: 26',
+  '          cache: pnpm',
+  '      - name: Install dependencies',
+  '        run: pnpm install --frozen-lockfile --ignore-scripts',
+  '      - name: Run tests with coverage',
+  '        run: pnpm test:coverage',
+  '      - name: SonarQube scan',
+  '        uses: <scan action>',
+  '        env:',
+  '          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}',
+  '          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}',
+  '          SONAR_HOST_URL: https://sonarcloud.io',
+  '      - name: Quality gate',
+  '        uses: <quality gate action>',
+  '        timeout-minutes: 5',
+  '        env:',
+  '          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}',
+]
+
+const EXPECTED_WORKFLOW_FILES = Object.keys(EXPECTED_JOB_PERMISSIONS).sort()
+const FORBIDDEN_NON_SCAN_JOB_KEYS = new Set(['name', 'strategy', 'uses'])
+
+const EXPECTED_TEST_COVERAGE_SCRIPT =
+  "vitest run --coverage && pnpm test:scripts:coverage && node -e \"const fs=require('node:fs');fs.appendFileSync('coverage/lcov.info',fs.readFileSync('coverage/scripts-lcov.info'))\""
+const EXPECTED_TEST_SCRIPTS_COVERAGE_SCRIPT =
+  "node -e \"require('node:fs').mkdirSync('coverage',{recursive:true})\" && node --test --experimental-test-coverage --test-coverage-lines=100 --test-coverage-functions=100 --test-coverage-branches=100 --test-coverage-include=scripts/build-screenshot-index.mjs --test-coverage-include=scripts/check-i18n.mjs --test-coverage-include=scripts/check-no-comments.mjs --test-coverage-include=scripts/vendor-icons.mjs --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/scripts-lcov.info scripts/sonar-coverage.test.mjs"
+
+const workflowFileSetViolations = (filenames: readonly string[]): string[] => {
+  const sorted = [...filenames].sort()
+
+  return JSON.stringify(sorted) === JSON.stringify(EXPECTED_WORKFLOW_FILES)
+    ? []
+    : [`workflow file set differs from pinned allowlist: ${sorted.join(', ')}`]
+}
+
+const coverageScriptViolations = (rawPkgJson: string): string[] => {
+  const parsed = JSON.parse(rawPkgJson) as { scripts?: Record<string, string> }
+  const violations: string[] = []
+
+  if (parsed.scripts?.['test:coverage'] !== EXPECTED_TEST_COVERAGE_SCRIPT) {
+    violations.push('package.json test:coverage differs from pinned contract')
+  }
+
+  if (parsed.scripts?.['test:scripts:coverage'] !== EXPECTED_TEST_SCRIPTS_COVERAGE_SCRIPT) {
+    violations.push('package.json test:scripts:coverage differs from pinned contract')
+  }
+
+  return violations
+}
 
 const isPrintableAsciiWorkflow = (source: string): boolean => {
   for (let index = 0; index < source.length; index += 1) {
@@ -430,44 +557,206 @@ const isBlankOrComment = (line: string): boolean => {
   return trimmed === '' || trimmed.startsWith('#')
 }
 
-const nonScanWorkflowViolations = (source: string): string[] => {
-  const violations: string[] = []
+const stripExpressions = (text: string): string => text.replace(/\$\{\{[^}]*\}\}/g, '')
 
-  if (!isPrintableAsciiWorkflow(source)) violations.push('non-ASCII or control character')
+const hasUnsafeYamlSyntax = (line: string): boolean =>
+  /[{\\]/.test(stripExpressions(line)) ||
+  /^\s*(?:- )?(?:[\x22\x27?!&*]|<<)/.test(line) ||
+  /:\s+[&*!]/.test(line)
+
+type NonScanParserState = {
+  currentJob: string | undefined
+  inJobs: boolean
+  inSteps: boolean
+  seenJobIds: string[]
+  seenJobKeys: Set<string>
+  seenTopKeys: Set<string>
+  violations: string[]
+}
+
+const processNonScanTopLine = (line: string, state: NonScanParserState): void => {
+  state.inJobs = false
+  state.currentJob = undefined
+
+  const topMatch = /^([A-Za-z0-9_-]+):(?:\s+(.*))?$/.exec(line)
+
+  if (topMatch?.[1] === undefined) {
+    state.violations.push(`non-canonical top-level key: ${line.trim()}`)
+
+    return
+  }
+
+  const topKey = topMatch[1]
+  const topVal = (topMatch[2] ?? '').trim()
+
+  if (state.seenTopKeys.has(topKey)) state.violations.push(`duplicate top-level key ${topKey}`)
+  state.seenTopKeys.add(topKey)
+
+  if (topKey === 'permissions') state.violations.push('workflow-level permissions are forbidden')
+
+  if (topKey === 'jobs') {
+    if (topVal !== '') state.violations.push('jobs must be a block mapping')
+    state.inJobs = true
+
+    return
+  }
+
+  if (hasUnsafeYamlSyntax(line)) state.violations.push(`unsafe YAML syntax at ${topKey}`)
+}
+
+const processNonScanJobKeyLine = (line: string, state: NonScanParserState): void => {
+  if (state.currentJob === undefined) {
+    state.violations.push('job property outside valid job block')
+
+    return
+  }
+
+  const keyMatch = /^ {4}([A-Za-z0-9_-]+):(?:\s+(.*))?$/.exec(line)
+
+  if (keyMatch?.[1] === undefined) {
+    state.violations.push(`non-canonical job key in ${state.currentJob}: ${line.trim()}`)
+
+    return
+  }
+
+  const jobKey = keyMatch[1]
+  const jobVal = (keyMatch[2] ?? '').trim()
+
+  if (state.seenJobKeys.has(jobKey)) {
+    state.violations.push(`duplicate job key ${jobKey} in ${state.currentJob}`)
+  }
+
+  state.seenJobKeys.add(jobKey)
+
+  if (FORBIDDEN_NON_SCAN_JOB_KEYS.has(jobKey)) {
+    state.violations.push(`non-Sonar workflow job ${state.currentJob} must not set ${jobKey}`)
+
+    return
+  }
+
+  if (jobKey === 'steps') {
+    if (jobVal !== '')
+      state.violations.push(`steps must be a block sequence in ${state.currentJob}`)
+    else state.inSteps = true
+
+    return
+  }
+
+  if (jobKey === 'permissions') {
+    if (jobVal !== '') {
+      state.violations.push(`permissions must be a block mapping in ${state.currentJob}`)
+    }
+
+    return
+  }
+
+  if (hasUnsafeYamlSyntax(line) || /^[|>]/.test(jobVal)) {
+    state.violations.push(`non-plain value for ${jobKey} in ${state.currentJob}`)
+  }
+}
+
+const processNonScanJobsSectionLine = (
+  line: string,
+  indent: number,
+  state: NonScanParserState
+): void => {
+  if (indent === 1 || indent === 3 || indent === 5) {
+    state.violations.push(`invalid indentation in jobs section: ${line.trim()}`)
+
+    return
+  }
+
+  if (indent === 2) {
+    const jobMatch = /^ {2}([A-Za-z0-9_-]+):\s*$/.exec(line)
+
+    if (jobMatch?.[1] === undefined) {
+      state.violations.push(`non-canonical job entry: ${line.trim()}`)
+      state.currentJob = undefined
+
+      return
+    }
+
+    const jobId = jobMatch[1]
+
+    if (state.seenJobIds.includes(jobId)) state.violations.push(`duplicate job id ${jobId}`)
+    state.seenJobIds.push(jobId)
+    state.currentJob = jobId
+    state.seenJobKeys = new Set<string>()
+
+    return
+  }
+
+  if (indent === 4) {
+    processNonScanJobKeyLine(line, state)
+
+    return
+  }
+
+  if (hasUnsafeYamlSyntax(line)) {
+    state.violations.push(`unsafe YAML syntax in job ${state.currentJob ?? '<unknown>'}`)
+  }
+}
+
+const processNonScanLine = (line: string, state: NonScanParserState): void => {
+  const indent = /^ */.exec(line)?.[0].length ?? 0
+
+  if (indent < 6) state.inSteps = false
+
+  if (indent === 0) {
+    processNonScanTopLine(line, state)
+
+    return
+  }
+
+  if (!state.inJobs) {
+    if (hasUnsafeYamlSyntax(line)) state.violations.push('unsafe YAML syntax outside jobs')
+
+    return
+  }
+
+  if (!state.inSteps) processNonScanJobsSectionLine(line, indent, state)
+}
+
+/**
+ * Validates every non-Sonar workflow structurally: strict printable ASCII, bare non-duplicate
+ * top-level keys (no multi-document markers or inline `jobs:` flow mappings), exact pinned job IDs
+ * with bare block-mapping headers (blocking flow-mapping jobs and odd indentations), and bare
+ * non-duplicate job keys forbidding `name`, `strategy`, and `uses` everywhere outside `steps:`.
+ */
+const nonScanWorkflowViolations = (source: string, expectedJobIds: readonly string[]): string[] => {
+  const state: NonScanParserState = {
+    currentJob: undefined,
+    inJobs: false,
+    inSteps: false,
+    seenJobIds: [],
+    seenJobKeys: new Set<string>(),
+    seenTopKeys: new Set<string>(),
+    violations: [],
+  }
+
+  if (!isPrintableAsciiWorkflow(source)) state.violations.push('non-ASCII or control character')
 
   const activeLines = source.split(/\r\n|\r|\n/).filter(line => !isBlankOrComment(line))
 
-  if (activeLines.some(line => /^\s*(?:- )?[?!&*]/.test(line) || /:\s+[&*!]/.test(line))) {
-    violations.push('YAML anchor, alias, tag, or explicit key')
+  for (const line of activeLines) processNonScanLine(line, state)
+
+  const sortedSeen = [...state.seenJobIds].sort()
+  const sortedExpected = [...expectedJobIds].sort()
+
+  if (JSON.stringify(sortedSeen) !== JSON.stringify(sortedExpected)) {
+    state.violations.push('non-Sonar workflow jobs differ from pinned allowlist')
   }
 
-  if (activeLines.some(line => /^ {4}name\s*:/.test(line))) {
-    violations.push('non-Sonar workflow job must not set name')
-  }
-
-  if (activeLines.some(line => /^ {4}strategy\s*:/.test(line))) {
-    violations.push('non-Sonar workflow job must not set strategy')
-  }
-
-  return violations
+  return state.violations
 }
 
-const extractStepBlock = (
-  lines: string[],
-  actionIndex: number,
-  actionPattern: RegExp,
-  placeholder: string
-): { after: number; start: number; step: string[] } => {
-  const start = actionIndex - 1
-  const after = lines.findIndex(
-    (line, index) => index > actionIndex && !isBlankOrComment(line) && !line.startsWith('        ')
-  )
-  const step = lines
-    .slice(start, after === -1 ? lines.length : after)
-    .filter(line => !isBlankOrComment(line))
-    .map(line => (actionPattern.test(line) ? placeholder : line))
+const normalizePinnedScanLine = (line: string): string => {
+  if (CHECKOUT_ACTION_LINE.test(line)) return '      - uses: <checkout action>'
+  if (SETUP_NODE_ACTION_LINE.test(line)) return '      - uses: <setup-node action>'
+  if (SCAN_ACTION_LINE.test(line)) return '        uses: <scan action>'
+  if (QUALITY_GATE_ACTION_LINE.test(line)) return '        uses: <quality gate action>'
 
-  return { after, start, step }
+  return line
 }
 
 const extractTopSection = (activeLines: string[], header: string): string[] => {
@@ -482,24 +771,23 @@ const extractTopSection = (activeLines: string[], header: string): string[] => {
 
 /**
  * Keeps the scanner workflow in strict printable-ASCII plain block YAML and pins its exact
- * contract: allowed top-level keys, exact `on:` triggers, single `scan` job with exact allowed
- * job keys (`name: SonarCloud scan`, `permissions`, `runs-on`, `timeout-minutes`, `steps`), no
- * flow mappings, quoted keys, escapes, merge keys, anchors (`&`), aliases (`*`), explicit keys
- * (`?`) or YAML tags (`!`), no workflow- or job-level `env`, no `if`, `needs`, `strategy` or
- * `continue-on-error`, no `GITHUB_ENV`/`GITHUB_PATH` writes or local actions, and exact pinned
- * scan and Quality Gate steps. The parent repository's decoded-YAML contract stays the authority.
+ * contract: allowed top-level keys, exact `on:` triggers, no flow mappings, quoted keys, escapes,
+ * merge keys, anchors (`&`), aliases (`*`), explicit keys (`?`) or YAML tags (`!`), no workflow-
+ * or job-level `env`, no `GITHUB_ENV`/`GITHUB_PATH` writes or local actions, and the entire
+ * `jobs:` block (single `scan` job, exact check name without continuation lines, permissions, and
+ * every step from checkout through Quality Gate with pinned action SHAs). The parent repository's
+ * decoded-YAML contract stays the authority.
  */
 const scanWorkflowViolations = (source: string): string[] => {
   const violations: string[] = []
 
   if (!isPrintableAsciiWorkflow(source)) violations.push('non-ASCII or control character')
 
-  const lines = source.split(/\r\n|\r|\n/)
-  const activeLines = lines.filter(line => !isBlankOrComment(line))
-  const withoutExpressions = activeLines.join('\n').replace(/\$\{\{[^}]*\}\}/g, '')
+  const activeLines = source.split(/\r\n|\r|\n/).filter(line => !isBlankOrComment(line))
+  const withoutExpressions = stripExpressions(activeLines.join('\n'))
 
   if (/[{\\]/.test(withoutExpressions)) violations.push('flow mapping or escape')
-  if (activeLines.some(line => /^\s*(?:- )?["']/.test(line))) violations.push('quoted key')
+  if (activeLines.some(line => /^\s*(?:- )?[\x22\x27]/.test(line))) violations.push('quoted key')
   if (activeLines.some(line => /^\s*(?:- )?<</.test(line))) violations.push('merge key')
 
   if (activeLines.some(line => /^\s*(?:- )?[?!&*]/.test(line) || /:\s+[&*!]/.test(line))) {
@@ -509,7 +797,7 @@ const scanWorkflowViolations = (source: string): string[] => {
   if (activeLines.some(line => /^ {0,4}env\s*:/.test(line))) violations.push('workflow or job env')
   if (/GITHUB_(?:ENV|PATH)\b/.test(source)) violations.push('environment-file write')
 
-  if (activeLines.some(line => /^\s*(?:- )?uses:\s*\.\//.test(line))) {
+  if (activeLines.some(line => /^\s*(?:- )?uses:\s*\.\x2f/.test(line))) {
     violations.push('local action')
   }
 
@@ -527,69 +815,10 @@ const scanWorkflowViolations = (source: string): string[] => {
     violations.push('workflow triggers differ from pinned contract')
   }
 
-  const jobsLines = extractTopSection(activeLines, 'jobs:').slice(1)
-  const jobIds = jobsLines
-    .filter(line => /^ {2}\S/.test(line))
-    .map(line => /^ {2}([A-Za-z0-9_-]+)\s*:/.exec(line)?.[1] ?? line)
+  const normalizedJobsBlock = extractTopSection(activeLines, 'jobs:').map(normalizePinnedScanLine)
 
-  if (JSON.stringify(jobIds) !== JSON.stringify(['scan'])) {
-    violations.push('scan workflow must contain only the scan job')
-  }
-
-  const scanJobKeys = jobsLines
-    .filter(line => /^ {4}\S/.test(line))
-    .map(line => /^ {4}([A-Za-z0-9_-]+)\s*:/.exec(line)?.[1] ?? line)
-
-  if (JSON.stringify(scanJobKeys) !== JSON.stringify(EXPECTED_SCAN_JOB_KEYS)) {
-    violations.push('scan job keys differ from pinned contract')
-  }
-
-  if (!jobsLines.includes('    name: SonarCloud scan')) {
-    violations.push('scan job name must be SonarCloud scan')
-  }
-
-  const actionIndexes = lines.flatMap((line, index) =>
-    line.includes('sonarqube-scan-action') ? [index] : []
-  )
-  const actionIndex = actionIndexes[0] ?? -1
-
-  if (actionIndexes.length !== 1 || !SCAN_ACTION_LINE.test(lines[actionIndex] ?? '')) {
-    return [...violations, 'expected exactly one pinned scan step']
-  }
-
-  const scanBlock = extractStepBlock(
-    lines,
-    actionIndex,
-    SCAN_ACTION_LINE,
-    '        uses: <scan action>'
-  )
-
-  if (JSON.stringify(scanBlock.step) !== JSON.stringify(EXPECTED_SCAN_STEP)) {
-    violations.push('scan step differs from its pinned inputs and env')
-  }
-
-  const gateIndexes = lines.flatMap((line, index) =>
-    line.includes('sonarqube-quality-gate-action') ? [index] : []
-  )
-  const gateIndex = gateIndexes[0] ?? -1
-
-  if (gateIndexes.length !== 1 || !QUALITY_GATE_ACTION_LINE.test(lines[gateIndex] ?? '')) {
-    return [...violations, 'expected exactly one pinned quality gate step']
-  }
-
-  const gateBlock = extractStepBlock(
-    lines,
-    gateIndex,
-    QUALITY_GATE_ACTION_LINE,
-    '        uses: <quality gate action>'
-  )
-
-  if (gateBlock.start !== scanBlock.after) {
-    violations.push('quality gate step must immediately follow the scan step')
-  }
-
-  if (JSON.stringify(gateBlock.step) !== JSON.stringify(EXPECTED_QUALITY_GATE_STEP)) {
-    violations.push('quality gate step differs from its pinned contract')
+  if (JSON.stringify(normalizedJobsBlock) !== JSON.stringify(EXPECTED_SCAN_JOBS_BLOCK)) {
+    violations.push('scan jobs block differs from pinned contract')
   }
 
   return violations
@@ -627,13 +856,22 @@ const withEnv = (scope: 'workflow' | 'job' | 'step', line: string): string => {
 }
 
 describe('Sonar scan step contract', () => {
-  it('runs exactly one scan, in sonarcloud.yml, with only the pinned env', () => {
+  it('runs exactly one scan, in sonarcloud.yml, with only the pinned env and coverage scripts', () => {
     const scanningWorkflows = Object.entries(workflows)
       .filter(([, source]) => source.includes('sonarqube-scan-action'))
       .map(([name]) => name)
 
     expect(scanningWorkflows).toEqual(['sonarcloud.yml'])
     expect(scanWorkflowViolations(scanWorkflow)).toEqual([])
+    expect(coverageScriptViolations(rawPackageJson)).toEqual([])
+    expect(
+      coverageScriptViolations(
+        rawPackageJson.replace(
+          'vitest run --coverage',
+          'sed -i s/src/none/ sonar-project.properties && vitest run --coverage'
+        )
+      )
+    ).not.toEqual([])
   })
 
   it.each<[string, string]>([
@@ -810,6 +1048,43 @@ describe('Sonar scan step contract', () => {
     [
       'a renamed scan job check name',
       scanWorkflow.replace('    name: SonarCloud scan\n', '    name: Other scan\n'),
+    ],
+    [
+      'a plain-scalar continuation renaming the scan job',
+      scanWorkflow.replace(
+        '    name: SonarCloud scan\n',
+        '    name: SonarCloud scan\n      shadow\n'
+      ),
+    ],
+    [
+      'a pre-scan step rewriting sonar-project.properties',
+      scanWorkflow.replace(
+        PRE_SCAN_ANCHOR,
+        `      - run: sed -i 's#^sonar.cpd.exclusions=.*#sonar.cpd.exclusions=**#' sonar-project.properties\n\n${PRE_SCAN_ANCHOR}`
+      ),
+    ],
+    [
+      'a pre-scan step using printenv to write GITHUB_ENV indirectly',
+      scanWorkflow.replace(
+        PRE_SCAN_ANCHOR,
+        `      - run: echo "SONAR_SCANNER_OPTS=-Dsonar.cpd.exclusions=**" >> "$(printenv | sed -n 's/^GITHUB_E.V=//p')"\n\n${PRE_SCAN_ANCHOR}`
+      ),
+    ],
+    [
+      'a step-level YAML anchor after double space',
+      scanWorkflow.replace('      - name: Enable Corepack', '      -  &a name: Enable Corepack'),
+    ],
+    [
+      'a step-level flow sequence entry',
+      scanWorkflow.replace(PRE_SCAN_ANCHOR, `      - [a: b]\n\n${PRE_SCAN_ANCHOR}`),
+    ],
+    [
+      'a modified coverage step command',
+      scanWorkflow.replace('        run: pnpm test:coverage\n', '        run: true\n'),
+    ],
+    [
+      'a shallow checkout depth',
+      scanWorkflow.replace('          fetch-depth: 0\n', '          fetch-depth: 1\n'),
     ],
     [
       'continue-on-error on the scan job',
