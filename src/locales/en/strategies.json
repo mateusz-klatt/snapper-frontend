@@ -48,13 +48,16 @@
     "autostartEnabled": "Autostart: enabled",
     "autostartDisabled": "Autostart: disabled",
     "statusAriaLabel": "Status: {{status}}",
-    "dataLagAriaLabel": "Data lag: {{seconds}} seconds",
-    "lagBadge": "lag: {{seconds}}s",
-    "feedLag": "Feed lag: {{ms}}ms",
+    "dataLagAriaLabel": "Time since last bus frame: {{seconds}}s",
+    "lagBadge": "Bus idle: {{seconds}}s",
+    "feedLag": "Publisher-wide lag: {{ms}}ms",
+    "feedUnseen": "No heartbeat received",
+    "closedCandleAge": "Last closed candle: {{seconds}}s ago",
+    "closedCandleUnseen": "No closed candle observed",
     "heartbeatAge": "HB age: {{seconds}}s",
     "metrics": {
       "status": "Status",
-      "dataLag": "Data Lag",
+      "dataLag": "Bus frame idle time",
       "dataLagValue": "{{ms}}ms",
       "heartbeat": "Heartbeat",
       "heartbeatValue": "#{{seq}}",
@@ -82,10 +85,10 @@
       "stopped": "stopped"
     },
     "health": {
-      "healthy": "Healthy — receiving fresh data",
-      "warning": "Warning — data is stale",
-      "error": "Error — no recent data",
-      "unknown": "Unknown — no heartbeat data"
+      "healthy": "Strategy status: healthy",
+      "warning": "Strategy status: warning",
+      "error": "Strategy status: error",
+      "unknown": "Unknown strategy status"
     },
     "healthShort": {
       "healthy": "HEALTHY",

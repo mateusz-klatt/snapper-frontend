@@ -48,13 +48,16 @@
     "autostartEnabled": "التشغيل التلقائي: مفعّل",
     "autostartDisabled": "التشغيل التلقائي: معطّل",
     "statusAriaLabel": "الحالة: {{status}}",
-    "dataLagAriaLabel": "تأخير البيانات: {{seconds}} ثوانٍ",
-    "lagBadge": "تأخير: {{seconds}} ث",
-    "feedLag": "تأخير Feed: {{ms}} ms",
+    "dataLagAriaLabel": "الوقت منذ آخر إطار على ناقل الرسائل: {{seconds}} ث",
+    "lagBadge": "خمول الناقل: {{seconds}} ث",
+    "feedLag": "تأخر ناشر البيانات ككل: {{ms}} مللي ثانية",
+    "feedUnseen": "لم تُستلم أي إشارة نبض",
+    "closedCandleAge": "آخر شمعة مغلقة: قبل {{seconds}} ث",
+    "closedCandleUnseen": "لم تُرصد أي شمعة مغلقة",
     "heartbeatAge": "عمر Heartbeat: {{seconds}} ث",
     "metrics": {
       "status": "الحالة",
-      "dataLag": "تأخير البيانات",
+      "dataLag": "مدة خمول ناقل الرسائل",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "نبض التشغيل",
       "heartbeatValue": "#{{seq}}",
@@ -80,10 +83,10 @@
       "stopped": "متوقف"
     },
     "health": {
-      "healthy": "سليم — يتم تلقي بيانات حديثة",
-      "warning": "تحذير — البيانات قديمة",
-      "error": "خطأ — لا توجد بيانات حديثة",
-      "unknown": "غير معروف — لا توجد بيانات Heartbeat"
+      "healthy": "حالة الاستراتيجية: سليمة",
+      "warning": "حالة الاستراتيجية: تحذير",
+      "error": "حالة الاستراتيجية: خطأ",
+      "unknown": "حالة الاستراتيجية غير معروفة"
     },
     "healthShort": {
       "healthy": "سليم",

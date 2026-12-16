@@ -48,13 +48,16 @@
     "autostartEnabled": "자동 시작: 활성",
     "autostartDisabled": "자동 시작: 비활성",
     "statusAriaLabel": "상태: {{status}}",
-    "dataLagAriaLabel": "데이터 지연: {{seconds}}초",
-    "lagBadge": "지연: {{seconds}}초",
-    "feedLag": "피드 지연: {{ms}} ms",
+    "dataLagAriaLabel": "메시지 버스의 마지막 프레임 이후 경과 시간: {{seconds}}초",
+    "lagBadge": "버스 유휴: {{seconds}}초",
+    "feedLag": "발행자 전체 지연: {{ms}}ms",
+    "feedUnseen": "수신한 하트비트 없음",
+    "closedCandleAge": "마지막 마감 캔들: {{seconds}}초 전",
+    "closedCandleUnseen": "확인된 마감 캔들 없음",
     "heartbeatAge": "HB 경과: {{seconds}}초",
     "metrics": {
       "status": "상태",
-      "dataLag": "데이터 지연",
+      "dataLag": "메시지 버스에서 프레임을 받지 못한 시간",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "하트비트",
       "heartbeatValue": "#{{seq}}",
@@ -80,10 +83,10 @@
       "stopped": "중지됨"
     },
     "health": {
-      "healthy": "정상 — 최신 데이터 수신 중",
-      "warning": "경고 — 데이터가 오래되었습니다",
-      "error": "오류 — 최근 데이터 없음",
-      "unknown": "알 수 없음 — 하트비트 데이터 없음"
+      "healthy": "전략 상태: 정상",
+      "warning": "전략 상태: 경고",
+      "error": "전략 상태: 오류",
+      "unknown": "전략 상태를 알 수 없음"
     },
     "healthShort": {
       "healthy": "정상",

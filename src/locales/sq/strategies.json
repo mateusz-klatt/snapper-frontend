@@ -48,13 +48,16 @@
     "autostartEnabled": "Nisje automatike: aktivizuar",
     "autostartDisabled": "Nisje automatike: çaktivizuar",
     "statusAriaLabel": "Statusi: {{status}}",
-    "dataLagAriaLabel": "Vonesë të dhënash: {{seconds}} sekonda",
-    "lagBadge": "vonesë: {{seconds}} s",
-    "feedLag": "Vonesa e burimit të të dhënave: {{ms}} ms",
+    "dataLagAriaLabel": "Koha nga korniza e fundit në magjistralë: {{seconds}} s",
+    "lagBadge": "Pasiviteti i magjistralës: {{seconds}} s",
+    "feedLag": "Vonesa në nivel publikuesi: {{ms}} ms",
+    "feedUnseen": "Nuk është marrë sinjal aktiviteti",
+    "closedCandleAge": "Qiriu i fundit i mbyllur: {{seconds}} s më parë",
+    "closedCandleUnseen": "Nuk është regjistruar asnjë qiri i mbyllur",
     "heartbeatAge": "Mosha e Heartbeat: {{seconds}} s",
     "metrics": {
       "status": "Status",
-      "dataLag": "Vonesa e të dhënave",
+      "dataLag": "Koha pa korniza në magjistralë",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "Sinjal funksionimi",
       "heartbeatValue": "#{{seq}}",
@@ -80,10 +83,10 @@
       "stopped": "ndaluar"
     },
     "health": {
-      "healthy": "I shëndetshëm — po merr të dhëna të freskëta",
-      "warning": "Paralajmërim — të dhënat janë të vjetruara",
-      "error": "Gabim — nuk ka të dhëna të fundit",
-      "unknown": "I panjohur — nuk ka të dhëna Heartbeat"
+      "healthy": "Gjendja e strategjisë: normale",
+      "warning": "Gjendja e strategjisë: paralajmërim",
+      "error": "Gjendja e strategjisë: gabim",
+      "unknown": "Gjendja e strategjisë nuk dihet"
     },
     "healthShort": {
       "healthy": "I SHËNDETSHËM",

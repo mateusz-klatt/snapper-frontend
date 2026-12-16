@@ -48,13 +48,16 @@
     "autostartEnabled": "Autostart: ဖွင့်ထားသည်",
     "autostartDisabled": "Autostart: ပိတ်ထားသည်",
     "statusAriaLabel": "အခြေအနေ: {{status}}",
-    "dataLagAriaLabel": "ဒေတာနောက်ကျမှု: {{seconds}} စက္ကန့်",
-    "lagBadge": "နောက်ကျမှု: {{seconds}} စက္ကန့်",
-    "feedLag": "Feed နောက်ကျမှု: {{ms}} ms",
+    "dataLagAriaLabel": "မက်ဆေ့ချ်ဘတ်စ်၏ နောက်ဆုံးဖရိမ်မှ ကြာချိန်: {{seconds}} စက္ကန့်",
+    "lagBadge": "ဘတ်စ်တွင် ဖရိမ်မရရှိသည့်ကြာချိန်: {{seconds}} စက္ကန့်",
+    "feedLag": "ဒေတာထုတ်လွှင့်သူတစ်ခုလုံး၏ နှောင့်နှေးချိန်: {{ms}} မီလီစက္ကန့်",
+    "feedUnseen": "Heartbeat အချက်ပြ မရရှိသေးပါ",
+    "closedCandleAge": "နောက်ဆုံးပိတ်ပြီးသော ကန်ဒယ်: လွန်ခဲ့သော {{seconds}} စက္ကန့်",
+    "closedCandleUnseen": "ပိတ်ပြီးသော ကန်ဒယ် မတွေ့ရှိသေးပါ",
     "heartbeatAge": "HB အသက်: {{seconds}} စက္ကန့်",
     "metrics": {
       "status": "အခြေအနေ",
-      "dataLag": "ဒေတာနောက်ကျမှု",
+      "dataLag": "မက်ဆေ့ချ်ဘတ်စ်တွင် ဖရိမ်မရရှိသည့်ကြာချိန်",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "အသက်ရှင်မှုအချက်",
       "heartbeatValue": "#{{seq}}",
@@ -80,10 +83,10 @@
       "stopped": "ရပ်ထားသည်"
     },
     "health": {
-      "healthy": "ကျန်းမာ — fresh data ရရှိနေသည်",
-      "warning": "သတိပေးချက် — data stale ဖြစ်နေသည်",
-      "error": "အမှား — လတ်တလော data မရှိပါ",
-      "unknown": "မသိပါ — heartbeat data မရှိပါ"
+      "healthy": "မဟာဗျူဟာ အခြေအနေ: ပုံမှန်",
+      "warning": "မဟာဗျူဟာ အခြေအနေ: သတိပေးချက်",
+      "error": "မဟာဗျူဟာ အခြေအနေ: အမှား",
+      "unknown": "မဟာဗျူဟာ၏ အခြေအနေကို မသိရပါ"
     },
     "healthShort": {
       "healthy": "ကျန်းမာ",

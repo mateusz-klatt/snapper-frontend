@@ -48,13 +48,16 @@
     "autostartEnabled": "Autostart: įjungta",
     "autostartDisabled": "Autostart: išjungta",
     "statusAriaLabel": "Būsena: {{status}}",
-    "dataLagAriaLabel": "Duomenų delsa: {{seconds}} sekundžių",
-    "lagBadge": "delsa: {{seconds}} s",
-    "feedLag": "Feed delsa: {{ms}} ms",
+    "dataLagAriaLabel": "Laikas nuo paskutinio magistralės kadro: {{seconds}} s",
+    "lagBadge": "Magistralės neveikla: {{seconds}} s",
+    "feedLag": "Delsa leidėjo lygmeniu: {{ms}} ms",
+    "feedUnseen": "Negautas aktyvumo signalas",
+    "closedCandleAge": "Paskutinė uždaryta žvakė: prieš {{seconds}} s",
+    "closedCandleUnseen": "Uždarytų žvakių neužfiksuota",
     "heartbeatAge": "Heartbeat amžius: {{seconds}} s",
     "metrics": {
       "status": "Būsena",
-      "dataLag": "Duomenų delsa",
+      "dataLag": "Laikas be magistralės kadro",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "Gyvybingumo signalas",
       "heartbeatValue": "#{{seq}}",
@@ -80,10 +83,10 @@
       "stopped": "sustabdyta"
     },
     "health": {
-      "healthy": "Sveika — gaunami švieži duomenys",
-      "warning": "Įspėjimas — duomenys pasenę",
-      "error": "Klaida — naujausių duomenų nėra",
-      "unknown": "Nežinoma — Heartbeat duomenų nėra"
+      "healthy": "Strategijos būsena: veikia tinkamai",
+      "warning": "Strategijos būsena: įspėjimas",
+      "error": "Strategijos būsena: klaida",
+      "unknown": "Nežinoma strategijos būsena"
     },
     "healthShort": {
       "healthy": "SVEIKA",

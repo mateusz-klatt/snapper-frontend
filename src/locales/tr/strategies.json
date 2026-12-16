@@ -48,13 +48,16 @@
     "autostartEnabled": "Otomatik başlatma: etkin",
     "autostartDisabled": "Otomatik başlatma: devre dışı",
     "statusAriaLabel": "Durum: {{status}}",
-    "dataLagAriaLabel": "Veri gecikmesi: {{seconds}} saniye",
-    "lagBadge": "gecikme: {{seconds}} sn",
-    "feedLag": "Feed gecikmesi: {{ms}} ms",
+    "dataLagAriaLabel": "Veri yolundaki son iletiden bu yana geçen süre: {{seconds}} sn",
+    "lagBadge": "Veri yolu boşta: {{seconds}} sn",
+    "feedLag": "Yayıncı genelindeki gecikme: {{ms}} ms",
+    "feedUnseen": "Durum sinyali alınmadı",
+    "closedCandleAge": "Son kapanan mum: {{seconds}} sn önce",
+    "closedCandleUnseen": "Kapanmış mum gözlemlenmedi",
     "heartbeatAge": "Heartbeat yaşı: {{seconds}} sn",
     "metrics": {
       "status": "Durum",
-      "dataLag": "Veri Gecikmesi",
+      "dataLag": "Veri yolunda ileti alınmayan süre",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "Yaşam sinyali",
       "heartbeatValue": "#{{seq}}",
@@ -80,10 +83,10 @@
       "stopped": "durduruldu"
     },
     "health": {
-      "healthy": "Sağlıklı — taze veri alınıyor",
-      "warning": "Uyarı — veri bayat",
-      "error": "Hata — yakın tarihli veri yok",
-      "unknown": "Bilinmiyor — Heartbeat verisi yok"
+      "healthy": "Strateji durumu: normal",
+      "warning": "Strateji durumu: uyarı",
+      "error": "Strateji durumu: hata",
+      "unknown": "Strateji durumu bilinmiyor"
     },
     "healthShort": {
       "healthy": "SAĞLIKLI",

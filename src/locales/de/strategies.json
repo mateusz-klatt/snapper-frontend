@@ -48,13 +48,16 @@
     "autostartEnabled": "Autostart: aktiviert",
     "autostartDisabled": "Autostart: deaktiviert",
     "statusAriaLabel": "Status: {{status}}",
-    "dataLagAriaLabel": "Datenverzögerung: {{seconds}} Sekunden",
-    "lagBadge": "Lag: {{seconds}} s",
-    "feedLag": "Feed-Lag: {{ms}} ms",
+    "dataLagAriaLabel": "Zeit seit der letzten Busnachricht: {{seconds}} s",
+    "lagBadge": "Bus inaktiv: {{seconds}} s",
+    "feedLag": "Maximale Verzögerung beim Datenpublisher: {{ms}} ms",
+    "feedUnseen": "Kein Heartbeat empfangen",
+    "closedCandleAge": "Letzte geschlossene Kerze: vor {{seconds}} s",
+    "closedCandleUnseen": "Keine geschlossene Kerze empfangen",
     "heartbeatAge": "HB-Alter: {{seconds}} s",
     "metrics": {
       "status": "Status",
-      "dataLag": "Datenverzögerung",
+      "dataLag": "Zeit ohne Busnachricht",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "Lebenszeichen",
       "heartbeatValue": "#{{seq}}",
@@ -80,10 +83,10 @@
       "stopped": "gestoppt"
     },
     "health": {
-      "healthy": "Gesund — frische Daten werden empfangen",
-      "warning": "Warnung — Daten sind veraltet",
-      "error": "Fehler — keine aktuellen Daten",
-      "unknown": "Unbekannt — keine Heartbeat-Daten"
+      "healthy": "Strategiestatus: normal",
+      "warning": "Strategiestatus: Warnung",
+      "error": "Strategiestatus: Fehler",
+      "unknown": "Strategiestatus unbekannt"
     },
     "healthShort": {
       "healthy": "GESUND",

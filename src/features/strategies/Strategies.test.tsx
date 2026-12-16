@@ -740,8 +740,50 @@ describe('Strategies', () => {
       })
     })
     await waitFor(() => {
-      expect(screen.getByText(/data lag/i)).toBeInTheDocument()
+      expect(screen.getByText('Bus frame idle time')).toBeInTheDocument()
     })
+  })
+  it('shows only expected publisher heartbeats and ages for exact candle inputs', async () => {
+    const mockStrategies = [makeStrategyProcess({ name: 'strategy_test', running: true })]
+    const { useStrategies } = await import('../../hooks/queries/strategies')
+
+    vi.mocked(useStrategies).mockReturnValue({
+      data: makeListEnvelope('strategy_list', mockStrategies),
+      isLoading: false,
+      refetch: vi.fn(),
+    } as never)
+    renderWithProviders(<Strategies />)
+    await waitFor(() => {
+      expect(mockWsClient.onMessage).toHaveBeenCalledWith('heartbeat', expect.any(Function))
+    })
+
+    const primary = 'market.kraken.BTC-USD.candles.1h'
+    const quiet = 'market.kraken.ETH-USD.candles.1h'
+    const seenFeed = {
+      status: 'healthy',
+      lag_ms: 11_000_000,
+      heartbeat_age_ms: 1_000,
+      healthy: true,
+    }
+
+    act(() => {
+      storedHeartbeatCallback?.(
+        createHeartbeat('strategy.test', 'healthy', 120, 10, {
+          inputs: [primary, quiet],
+          expected_feeds: ['kraken', 'paper.kraken'],
+          feed_health: { kraken: seenFeed, kraken_equities: seenFeed },
+          closed_candle_age_ms: { [primary]: 0, [quiet]: null },
+        })
+      )
+    })
+    fireEvent.click(await screen.findByText('Show Details'))
+    expect(screen.getByText('Feed Publishers (2)')).toBeInTheDocument()
+    expect(screen.getByText('paper.kraken')).toBeInTheDocument()
+    expect(screen.getByText('No heartbeat received')).toBeInTheDocument()
+    expect(screen.queryByText('kraken_equities')).not.toBeInTheDocument()
+    expect(screen.getByText('Publisher-wide lag: 11000000ms')).toBeInTheDocument()
+    expect(screen.getByText('Last closed candle: 0s ago')).toBeInTheDocument()
+    expect(screen.getByText('No closed candle observed')).toBeInTheDocument()
   })
   it('renders configured strategies section header', async () => {
     renderWithProviders(<Strategies />)

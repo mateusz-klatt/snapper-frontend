@@ -48,13 +48,16 @@
     "autostartEnabled": "Autostart: cumasaithe",
     "autostartDisabled": "Autostart: díchumasaithe",
     "statusAriaLabel": "Stádas: {{status}}",
-    "dataLagAriaLabel": "Moill sonraí: {{seconds}} soicind",
-    "lagBadge": "moill: {{seconds}} s",
-    "feedLag": "Moill fotha: {{ms}} ms",
+    "dataLagAriaLabel": "Am ón bhfráma bus deireanach: {{seconds}} s",
+    "lagBadge": "Bus díomhaoin: {{seconds}} s",
+    "feedLag": "Moill ar leibhéal an fhoilsitheora: {{ms}} ms",
+    "feedUnseen": "Ní bhfuarthas comhartha gníomhaíochta",
+    "closedCandleAge": "An choinneal dhúnta dheireanach: {{seconds}} s ó shin",
+    "closedCandleUnseen": "Níor breathnaíodh coinneal dhúnta",
     "heartbeatAge": "Aois HB: {{seconds}} s",
     "metrics": {
       "status": "Stádas",
-      "dataLag": "Moill Sonraí",
+      "dataLag": "Am gan fráma bus",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "Comhartha beochta",
       "heartbeatValue": "#{{seq}}",
@@ -80,10 +83,10 @@
       "stopped": "stoptha"
     },
     "health": {
-      "healthy": "Sláintiúil — sonraí úra á bhfáil",
-      "warning": "Rabhadh — tá na sonraí sean",
-      "error": "Earráid — níl sonraí le déanaí ann",
-      "unknown": "Anaithnid — níl sonraí heartbeat ann"
+      "healthy": "Stádas na straitéise: ag feidhmiú mar is ceart",
+      "warning": "Stádas na straitéise: rabhadh",
+      "error": "Stádas na straitéise: earráid",
+      "unknown": "Stádas na straitéise anaithnid"
     },
     "healthShort": {
       "healthy": "SLÁINTIÚIL",

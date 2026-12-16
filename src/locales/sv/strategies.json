@@ -48,13 +48,16 @@
     "autostartEnabled": "Autostart: aktiverad",
     "autostartDisabled": "Autostart: inaktiverad",
     "statusAriaLabel": "Status: {{status}}",
-    "dataLagAriaLabel": "Datafördröjning: {{seconds}} sekunder",
-    "lagBadge": "fördröjning: {{seconds}} s",
-    "feedLag": "Feed-fördröjning: {{ms}} ms",
+    "dataLagAriaLabel": "Tid sedan senaste bussmeddelandet: {{seconds}} s",
+    "lagBadge": "Bussen inaktiv: {{seconds}} s",
+    "feedLag": "Största fördröjning hos publiceraren: {{ms}} ms",
+    "feedUnseen": "Inget livstecken mottaget",
+    "closedCandleAge": "Senaste stängda kursljuset: för {{seconds}} s sedan",
+    "closedCandleUnseen": "Inget stängt kursljus observerat",
     "heartbeatAge": "HB-ålder: {{seconds}} s",
     "metrics": {
       "status": "Status",
-      "dataLag": "Datafördröjning",
+      "dataLag": "Tid utan bussmeddelanden",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "Hjärtslag",
       "heartbeatValue": "#{{seq}}",
@@ -80,10 +83,10 @@
       "stopped": "stoppad"
     },
     "health": {
-      "healthy": "Frisk — tar emot färska data",
-      "warning": "Varning — data är inaktuella",
-      "error": "Fel — inga nya data",
-      "unknown": "Okänd — inga heartbeat-data"
+      "healthy": "Strategistatus: normal",
+      "warning": "Strategistatus: varning",
+      "error": "Strategistatus: fel",
+      "unknown": "Okänd strategistatus"
     },
     "healthShort": {
       "healthy": "FRISK",

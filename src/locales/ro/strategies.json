@@ -48,13 +48,16 @@
     "autostartEnabled": "Autostart: activat",
     "autostartDisabled": "Autostart: dezactivat",
     "statusAriaLabel": "Stare: {{status}}",
-    "dataLagAriaLabel": "Întârziere date: {{seconds}} secunde",
-    "lagBadge": "întârziere: {{seconds}} s",
-    "feedLag": "Întârziere flux de date: {{ms}} ms",
+    "dataLagAriaLabel": "Timp de la ultimul cadru pe magistrală: {{seconds}} s",
+    "lagBadge": "Magistrală inactivă: {{seconds}} s",
+    "feedLag": "Întârziere la nivelul sursei: {{ms}} ms",
+    "feedUnseen": "Nu s-a primit niciun semnal de activitate",
+    "closedCandleAge": "Ultima lumânare închisă: acum {{seconds}} s",
+    "closedCandleUnseen": "Nu s-a detectat nicio lumânare închisă",
     "heartbeatAge": "Vârstă HB: {{seconds}} s",
     "metrics": {
       "status": "Stare",
-      "dataLag": "Întârziere date",
+      "dataLag": "Timp fără cadre pe magistrală",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "Semnal de activitate",
       "heartbeatValue": "#{{seq}}",
@@ -80,10 +83,10 @@
       "stopped": "oprită"
     },
     "health": {
-      "healthy": "Sănătos — primește date proaspete",
-      "warning": "Avertisment — datele sunt învechite",
-      "error": "Eroare — lipsesc date recente",
-      "unknown": "Necunoscut — nu există date Heartbeat"
+      "healthy": "Starea strategiei: normală",
+      "warning": "Starea strategiei: avertisment",
+      "error": "Starea strategiei: eroare",
+      "unknown": "Starea strategiei este necunoscută"
     },
     "healthShort": {
       "healthy": "SĂNĂTOS",

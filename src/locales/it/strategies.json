@@ -48,13 +48,16 @@
     "autostartEnabled": "Autostart: abilitato",
     "autostartDisabled": "Autostart: disabilitato",
     "statusAriaLabel": "Stato: {{status}}",
-    "dataLagAriaLabel": "Latenza dati: {{seconds}} secondi",
-    "lagBadge": "latenza: {{seconds}} s",
-    "feedLag": "Latenza feed: {{ms}} ms",
+    "dataLagAriaLabel": "Tempo trascorso dall’ultimo messaggio sul bus: {{seconds}} s",
+    "lagBadge": "Bus inattivo: {{seconds}} s",
+    "feedLag": "Ritardo massimo del publisher: {{ms}} ms",
+    "feedUnseen": "Nessun segnale di attività ricevuto",
+    "closedCandleAge": "Ultima candela chiusa: {{seconds}} s fa",
+    "closedCandleUnseen": "Nessuna candela chiusa osservata",
     "heartbeatAge": "Età HB: {{seconds}} s",
     "metrics": {
       "status": "Stato",
-      "dataLag": "Latenza dati",
+      "dataLag": "Tempo senza messaggi sul bus",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "Segnale di attività",
       "heartbeatValue": "#{{seq}}",
@@ -80,10 +83,10 @@
       "stopped": "arrestata"
     },
     "health": {
-      "healthy": "Sana — ricezione di dati aggiornati",
-      "warning": "Avviso — i dati sono obsoleti",
-      "error": "Errore — nessun dato recente",
-      "unknown": "Sconosciuto — nessun dato di heartbeat"
+      "healthy": "Stato della strategia: normale",
+      "warning": "Stato della strategia: avviso",
+      "error": "Stato della strategia: errore",
+      "unknown": "Stato della strategia sconosciuto"
     },
     "healthShort": {
       "healthy": "SANA",
