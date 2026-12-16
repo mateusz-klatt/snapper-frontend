@@ -73,6 +73,40 @@ describe('Order Transformers', () => {
     expect(result.createdAt).toEqual(new Date('2026-01-15T10:30:00Z'))
     expect(result.updatedAt).toEqual(new Date('2026-01-15T10:31:00Z'))
   })
+  it('preserves paper order terms through REST and the WebSocket cache envelope', () => {
+    const order: OrderData = {
+      type: 'order',
+      sequence_id: 0,
+      public_id: 'paper-order',
+      timestamp: '2026-01-15T10:30:00Z',
+      session_id: 'test-sid',
+      instrument: 'ETH/EUR',
+      exchange: 'kraken',
+      mode: 'paper',
+      client_order_id: 'paper-order-id',
+      created_at: '2026-01-15T10:30:00Z',
+      side: 'sell',
+      order_type: 'limit',
+      size: 0.1,
+      filled_size: 0,
+      status: 'new',
+      leverage: 2,
+      post_only: true,
+      reduce_only: true,
+      inert_flags: ['leverage', 'post_only', 'reduce_only'],
+    }
+    const terms = {
+      mode: 'paper',
+      leverage: 2,
+      postOnly: true,
+      reduceOnly: true,
+      inertFlags: ['leverage', 'post_only', 'reduce_only'],
+    }
+
+    expect(orderFromAPI(order)).toMatchObject(terms)
+    expect(orderFromWS(orderDataFromEnvelope(order))).toMatchObject(terms)
+  })
+
   it('falls back to current date when created_at is undefined in API order', () => {
     const apiOrder = {
       timestamp: '2026-01-15T10:30:00Z',
@@ -124,6 +158,7 @@ describe('Order Transformers', () => {
     expect(result.filledSize).toBe(0)
     expect(result.createdAt).toEqual(new Date('2026-01-15T10:30:00Z'))
     expect(result.updatedAt).toBeNull()
+    expect(result).not.toHaveProperty('postOnly')
   })
   it('transforms WebSocket order with updated_at to canonical entity', () => {
     const wsOrder: OrderData = {

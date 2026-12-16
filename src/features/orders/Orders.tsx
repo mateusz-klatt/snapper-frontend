@@ -35,6 +35,18 @@ const TERMINAL_ORDER_STATUSES = new Set([
   'closed',
 ])
 
+function ignoredOrderTerms(order: Order): ReadonlySet<string> {
+  const ignored = new Set(order.inertFlags)
+
+  if (ignored.size === 0 && (order.mode === 'paper' || order.exchange === 'paper')) {
+    if (order.leverage != null) ignored.add('leverage')
+    if (order.postOnly === true) ignored.add('post_only')
+    if (order.reduceOnly === true) ignored.add('reduce_only')
+  }
+
+  return ignored
+}
+
 const OrderCard: React.FC<{
   order: Order
   canCancel: boolean
@@ -43,6 +55,8 @@ const OrderCard: React.FC<{
   const { t, i18n } = useTranslation('orders')
   const cancelOrder = useCancelOrder()
   const isTerminal = TERMINAL_ORDER_STATUSES.has(canonicalOrderStatus(order.status))
+  const ignored = ignoredOrderTerms(order)
+  const ignoredLabel = t('orderCard.ignoredInPaper')
 
   const handleCancel = (): void => {
     if (!canCancelNow()) return
@@ -183,17 +197,30 @@ const OrderCard: React.FC<{
               data-testid={`order-leverage-${order.clientOrderId}`}
             >
               {t('orderCard.leverageValue', { leverage: order.leverage })}
+              {ignored.has('leverage') && <span className='text-muted-500'> · {ignoredLabel}</span>}
             </div>
           </div>
         )}
         {order.reduceOnly === true && (
           <div className='col-span-2'>
             <span
-              className='inline-block rounded-full bg-info-900/20 px-2 py-1 text-xs font-medium text-info-400'
+              className={clsx(
+                'inline-block rounded-full px-2 py-1 text-xs font-medium',
+                ignored.has('reduce_only') ? 'text-muted-500' : 'bg-info-900/20 text-info-400'
+              )}
               data-testid={`order-reduce-only-${order.clientOrderId}`}
             >
               {t('orderCard.reduceOnly')}
+              {ignored.has('reduce_only') && ` · ${ignoredLabel}`}
             </span>
+          </div>
+        )}
+        {ignored.has('post_only') && (
+          <div
+            className='col-span-2 text-xs text-muted-500'
+            data-testid={`order-post-only-${order.clientOrderId}`}
+          >
+            {t('newOrderModal.fields.postOnly')} · {ignoredLabel}
           </div>
         )}
       </div>
@@ -307,6 +334,7 @@ export const Orders: React.FC = () => {
       t('csv.orders.leverage'),
       t('csv.orders.reduceOnly'),
       t('csv.orders.created'),
+      t('orderCard.ignoredInPaper'),
     ]
     const rows = filteredOrders.map((o: Order) => [
       o.instrument,
@@ -318,6 +346,7 @@ export const Orders: React.FC = () => {
       o.leverage?.toString() ?? '',
       o.reduceOnly === true ? 'true' : 'false',
       o.createdAt ? formatDateTime(o.createdAt, i18n.language as AppLocale) : '',
+      Array.from(ignoredOrderTerms(o)).join(', '),
     ])
 
     exportToCSV('orders.csv', headers, rows)

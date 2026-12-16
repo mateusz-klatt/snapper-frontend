@@ -29,6 +29,7 @@ interface OrderApiInput {
   exchange_order_id?: string | null | undefined
   instrument: string
   exchange: Order['exchange']
+  mode?: Order['mode'] | undefined
   side: string
   order_type: string
   size: number
@@ -40,7 +41,9 @@ interface OrderApiInput {
   time_in_force?: string | null | undefined
   error?: string | null | undefined
   leverage?: number | null | undefined
+  post_only?: boolean | undefined
   reduce_only?: boolean | undefined
+  inert_flags?: string[] | undefined
   created_at?: string | undefined
   updated_at?: string | null | undefined
 }
@@ -112,6 +115,7 @@ export function orderFromAPI(api: OrderApiInput): Order {
       exchangeOrderId: api.exchange_order_id ?? null,
       instrument: api.instrument,
       exchange: api.exchange,
+      ...(api.mode == null ? {} : { mode: api.mode }),
       side: normalizeSide(api.side),
       orderType: normalizeOrderType(api.order_type),
       size: api.size,
@@ -123,7 +127,9 @@ export function orderFromAPI(api: OrderApiInput): Order {
       timeInForce: api.time_in_force ?? null,
       error: api.error ?? null,
       leverage: api.leverage ?? null,
+      ...(api.post_only === undefined ? {} : { postOnly: api.post_only }),
       reduceOnly: api.reduce_only ?? false,
+      inertFlags: api.inert_flags ?? [],
       createdAt: api.created_at ? new Date(api.created_at) : new Date(),
       updatedAt: api.updated_at ? new Date(api.updated_at) : null,
     },
@@ -148,6 +154,7 @@ export function orderFromWS(ws: WsOrderData): Order {
       exchangeOrderId: ws.exchange_order_id ?? null,
       instrument: ws.instrument,
       exchange: ws.exchange,
+      ...(ws.mode == null ? {} : { mode: ws.mode }),
       side: ws.side,
       orderType: ws.order_type,
       size: ws.size,
@@ -157,7 +164,9 @@ export function orderFromWS(ws: WsOrderData): Order {
       status: ws.status,
       reason: ws.reason ?? null,
       leverage: ws.leverage ?? null,
+      ...(ws.post_only === undefined ? {} : { postOnly: ws.post_only }),
       reduceOnly: ws.reduce_only ?? false,
+      inertFlags: ws.inert_flags ?? [],
       createdAt: new Date(ws.created_at),
       updatedAt: ws.updated_at ? new Date(ws.updated_at) : null,
     },
@@ -415,6 +424,7 @@ export function orderDataFromEnvelope(env: WsOrderData): WsOrderData {
     client_order_id: env.client_order_id,
     instrument: env.instrument,
     exchange: env.exchange,
+    ...(env.mode === undefined ? {} : { mode: env.mode }),
     side: env.side,
     status: env.status,
     order_type: env.order_type,
@@ -426,7 +436,9 @@ export function orderDataFromEnvelope(env: WsOrderData): WsOrderData {
     ...(env.time_in_force === undefined ? {} : { time_in_force: env.time_in_force }),
     ...(env.error === undefined ? {} : { error: env.error }),
     ...(env.leverage === undefined ? {} : { leverage: env.leverage }),
+    ...(env.post_only === undefined ? {} : { post_only: env.post_only }),
     ...(env.reduce_only === undefined ? {} : { reduce_only: env.reduce_only }),
+    ...(env.inert_flags === undefined ? {} : { inert_flags: env.inert_flags }),
     created_at: env.created_at,
     ...(env.updated_at === undefined ? {} : { updated_at: env.updated_at }),
   }
