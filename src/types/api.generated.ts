@@ -6594,6 +6594,7 @@ export interface Operations {
                 as_of?: string | null | undefined;
                 operator_public_id?: string | null | undefined;
                 wallet_public_id?: string | null | undefined;
+                order_terms?: string | null | undefined;
             };
             header?: never;
             path?: never;
