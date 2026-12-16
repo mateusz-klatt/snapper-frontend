@@ -155,7 +155,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
   }, [open, wallets, currentWalletPublicId])
 
   useEffect(() => {
-    if (catalogFailed || instruments === undefined || isSubmitting) return
+    if (catalogFailed || instruments === undefined || confirming || isSubmitting) return
 
     if (instrument === undefined) {
       const first = catalog[0]
@@ -168,6 +168,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
     catalog,
     catalogFailed,
     clearInvalidInstrument,
+    confirming,
     instrument,
     instruments,
     isSubmitting,

@@ -1478,6 +1478,10 @@ describe('NewOrderModal', () => {
         rerender(<NewOrderModal open={true} onClose={onClose} />)
 
         expect(screen.getByRole('heading', { name: 'Confirm Order' })).toBeInTheDocument()
+        expect(screen.getByText('BTC-USD')).toBeVisible()
+        expect(screen.getByText('0.5')).toBeVisible()
+        expect(screen.getByText('50000.00 USD')).toBeVisible()
+        expect(screen.queryByText(/NaN/)).not.toBeInTheDocument()
         expect(screen.getByRole('alert')).toHaveTextContent(
           'This instrument is not recognised. Reload the list and try again.'
         )
