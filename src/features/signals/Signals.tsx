@@ -10,38 +10,13 @@ import { useSignals } from '../../hooks/queries/signals'
 import { formatDate } from '../../lib/dateFormat'
 import type { AppLocale } from '../../i18n/types'
 import type { Signal } from '../../types/entities'
-import clsx from 'clsx'
-import {
-  SIGNAL_STRENGTH_STRONG,
-  SIGNAL_STRENGTH_MEDIUM,
-  SIGNAL_STRENGTH_WEAK,
-} from '../../lib/constants'
+import { formatQuoted, quoteCurrency } from '../positions/instrumentQuote'
+import { TargetBadge } from './TargetBadge'
+import { targetDirection, targetQuantity } from './target'
 
 const SignalCard: React.FC<{ signal: Signal }> = ({ signal }) => {
   const { t, i18n } = useTranslation('signals')
   const asOf = useAppStore(s => s.asOf)
-
-  const getSideColor = (side: string) => {
-    return side === 'buy'
-      ? 'text-rising-400 bg-rising-900/20'
-      : 'text-falling-400 bg-falling-900/20'
-  }
-
-  const getStrengthColor = (strength: number) => {
-    if (strength >= SIGNAL_STRENGTH_STRONG) return 'text-gain-400'
-    if (strength >= SIGNAL_STRENGTH_MEDIUM) return 'text-warning-400'
-    if (strength >= SIGNAL_STRENGTH_WEAK) return 'text-warning-400'
-
-    return 'text-loss-400'
-  }
-
-  const getStrengthLabel = (strength: number) => {
-    if (strength >= SIGNAL_STRENGTH_STRONG) return t('strength.strong')
-    if (strength >= SIGNAL_STRENGTH_MEDIUM) return t('strength.medium')
-    if (strength >= SIGNAL_STRENGTH_WEAK) return t('strength.weak')
-
-    return t('strength.veryWeak')
-  }
 
   const formatTime = (date: Date) => {
     const now = asOf ? new Date(asOf) : new Date()
@@ -57,36 +32,29 @@ const SignalCard: React.FC<{ signal: Signal }> = ({ signal }) => {
 
   return (
     <div className='rounded-2xl border border-dark-600 bg-alpine-50 p-5 transition-colors hover:border-muted-400'>
-      <div className='flex items-center justify-between mb-3'>
-        <div className='flex items-center space-x-3'>
+      <div className='flex flex-wrap items-center justify-between gap-2 mb-3'>
+        <div className='flex min-w-0 flex-wrap items-center gap-2'>
           <span className='font-semibold text-alpine-900'>{signal.instrument}</span>
-          <span
-            className={clsx(
-              'px-2 py-1 text-xs font-medium rounded-full',
-              getSideColor(signal.side)
-            )}
-          >
-            {signal.side.toUpperCase()}
-          </span>
+          <TargetBadge signal={signal} />
           {signal.strategyName && (
-            <span className='rounded-md bg-info-50 px-2 py-1 text-xs text-info-600'>
+            <span className='max-w-full break-all rounded-md bg-info-50 px-2 py-1 text-xs text-info-600'>
               {signal.strategyName}
             </span>
           )}
         </div>
         <div className='text-xs text-muted-500'>{formatTime(signal.firedAt)}</div>
       </div>
-      <div className='grid grid-cols-3 gap-4 text-sm mb-3'>
+      <div className='grid grid-cols-2 gap-3 text-sm mb-3 sm:grid-cols-3'>
         <div>
-          <div className='text-muted-500'>{t('card.strength')}</div>
-          <div className={clsx('font-medium', getStrengthColor(signal.strength))}>
-            {getStrengthLabel(signal.strength)} ({(signal.strength * 100).toFixed(0)}%)
-          </div>
+          <div className='text-muted-500'>{t('card.target')}</div>
+          <div className='break-words font-mono text-alpine-900'>{targetQuantity(signal)}</div>
         </div>
         <div>
           <div className='text-muted-500'>{t('card.price')}</div>
-          <div className='font-mono text-alpine-900'>
-            {signal.price ? `$${signal.price.toFixed(2)}` : t('card.noPrice')}
+          <div className='break-words font-mono text-alpine-900'>
+            {signal.price == null
+              ? t('card.noPrice')
+              : formatQuoted(signal.price, quoteCurrency(signal.instrument))}
           </div>
         </div>
         <div>
@@ -118,10 +86,9 @@ export const Signals: React.FC = () => {
     signal => strategyFilter === 'all' || signal.strategyName === strategyFilter
   )
   const totalSignals = filteredSignals.length
-  const buySignals = filteredSignals.filter(s => s.side === 'buy').length
-  const sellSignals = filteredSignals.filter(s => s.side === 'sell').length
-  const avgStrength =
-    totalSignals > 0 ? filteredSignals.reduce((sum, s) => sum + s.strength, 0) / totalSignals : 0
+  const counts = { long: 0, short: 0, flat: 0 }
+
+  for (const signal of filteredSignals) counts[targetDirection(signal)] += 1
 
   const handleExport = () => {
     const headers = [
@@ -188,28 +155,24 @@ export const Signals: React.FC = () => {
           </button>
         </div>
       </div>
-      {}
       <div className='grid grid-cols-2 sm:grid-cols-4 gap-3'>
         <div className='rounded-xl border border-dark-600 bg-alpine-50 p-4 text-center'>
           <div className='text-2xl font-bold text-alpine-900'>{totalSignals}</div>
           <div className='text-xs text-muted-500'>{t('stats.total')}</div>
         </div>
         <div className='rounded-xl border border-dark-600 bg-alpine-50 p-4 text-center'>
-          <div className='text-2xl font-bold text-rising-400'>{buySignals}</div>
-          <div className='text-xs text-muted-500'>{t('stats.buy')}</div>
+          <div className='text-2xl font-bold text-rising-800'>{counts.long}</div>
+          <div className='text-xs text-muted-500'>{t('stats.long')}</div>
         </div>
         <div className='rounded-xl border border-dark-600 bg-alpine-50 p-4 text-center'>
-          <div className='text-2xl font-bold text-falling-400'>{sellSignals}</div>
-          <div className='text-xs text-muted-500'>{t('stats.sell')}</div>
+          <div className='text-2xl font-bold text-falling-800'>{counts.short}</div>
+          <div className='text-xs text-muted-500'>{t('stats.short')}</div>
         </div>
         <div className='rounded-xl border border-dark-600 bg-alpine-50 p-4 text-center'>
-          <div className='text-2xl font-bold text-alpine-900'>
-            {(avgStrength * 100).toFixed(0)}%
-          </div>
-          <div className='text-xs text-muted-500'>{t('stats.avgStrength')}</div>
+          <div className='text-2xl font-bold text-alpine-900'>{counts.flat}</div>
+          <div className='text-xs text-muted-500'>{t('stats.flat')}</div>
         </div>
       </div>
-      {}
       {filteredSignals.length === 0 ? (
         <EmptyState
           icon={<span className='text-4xl'>📡</span>}

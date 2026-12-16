@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "Samtals",
-    "buy": "Kaup",
-    "sell": "Sala",
-    "avgStrength": "Meðalstyrkur"
+    "long": "Löng",
+    "short": "Stutt",
+    "flat": "Engin staða"
   },
   "card": {
-    "strength": "Styrkur",
+    "target": "Markstaða",
     "price": "Verð",
     "exchange": "Kauphöll",
     "reason": "Ástæða:",
     "noPrice": "Ekki tiltækt"
-  },
-  "strength": {
-    "strong": "Sterkt",
-    "medium": "Miðlungs",
-    "weak": "Veikt",
-    "veryWeak": "Mjög veikt"
   },
   "time": {
     "justNow": "Rétt í þessu",

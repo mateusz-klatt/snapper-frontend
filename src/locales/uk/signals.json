@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "Усього",
-    "buy": "Купівля",
-    "sell": "Продаж",
-    "avgStrength": "Сер. сила"
+    "long": "Довга",
+    "short": "Коротка",
+    "flat": "Без позиції"
   },
   "card": {
-    "strength": "Сила",
+    "target": "Цільова позиція",
     "price": "Ціна",
     "exchange": "Біржа",
     "reason": "Причина:",
     "noPrice": "Н/Д"
-  },
-  "strength": {
-    "strong": "Сильний",
-    "medium": "Середній",
-    "weak": "Слабкий",
-    "veryWeak": "Дуже слабкий"
   },
   "time": {
     "justNow": "Щойно",

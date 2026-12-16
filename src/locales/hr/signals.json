@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "Ukupno",
-    "buy": "Kupnja",
-    "sell": "Prodaja",
-    "avgStrength": "Prosječna snaga"
+    "long": "Duga",
+    "short": "Kratka",
+    "flat": "Bez pozicije"
   },
   "card": {
-    "strength": "Snaga",
+    "target": "Ciljna pozicija",
     "price": "Cijena",
     "exchange": "Burza",
     "reason": "Razlog:",
     "noPrice": "N/D"
-  },
-  "strength": {
-    "strong": "Snažno",
-    "medium": "Srednje",
-    "weak": "Slabo",
-    "veryWeak": "Vrlo slabo"
   },
   "time": {
     "justNow": "Upravo sada",

@@ -7,6 +7,8 @@ import { useOrdersGrouped, useExecutions } from '../../hooks/queries/orders'
 import { usePositionsSummary } from '../../hooks/queries/positions'
 import { useProcessSummary } from '../../hooks/queries/processes'
 import { useLatestSignals } from '../../hooks/queries/signals'
+import { TargetBadge } from '../signals/TargetBadge'
+import { targetQuantity } from '../signals/target'
 import { ProcessResourceTable } from './ProcessResourceTable'
 import { useProcessMetricsStore } from '../../stores/processMetrics'
 import { formatDate, formatTime } from '../../lib/dateFormat'
@@ -22,8 +24,6 @@ const runningBadgeStatus = (count: number): 'connected' | 'disconnected' =>
 
 const countChangeType = (count: number): 'positive' | 'neutral' =>
   count > 0 ? 'positive' : 'neutral'
-
-const sideStatus = (side: string): 'rising' | 'falling' => (side === 'buy' ? 'rising' : 'falling')
 
 const ProcessStatusRow: React.FC<
   Readonly<{ label: string; running: number; total?: number; activeLabel: string }>
@@ -99,7 +99,6 @@ const signalKey = (signal: Signal, index: number): string | number =>
 
 const SignalRow: React.FC<Readonly<{ signal: Signal; index: number }>> = ({ signal, index }) => {
   const { t, i18n } = useTranslation('overview')
-  const normalizedSide = signal.side.toLowerCase()
 
   return (
     <div
@@ -107,9 +106,7 @@ const SignalRow: React.FC<Readonly<{ signal: Signal; index: number }>> = ({ sign
       className='flex items-center justify-between gap-3 p-2 bg-dark-700 rounded-sm'
     >
       <div className='flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1'>
-        <StatusBadge status={sideStatus(normalizedSide)}>
-          {normalizedSide.toUpperCase()}
-        </StatusBadge>
+        {Number.isFinite(signal.strength) && <TargetBadge signal={signal} />}
         <span className='text-sm font-medium'>{signal.instrument}</span>
         {signal.strategyName && (
           <span className='max-w-40 truncate rounded-md bg-info-50 px-2 py-1 text-xs text-info-600'>
@@ -121,7 +118,10 @@ const SignalRow: React.FC<Readonly<{ signal: Signal; index: number }>> = ({ sign
             {formatQuoted(signal.price, quoteCurrency(signal.instrument))}
           </span>
         )}
-        <span className='text-xs text-muted-500'>{(signal.strength * 100).toFixed(0)}%</span>
+        {Number.isFinite(signal.strength) && (
+          <span className='font-mono text-xs text-muted-700'>{targetQuantity(signal)}</span>
+        )}
+        {signal.exchange && <span className='text-xs text-muted-500'>{signal.exchange}</span>}
       </div>
       <div className='shrink-0 text-xs text-muted-500'>
         {signal.firedAt ? formatTime(signal.firedAt, i18n.language) : t('signals.noTime')}

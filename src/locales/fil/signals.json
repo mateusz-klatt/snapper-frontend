@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "Kabuuan",
-    "buy": "Bumili",
-    "sell": "Magbenta",
-    "avgStrength": "Average na lakas"
+    "long": "Long",
+    "short": "Short",
+    "flat": "Walang posisyon"
   },
   "card": {
-    "strength": "Lakas",
+    "target": "Target na posisyon",
     "price": "Presyo",
     "exchange": "Palitan",
     "reason": "Dahilan:",
     "noPrice": "Hindi available"
-  },
-  "strength": {
-    "strong": "Malakas",
-    "medium": "Katamtaman",
-    "weak": "Mahina",
-    "veryWeak": "Napakahina"
   },
   "time": {
     "justNow": "Ngayon lang",

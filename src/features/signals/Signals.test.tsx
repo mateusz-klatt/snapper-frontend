@@ -140,9 +140,9 @@ describe('Signals', () => {
     renderSignals(queryClient)
     await screen.findByText('Total')
     expect(screen.getByText('Total')).toBeInTheDocument()
-    expect(screen.getByText('Buy')).toBeInTheDocument()
-    expect(screen.getByText('Sell')).toBeInTheDocument()
-    expect(screen.getByText('Avg Strength')).toBeInTheDocument()
+    expect(screen.getAllByText('Long')[0]).toBeInTheDocument()
+    expect(screen.getAllByText('Short')[0]).toBeInTheDocument()
+    expect(screen.getByText('Flat')).toBeInTheDocument()
   })
   it('renders strategy filter dropdown', async () => {
     const queryClient = createTestQueryClient()
@@ -176,8 +176,8 @@ describe('Signals', () => {
 
     renderSignals(queryClient)
     await screen.findByText('BTC-USD')
-    expect(screen.getAllByText('BUY').length).toBeGreaterThan(0)
-    expect(screen.getAllByText('SELL').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Long')).toHaveLength(2)
+    expect(screen.getAllByText('Short')).toHaveLength(3)
     expect(screen.getAllByText('macd').length).toBeGreaterThan(0)
     expect(screen.getAllByText('rsi').length).toBeGreaterThan(0)
     expect(screen.getByText('Strong momentum breakout')).toBeInTheDocument()
@@ -192,7 +192,7 @@ describe('Signals', () => {
 
     expect(totalSignals).toBeInTheDocument()
     expect(screen.getAllByText('1').length).toBeGreaterThanOrEqual(1)
-    expect(screen.getByText('67%')).toBeInTheDocument()
+    expect(screen.getByText('Flat').parentElement).toHaveTextContent('0Flat')
   })
   it('displays balanced stats when signal distribution is even', async () => {
     const queryClient = createTestQueryClient()
@@ -201,7 +201,7 @@ describe('Signals', () => {
     await screen.findByText('BTC-USD')
     expect(screen.getAllByText('1').length).toBeGreaterThanOrEqual(1)
   })
-  it('displays all buy stats when buy signals dominate', async () => {
+  it('counts long targets without counting short or flat targets', async () => {
     vi.mocked(getSignals).mockResolvedValueOnce({
       payload: [
         {
@@ -236,9 +236,9 @@ describe('Signals', () => {
     renderSignals(queryClient)
     await screen.findByText('BTC-USD')
     expect(screen.getAllByText('2').length).toBeGreaterThanOrEqual(1)
-    expect(screen.getAllByText('BUY')).toHaveLength(2)
+    expect(screen.getAllByText('Long')).toHaveLength(3)
   })
-  it('displays all sell stats when sell signals dominate', async () => {
+  it('counts short targets without counting long or flat targets', async () => {
     vi.mocked(getSignals).mockResolvedValueOnce({
       payload: [
         {
@@ -273,63 +273,60 @@ describe('Signals', () => {
     renderSignals(queryClient)
     await screen.findByText('BTC-USD')
     expect(screen.getAllByText('2').length).toBeGreaterThanOrEqual(1)
-    expect(screen.getAllByText('SELL')).toHaveLength(2)
+    expect(screen.getAllByText('Short')).toHaveLength(3)
   })
-  it('displays strength label based on strength value', async () => {
-    const queryClient = createTestQueryClient()
+  it('shows target amounts in base units and prices in quote units', async () => {
+    renderSignals(createTestQueryClient())
+    expect(await screen.findByText('0.85 BTC')).toBeInTheDocument()
+    expect(screen.getByText('0.65 ETH')).toBeInTheDocument()
+    expect(screen.getByText('42000.00 USD')).toBeInTheDocument()
+    expect(screen.queryByText(/%/)).not.toBeInTheDocument()
+  })
+  it.each(['buy', 'sell'])(
+    'counts a zero %s target as flat and preserves a fractional target',
+    async side => {
+      const timestamp = new Date().toISOString()
+      const signal = {
+        instrument: 'BTC-EUR',
+        exchange: 'paper',
+        timestamp,
+        fired_at: timestamp,
+        price: 83851.12,
+        strategy_name: 'moving-average',
+      }
 
-    renderSignals(queryClient)
-    await screen.findByText('BTC-USD')
-    expect(screen.getByText('Strong (85%)')).toBeInTheDocument()
-    expect(screen.getByText('Medium (65%)')).toBeInTheDocument()
-  })
-  it('displays weak strength label', async () => {
+      vi.mocked(getSignals).mockResolvedValueOnce({
+        payload: [
+          { ...signal, side, strength: 0, reason: 'Target zero' },
+          { ...signal, side: 'buy', strength: 0.0004, reason: 'Target one lot' },
+        ],
+      } as never)
+      renderSignals(createTestQueryClient())
+      expect(await screen.findByText('0 BTC')).toBeInTheDocument()
+      expect(screen.getByText('0.0004 BTC')).toBeInTheDocument()
+      expect(screen.getAllByText('83851.12 EUR')).toHaveLength(2)
+      expect(screen.getAllByText('Flat')).toHaveLength(2)
+      expect(screen.getAllByText('Long')).toHaveLength(2)
+      expect(screen.getByText('Short').parentElement).toHaveTextContent('0Short')
+      expect(screen.queryByText(/BUY|SELL|%|\$/)).not.toBeInTheDocument()
+    }
+  )
+  it('preserves fractional values without guessing the units of an unparsed instrument', async () => {
     vi.mocked(getSignals).mockResolvedValueOnce({
       payload: [
         {
-          type: 'signal',
-          instrument: 'SOL-USD',
+          instrument: 'BTCUSD',
           exchange: 'kraken',
           timestamp: new Date().toISOString(),
-          fired_at: new Date().toISOString(),
-          side: 'buy',
-          strength: 0.45,
-          reason: 'Weak signal',
-          strategy_name: 'macd',
-          price: 100,
-        },
-      ],
-      count: 1,
-    } as never)
-    const queryClient = createTestQueryClient()
-
-    renderSignals(queryClient)
-    await screen.findByText('SOL-USD')
-    expect(screen.getByText('Weak (45%)')).toBeInTheDocument()
-  })
-  it('displays very weak strength label', async () => {
-    vi.mocked(getSignals).mockResolvedValueOnce({
-      payload: [
-        {
-          type: 'signal',
-          instrument: 'XRP-USD',
-          exchange: 'kraken',
-          timestamp: new Date().toISOString(),
-          fired_at: new Date().toISOString(),
           side: 'sell',
-          strength: 0.25,
-          reason: 'Very weak signal',
-          strategy_name: 'rsi',
-          price: 0.5,
+          strength: 0.00000001,
+          price: 0.00000002,
         },
       ],
-      count: 1,
     } as never)
-    const queryClient = createTestQueryClient()
-
-    renderSignals(queryClient)
-    await screen.findByText('XRP-USD')
-    expect(screen.getByText('Very Weak (25%)')).toBeInTheDocument()
+    renderSignals(createTestQueryClient())
+    expect(await screen.findByText('0.00000001')).toBeInTheDocument()
+    expect(screen.getByText('0.00000002')).toBeInTheDocument()
   })
   it('displays time as Just now for recent signals', async () => {
     vi.mocked(getSignals).mockResolvedValueOnce({

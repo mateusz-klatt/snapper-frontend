@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "Jumla",
-    "buy": "Nunua",
-    "sell": "Uza",
-    "avgStrength": "Nguvu Wastani"
+    "long": "Long",
+    "short": "Short",
+    "flat": "Hakuna nafasi"
   },
   "card": {
-    "strength": "Nguvu",
+    "target": "Nafasi inayolengwa",
     "price": "Bei",
     "exchange": "Soko",
     "reason": "Sababu:",
     "noPrice": "Haipatikani"
-  },
-  "strength": {
-    "strong": "Imara",
-    "medium": "Wastani",
-    "weak": "Dhaifu",
-    "veryWeak": "Dhaifu Sana"
   },
   "time": {
     "justNow": "Sasa hivi",

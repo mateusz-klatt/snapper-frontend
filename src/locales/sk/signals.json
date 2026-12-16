@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "Spolu",
-    "buy": "Nákup",
-    "sell": "Predaj",
-    "avgStrength": "Priem. sila"
+    "long": "Dlhá",
+    "short": "Krátka",
+    "flat": "Bez pozície"
   },
   "card": {
-    "strength": "Sila",
+    "target": "Cieľová pozícia",
     "price": "Cena",
     "exchange": "Burza",
     "reason": "Dôvod:",
     "noPrice": "Nie je k dispozícii"
-  },
-  "strength": {
-    "strong": "Silný",
-    "medium": "Stredný",
-    "weak": "Slabý",
-    "veryWeak": "Veľmi slabý"
   },
   "time": {
     "justNow": "Práve teraz",

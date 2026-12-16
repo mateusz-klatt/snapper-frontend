@@ -356,7 +356,7 @@ describe('Overview', () => {
     renderWithMocks(<Overview />)
     expect(screen.getByText("Today's Executions")).toBeInTheDocument()
   })
-  it('displays sell signal with error status', async () => {
+  it('displays a nonzero sell target as short', async () => {
     const { useLatestSignals } = await import('../../hooks/queries/signals')
 
     vi.mocked(useLatestSignals).mockReturnValue({
@@ -366,12 +366,27 @@ describe('Overview', () => {
           publicId: 1,
           instrument: 'BTC/USD',
           side: 'sell',
+          strength: 0.0004,
           timestamp: new Date('2024-01-01T12:00:00Z'),
         },
       ],
     } as never)
     renderWithMocks(<Overview />)
-    expect(screen.getAllByText('SELL').length).toBeGreaterThan(0)
+    expect(screen.getByText('Short')).toBeInTheDocument()
+  })
+  it('distinguishes a flat paper signal from a buy execution', async () => {
+    const { useLatestSignals } = await import('../../hooks/queries/signals')
+
+    vi.mocked(useLatestSignals).mockReturnValue({
+      isLoading: false,
+      data: [{ instrument: 'BTC-EUR', exchange: 'paper', side: 'buy', strength: 0, price: 30001 }],
+    } as never)
+    renderWithMocks(<Overview />)
+    expect(screen.getByText('Flat')).toBeInTheDocument()
+    expect(screen.getByText('0 BTC')).toBeInTheDocument()
+    expect(screen.getByText('30001.00 EUR')).toBeInTheDocument()
+    expect(screen.getByText('Flat').parentElement).not.toHaveTextContent('BUY')
+    expect(screen.getByText('paper')).toBeInTheDocument()
   })
   it('displays execution with sell side', async () => {
     const { useExecutions } = await import('../../hooks/queries/orders')
@@ -463,7 +478,7 @@ describe('Overview', () => {
     renderWithMocks(<Overview />)
     expect(screen.getByText('SOL/USD')).toBeInTheDocument()
   })
-  it('displays strategy badge, price and strength on enriched signal rows', async () => {
+  it('displays strategy badge, price and target quantity on enriched signal rows', async () => {
     const { useLatestSignals } = await import('../../hooks/queries/signals')
 
     vi.mocked(useLatestSignals).mockReturnValue({
@@ -483,7 +498,7 @@ describe('Overview', () => {
     renderWithMocks(<Overview />)
     expect(screen.getByText('momentum-breakout')).toBeInTheDocument()
     expect(screen.getByText('64136.90 USD')).toBeInTheDocument()
-    expect(screen.getByText('62%')).toBeInTheDocument()
+    expect(screen.getByText('0.62 BTC')).toBeInTheDocument()
   })
 
   it('localizes signal and execution prices without replacing their quote currencies', async () => {
@@ -510,6 +525,7 @@ describe('Overview', () => {
 
     renderWithI18n(<Overview />, 'pl')
     expect(screen.getByText('4,3836 PLN')).toBeInTheDocument()
+    expect(screen.getByText('0,5 EUR')).toBeInTheDocument()
     expect(screen.getByText('1,5 @ 0,000012345 BTC')).toBeInTheDocument()
   })
   it('shows N/A when signal timestamp is undefined', async () => {

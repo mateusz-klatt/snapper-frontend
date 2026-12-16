@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "Всего",
-    "buy": "Покупка",
-    "sell": "Продажа",
-    "avgStrength": "Средняя сила"
+    "long": "Длинная",
+    "short": "Короткая",
+    "flat": "Без позиции"
   },
   "card": {
-    "strength": "Сила",
+    "target": "Целевая позиция",
     "price": "Цена",
     "exchange": "Биржа",
     "reason": "Причина:",
     "noPrice": "Н/Д"
-  },
-  "strength": {
-    "strong": "Сильный",
-    "medium": "Средний",
-    "weak": "Слабый",
-    "veryWeak": "Очень слабый"
   },
   "time": {
     "justNow": "Только что",
