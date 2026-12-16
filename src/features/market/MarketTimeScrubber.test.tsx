@@ -43,7 +43,7 @@ describe('MarketTimeScrubber', () => {
     expect(onChange).toHaveBeenCalledWith(null)
   })
 
-  it('sets a replay instant when the slider is dragged into the past', () => {
+  it('commits range input immediately when there is no active pointer drag', () => {
     const onChange = vi.fn()
 
     render(<MarketTimeScrubber value={null} onChange={onChange} />)
@@ -52,6 +52,90 @@ describe('MarketTimeScrubber', () => {
 
     fireEvent.change(slider, { target: { value: past } })
     expect(onChange).toHaveBeenCalledWith(Number(past))
+  })
+
+  it('previews intermediate positions and commits only the final position after releasing the pointer', () => {
+    const asOf = '2026-06-10T12:00:00Z'
+    const onChange = vi.fn()
+
+    useAppStore.setState({ asOf, isTimeTraveling: true })
+    render(<MarketTimeScrubber value={null} onChange={onChange} />)
+    const slider = screen.getByRole<HTMLInputElement>('slider')
+    const horizon = Number(slider.max)
+
+    fireEvent.pointerDown(slider, { pointerId: 1, isPrimary: true, button: 0 })
+    expect(slider.setPointerCapture).toHaveBeenCalledWith(1)
+
+    for (let step = 1; step <= 8; step += 1) {
+      const instant = String(horizon - step * 60_000)
+
+      fireEvent.change(slider, { target: { value: instant } })
+      expect(slider).toHaveValue(instant)
+    }
+
+    expect(onChange).not.toHaveBeenCalled()
+    fireEvent.pointerUp(slider, { pointerId: 2 })
+    expect(onChange).not.toHaveBeenCalled()
+    fireEvent.pointerUp(slider, { pointerId: 1 })
+    fireEvent.lostPointerCapture(slider, { pointerId: 1 })
+
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(horizon - 8 * 60_000)
+  })
+
+  it.each([
+    { interrupt: 'pointer cancel', fire: fireEvent.pointerCancel },
+    { interrupt: 'lost pointer capture', fire: fireEvent.lostPointerCapture },
+  ])('discards the preview after $interrupt', ({ fire }) => {
+    const onChange = vi.fn()
+
+    render(<MarketTimeScrubber value={null} onChange={onChange} />)
+    const slider = screen.getByRole<HTMLInputElement>('slider')
+    const previousValue = slider.value
+
+    fireEvent.pointerDown(slider, { pointerId: 1, isPrimary: true, button: 0 })
+    fireEvent.change(slider, { target: { value: String(Number(slider.max) - 300_000) } })
+    fire(slider, { pointerId: 1 })
+    fireEvent.pointerUp(slider, { pointerId: 1 })
+
+    expect(onChange).not.toHaveBeenCalled()
+    expect(slider).toHaveValue(previousValue)
+  })
+
+  it('ignores a pointer click that never changed the slider', () => {
+    const onChange = vi.fn()
+
+    render(<MarketTimeScrubber value={null} onChange={onChange} />)
+    const slider = screen.getByRole('slider')
+
+    fireEvent.pointerDown(slider, { pointerId: 1, isPrimary: true, button: 0 })
+    fireEvent.pointerUp(slider, { pointerId: 1 })
+
+    expect(onChange).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    { isPrimary: true, button: 2 },
+    { isPrimary: false, button: 0 },
+  ])('does not capture an unsupported pointer button or a secondary pointer', event => {
+    render(<MarketTimeScrubber value={null} onChange={vi.fn()} />)
+    const slider = screen.getByRole('slider')
+
+    fireEvent.pointerDown(slider, { pointerId: 1, ...event })
+
+    expect(slider.setPointerCapture).not.toHaveBeenCalled()
+  })
+
+  it('does not commit a drag if the control is disabled before release', () => {
+    const onChange = vi.fn()
+    const { rerender } = render(<MarketTimeScrubber value={null} onChange={onChange} />)
+    const slider = screen.getByRole<HTMLInputElement>('slider')
+
+    fireEvent.pointerDown(slider, { pointerId: 1, isPrimary: true, button: 0 })
+    fireEvent.change(slider, { target: { value: String(Number(slider.max) - 300_000) } })
+    rerender(<MarketTimeScrubber value={null} onChange={onChange} disabled />)
+    fireEvent.pointerUp(slider, { pointerId: 1 })
+
+    expect(onChange).not.toHaveBeenCalled()
   })
 
   it('snaps back to live when the slider reaches the right edge', () => {
