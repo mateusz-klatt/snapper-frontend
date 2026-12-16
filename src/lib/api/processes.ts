@@ -105,9 +105,14 @@ export async function patchProcessDesiredState(
 
 export async function updateProcessConfig(
   name: string,
-  body: ProcessConfigScopeBody
+  body: ProcessConfigScopeBody,
+  options?: { skipRetry: true }
 ): Promise<ProcessConfigScopeResponse> {
-  const data = await apiClient.patchJSON(`/api/processes/${encodeURIComponent(name)}/config`, body)
+  const data = await apiClient.patchJSON(
+    `/api/processes/${encodeURIComponent(name)}/config`,
+    body,
+    options
+  )
 
   return validateResponse(data, ProcessConfigScopeResponseSchema, '/processes/:name/config')
 }

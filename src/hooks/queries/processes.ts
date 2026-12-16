@@ -89,14 +89,18 @@ export const usePatchProcessDesiredState = () => {
   })
 }
 
-export const useUpdateProcessConfig = () => {
+export const useUpdateProcessConfig = (options?: { retry: false }) => {
   const queryClient = useQueryClient()
+  const retry = options?.retry ?? 2
 
   return useMutation({
     mutationFn: ({ name, body }: { name: string; body: ProcessConfigScopeBody }) =>
-      updateProcessConfig(name, body),
-    retry: 2,
+      retry === false
+        ? updateProcessConfig(name, body, { skipRetry: true })
+        : updateProcessConfig(name, body),
+    retry,
     retryDelay: attemptIndex => Math.min(1000 * 2 ** attemptIndex, 30000),
+    ...(retry === false && { networkMode: 'always' as const }),
     onSuccess: (_data, variables) => {
       invalidateProcessConfiguration(queryClient)
       void queryClient.invalidateQueries({
@@ -159,11 +163,15 @@ export const useProcessRuns = (options?: {
   })
 }
 
-export const useProcessSchema = (name: string, options?: { enabled?: boolean }) => {
+export const useProcessSchema = (
+  name: string,
+  options?: { enabled?: boolean; refetchOnMount?: 'always' }
+) => {
   return useQuery<ProcessSchemaResponse>({
     queryKey: queryKeys.processSchema(name),
     queryFn: () => getProcessSchema(name),
     enabled: options?.enabled ?? true,
+    refetchOnMount: options?.refetchOnMount ?? true,
     staleTime: 5 * 60 * 1000,
   })
 }
