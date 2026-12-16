@@ -119,7 +119,7 @@ const StrategyScopeEditor: React.FC<Readonly<StrategyScopeEditorProps>> = ({
   const [walletEdit, setWalletEdit] = useState<string>()
   const [referenceEdits, setReferenceEdits] = useState<Record<string, string>>({})
   const [saved, setSaved] = useState(false)
-  const update = useUpdateProcessConfig()
+  const update = useUpdateProcessConfig({ retry: false })
 
   const operatorId =
     operatorEdit ??

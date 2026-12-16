@@ -1,7 +1,7 @@
 import { createElement, type ReactNode } from 'react'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { renderHook, waitFor, act } from '@testing-library/react'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { onlineManager, QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import {
   useAvailableProcesses,
   useConfiguredProcesses,
@@ -357,6 +357,15 @@ describe('processes queries', () => {
     })
   })
   describe('useUpdateProcessConfig', () => {
+    const scopeUpdate = {
+      name: 'p7_heartbeat',
+      body: {
+        operator_public_id: 'label:default',
+        wallet_public_id: 'label:paper',
+        reference_identity_params: { ai_review_user_public_id: 'label:bob' },
+      },
+    }
+
     it('updates process config scope and invalidates queries', async () => {
       const { result } = renderHook(() => useUpdateProcessConfig(), {
         wrapper: createWrapper(),
@@ -394,7 +403,7 @@ describe('processes queries', () => {
       })
       const mutation = queryClient.getMutationCache().getAll()[0]
 
-      expect(mutation).toBeDefined()
+      expect(mutation?.options.retry).toBe(2)
       const retryDelay = mutation?.options.retryDelay
 
       expect(retryDelay).toEqual(expect.any(Function))
@@ -402,6 +411,73 @@ describe('processes queries', () => {
       if (typeof retryDelay === 'function') {
         expect(retryDelay(0, new Error('test'))).toBe(1000)
         expect(retryDelay(5, new Error('test'))).toBe(30000)
+      }
+    })
+
+    it('sends one guarded update through a delayed failure and permits a manual retry', async (): Promise<void> => {
+      const { result } = renderHook(() => useUpdateProcessConfig({ retry: false }), {
+        wrapper: createWrapper(),
+      })
+      const failure = new Error('Temporary network failure')
+
+      vi.useFakeTimers()
+
+      try {
+        const delayed = new Promise<never>((_resolve, reject) => {
+          setTimeout(() => reject(failure), 1000)
+        })
+        const patch = vi.mocked(updateProcessConfig).mockReturnValueOnce(delayed)
+
+        await act(async () => {
+          const attempt = result.current.mutateAsync(scopeUpdate).catch((error: unknown) => error)
+
+          await vi.advanceTimersByTimeAsync(500)
+          expect(patch).toHaveBeenCalledExactlyOnceWith(scopeUpdate.name, scopeUpdate.body, {
+            skipRetry: true,
+          })
+          await vi.advanceTimersByTimeAsync(4500)
+          expect(await attempt).toBe(failure)
+        })
+        expect(patch).toHaveBeenCalledTimes(1)
+
+        await act(async () => {
+          await result.current.mutateAsync(scopeUpdate)
+        })
+        expect(patch).toHaveBeenCalledTimes(2)
+        expect(patch).toHaveBeenLastCalledWith(scopeUpdate.name, scopeUpdate.body, {
+          skipRetry: true,
+        })
+      } finally {
+        vi.useRealTimers()
+      }
+    })
+
+    it('does not queue a guarded update for replay after reconnect', async (): Promise<void> => {
+      const wasOnline = onlineManager.isOnline()
+      const failure = new Error('Offline')
+      const patch = vi.mocked(updateProcessConfig).mockRejectedValueOnce(failure)
+      const { queryClient, wrapper } = createWrapperWithClient()
+
+      onlineManager.setOnline(false)
+
+      try {
+        const { result } = renderHook(() => useUpdateProcessConfig({ retry: false }), { wrapper })
+
+        act(() => result.current.mutate(scopeUpdate))
+
+        await waitFor(() => expect(result.current.error).toBe(failure))
+        expect(result.current.isPaused).toBe(false)
+        expect(patch).toHaveBeenCalledExactlyOnceWith(scopeUpdate.name, scopeUpdate.body, {
+          skipRetry: true,
+        })
+
+        await act(async () => {
+          onlineManager.setOnline(true)
+          await queryClient.resumePausedMutations()
+        })
+        expect(patch).toHaveBeenCalledTimes(1)
+      } finally {
+        onlineManager.setOnline(wasOnline)
       }
     })
   })
