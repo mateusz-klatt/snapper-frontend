@@ -893,6 +893,94 @@ describe('NewOrderModal', () => {
   })
 
   it.each([
+    {
+      scenario: 'the original terms are restored',
+      quantity: '0.5000',
+      editAndRevert: false,
+      newKey: false,
+    },
+    {
+      scenario: 'different terms are entered',
+      quantity: '0.7500',
+      editAndRevert: false,
+      newKey: true,
+    },
+    {
+      scenario: 'the restored terms are deliberately changed and then reverted',
+      quantity: '0.5000',
+      editAndRevert: true,
+      newKey: true,
+    },
+  ])(
+    'uses the correct submission key after an empty catalog when $scenario',
+    async ({ quantity, editAndRevert, newKey }): Promise<void> => {
+      const catalog = mockHookState.instruments
+      const onClose = vi.fn()
+
+      mockMutateAsync.mockRejectedValueOnce(new Error('Response lost')).mockResolvedValueOnce({})
+
+      try {
+        const { rerender } = render(<NewOrderModal open={true} onClose={onClose} />, {
+          wrapper: createWrapper(),
+        })
+
+        fillLimitOrder()
+        await confirmOrder()
+        await screen.findByText('Response lost')
+        mockHookState.instruments = { payload: [] }
+        rerender(<NewOrderModal open={true} onClose={onClose} />)
+
+        expect(screen.getByLabelText('Instrument')).toHaveValue('')
+        expect(screen.getByRole('button', { name: 'Review Order' })).toBeDisabled()
+        expect(mockMutateAsync).toHaveBeenCalledTimes(1)
+
+        mockHookState.instruments = catalog
+        rerender(<NewOrderModal open={true} onClose={onClose} />)
+
+        expect(screen.getByLabelText('Instrument')).toHaveValue('')
+        expect(screen.getByLabelText('Quantity')).toHaveValue(null)
+        expect(screen.getByLabelText('Price')).toHaveValue(null)
+        expect(screen.getByRole('button', { name: 'Review Order' })).toBeDisabled()
+        await userEvent.selectOptions(screen.getByLabelText('Instrument'), 'BTC-USD')
+
+        const quantityInput = screen.getByLabelText('Quantity')
+
+        fireEvent.change(quantityInput, { target: { value: quantity } })
+        fireEvent.change(screen.getByLabelText('Price'), { target: { value: '50000.0' } })
+
+        if (editAndRevert) {
+          fireEvent.change(quantityInput, { target: { value: '0.7500' } })
+          fireEvent.change(quantityInput, { target: { value: quantity } })
+        }
+
+        await confirmOrder()
+
+        expect(mockMutateAsync).toHaveBeenCalledTimes(2)
+        const initial = mockMutateAsync.mock.calls[0]?.[0] as Record<string, unknown>
+        const retry = mockMutateAsync.mock.calls[1]?.[0] as Record<string, unknown>
+
+        expect(initial).toEqual(
+          expect.objectContaining({
+            instrument: 'BTC-USD',
+            quantity: 0.5,
+            price: 50000,
+            idempotency_key: expect.any(String),
+          })
+        )
+        expect(retry).toEqual({
+          ...initial,
+          quantity: Number(quantity),
+          idempotency_key: expect.any(String),
+        })
+        if (newKey) expect(retry.idempotency_key).not.toBe(initial.idempotency_key)
+        else expect(retry.idempotency_key).toBe(initial.idempotency_key)
+      } finally {
+        mockHookState.instruments = catalog
+      }
+    }
+  )
+
+  it.each([
     ['Quantity', '1'],
     ['Price', '49000'],
     ['Side', 'sell'],

@@ -97,6 +97,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
   const confirming = review !== null
   const [isSubmitting, setIsSubmitting] = useState(false)
   const submissionAttempt = useRef<{ fingerprint: string; key: string } | null>(null)
+  const catalogResetFingerprint = useRef<string | null>(null)
   const submissionInFlight = useRef(false)
   const ticketGeneration = useRef(0)
   const defaultsApplied = useRef(false)
@@ -129,6 +130,12 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
     setReduceOnly(false)
   }, [])
 
+  const clearInvalidInstrument = useCallback(() => {
+    catalogResetFingerprint.current = submissionAttempt.current?.fingerprint ?? null
+    setInstrument(null)
+    clearInstrumentTerms()
+  }, [clearInstrumentTerms])
+
   useEffect(() => {
     const head = exchanges?.payload?.[0]
 
@@ -155,13 +162,12 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
 
       if (first !== undefined) setInstrument(first)
     } else if (instrument !== null && selectedInstrument === undefined) {
-      setInstrument(null)
-      clearInstrumentTerms()
+      clearInvalidInstrument()
     }
   }, [
     catalog,
     catalogFailed,
-    clearInstrumentTerms,
+    clearInvalidInstrument,
     instrument,
     instruments,
     isSubmitting,
@@ -251,11 +257,16 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
   }, [selectedWalletIsPaper, walletPublicId])
 
   useEffect(() => {
-    submissionAttempt.current = null
+    if (catalogResetFingerprint.current === null) {
+      submissionAttempt.current = null
+    } else if (catalogResetFingerprint.current === submissionFingerprint) {
+      catalogResetFingerprint.current = null
+    }
   }, [submissionFingerprint])
 
   useEffect(() => {
     ticketGeneration.current += 1
+    catalogResetFingerprint.current = null
     submissionAttempt.current = null
     submissionInFlight.current = false
     setIsSubmitting(false)
@@ -352,6 +363,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
     const idempotencyKey = attempt?.fingerprint === submissionFingerprint ? attempt.key : uuid7()
 
     submissionAttempt.current = { fingerprint: submissionFingerprint, key: idempotencyKey }
+    catalogResetFingerprint.current = null
     submissionInFlight.current = true
     setIsSubmitting(true)
     const generation = ticketGeneration.current
@@ -382,10 +394,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
   }
 
   const handleBack = () => {
-    if (review?.instrumentValid === false) {
-      setInstrument(null)
-      clearInstrumentTerms()
-    }
+    if (review?.instrumentValid === false) clearInvalidInstrument()
 
     setReview(null)
   }
@@ -407,6 +416,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
     setWalletPublicId('')
     setError('')
     setReview(null)
+    catalogResetFingerprint.current = null
     submissionAttempt.current = null
     onClose()
   }
