@@ -247,10 +247,10 @@ export function MarketChart({
           windows.set(cacheKey, { rows, storedAt: Date.now() })
 
           if (windows.size > PINNED_WINDOW_LIMIT) {
-            for (const oldestKey of windows.keys()) {
-              windows.delete(oldestKey)
-              break
-            }
+            const overflow = windows.size - PINNED_WINDOW_LIMIT
+            const oldestKeys = Array.from(windows.keys()).slice(0, overflow)
+
+            oldestKeys.forEach(key => windows.delete(key))
           }
         }
 
