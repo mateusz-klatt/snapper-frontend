@@ -68,6 +68,7 @@
     "us-tech": "Công nghệ Mỹ"
   },
   "cacheBanner": {
+    "derivedSnapshot": "Nến trong bản chụp {{timeframe}} {{sourceLabel}}",
     "message": "Đang làm nóng cache: đã có {{sampleCount}} / {{expected}} nến {{sourceLabel}}",
     "sources": {
       "cache": "",

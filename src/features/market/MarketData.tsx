@@ -433,6 +433,7 @@ export function MarketData() {
             sampleCount={sampleCount}
             expected={100}
             source={cacheSource}
+            timeframe={selectedTimeframe}
           />
         )}
         {selectedInstrument !== null && isTimeframeValue(selectedTimeframe) ? (

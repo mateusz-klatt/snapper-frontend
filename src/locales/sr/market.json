@@ -68,6 +68,7 @@
     "us-tech": "Tehnologija SAD"
   },
   "cacheBanner": {
+    "derivedSnapshot": "Sveće u preseku za {{timeframe}} {{sourceLabel}}",
     "message": "Cache se zagreva: dostupno {{sampleCount}} / {{expected}} sveća {{sourceLabel}}",
     "sources": {
       "cache": "",

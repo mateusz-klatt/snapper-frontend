@@ -68,6 +68,7 @@
     "us-tech": "فناوری آمریکا"
   },
   "cacheBanner": {
+    "derivedSnapshot": "کندل‌ها در نمای لحظه‌ای {{timeframe}} {{sourceLabel}}",
     "message": "گرم‌سازی کش: {{sampleCount}} / {{expected}} کندل در دسترس است {{sourceLabel}}",
     "sources": {
       "cache": "",

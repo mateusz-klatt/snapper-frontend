@@ -68,6 +68,7 @@
     "us-tech": "Teknolojia ya Marekani"
   },
   "cacheBanner": {
+    "derivedSnapshot": "Candles katika muhtasari wa {{timeframe}} {{sourceLabel}}",
     "message": "Cache inaandaliwa: candles {{sampleCount}} / {{expected}} zinapatikana {{sourceLabel}}",
     "sources": {
       "cache": "",

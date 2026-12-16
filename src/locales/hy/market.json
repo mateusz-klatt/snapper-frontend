@@ -68,6 +68,7 @@
     "us-tech": "ԱՄՆ տեխնոլոգիաներ"
   },
   "cacheBanner": {
+    "derivedSnapshot": "Մոմերը {{timeframe}} միջակայքի ակնթարթային պատկերում {{sourceLabel}}",
     "message": "Քեշը տաքացվում է՝ հասանելի է {{sampleCount}} / {{expected}} մոմ {{sourceLabel}}",
     "sources": {
       "cache": "",

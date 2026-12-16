@@ -1,38 +1,43 @@
 import { useTranslation } from 'react-i18next'
 
 interface Props {
-  /** True when the cache has served the full requested limit (no banner shown). */
   isWarm: boolean
-  /** Number of candles the cache returned. */
   sampleCount: number
-  /** Number of candles the user requested. */
   expected: number
-  /** Path the response took — surfaced in a small caption when not "cache". */
   source: 'cache' | 'derived' | 'db'
+  timeframe: string
 }
 
-/**
- * Renders a thin "warming up" banner when the cache has fewer candles
- * than the chart requested. Hidden when ``isWarm === true`` so the
- * chart canvas does not see a layout shift once the cache catches up.
- */
-export function CacheWarmingBanner({ isWarm, sampleCount, expected, source }: Readonly<Props>) {
+export function CacheWarmingBanner({
+  isWarm,
+  sampleCount,
+  expected,
+  source,
+  timeframe,
+}: Readonly<Props>) {
   const { t } = useTranslation('market')
+  const isDerived = source === 'derived'
 
-  if (isWarm) {
+  if (isWarm && !isDerived) {
     return null
   }
 
   const sourceLabel = t(`cacheBanner.sources.${source}`)
+  const message = isDerived
+    ? t('cacheBanner.derivedSnapshot', { timeframe, sourceLabel })
+    : t('cacheBanner.message', { sampleCount, expected, sourceLabel })
+  const colors = isDerived
+    ? 'text-muted-500 bg-alpine-50 border-dark-600'
+    : 'text-amber-700 bg-amber-50 border-amber-200'
 
   return (
     <div
       role='status'
       aria-live='polite'
-      className='flex items-center justify-between px-3 py-1 text-xs text-amber-700 bg-amber-50 border-b border-amber-200'
+      className={`flex items-center justify-between gap-2 px-3 py-1 text-xs border-b ${colors}`}
     >
-      <span>{t('cacheBanner.message', { sampleCount, expected, sourceLabel })}</span>
-      <span className='font-mono text-[10px] opacity-70'>{source}</span>
+      <span>{message}</span>{' '}
+      <span className='font-mono text-[10px] opacity-70'>{isDerived ? sampleCount : source}</span>
     </div>
   )
 }

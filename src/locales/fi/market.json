@@ -68,6 +68,7 @@
     "us-tech": "Yhdysvaltain teknologia"
   },
   "cacheBanner": {
+    "derivedSnapshot": "Kynttilät aikavälin {{timeframe}} tilannekuvassa {{sourceLabel}}",
     "message": "Cache lämpenee: kynttilät {{sampleCount}} / {{expected}} saatavilla {{sourceLabel}}",
     "sources": {
       "cache": "",
