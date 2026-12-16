@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "전체",
-    "buy": "매수",
-    "sell": "매도",
-    "avgStrength": "평균 강도"
+    "long": "롱",
+    "short": "숏",
+    "flat": "포지션 없음"
   },
   "card": {
-    "strength": "강도",
+    "target": "목표 포지션",
     "price": "가격",
     "exchange": "거래소",
     "reason": "사유:",
     "noPrice": "데이터 없음"
-  },
-  "strength": {
-    "strong": "강함",
-    "medium": "보통",
-    "weak": "약함",
-    "veryWeak": "매우 약함"
   },
   "time": {
     "justNow": "방금 전",

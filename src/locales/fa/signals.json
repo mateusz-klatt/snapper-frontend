@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "کل",
-    "buy": "خرید",
-    "sell": "فروش",
-    "avgStrength": "میانگین قدرت"
+    "long": "لانگ",
+    "short": "شورت",
+    "flat": "بدون موقعیت"
   },
   "card": {
-    "strength": "قدرت",
+    "target": "موقعیت هدف",
     "price": "قیمت",
     "exchange": "صرافی",
     "reason": "دلیل:",
     "noPrice": "ناموجود"
-  },
-  "strength": {
-    "strong": "قوی",
-    "medium": "متوسط",
-    "weak": "ضعیف",
-    "veryWeak": "بسیار ضعیف"
   },
   "time": {
     "justNow": "همین حالا",

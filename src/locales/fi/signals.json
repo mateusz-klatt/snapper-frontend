@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "Yhteensä",
-    "buy": "Osto",
-    "sell": "Myynti",
-    "avgStrength": "Keskim. vahvuus"
+    "long": "Pitkä",
+    "short": "Lyhyt",
+    "flat": "Ei positiota"
   },
   "card": {
-    "strength": "Vahvuus",
+    "target": "Tavoitepositio",
     "price": "Hinta",
     "exchange": "Pörssi",
     "reason": "Syy:",
     "noPrice": "Ei saatavilla"
-  },
-  "strength": {
-    "strong": "Vahva",
-    "medium": "Keskitaso",
-    "weak": "Heikko",
-    "veryWeak": "Erittäin heikko"
   },
   "time": {
     "justNow": "Juuri nyt",

@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "ทั้งหมด",
-    "buy": "ซื้อ",
-    "sell": "ขาย",
-    "avgStrength": "ความแรงเฉลี่ย"
+    "long": "Long",
+    "short": "Short",
+    "flat": "ไม่มีสถานะ"
   },
   "card": {
-    "strength": "ความแรง",
+    "target": "สถานะเป้าหมาย",
     "price": "ราคา",
     "exchange": "ตลาดซื้อขาย",
     "reason": "เหตุผล:",
     "noPrice": "ไม่มีข้อมูล"
-  },
-  "strength": {
-    "strong": "แรง",
-    "medium": "ปานกลาง",
-    "weak": "อ่อน",
-    "veryWeak": "อ่อนมาก"
   },
   "time": {
     "justNow": "เมื่อครู่นี้",

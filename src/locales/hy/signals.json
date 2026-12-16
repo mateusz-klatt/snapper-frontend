@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "Ընդամենը",
-    "buy": "Գնում",
-    "sell": "Վաճառք",
-    "avgStrength": "Միջ. ուժ"
+    "long": "Երկար",
+    "short": "Կարճ",
+    "flat": "Առանց դիրքի"
   },
   "card": {
-    "strength": "Ուժ",
+    "target": "Նպատակային դիրք",
     "price": "Գին",
     "exchange": "Բորսա",
     "reason": "Պատճառ՝",
     "noPrice": "Հասանելի չէ"
-  },
-  "strength": {
-    "strong": "Ուժեղ",
-    "medium": "Միջին",
-    "weak": "Թույլ",
-    "veryWeak": "Շատ թույլ"
   },
   "time": {
     "justNow": "Հենց հիմա",

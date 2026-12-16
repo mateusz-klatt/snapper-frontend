@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "Totaal",
-    "buy": "Kopen",
-    "sell": "Verkopen",
-    "avgStrength": "Gem. sterkte"
+    "long": "Long",
+    "short": "Short",
+    "flat": "Geen positie"
   },
   "card": {
-    "strength": "Sterkte",
+    "target": "Doelpositie",
     "price": "Prijs",
     "exchange": "Beurs",
     "reason": "Reden:",
     "noPrice": "N.v.t."
-  },
-  "strength": {
-    "strong": "Sterk",
-    "medium": "Gemiddeld",
-    "weak": "Zwak",
-    "veryWeak": "Zeer zwak"
   },
   "time": {
     "justNow": "Zojuist",

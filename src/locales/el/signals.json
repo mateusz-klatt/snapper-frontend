@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "Σύνολο",
-    "buy": "Αγορά",
-    "sell": "Πώληση",
-    "avgStrength": "Μέση ισχύς"
+    "long": "Long",
+    "short": "Short",
+    "flat": "Χωρίς θέση"
   },
   "card": {
-    "strength": "Ισχύς",
+    "target": "Θέση-στόχος",
     "price": "Τιμή",
     "exchange": "Ανταλλακτήριο",
     "reason": "Αιτία:",
     "noPrice": "Μη διαθέσιμο"
-  },
-  "strength": {
-    "strong": "Ισχυρό",
-    "medium": "Μεσαίο",
-    "weak": "Αδύναμο",
-    "veryWeak": "Πολύ αδύναμο"
   },
   "time": {
     "justNow": "Μόλις τώρα",

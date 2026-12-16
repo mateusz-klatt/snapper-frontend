@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "סה״כ",
-    "buy": "קנייה",
-    "sell": "מכירה",
-    "avgStrength": "חוזק ממוצע"
+    "long": "לונג",
+    "short": "שורט",
+    "flat": "ללא פוזיציה"
   },
   "card": {
-    "strength": "חוזק",
+    "target": "פוזיציית יעד",
     "price": "מחיר",
     "exchange": "בורסה",
     "reason": "סיבה:",
     "noPrice": "לא זמין"
-  },
-  "strength": {
-    "strong": "חזק",
-    "medium": "בינוני",
-    "weak": "חלש",
-    "veryWeak": "חלש מאוד"
   },
   "time": {
     "justNow": "כרגע",
