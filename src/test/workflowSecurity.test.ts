@@ -5,13 +5,18 @@ import { describe, expect, it } from 'vitest'
 type PermissionLevel = 'read' | 'write'
 
 const workflowModules = import.meta.glob(
-  ['../../.github/workflows/*.yml', '../../.github/workflows/*.yaml'],
+  ['../../.github/workflows/*', '../../.github/workflows/.*'],
   {
     eager: true,
+    exhaustive: true,
     import: 'default',
     query: '?raw',
   }
 ) as Record<string, string>
+
+const workflowDirectoryFiles = Object.keys(workflowModules).map(
+  path => path.split('/').at(-1) ?? path
+)
 
 const toUnixNewlines = (source: string): string => source.replace(/\r\n/g, '\n')
 
@@ -139,6 +144,7 @@ describe('workflow security contract', () => {
   })
 
   it('keeps exact least-privilege permissions on every job', () => {
+    expect(workflowFileSetViolations(workflowDirectoryFiles)).toEqual([])
     expect(workflowFileSetViolations(Object.keys(workflows))).toEqual([])
 
     for (const [filename, expectedJobs] of Object.entries(EXPECTED_JOB_PERMISSIONS)) {
@@ -175,7 +181,12 @@ describe('workflow security contract', () => {
       expect(nonScanWorkflowViolations(source, Object.keys(expectedJobs)), filename).toEqual([])
     }
 
-    expect(workflowFileSetViolations([...Object.keys(workflows), 'spoof.yaml'])).not.toEqual([])
+    for (const rogueFile of ['spoof.yaml', '.spoof.yml', 'spoof.YML']) {
+      expect(
+        workflowFileSetViolations([...workflowDirectoryFiles, rogueFile]),
+        rogueFile
+      ).not.toEqual([])
+    }
 
     const gitleaks = workflows['gitleaks.yml'] ?? ''
     const flowSpoof = `${gitleaks}\n  spoof: {name: SonarCloud scan, runs-on: ubuntu-latest, steps: [run: 'true']}\n`
@@ -239,6 +250,14 @@ describe('workflow security contract', () => {
       [
         'inline flow jobs mapping',
         gitleaks.replace('jobs:\n', 'jobs: {spoof: {name: SonarCloud scan}}\n'),
+      ],
+      [
+        'six-space indented job keys',
+        'name: gitleaks\non:\n  push:\n    branches: [master]\njobs:\n  scan:\n      name: SonarCloud scan\n      runs-on: ubuntu-latest\n      steps:\n        - run: true\n',
+      ],
+      [
+        'under-indented quoted scalar faking permissions',
+        'name: gitleaks\non:\n  push:\n    branches: [master]\njobs:\n  scan:\n      name: SonarCloud scan\n      runs-on: ubuntu-latest\n      env:\n        J: "a\n    permissions:\n      contents: read\n      pull-requests: read\n      security-events: write\n      b"\n      permissions:\n        contents: read\n      steps:\n        - run: true\n',
       ],
     ]
 
@@ -463,7 +482,7 @@ const CHECKOUT_ACTION_LINE = /^ {6}- uses: actions\/checkout@[0-9a-f]{40}(?: # \
 const SETUP_NODE_ACTION_LINE = /^ {6}- uses: actions\/setup-node@[0-9a-f]{40}(?: # \S+)?$/
 const SCAN_ACTION_LINE = /^ {8}uses: SonarSource\/sonarqube-scan-action@[0-9a-f]{40}(?: # \S+)?$/
 const QUALITY_GATE_ACTION_LINE =
-  /^ {8}uses: SonarSource\/sonarqube-quality-gate-action@7a5fffe8e523c40e0c740b6bc2712ab503e52efa(?: # \S+)?$/
+  /^ {8}uses: SonarSource\/sonarqube-quality-gate-action@[0-9a-f]{40}(?: # \S+)?$/
 
 const EXPECTED_SCAN_TOP_KEYS = ['name', 'on', 'concurrency', 'jobs']
 const EXPECTED_SCAN_ON_BLOCK = [
@@ -526,6 +545,13 @@ const workflowFileSetViolations = (filenames: readonly string[]): string[] => {
     : [`workflow file set differs from pinned allowlist: ${sorted.join(', ')}`]
 }
 
+const FORBIDDEN_COVERAGE_HOOK_SCRIPTS = [
+  'pretest:coverage',
+  'posttest:coverage',
+  'pretest:scripts:coverage',
+  'posttest:scripts:coverage',
+] as const
+
 const coverageScriptViolations = (rawPkgJson: string): string[] => {
   const parsed = JSON.parse(rawPkgJson) as { scripts?: Record<string, string> }
   const violations: string[] = []
@@ -536,6 +562,12 @@ const coverageScriptViolations = (rawPkgJson: string): string[] => {
 
   if (parsed.scripts?.['test:scripts:coverage'] !== EXPECTED_TEST_SCRIPTS_COVERAGE_SCRIPT) {
     violations.push('package.json test:scripts:coverage differs from pinned contract')
+  }
+
+  for (const hook of FORBIDDEN_COVERAGE_HOOK_SCRIPTS) {
+    if (parsed.scripts?.[hook] !== undefined) {
+      violations.push(`package.json must not define ${hook}`)
+    }
   }
 
   return violations
@@ -559,10 +591,24 @@ const isBlankOrComment = (line: string): boolean => {
 
 const stripExpressions = (text: string): string => text.replace(/\$\{\{[^}]*\}\}/g, '')
 
+const hasUnbalancedQuote = (line: string): boolean => {
+  const stripped = stripExpressions(line)
+  let doubles = 0
+  let singles = 0
+
+  for (const ch of stripped) {
+    if (ch === '"') doubles += 1
+    else if (ch === "'") singles += 1
+  }
+
+  return doubles % 2 !== 0 || singles % 2 !== 0
+}
+
 const hasUnsafeYamlSyntax = (line: string): boolean =>
   /[{\\]/.test(stripExpressions(line)) ||
   /^\s*(?:- )?(?:[\x22\x27?!&*]|<<)/.test(line) ||
-  /:\s+[&*!]/.test(line)
+  /:\s+[&*!]/.test(line) ||
+  hasUnbalancedQuote(line)
 
 type NonScanParserState = {
   currentJob: string | undefined
@@ -688,6 +734,14 @@ const processNonScanJobsSectionLine = (
 
   if (indent === 4) {
     processNonScanJobKeyLine(line, state)
+
+    return
+  }
+
+  if (state.seenJobKeys.size === 0) {
+    state.violations.push(
+      `job keys in ${state.currentJob ?? '<unknown>'} must be indented 4 spaces`
+    )
 
     return
   }
@@ -828,12 +882,8 @@ const scanWorkflow = workflows['sonarcloud.yml'] ?? ''
 const SCAN_ENV_TAIL = '          SONAR_HOST_URL: https://sonarcloud.io\n'
 const PRE_SCAN_ANCHOR = '      - name: SonarQube scan\n'
 const GATE_ENV_ANCHOR = '        env:\n          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}\n'
-const GATE_STEP_BLOCK =
-  '\n      - name: Quality gate\n' +
-  '        uses: SonarSource/sonarqube-quality-gate-action@7a5fffe8e523c40e0c740b6bc2712ab503e52efa # v1.2.1\n' +
-  '        timeout-minutes: 5\n' +
-  '        env:\n' +
-  '          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}'
+const GATE_STEP_BLOCK_PATTERN =
+  /\n {6}- name: Quality gate\n {8}uses: SonarSource\/sonarqube-quality-gate-action@[0-9a-f]{40}(?: # \S+)?\n {8}timeout-minutes: 5\n {8}env:\n {10}SONAR_TOKEN: \$\{\{ secrets\.SONAR_TOKEN \}\}/
 const JSON_PARAMS = `'{"sonar.cpd.exclusions":"**/*"}'`
 
 const withScanInput = (line: string): string =>
@@ -863,12 +913,28 @@ describe('Sonar scan step contract', () => {
 
     expect(scanningWorkflows).toEqual(['sonarcloud.yml'])
     expect(scanWorkflowViolations(scanWorkflow)).toEqual([])
+    expect(
+      scanWorkflowViolations(
+        scanWorkflow.replace(
+          /sonarqube-quality-gate-action@[0-9a-f]{40}/,
+          `sonarqube-quality-gate-action@${'0'.repeat(40)}`
+        )
+      )
+    ).toEqual([])
     expect(coverageScriptViolations(rawPackageJson)).toEqual([])
     expect(
       coverageScriptViolations(
         rawPackageJson.replace(
           'vitest run --coverage',
           'sed -i s/src/none/ sonar-project.properties && vitest run --coverage'
+        )
+      )
+    ).not.toEqual([])
+    expect(
+      coverageScriptViolations(
+        rawPackageJson.replace(
+          '"test:coverage":',
+          '"pretest:coverage": "true",\n    "test:coverage":'
         )
       )
     ).not.toEqual([])
@@ -1107,7 +1173,7 @@ describe('Sonar scan step contract', () => {
         '        continue-on-error: true\n        env:\n          GITHUB_TOKEN'
       ),
     ],
-    ['a missing quality gate step', scanWorkflow.replace(GATE_STEP_BLOCK, '')],
+    ['a missing quality gate step', scanWorkflow.replace(GATE_STEP_BLOCK_PATTERN, '')],
     [
       'a conditional quality gate step',
       scanWorkflow.replace(GATE_ENV_ANCHOR, `        if: false\n${GATE_ENV_ANCHOR}`),
