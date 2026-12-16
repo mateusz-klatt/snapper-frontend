@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "कुल",
-    "buy": "खरीद",
-    "sell": "बिक्री",
-    "avgStrength": "औसत शक्ति"
+    "long": "लॉन्ग",
+    "short": "शॉर्ट",
+    "flat": "कोई पोज़िशन नहीं"
   },
   "card": {
-    "strength": "शक्ति",
+    "target": "लक्षित पोज़िशन",
     "price": "कीमत",
     "exchange": "एक्सचेंज",
     "reason": "कारण:",
     "noPrice": "लागू नहीं"
-  },
-  "strength": {
-    "strong": "मजबूत",
-    "medium": "मध्यम",
-    "weak": "कमज़ोर",
-    "veryWeak": "बहुत कमज़ोर"
   },
   "time": {
     "justNow": "अभी",

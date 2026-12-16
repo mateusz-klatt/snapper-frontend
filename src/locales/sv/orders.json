@@ -143,7 +143,8 @@
     "errorCodes": {
       "instrumentMarketDataOnly": "Detta instrument är endast för observation — lägg ordrar på ett instrument med orderutförande.",
       "unknownInstrument": "Instrumentet känns inte igen. Ladda om listan och försök igen.",
-      "capsViolation": "Den här ordern skulle överskrida kontots säkerhetslimiter. Granska riskinställningarna och försök igen."
+      "capsViolation": "Den här ordern skulle överskrida kontots säkerhetslimiter. Granska riskinställningarna och försök igen.",
+      "idempotencyKeyReused": "Den här ordern har redan skickats. Kontrollera Ordrar innan du försöker igen."
     }
   }
 }

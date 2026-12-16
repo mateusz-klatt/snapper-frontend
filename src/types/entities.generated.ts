@@ -149,7 +149,7 @@ export interface AlertEvent {
   userPublicId: string
   operatorPublicId?: string | null
   walletPublicId?: string | null
-  alertType: 'order_fill_full' | 'order_rejected' | 'order_unknown' | 'position_stop_loss_fired' | 'margin_warning' | 'critical_system_error' | 'drift'
+  alertType: 'order_fill_full' | 'order_rejected' | 'order_unknown' | 'position_stop_loss_fired' | 'margin_warning' | 'critical_system_error' | 'drift' | 'live_halt_latched'
   priority?: 'low' | 'medium' | 'high'
   isSafetyCritical?: boolean
   title: string
@@ -541,6 +541,7 @@ export interface OrderCancel {
   instrument: string
   exchangeOrderId: string
   clientOrderId: string
+  commandPublicId?: string | null
   walletPublicId?: string
   operatorPublicId?: string | null
   userPublicId?: string | null
@@ -583,6 +584,7 @@ export interface Order {
   pairedGroupSize?: number | null
   pairedGroupIndex?: number | null
   pairedGroupPolicy?: PairedGroupPolicy | null
+  idempotencyKey?: string | null
 }
 
 /**
@@ -714,6 +716,7 @@ export interface Position {
   sourceVenueEventId?: number | null
   positionCyclePublicId?: string | null
   walletPublicId?: string
+  canProtect?: boolean | null
   isDust?: boolean
   quantityDecimals?: number | null
   priceDecimals?: number | null
@@ -942,6 +945,7 @@ export interface Signal {
   exchange: Exchange
   side: TradeSide
   strength: number
+  maxCloseBaseQty?: string | null
   reason: string
   price?: number | null
   strategyName?: string | null
@@ -1189,6 +1193,58 @@ export interface TopicMetric {
 
 
 /**
+ * LiveHaltReset request entity.
+ * Use with liveHaltResetToAPI() transform.
+ */
+export interface LiveHaltReset {
+  reason: string
+  overrideUnresolved?: boolean
+  episodeId: string
+  releaseAnchorIds?: string[]
+}
+
+/**
+ * LiveHaltStop request entity.
+ * Use with liveHaltStopToAPI() transform.
+ */
+export interface LiveHaltStop {
+  reason: string
+}
+
+/**
+ * LiveLossFunding request entity.
+ * Use with liveLossFundingToAPI() transform.
+ */
+export interface LiveLossFunding {
+  walletPublicId: string
+  reason: string
+  anchorId: string
+  ledgerIds: string[]
+}
+
+/**
+ * LiveLossReanchor request entity.
+ * Use with liveLossReanchorToAPI() transform.
+ */
+export interface LiveLossReanchor {
+  walletPublicId: string
+  reason: string
+  confirmNoPendingWithdrawals: boolean
+  anchorId: string
+  confirmNewBudget: boolean
+}
+
+/**
+ * LiveLossSeal request entity.
+ * Use with liveLossSealToAPI() transform.
+ */
+export interface LiveLossSeal {
+  walletPublicId: string
+  reason: string
+  confirmNoPendingWithdrawals: boolean
+}
+
+/**
  * Login request entity.
  * Use with loginToAPI() transform.
  */
@@ -1349,6 +1405,19 @@ export interface DelegateDeactivate {
  * Use with researcherCreateToAPI() transform.
  */
 export interface ResearcherCreate {
+  sequenceId: number
+  publicId: string
+  timestamp: Date
+  sessionId: string
+  topic?: string | null
+  payload: Record<string, unknown>
+}
+
+/**
+ * ResearcherDeactivate request entity.
+ * Use with researcherDeactivateToAPI() transform.
+ */
+export interface ResearcherDeactivate {
   sequenceId: number
   publicId: string
   timestamp: Date

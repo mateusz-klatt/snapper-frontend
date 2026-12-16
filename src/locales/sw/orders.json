@@ -143,7 +143,8 @@
     "errorCodes": {
       "instrumentMarketDataOnly": "Chombo hiki cha kifedha ni cha kuangalia pekee — weka oda kwenye chombo cha kifedha kinachoweza kutekeleza oda.",
       "unknownInstrument": "Chombo hiki cha kifedha hakitambuliki. Pakia upya orodha na ujaribu tena.",
-      "capsViolation": "Oda hii ingezidisha mipaka ya usalama ya akaunti yako. Kagua mipangilio yako ya hatari na ujaribu tena."
+      "capsViolation": "Oda hii ingezidisha mipaka ya usalama ya akaunti yako. Kagua mipangilio yako ya hatari na ujaribu tena.",
+      "idempotencyKeyReused": "Agizo hili tayari limetumwa. Angalia Maagizo kabla ya kujaribu tena."
     }
   }
 }

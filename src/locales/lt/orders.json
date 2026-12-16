@@ -143,7 +143,8 @@
     "errorCodes": {
       "instrumentMarketDataOnly": "Šis instrumentas skirtas tik stebėjimui — pavedimus teikite instrumente, kuris palaiko vykdymą.",
       "unknownInstrument": "Šis instrumentas neatpažintas. Įkelkite sąrašą iš naujo ir bandykite dar kartą.",
-      "capsViolation": "Šis pavedimas viršytų paskyros saugos limitus. Peržiūrėkite rizikos nustatymus ir bandykite dar kartą."
+      "capsViolation": "Šis pavedimas viršytų paskyros saugos limitus. Peržiūrėkite rizikos nustatymus ir bandykite dar kartą.",
+      "idempotencyKeyReused": "Šis pavedimas jau pateiktas. Prieš bandydami dar kartą, patikrinkite Pavedimus."
     }
   }
 }

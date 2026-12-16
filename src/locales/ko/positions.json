@@ -101,6 +101,8 @@
     "timeTravelNotice": "과거 시점 보기: {{asOf}} 당시 확인된 P&L을 표시합니다.",
     "chart": {
       "title": "P&L 추이",
+      "changeSince": "추적이 시작된 {{time}}부터의 손익 변화입니다.",
+      "firstPoint": "추적 시작 이후의 손익 변화입니다. 처음 표시된 시점: {{time}}.",
       "net": "순 P&L",
       "realized": "실현 P&L",
       "unrealized": "미실현 P&L",
@@ -228,7 +230,7 @@
     "trailButton": "트레일링",
     "quantity": "수량",
     "averageEntry": "평균 진입가",
-    "unrealizedPnl": "미실현 P&L",
+    "unrealizedPnl": "미실현 손익 (평균 진입가 기준)",
     "realizedPnl": "실현 P&L",
     "updated": "{{timestamp}} 업데이트",
     "mark": "마크 가격",

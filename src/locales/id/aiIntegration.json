@@ -1,13 +1,13 @@
 {
   "page": {
     "title": "Integrasi AI",
-    "subtitle": "Kelola delegat AI yang terhubung ke Snapper melalui MCP.",
+    "subtitle": "Kelola delegasi dan peneliti AI yang terhubung ke Snapper melalui MCP.",
     "loading": "Memuat integrasi AI…",
     "createDelegate": "Buat delegat"
   },
   "disabled": {
     "title": "Integrasi AI dinonaktifkan",
-    "message": "Aktifkan flag fitur di Pengaturan → Feature Flags untuk mengelola delegat AI."
+    "message": "Aktifkan integrasi AI di pengaturan untuk mengelola delegasi dan peneliti AI."
   },
   "list": {
     "loadingDelegates": "Memuat delegat…",
@@ -20,7 +20,8 @@
       "maxOpenOrders": "Maks pesanan terbuka",
       "maxDailyUsd": "Maks USD harian",
       "status": "Status",
-      "actions": "Tindakan"
+      "actions": "Tindakan",
+      "tokenExpires": "Token kedaluwarsa"
     },
     "status": {
       "active": "Aktif",
@@ -28,7 +29,18 @@
     },
     "default": "bawaan",
     "details": "Detail",
-    "viewAriaLabel": "Lihat delegat {{label}}"
+    "viewAriaLabel": "Lihat delegat {{label}}",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "Tidak ada token",
+      "noneHint": "Tidak ada token akses yang belum dicabut tercatat, misalnya untuk delegat yang hanya memakai OAuth.",
+      "expired": "Kedaluwarsa",
+      "soon": "Segera kedaluwarsa",
+      "rotateHint": "Untuk mengganti token, buat delegat baru, pindahkan klien MCP Anda ke tokennya, lalu cabut delegat ini."
+    },
+    "title": "Delegasi AI",
+    "activeLimit": "Aktif: {{count}} / {{limit}}",
+    "loadError": "Delegasi tidak dapat dimuat."
   },
   "wizard": {
     "title": "Buat delegat AI",
@@ -177,5 +189,25 @@
         "message": "Permintaan otorisasi tidak dapat dimuat. Coba lagi nanti."
       }
     }
+  },
+  "researchers": {
+    "title": "Peneliti AI",
+    "create": "Buat peneliti",
+    "createTitle": "Buat peneliti AI",
+    "createError": "Peneliti tidak dapat dibuat.",
+    "loading": "Memuat daftar peneliti…",
+    "loadError": "Daftar peneliti tidak dapat dimuat.",
+    "emptyTitle": "Belum ada peneliti AI",
+    "emptyMessage": "Peneliti memakai MCP untuk membaca data dan mengirimkan analisis.",
+    "loadingDetail": "Memuat peneliti…",
+    "notFound": "Peneliti tidak ditemukan atau tidak tersedia.",
+    "viewAriaLabel": "Lihat peneliti {{label}}",
+    "revokeTitle": "Cabut akses peneliti “{{label}}”?",
+    "revokeMessage": "Token akses akan dicabut dan sesi akan ditutup. Tindakan ini tidak dapat dibatalkan.",
+    "revokedToast": "Akses peneliti dicabut",
+    "revokeError": "Akses peneliti tidak dapat dicabut.",
+    "snippetHelp": "Gunakan token akses ini dalam konfigurasi klien MCP peneliti.",
+    "noTokenHint": "Tidak ada token akses yang belum dicabut dalam catatan.",
+    "rotateHint": "Untuk mengganti token, buat peneliti baru, konfigurasikan tokennya pada klien MCP, lalu cabut akses peneliti ini."
   }
 }

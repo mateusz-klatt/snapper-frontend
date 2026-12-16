@@ -133,12 +133,15 @@
     "walletLabel": "ארנק",
     "walletPlaceholder": "בחר ארנק",
     "paperAnnotation": " (הדגמה)",
-    "refUserLabel": "בעל האסטרטגיה (משתמש)",
+    "refUserLabel": "משתמש",
     "refOperatorLabel": "הפניית מפעיל",
     "refWalletLabel": "הפניית ארנק",
     "referencePlaceholder": "בחר",
-    "scopeHelp": "הבעלים נפתר לפי שם משתמש ונבדק לפי ההיקף מול המפעיל שנבחר בעת הפעלת האסטרטגיה.",
-    "noOperatorsWarning": "עדיין אין מפעילים. צור מפעיל והרשאת היקף לפני הפעלת אסטרטגיה מוגבלת היקף."
+    "scopeHelp": "עם הפעלת האסטרטגיה מתבצע חיפוש של שמות המשתמשים בטווח של המפעיל שנבחר.",
+    "noOperatorsWarning": "עדיין אין מפעילים. צור מפעיל והרשאת היקף לפני הפעלת אסטרטגיה מוגבלת היקף.",
+    "refAiReviewerLabel": "סוקר בינה מלאכותית (משתמש)",
+    "refAiReviewerHelp": "יש לבחור נציג או סוקר בינה מלאכותית פעיל לטיפול בבקשות הסקירה של האסטרטגיה.",
+    "referenceUnavailable": "{{value}} (לא זמין)"
   },
   "editScopeModal": {
     "title": "עריכת היקף האסטרטגיה",

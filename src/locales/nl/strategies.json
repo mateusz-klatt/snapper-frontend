@@ -133,12 +133,15 @@
     "walletLabel": "Wallet",
     "walletPlaceholder": "Selecteer een wallet",
     "paperAnnotation": " (simulatie)",
-    "refUserLabel": "Strategie-eigenaar (gebruiker)",
+    "refUserLabel": "Gebruiker",
     "refOperatorLabel": "Operatorreferentie",
     "refWalletLabel": "Walletreferentie",
     "referencePlaceholder": "Selecteren",
-    "scopeHelp": "De eigenaar wordt op gebruikersnaam bepaald en bij het starten van de strategie op scope gecontroleerd ten opzichte van de geselecteerde operator.",
-    "noOperatorsWarning": "Er zijn nog geen operators. Maak een operator en een scope-toekenning aan voordat u een strategie met scope start."
+    "scopeHelp": "Bij het starten van de strategie worden gebruikersnamen opgezocht binnen het bereik van de gekozen operator.",
+    "noOperatorsWarning": "Er zijn nog geen operators. Maak een operator en een scope-toekenning aan voordat u een strategie met scope start.",
+    "refAiReviewerLabel": "AI-beoordelaar (gebruiker)",
+    "refAiReviewerHelp": "Kies een actieve AI-delegaat of AI-beoordelaar voor de beoordelingsverzoeken van deze strategie.",
+    "referenceUnavailable": "{{value}} (niet beschikbaar)"
   },
   "editScopeModal": {
     "title": "Strategiescope bewerken",

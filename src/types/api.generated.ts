@@ -27,6 +27,7 @@ type OpenApiOperationCancelOrderByClientOrderIdApiOrdersByClientOrderIdClientOrd
 type OpenApiOperationCancelTrailingStopApiTrailingStopsPlanPublicIdCancelPost = Operations["cancel_trailing_stop_api_trailing_stops__plan_public_id__cancel_post"];
 type OpenApiOperationChangeUserPasswordApiAuthUsersUserIdChangePasswordPost = Operations["change_user_password_api_auth_users__user_id__change_password_post"];
 type OpenApiOperationCloseOrphanCycleApiPositionCyclesCloseOrphanPost = Operations["close_orphan_cycle_api_position_cycles_close_orphan_post"];
+type OpenApiOperationConfirmLiveLossFundingApiLiveLossConfirmFundingPost = Operations["confirm_live_loss_funding_api_live_loss_confirm_funding_post"];
 type OpenApiOperationConsentRequestApiMcpOauthConsentGet = Operations["consent_request_api_mcp_oauth_consent_get"];
 type OpenApiOperationCreateBacktestApiBacktestsPost = Operations["create_backtest_api_backtests_post"];
 type OpenApiOperationCreateBracketApiExecutionPlansPost = Operations["create_bracket_api_execution_plans_post"];
@@ -42,6 +43,7 @@ type OpenApiOperationCreateTrailingStopApiTrailingStopsPost = Operations["create
 type OpenApiOperationCreateUserApiAuthUsersPost = Operations["create_user_api_auth_users_post"];
 type OpenApiOperationCreateWalletApiWalletsPost = Operations["create_wallet_api_wallets_post"];
 type OpenApiOperationDeactivateDelegateApiAiDelegatesDelegatePublicIdDeactivatePost = Operations["deactivate_delegate_api_ai_delegates__delegate_public_id__deactivate_post"];
+type OpenApiOperationDeactivateResearcherApiAiResearchersResearcherPublicIdDeactivatePost = Operations["deactivate_researcher_api_ai_researchers__researcher_public_id__deactivate_post"];
 type OpenApiOperationDeactivateUserApiAuthUsersUserIdDeactivatePost = Operations["deactivate_user_api_auth_users__user_id__deactivate_post"];
 type OpenApiOperationDeleteDeviceApiDevicesDevicePublicIdDelete = Operations["delete_device_api_devices__device_public_id__delete"];
 type OpenApiOperationDenyConsentApiMcpOauthConsentDenyPost = Operations["deny_consent_api_mcp_oauth_consent_deny_post"];
@@ -74,6 +76,8 @@ type OpenApiOperationGetExchangesApiExchangesGet = Operations["get_exchanges_api
 type OpenApiOperationGetExecutionsApiExecutionsGet = Operations["get_executions_api_executions_get"];
 type OpenApiOperationGetFrontMonthApiUnderlyingsTickerFrontMonthGet = Operations["_get_front_month_api_underlyings__ticker__front_month_get"];
 type OpenApiOperationGetInstrumentCapabilitiesApiInstrumentCapabilitiesGet = Operations["get_instrument_capabilities_api_instrument_capabilities_get"];
+type OpenApiOperationGetLiveHaltStatusApiLiveHaltStatusGet = Operations["get_live_halt_status_api_live_halt_status_get"];
+type OpenApiOperationGetLiveLossStatusApiLiveLossStatusGet = Operations["get_live_loss_status_api_live_loss_status_get"];
 type OpenApiOperationGetMarketDataCoverageApiMarketCoverageGet = Operations["get_market_data_coverage_api_market_coverage_get"];
 type OpenApiOperationGetMarketFeedHealthApiMarketFeedHealthGet = Operations["get_market_feed_health_api_market_feed_health_get"];
 type OpenApiOperationGetMarketSnapshotFreshnessApiMetricsMarketSnapshotsFreshnessGet = Operations["get_market_snapshot_freshness_api_metrics_market_snapshots_freshness_get"];
@@ -88,6 +92,7 @@ type OpenApiOperationGetProcessSummaryApiProcessesSummaryGet = Operations["get_p
 type OpenApiOperationGetPublicFeatureFlagsApiSettingsFeaturesGet = Operations["get_public_feature_flags_api_settings_features_get"];
 type OpenApiOperationGetPushBetaUsersApiSettingsPushBetaUsersGet = Operations["get_push_beta_users_api_settings_push_beta_users_get"];
 type OpenApiOperationGetRelatedInstrumentsApiInstrumentsExchangeNativeSymbolRelatedGet = Operations["_get_related_instruments_api_instruments__exchange___native_symbol__related_get"];
+type OpenApiOperationGetResearcherApiAiResearchersResearcherPublicIdGet = Operations["get_researcher_api_ai_researchers__researcher_public_id__get"];
 type OpenApiOperationGetRetentionMetricsApiMetricsRetentionGet = Operations["get_retention_metrics_api_metrics_retention_get"];
 type OpenApiOperationGetSettingCategoriesApiSettingsCategoriesGet = Operations["get_setting_categories_api_settings_categories_get"];
 type OpenApiOperationGetSignalsApiSignalsGet = Operations["get_signals_api_signals_get"];
@@ -122,6 +127,7 @@ type OpenApiOperationListOperatorsApiOperatorsGet = Operations["list_operators_a
 type OpenApiOperationListPairedExecutionIncidentsApiPairedExecutionIncidentsGet = Operations["list_paired_execution_incidents_api_paired_execution_incidents_get"];
 type OpenApiOperationListPendingAiReviewsApiAiReviewsPendingGet = Operations["list_pending_ai_reviews_api_ai_reviews_pending_get"];
 type OpenApiOperationListProcessRunsApiProcessesRunsGet = Operations["list_process_runs_api_processes_runs_get"];
+type OpenApiOperationListResearchersApiAiResearchersGet = Operations["list_researchers_api_ai_researchers_get"];
 type OpenApiOperationListScopeGrantsApiScopeGrantsGet = Operations["list_scope_grants_api_scope_grants_get"];
 type OpenApiOperationListStrategiesApiStrategiesGet = Operations["list_strategies_api_strategies_get"];
 type OpenApiOperationListStrategyClassesApiBacktestsStrategyClassesGet = Operations["list_strategy_classes_api_backtests_strategy_classes_get"];
@@ -137,17 +143,21 @@ type OpenApiOperationRefreshTokenApiAuthRefreshPost = Operations["refresh_token_
 type OpenApiOperationRegisterAndroidDeviceApiDevicesAndroidPost = Operations["register_android_device_api_devices_android_post"];
 type OpenApiOperationRegisterDeviceApiDevicesPost = Operations["register_device_api_devices_post"];
 type OpenApiOperationRemoveSettingApiSettingsKeyRemovePost = Operations["remove_setting_api_settings__key__remove_post"];
+type OpenApiOperationReplaceLiveLossAnchorApiLiveLossReAnchorPost = Operations["replace_live_loss_anchor_api_live_loss_re_anchor_post"];
 type OpenApiOperationRerunBacktestApiBacktestsRunIdRerunPost = Operations["rerun_backtest_api_backtests__run_id__rerun_post"];
+type OpenApiOperationResetLiveTradingApiLiveHaltResetPost = Operations["reset_live_trading_api_live_halt_reset_post"];
 type OpenApiOperationRestRateMetricsApiMetricsRestRateGet = Operations["rest_rate_metrics_api_metrics_rest_rate_get"];
 type OpenApiOperationRevokeApiMcpRevokePost = Operations["revoke_api_mcp_revoke_post"];
 type OpenApiOperationRevokeDevicePrefApiDevicesDevicePublicIdPrefsPrefPublicIdRevokePost = Operations["revoke_device_pref_api_devices__device_public_id__prefs__pref_public_id__revoke_post"];
 type OpenApiOperationRevokeScopeGrantApiScopeGrantsGrantPublicIdRevokePost = Operations["revoke_scope_grant_api_scope_grants__grant_public_id__revoke_post"];
 type OpenApiOperationRotateCredentialApiWalletsWalletPublicIdCredentialsCredentialPublicIdRotatePost = Operations["rotate_credential_api_wallets__wallet_public_id__credentials__credential_public_id__rotate_post"];
+type OpenApiOperationSealLiveLossAnchorApiLiveLossSealPost = Operations["seal_live_loss_anchor_api_live_loss_seal_post"];
 type OpenApiOperationSetCredentialReconciliationMethodApiWalletsWalletPublicIdCredentialsCredentialPublicIdReconciliationMethodPut = Operations["set_credential_reconciliation_method_api_wallets__wallet_public_id__credentials__credential_public_id__reconciliation_method_put"];
 type OpenApiOperationSetProcessDesiredStateApiProcessesNameDesiredStatePatch = Operations["set_process_desired_state_api_processes__name__desired_state_patch"];
 type OpenApiOperationSetPushBetaUsersApiSettingsPushBetaUsersPost = Operations["set_push_beta_users_api_settings_push_beta_users_post"];
 type OpenApiOperationSetSettingApiSettingsKeySetPost = Operations["set_setting_api_settings__key__set_post"];
 type OpenApiOperationStartProcessApiProcessesNameStartPost = Operations["start_process_api_processes__name__start_post"];
+type OpenApiOperationStopLiveOrdersApiLiveHaltStopPost = Operations["stop_live_orders_api_live_halt_stop_post"];
 type OpenApiOperationStopProcessApiProcessesNameStopPost = Operations["stop_process_api_processes__name__stop_post"];
 type OpenApiOperationSubmitAiReviewDecisionRouteApiAiReviewsReviewPublicIdDecisionPost = Operations["submit_ai_review_decision_route_api_ai_reviews__review_public_id__decision_post"];
 type OpenApiOperationSweepOrphanCyclesApiPositionCyclesSweepOrphansPost = Operations["sweep_orphan_cycles_api_position_cycles_sweep_orphans_post"];
@@ -169,6 +179,25 @@ type OpenApiPathItem<T, P = {
     cookie?: never;
 }> = { parameters: P } & T & {
     [M in Exclude<"get" | "put" | "post" | "delete" | "options" | "head" | "patch" | "trace", keyof T>]?: never;
+};
+
+type UserProfileFields = {
+    type: "user_profile";
+    sequence_id: number;
+    public_id: string;
+    timestamp: string;
+    session_id: string;
+    topic?: string | null | undefined;
+    username: string;
+    email?: string | null | undefined;
+    role: Components["schemas"]["UserRole"];
+    is_active: boolean;
+    created_at: string;
+    operator_public_ids: string[];
+    primary_operator_public_id?: string | null | undefined;
+    active_wallet_public_id?: string | null | undefined;
+    default_language?: string | null | undefined;
+    effective_permissions: Components["schemas"]["Permission"][];
 };
 
 export type Paths = {
@@ -244,7 +273,14 @@ export type Paths = {
         post: OpenApiOperationDeactivateDelegateApiAiDelegatesDelegatePublicIdDeactivatePost;
     }>;
     "/api/ai-researchers": OpenApiPathItem<{
+        get: OpenApiOperationListResearchersApiAiResearchersGet;
         post: OpenApiOperationCreateResearcherApiAiResearchersPost;
+    }>;
+    "/api/ai-researchers/{researcher_public_id}": OpenApiPathItem<{
+        get: OpenApiOperationGetResearcherApiAiResearchersResearcherPublicIdGet;
+    }>;
+    "/api/ai-researchers/{researcher_public_id}/deactivate": OpenApiPathItem<{
+        post: OpenApiOperationDeactivateResearcherApiAiResearchersResearcherPublicIdDeactivatePost;
     }>;
     "/api/ai-reviews/{review_public_id}/decision": OpenApiPathItem<{
         post: OpenApiOperationSubmitAiReviewDecisionRouteApiAiReviewsReviewPublicIdDecisionPost;
@@ -556,6 +592,27 @@ export type Paths = {
     }>;
     "/api/status": OpenApiPathItem<{
         get: OpenApiOperationGetSystemStatusApiStatusGet;
+    }>;
+    "/api/live-halt/status": OpenApiPathItem<{
+        get: OpenApiOperationGetLiveHaltStatusApiLiveHaltStatusGet;
+    }>;
+    "/api/live-halt/stop": OpenApiPathItem<{
+        post: OpenApiOperationStopLiveOrdersApiLiveHaltStopPost;
+    }>;
+    "/api/live-halt/reset": OpenApiPathItem<{
+        post: OpenApiOperationResetLiveTradingApiLiveHaltResetPost;
+    }>;
+    "/api/live-loss/status": OpenApiPathItem<{
+        get: OpenApiOperationGetLiveLossStatusApiLiveLossStatusGet;
+    }>;
+    "/api/live-loss/seal": OpenApiPathItem<{
+        post: OpenApiOperationSealLiveLossAnchorApiLiveLossSealPost;
+    }>;
+    "/api/live-loss/confirm-funding": OpenApiPathItem<{
+        post: OpenApiOperationConfirmLiveLossFundingApiLiveLossConfirmFundingPost;
+    }>;
+    "/api/live-loss/re-anchor": OpenApiPathItem<{
+        post: OpenApiOperationReplaceLiveLossAnchorApiLiveLossReAnchorPost;
     }>;
     "/api/mcp/.well-known/oauth-protected-resource": OpenApiPathItem<{
         get: OpenApiOperationProtectedResourceMetadataApiMcpWellKnownOauthProtectedResourceGet;
@@ -1564,6 +1621,7 @@ export type Components = {
             topic?: string | null | undefined;
             payload: Components["schemas"]["DelegateRead"][];
             count: number;
+            active_limit?: number | null | undefined;
         };
         DelegateRead: {
             public_id: string;
@@ -1573,6 +1631,7 @@ export type Components = {
             created_at: string;
             is_active: boolean;
             caps: Components["schemas"]["DelegateCapsBody"];
+            token_expires_at?: string | null | undefined;
         };
         DelegateResponse: {
             type: "delegate_response";
@@ -1900,6 +1959,26 @@ export type Components = {
         HTTPValidationError: {
             detail?: Components["schemas"]["ValidationError"][];
         };
+        HaltOpenPosition: {
+            wallet_public_id: string;
+            instrument: string;
+            side: "long" | "short";
+            quantity: number;
+        };
+        HaltProtection: {
+            protective_cancels_state: "pending" | "known" | "unknown";
+            cancelled_protective_orders?: Components["schemas"]["HaltProtectiveCancel"][] | null | undefined;
+            open_positions?: Components["schemas"]["HaltOpenPosition"][] | null | undefined;
+        };
+        HaltProtectiveCancel: {
+            wallet_public_id: string | null;
+            exchange: string;
+            instrument: string;
+            client_order_id: string | null;
+            exchange_order_id: string | null;
+            order_type: string;
+            reduce_only: boolean;
+        };
         HandoverScopeGrantResponse: {
             type: "handover_scope_grant_response";
             sequence_id: number;
@@ -2048,6 +2127,75 @@ export type Components = {
             topic?: string | null | undefined;
             payload: Components["schemas"]["ListedCachedStatsPayload"];
         };
+        LiveHaltCancelResult: {
+            target_command_public_id: string;
+            client_order_id: string;
+            exchange: string;
+            instrument: string;
+            target_status: string;
+            cancel_command_public_id: string | null;
+            cancel_status: string | null;
+            cancel_error: string | null;
+            attempt: number;
+            outcome: "requested" | "pending" | "failed" | "unrequested";
+        };
+        LiveHaltResetRequest: {
+            reason: string;
+            override_unresolved: boolean;
+            episode_id: string;
+            release_anchor_ids?: string[];
+        };
+        LiveHaltState: {
+            latched: boolean;
+            episode_id: string | null;
+            reason: string;
+            actor_kind: string;
+            actor: string;
+            latched_at: string | null;
+            changed_at: string;
+        };
+        LiveHaltStopRequest: {
+            reason: string;
+        };
+        LiveHaltSweepReport: {
+            state: Components["schemas"]["LiveHaltState"];
+            already_latched: boolean;
+            results: Components["schemas"]["LiveHaltCancelResult"][];
+            sweep_error?: string | null | undefined;
+            protection: Components["schemas"]["HaltProtection"];
+        };
+        LiveLossFundingRequest: {
+            wallet_public_id: string;
+            reason: string;
+            anchor_id: string;
+            ledger_ids: string[];
+        };
+        LiveLossReanchorRequest: {
+            wallet_public_id: string;
+            reason: string;
+            confirm_no_pending_withdrawals: true;
+            anchor_id: string;
+            confirm_new_budget: true;
+        };
+        LiveLossSealRequest: {
+            wallet_public_id: string;
+            reason: string;
+            confirm_no_pending_withdrawals: true;
+        };
+        LiveLossStatus: {
+            wallet_public_id: string;
+            account_id: string | null;
+            limit_eur: string;
+            anchor: Components["schemas"]["LossAnchorStatus"] | null;
+            loss_eur: string | null;
+            newest_sample: Components["schemas"]["LossSampleStatus"] | null;
+            last_valid_sample: Components["schemas"]["LossSampleStatus"] | null;
+            breach: boolean;
+            blindness: Components["schemas"]["OutageStage"];
+            exposure_block: string | null;
+            pending_funding: Components["schemas"]["LossFundingStatus"][];
+            other_account_budgets: Components["schemas"]["OtherAccountBudget"][];
+        };
         LoginData: {
             type: "login";
             sequence_id: number;
@@ -2069,6 +2217,45 @@ export type Components = {
             session_id: string;
             topic?: string | null | undefined;
             payload: Components["schemas"]["LoginData"];
+        };
+        LossAnchorStatus: {
+            anchor_id: string;
+            kind: string;
+            equity_eur: string;
+            sealed_at: string;
+            changed_at: string;
+            reason: string;
+            actor: string;
+        };
+        LossFundingStatus: {
+            ledger_id: string;
+            entry_type: string;
+            subtype: string;
+            asset: string;
+            amount: string;
+            fee: string;
+            ledger_time: string;
+            detected_at: string;
+            proposed_eur: string | null;
+            minimum_eur: string | null;
+        };
+        LossHolding: {
+            asset: string;
+            quantity: string;
+            value_eur: string | null;
+            stale: boolean;
+        };
+        LossSampleStatus: {
+            requested_at: string;
+            age_seconds: number;
+            valid: boolean;
+            invalid_reason: string | null;
+            kraken_eur: string | null;
+            own_eur: string | null;
+            equity_eur: string | null;
+            breach: boolean;
+            exposure: boolean;
+            holdings: Components["schemas"]["LossHolding"][];
         };
         MarketDataCoverageExchange: {
             exchange: string;
@@ -2289,6 +2476,7 @@ export type Components = {
             paired_group_size?: number | null | undefined;
             paired_group_index?: number | null | undefined;
             paired_group_policy?: ("simultaneous" | "sequential_handoff") | null | undefined;
+            idempotency_key?: string | null | undefined;
         };
         OrderListResponse: {
             type: "order_list";
@@ -2319,6 +2507,11 @@ export type Components = {
             closed_count: number;
             closed_cycle_ids: string[];
         };
+        OtherAccountBudget: {
+            account_id: string;
+            anchor: Components["schemas"]["LossAnchorStatus"];
+        };
+        OutageStage: "none" | "block" | "latch";
         PairedExecutionIncident: {
             type: "paired_execution_incident";
             sequence_id: number;
@@ -2413,8 +2606,9 @@ export type Components = {
             fanout_after: string;
             instrument?: string | null | undefined;
             signal_envelope?: Record<string, unknown> | null | undefined;
+            can_decide: boolean;
         };
-        Permission: "read:market_data" | "read:market_views" | "submit:market_view" | "submit:ai_review_decision" | "read:orders" | "create:orders" | "cancel:orders" | "read:positions" | "manage:positions" | "read:account_state" | "read:strategies" | "read:signals" | "start:strategies" | "stop:strategies" | "configure:strategies" | "read:system_status" | "manage:runtime_diagnostics" | "read:processes" | "manage:processes" | "read:ai_reviews" | "read:ai_integration" | "manage:ai_integration" | "read:system_settings" | "configure:system" | "read:users" | "manage:users" | "manage:self_account" | "read:desk_memberships" | "manage:desk_memberships" | "read:wallet_credentials" | "manage:wallet_credentials" | "read:scope_grants" | "manage:scope_grants" | "read:all_scopes" | "read:position_cycles" | "initialize:pnl_anchors" | "impersonate:operator" | "read:backtests" | "create:backtest_comparisons" | "manage:backtests" | "read:notifications" | "manage:notification_devices" | "manage:paired_execution";
+        Permission: "read:market_data" | "read:market_views" | "submit:market_view" | "submit:ai_review_decision" | "read:orders" | "create:orders" | "cancel:orders" | "read:positions" | "manage:positions" | "read:account_state" | "read:strategies" | "read:signals" | "start:strategies" | "stop:strategies" | "configure:strategies" | "read:system_status" | "manage:runtime_diagnostics" | "read:processes" | "manage:processes" | "read:ai_reviews" | "read:ai_integration" | "manage:ai_integration" | "read:system_settings" | "configure:system" | "read:users" | "manage:users" | "manage:self_account" | "read:desk_memberships" | "manage:desk_memberships" | "read:wallet_credentials" | "manage:wallet_credentials" | "read:scope_grants" | "manage:scope_grants" | "read:all_scopes" | "read:position_cycles" | "initialize:pnl_anchors" | "impersonate:operator" | "read:backtests" | "create:backtest_comparisons" | "manage:backtests" | "read:notifications" | "manage:notification_devices" | "manage:paired_execution" | "stop:live_trading" | "reset:live_halt";
         PnlAiDecisionMarkerData: {
             kind: "ai_decision";
             marker_time: string;
@@ -2740,6 +2934,7 @@ export type Components = {
             source_venue_event_id?: number | null | undefined;
             position_cycle_public_id?: string | null | undefined;
             wallet_public_id: string;
+            can_protect?: boolean | null | undefined;
         };
         PositionDisplayFields: {
             is_dust?: boolean;
@@ -3087,6 +3282,17 @@ export type Components = {
             topic?: string | null | undefined;
             payload: Components["schemas"]["ResearcherCreatedPayload"];
         };
+        ResearcherListResponse: {
+            type: "researcher_list";
+            sequence_id: number;
+            public_id: string;
+            timestamp: string;
+            session_id: string;
+            topic?: string | null | undefined;
+            payload: Components["schemas"]["ResearcherRead"][];
+            count: number;
+            active_limit?: number | null | undefined;
+        };
         ResearcherRead: {
             public_id: string;
             username: string;
@@ -3094,6 +3300,16 @@ export type Components = {
             created_by_user_public_id: string;
             created_at: string;
             is_active: boolean;
+            token_expires_at?: string | null | undefined;
+        };
+        ResearcherResponse: {
+            type: "researcher_response";
+            sequence_id: number;
+            public_id: string;
+            timestamp: string;
+            session_id: string;
+            topic?: string | null | undefined;
+            payload: Components["schemas"]["ResearcherRead"];
         };
         RestRateData: {
             type: "rest_rate";
@@ -3271,6 +3487,7 @@ export type Components = {
             exchange: Exchange;
             side: Side;
             strength: number;
+            max_close_base_qty?: string | null | undefined;
             reason: string;
             price?: number | null | undefined;
             strategy_name?: string | null | undefined;
@@ -3592,6 +3809,19 @@ export type Components = {
             topic?: string | null | undefined;
             payload: Components["schemas"]["UserAlertDefaultInfo"];
         };
+        UserDirectoryProfile: UserProfileFields & {
+            has_active_delegate_registration: boolean;
+        };
+        UserDirectoryResponse: {
+            type: "user_list";
+            sequence_id: number;
+            public_id: string;
+            timestamp: string;
+            session_id: string;
+            topic?: string | null | undefined;
+            payload: Components["schemas"]["UserDirectoryProfile"][];
+            count: number;
+        };
         UserListResponse: {
             type: "user_list";
             sequence_id: number;
@@ -3602,23 +3832,7 @@ export type Components = {
             payload: Components["schemas"]["UserProfile"][];
             count: number;
         };
-        UserProfile: {
-            type: "user_profile";
-            sequence_id: number;
-            public_id: string;
-            timestamp: string;
-            session_id: string;
-            topic?: string | null | undefined;
-            username: string;
-            email?: string | null | undefined;
-            role: Components["schemas"]["UserRole"];
-            is_active: boolean;
-            created_at: string;
-            operator_public_ids: string[];
-            primary_operator_public_id?: string | null | undefined;
-            active_wallet_public_id?: string | null | undefined;
-            default_language?: string | null | undefined;
-            effective_permissions: Components["schemas"]["Permission"][];
+        UserProfile: UserProfileFields & {
             delegate_public_id?: string | null | undefined;
         };
         UserResponse: {
@@ -3984,6 +4198,15 @@ export type Components = {
             label: string;
             permissions?: Components["schemas"]["Permission"][] | null;
         };
+        ResearcherDeactivateRequest: {
+            type?: "researcher_deactivate_request";
+            sequence_id: number;
+            public_id: string;
+            timestamp: string;
+            session_id: string;
+            topic?: string | null;
+            payload: Components["schemas"]["DelegateDeactivateBody"];
+        };
         AiReviewDecisionCommand: {
             type?: "ai_review_decision_command";
             sequence_id: number;
@@ -4007,7 +4230,7 @@ export type Components = {
             payload: Components["schemas"]["UserAlertDefaultBody"];
         };
         UserAlertDefaultBody: {
-            alert_type: "order_fill_full" | "order_rejected" | "order_unknown" | "position_stop_loss_fired" | "margin_warning" | "critical_system_error" | "drift";
+            alert_type: "order_fill_full" | "order_rejected" | "order_unknown" | "position_stop_loss_fired" | "margin_warning" | "critical_system_error" | "drift" | "live_halt_latched";
             enabled?: boolean;
             min_priority?: "low" | "medium" | "high";
         };
@@ -4154,7 +4377,7 @@ export type Components = {
             payload: Components["schemas"]["DeviceAlertPrefBody"];
         };
         DeviceAlertPrefBody: {
-            alert_type: "order_fill_full" | "order_rejected" | "order_unknown" | "position_stop_loss_fired" | "margin_warning" | "critical_system_error" | "drift";
+            alert_type: "order_fill_full" | "order_rejected" | "order_unknown" | "position_stop_loss_fired" | "margin_warning" | "critical_system_error" | "drift" | "live_halt_latched";
             operator_public_id?: string | null;
             wallet_public_id?: string | null;
             enabled?: boolean;
@@ -4579,7 +4802,7 @@ export interface Operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Components["schemas"]["UserListResponse"];
+                    "application/json": Components["schemas"]["UserDirectoryResponse"];
                 };
             };
             422: {
@@ -5203,6 +5426,25 @@ export interface Operations {
             };
         };
     };
+    list_researchers_api_ai_researchers_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["ResearcherListResponse"];
+                };
+            };
+        };
+    };
     create_researcher_api_ai_researchers_post: {
         parameters: {
             query?: never;
@@ -5222,6 +5464,80 @@ export interface Operations {
                 };
                 content: {
                     "application/json": Components["schemas"]["ResearcherCreatedResponse"];
+                };
+            };
+        };
+    };
+    get_researcher_api_ai_researchers__researcher_public_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                researcher_public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["ResearcherResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    deactivate_researcher_api_ai_researchers__researcher_public_id__deactivate_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                researcher_public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": Components["schemas"]["ResearcherDeactivateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["ResearcherResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -8791,6 +9107,199 @@ export interface Operations {
                 };
                 content: {
                     "application/json": Components["schemas"]["SystemStatusResponse"];
+                };
+            };
+        };
+    };
+    get_live_halt_status_api_live_halt_status_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["LiveHaltSweepReport"];
+                };
+            };
+        };
+    };
+    stop_live_orders_api_live_halt_stop_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": Components["schemas"]["LiveHaltStopRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["LiveHaltSweepReport"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reset_live_trading_api_live_halt_reset_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": Components["schemas"]["LiveHaltResetRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["LiveHaltState"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_live_loss_status_api_live_loss_status_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["LiveLossStatus"][];
+                };
+            };
+        };
+    };
+    seal_live_loss_anchor_api_live_loss_seal_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": Components["schemas"]["LiveLossSealRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["LiveLossStatus"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_live_loss_funding_api_live_loss_confirm_funding_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": Components["schemas"]["LiveLossFundingRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["LiveLossStatus"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    replace_live_loss_anchor_api_live_loss_re_anchor_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": Components["schemas"]["LiveLossReanchorRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["LiveLossStatus"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["HTTPValidationError"];
                 };
             };
         };

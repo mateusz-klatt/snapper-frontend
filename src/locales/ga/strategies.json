@@ -133,12 +133,15 @@
     "walletLabel": "Sparán",
     "walletPlaceholder": "Roghnaigh sparán",
     "paperAnnotation": " (ionsamhlaithe)",
-    "refUserLabel": "Úinéir na straitéise (úsáideoir)",
+    "refUserLabel": "Úsáideoir",
     "refOperatorLabel": "Tagairt oibreora",
     "refWalletLabel": "Tagairt sparáin",
     "referencePlaceholder": "Roghnaigh",
-    "scopeHelp": "Réitítear an t-úinéir de réir ainm úsáideora agus déantar seiceáil scóipe air i gcoinne an oibreora roghnaithe nuair a sheoltar an straitéis.",
-    "noOperatorsWarning": "Níl aon oibreoirí ann fós. Cruthaigh oibreoir agus deontas scóipe sula seoltar straitéis scóipe."
+    "scopeHelp": "Nuair a sheoltar an straitéis, aimsítear ainmneacha úsáideora laistigh de raon an oibreora roghnaithe.",
+    "noOperatorsWarning": "Níl aon oibreoirí ann fós. Cruthaigh oibreoir agus deontas scóipe sula seoltar straitéis scóipe.",
+    "refAiReviewerLabel": "Athbhreithneoir IS (úsáideoir)",
+    "refAiReviewerHelp": "Roghnaigh toscaire nó athbhreithneoir IS gníomhach le hiarratais athbhreithnithe na straitéise seo a láimhseáil.",
+    "referenceUnavailable": "{{value}} (níl ar fáil)"
   },
   "editScopeModal": {
     "title": "Cuir scóip na straitéise in eagar",

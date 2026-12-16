@@ -1,6 +1,7 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
-import type { OperatorInfo, UserProfile, WalletInfo } from '../../types/api'
+import type { OperatorInfo, UserDirectoryProfile, WalletInfo } from '../../types/api'
+import { Permission } from '../../types/permissions.generated'
 
 const SCOPE_SELECT_CLASS =
   'w-full px-3 py-2 bg-alpine-50 border border-dark-600 rounded-md text-alpine-900 focus:outline-hidden focus:ring-2 focus:ring-brand-500'
@@ -9,11 +10,15 @@ const buildReferenceOptions = (
   kind: string,
   operators: readonly OperatorInfo[],
   wallets: readonly WalletInfo[],
-  users: readonly UserProfile[],
-  paperAnnotation: string
+  users: readonly UserDirectoryProfile[],
+  paperAnnotation: string,
+  selected: string
 ): { value: string; label: string }[] => {
   if (kind === 'user') {
-    return users.map(user => ({ value: `label:${user.username}`, label: user.username }))
+    return users.map(user => ({
+      value: user.public_id === selected ? selected : `label:${user.username}`,
+      label: user.username,
+    }))
   }
 
   if (kind === 'operator') {
@@ -34,7 +39,7 @@ interface ScopeFieldsProps {
   referenceEntries: ReadonlyArray<readonly [string, string]>
   operators: readonly OperatorInfo[]
   wallets: readonly WalletInfo[]
-  users: readonly UserProfile[]
+  users: readonly UserDirectoryProfile[]
   operatorId: string
   walletId: string
   referenceValues: Readonly<Record<string, string>>
@@ -121,35 +126,62 @@ export const ScopeFields: React.FC<Readonly<ScopeFieldsProps>> = ({
           </select>
         </div>
       </div>
-      {referenceEntries.map(([name, kind]) => (
-        <div key={name}>
-          <label
-            htmlFor={`scope-ref-${name}`}
-            className='block text-sm font-medium text-muted-700 mb-2'
-          >
-            {referenceLabel(kind)}
-          </label>
-          <select
-            id={`scope-ref-${name}`}
-            value={referenceValues[name] ?? ''}
-            onChange={e => onReferenceChange(name, e.target.value)}
-            className={SCOPE_SELECT_CLASS}
-          >
-            <option value=''>{t('launchModal.referencePlaceholder')}</option>
-            {buildReferenceOptions(
-              kind,
-              operators,
-              wallets,
-              users,
-              t('launchModal.paperAnnotation')
-            ).map(option => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-        </div>
-      ))}
+      {referenceEntries.map(([name, kind]) => {
+        const isReviewer = name === 'ai_review_user_public_id' && kind === 'user'
+        const selected = referenceValues[name] ?? ''
+        const options = buildReferenceOptions(
+          kind,
+          operators,
+          wallets,
+          isReviewer
+            ? users.filter(
+                user =>
+                  user.is_active &&
+                  user.has_active_delegate_registration &&
+                  user.effective_permissions.includes(Permission.SUBMIT_AI_REVIEW_DECISION)
+              )
+            : users,
+          t('launchModal.paperAnnotation'),
+          selected
+        )
+        const unresolved = selected !== '' && !options.some(option => option.value === selected)
+        const helpId = `scope-ref-help-${name}`
+
+        return (
+          <div key={name}>
+            <label
+              htmlFor={`scope-ref-${name}`}
+              className='block text-sm font-medium text-muted-700 mb-2'
+            >
+              {isReviewer ? t('launchModal.refAiReviewerLabel') : referenceLabel(kind)}
+            </label>
+            <select
+              id={`scope-ref-${name}`}
+              aria-describedby={isReviewer ? helpId : undefined}
+              value={selected}
+              onChange={e => onReferenceChange(name, e.target.value)}
+              className={SCOPE_SELECT_CLASS}
+            >
+              <option value=''>{t('launchModal.referencePlaceholder')}</option>
+              {unresolved && (
+                <option value={selected} disabled>
+                  {t('launchModal.referenceUnavailable', { value: selected })}
+                </option>
+              )}
+              {options.map(option => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+            {isReviewer && (
+              <p id={helpId} className='mt-1 text-xs text-muted-400'>
+                {t('launchModal.refAiReviewerHelp')}
+              </p>
+            )}
+          </div>
+        )
+      })}
       <p className='text-xs text-muted-400'>{t('launchModal.scopeHelp')}</p>
     </div>
   )

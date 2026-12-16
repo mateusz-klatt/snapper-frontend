@@ -110,7 +110,8 @@ export type AlertType =
   | "position_stop_loss_fired"
   | "margin_warning"
   | "critical_system_error"
-  | "drift";
+  | "drift"
+  | "live_halt_latched";
 export type Priority = "low" | "medium" | "high";
 export type DedupKey = string | null;
 export type ThreadKey = string | null;
@@ -219,6 +220,7 @@ export type ExpiryAt1 = string | null;
 export type Type24 = "order_cancel";
 export type Topic25 = string | null;
 export type Exchange4 = "paper" | "kraken" | "kraken_futures" | "walutomat";
+export type CommandPublicId = string | null;
 export type OperatorPublicId3 = string | null;
 export type UserPublicId1 = string | null;
 export type Type25 = "order";
@@ -242,6 +244,7 @@ export type PairedGroupId1 = string | null;
 export type PairedGroupSize1 = number | null;
 export type PairedGroupIndex1 = number | null;
 export type PairedGroupPolicy1 = ("simultaneous" | "sequential_handoff") | null;
+export type IdempotencyKey1 = string | null;
 export type Type26 = "order_event";
 export type Topic27 = string | null;
 export type Exchange6 = "paper" | "kraken" | "kraken_futures" | "walutomat";
@@ -308,6 +311,7 @@ export type PositionData = PositionDisplayFields & {
   source_venue_event_id?: SourceVenueEventId;
   position_cycle_public_id?: PositionCyclePublicId1;
   wallet_public_id?: string;
+  can_protect?: CanProtect;
 };
 export type QuantityDecimals = number | null;
 export type PriceDecimals = number | null;
@@ -322,6 +326,7 @@ export type MarkedAt = string | null;
 export type MarkAsOf = string | null;
 export type SourceVenueEventId = number | null;
 export type PositionCyclePublicId1 = string | null;
+export type CanProtect = boolean | null;
 export type Type31 = "process_command_ack";
 export type Topic32 = string | null;
 export type Detail = string | null;
@@ -375,6 +380,7 @@ export type Type43 = "signal";
 export type Topic44 = string | null;
 export type Exchange10 = "paper" | "kraken" | "kraken_futures" | "walutomat";
 export type Side3 = "buy" | "sell";
+export type MaxCloseBaseQty = string | null;
 export type Price2 = number | null;
 export type StrategyName = string | null;
 export type OperatorPublicId8 = string | null;
@@ -981,6 +987,7 @@ export interface OrderCancelData {
   instrument: string;
   exchange_order_id: string;
   client_order_id: string;
+  command_public_id?: CommandPublicId;
   wallet_public_id?: string;
   operator_public_id?: OperatorPublicId3;
   user_public_id?: UserPublicId1;
@@ -1019,6 +1026,7 @@ export interface OrderData {
   paired_group_size?: PairedGroupSize1;
   paired_group_index?: PairedGroupIndex1;
   paired_group_policy?: PairedGroupPolicy1;
+  idempotency_key?: IdempotencyKey1;
 }
 export interface OrderEventData {
   type: Type26;
@@ -1296,6 +1304,7 @@ export interface SignalData {
   exchange: Exchange10;
   side: Side3;
   strength: number;
+  max_close_base_qty?: MaxCloseBaseQty;
   reason: string;
   price?: Price2;
   strategy_name?: StrategyName;

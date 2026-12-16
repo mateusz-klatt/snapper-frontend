@@ -115,6 +115,21 @@ describe('AIIntegration', () => {
     expect(mockUseAiDelegates).toHaveBeenCalled()
   })
 
+  it('renders_token_expiry_column_per_delegate', () => {
+    mockUseFeatureFlags.mockReturnValue({ isEnabled: true, isLoading: false })
+    mockUseAiDelegates.mockReturnValue({
+      data: mkListResponse([
+        mkDelegate({ token_expires_at: new Date(Date.now() - 60000).toISOString() }),
+        mkDelegate({ public_id: 'd-2', label: 'Beta', token_expires_at: null }),
+      ]),
+      isLoading: false,
+    })
+    renderWithProviders(<AIIntegration />)
+    expect(screen.getByRole('columnheader', { name: 'Token expires' })).toBeInTheDocument()
+    expect(screen.getByText('Expired')).toBeInTheDocument()
+    expect(screen.getByText('No token')).toBeInTheDocument()
+  })
+
   it('renders_loading_state_while_delegates_pending', () => {
     mockUseFeatureFlags.mockReturnValue({ isEnabled: true, isLoading: false })
     mockUseAiDelegates.mockReturnValue({ data: undefined, isLoading: true })

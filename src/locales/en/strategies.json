@@ -133,12 +133,15 @@
     "walletLabel": "Wallet",
     "walletPlaceholder": "Select a wallet",
     "paperAnnotation": " (paper)",
-    "refUserLabel": "Strategy owner (user)",
+    "refUserLabel": "User",
     "refOperatorLabel": "Operator reference",
     "refWalletLabel": "Wallet reference",
     "referencePlaceholder": "Select",
-    "scopeHelp": "The owner is resolved by username and scope-checked against the selected operator when the strategy launches.",
-    "noOperatorsWarning": "No operators exist yet. Create an operator and a scope grant before launching a scoped strategy."
+    "scopeHelp": "User references selected by username are resolved in the selected operator’s scope when the strategy launches.",
+    "noOperatorsWarning": "No operators exist yet. Create an operator and a scope grant before launching a scoped strategy.",
+    "refAiReviewerLabel": "AI reviewer (user)",
+    "refAiReviewerHelp": "Select an active AI delegate or AI reviewer to handle this strategy’s review requests.",
+    "referenceUnavailable": "{{value}} (unavailable)"
   },
   "editScopeModal": {
     "title": "Edit strategy scope",

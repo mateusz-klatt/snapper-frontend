@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react'
+import React, { useCallback, useState, useEffect, useMemo, useRef } from 'react'
 import { v7 as uuid7 } from 'uuid'
 import { useTranslation } from 'react-i18next'
 import { Modal } from '../../components/ui/Modal'
@@ -13,7 +13,7 @@ import { lookupOrderErrorMessageKey } from './errorMessages'
 import { useAppStore } from '../../stores/app'
 import { useAuth } from '../../stores/auth'
 import { useIsReadOnly } from '../../hooks/useIsReadOnly'
-import type { WalletInfo } from '../../types/api'
+import type { InstrumentDetailData, WalletInfo } from '../../types/api'
 import { Permission } from '../../types/permissions.generated'
 import { formatQuoted } from '../positions/instrumentQuote'
 
@@ -41,7 +41,7 @@ function resolveDefaultWalletId(
 }
 
 export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) => {
-  const { t } = useTranslation('orders')
+  const { t } = useTranslation(['orders', 'admin'])
   const { hasPermission } = useAuth()
   const readOnly = useIsReadOnly()
   const canCreateOrders = hasPermission(Permission.CREATE_ORDERS) && !readOnly
@@ -77,8 +77,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
   )
 
   const [exchange, setExchange] = useState('')
-  const [instrument, setInstrument] = useState('')
-  const [instrumentPublicId, setInstrumentPublicId] = useState('')
+  const [instrument, setInstrument] = useState<InstrumentDetailData | null>()
   const [side, setSide] = useState('buy')
   const [orderType, setOrderType] = useState('limit')
   const [quantity, setQuantity] = useState('')
@@ -92,25 +91,50 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
     isPaper: boolean
   } | null>(null)
   const [error, setError] = useState('')
-  const [reviewedFingerprint, setReviewedFingerprint] = useState<string | null>(null)
-  const confirming = reviewedFingerprint !== null
+  const [review, setReview] = useState<{ fingerprint: string; instrumentValid: boolean } | null>(
+    null
+  )
+  const confirming = review !== null
   const [isSubmitting, setIsSubmitting] = useState(false)
   const submissionAttempt = useRef<{ fingerprint: string; key: string } | null>(null)
+  const catalogResetFingerprint = useRef<string | null>(null)
   const submissionInFlight = useRef(false)
   const ticketGeneration = useRef(0)
   const defaultsApplied = useRef(false)
 
-  const { data: instruments } = useExchangeInstrumentsDetail(exchange || null)
-  const capabilityMap = useMemo(() => {
-    const map = new Map<string, boolean>()
+  const { data: instruments, isError: catalogFailed } = useExchangeInstrumentsDetail(
+    exchange || null
+  )
+  const catalog = useMemo(
+    () => (instruments?.payload ?? []).filter(row => row.exchange === exchange),
+    [instruments, exchange]
+  )
+  const selectedInstrument = catalog.find(
+    row =>
+      row.symbol === instrument?.symbol &&
+      row.instrument_public_id === instrument.instrument_public_id &&
+      row.instrument_kind === instrument.instrument_kind
+  )
+  const selectedIsMarketDataOnly = selectedInstrument?.can_trade === false
+  const canUseInstrument =
+    !catalogFailed &&
+    selectedInstrument?.can_trade === true &&
+    selectedInstrument.instrument_resolved &&
+    selectedInstrument.instrument_public_id.length > 0
 
-    for (const row of instruments?.payload ?? []) {
-      map.set(row.symbol, row.can_trade)
-    }
+  const clearInstrumentTerms = useCallback(() => {
+    setQuantity('')
+    setPrice('')
+    setStopPrice('')
+    setPostOnly(false)
+    setReduceOnly(false)
+  }, [])
 
-    return map
-  }, [instruments])
-  const selectedIsMarketDataOnly = instrument.length > 0 && capabilityMap.get(instrument) === false
+  const clearInvalidInstrument = useCallback(() => {
+    catalogResetFingerprint.current = submissionAttempt.current?.fingerprint ?? null
+    setInstrument(null)
+    clearInstrumentTerms()
+  }, [clearInstrumentTerms])
 
   useEffect(() => {
     const head = exchanges?.payload?.[0]
@@ -131,26 +155,44 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
   }, [open, wallets, currentWalletPublicId])
 
   useEffect(() => {
-    setInstrument('')
-    setInstrumentPublicId('')
-  }, [exchange])
+    if (catalogFailed || instruments === undefined || confirming || isSubmitting) return
 
-  useEffect(() => {
-    const first = instruments?.payload?.[0]
+    if (instrument === undefined) {
+      const first = catalog[0]
 
-    if (first !== undefined && !instrument) {
-      setInstrument(first.symbol)
-      setInstrumentPublicId(first.symbol)
+      if (first !== undefined) setInstrument(first)
+    } else if (instrument !== null && selectedInstrument === undefined) {
+      clearInvalidInstrument()
     }
-  }, [instruments, instrument])
+  }, [
+    catalog,
+    catalogFailed,
+    clearInvalidInstrument,
+    confirming,
+    instrument,
+    instruments,
+    isSubmitting,
+    selectedInstrument,
+  ])
 
   const exchangeOptions = (exchanges?.payload ?? []).map(e => ({ value: e, label: e }))
-  const instrumentOptions = (instruments?.payload ?? []).map(row => ({
-    value: row.symbol,
-    label: row.can_trade
-      ? row.symbol
-      : t('newOrderModal.instrumentMarketDataOnlySuffix', { symbol: row.symbol }),
-  }))
+  const instrumentOptions = [
+    { value: '', label: t('admin:scopeGrants.form.fields.instrumentSelectPlaceholder') },
+    ...catalog.map(row => ({
+      value: row.symbol,
+      label: row.can_trade
+        ? row.symbol
+        : t('newOrderModal.instrumentMarketDataOnlySuffix', { symbol: row.symbol }),
+    })),
+  ]
+  const instrumentNotice = selectedIsMarketDataOnly
+    ? t('newOrderModal.errorCodes.instrumentMarketDataOnly')
+    : catalogFailed ||
+        instrument === null ||
+        (instrument !== undefined && !canUseInstrument) ||
+        review?.instrumentValid === false
+      ? t('newOrderModal.errorCodes.unknownInstrument')
+      : null
   const walletOptions = [
     { value: '', label: t('newOrderModal.placeholders.wallet') },
     ...wallets.map(w => ({
@@ -181,10 +223,10 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
   const supportsReduceOnly = mode === 'live' && exchange === 'kraken_futures'
   const effectivePostOnly = supportsPostOnly && postOnly
   const effectiveReduceOnly = supportsReduceOnly && reduceOnly
-  const quote = parseInstrument(instrument, exchange).quote ?? ''
+  const quote = parseInstrument(instrument?.symbol ?? '', exchange).quote ?? ''
   const orderBody = {
-    instrument,
-    instrument_public_id: instrumentPublicId,
+    instrument: instrument?.symbol ?? '',
+    instrument_public_id: instrument?.instrument_public_id ?? '',
     exchange,
     mode,
     side,
@@ -198,7 +240,16 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
   }
   const submissionFingerprint = JSON.stringify(orderBody)
   const reviewMatchesCurrentOrder =
-    selectedWallet !== undefined && reviewedFingerprint === submissionFingerprint
+    canUseInstrument &&
+    selectedWallet !== undefined &&
+    review?.instrumentValid === true &&
+    review.fingerprint === submissionFingerprint
+
+  useEffect(() => {
+    if (!canUseInstrument && review?.instrumentValid === true) {
+      setReview({ ...review, instrumentValid: false })
+    }
+  }, [canUseInstrument, review])
 
   useEffect(() => {
     if (selectedWalletIsPaper !== undefined) {
@@ -207,11 +258,16 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
   }, [selectedWalletIsPaper, walletPublicId])
 
   useEffect(() => {
-    submissionAttempt.current = null
+    if (catalogResetFingerprint.current === null) {
+      submissionAttempt.current = null
+    } else if (catalogResetFingerprint.current === submissionFingerprint) {
+      catalogResetFingerprint.current = null
+    }
   }, [submissionFingerprint])
 
   useEffect(() => {
     ticketGeneration.current += 1
+    catalogResetFingerprint.current = null
     submissionAttempt.current = null
     submissionInFlight.current = false
     setIsSubmitting(false)
@@ -222,13 +278,20 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
   }, [open])
 
   useEffect(() => {
-    if (!supportsPostOnly) setPostOnly(false)
-    if (!supportsReduceOnly) setReduceOnly(false)
-  }, [supportsPostOnly, supportsReduceOnly])
+    if ((postOnly && !supportsPostOnly) || (reduceOnly && !supportsReduceOnly)) {
+      clearInstrumentTerms()
+    }
+  }, [clearInstrumentTerms, postOnly, reduceOnly, supportsPostOnly, supportsReduceOnly])
 
-  const handleInstrumentChange = (val: string) => {
-    setInstrument(val)
-    setInstrumentPublicId(val)
+  const handleExchangeChange = (value: string) => {
+    setExchange(value)
+    setInstrument(undefined)
+    clearInstrumentTerms()
+  }
+
+  const handleInstrumentChange = (value: string) => {
+    setInstrument(catalog.find(row => row.symbol === value) ?? null)
+    clearInstrumentTerms()
   }
 
   const translateErrorCode = (details: unknown): string | null => {
@@ -242,11 +305,11 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
   }
 
   const handleSubmit = () => {
-    if (!hasPermission(Permission.CREATE_ORDERS) || readOnly || selectedIsMarketDataOnly) return
+    if (!hasPermission(Permission.CREATE_ORDERS) || readOnly || !canUseInstrument) return
 
     setError('')
 
-    if (!exchange || !instrument || !quantity || selectedWallet === undefined) {
+    if (!exchange || !quantity || selectedWallet === undefined) {
       setError(t('newOrderModal.errors.missingRequired'))
 
       return
@@ -254,7 +317,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
 
     const qty = Number.parseFloat(quantity)
 
-    if (Number.isNaN(qty) || qty <= 0) {
+    if (!Number.isFinite(qty) || qty <= 0) {
       setError(t('newOrderModal.errors.quantityPositive'))
 
       return
@@ -266,7 +329,10 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
       return
     }
 
-    if (needsPrice && (Number.isNaN(Number.parseFloat(price)) || Number.parseFloat(price) <= 0)) {
+    if (
+      needsPrice &&
+      (!Number.isFinite(Number.parseFloat(price)) || Number.parseFloat(price) <= 0)
+    ) {
       setError(t('newOrderModal.errors.pricePositive'))
 
       return
@@ -280,24 +346,25 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
 
     if (
       needsStopPrice &&
-      (Number.isNaN(Number.parseFloat(stopPrice)) || Number.parseFloat(stopPrice) <= 0)
+      (!Number.isFinite(Number.parseFloat(stopPrice)) || Number.parseFloat(stopPrice) <= 0)
     ) {
       setError(t('newOrderModal.errors.stopPricePositive'))
 
       return
     }
 
-    setReviewedFingerprint(submissionFingerprint)
+    setReview({ fingerprint: submissionFingerprint, instrumentValid: true })
   }
 
   const handleConfirm = async () => {
-    if (!hasPermission(Permission.CREATE_ORDERS) || readOnly || selectedIsMarketDataOnly) return
+    if (!hasPermission(Permission.CREATE_ORDERS) || readOnly || !canUseInstrument) return
     if (!reviewMatchesCurrentOrder || submissionInFlight.current) return
 
     const attempt = submissionAttempt.current
     const idempotencyKey = attempt?.fingerprint === submissionFingerprint ? attempt.key : uuid7()
 
     submissionAttempt.current = { fingerprint: submissionFingerprint, key: idempotencyKey }
+    catalogResetFingerprint.current = null
     submissionInFlight.current = true
     setIsSubmitting(true)
     const generation = ticketGeneration.current
@@ -308,7 +375,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
       handleClose()
     } catch (err) {
       if (generation !== ticketGeneration.current) return
-      setReviewedFingerprint(null)
+      setReview(null)
 
       if (err instanceof APIError) {
         const mapped = translateErrorCode(err.details)
@@ -327,14 +394,19 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
     }
   }
 
+  const handleBack = () => {
+    if (review?.instrumentValid === false) clearInvalidInstrument()
+
+    setReview(null)
+  }
+
   const handleClose = () => {
     ticketGeneration.current += 1
     submissionInFlight.current = false
     defaultsApplied.current = false
     setIsSubmitting(false)
     setExchange('')
-    setInstrument('')
-    setInstrumentPublicId('')
+    setInstrument(undefined)
     setSide('buy')
     setOrderType('limit')
     setQuantity('')
@@ -344,7 +416,8 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
     setReduceOnly(false)
     setWalletPublicId('')
     setError('')
-    setReviewedFingerprint(null)
+    setReview(null)
+    catalogResetFingerprint.current = null
     submissionAttempt.current = null
     onClose()
   }
@@ -362,12 +435,21 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
           </div>
         )}
 
+        {instrumentNotice && (confirming || !selectedIsMarketDataOnly) && (
+          <p
+            role='alert'
+            className='mb-4 rounded-lg border border-warning-500/40 bg-warning-500/10 px-3 py-2 text-sm text-warning-600'
+          >
+            {instrumentNotice}
+          </p>
+        )}
+
         {confirming ? (
           <div className='space-y-3'>
             <div className='rounded-xl border border-dark-600 bg-dark-700 p-4 space-y-2 text-sm'>
               <div className='flex justify-between'>
                 <span className='text-muted-500'>{t('newOrderModal.fields.instrument')}</span>
-                <span className='text-alpine-900 font-medium'>{instrument}</span>
+                <span className='text-alpine-900 font-medium'>{instrument?.symbol}</span>
               </div>
               <div className='flex justify-between'>
                 <span className='text-muted-500'>{t('newOrderModal.fields.exchange')}</span>
@@ -433,7 +515,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
             <div className='flex justify-end gap-3 pt-2'>
               <button
                 type='button'
-                onClick={() => setReviewedFingerprint(null)}
+                onClick={handleBack}
                 disabled={isSubmitting}
                 className='px-4 py-2 text-sm text-muted-600 hover:text-alpine-900 disabled:opacity-50 disabled:cursor-not-allowed transition-colors'
               >
@@ -442,12 +524,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
               <button
                 type='button'
                 onClick={handleConfirm}
-                disabled={
-                  !canCreateOrders ||
-                  isSubmitting ||
-                  selectedIsMarketDataOnly ||
-                  !reviewMatchesCurrentOrder
-                }
+                disabled={!canCreateOrders || isSubmitting || !reviewMatchesCurrentOrder}
                 className='px-4 py-2 text-sm font-medium rounded-lg bg-brand-600 text-white hover:bg-brand-500 disabled:opacity-50 transition-colors'
               >
                 {isSubmitting
@@ -466,7 +543,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
                 <NativeSelect
                   id={exchangeSelectId}
                   value={exchange}
-                  onChange={setExchange}
+                  onChange={handleExchangeChange}
                   options={exchangeOptions}
                 />
               </div>
@@ -480,16 +557,19 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
                 </label>
                 <NativeSelect
                   id={instrumentSelectId}
-                  value={instrument}
+                  value={selectedInstrument?.symbol ?? ''}
                   onChange={handleInstrumentChange}
                   options={instrumentOptions}
                 />
               </div>
             </div>
             {selectedIsMarketDataOnly && (
-              <div className='rounded-lg border border-warning-500/40 bg-warning-500/10 px-3 py-2 text-xs text-warning-600'>
-                {translateErrorCode({ error_code: 'instrument_market_data_only' })}
-              </div>
+              <p
+                role='alert'
+                className='rounded-lg border border-warning-500/40 bg-warning-500/10 px-3 py-2 text-xs text-warning-600'
+              >
+                {instrumentNotice}
+              </p>
             )}
             <div className='grid grid-cols-2 gap-4'>
               <div>
@@ -629,7 +709,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
               <button
                 type='button'
                 onClick={handleSubmit}
-                disabled={!canCreateOrders || selectedIsMarketDataOnly}
+                disabled={!canCreateOrders || !canUseInstrument}
                 className='px-4 py-2 text-sm font-medium rounded-lg bg-brand-600 text-white hover:bg-brand-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors'
               >
                 {t('newOrderModal.buttons.reviewOrder')}

@@ -101,6 +101,8 @@
     "timeTravelNotice": "历史视图：显示截至 {{asOf}} 已知的 P&L。",
     "chart": {
       "title": "P&L 走势",
+      "changeSince": "自 {{time}} 开始记录以来的盈亏变化。",
+      "firstPoint": "自开始记录以来的盈亏变化。图中首个数据点：{{time}}。",
       "net": "净 P&L",
       "realized": "已实现 P&L",
       "unrealized": "未实现 P&L",
@@ -228,7 +230,7 @@
     "trailButton": "追踪止损",
     "quantity": "数量",
     "averageEntry": "平均开仓价",
-    "unrealizedPnl": "未实现 P&L",
+    "unrealizedPnl": "未实现盈亏（相对于平均建仓价）",
     "realizedPnl": "已实现 P&L",
     "updated": "更新于 {{timestamp}}",
     "mark": "标记价格",

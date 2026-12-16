@@ -143,7 +143,8 @@
     "errorCodes": {
       "instrumentMarketDataOnly": "Instrumen ini hanya untuk observasi — pasang pesanan pada instrumen yang mendukung eksekusi.",
       "unknownInstrument": "Instrumen ini tidak dikenali. Muat ulang daftar lalu coba lagi.",
-      "capsViolation": "Pesanan ini akan melebihi batas keamanan akun Anda. Tinjau pengaturan risiko Anda lalu coba lagi."
+      "capsViolation": "Pesanan ini akan melebihi batas keamanan akun Anda. Tinjau pengaturan risiko Anda lalu coba lagi.",
+      "idempotencyKeyReused": "Order ini sudah dikirim. Periksa Order sebelum mencoba lagi."
     }
   }
 }

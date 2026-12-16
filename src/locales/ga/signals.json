@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "Iomlán",
-    "buy": "Ceannach",
-    "sell": "Díol",
-    "avgStrength": "Meán-neart"
+    "long": "Fada",
+    "short": "Gearr",
+    "flat": "Gan suíomh"
   },
   "card": {
-    "strength": "Neart",
+    "target": "Spriocshuíomh",
     "price": "Praghas",
     "exchange": "Malartán",
     "reason": "Cúis:",
     "noPrice": "N/B"
-  },
-  "strength": {
-    "strong": "Láidir",
-    "medium": "Measartha",
-    "weak": "Lag",
-    "veryWeak": "An-lag"
   },
   "time": {
     "justNow": "Anois díreach",

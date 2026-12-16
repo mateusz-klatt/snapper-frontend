@@ -143,7 +143,8 @@
     "errorCodes": {
       "instrumentMarketDataOnly": "Is ionstraim breathnóireachta amháin í seo — cuir orduithe ar ionstraim a thacaíonn le horduithe.",
       "unknownInstrument": "Ní aithnítear an ionstraim seo. Athlódáil an liosta agus bain triail eile as.",
-      "capsViolation": "Sháródh an t-ordú seo teorainneacha sábháilteachta do chuntais. Athbhreithnigh do shocruithe riosca agus bain triail eile as."
+      "capsViolation": "Sháródh an t-ordú seo teorainneacha sábháilteachta do chuntais. Athbhreithnigh do shocruithe riosca agus bain triail eile as.",
+      "idempotencyKeyReused": "Seoladh an t-ordú seo cheana féin. Seiceáil Orduithe sula ndéanfaidh tú iarracht arís."
     }
   }
 }

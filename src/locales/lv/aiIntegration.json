@@ -1,13 +1,13 @@
 {
   "page": {
     "title": "AI integrācija",
-    "subtitle": "Pārvaldiet AI delegātus, kas savienojas ar Snapper, izmantojot MCP.",
+    "subtitle": "Pārvaldiet MI deleģētos lietotājus un pētniekus, kas savienojas ar Snapper, izmantojot MCP.",
     "loading": "Notiek AI integrācijas ielāde…",
     "createDelegate": "Izveidot delegātu"
   },
   "disabled": {
     "title": "AI integrācija ir izslēgta",
-    "message": "Ieslēdziet funkcijas karogu sadaļā Iestatījumi → Funkciju karogi, lai pārvaldītu AI delegātus."
+    "message": "Lai pārvaldītu MI deleģētos lietotājus un pētniekus, iestatījumos iespējojiet MI integrāciju."
   },
   "list": {
     "loadingDelegates": "Notiek delegātu ielāde…",
@@ -20,7 +20,8 @@
       "maxOpenOrders": "Maks. atvērtie rīkojumi",
       "maxDailyUsd": "Maks. dienas USD",
       "status": "Statuss",
-      "actions": "Darbības"
+      "actions": "Darbības",
+      "tokenExpires": "Tokena derīgums"
     },
     "status": {
       "active": "Aktīvs",
@@ -28,7 +29,18 @@
     },
     "default": "noklusējums",
     "details": "Informācija",
-    "viewAriaLabel": "Skatīt delegātu {{label}}"
+    "viewAriaLabel": "Skatīt delegātu {{label}}",
+    "tokenExpiry": {
+      "inactive": "—",
+      "none": "Nav tokena",
+      "noneHint": "Nav reģistrēts neviens neatsaukts piekļuves tokens, piemēram, tikai OAuth delegātam.",
+      "expired": "Beidzies",
+      "soon": "Drīz beigsies",
+      "rotateHint": "Lai nomainītu tokenu, izveidojiet jaunu delegātu, pārslēdziet MCP klientu uz tā tokenu un pēc tam atsauciet šo delegātu."
+    },
+    "title": "MI deleģētie lietotāji",
+    "activeLimit": "Aktīvi: {{count}} / {{limit}}",
+    "loadError": "Neizdevās ielādēt deleģētos lietotājus."
   },
   "wizard": {
     "title": "Izveidot AI delegātu",
@@ -177,5 +189,25 @@
         "message": "Neizdevās ielādēt autorizācijas pieprasījumu. Mēģiniet vēlreiz vēlāk."
       }
     }
+  },
+  "researchers": {
+    "title": "MI pētnieki",
+    "create": "Izveidot pētnieku",
+    "createTitle": "Izveidot MI pētnieku",
+    "createError": "Neizdevās izveidot pētnieku.",
+    "loading": "Notiek pētnieku ielāde…",
+    "loadError": "Neizdevās ielādēt pētniekus.",
+    "emptyTitle": "Vēl nav MI pētnieku",
+    "emptyMessage": "Pētnieki izmanto MCP, lai lasītu datus un iesniegtu analīzes.",
+    "loadingDetail": "Notiek pētnieka ielāde…",
+    "notFound": "Pētnieks nav atrasts vai nav pieejams.",
+    "viewAriaLabel": "Skatīt pētnieku {{label}}",
+    "revokeTitle": "Atsaukt pētnieka “{{label}}” piekļuvi?",
+    "revokeMessage": "Piekļuves pilnvaras tiks atsauktas un sesijas slēgtas. Šo darbību nevar atcelt.",
+    "revokedToast": "Pētnieka piekļuve atsaukta",
+    "revokeError": "Neizdevās atsaukt pētnieka piekļuvi.",
+    "snippetHelp": "Izmantojiet šo piekļuves pilnvaru pētnieka MCP klienta konfigurācijā.",
+    "noTokenHint": "Nav reģistrēta neviena neatsaukta piekļuves pilnvara.",
+    "rotateHint": "Lai nomainītu pilnvaru, izveidojiet jaunu pētnieku, iestatiet viņa pilnvaru MCP klientā un atsauciet šī pētnieka piekļuvi."
   }
 }

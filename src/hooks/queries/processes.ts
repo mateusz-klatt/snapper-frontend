@@ -1,4 +1,4 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { useQuery, useMutation, useQueryClient, type QueryClient } from '@tanstack/react-query'
 import {
   getProcessSchema,
   createProcessConfig,
@@ -25,6 +25,24 @@ import type {
 } from '../../types/api'
 import { queryKeys } from './keys'
 
+function invalidateProcessConfiguration(queryClient: QueryClient): void {
+  void queryClient.invalidateQueries({ queryKey: queryKeys.configuredProcessesAll })
+  void queryClient.invalidateQueries({ queryKey: queryKeys.processSummaryAll })
+  void queryClient.invalidateQueries({ queryKey: queryKeys.strategiesAll })
+}
+
+function invalidateProcessLists(queryClient: QueryClient): void {
+  invalidateProcessConfiguration(queryClient)
+  void queryClient.invalidateQueries({ queryKey: queryKeys.availableProcesses })
+  void queryClient.invalidateQueries({ queryKey: queryKeys.processRunsAll })
+}
+
+function invalidateProcessLifecycle(queryClient: QueryClient, variables: { name: string }): void {
+  void queryClient.invalidateQueries({ queryKey: queryKeys.processStatus })
+  void queryClient.invalidateQueries({ queryKey: queryKeys.processRuntimeForName(variables.name) })
+  invalidateProcessLists(queryClient)
+}
+
 export const useStartProcessByName = () => {
   const queryClient = useQueryClient()
 
@@ -44,17 +62,7 @@ export const useStartProcessByName = () => {
       }),
     retry: 2,
     retryDelay: attemptIndex => Math.min(1000 * 2 ** attemptIndex, 30000),
-    onSuccess: (_data, variables) => {
-      void queryClient.invalidateQueries({ queryKey: queryKeys.processStatus })
-      void queryClient.invalidateQueries({
-        queryKey: queryKeys.processRuntimeForName(variables.name),
-      })
-      void queryClient.invalidateQueries({ queryKey: queryKeys.configuredProcessesAll })
-      void queryClient.invalidateQueries({ queryKey: queryKeys.processSummaryAll })
-      void queryClient.invalidateQueries({ queryKey: queryKeys.strategiesAll })
-      void queryClient.invalidateQueries({ queryKey: queryKeys.availableProcesses })
-      void queryClient.invalidateQueries({ queryKey: queryKeys.processRunsAll })
-    },
+    onSuccess: (_data, variables) => invalidateProcessLifecycle(queryClient, variables),
   })
 }
 
@@ -65,17 +73,7 @@ export const useStopProcessByName = () => {
     mutationFn: ({ name }: { name: string }) => stopProcessByName(name),
     retry: 2,
     retryDelay: attemptIndex => Math.min(1000 * 2 ** attemptIndex, 30000),
-    onSuccess: (_data, variables) => {
-      void queryClient.invalidateQueries({ queryKey: queryKeys.processStatus })
-      void queryClient.invalidateQueries({
-        queryKey: queryKeys.processRuntimeForName(variables.name),
-      })
-      void queryClient.invalidateQueries({ queryKey: queryKeys.configuredProcessesAll })
-      void queryClient.invalidateQueries({ queryKey: queryKeys.processSummaryAll })
-      void queryClient.invalidateQueries({ queryKey: queryKeys.strategiesAll })
-      void queryClient.invalidateQueries({ queryKey: queryKeys.availableProcesses })
-      void queryClient.invalidateQueries({ queryKey: queryKeys.processRunsAll })
-    },
+    onSuccess: (_data, variables) => invalidateProcessLifecycle(queryClient, variables),
   })
 }
 
@@ -87,32 +85,24 @@ export const usePatchProcessDesiredState = () => {
       patchProcessDesiredState(name, body),
     retry: 2,
     retryDelay: attemptIndex => Math.min(1000 * 2 ** attemptIndex, 30000),
-    onSuccess: (_data, variables) => {
-      void queryClient.invalidateQueries({ queryKey: queryKeys.processStatus })
-      void queryClient.invalidateQueries({
-        queryKey: queryKeys.processRuntimeForName(variables.name),
-      })
-      void queryClient.invalidateQueries({ queryKey: queryKeys.configuredProcessesAll })
-      void queryClient.invalidateQueries({ queryKey: queryKeys.processSummaryAll })
-      void queryClient.invalidateQueries({ queryKey: queryKeys.strategiesAll })
-      void queryClient.invalidateQueries({ queryKey: queryKeys.availableProcesses })
-      void queryClient.invalidateQueries({ queryKey: queryKeys.processRunsAll })
-    },
+    onSuccess: (_data, variables) => invalidateProcessLifecycle(queryClient, variables),
   })
 }
 
-export const useUpdateProcessConfig = () => {
+export const useUpdateProcessConfig = (options?: { retry: false }) => {
   const queryClient = useQueryClient()
+  const retry = options?.retry ?? 2
 
   return useMutation({
     mutationFn: ({ name, body }: { name: string; body: ProcessConfigScopeBody }) =>
-      updateProcessConfig(name, body),
-    retry: 2,
+      retry === false
+        ? updateProcessConfig(name, body, { skipRetry: true })
+        : updateProcessConfig(name, body),
+    retry,
     retryDelay: attemptIndex => Math.min(1000 * 2 ** attemptIndex, 30000),
+    ...(retry === false && { networkMode: 'always' as const }),
     onSuccess: (_data, variables) => {
-      void queryClient.invalidateQueries({ queryKey: queryKeys.configuredProcessesAll })
-      void queryClient.invalidateQueries({ queryKey: queryKeys.processSummaryAll })
-      void queryClient.invalidateQueries({ queryKey: queryKeys.strategiesAll })
+      invalidateProcessConfiguration(queryClient)
       void queryClient.invalidateQueries({
         queryKey: queryKeys.processRuntimeForName(variables.name),
       })
@@ -173,11 +163,15 @@ export const useProcessRuns = (options?: {
   })
 }
 
-export const useProcessSchema = (name: string, options?: { enabled?: boolean }) => {
+export const useProcessSchema = (
+  name: string,
+  options?: { enabled?: boolean; refetchOnMount?: 'always' }
+) => {
   return useQuery<ProcessSchemaResponse>({
     queryKey: queryKeys.processSchema(name),
     queryFn: () => getProcessSchema(name),
     enabled: options?.enabled ?? true,
+    refetchOnMount: options?.refetchOnMount ?? true,
     staleTime: 5 * 60 * 1000,
   })
 }
@@ -187,12 +181,6 @@ export const useCreateProcessConfig = () => {
 
   return useMutation<ProcessCreateResponse, Error, ProcessCreateBody>({
     mutationFn: body => createProcessConfig(body),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: queryKeys.configuredProcessesAll })
-      void queryClient.invalidateQueries({ queryKey: queryKeys.processSummaryAll })
-      void queryClient.invalidateQueries({ queryKey: queryKeys.strategiesAll })
-      void queryClient.invalidateQueries({ queryKey: queryKeys.availableProcesses })
-      void queryClient.invalidateQueries({ queryKey: queryKeys.processRunsAll })
-    },
+    onSuccess: () => invalidateProcessLists(queryClient),
   })
 }

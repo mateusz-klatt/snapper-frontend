@@ -143,7 +143,8 @@
     "errorCodes": {
       "instrumentMarketDataOnly": "Ovaj instrument je samo za posmatranje — naloge postavljajte na instrumentu koji podržava izvršenje.",
       "unknownInstrument": "Ovaj instrument nije prepoznat. Ponovo učitajte listu i pokušajte opet.",
-      "capsViolation": "Ovaj nalog bi premašio sigurnosne limite računa. Pregledajte postavke rizika i pokušajte ponovo."
+      "capsViolation": "Ovaj nalog bi premašio sigurnosne limite računa. Pregledajte postavke rizika i pokušajte ponovo.",
+      "idempotencyKeyReused": "Ovaj nalog je već poslan. Provjerite Naloge prije ponovnog pokušaja."
     }
   }
 }

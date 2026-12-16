@@ -10,7 +10,7 @@ import {
 import { useAppStore } from '../../stores/app'
 import { useAuth } from '../../stores/auth'
 import type {
-  UserListResponse,
+  UserDirectoryResponse,
   UserResponse,
   CreateUserBody,
   UpdateUserBody,
@@ -22,7 +22,7 @@ export const useUsers = (includeInactive: boolean) => {
   const { isAuthenticated } = useAuth()
   const asOf = useAppStore(s => s.asOf)
 
-  return useQuery<UserListResponse>({
+  return useQuery<UserDirectoryResponse>({
     queryKey: queryKeys.users(includeInactive, asOf),
     queryFn: () => listUsers(includeInactive),
     enabled: isAuthenticated,

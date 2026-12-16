@@ -143,7 +143,8 @@
     "errorCodes": {
       "instrumentMarketDataOnly": "Este instrumento é apenas para observação — envie ordens em um instrumento com capacidade de execução.",
       "unknownInstrument": "Este instrumento não é reconhecido. Recarregue a lista e tente novamente.",
-      "capsViolation": "Esta ordem excederia os limites de segurança da conta. Revise as configurações de risco e tente novamente."
+      "capsViolation": "Esta ordem excederia os limites de segurança da conta. Revise as configurações de risco e tente novamente.",
+      "idempotencyKeyReused": "Esta ordem já foi enviada. Verifique Ordens antes de tentar novamente."
     }
   }
 }

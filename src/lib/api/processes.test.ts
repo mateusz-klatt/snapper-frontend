@@ -415,4 +415,29 @@ describe('processes API methods', () => {
     expect(url).toContain('/api/processes/p7_heartbeat/config')
     expect(init.method).toBe('PATCH')
   })
+
+  it.each([
+    { status: 401, detail: 'Authentication required' },
+    { status: 403, detail: 'CSRF check failed' },
+  ])('does not replay a guarded scope PATCH after $status', async ({ status, detail }) => {
+    mockFetch.mockResolvedValueOnce(
+      new Response(JSON.stringify({ detail }), {
+        status,
+        headers: { 'Content-Type': 'application/json' },
+      })
+    )
+
+    await expect(
+      updateProcessConfig(
+        'p7_heartbeat',
+        { operator_public_id: 'label:default' },
+        { skipRetry: true }
+      )
+    ).rejects.toMatchObject({ status })
+    expect(mockFetch).toHaveBeenCalledTimes(1)
+    expect(mockFetch).toHaveBeenCalledWith(
+      '/api/processes/p7_heartbeat/config',
+      expect.objectContaining({ method: 'PATCH' })
+    )
+  })
 })

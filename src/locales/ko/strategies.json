@@ -133,12 +133,15 @@
     "walletLabel": "지갑",
     "walletPlaceholder": "지갑을 선택하세요",
     "paperAnnotation": " (모의)",
-    "refUserLabel": "전략 소유자 (사용자)",
+    "refUserLabel": "사용자",
     "refOperatorLabel": "운영자 참조",
     "refWalletLabel": "지갑 참조",
     "referencePlaceholder": "선택",
-    "scopeHelp": "소유자는 사용자 이름으로 확인되며, 전략이 시작될 때 선택한 운영자에 대해 스코프가 검사됩니다.",
-    "noOperatorsWarning": "아직 운영자가 없습니다. 스코프가 지정된 전략을 시작하기 전에 운영자와 스코프 부여를 생성하세요."
+    "scopeHelp": "전략을 시작할 때 선택한 운영자의 범위 안에서 사용자 이름을 확인합니다.",
+    "noOperatorsWarning": "아직 운영자가 없습니다. 스코프가 지정된 전략을 시작하기 전에 운영자와 스코프 부여를 생성하세요.",
+    "refAiReviewerLabel": "AI 검토자 (사용자)",
+    "refAiReviewerHelp": "이 전략의 검토 요청을 처리할 활성 AI 대리인 또는 AI 검토자를 선택하세요.",
+    "referenceUnavailable": "{{value}} (사용 불가)"
   },
   "editScopeModal": {
     "title": "전략 스코프 편집",

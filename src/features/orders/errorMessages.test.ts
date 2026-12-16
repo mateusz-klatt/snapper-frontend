@@ -58,4 +58,13 @@ describe('lookupOrderErrorMessageKey', () => {
       ORDER_ERROR_CODE_KEYS.caps_violation
     )
   })
+
+  it('maps the idempotency_key_reused 409 detail to its message key', () => {
+    expect(
+      lookupOrderErrorMessageKey({
+        error_code: 'idempotency_key_reused',
+        message: 'Idempotency key already used',
+      })
+    ).toBe('idempotencyKeyReused')
+  })
 })

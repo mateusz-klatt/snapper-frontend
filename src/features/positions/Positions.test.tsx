@@ -257,6 +257,7 @@ describe('Positions', () => {
     renderWithProviders(<Positions />)
     expect(screen.getByTestId('position-side-BTC-USD-kraken-live')).toHaveTextContent('LONG')
     expect(screen.getByText('2.5')).toBeInTheDocument()
+    expect(screen.getByText('Unrealized P&L (vs. average entry price)')).toBeInTheDocument()
     expect(screen.getByTestId('position-unrealized-BTC-USD-kraken-live')).toHaveTextContent(
       '+1,000.00 USD'
     )

@@ -133,12 +133,15 @@
     "walletLabel": "Wallet",
     "walletPlaceholder": "Vælg en wallet",
     "paperAnnotation": " (demo)",
-    "refUserLabel": "Strategiejer (bruger)",
+    "refUserLabel": "Bruger",
     "refOperatorLabel": "Operatørreference",
     "refWalletLabel": "Wallet-reference",
     "referencePlaceholder": "Vælg",
-    "scopeHelp": "Ejeren findes via brugernavn og scope-kontrolleres mod den valgte operatør, når strategien startes.",
-    "noOperatorsWarning": "Der findes endnu ingen operatører. Opret en operatør og en scope-tildeling, før du starter en scoped strategi."
+    "scopeHelp": "Når strategien starter, slås brugernavne op inden for den valgte operatørs område.",
+    "noOperatorsWarning": "Der findes endnu ingen operatører. Opret en operatør og en scope-tildeling, før du starter en scoped strategi.",
+    "refAiReviewerLabel": "AI-bedømmer (bruger)",
+    "refAiReviewerHelp": "Vælg en aktiv AI-delegeret eller AI-bedømmer til strategiens anmodninger om bedømmelse.",
+    "referenceUnavailable": "{{value}} (utilgængelig)"
   },
   "editScopeModal": {
     "title": "Rediger strategiens omfang",

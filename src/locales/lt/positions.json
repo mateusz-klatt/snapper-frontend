@@ -101,6 +101,8 @@
     "timeTravelNotice": "Istorinis rodinys: rodomas P&L pagal {{asOf}} žinotus duomenis.",
     "chart": {
       "title": "P&L dinamika",
+      "changeSince": "Pelno ir nuostolių pokytis nuo stebėjimo pradžios ({{time}}).",
+      "firstPoint": "Pelno ir nuostolių pokytis nuo stebėjimo pradžios. Pirmas rodomas taškas: {{time}}.",
       "net": "Grynasis P&L",
       "realized": "Realizuotas P&L",
       "unrealized": "Nerealizuotas P&L",
@@ -228,7 +230,7 @@
     "trailButton": "Slenkamasis stabdymas",
     "quantity": "Kiekis",
     "averageEntry": "Vid. įėjimas",
-    "unrealizedPnl": "Nerealizuotas P&L",
+    "unrealizedPnl": "Nerealizuotas pelnas arba nuostolis (palyginti su vidutine pozicijos atidarymo kaina)",
     "realizedPnl": "Realizuotas P&L",
     "updated": "Atnaujinta {{timestamp}}",
     "mark": "Orientacinė kaina",

@@ -1,6 +1,8 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, expectTypeOf, vi, beforeEach } from 'vitest'
 import { getCookie } from '../utils'
 import { apiClient as sharedApiClient } from '../apiClient'
+import { UserDirectoryProfileSchema, UserProfileSchema } from '../schemas/api.generated.zod'
+import type { UserDirectoryProfile } from '../../types/api'
 import {
   changePassword,
   listUsers,
@@ -81,6 +83,21 @@ describe('user auth API methods', () => {
 
 describe('user management API methods', () => {
   const apiClient = sharedApiClient
+  const directoryProfile = {
+    type: 'user_profile',
+    sequence_id: 0,
+    public_id: 'test-pid',
+    timestamp: '2024-01-01T00:00:00Z',
+    session_id: 'test-sid',
+    username: 'admin',
+    email: 'admin@test.com',
+    role: 'admin',
+    is_active: true,
+    created_at: '2024-01-01T00:00:00Z',
+    operator_public_ids: [],
+    effective_permissions: [],
+    has_active_delegate_registration: false,
+  } satisfies UserDirectoryProfile
   let mockFetch: ReturnType<typeof vi.fn>
 
   beforeEach(() => {
@@ -101,32 +118,32 @@ describe('user management API methods', () => {
         public_id: 'test-pid',
         timestamp: '2024-01-01T00:00:00Z',
         session_id: 'test-sid',
-        payload: [
-          {
-            type: 'user_profile',
-            sequence_id: 0,
-            public_id: 'test-pid',
-            timestamp: '2024-01-01T00:00:00Z',
-            session_id: 'test-sid',
-            username: 'admin',
-            email: 'admin@test.com',
-            role: 'admin',
-            is_active: true,
-            created_at: '2024-01-01T00:00:00Z',
-            operator_public_ids: [],
-            effective_permissions: [],
-          },
-        ],
+        payload: [directoryProfile],
         count: 1,
       }),
     })
     const result = await listUsers(true)
 
     expect(result.payload).toHaveLength(1)
+    expect(result.payload[0]).toHaveProperty('has_active_delegate_registration', false)
+    expect(result.payload[0]).not.toHaveProperty('delegate_public_id')
     expect(mockFetch).toHaveBeenCalledWith(
       '/api/auth/users?include_inactive=true',
       expect.objectContaining({ method: 'GET' })
     )
+  })
+  it('keeps the session delegate identifier out of the directory contract', () => {
+    expectTypeOf<UserDirectoryProfile>().not.toHaveProperty('delegate_public_id')
+    const { has_active_delegate_registration: registration, ...common } = directoryProfile
+    const sessionProfile = { ...common, delegate_public_id: 'delegate-id' }
+
+    expect(UserProfileSchema.safeParse(sessionProfile).success).toBe(true)
+    expect(
+      UserDirectoryProfileSchema.safeParse({
+        ...sessionProfile,
+        has_active_delegate_registration: registration,
+      }).success
+    ).toBe(false)
   })
   it('listUsers appends as_of via get() when time-traveling', async () => {
     apiClient.setTimeTravelAsOf('2024-06-01T12:00:00Z')

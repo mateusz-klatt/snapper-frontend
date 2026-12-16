@@ -271,6 +271,7 @@ export const OrderDataSchema = z
     paired_group_size: z.number().int().nullable().optional(),
     paired_group_index: z.number().int().nullable().optional(),
     paired_group_policy: z.enum(['simultaneous', 'sequential_handoff']).nullable().optional(),
+    idempotency_key: z.string().nullable().optional(),
   })
   .strict()
 
@@ -332,6 +333,7 @@ export const SignalDataSchema = z
     exchange: z.enum(['paper', 'kraken', 'kraken_futures', 'walutomat']),
     side: z.enum(['buy', 'sell']),
     strength: z.number(),
+    max_close_base_qty: z.string().nullable().optional(),
     reason: z.string(),
     price: z.number().nullable().optional(),
     strategy_name: z.string().nullable().optional(),
@@ -449,6 +451,7 @@ export const PositionDataSchema = z
     source_venue_event_id: z.number().int().nullable().optional(),
     position_cycle_public_id: z.string().nullable().optional(),
     wallet_public_id: z.string(),
+    can_protect: z.boolean().nullable().optional(),
   })
   .extend(PositionDisplayFieldsSchema.shape)
   .strict()

@@ -133,12 +133,15 @@
     "walletLabel": "ウォレット",
     "walletPlaceholder": "ウォレットを選択",
     "paperAnnotation": " (ペーパー)",
-    "refUserLabel": "戦略所有者 (ユーザー)",
+    "refUserLabel": "ユーザー",
     "refOperatorLabel": "オペレーター参照",
     "refWalletLabel": "ウォレット参照",
     "referencePlaceholder": "選択",
-    "scopeHelp": "所有者はユーザー名で解決され、戦略の起動時に選択したオペレーターに対してスコープがチェックされます。",
-    "noOperatorsWarning": "オペレーターはまだ存在しません。スコープ付き戦略を起動する前に、オペレーターとスコープ付与を作成してください。"
+    "scopeHelp": "戦略の起動時に、選択したオペレーターの範囲内でユーザー名が解決されます。",
+    "noOperatorsWarning": "オペレーターはまだ存在しません。スコープ付き戦略を起動する前に、オペレーターとスコープ付与を作成してください。",
+    "refAiReviewerLabel": "AI レビュアー（ユーザー）",
+    "refAiReviewerHelp": "この戦略のレビュー依頼を担当する有効な AI デリゲートまたは AI レビュアーを選択してください。",
+    "referenceUnavailable": "{{value}}（利用不可）"
   },
   "editScopeModal": {
     "title": "戦略スコープの編集",

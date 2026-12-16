@@ -101,6 +101,8 @@
     "timeTravelNotice": "Mwonekano wa kihistoria: P&L inaonyeshwa kama ilivyojulikana wakati wa {{asOf}}.",
     "chart": {
       "title": "P&L kwa muda",
+      "changeSince": "Mabadiliko ya faida na hasara tangu ufuatiliaji ulipoanza tarehe {{time}}.",
+      "firstPoint": "Mabadiliko ya faida na hasara tangu ufuatiliaji ulipoanza. Nukta ya kwanza iliyoonyeshwa: {{time}}.",
       "net": "P&L halisi",
       "realized": "P&L iliyopatikana",
       "unrealized": "P&L ambayo bado haijapatikana",
@@ -228,7 +230,7 @@
     "trailButton": "Fuatilia",
     "quantity": "Kiasi",
     "averageEntry": "Entry Wastani",
-    "unrealizedPnl": "P&L ambayo bado haijapatikana",
+    "unrealizedPnl": "Faida au hasara ambayo bado haijapatikana (ikilinganishwa na bei ya wastani ya kufungua nafasi)",
     "realizedPnl": "P&L iliyopatikana",
     "updated": "Imesasishwa {{timestamp}}",
     "mark": "Bei ya marejeleo",

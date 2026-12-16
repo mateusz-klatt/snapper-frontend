@@ -101,6 +101,8 @@
     "timeTravelNotice": "Vēsturiskais skats: redzams P&L pēc datiem, kas bija zināmi {{asOf}} brīdī.",
     "chart": {
       "title": "P&L laika gaitā",
+      "changeSince": "Peļņas un zaudējumu izmaiņas kopš uzskaites sākuma ({{time}}).",
+      "firstPoint": "Peļņas un zaudējumu izmaiņas kopš uzskaites sākuma. Pirmais attēlotais punkts: {{time}}.",
       "net": "Neto P&L",
       "realized": "Realizētais P&L",
       "unrealized": "Nerealizētais P&L",
@@ -228,7 +230,7 @@
     "trailButton": "Slīdošais stops",
     "quantity": "Daudzums",
     "averageEntry": "Vid. ieeja",
-    "unrealizedPnl": "Nerealizētais P&L",
+    "unrealizedPnl": "Nerealizētā peļņa vai zaudējumi (salīdzinot ar vidējo pozīcijas atvēršanas cenu)",
     "realizedPnl": "Realizētais P&L",
     "updated": "Atjaunināts {{timestamp}}",
     "mark": "Atsauces cena",

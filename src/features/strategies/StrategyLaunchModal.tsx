@@ -1,7 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Modal } from '../../components/ui/Modal'
-import type { AvailableProcess, OperatorInfo, UserProfile, WalletInfo } from '../../types/api'
+import type {
+  AvailableProcess,
+  OperatorInfo,
+  UserDirectoryProfile,
+  WalletInfo,
+} from '../../types/api'
 import { useProcessSchema } from '../../hooks/queries/processes'
 import { useOperators, useWallets } from '../../hooks/queries/wallets'
 import { useUsers } from '../../hooks/queries/users'
@@ -82,7 +87,7 @@ export const StrategyLaunchModal: React.FC<Readonly<StrategyLaunchModalProps>> =
   const { data: usersData } = useUsers(false)
   const operators: OperatorInfo[] = operatorsData?.payload ?? []
   const wallets: WalletInfo[] = walletsData?.payload ?? []
-  const users: UserProfile[] = usersData?.payload ?? []
+  const users: UserDirectoryProfile[] = usersData?.payload ?? []
   const referenceParams = useMemo<Record<string, string>>(() => {
     const raw = processSchema.data?.payload.reference_identity_params
 

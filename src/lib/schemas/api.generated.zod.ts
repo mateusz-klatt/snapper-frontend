@@ -796,6 +796,35 @@ export const GcMetricsSchema = _GcMetricsRawSchema as unknown as z.ZodType<
   Components['schemas']['GcMetrics']
 >
 
+const _HaltOpenPositionRawSchema = z
+  .object({
+    wallet_public_id: z.string(),
+    instrument: z.string(),
+    side: z.enum(['long', 'short']),
+    quantity: z.number(),
+  })
+  .strict()
+
+export const HaltOpenPositionSchema = _HaltOpenPositionRawSchema as unknown as z.ZodType<
+  Components['schemas']['HaltOpenPosition']
+>
+
+const _HaltProtectiveCancelRawSchema = z
+  .object({
+    wallet_public_id: z.string().nullable(),
+    exchange: z.string(),
+    instrument: z.string(),
+    client_order_id: z.string().nullable(),
+    exchange_order_id: z.string().nullable(),
+    order_type: z.string(),
+    reduce_only: z.boolean(),
+  })
+  .strict()
+
+export const HaltProtectiveCancelSchema = _HaltProtectiveCancelRawSchema as unknown as z.ZodType<
+  Components['schemas']['HaltProtectiveCancel']
+>
+
 const _HealthTopicsRawSchema = z
   .object({
     active: z.number().int(),
@@ -855,6 +884,153 @@ const _LimitsMetricsRawSchema = z
 
 export const LimitsMetricsSchema = _LimitsMetricsRawSchema as unknown as z.ZodType<
   Components['schemas']['LimitsMetrics']
+>
+
+const _LiveHaltCancelResultRawSchema = z
+  .object({
+    target_command_public_id: z.string(),
+    client_order_id: z.string(),
+    exchange: z.string(),
+    instrument: z.string(),
+    target_status: z.string(),
+    cancel_command_public_id: z.string().nullable(),
+    cancel_status: z.string().nullable(),
+    cancel_error: z.string().nullable(),
+    attempt: z.number().int(),
+    outcome: z.enum(['requested', 'pending', 'failed', 'unrequested']),
+  })
+  .strict()
+
+export const LiveHaltCancelResultSchema = _LiveHaltCancelResultRawSchema as unknown as z.ZodType<
+  Components['schemas']['LiveHaltCancelResult']
+>
+
+const _LiveHaltResetRequestRawSchema = z
+  .object({
+    reason: z.string().min(1).max(256),
+    override_unresolved: z.boolean(),
+    episode_id: z.string().min(1).max(64),
+    release_anchor_ids: z.array(z.string().uuid()).optional(),
+  })
+  .strict()
+
+export const LiveHaltResetRequestSchema = _LiveHaltResetRequestRawSchema as unknown as z.ZodType<
+  Components['schemas']['LiveHaltResetRequest']
+>
+
+const _LiveHaltStateRawSchema = z
+  .object({
+    latched: z.boolean(),
+    episode_id: z.string().nullable(),
+    reason: z.string(),
+    actor_kind: z.string(),
+    actor: z.string(),
+    latched_at: z.iso.datetime().nullable(),
+    changed_at: z.iso.datetime(),
+  })
+  .strict()
+
+export const LiveHaltStateSchema = _LiveHaltStateRawSchema as unknown as z.ZodType<
+  Components['schemas']['LiveHaltState']
+>
+
+const _LiveHaltStopRequestRawSchema = z
+  .object({
+    reason: z.string().min(1).max(256),
+  })
+  .strict()
+
+export const LiveHaltStopRequestSchema = _LiveHaltStopRequestRawSchema as unknown as z.ZodType<
+  Components['schemas']['LiveHaltStopRequest']
+>
+
+const _LiveLossFundingRequestRawSchema = z
+  .object({
+    wallet_public_id: z.string().uuid(),
+    reason: z.string().min(1).max(256),
+    anchor_id: z.string().uuid(),
+    ledger_ids: z.array(z.string().min(1).max(64)),
+  })
+  .strict()
+
+export const LiveLossFundingRequestSchema =
+  _LiveLossFundingRequestRawSchema as unknown as z.ZodType<
+    Components['schemas']['LiveLossFundingRequest']
+  >
+
+const _LiveLossReanchorRequestRawSchema = z
+  .object({
+    wallet_public_id: z.string().uuid(),
+    reason: z.string().min(1).max(256),
+    confirm_no_pending_withdrawals: z.boolean(),
+    anchor_id: z.string().uuid(),
+    confirm_new_budget: z.boolean(),
+  })
+  .strict()
+
+export const LiveLossReanchorRequestSchema =
+  _LiveLossReanchorRequestRawSchema as unknown as z.ZodType<
+    Components['schemas']['LiveLossReanchorRequest']
+  >
+
+const _LiveLossSealRequestRawSchema = z
+  .object({
+    wallet_public_id: z.string().uuid(),
+    reason: z.string().min(1).max(256),
+    confirm_no_pending_withdrawals: z.boolean(),
+  })
+  .strict()
+
+export const LiveLossSealRequestSchema = _LiveLossSealRequestRawSchema as unknown as z.ZodType<
+  Components['schemas']['LiveLossSealRequest']
+>
+
+const _LossAnchorStatusRawSchema = z
+  .object({
+    anchor_id: z.string(),
+    kind: z.string(),
+    equity_eur: z.string(),
+    sealed_at: z.iso.datetime(),
+    changed_at: z.iso.datetime(),
+    reason: z.string(),
+    actor: z.string(),
+  })
+  .strict()
+
+export const LossAnchorStatusSchema = _LossAnchorStatusRawSchema as unknown as z.ZodType<
+  Components['schemas']['LossAnchorStatus']
+>
+
+const _LossFundingStatusRawSchema = z
+  .object({
+    ledger_id: z.string(),
+    entry_type: z.string(),
+    subtype: z.string(),
+    asset: z.string(),
+    amount: z.string(),
+    fee: z.string(),
+    ledger_time: z.iso.datetime(),
+    detected_at: z.iso.datetime(),
+    proposed_eur: z.string().nullable(),
+    minimum_eur: z.string().nullable(),
+  })
+  .strict()
+
+export const LossFundingStatusSchema = _LossFundingStatusRawSchema as unknown as z.ZodType<
+  Components['schemas']['LossFundingStatus']
+>
+
+const _LossHoldingRawSchema = z
+  .object({
+    asset: z.string(),
+    quantity: z.string(),
+    value_eur: z.string().nullable(),
+    stale: z.boolean(),
+  })
+  .strict()
+
+export const LossHoldingSchema = _LossHoldingRawSchema as unknown as z.ZodType<
+  Components['schemas']['LossHolding']
 >
 
 const _MarketDataCoverageExchangeRawSchema = z
@@ -1000,6 +1176,12 @@ export const OrphanSweepResultDataSchema = _OrphanSweepResultDataRawSchema as un
   Components['schemas']['OrphanSweepResultData']
 >
 
+const _OutageStageRawSchema = z.enum(['none', 'block', 'latch'])
+
+export const OutageStageSchema = _OutageStageRawSchema as unknown as z.ZodType<
+  Components['schemas']['OutageStage']
+>
+
 const _PairedHaltInfoRawSchema = z
   .object({
     type: z.literal('paired_halt_info'),
@@ -1090,6 +1272,8 @@ const _PermissionRawSchema = z.enum([
   'read:notifications',
   'manage:notification_devices',
   'manage:paired_execution',
+  'stop:live_trading',
+  'reset:live_halt',
 ])
 
 export const PermissionSchema = _PermissionRawSchema as unknown as z.ZodType<
@@ -1548,6 +1732,7 @@ const _ResearcherReadRawSchema = z
     created_by_user_public_id: z.string(),
     created_at: z.iso.datetime(),
     is_active: z.boolean(),
+    token_expires_at: z.iso.datetime().nullable().optional(),
   })
   .strict()
 
@@ -2070,6 +2255,7 @@ const _UserAlertDefaultBodyRawSchema = z
       'margin_warning',
       'critical_system_error',
       'drift',
+      'live_halt_latched',
     ]),
     enabled: z.boolean().optional(),
     min_priority: z.enum(['low', 'medium', 'high']).optional(),
@@ -2158,6 +2344,7 @@ const _DeviceAlertPrefBodyRawSchema = z
       'margin_warning',
       'critical_system_error',
       'drift',
+      'live_halt_latched',
     ]),
     operator_public_id: z.string().nullable().optional(),
     wallet_public_id: z.string().nullable().optional(),
@@ -2892,6 +3079,18 @@ export const GapDetectionStatsSchema = _GapDetectionStatsRawSchema as unknown as
   Components['schemas']['GapDetectionStats']
 >
 
+const _HaltProtectionRawSchema = z
+  .object({
+    protective_cancels_state: z.enum(['pending', 'known', 'unknown']),
+    cancelled_protective_orders: z.array(HaltProtectiveCancelSchema).nullable().optional(),
+    open_positions: z.array(HaltOpenPositionSchema).nullable().optional(),
+  })
+  .strict()
+
+export const HaltProtectionSchema = _HaltProtectionRawSchema as unknown as z.ZodType<
+  Components['schemas']['HaltProtection']
+>
+
 const _InstrumentCapabilityListResponseRawSchema = z
   .object({
     type: z.literal('instrument_capability_list'),
@@ -2940,6 +3139,36 @@ export const MarketFeedHealthPayloadSchema =
   _MarketFeedHealthPayloadRawSchema as unknown as z.ZodType<
     Components['schemas']['MarketFeedHealthPayload']
   >
+
+const _OtherAccountBudgetRawSchema = z
+  .object({
+    account_id: z.string(),
+    anchor: LossAnchorStatusSchema,
+  })
+  .strict()
+
+export const OtherAccountBudgetSchema = _OtherAccountBudgetRawSchema as unknown as z.ZodType<
+  Components['schemas']['OtherAccountBudget']
+>
+
+const _LossSampleStatusRawSchema = z
+  .object({
+    requested_at: z.iso.datetime(),
+    age_seconds: z.number(),
+    valid: z.boolean(),
+    invalid_reason: z.string().nullable(),
+    kraken_eur: z.string().nullable(),
+    own_eur: z.string().nullable(),
+    equity_eur: z.string().nullable(),
+    breach: z.boolean(),
+    exposure: z.boolean(),
+    holdings: z.array(LossHoldingSchema),
+  })
+  .strict()
+
+export const LossSampleStatusSchema = _LossSampleStatusRawSchema as unknown as z.ZodType<
+  Components['schemas']['LossSampleStatus']
+>
 
 const _MarketDataCoveragePayloadRawSchema = z
   .object({
@@ -3420,6 +3649,41 @@ export const ResearcherCreatedPayloadSchema =
     Components['schemas']['ResearcherCreatedPayload']
   >
 
+const _ResearcherListResponseRawSchema = z
+  .object({
+    type: z.literal('researcher_list'),
+    sequence_id: z.number().int(),
+    public_id: z.string(),
+    timestamp: z.iso.datetime(),
+    session_id: z.string(),
+    topic: z.string().nullable().optional(),
+    payload: z.array(ResearcherReadSchema),
+    count: z.number().int(),
+    active_limit: z.number().int().nullable().optional(),
+  })
+  .strict()
+
+export const ResearcherListResponseSchema =
+  _ResearcherListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['ResearcherListResponse']
+  >
+
+const _ResearcherResponseRawSchema = z
+  .object({
+    type: z.literal('researcher_response'),
+    sequence_id: z.number().int(),
+    public_id: z.string(),
+    timestamp: z.iso.datetime(),
+    session_id: z.string(),
+    topic: z.string().nullable().optional(),
+    payload: ResearcherReadSchema,
+  })
+  .strict()
+
+export const ResearcherResponseSchema = _ResearcherResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['ResearcherResponse']
+>
+
 const _RestRateDataRawSchema = z
   .object({
     type: z.literal('rest_rate'),
@@ -3786,24 +4050,37 @@ export const UserAlertDefaultResponseSchema =
     Components['schemas']['UserAlertDefaultResponse']
   >
 
-const _UserProfileRawSchema = z
-  .object({
-    type: z.literal('user_profile'),
-    sequence_id: z.number().int(),
-    public_id: z.string(),
-    timestamp: z.iso.datetime(),
-    session_id: z.string(),
-    topic: z.string().nullable().optional(),
-    username: z.string(),
-    email: z.string().nullable().optional(),
-    role: UserRoleSchema,
-    is_active: z.boolean(),
-    created_at: z.iso.datetime(),
-    operator_public_ids: z.array(z.string()),
-    primary_operator_public_id: z.string().nullable().optional(),
-    active_wallet_public_id: z.string().nullable().optional(),
-    default_language: z.string().nullable().optional(),
-    effective_permissions: z.array(PermissionSchema),
+const _UserDirectoryProfileUserProfileFieldsSchema = z.object({
+  type: z.literal('user_profile'),
+  sequence_id: z.number().int(),
+  public_id: z.string(),
+  timestamp: z.iso.datetime(),
+  session_id: z.string(),
+  topic: z.string().nullable().optional(),
+  username: z.string(),
+  email: z.string().nullable().optional(),
+  role: UserRoleSchema,
+  is_active: z.boolean(),
+  created_at: z.iso.datetime(),
+  operator_public_ids: z.array(z.string()),
+  primary_operator_public_id: z.string().nullable().optional(),
+  active_wallet_public_id: z.string().nullable().optional(),
+  default_language: z.string().nullable().optional(),
+  effective_permissions: z.array(PermissionSchema),
+})
+
+const _UserDirectoryProfileRawSchema = _UserDirectoryProfileUserProfileFieldsSchema
+  .extend({
+    has_active_delegate_registration: z.boolean(),
+  })
+  .strict()
+
+export const UserDirectoryProfileSchema = _UserDirectoryProfileRawSchema as unknown as z.ZodType<
+  Components['schemas']['UserDirectoryProfile']
+>
+
+const _UserProfileRawSchema = _UserDirectoryProfileUserProfileFieldsSchema
+  .extend({
     delegate_public_id: z.string().nullable().optional(),
   })
   .strict()
@@ -4102,6 +4379,23 @@ const _DelegateDeactivateRequestRawSchema = z
 export const DelegateDeactivateRequestSchema =
   _DelegateDeactivateRequestRawSchema as unknown as z.ZodType<
     Components['schemas']['DelegateDeactivateRequest']
+  >
+
+const _ResearcherDeactivateRequestRawSchema = z
+  .object({
+    type: z.literal('researcher_deactivate_request').optional(),
+    sequence_id: z.number().int(),
+    public_id: z.string(),
+    timestamp: z.iso.datetime(),
+    session_id: z.string(),
+    topic: z.string().nullable().optional(),
+    payload: DelegateDeactivateBodySchema,
+  })
+  .strict()
+
+export const ResearcherDeactivateRequestSchema =
+  _ResearcherDeactivateRequestRawSchema as unknown as z.ZodType<
+    Components['schemas']['ResearcherDeactivateRequest']
   >
 
 const _AiReviewDecisionCommandRawSchema = z
@@ -4634,6 +4928,20 @@ export const HealthCheckDataSchema = _HealthCheckDataRawSchema as unknown as z.Z
   Components['schemas']['HealthCheckData']
 >
 
+const _LiveHaltSweepReportRawSchema = z
+  .object({
+    state: LiveHaltStateSchema,
+    already_latched: z.boolean(),
+    results: z.array(LiveHaltCancelResultSchema),
+    sweep_error: z.string().nullable().optional(),
+    protection: HaltProtectionSchema,
+  })
+  .strict()
+
+export const LiveHaltSweepReportSchema = _LiveHaltSweepReportRawSchema as unknown as z.ZodType<
+  Components['schemas']['LiveHaltSweepReport']
+>
+
 const _MarketFeedHealthResponseRawSchema = z
   .object({
     type: z.literal('market_feed_health'),
@@ -4650,6 +4958,27 @@ export const MarketFeedHealthResponseSchema =
   _MarketFeedHealthResponseRawSchema as unknown as z.ZodType<
     Components['schemas']['MarketFeedHealthResponse']
   >
+
+const _LiveLossStatusRawSchema = z
+  .object({
+    wallet_public_id: z.string(),
+    account_id: z.string().nullable(),
+    limit_eur: z.string(),
+    anchor: LossAnchorStatusSchema.nullable(),
+    loss_eur: z.string().nullable(),
+    newest_sample: LossSampleStatusSchema.nullable(),
+    last_valid_sample: LossSampleStatusSchema.nullable(),
+    breach: z.boolean(),
+    blindness: OutageStageSchema,
+    exposure_block: z.string().nullable(),
+    pending_funding: z.array(LossFundingStatusSchema),
+    other_account_budgets: z.array(OtherAccountBudgetSchema),
+  })
+  .strict()
+
+export const LiveLossStatusSchema = _LiveLossStatusRawSchema as unknown as z.ZodType<
+  Components['schemas']['LiveLossStatus']
+>
 
 const _MarketDataCoverageResponseRawSchema = z
   .object({
@@ -5003,6 +5332,23 @@ const _DbStatsResponseRawSchema = z
 
 export const DbStatsResponseSchema = _DbStatsResponseRawSchema as unknown as z.ZodType<
   Components['schemas']['DbStatsResponse']
+>
+
+const _UserDirectoryResponseRawSchema = z
+  .object({
+    type: z.literal('user_list'),
+    sequence_id: z.number().int(),
+    public_id: z.string(),
+    timestamp: z.iso.datetime(),
+    session_id: z.string(),
+    topic: z.string().nullable().optional(),
+    payload: z.array(UserDirectoryProfileSchema),
+    count: z.number().int(),
+  })
+  .strict()
+
+export const UserDirectoryResponseSchema = _UserDirectoryResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['UserDirectoryResponse']
 >
 
 const _LoginDataRawSchema = z
@@ -5444,6 +5790,7 @@ const _PendingReviewSummaryItemRawSchema = z
     fanout_after: z.iso.datetime(),
     instrument: z.string().nullable().optional(),
     signal_envelope: z.record(z.string(), z.any()).nullable().optional(),
+    can_decide: z.boolean(),
   })
   .strict()
 
@@ -5952,6 +6299,7 @@ const _DelegateReadRawSchema = z
     created_at: z.iso.datetime(),
     is_active: z.boolean(),
     caps: DelegateCapsBodySchema,
+    token_expires_at: z.iso.datetime().nullable().optional(),
   })
   .strict()
 
@@ -6252,6 +6600,7 @@ const _DelegateListResponseRawSchema = z
     topic: z.string().nullable().optional(),
     payload: z.array(DelegateReadSchema),
     count: z.number().int(),
+    active_limit: z.number().int().nullable().optional(),
   })
   .strict()
 
@@ -6409,6 +6758,8 @@ export type FxExclusionReason = Components['schemas']['FxExclusionReason']
 export type FxShadowPinMetrics = Components['schemas']['FxShadowPinMetrics']
 export type GapStats = Components['schemas']['GapStats']
 export type GcMetrics = Components['schemas']['GcMetrics']
+export type HaltOpenPosition = Components['schemas']['HaltOpenPosition']
+export type HaltProtectiveCancel = Components['schemas']['HaltProtectiveCancel']
 export type HealthTopics = Components['schemas']['HealthTopics']
 export type InstrumentCapabilityData = Components['schemas']['InstrumentCapabilityData']
 export type InstrumentDetailData = Components['schemas']['InstrumentDetailData']
@@ -6416,6 +6767,16 @@ export type InstrumentFeedHealthRowSchema = Components['schemas']['InstrumentFee
 export type InstrumentListResponse = Components['schemas']['InstrumentListResponse']
 export type JsonPrimitive = Components['schemas']['JsonPrimitive']
 export type LimitsMetrics = Components['schemas']['LimitsMetrics']
+export type LiveHaltCancelResult = Components['schemas']['LiveHaltCancelResult']
+export type LiveHaltResetRequest = Components['schemas']['LiveHaltResetRequest']
+export type LiveHaltState = Components['schemas']['LiveHaltState']
+export type LiveHaltStopRequest = Components['schemas']['LiveHaltStopRequest']
+export type LiveLossFundingRequest = Components['schemas']['LiveLossFundingRequest']
+export type LiveLossReanchorRequest = Components['schemas']['LiveLossReanchorRequest']
+export type LiveLossSealRequest = Components['schemas']['LiveLossSealRequest']
+export type LossAnchorStatus = Components['schemas']['LossAnchorStatus']
+export type LossFundingStatus = Components['schemas']['LossFundingStatus']
+export type LossHolding = Components['schemas']['LossHolding']
 export type MarketDataCoverageExchange = Components['schemas']['MarketDataCoverageExchange']
 export type MemoryMetrics = Components['schemas']['MemoryMetrics']
 export type MessageResponse = Components['schemas']['MessageResponse']
@@ -6425,6 +6786,7 @@ export type NotificationMetricsData = Components['schemas']['NotificationMetrics
 export type OperatorInfo = Components['schemas']['OperatorInfo']
 export type OrderData = Components['schemas']['OrderData']
 export type OrphanSweepResultData = Components['schemas']['OrphanSweepResultData']
+export type OutageStage = Components['schemas']['OutageStage']
 export type PairedHaltInfo = Components['schemas']['PairedHaltInfo']
 export type PairedLegExposure = Components['schemas']['PairedLegExposure']
 export type Permission = Components['schemas']['Permission']
@@ -6568,11 +6930,14 @@ export type FrontMonthResponse = Components['schemas']['FrontMonthResponse']
 export type ExcludedMarketSnapshotFxInstrument =
   Components['schemas']['ExcludedMarketSnapshotFxInstrument']
 export type GapDetectionStats = Components['schemas']['GapDetectionStats']
+export type HaltProtection = Components['schemas']['HaltProtection']
 export type InstrumentCapabilityListResponse =
   Components['schemas']['InstrumentCapabilityListResponse']
 export type InstrumentDetailListResponse = Components['schemas']['InstrumentDetailListResponse']
 export type MarketFeedHealthPayload = Components['schemas']['MarketFeedHealthPayload']
 export type JsonValue = Components['schemas']['JsonValue']
+export type OtherAccountBudget = Components['schemas']['OtherAccountBudget']
+export type LossSampleStatus = Components['schemas']['LossSampleStatus']
 export type MarketDataCoveragePayload = Components['schemas']['MarketDataCoveragePayload']
 export type NotificationDeviceListResponse = Components['schemas']['NotificationDeviceListResponse']
 export type NotificationDeviceResponse = Components['schemas']['NotificationDeviceResponse']
@@ -6605,6 +6970,8 @@ export type SetCredentialReconciliationMethodBody =
   Components['schemas']['SetCredentialReconciliationMethodBody']
 export type RelatedInstrumentsGroup = Components['schemas']['RelatedInstrumentsGroup']
 export type ResearcherCreatedPayload = Components['schemas']['ResearcherCreatedPayload']
+export type ResearcherListResponse = Components['schemas']['ResearcherListResponse']
+export type ResearcherResponse = Components['schemas']['ResearcherResponse']
 export type RestRateData = Components['schemas']['RestRateData']
 export type RetentionRunData = Components['schemas']['RetentionRunData']
 export type ContinuousSeriesPartialResponse =
@@ -6627,6 +6994,7 @@ export type UnderlyingInstrumentListResponse =
   Components['schemas']['UnderlyingInstrumentListResponse']
 export type UserAlertDefaultListResponse = Components['schemas']['UserAlertDefaultListResponse']
 export type UserAlertDefaultResponse = Components['schemas']['UserAlertDefaultResponse']
+export type UserDirectoryProfile = Components['schemas']['UserDirectoryProfile']
 export type UserProfile = Components['schemas']['UserProfile']
 export type CreateUserBody = Components['schemas']['CreateUserBody']
 export type UpdateUserBody = Components['schemas']['UpdateUserBody']
@@ -6646,6 +7014,7 @@ export type SettingUpdate = Components['schemas']['SettingUpdate']
 export type UpdatePushBetaUsersCommand = Components['schemas']['UpdatePushBetaUsersCommand']
 export type RemoveSettingRequest = Components['schemas']['RemoveSettingRequest']
 export type DelegateDeactivateRequest = Components['schemas']['DelegateDeactivateRequest']
+export type ResearcherDeactivateRequest = Components['schemas']['ResearcherDeactivateRequest']
 export type AiReviewDecisionCommand = Components['schemas']['AiReviewDecisionCommand']
 export type UpdateUserAlertDefaultCommand = Components['schemas']['UpdateUserAlertDefaultCommand']
 export type RegisterAndroidDeviceCommand = Components['schemas']['RegisterAndroidDeviceCommand']
@@ -6677,8 +7046,10 @@ export type ConsentRequestResponse = Components['schemas']['ConsentRequestRespon
 export type EgressHealthData = Components['schemas']['EgressHealthData']
 export type MarketSnapshotFreshnessData = Components['schemas']['MarketSnapshotFreshnessData']
 export type HealthCheckData = Components['schemas']['HealthCheckData']
+export type LiveHaltSweepReport = Components['schemas']['LiveHaltSweepReport']
 export type MarketFeedHealthResponse = Components['schemas']['MarketFeedHealthResponse']
 export type JsonObject = Components['schemas']['JsonObject']
+export type LiveLossStatus = Components['schemas']['LiveLossStatus']
 export type MarketDataCoverageResponse = Components['schemas']['MarketDataCoverageResponse']
 export type PairedExecutionIncident = Components['schemas']['PairedExecutionIncident']
 export type PairedGroupTerminalizeResponse = Components['schemas']['PairedGroupTerminalizeResponse']
@@ -6702,6 +7073,7 @@ export type SystemMetricsResponse = Components['schemas']['SystemMetricsResponse
 export type SystemMetricsHistoryResponse = Components['schemas']['SystemMetricsHistoryResponse']
 export type HandoverScopeGrantResponse = Components['schemas']['HandoverScopeGrantResponse']
 export type DbStatsResponse = Components['schemas']['DbStatsResponse']
+export type UserDirectoryResponse = Components['schemas']['UserDirectoryResponse']
 export type LoginData = Components['schemas']['LoginData']
 export type RefreshData = Components['schemas']['RefreshData']
 export type UserListResponse = Components['schemas']['UserListResponse']

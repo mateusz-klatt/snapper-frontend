@@ -50,6 +50,7 @@ describe('ai-reviews API methods', () => {
               status: 'pending',
               deadline: '2026-04-27T10:05:00Z',
               fanout_after: '2026-04-27T10:00:00Z',
+              can_decide: true,
             },
           ],
           count: 1,

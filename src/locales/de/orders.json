@@ -143,7 +143,8 @@
     "errorCodes": {
       "instrumentMarketDataOnly": "Dieses Instrument dient nur zur Beobachtung — platzieren Sie Orders auf einem ausführungsfähigen Instrument.",
       "unknownInstrument": "Dieses Instrument wird nicht erkannt. Liste neu laden und erneut versuchen.",
-      "capsViolation": "Diese Order würde die Sicherheitslimits Ihres Kontos überschreiten. Prüfen Sie Ihre Risikoeinstellungen und versuchen Sie es erneut."
+      "capsViolation": "Diese Order würde die Sicherheitslimits Ihres Kontos überschreiten. Prüfen Sie Ihre Risikoeinstellungen und versuchen Sie es erneut.",
+      "idempotencyKeyReused": "Diese Order wurde bereits übermittelt. Prüfen Sie Orders, bevor Sie es erneut versuchen."
     }
   }
 }

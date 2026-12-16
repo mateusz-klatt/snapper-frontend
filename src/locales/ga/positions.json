@@ -101,6 +101,8 @@
     "timeTravelNotice": "Amharc stairiúil: P&L á thaispeáint de réir an eolais a bhí ar fáil ag {{asOf}}.",
     "chart": {
       "title": "P&L le himeacht ama",
+      "changeSince": "Athrú ar bhrabús agus caillteanas ó {{time}}, nuair a thosaigh an rianú.",
+      "firstPoint": "Athrú ar bhrabús agus caillteanas ó thús an rianaithe. An chéad phointe a thaispeántar: {{time}}.",
       "net": "P&L glan",
       "realized": "P&L réadaithe",
       "unrealized": "P&L neamhréadaithe",
@@ -228,7 +230,7 @@
     "trailButton": "Trailing",
     "quantity": "Cainníocht",
     "averageEntry": "Meániontráil",
-    "unrealizedPnl": "P&L neamhréadaithe",
+    "unrealizedPnl": "Brabús nó caillteanas neamhréadaithe (i gcomparáid leis an meánphraghas iontrála)",
     "realizedPnl": "P&L réadaithe",
     "updated": "Nuashonraithe {{timestamp}}",
     "mark": "Praghas marcála",
