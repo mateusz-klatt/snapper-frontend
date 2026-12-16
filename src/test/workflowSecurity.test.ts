@@ -535,7 +535,7 @@ const FORBIDDEN_NON_SCAN_JOB_KEYS = new Set(['name', 'strategy', 'uses'])
 const EXPECTED_TEST_COVERAGE_SCRIPT =
   "vitest run --coverage && pnpm test:scripts:coverage && node -e \"const fs=require('node:fs');fs.appendFileSync('coverage/lcov.info',fs.readFileSync('coverage/scripts-lcov.info'))\""
 const EXPECTED_TEST_SCRIPTS_COVERAGE_SCRIPT =
-  "node -e \"require('node:fs').mkdirSync('coverage',{recursive:true})\" && node --test --experimental-test-coverage --test-coverage-lines=100 --test-coverage-functions=100 --test-coverage-branches=100 --test-coverage-include=scripts/build-screenshot-index.mjs --test-coverage-include=scripts/check-i18n.mjs --test-coverage-include=scripts/check-no-comments.mjs --test-coverage-include=scripts/vendor-icons.mjs --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/scripts-lcov.info scripts/sonar-coverage.test.mjs"
+  "node -e \"require('node:fs').mkdirSync('coverage',{recursive:true})\" && node --test --experimental-test-coverage --test-coverage-lines=100 --test-coverage-functions=100 --test-coverage-branches=100 --test-coverage-include=scripts/build-screenshot-index.mjs --test-coverage-include=scripts/check-bundle-budget.mjs --test-coverage-include=scripts/check-i18n.mjs --test-coverage-include=scripts/check-no-comments.mjs --test-coverage-include=scripts/vendor-icons.mjs --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/scripts-lcov.info scripts/sonar-coverage.test.mjs"
 
 const workflowFileSetViolations = (filenames: readonly string[]): string[] => {
   const sorted = [...filenames].sort()
