@@ -34,7 +34,8 @@
     "loading": "Notiek P&L laika skalas ielāde…",
     "error": {
       "title": "Neizdevās ielādēt P&L laika skalu",
-      "message": "Pēc brīža mēģiniet vēlreiz."
+      "message": "Pēc brīža mēģiniet vēlreiz.",
+      "shortenRange": "Izvēlieties īsāku periodu."
     },
     "empty": {
       "title": "Nav P&L vēstures",

@@ -34,7 +34,8 @@
     "loading": "Načítava sa časová os P&L…",
     "error": {
       "title": "Časovú os P&L sa nepodarilo načítať",
-      "message": "O chvíľu to skúste znova."
+      "message": "O chvíľu to skúste znova.",
+      "shortenRange": "Vyberte kratšie obdobie."
     },
     "empty": {
       "title": "Žiadna história P&L",

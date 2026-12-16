@@ -34,7 +34,8 @@
     "loading": "Amlíne P&L á lódáil…",
     "error": {
       "title": "Níorbh fhéidir an amlíne P&L a lódáil",
-      "message": "Bain triail eile as ar ball."
+      "message": "Bain triail eile as ar ball.",
+      "shortenRange": "Roghnaigh fuinneog ama níos giorra."
     },
     "empty": {
       "title": "Níl aon stair P&L ann",

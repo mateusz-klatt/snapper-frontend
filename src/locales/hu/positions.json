@@ -34,7 +34,8 @@
     "loading": "P&L-idővonal betöltése…",
     "error": {
       "title": "Nem sikerült betölteni a P&L-idővonalat",
-      "message": "Próbálja újra rövidesen."
+      "message": "Próbálja újra rövidesen.",
+      "shortenRange": "Válasszon rövidebb időablakot."
     },
     "empty": {
       "title": "Nincsenek P&L-előzmények",

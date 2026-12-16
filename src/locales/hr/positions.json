@@ -34,7 +34,8 @@
     "loading": "Učitavanje vremenskog prikaza P&L-a…",
     "error": {
       "title": "Nije moguće učitati vremenski prikaz P&L-a",
-      "message": "Pokušajte ponovno za nekoliko trenutaka."
+      "message": "Pokušajte ponovno za nekoliko trenutaka.",
+      "shortenRange": "Odaberite kraći vremenski raspon."
     },
     "empty": {
       "title": "Nema povijesti P&L-a",

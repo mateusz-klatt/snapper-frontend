@@ -34,7 +34,8 @@
     "loading": "正在載入 P&L 時間線…",
     "error": {
       "title": "無法載入 P&L 時間線",
-      "message": "請稍後重試。"
+      "message": "請稍後重試。",
+      "shortenRange": "請選擇更短的時間範圍。"
     },
     "empty": {
       "title": "沒有 P&L 歷史記錄",
