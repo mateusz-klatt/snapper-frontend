@@ -10,9 +10,8 @@ import { useSignals } from '../../hooks/queries/signals'
 import { formatDate } from '../../lib/dateFormat'
 import type { AppLocale } from '../../i18n/types'
 import type { Signal } from '../../types/entities'
-import { formatQuoted, quoteCurrency } from '../positions/instrumentQuote'
 import { TargetBadge } from './TargetBadge'
-import { targetDirection, targetQuantity } from './target'
+import { signalPrice, targetDirection, targetQuantity } from './target'
 
 const SignalCard: React.FC<{ signal: Signal }> = ({ signal }) => {
   const { t, i18n } = useTranslation('signals')
@@ -52,9 +51,7 @@ const SignalCard: React.FC<{ signal: Signal }> = ({ signal }) => {
         <div>
           <div className='text-muted-500'>{t('card.price')}</div>
           <div className='break-words font-mono text-alpine-900'>
-            {signal.price == null
-              ? t('card.noPrice')
-              : formatQuoted(signal.price, quoteCurrency(signal.instrument))}
+            {signal.price == null ? t('card.noPrice') : signalPrice(signal, signal.price)}
           </div>
         </div>
         <div>
@@ -83,7 +80,9 @@ export const Signals: React.FC = () => {
     new Set(signals.map(signal => signal.strategyName).filter(Boolean))
   )
   const filteredSignals = signals.filter(
-    signal => strategyFilter === 'all' || signal.strategyName === strategyFilter
+    signal =>
+      Number.isFinite(signal.strength) &&
+      (strategyFilter === 'all' || signal.strategyName === strategyFilter)
   )
   const totalSignals = filteredSignals.length
   const counts = { long: 0, short: 0, flat: 0 }

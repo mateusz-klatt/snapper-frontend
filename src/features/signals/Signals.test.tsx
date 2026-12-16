@@ -235,7 +235,9 @@ describe('Signals', () => {
 
     renderSignals(queryClient)
     await screen.findByText('BTC-USD')
-    expect(screen.getAllByText('2').length).toBeGreaterThanOrEqual(1)
+    expect(screen.getAllByText('Long')[0]?.parentElement).toHaveTextContent('2Long')
+    expect(screen.getByText('Short').parentElement).toHaveTextContent('0Short')
+    expect(screen.getByText('Flat').parentElement).toHaveTextContent('0Flat')
     expect(screen.getAllByText('Long')).toHaveLength(3)
   })
   it('counts short targets without counting long or flat targets', async () => {
@@ -272,7 +274,9 @@ describe('Signals', () => {
 
     renderSignals(queryClient)
     await screen.findByText('BTC-USD')
-    expect(screen.getAllByText('2').length).toBeGreaterThanOrEqual(1)
+    expect(screen.getAllByText('Short')[0]?.parentElement).toHaveTextContent('2Short')
+    expect(screen.getByText('Long').parentElement).toHaveTextContent('0Long')
+    expect(screen.getByText('Flat').parentElement).toHaveTextContent('0Flat')
     expect(screen.getAllByText('Short')).toHaveLength(3)
   })
   it('shows target amounts in base units and prices in quote units', async () => {
@@ -297,7 +301,7 @@ describe('Signals', () => {
 
       vi.mocked(getSignals).mockResolvedValueOnce({
         payload: [
-          { ...signal, side, strength: 0, reason: 'Target zero' },
+          { ...signal, side, strength: -0, reason: 'Target zero' },
           { ...signal, side: 'buy', strength: 0.0004, reason: 'Target one lot' },
         ],
       } as never)
@@ -311,23 +315,62 @@ describe('Signals', () => {
       expect(screen.queryByText(/BUY|SELL|%|\$/)).not.toBeInTheDocument()
     }
   )
-  it('preserves fractional values without guessing the units of an unparsed instrument', async () => {
+  it.each(['BTC-USD-BTNL', 'BTC-USD-PERP', 'BTC-USD-260925-INV', 'BTC/USD'])(
+    'keeps venue and contract suffixes out of the units on %s',
+    async instrument => {
+      vi.mocked(getSignals).mockResolvedValueOnce({
+        payload: [
+          {
+            instrument,
+            exchange: 'paper',
+            timestamp: new Date().toISOString(),
+            side: 'buy',
+            strength: 0.5,
+            price: 60000,
+          },
+        ],
+      } as never)
+      renderSignals(createTestQueryClient())
+      expect(await screen.findByText('0.5 BTC')).toBeInTheDocument()
+      expect(screen.getByText('60000.00 USD')).toBeInTheDocument()
+    }
+  )
+  it('does not count a non-finite target as a direction', async () => {
     vi.mocked(getSignals).mockResolvedValueOnce({
       payload: [
         {
-          instrument: 'BTCUSD',
-          exchange: 'kraken',
+          instrument: 'BTC-USD',
+          exchange: 'paper',
           timestamp: new Date().toISOString(),
-          side: 'sell',
-          strength: 0.00000001,
-          price: 0.00000002,
+          side: 'buy',
+          strength: Number.NaN,
         },
       ],
     } as never)
     renderSignals(createTestQueryClient())
-    expect(await screen.findByText('0.00000001')).toBeInTheDocument()
-    expect(screen.getByText('0.00000002')).toBeInTheDocument()
+    expect((await screen.findByText('Long')).parentElement).toHaveTextContent('0Long')
+    expect(screen.queryByText('BTC-USD')).not.toBeInTheDocument()
   })
+  it.each(['BTCUSD', 'BTC-USD-UNKNOWN'])(
+    'preserves fractional values without guessing units on %s',
+    async instrument => {
+      vi.mocked(getSignals).mockResolvedValueOnce({
+        payload: [
+          {
+            instrument,
+            exchange: 'kraken',
+            timestamp: new Date().toISOString(),
+            side: 'sell',
+            strength: 0.00000001,
+            price: 0.00000002,
+          },
+        ],
+      } as never)
+      renderSignals(createTestQueryClient())
+      expect(await screen.findByText('0.00000001')).toBeInTheDocument()
+      expect(screen.getByText('0.00000002')).toBeInTheDocument()
+    }
+  )
   it('displays time as Just now for recent signals', async () => {
     vi.mocked(getSignals).mockResolvedValueOnce({
       payload: [

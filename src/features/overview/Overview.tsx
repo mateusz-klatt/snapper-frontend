@@ -8,7 +8,7 @@ import { usePositionsSummary } from '../../hooks/queries/positions'
 import { useProcessSummary } from '../../hooks/queries/processes'
 import { useLatestSignals } from '../../hooks/queries/signals'
 import { TargetBadge } from '../signals/TargetBadge'
-import { targetQuantity } from '../signals/target'
+import { signalPrice, targetQuantity } from '../signals/target'
 import { ProcessResourceTable } from './ProcessResourceTable'
 import { useProcessMetricsStore } from '../../stores/processMetrics'
 import { formatDate, formatTime } from '../../lib/dateFormat'
@@ -115,7 +115,7 @@ const SignalRow: React.FC<Readonly<{ signal: Signal; index: number }>> = ({ sign
         )}
         {signal.price != null && (
           <span className='font-mono text-xs text-alpine-900'>
-            {formatQuoted(signal.price, quoteCurrency(signal.instrument))}
+            {signalPrice(signal, signal.price)}
           </span>
         )}
         {Number.isFinite(signal.strength) && (

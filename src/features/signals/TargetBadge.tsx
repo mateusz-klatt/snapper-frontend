@@ -5,7 +5,7 @@ import { targetDirection } from './target'
 const colors = {
   long: 'bg-rising-50 text-rising-800 border-rising-200',
   short: 'bg-falling-50 text-falling-800 border-falling-200',
-  flat: 'bg-dark-700 text-muted-700 border-dark-600',
+  flat: 'bg-dark-600 text-alpine-900 border-muted-400',
 }
 
 export function TargetBadge({ signal }: Readonly<{ signal: Signal }>) {
