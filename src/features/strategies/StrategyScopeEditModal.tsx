@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AlertTriangle } from 'lucide-react'
 import { Modal } from '../../components/ui/Modal'
@@ -54,11 +54,34 @@ export const StrategyScopeEditModal: React.FC<Readonly<StrategyScopeEditModalPro
   onClose,
   target,
 }) => {
-  const { t } = useTranslation('strategies')
   const readOnly = useIsReadOnly()
   const { hasPermission } = useAuth()
-  const hasConfigurePermission = hasPermission(Permission.CONFIGURE_STRATEGIES)
-  const canConfigure = hasConfigurePermission && !readOnly
+
+  if (!open || target === null || !hasPermission(Permission.CONFIGURE_STRATEGIES)) return null
+
+  return (
+    <StrategyScopeEditor
+      key={JSON.stringify([target.processName, target.template])}
+      onClose={onClose}
+      target={target}
+      canConfigure={!readOnly}
+    />
+  )
+}
+
+interface StrategyScopeEditorProps {
+  onClose: () => void
+  target: StrategyScopeEditTarget
+  canConfigure: boolean
+}
+
+const StrategyScopeEditor: React.FC<Readonly<StrategyScopeEditorProps>> = ({
+  onClose,
+  target,
+  canConfigure,
+}) => {
+  const { t } = useTranslation(['strategies', 'common'])
+  const { hasPermission } = useAuth()
   const { data: operatorsData } = useOperators()
   const { data: walletsData } = useWallets()
   const { data: usersData } = useUsers(false)
@@ -71,16 +94,18 @@ export const StrategyScopeEditModal: React.FC<Readonly<StrategyScopeEditModalPro
     () => usersData?.payload ?? [],
     [usersData?.payload]
   )
-  const template = target?.template ?? ''
+  const template = target.template ?? ''
   const processSchema = useProcessSchema(template, {
-    enabled: open && hasConfigurePermission && template.length > 0,
+    enabled: template.length > 0,
+    refetchOnMount: 'always',
   })
-  const referenceParams = useMemo<Record<string, string>>(() => {
-    const raw = processSchema.data?.payload.reference_identity_params
-
-    return raw && typeof raw === 'object' ? raw : {}
-  }, [processSchema.data?.payload.reference_identity_params])
-  const referenceEntries = useMemo(() => Object.entries(referenceParams), [referenceParams])
+  const schema = processSchema.data?.payload
+  const schemaMatches = template.length > 0 && schema?.name === template
+  const schemaReady =
+    processSchema.isSuccess && processSchema.fetchStatus === 'idle' && schemaMatches
+  const schemaUnavailable =
+    template.length === 0 || processSchema.isError || (processSchema.isSuccess && !schemaMatches)
+  const referenceEntries = Object.entries(schemaMatches ? schema.reference_identity_params : {})
   const operatorByLabel = useMemo(
     () => new Map(operators.map(operator => [operator.label, operator.public_id])),
     [operators]
@@ -90,40 +115,33 @@ export const StrategyScopeEditModal: React.FC<Readonly<StrategyScopeEditModalPro
     [wallets]
   )
 
-  const [operatorId, setOperatorId] = useState('')
-  const [walletId, setWalletId] = useState('')
-  const [referenceValues, setReferenceValues] = useState<Record<string, string>>({})
+  const [operatorEdit, setOperatorEdit] = useState<string>()
+  const [walletEdit, setWalletEdit] = useState<string>()
+  const [referenceEdits, setReferenceEdits] = useState<Record<string, string>>({})
   const [saved, setSaved] = useState(false)
   const update = useUpdateProcessConfig()
 
-  useEffect(() => {
-    if (!open || target === null) {
-      return
-    }
-
-    const parameters = target.parameters
-
-    setOperatorId(resolveScopeOptionValue(parameters['operator_public_id'], operatorByLabel))
-    setWalletId(resolveScopeOptionValue(parameters['wallet_public_id'], walletByLabel))
-    const nested = parameters['params']
-    const nestedRecord: Record<string, unknown> =
-      nested !== null && typeof nested === 'object' ? (nested as Record<string, unknown>) : {}
-    const prefill: Record<string, string> = {}
-
-    for (const [name] of referenceEntries) {
-      prefill[name] = readString(nestedRecord[name])
-    }
-
-    setReferenceValues(prefill)
-    setSaved(false)
-  }, [open, target, operatorByLabel, walletByLabel, referenceEntries])
-
+  const operatorId =
+    operatorEdit ??
+    resolveScopeOptionValue(target.parameters['operator_public_id'], operatorByLabel)
+  const walletId =
+    walletEdit ?? resolveScopeOptionValue(target.parameters['wallet_public_id'], walletByLabel)
+  const nested = target.parameters['params']
+  const savedReferences =
+    nested !== null && typeof nested === 'object' ? (nested as Record<string, unknown>) : {}
+  const referenceValues = Object.fromEntries(
+    referenceEntries.map(([name]) => [
+      name,
+      referenceEdits[name] ?? readString(savedReferences[name]),
+    ])
+  )
   const scopeBlocked = operators.length === 0
   const referenceComplete = referenceEntries.every(([name]) => Boolean(referenceValues[name]))
   const scopeComplete = Boolean(operatorId) && Boolean(walletId) && referenceComplete
+  const canSave = canConfigure && schemaReady && !update.isPending && !scopeBlocked && scopeComplete
 
   const handleSave = (): void => {
-    if (!hasPermission(Permission.CONFIGURE_STRATEGIES) || readOnly || target === null) return
+    if (!canSave || !hasPermission(Permission.CONFIGURE_STRATEGIES)) return
 
     update.mutate(
       {
@@ -139,73 +157,89 @@ export const StrategyScopeEditModal: React.FC<Readonly<StrategyScopeEditModalPro
   }
 
   return (
-    <Modal
-      open={open && target !== null && hasConfigurePermission}
-      onClose={onClose}
-      title={t('editScopeModal.title')}
-      size='lg'
-    >
-      {target !== null && (
-        <div className='space-y-5'>
-          <p className='text-sm text-muted-600'>
-            {t('editScopeModal.subtitle', { name: target.processName })}
-          </p>
-          {saved ? (
-            <output className='flex items-start gap-2 rounded-md border border-warning-200 bg-warning-50 p-3 text-sm text-warning-800'>
-              <AlertTriangle className='w-4 h-4 shrink-0 mt-0.5' />
-              <span>{t('editScopeModal.restartRequiredBanner')}</span>
-            </output>
-          ) : (
-            <>
-              <div className='space-y-4 rounded-md border border-dark-600 p-4'>
-                <p className='text-sm font-medium text-muted-700'>
-                  {t('launchModal.scopeSectionLabel')}
+    <Modal open onClose={onClose} title={t('editScopeModal.title')} size='lg'>
+      <div className='space-y-5'>
+        <p className='text-sm text-muted-600'>
+          {t('editScopeModal.subtitle', { name: target.processName })}
+        </p>
+        {saved ? (
+          <output className='flex items-start gap-2 rounded-md border border-warning-200 bg-warning-50 p-3 text-sm text-warning-800'>
+            <AlertTriangle className='w-4 h-4 shrink-0 mt-0.5' />
+            <span>{t('editScopeModal.restartRequiredBanner')}</span>
+          </output>
+        ) : (
+          <>
+            <div className='space-y-4 rounded-md border border-dark-600 p-4'>
+              <p className='text-sm font-medium text-muted-700'>
+                {t('launchModal.scopeSectionLabel')}
+              </p>
+              <ScopeFields
+                referenceEntries={referenceEntries}
+                operators={operators}
+                wallets={wallets}
+                users={users}
+                operatorId={operatorId}
+                walletId={walletId}
+                referenceValues={referenceValues}
+                onOperatorChange={setOperatorEdit}
+                onWalletChange={setWalletEdit}
+                onReferenceChange={(name, value) =>
+                  setReferenceEdits(prev => ({ ...prev, [name]: value }))
+                }
+                scopeBlocked={scopeBlocked}
+              />
+            </div>
+            {schemaUnavailable ? (
+              <div className='flex flex-wrap items-center gap-2'>
+                <p role='alert' className='text-sm text-loss-700'>
+                  {t('launchModal.loadDefaultsError')}
                 </p>
-                <ScopeFields
-                  referenceEntries={referenceEntries}
-                  operators={operators}
-                  wallets={wallets}
-                  users={users}
-                  operatorId={operatorId}
-                  walletId={walletId}
-                  referenceValues={referenceValues}
-                  onOperatorChange={setOperatorId}
-                  onWalletChange={setWalletId}
-                  onReferenceChange={(name, value) =>
-                    setReferenceValues(prev => ({ ...prev, [name]: value }))
-                  }
-                  scopeBlocked={scopeBlocked}
-                />
+                {template.length > 0 && (
+                  <button
+                    type='button'
+                    disabled={processSchema.fetchStatus !== 'idle'}
+                    onClick={() => void processSchema.refetch()}
+                    className='px-2 py-1 text-sm font-medium text-info-600 hover:underline disabled:opacity-50'
+                  >
+                    {t('common:retry')}
+                  </button>
+                )}
               </div>
-              <p className='text-xs text-muted-400'>{t('editScopeModal.help')}</p>
-              {update.isError && (
-                <p role='alert' className='text-xs text-loss-700'>
-                  {t('editScopeModal.saveError', { message: update.error.message })}
+            ) : (
+              !schemaReady && (
+                <p role='status' className='text-sm text-muted-600'>
+                  {t('launchModal.loadingDefaults')}
                 </p>
-              )}
-            </>
-          )}
-          <div className='flex justify-end gap-3 pt-2'>
+              )
+            )}
+            <p className='text-xs text-muted-400'>{t('editScopeModal.help')}</p>
+            {update.isError && (
+              <p role='alert' className='text-xs text-loss-700'>
+                {t('editScopeModal.saveError', { message: update.error.message })}
+              </p>
+            )}
+          </>
+        )}
+        <div className='flex justify-end gap-3 pt-2'>
+          <button
+            type='button'
+            onClick={onClose}
+            className='px-4 py-2 text-sm text-muted-600 hover:text-alpine-900'
+          >
+            {saved ? t('editScopeModal.close') : t('editScopeModal.cancel')}
+          </button>
+          {!saved && (
             <button
               type='button'
-              onClick={onClose}
-              className='px-4 py-2 text-sm text-muted-600 hover:text-alpine-900'
+              onClick={handleSave}
+              disabled={!canSave}
+              className='px-4 py-2 bg-info-600 text-info-50 text-sm font-medium rounded-md hover:bg-info-700 disabled:opacity-50 disabled:cursor-not-allowed'
             >
-              {saved ? t('editScopeModal.close') : t('editScopeModal.cancel')}
+              {update.isPending ? t('editScopeModal.saving') : t('editScopeModal.save')}
             </button>
-            {!saved && (
-              <button
-                type='button'
-                onClick={handleSave}
-                disabled={!canConfigure || update.isPending || scopeBlocked || !scopeComplete}
-                className='px-4 py-2 bg-info-600 text-info-50 text-sm font-medium rounded-md hover:bg-info-700 disabled:opacity-50 disabled:cursor-not-allowed'
-              >
-                {update.isPending ? t('editScopeModal.saving') : t('editScopeModal.save')}
-              </button>
-            )}
-          </div>
+          )}
         </div>
-      )}
+      </div>
     </Modal>
   )
 }

@@ -17,6 +17,7 @@ import {
 import {
   createProcessConfig,
   getProcessRuns,
+  getProcessSchema,
   startProcessByName,
   stopProcessByName,
   patchProcessDesiredState,
@@ -205,6 +206,24 @@ describe('processes queries', () => {
         expect(result.current.isLoading).toBe(false)
       })
       expect(result.current.data).toBeDefined()
+    })
+
+    it('revalidates cached schema when configured to refetch on mount', async () => {
+      const wrapper = createWrapper()
+      const first = renderHook(() => useProcessSchema('collector'), { wrapper })
+
+      await waitFor(() => expect(first.result.current.isSuccess).toBe(true))
+      first.unmount()
+
+      vi.mocked(getProcessSchema).mockRejectedValueOnce(new Error('Schema no longer registered'))
+      const reopened = renderHook(
+        () => useProcessSchema('collector', { refetchOnMount: 'always' }),
+        { wrapper }
+      )
+
+      await waitFor(() => expect(reopened.result.current.isError).toBe(true))
+      expect(reopened.result.current.data?.payload.name).toBe('collector')
+      expect(getProcessSchema).toHaveBeenCalledTimes(2)
     })
   })
   describe('useProcessRuns', () => {

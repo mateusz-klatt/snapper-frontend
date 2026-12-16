@@ -159,11 +159,15 @@ export const useProcessRuns = (options?: {
   })
 }
 
-export const useProcessSchema = (name: string, options?: { enabled?: boolean }) => {
+export const useProcessSchema = (
+  name: string,
+  options?: { enabled?: boolean; refetchOnMount?: 'always' }
+) => {
   return useQuery<ProcessSchemaResponse>({
     queryKey: queryKeys.processSchema(name),
     queryFn: () => getProcessSchema(name),
     enabled: options?.enabled ?? true,
+    refetchOnMount: options?.refetchOnMount ?? true,
     staleTime: 5 * 60 * 1000,
   })
 }
