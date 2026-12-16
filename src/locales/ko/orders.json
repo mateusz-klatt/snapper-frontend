@@ -39,6 +39,7 @@
     "leverage": "레버리지",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "리듀스 온리",
+    "ignoredInPaper": "모의 거래에서는 무시됨",
     "cancel": "취소",
     "cancelling": "취소 중…",
     "cancelAriaLabel": "주문 {{orderId}} 취소"

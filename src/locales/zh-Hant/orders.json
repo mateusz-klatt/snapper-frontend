@@ -39,6 +39,7 @@
     "leverage": "槓桿",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "僅減倉",
+    "ignoredInPaper": "模擬交易中忽略",
     "cancel": "取消",
     "cancelling": "取消中…",
     "cancelAriaLabel": "取消訂單 {{orderId}}"

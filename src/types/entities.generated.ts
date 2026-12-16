@@ -585,6 +585,8 @@ export interface Order {
   pairedGroupIndex?: number | null
   pairedGroupPolicy?: PairedGroupPolicy | null
   idempotencyKey?: string | null
+  postOnly?: boolean
+  inertFlags?: string[]
 }
 
 /**

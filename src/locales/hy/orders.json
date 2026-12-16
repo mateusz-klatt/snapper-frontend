@@ -39,6 +39,7 @@
     "leverage": "Լծակ",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "ՄԻԱՅՆ ՆՎԱԶԵՑՆԵԼ",
+    "ignoredInPaper": "Անտեսվում է փորձնական առևտրում",
     "cancel": "Չեղարկել",
     "cancelling": "Չեղարկվում է…",
     "cancelAriaLabel": "Չեղարկել {{orderId}} հանձնարարականը"

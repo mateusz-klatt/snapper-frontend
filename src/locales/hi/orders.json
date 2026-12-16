@@ -39,6 +39,7 @@
     "leverage": "लीवरेज",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "केवल-कमी",
+    "ignoredInPaper": "सिम्युलेटेड ट्रेडिंग में अनदेखा किया जाता है",
     "cancel": "रद्द करें",
     "cancelling": "रद्द हो रहा है…",
     "cancelAriaLabel": "ऑर्डर {{orderId}} रद्द करें"

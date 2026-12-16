@@ -39,6 +39,7 @@
     "leverage": "Leva",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "SOLO-RIDUZIONE",
+    "ignoredInPaper": "Ignorato nelle simulazioni di trading",
     "cancel": "Annulla",
     "cancelling": "Annullamento in corso…",
     "cancelAriaLabel": "Annulla ordine {{orderId}}"

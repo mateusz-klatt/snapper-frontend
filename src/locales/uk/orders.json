@@ -39,6 +39,7 @@
     "leverage": "Плече",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "ЛИШЕ ЗМЕНШЕННЯ",
+    "ignoredInPaper": "Ігнорується під час симуляції торгівлі",
     "cancel": "Скасувати",
     "cancelling": "Скасування…",
     "cancelAriaLabel": "Скасувати ордер {{orderId}}"

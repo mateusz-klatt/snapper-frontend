@@ -39,6 +39,7 @@
     "leverage": "Vogun",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "AÐEINS MINNKA",
+    "ignoredInPaper": "Hunsað í sýndarviðskiptum",
     "cancel": "Afturkalla",
     "cancelling": "Afturkalla…",
     "cancelAriaLabel": "Afturkalla fyrirmæli {{orderId}}"

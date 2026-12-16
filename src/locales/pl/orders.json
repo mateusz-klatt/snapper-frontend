@@ -39,6 +39,7 @@
     "leverage": "Dźwignia",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "TYLKO-REDUKCJA",
+    "ignoredInPaper": "Pominięte w handlu symulowanym",
     "cancel": "Anuluj",
     "cancelling": "Anulowanie…",
     "cancelAriaLabel": "Anuluj zlecenie {{orderId}}"

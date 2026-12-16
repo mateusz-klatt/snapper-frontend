@@ -39,6 +39,7 @@
     "leverage": "เลเวอเรจ",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "ลดสถานะการถือครองเท่านั้น",
+    "ignoredInPaper": "ไม่มีผลในการซื้อขายจำลอง",
     "cancel": "ยกเลิก",
     "cancelling": "กำลังยกเลิก…",
     "cancelAriaLabel": "ยกเลิกคำสั่ง {{orderId}}"

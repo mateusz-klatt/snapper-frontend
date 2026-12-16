@@ -2477,6 +2477,8 @@ export type Components = {
             paired_group_index?: number | null | undefined;
             paired_group_policy?: ("simultaneous" | "sequential_handoff") | null | undefined;
             idempotency_key?: string | null | undefined;
+            post_only?: boolean;
+            inert_flags?: string[];
         };
         OrderListResponse: {
             type: "order_list";

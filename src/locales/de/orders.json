@@ -39,6 +39,7 @@
     "leverage": "Hebel",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "NUR-REDUKTION",
+    "ignoredInPaper": "Im simulierten Handel ignoriert",
     "cancel": "Stornieren",
     "cancelling": "Storniere…",
     "cancelAriaLabel": "Order {{orderId}} stornieren"

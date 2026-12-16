@@ -39,6 +39,7 @@
     "leverage": "Apalancamiento",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "SOLO-REDUCCIÓN",
+    "ignoredInPaper": "Se ignora en la simulación",
     "cancel": "Cancelar",
     "cancelling": "Cancelando…",
     "cancelAriaLabel": "Cancelar orden {{orderId}}"

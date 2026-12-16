@@ -39,6 +39,7 @@
     "leverage": "الرافعة المالية",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "تقليل-فقط",
+    "ignoredInPaper": "يُتجاهل في التداول التجريبي",
     "cancel": "إلغاء",
     "cancelling": "جارٍ الإلغاء…",
     "cancelAriaLabel": "إلغاء الأمر {{orderId}}"

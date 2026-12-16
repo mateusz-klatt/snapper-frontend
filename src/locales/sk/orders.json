@@ -39,6 +39,7 @@
     "leverage": "Páka",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "IBA REDUKCIA",
+    "ignoredInPaper": "Pri simulovanom obchodovaní sa ignoruje",
     "cancel": "Zrušiť",
     "cancelling": "Ruší sa…",
     "cancelAriaLabel": "Zrušiť pokyn {{orderId}}"

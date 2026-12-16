@@ -39,6 +39,7 @@
     "leverage": "Hefboom",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "ALLEEN-REDUCEREN",
+    "ignoredInPaper": "Genegeerd bij gesimuleerd handelen",
     "cancel": "Annuleren",
     "cancelling": "Annuleren…",
     "cancelAriaLabel": "Order {{orderId}} annuleren"
