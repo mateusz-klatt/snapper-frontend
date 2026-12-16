@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "Total",
-    "buy": "Cumpărare",
-    "sell": "Vânzare",
-    "avgStrength": "Forță medie"
+    "long": "Long",
+    "short": "Short",
+    "flat": "Fără poziție"
   },
   "card": {
-    "strength": "Forță",
+    "target": "Poziție țintă",
     "price": "Preț",
     "exchange": "Bursă",
     "reason": "Motiv:",
     "noPrice": "Indisponibil"
-  },
-  "strength": {
-    "strong": "Puternic",
-    "medium": "Mediu",
-    "weak": "Slab",
-    "veryWeak": "Foarte slab"
   },
   "time": {
     "justNow": "Chiar acum",

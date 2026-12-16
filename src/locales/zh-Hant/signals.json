@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "總數",
-    "buy": "買入",
-    "sell": "賣出",
-    "avgStrength": "平均強度"
+    "long": "長倉",
+    "short": "短倉",
+    "flat": "空倉"
   },
   "card": {
-    "strength": "強度",
+    "target": "目標倉位",
     "price": "價格",
     "exchange": "交易所",
     "reason": "原因：",
     "noPrice": "無資料"
-  },
-  "strength": {
-    "strong": "強",
-    "medium": "中",
-    "weak": "弱",
-    "veryWeak": "很弱"
   },
   "time": {
     "justNow": "剛剛",

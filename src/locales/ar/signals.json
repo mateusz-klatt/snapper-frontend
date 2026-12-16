@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "الإجمالي",
-    "buy": "شراء",
-    "sell": "بيع",
-    "avgStrength": "متوسط القوة"
+    "long": "مركز شراء",
+    "short": "مركز بيع",
+    "flat": "بلا مركز"
   },
   "card": {
-    "strength": "القوة",
+    "target": "المركز المستهدف",
     "price": "السعر",
     "exchange": "البورصة",
     "reason": "السبب:",
     "noPrice": "غير متاح"
-  },
-  "strength": {
-    "strong": "قوي",
-    "medium": "متوسط",
-    "weak": "ضعيف",
-    "veryWeak": "ضعيف جداً"
   },
   "time": {
     "justNow": "الآن",

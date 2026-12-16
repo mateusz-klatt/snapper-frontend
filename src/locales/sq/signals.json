@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "Totali",
-    "buy": "Blerje",
-    "sell": "Shitje",
-    "avgStrength": "Forca mesatare"
+    "long": "I gjatë",
+    "short": "I shkurtër",
+    "flat": "Pa pozicion"
   },
   "card": {
-    "strength": "Forcë",
+    "target": "Pozicioni i synuar",
     "price": "Çmim",
     "exchange": "Bursë",
     "reason": "Arsye:",
     "noPrice": "Nuk ka të dhëna"
-  },
-  "strength": {
-    "strong": "I fortë",
-    "medium": "Mesatar",
-    "weak": "I dobët",
-    "veryWeak": "Shumë i dobët"
   },
   "time": {
     "justNow": "Tani sapo",
