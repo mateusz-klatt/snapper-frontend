@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { act, render, screen, waitFor, fireEvent } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import type { ReactNode } from 'react'
+import { useMemo, type ReactNode } from 'react'
 import { NewOrderModal } from './NewOrderModal'
 import { useAppStore } from '../../stores/app'
 
@@ -46,10 +46,17 @@ const mockCreateOrderState = { isPending: false }
 type MockInstrumentRow = {
   symbol: string
   can_trade: boolean
+  exchange?: string
+  instrument_public_id?: string
+  instrument_resolved?: boolean
 }
+
+type MockInstrumentCatalog = { payload: MockInstrumentRow[]; isError?: boolean }
+
 const mockHookState: {
   exchanges: { payload: string[] } | undefined
-  instruments: { payload: MockInstrumentRow[] } | undefined
+  instruments: MockInstrumentCatalog | undefined
+  instrumentsByExchange: Record<string, MockInstrumentCatalog> | undefined
   wallets: { public_id: string; label: string; is_paper: boolean }[] | undefined
 } = {
   exchanges: { payload: ['kraken', 'walutomat'] },
@@ -59,6 +66,7 @@ const mockHookState: {
       { symbol: 'ETH-USD', can_trade: true },
     ],
   },
+  instrumentsByExchange: undefined,
   wallets: [
     { public_id: 'wallet-1', label: 'default', is_paper: false },
     { public_id: 'wallet-2', label: 'paper', is_paper: true },
@@ -69,9 +77,26 @@ vi.mock('../../hooks/queries/market', () => ({
   useExchanges: () => ({
     data: mockHookState.exchanges,
   }),
-  useExchangeInstrumentsDetail: () => ({
-    data: mockHookState.instruments,
-  }),
+  useExchangeInstrumentsDetail: (exchange: string | null) => {
+    const catalog =
+      mockHookState.instrumentsByExchange === undefined
+        ? mockHookState.instruments
+        : mockHookState.instrumentsByExchange[exchange ?? '']
+    const data = useMemo(() => {
+      if (!exchange || !catalog) return undefined
+
+      return {
+        payload: catalog.payload.map(row => ({
+          exchange,
+          instrument_public_id: row.symbol,
+          instrument_resolved: true,
+          ...row,
+        })),
+      }
+    }, [catalog, exchange])
+
+    return { data, isError: catalog?.isError === true }
+  },
 }))
 vi.mock('../../hooks/queries/orders', () => ({
   useCreateOrder: () => ({
@@ -393,6 +418,21 @@ describe('NewOrderModal', () => {
     }
   })
 
+  it('blocks review when the instrument catalog has loaded empty', (): void => {
+    const previous = mockHookState.instruments
+
+    mockHookState.instruments = { payload: [] }
+
+    try {
+      render(<NewOrderModal open={true} onClose={vi.fn()} />, { wrapper: createWrapper() })
+
+      expect(screen.getByLabelText('Instrument')).toHaveValue('')
+      expect(screen.getByRole('button', { name: 'Review Order' })).toBeDisabled()
+    } finally {
+      mockHookState.instruments = previous
+    }
+  })
+
   it('submits stop_limit order with both price and stop_price', async () => {
     mockMutateAsync.mockResolvedValueOnce({})
     render(<NewOrderModal open={true} onClose={vi.fn()} />, {
@@ -505,6 +545,159 @@ describe('NewOrderModal', () => {
       fireEvent.change(selects[1] as HTMLElement, { target: { value: 'ETH-USD' } })
     }).not.toThrow()
     expect((selects[1] as HTMLSelectElement).value).toBe('ETH-USD')
+  })
+
+  it('clears terms and blocks review when the instrument selection is cleared', async (): Promise<void> => {
+    render(<NewOrderModal open={true} onClose={vi.fn()} />, { wrapper: createWrapper() })
+    fillLimitOrder()
+    const instrument = screen.getByLabelText('Instrument')
+
+    expect(instrument).toHaveValue('BTC-USD')
+    await userEvent.selectOptions(instrument, '')
+
+    expect(instrument).toHaveValue('')
+    expect(screen.getByLabelText('Quantity')).toHaveValue(null)
+    expect(screen.getByLabelText('Price')).toHaveValue(null)
+    expect(screen.getByRole('button', { name: 'Review Order' })).toBeDisabled()
+    expect(mockMutateAsync).not.toHaveBeenCalled()
+  })
+
+  it('clears a removed selection and requires a fresh review for an explicit replacement', async (): Promise<void> => {
+    const previous = mockHookState.instruments
+    const onClose = vi.fn()
+    const replacement = {
+      symbol: 'ETH-USD',
+      can_trade: true,
+      instrument_public_id: 'instrument-eth-spot',
+    }
+
+    try {
+      const { rerender } = render(<NewOrderModal open={true} onClose={onClose} />, {
+        wrapper: createWrapper(),
+      })
+
+      expect(screen.getByLabelText('Instrument')).toHaveValue('BTC-USD')
+      fillLimitOrder()
+      mockHookState.instruments = { payload: [replacement] }
+      rerender(<NewOrderModal open={true} onClose={onClose} />)
+
+      expect(screen.getByLabelText('Instrument')).toHaveValue('')
+      expect(screen.getByLabelText('Quantity')).toHaveValue(null)
+      expect(screen.getByLabelText('Price')).toHaveValue(null)
+      const review = screen.getByRole('button', { name: 'Review Order' })
+
+      expect(review).toBeDisabled()
+      review.removeAttribute('disabled')
+      fireEvent.click(review)
+      expect(screen.queryByRole('button', { name: 'Confirm Order' })).not.toBeInTheDocument()
+      expect(mockMutateAsync).not.toHaveBeenCalled()
+
+      fireEvent.change(screen.getByLabelText('Instrument'), { target: { value: 'ETH-USD' } })
+      fillLimitOrder()
+      mockMutateAsync.mockResolvedValueOnce({})
+      await confirmOrder()
+
+      expect(mockMutateAsync).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({
+          exchange: 'kraken',
+          instrument: 'ETH-USD',
+          instrument_public_id: 'instrument-eth-spot',
+        })
+      )
+    } finally {
+      mockHookState.instruments = previous
+    }
+  })
+
+  it('clears sizing, prices and protection when selecting another futures instrument', async (): Promise<void> => {
+    const previousExchanges = mockHookState.exchanges
+    const previousInstruments = mockHookState.instruments
+
+    mockHookState.exchanges = { payload: ['kraken_futures'] }
+    mockHookState.instruments = {
+      payload: [
+        { symbol: 'BTC-USD-PERP', can_trade: true },
+        { symbol: 'ETH-USD-PERP', can_trade: true },
+      ],
+    }
+
+    try {
+      render(<NewOrderModal open={true} onClose={vi.fn()} />, { wrapper: createWrapper() })
+      fireEvent.change(screen.getByLabelText('Wallet'), { target: { value: 'wallet-1' } })
+      fireEvent.change(screen.getByLabelText('Order Type'), { target: { value: 'stop_limit' } })
+      fillLimitOrder()
+      fireEvent.change(screen.getByLabelText('Stop Price'), { target: { value: '48000' } })
+      await userEvent.click(screen.getByRole('checkbox', { name: 'Reduce Only' }))
+
+      fireEvent.change(screen.getByLabelText('Instrument'), { target: { value: 'ETH-USD-PERP' } })
+
+      expect(screen.getByLabelText('Instrument')).toHaveValue('ETH-USD-PERP')
+      expect(screen.getByLabelText('Quantity')).toHaveValue(null)
+      expect(screen.getByLabelText('Price')).toHaveValue(null)
+      expect(screen.getByLabelText('Stop Price')).toHaveValue(null)
+      expect(screen.getByRole('checkbox', { name: 'Reduce Only' })).not.toBeChecked()
+      await userEvent.click(screen.getByRole('button', { name: 'Review Order' }))
+      expect(screen.queryByRole('button', { name: 'Confirm Order' })).not.toBeInTheDocument()
+      expect(mockMutateAsync).not.toHaveBeenCalled()
+    } finally {
+      mockHookState.exchanges = previousExchanges
+      mockHookState.instruments = previousInstruments
+    }
+  })
+
+  it('requires new terms after switching a protected futures order to a token', async (): Promise<void> => {
+    const previousExchanges = mockHookState.exchanges
+    const previousCatalogs = mockHookState.instrumentsByExchange
+
+    mockHookState.exchanges = { payload: ['kraken_futures', 'kraken'] }
+    mockHookState.instrumentsByExchange = {
+      kraken_futures: { payload: [{ symbol: 'BTC-USD-PERP', can_trade: true }] },
+      kraken: {
+        payload: [
+          { symbol: 'NVDAx-EUR', can_trade: true, instrument_public_id: 'instrument-nvdax' },
+        ],
+      },
+    }
+
+    try {
+      render(<NewOrderModal open={true} onClose={vi.fn()} />, { wrapper: createWrapper() })
+      fireEvent.change(screen.getByLabelText('Wallet'), { target: { value: 'wallet-1' } })
+      fireEvent.change(screen.getByLabelText('Side'), { target: { value: 'sell' } })
+      fillLimitOrder()
+      await userEvent.click(screen.getByRole('checkbox', { name: 'Maker only' }))
+      await userEvent.click(screen.getByRole('checkbox', { name: 'Reduce Only' }))
+
+      fireEvent.change(screen.getByLabelText('Exchange'), { target: { value: 'kraken' } })
+
+      expect(screen.getByLabelText('Instrument')).toHaveValue('NVDAx-EUR')
+      expect(screen.getByLabelText('Quantity')).toHaveValue(null)
+      expect(screen.getByLabelText('Price')).toHaveValue(null)
+      expect(screen.getByRole('checkbox', { name: 'Maker only' })).not.toBeChecked()
+      expect(screen.queryByRole('checkbox', { name: 'Reduce Only' })).not.toBeInTheDocument()
+      await userEvent.click(screen.getByRole('button', { name: 'Review Order' }))
+      expect(screen.queryByRole('button', { name: 'Confirm Order' })).not.toBeInTheDocument()
+      expect(mockMutateAsync).not.toHaveBeenCalled()
+
+      fireEvent.change(screen.getByLabelText('Quantity'), { target: { value: '0.1' } })
+      fireEvent.change(screen.getByLabelText('Price'), { target: { value: '140' } })
+      mockMutateAsync.mockResolvedValueOnce({})
+      await confirmOrder()
+
+      expect(mockMutateAsync).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({
+          exchange: 'kraken',
+          instrument: 'NVDAx-EUR',
+          instrument_public_id: 'instrument-nvdax',
+          quantity: 0.1,
+          price: 140,
+        })
+      )
+      expect(mockMutateAsync.mock.calls[0]?.[0]).not.toHaveProperty('post_only')
+      expect(mockMutateAsync.mock.calls[0]?.[0]).not.toHaveProperty('reduce_only')
+    } finally {
+      mockHookState.exchanges = previousExchanges
+      mockHookState.instrumentsByExchange = previousCatalogs
+    }
   })
 
   it('resets state on close', async () => {
@@ -669,6 +862,124 @@ describe('NewOrderModal', () => {
     }
   })
 
+  it('keeps the original submission key when the same catalog row returns after a lost response', async (): Promise<void> => {
+    const previous = mockHookState.instruments
+    const onClose = vi.fn()
+
+    mockMutateAsync.mockRejectedValueOnce(new Error('Response lost')).mockResolvedValueOnce({})
+
+    try {
+      const { rerender } = render(<NewOrderModal open={true} onClose={onClose} />, {
+        wrapper: createWrapper(),
+      })
+
+      fillLimitOrder()
+      await confirmOrder()
+      await screen.findByText('Response lost')
+      mockHookState.instruments = undefined
+      rerender(<NewOrderModal open={true} onClose={onClose} />)
+
+      expect(screen.getByRole('button', { name: 'Review Order' })).toBeDisabled()
+      expect(mockMutateAsync).toHaveBeenCalledTimes(1)
+      mockHookState.instruments = previous
+      rerender(<NewOrderModal open={true} onClose={onClose} />)
+      await confirmOrder()
+
+      expect(mockMutateAsync).toHaveBeenCalledTimes(2)
+      expect(mockMutateAsync.mock.calls[1]?.[0]).toEqual(mockMutateAsync.mock.calls[0]?.[0])
+    } finally {
+      mockHookState.instruments = previous
+    }
+  })
+
+  it.each([
+    {
+      scenario: 'the original terms are restored',
+      quantity: '0.5000',
+      editAndRevert: false,
+      newKey: false,
+    },
+    {
+      scenario: 'different terms are entered',
+      quantity: '0.7500',
+      editAndRevert: false,
+      newKey: true,
+    },
+    {
+      scenario: 'the restored terms are deliberately changed and then reverted',
+      quantity: '0.5000',
+      editAndRevert: true,
+      newKey: true,
+    },
+  ])(
+    'uses the correct submission key after an empty catalog when $scenario',
+    async ({ quantity, editAndRevert, newKey }): Promise<void> => {
+      const catalog = mockHookState.instruments
+      const onClose = vi.fn()
+
+      mockMutateAsync.mockRejectedValueOnce(new Error('Response lost')).mockResolvedValueOnce({})
+
+      try {
+        const { rerender } = render(<NewOrderModal open={true} onClose={onClose} />, {
+          wrapper: createWrapper(),
+        })
+
+        fillLimitOrder()
+        await confirmOrder()
+        await screen.findByText('Response lost')
+        mockHookState.instruments = { payload: [] }
+        rerender(<NewOrderModal open={true} onClose={onClose} />)
+
+        expect(screen.getByLabelText('Instrument')).toHaveValue('')
+        expect(screen.getByRole('button', { name: 'Review Order' })).toBeDisabled()
+        expect(mockMutateAsync).toHaveBeenCalledTimes(1)
+
+        mockHookState.instruments = catalog
+        rerender(<NewOrderModal open={true} onClose={onClose} />)
+
+        expect(screen.getByLabelText('Instrument')).toHaveValue('')
+        expect(screen.getByLabelText('Quantity')).toHaveValue(null)
+        expect(screen.getByLabelText('Price')).toHaveValue(null)
+        expect(screen.getByRole('button', { name: 'Review Order' })).toBeDisabled()
+        await userEvent.selectOptions(screen.getByLabelText('Instrument'), 'BTC-USD')
+
+        const quantityInput = screen.getByLabelText('Quantity')
+
+        fireEvent.change(quantityInput, { target: { value: quantity } })
+        fireEvent.change(screen.getByLabelText('Price'), { target: { value: '50000.0' } })
+
+        if (editAndRevert) {
+          fireEvent.change(quantityInput, { target: { value: '0.7500' } })
+          fireEvent.change(quantityInput, { target: { value: quantity } })
+        }
+
+        await confirmOrder()
+
+        expect(mockMutateAsync).toHaveBeenCalledTimes(2)
+        const initial = mockMutateAsync.mock.calls[0]?.[0] as Record<string, unknown>
+        const retry = mockMutateAsync.mock.calls[1]?.[0] as Record<string, unknown>
+
+        expect(initial).toEqual(
+          expect.objectContaining({
+            instrument: 'BTC-USD',
+            quantity: 0.5,
+            price: 50000,
+            idempotency_key: expect.any(String),
+          })
+        )
+        expect(retry).toEqual({
+          ...initial,
+          quantity: Number(quantity),
+          idempotency_key: expect.any(String),
+        })
+        if (newKey) expect(retry.idempotency_key).not.toBe(initial.idempotency_key)
+        else expect(retry.idempotency_key).toBe(initial.idempotency_key)
+      } finally {
+        mockHookState.instruments = catalog
+      }
+    }
+  )
+
   it.each([
     ['Quantity', '1'],
     ['Price', '49000'],
@@ -684,6 +995,7 @@ describe('NewOrderModal', () => {
     await confirmOrder()
     await screen.findByText('Response lost')
     fireEvent.change(screen.getByLabelText(label), { target: { value } })
+    if (label === 'Exchange' || label === 'Instrument') fillLimitOrder()
     await confirmOrder()
 
     const first = mockMutateAsync.mock.calls[0]?.[0] as Record<string, unknown>
@@ -1022,9 +1334,11 @@ describe('NewOrderModal', () => {
     try {
       render(<NewOrderModal open={true} onClose={vi.fn()} />, { wrapper: createWrapper() })
       fireEvent.change(screen.getByLabelText('Wallet'), { target: { value: 'wallet-1' } })
+      fillLimitOrder()
       await userEvent.click(screen.getByRole('checkbox', { name: 'Maker only' }))
       await userEvent.click(screen.getByRole('checkbox', { name: 'Reduce Only' }))
       fireEvent.change(screen.getByLabelText('Wallet'), { target: { value: 'wallet-2' } })
+      expect(screen.getByLabelText('Quantity')).toHaveValue(null)
       fireEvent.change(screen.getByLabelText('Wallet'), { target: { value: 'wallet-1' } })
       expect(screen.getByRole('checkbox', { name: 'Maker only' })).not.toBeChecked()
       expect(screen.getByRole('checkbox', { name: 'Reduce Only' })).not.toBeChecked()
@@ -1111,12 +1425,86 @@ describe('NewOrderModal', () => {
       const confirm = screen.getByRole('button', { name: 'Confirm Order' })
 
       expect(confirm).toBeDisabled()
+      expect(screen.getByRole('alert')).toHaveTextContent(
+        'This instrument is observation-only — place orders on an execution-capable instrument.'
+      )
       fireEvent.click(confirm)
       expect(mockMutateAsync).not.toHaveBeenCalled()
     } finally {
       mockHookState.instruments = previous
     }
   })
+
+  it.each([
+    ['is absent from an unavailable catalog', undefined],
+    [
+      'is cached after a catalog request fails',
+      { payload: [{ symbol: 'BTC-USD', can_trade: true }], isError: true },
+    ],
+    ['is removed', { payload: [{ symbol: 'ETH-USD', can_trade: true }] }],
+    [
+      'is unresolved',
+      { payload: [{ symbol: 'BTC-USD', can_trade: true, instrument_resolved: false }] },
+    ],
+    [
+      'has no public ID',
+      { payload: [{ symbol: 'BTC-USD', can_trade: true, instrument_public_id: '' }] },
+    ],
+    [
+      'gets a new public ID',
+      {
+        payload: [{ symbol: 'BTC-USD', can_trade: true, instrument_public_id: 'different-btc-id' }],
+      },
+    ],
+    [
+      'belongs to a different exchange',
+      { payload: [{ symbol: 'BTC-USD', can_trade: true, exchange: 'walutomat' }] },
+    ],
+  ] satisfies [string, MockInstrumentCatalog | undefined][])(
+    'keeps the review visible but blocks confirm when its instrument %s',
+    async (_reason: string, catalog: MockInstrumentCatalog | undefined): Promise<void> => {
+      const previous = mockHookState.instruments
+      const onClose = vi.fn()
+
+      try {
+        const { rerender } = render(<NewOrderModal open={true} onClose={onClose} />, {
+          wrapper: createWrapper(),
+        })
+
+        fillLimitOrder()
+        await userEvent.click(screen.getByRole('button', { name: 'Review Order' }))
+        expect(screen.getByRole('button', { name: 'Confirm Order' })).toBeEnabled()
+        mockHookState.instruments = catalog
+        rerender(<NewOrderModal open={true} onClose={onClose} />)
+
+        expect(screen.getByRole('heading', { name: 'Confirm Order' })).toBeInTheDocument()
+        expect(screen.getByText('BTC-USD')).toBeVisible()
+        expect(screen.getByText('0.5')).toBeVisible()
+        expect(screen.getByText('50000.00 USD')).toBeVisible()
+        expect(screen.queryByText(/NaN/)).not.toBeInTheDocument()
+        expect(screen.getByRole('alert')).toHaveTextContent(
+          'This instrument is not recognised. Reload the list and try again.'
+        )
+        const confirm = screen.getByRole('button', { name: 'Confirm Order' })
+
+        expect(confirm).toBeDisabled()
+        confirm.removeAttribute('disabled')
+        fireEvent.click(confirm)
+        confirm.setAttribute('disabled', '')
+        expect(mockMutateAsync).not.toHaveBeenCalled()
+
+        mockHookState.instruments = previous
+        rerender(<NewOrderModal open={true} onClose={onClose} />)
+        expect(screen.getByRole('button', { name: 'Confirm Order' })).toBeDisabled()
+
+        await userEvent.click(screen.getByRole('button', { name: 'Back' }))
+        expect(screen.getByRole('button', { name: 'Review Order' })).toBeDisabled()
+        expect(screen.getByLabelText('Instrument')).toHaveValue('')
+      } finally {
+        mockHookState.instruments = previous
+      }
+    }
+  )
 
   it('ignores an old successful request after the ticket unmounts and is created again', async () => {
     const pending = pendingSubmission()
