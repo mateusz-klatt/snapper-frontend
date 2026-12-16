@@ -1200,6 +1200,7 @@ export interface LiveHaltReset {
   reason: string
   overrideUnresolved?: boolean
   episodeId: string
+  releaseAnchorIds?: string[]
 }
 
 /**
@@ -1208,6 +1209,39 @@ export interface LiveHaltReset {
  */
 export interface LiveHaltStop {
   reason: string
+}
+
+/**
+ * LiveLossFunding request entity.
+ * Use with liveLossFundingToAPI() transform.
+ */
+export interface LiveLossFunding {
+  walletPublicId: string
+  reason: string
+  anchorId: string
+  ledgerIds: string[]
+}
+
+/**
+ * LiveLossReanchor request entity.
+ * Use with liveLossReanchorToAPI() transform.
+ */
+export interface LiveLossReanchor {
+  walletPublicId: string
+  reason: string
+  confirmNoPendingWithdrawals: boolean
+  anchorId: string
+  confirmNewBudget: boolean
+}
+
+/**
+ * LiveLossSeal request entity.
+ * Use with liveLossSealToAPI() transform.
+ */
+export interface LiveLossSeal {
+  walletPublicId: string
+  reason: string
+  confirmNoPendingWithdrawals: boolean
 }
 
 /**
