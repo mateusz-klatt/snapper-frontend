@@ -240,7 +240,13 @@ describe('market queries', () => {
       })
 
       await waitFor(() => expect(result.current.isSuccess).toBe(true))
-      expect(getMarketStats).toHaveBeenCalledWith('BTC-USD', 'kraken', null, null)
+      expect(getMarketStats).toHaveBeenCalledWith(
+        'BTC-USD',
+        'kraken',
+        null,
+        null,
+        expect.any(AbortSignal)
+      )
     })
 
     it.each([
@@ -282,7 +288,8 @@ describe('market queries', () => {
         'BTC-USD',
         'kraken',
         anchor,
-        '2026-06-10T12:00:00Z'
+        '2026-06-10T12:00:00Z',
+        expect.any(AbortSignal)
       )
       act(() => useAppStore.getState().clearAsOf())
       await waitFor(() => expect(result.current.data).toEqual(live))
@@ -310,7 +317,7 @@ describe('market queries', () => {
       expect(result.current.data).toBeUndefined()
     })
 
-    it('ignores a live result that arrives after historical statistics', async () => {
+    it('aborts an obsolete statistics load and ignores a late result', async () => {
       let resolveLive!: (value: Awaited<ReturnType<typeof getMarketStats>>) => void
       const pending = new Promise<Awaited<ReturnType<typeof getMarketStats>>>(resolve => {
         resolveLive = resolve
@@ -330,8 +337,12 @@ describe('market queries', () => {
       })
 
       await waitFor(() => expect(getMarketStats).toHaveBeenCalledTimes(1))
+      const previousSignal = vi.mocked(getMarketStats).mock.calls[0]?.[4]
+
+      expect(previousSignal?.aborted).toBe(false)
       act(() => useAppStore.getState().setAsOf('2026-06-10T12:00:00Z'))
       await waitFor(() => expect(result.current.data).toEqual(historical))
+      expect(previousSignal?.aborted).toBe(true)
       await act(async () => {
         resolveLive({ ...historical, price: 999 })
         await pending

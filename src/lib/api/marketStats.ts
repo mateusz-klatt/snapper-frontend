@@ -42,15 +42,34 @@ const marketWindow = (anchorMs: number | null, asOf: string | null): MarketWindo
 const loadWindow = async (
   instrument: string,
   exchange: string,
-  window: MarketWindow
+  window: MarketWindow,
+  signal?: AbortSignal
 ): Promise<CandleData[]> => {
   const firstStart = new Date(window.start - MINUTE_MS).toISOString()
   const firstEnd = new Date(window.start + 998 * MINUTE_MS).toISOString()
   const secondStart = new Date(window.start + 999 * MINUTE_MS).toISOString()
   const secondEnd = new Date(window.end - MINUTE_MS).toISOString()
   const pages = await Promise.all([
-    getCandlesRange(instrument, exchange, '1m', firstStart, firstEnd, 1000, window.knowledgeAt),
-    getCandlesRange(instrument, exchange, '1m', secondStart, secondEnd, 441, window.knowledgeAt),
+    getCandlesRange(
+      instrument,
+      exchange,
+      '1m',
+      firstStart,
+      firstEnd,
+      1000,
+      window.knowledgeAt,
+      signal
+    ),
+    getCandlesRange(
+      instrument,
+      exchange,
+      '1m',
+      secondStart,
+      secondEnd,
+      441,
+      window.knowledgeAt,
+      signal
+    ),
   ])
 
   return pages.flat()
@@ -103,10 +122,11 @@ export async function getMarketStats(
   instrument: string,
   exchange: string,
   anchorMs: number | null,
-  asOf: string | null
+  asOf: string | null,
+  signal?: AbortSignal
 ): Promise<MarketStats> {
   const window = marketWindow(anchorMs, asOf)
-  const rows = await loadWindow(instrument, exchange, window)
+  const rows = await loadWindow(instrument, exchange, window, signal)
   const indexed = indexCandles(rows, instrument, exchange, window)
   const result: MarketStats = {
     windowEnd: window.windowEnd,

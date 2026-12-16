@@ -169,7 +169,7 @@ export function MarketChart({
       return undefined
     }
 
-    let cancelled = false
+    const request = new AbortController()
 
     setInitialLoading(true)
     setInitialError(null)
@@ -188,10 +188,11 @@ export function MarketChart({
       new Date(start).toISOString(),
       new Date(end).toISOString(),
       FETCH_PAGE_BARS,
-      requestAsOf
+      requestAsOf,
+      request.signal
     )
       .then(rows => {
-        if (cancelled) {
+        if (request.signal.aborted) {
           return
         }
 
@@ -207,7 +208,7 @@ export function MarketChart({
         setInitialLoading(false)
       })
       .catch((error_: unknown) => {
-        if (cancelled) {
+        if (request.signal.aborted) {
           return
         }
 
@@ -216,7 +217,7 @@ export function MarketChart({
       })
 
     return () => {
-      cancelled = true
+      request.abort()
     }
   }, [
     controller,
