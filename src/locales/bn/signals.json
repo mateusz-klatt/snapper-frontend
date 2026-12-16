@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "মোট",
-    "buy": "কেনা",
-    "sell": "বিক্রি",
-    "avgStrength": "গড় শক্তি"
+    "long": "লং",
+    "short": "শর্ট",
+    "flat": "কোনো পজিশন নেই"
   },
   "card": {
-    "strength": "শক্তি",
+    "target": "লক্ষ্য পজিশন",
     "price": "মূল্য",
     "exchange": "এক্সচেঞ্জ",
     "reason": "কারণ:",
     "noPrice": "উপলভ্য নয়"
-  },
-  "strength": {
-    "strong": "শক্তিশালী",
-    "medium": "মাঝারি",
-    "weak": "দুর্বল",
-    "veryWeak": "খুব দুর্বল"
   },
   "time": {
     "justNow": "এইমাত্র",

@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "总数",
-    "buy": "买入",
-    "sell": "卖出",
-    "avgStrength": "平均强度"
+    "long": "多头",
+    "short": "空头",
+    "flat": "空仓"
   },
   "card": {
-    "strength": "强度",
+    "target": "目标仓位",
     "price": "价格",
     "exchange": "交易所",
     "reason": "原因：",
     "noPrice": "暂无数据"
-  },
-  "strength": {
-    "strong": "强",
-    "medium": "中",
-    "weak": "弱",
-    "veryWeak": "很弱"
   },
   "time": {
     "justNow": "刚刚",

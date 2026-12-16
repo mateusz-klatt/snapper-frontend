@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "Gesamt",
-    "buy": "Kauf",
-    "sell": "Verkauf",
-    "avgStrength": "Ø Stärke"
+    "long": "Long",
+    "short": "Short",
+    "flat": "Keine Position"
   },
   "card": {
-    "strength": "Stärke",
+    "target": "Zielposition",
     "price": "Preis",
     "exchange": "Börse",
     "reason": "Grund:",
     "noPrice": "n. v."
-  },
-  "strength": {
-    "strong": "Stark",
-    "medium": "Mittel",
-    "weak": "Schwach",
-    "veryWeak": "Sehr schwach"
   },
   "time": {
     "justNow": "Gerade eben",

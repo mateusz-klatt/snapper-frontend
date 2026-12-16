@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "Totale",
-    "buy": "Acquisto",
-    "sell": "Vendita",
-    "avgStrength": "Forza media"
+    "long": "Long",
+    "short": "Short",
+    "flat": "Nessuna posizione"
   },
   "card": {
-    "strength": "Forza",
+    "target": "Posizione obiettivo",
     "price": "Prezzo",
     "exchange": "Exchange",
     "reason": "Motivo:",
     "noPrice": "N/D"
-  },
-  "strength": {
-    "strong": "Forte",
-    "medium": "Medio",
-    "weak": "Debole",
-    "veryWeak": "Molto debole"
   },
   "time": {
     "justNow": "Adesso",

@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "Total",
-    "buy": "Beli",
-    "sell": "Jual",
-    "avgStrength": "Kekuatan Rata-rata"
+    "long": "Long",
+    "short": "Short",
+    "flat": "Tanpa posisi"
   },
   "card": {
-    "strength": "Kekuatan",
+    "target": "Posisi target",
     "price": "Harga",
     "exchange": "Bursa",
     "reason": "Alasan:",
     "noPrice": "Tidak tersedia"
-  },
-  "strength": {
-    "strong": "Kuat",
-    "medium": "Sedang",
-    "weak": "Lemah",
-    "veryWeak": "Sangat Lemah"
   },
   "time": {
     "justNow": "Baru saja",
