@@ -48,13 +48,16 @@
     "autostartEnabled": "Autostart՝ միացված",
     "autostartDisabled": "Autostart՝ անջատված",
     "statusAriaLabel": "Վիճակ՝ {{status}}",
-    "dataLagAriaLabel": "Տվյալների ուշացում՝ {{seconds}} վայրկյան",
-    "lagBadge": "ուշացում՝ {{seconds}} s",
-    "feedLag": "Feed ուշացում՝ {{ms}} ms",
+    "dataLagAriaLabel": "Հաղորդագրությունների շինայի վերջին կադրից անցած ժամանակը՝ {{seconds}} վրկ",
+    "lagBadge": "Շինայի անգործություն՝ {{seconds}} վրկ",
+    "feedLag": "Տվյալներ հրապարակողի ընդհանուր ուշացումը՝ {{ms}} մվ",
+    "feedUnseen": "Ակտիվության ազդանշան չի ստացվել",
+    "closedCandleAge": "Վերջին փակված մոմը՝ {{seconds}} վրկ առաջ",
+    "closedCandleUnseen": "Փակված մոմ չի դիտարկվել",
     "heartbeatAge": "Heartbeat տարիք՝ {{seconds}} s",
     "metrics": {
       "status": "Վիճակ",
-      "dataLag": "Տվյալների ուշացում",
+      "dataLag": "Հաղորդագրությունների շինայի անգործության տևողությունը",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "Կենսունակության ազդանշան",
       "heartbeatValue": "#{{seq}}",
@@ -80,10 +83,10 @@
       "stopped": "դադարեցված"
     },
     "health": {
-      "healthy": "Առողջ — ստացվում են թարմ տվյալներ",
-      "warning": "Նախազգուշացում — տվյալները հնացած են",
-      "error": "Սխալ — վերջին տվյալներ չկան",
-      "unknown": "Անհայտ — Heartbeat տվյալներ չկան"
+      "healthy": "Ռազմավարության վիճակը՝ նորմալ",
+      "warning": "Ռազմավարության վիճակը՝ զգուշացում",
+      "error": "Ռազմավարության վիճակը՝ սխալ",
+      "unknown": "Ռազմավարության վիճակն անհայտ է"
     },
     "healthShort": {
       "healthy": "ԱՌՈՂՋ",

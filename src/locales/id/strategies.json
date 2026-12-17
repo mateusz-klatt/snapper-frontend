@@ -48,13 +48,16 @@
     "autostartEnabled": "Autostart: aktif",
     "autostartDisabled": "Autostart: nonaktif",
     "statusAriaLabel": "Status: {{status}}",
-    "dataLagAriaLabel": "Lag data: {{seconds}} detik",
-    "lagBadge": "lag: {{seconds}} dtk",
-    "feedLag": "Lag Feed: {{ms}} ms",
+    "dataLagAriaLabel": "Waktu sejak frame terakhir di bus pesan: {{seconds}} dtk",
+    "lagBadge": "Bus tanpa frame: {{seconds}} dtk",
+    "feedLag": "Latensi penerbit data secara keseluruhan: {{ms}} ms",
+    "feedUnseen": "Belum ada heartbeat yang diterima",
+    "closedCandleAge": "Candle terakhir ditutup {{seconds}} dtk lalu",
+    "closedCandleUnseen": "Belum ada candle tertutup yang teramati",
     "heartbeatAge": "Usia HB: {{seconds}} dtk",
     "metrics": {
       "status": "Status",
-      "dataLag": "Lag Data",
+      "dataLag": "Durasi bus pesan tanpa frame",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "Detak proses",
       "heartbeatValue": "#{{seq}}",
@@ -80,10 +83,10 @@
       "stopped": "berhenti"
     },
     "health": {
-      "healthy": "Sehat — menerima data baru",
-      "warning": "Peringatan — data sudah usang",
-      "error": "Kesalahan — tidak ada data terbaru",
-      "unknown": "Tidak diketahui — tidak ada data heartbeat"
+      "healthy": "Status strategi: normal",
+      "warning": "Status strategi: peringatan",
+      "error": "Status strategi: kesalahan",
+      "unknown": "Status strategi tidak diketahui"
     },
     "healthShort": {
       "healthy": "SEHAT",

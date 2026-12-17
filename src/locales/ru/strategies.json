@@ -48,13 +48,16 @@
     "autostartEnabled": "Автостарт: включён",
     "autostartDisabled": "Автостарт: выключен",
     "statusAriaLabel": "Статус: {{status}}",
-    "dataLagAriaLabel": "Задержка данных: {{seconds}} секунд",
-    "lagBadge": "задержка: {{seconds}} с",
-    "feedLag": "Задержка Feed: {{ms}} мс",
+    "dataLagAriaLabel": "Время с последнего сообщения на шине: {{seconds}} с",
+    "lagBadge": "Шина без активности: {{seconds}} с",
+    "feedLag": "Максимальная задержка у источника: {{ms}} мс",
+    "feedUnseen": "Сигнал активности не получен",
+    "closedCandleAge": "Последняя закрытая свеча: {{seconds}} с назад",
+    "closedCandleUnseen": "Закрытых свечей не наблюдалось",
     "heartbeatAge": "Возраст HB: {{seconds}} с",
     "metrics": {
       "status": "Статус",
-      "dataLag": "Задержка данных",
+      "dataLag": "Время без сообщений на шине",
       "dataLagValue": "{{ms}} мс",
       "heartbeat": "Сигнал активности",
       "heartbeatValue": "#{{seq}}",
@@ -80,10 +83,10 @@
       "stopped": "остановлена"
     },
     "health": {
-      "healthy": "В норме — поступают свежие данные",
-      "warning": "Предупреждение — данные устарели",
-      "error": "Ошибка — нет последних данных",
-      "unknown": "Неизвестно — нет данных Heartbeat"
+      "healthy": "Состояние стратегии: нормальное",
+      "warning": "Состояние стратегии: предупреждение",
+      "error": "Состояние стратегии: ошибка",
+      "unknown": "Состояние стратегии неизвестно"
     },
     "healthShort": {
       "healthy": "В НОРМЕ",

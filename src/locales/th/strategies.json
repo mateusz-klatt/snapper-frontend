@@ -48,13 +48,16 @@
     "autostartEnabled": "Autostart: เปิดใช้งาน",
     "autostartDisabled": "Autostart: ปิดใช้งาน",
     "statusAriaLabel": "สถานะ: {{status}}",
-    "dataLagAriaLabel": "ความหน่วงข้อมูล: {{seconds}} วินาที",
-    "lagBadge": "ความหน่วง: {{seconds}} วินาที",
-    "feedLag": "ความหน่วงของ Feed: {{ms}} ms",
+    "dataLagAriaLabel": "เวลาตั้งแต่เฟรมล่าสุดบนบัสข้อความ: {{seconds}} วินาที",
+    "lagBadge": "บัสไม่มีเฟรม: {{seconds}} วินาที",
+    "feedLag": "ความล่าช้าโดยรวมของผู้เผยแพร่ข้อมูล: {{ms}} มิลลิวินาที",
+    "feedUnseen": "ยังไม่ได้รับสัญญาณฮาร์ตบีต",
+    "closedCandleAge": "แท่งเทียนที่ปิดล่าสุด: {{seconds}} วินาทีที่แล้ว",
+    "closedCandleUnseen": "ยังไม่พบแท่งเทียนที่ปิดแล้ว",
     "heartbeatAge": "อายุ HB: {{seconds}} วินาที",
     "metrics": {
       "status": "สถานะ",
-      "dataLag": "ความหน่วงข้อมูล",
+      "dataLag": "ระยะเวลาที่บัสข้อความไม่มีเฟรม",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "ฮาร์ตบีต",
       "heartbeatValue": "#{{seq}}",
@@ -80,10 +83,10 @@
       "stopped": "หยุดแล้ว"
     },
     "health": {
-      "healthy": "สุขภาพดี — กำลังรับข้อมูลสด",
-      "warning": "คำเตือน — ข้อมูลเก่า",
-      "error": "ข้อผิดพลาด — ไม่มีข้อมูลล่าสุด",
-      "unknown": "ไม่ทราบ — ไม่มีข้อมูล Heartbeat"
+      "healthy": "สถานะกลยุทธ์: ปกติ",
+      "warning": "สถานะกลยุทธ์: คำเตือน",
+      "error": "สถานะกลยุทธ์: ข้อผิดพลาด",
+      "unknown": "ไม่ทราบสถานะกลยุทธ์"
     },
     "healthShort": {
       "healthy": "ปกติ",

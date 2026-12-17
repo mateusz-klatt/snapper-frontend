@@ -48,13 +48,16 @@
     "autostartEnabled": "Autostart: ενεργό",
     "autostartDisabled": "Autostart: ανενεργό",
     "statusAriaLabel": "Κατάσταση: {{status}}",
-    "dataLagAriaLabel": "Καθυστέρηση δεδομένων: {{seconds}} δευτερόλεπτα",
-    "lagBadge": "καθυστέρηση: {{seconds}} s",
-    "feedLag": "Καθυστέρηση Feed: {{ms}} ms",
+    "dataLagAriaLabel": "Χρόνος από το τελευταίο πλαίσιο διαύλου: {{seconds}} δ",
+    "lagBadge": "Αδράνεια διαύλου: {{seconds}} δ",
+    "feedLag": "Καθυστέρηση σε επίπεδο εκδότη: {{ms}} ms",
+    "feedUnseen": "Δεν έχει ληφθεί σήμα δραστηριότητας",
+    "closedCandleAge": "Τελευταίο κλεισμένο κερί: πριν από {{seconds}} δ",
+    "closedCandleUnseen": "Δεν έχει καταγραφεί κλεισμένο κερί",
     "heartbeatAge": "Ηλικία Heartbeat: {{seconds}} s",
     "metrics": {
       "status": "Κατάσταση",
-      "dataLag": "Καθυστέρηση δεδομένων",
+      "dataLag": "Χρόνος χωρίς πλαίσιο διαύλου",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "Σήμα λειτουργίας",
       "heartbeatValue": "#{{seq}}",
@@ -80,10 +83,10 @@
       "stopped": "σταματημένη"
     },
     "health": {
-      "healthy": "Υγιής — λαμβάνονται φρέσκα δεδομένα",
-      "warning": "Προειδοποίηση — τα δεδομένα είναι παρωχημένα",
-      "error": "Σφάλμα — δεν υπάρχουν πρόσφατα δεδομένα",
-      "unknown": "Άγνωστο — δεν υπάρχουν δεδομένα Heartbeat"
+      "healthy": "Κατάσταση στρατηγικής: κανονική",
+      "warning": "Κατάσταση στρατηγικής: προειδοποίηση",
+      "error": "Κατάσταση στρατηγικής: σφάλμα",
+      "unknown": "Άγνωστη κατάσταση στρατηγικής"
     },
     "healthShort": {
       "healthy": "ΥΓΙΗΣ",

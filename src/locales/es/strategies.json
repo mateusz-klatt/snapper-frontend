@@ -48,13 +48,16 @@
     "autostartEnabled": "Inicio automático: habilitado",
     "autostartDisabled": "Inicio automático: deshabilitado",
     "statusAriaLabel": "Estado: {{status}}",
-    "dataLagAriaLabel": "Retraso de datos: {{seconds}} segundos",
-    "lagBadge": "retraso: {{seconds}} s",
-    "feedLag": "Retraso del feed: {{ms}} ms",
+    "dataLagAriaLabel": "Tiempo desde el último mensaje del bus: {{seconds}} s",
+    "lagBadge": "Bus sin actividad: {{seconds}} s",
+    "feedLag": "Retardo global del publicador: {{ms}} ms",
+    "feedUnseen": "No se ha recibido ninguna señal de actividad",
+    "closedCandleAge": "Última vela cerrada: hace {{seconds}} s",
+    "closedCandleUnseen": "No se ha observado ninguna vela cerrada",
     "heartbeatAge": "Edad HB: {{seconds}} s",
     "metrics": {
       "status": "Estado",
-      "dataLag": "Retraso de datos",
+      "dataLag": "Tiempo sin mensajes del bus",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "Señal de vida",
       "heartbeatValue": "#{{seq}}",
@@ -80,10 +83,10 @@
       "stopped": "detenida"
     },
     "health": {
-      "healthy": "Saludable — recibiendo datos frescos",
-      "warning": "Advertencia — los datos están obsoletos",
-      "error": "Error — sin datos recientes",
-      "unknown": "Desconocido — sin datos de heartbeat"
+      "healthy": "Estado de la estrategia: normal",
+      "warning": "Estado de la estrategia: advertencia",
+      "error": "Estado de la estrategia: error",
+      "unknown": "Estado de la estrategia desconocido"
     },
     "healthShort": {
       "healthy": "SALUDABLE",

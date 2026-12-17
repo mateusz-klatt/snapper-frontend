@@ -48,13 +48,16 @@
     "autostartEnabled": "Autostart: zapnutý",
     "autostartDisabled": "Autostart: vypnutý",
     "statusAriaLabel": "Stav: {{status}}",
-    "dataLagAriaLabel": "Oneskorenie dát: {{seconds}} sekúnd",
-    "lagBadge": "oneskorenie: {{seconds}} s",
-    "feedLag": "Oneskorenie Feedu: {{ms}} ms",
+    "dataLagAriaLabel": "Čas od posledného rámca na zbernici: {{seconds}} s",
+    "lagBadge": "Nečinnosť zbernice: {{seconds}} s",
+    "feedLag": "Oneskorenie na úrovni vydavateľa: {{ms}} ms",
+    "feedUnseen": "Nebol prijatý signál aktivity",
+    "closedCandleAge": "Posledná uzavretá sviečka: pred {{seconds}} s",
+    "closedCandleUnseen": "Nebola zaznamenaná uzavretá sviečka",
     "heartbeatAge": "Vek HB: {{seconds}} s",
     "metrics": {
       "status": "Stav",
-      "dataLag": "Oneskorenie dát",
+      "dataLag": "Čas bez rámca na zbernici",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "Signál aktivity",
       "heartbeatValue": "#{{seq}}",
@@ -80,10 +83,10 @@
       "stopped": "zastavené"
     },
     "health": {
-      "healthy": "V poriadku — prijíma čerstvé dáta",
-      "warning": "Varovanie — dáta sú zastarané",
-      "error": "Chyba — chýbajú nedávne dáta",
-      "unknown": "Neznáme — nie sú dostupné dáta Heartbeat"
+      "healthy": "Stav stratégie: v poriadku",
+      "warning": "Stav stratégie: varovanie",
+      "error": "Stav stratégie: chyba",
+      "unknown": "Neznámy stav stratégie"
     },
     "healthShort": {
       "healthy": "V PORIADKU",

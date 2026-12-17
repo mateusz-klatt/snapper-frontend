@@ -153,7 +153,7 @@ describe('StrategyCard', () => {
         health={freshHealth()}
       />
     )
-    expect(screen.getByText(/data lag/i)).toBeInTheDocument()
+    expect(screen.getByText('Bus frame idle time')).toBeInTheDocument()
   })
 
   it('re-evaluates freshness when the stale timer fires', () => {
@@ -170,11 +170,11 @@ describe('StrategyCard', () => {
           health={{ status: 'healthy', lag_ms: 100, seq: 7, timestamp: Date.now() }}
         />
       )
-      expect(screen.getByText(/data lag/i)).toBeInTheDocument()
+      expect(screen.getByText('Bus frame idle time')).toBeInTheDocument()
       act(() => {
         vi.advanceTimersByTime(11_000)
       })
-      expect(screen.queryByText(/data lag/i)).not.toBeInTheDocument()
+      expect(screen.queryByText('Bus frame idle time')).not.toBeInTheDocument()
     } finally {
       vi.useRealTimers()
     }
@@ -191,7 +191,7 @@ describe('StrategyCard', () => {
         health={{ status: 'healthy', lag_ms: 100, seq: 7, timestamp: Date.now() - 60_000 }}
       />
     )
-    expect(screen.queryByText(/data lag/i)).not.toBeInTheDocument()
+    expect(screen.queryByText('Bus frame idle time')).not.toBeInTheDocument()
   })
 
   it('renders strategy card', () => {
@@ -435,7 +435,7 @@ describe('StrategyCard', () => {
       />
     )
     expect(screen.getByText('WARNING')).toBeInTheDocument()
-    expect(screen.getByText('lag: 5s')).toBeInTheDocument()
+    expect(screen.getByText('Bus idle: 5s')).toBeInTheDocument()
   })
   it('shows error health status', () => {
     renderWithMocks(
@@ -455,7 +455,7 @@ describe('StrategyCard', () => {
       />
     )
     expect(screen.getByText('ERROR')).toBeInTheDocument()
-    expect(screen.getByText('lag: 15s')).toBeInTheDocument()
+    expect(screen.getByText('Bus idle: 15s')).toBeInTheDocument()
   })
   it('expands details when Show Details button is clicked', async () => {
     const user = userEvent.setup()

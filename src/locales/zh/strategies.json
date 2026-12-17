@@ -48,13 +48,16 @@
     "autostartEnabled": "自动启动: 已启用",
     "autostartDisabled": "自动启动: 已禁用",
     "statusAriaLabel": "状态: {{status}}",
-    "dataLagAriaLabel": "数据延迟: {{seconds}}秒",
-    "lagBadge": "延迟: {{seconds}}秒",
-    "feedLag": "Feed 延迟: {{ms}} ms",
+    "dataLagAriaLabel": "距消息总线上一帧的时间：{{seconds}} 秒",
+    "lagBadge": "总线空闲：{{seconds}} 秒",
+    "feedLag": "数据发布端整体延迟：{{ms}} 毫秒",
+    "feedUnseen": "尚未收到心跳信号",
+    "closedCandleAge": "最近一次 K 线收盘：{{seconds}} 秒前",
+    "closedCandleUnseen": "尚未观测到已收盘的 K 线",
     "heartbeatAge": "HB 时长: {{seconds}}秒",
     "metrics": {
       "status": "状态",
-      "dataLag": "数据延迟",
+      "dataLag": "消息总线未收到帧的时间",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "心跳",
       "heartbeatValue": "#{{seq}}",
@@ -80,10 +83,10 @@
       "stopped": "已停止"
     },
     "health": {
-      "healthy": "健康 — 正在接收新鲜数据",
-      "warning": "警告 — 数据已过期",
-      "error": "错误 — 没有近期数据",
-      "unknown": "未知 — 没有 Heartbeat 数据"
+      "healthy": "策略状态：正常",
+      "warning": "策略状态：警告",
+      "error": "策略状态：错误",
+      "unknown": "策略状态未知"
     },
     "healthShort": {
       "healthy": "健康",

@@ -48,13 +48,16 @@
     "autostartEnabled": "Autostart: omogućen",
     "autostartDisabled": "Autostart: onemogućen",
     "statusAriaLabel": "Status: {{status}}",
-    "dataLagAriaLabel": "Kašnjenje podataka: {{seconds}} sekundi",
-    "lagBadge": "kašnjenje: {{seconds}} s",
-    "feedLag": "Feed kašnjenje: {{ms}} ms",
+    "dataLagAriaLabel": "Време од последњег оквира на магистрали: {{seconds}} с",
+    "lagBadge": "Мировање магистрале: {{seconds}} с",
+    "feedLag": "Кашњење на нивоу издавача: {{ms}} мс",
+    "feedUnseen": "Није примљен сигнал активности",
+    "closedCandleAge": "Последња затворена свећа: пре {{seconds}} с",
+    "closedCandleUnseen": "Није забележена затворена свећа",
     "heartbeatAge": "Starost HB: {{seconds}} s",
     "metrics": {
       "status": "Status",
-      "dataLag": "Kašnjenje podataka",
+      "dataLag": "Време без оквира на магистрали",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "Signal aktivnosti",
       "heartbeatValue": "#{{seq}}",
@@ -80,10 +83,10 @@
       "stopped": "zaustavljeno"
     },
     "health": {
-      "healthy": "Zdravo — primaju se sveži podaci",
-      "warning": "Upozorenje — podaci su zastareli",
-      "error": "Greška — nema nedavnih podataka",
-      "unknown": "Nepoznato — nema Heartbeat podataka"
+      "healthy": "Стање стратегије: исправно",
+      "warning": "Стање стратегије: упозорење",
+      "error": "Стање стратегије: грешка",
+      "unknown": "Непознато стање стратегије"
     },
     "healthShort": {
       "healthy": "ZDRAVO",

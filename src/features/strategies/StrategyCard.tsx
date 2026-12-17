@@ -18,15 +18,27 @@ export interface HealthStatus {
   timestamp: number
   seq?: number | undefined
   feed_health?: Record<string, FeedHealth> | undefined
+  expected_feeds?: string[] | undefined
+  closed_candle_age_ms?: Record<string, number | null> | undefined
   inputs?: string[] | undefined
   outputs?: string[] | undefined
 }
 
-const FeedPublisherEntry: React.FC<Readonly<{ feedKey: string; feed: FeedHealth }>> = ({
+const FeedPublisherEntry: React.FC<Readonly<{ feedKey: string; feed: FeedHealth | undefined }>> = ({
   feedKey,
   feed,
 }) => {
   const { t } = useTranslation('strategies')
+
+  if (!feed) {
+    return (
+      <div className='bg-dark-700 rounded p-2 flex items-center justify-between gap-2 text-xs'>
+        <span className='font-medium text-alpine-900'>{feedKey}</span>
+        <span className='text-muted-500'>{t('card.feedUnseen')}</span>
+      </div>
+    )
+  }
+
   const isHealthy = feed.healthy
   const isFresh = feed.heartbeat_age_ms < 5000
 
@@ -222,10 +234,9 @@ export const StrategyCard: React.FC<Readonly<StrategyCardProps>> = React.memo(
     const isRunning = running || isStarting
     const showStopButton = running || isStopping
     const primaryAction = showStopButton ? onStop : onStart
-    const healthColor = resolveHealthColor(health)
-    const healthLabel = health
-      ? t(`card.health.${health.status}` as const)
-      : t('card.health.unknown')
+    const healthColor = resolveHealthColor(healthFresh ? health : undefined)
+    const healthLabel =
+      healthFresh && health ? t(`card.health.${health.status}` as const) : t('card.health.unknown')
     const statusColor = {
       running: 'text-accent-400 bg-accent-400/10',
       stopped: 'text-muted-400 bg-muted-400/10',
@@ -241,10 +252,12 @@ export const StrategyCard: React.FC<Readonly<StrategyCardProps>> = React.memo(
     }
 
     const statusText = resolveStatusText()
-    const showLagBadge = health && health.lag_ms > 2000
+    const showLagBadge = healthFresh && health && health.lag_ms > 2000
     const displayName = resolveDisplayName(name)
     const healthStatusShort = (status: HealthStatus['status']): string =>
       t(`card.healthShort.${status}` as const)
+    const feedHealth = health?.feed_health ?? {}
+    const feedKeys = [...new Set(health?.expected_feeds ?? Object.keys(feedHealth))]
 
     return (
       <article
@@ -352,14 +365,27 @@ export const StrategyCard: React.FC<Readonly<StrategyCardProps>> = React.memo(
                           {t('card.inputs', { count: health.inputs.length })}
                         </div>
                         <div className='space-y-1'>
-                          {health.inputs.map(input => (
-                            <div
-                              key={input}
-                              className='text-xs text-muted-600 bg-dark-700 rounded px-2 py-1 font-mono'
-                            >
-                              {input}
-                            </div>
-                          ))}
+                          {health.inputs.map(input => {
+                            const candleAge = health.closed_candle_age_ms?.[input]
+
+                            return (
+                              <div
+                                key={input}
+                                className='text-xs text-muted-600 bg-dark-700 rounded px-2 py-1'
+                              >
+                                <span className='font-mono break-all'>{input}</span>
+                                {candleAge !== undefined && (
+                                  <div className='mt-1 text-muted-500'>
+                                    {candleAge === null
+                                      ? t('card.closedCandleUnseen')
+                                      : t('card.closedCandleAge', {
+                                          seconds: Math.floor(candleAge / 1000),
+                                        })}
+                                  </div>
+                                )}
+                              </div>
+                            )
+                          })}
                         </div>
                       </div>
                     )}
@@ -383,14 +409,20 @@ export const StrategyCard: React.FC<Readonly<StrategyCardProps>> = React.memo(
                   </div>
                 )}
                 {}
-                {health.feed_health && Object.keys(health.feed_health).length > 0 && (
+                {feedKeys.length > 0 && (
                   <div>
                     <div className='text-xs font-medium text-muted-500 mb-2'>
-                      {t('card.feedPublishers', { count: Object.keys(health.feed_health).length })}
+                      {t('card.feedPublishers', { count: feedKeys.length })}
                     </div>
                     <div className='space-y-2'>
-                      {Object.entries(health.feed_health).map(([feedKey, feed]) => (
-                        <FeedPublisherEntry key={feedKey} feedKey={feedKey} feed={feed} />
+                      {feedKeys.map(feedKey => (
+                        <FeedPublisherEntry
+                          key={feedKey}
+                          feedKey={feedKey}
+                          feed={
+                            Object.hasOwn(feedHealth, feedKey) ? feedHealth[feedKey] : undefined
+                          }
+                        />
                       ))}
                     </div>
                   </div>

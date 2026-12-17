@@ -4,6 +4,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import toast from 'react-hot-toast'
 import { Gauge } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { z } from 'zod'
 import { ThemeSelect } from '../../components/ThemeSelect'
 import {
   useStartProcessByName,
@@ -33,6 +34,9 @@ import type { StrategyProcess, ConfiguredProcess } from '../../types/api'
 
 type RemoteProcessAction = 'enable' | 'disable' | 'restart'
 type StrategyCardAction = () => void
+
+const expectedFeedsSchema = z.array(z.string())
+const candleAgesSchema = z.record(z.string(), z.number().int().nonnegative().nullable())
 
 interface RemoteMutationCallbacks {
   onSuccess: () => void
@@ -274,6 +278,9 @@ export const Strategies: React.FC = () => {
               timestamp: Date.now(),
               seq: message.sequence,
               feed_health: meta?.feed_health,
+              expected_feeds: expectedFeedsSchema.safeParse(message.meta?.expected_feeds).data,
+              closed_candle_age_ms: candleAgesSchema.safeParse(message.meta?.closed_candle_age_ms)
+                .data,
               inputs: meta?.inputs,
               outputs: meta?.outputs,
             },

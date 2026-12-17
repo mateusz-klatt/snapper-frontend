@@ -48,13 +48,16 @@
     "autostartEnabled": "شروع خودکار: فعال",
     "autostartDisabled": "شروع خودکار: غیرفعال",
     "statusAriaLabel": "وضعیت: {{status}}",
-    "dataLagAriaLabel": "تأخیر داده: {{seconds}} ثانیه",
-    "lagBadge": "تأخیر: {{seconds}} ث",
-    "feedLag": "تأخیر Feed: {{ms}} ms",
+    "dataLagAriaLabel": "زمان سپری‌شده از آخرین فریم گذرگاه پیام: {{seconds}} ثانیه",
+    "lagBadge": "زمان بی‌کاری گذرگاه: {{seconds}} ثانیه",
+    "feedLag": "تأخیر کلی ناشر داده: {{ms}} میلی‌ثانیه",
+    "feedUnseen": "هیچ سیگنال حیاتی دریافت نشده است",
+    "closedCandleAge": "آخرین کندل بسته‌شده: {{seconds}} ثانیه پیش",
+    "closedCandleUnseen": "هیچ کندل بسته‌شده‌ای مشاهده نشده است",
     "heartbeatAge": "سن Heartbeat: {{seconds}} ث",
     "metrics": {
       "status": "وضعیت",
-      "dataLag": "تأخیر داده",
+      "dataLag": "مدت بی‌کاری گذرگاه پیام",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "ضربان",
       "heartbeatValue": "#{{seq}}",
@@ -80,10 +83,10 @@
       "stopped": "متوقف"
     },
     "health": {
-      "healthy": "سالم — داده تازه دریافت می‌شود",
-      "warning": "هشدار — داده کهنه است",
-      "error": "خطا — داده اخیر وجود ندارد",
-      "unknown": "نامشخص — داده Heartbeat وجود ندارد"
+      "healthy": "وضعیت راهبرد: سالم",
+      "warning": "وضعیت راهبرد: هشدار",
+      "error": "وضعیت راهبرد: خطا",
+      "unknown": "وضعیت راهبرد نامشخص است"
     },
     "healthShort": {
       "healthy": "سالم",
