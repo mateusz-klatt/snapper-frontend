@@ -68,6 +68,7 @@
     "inputs": "Մուտքեր ({{count}})",
     "outputs": "Ելքեր ({{count}})",
     "feedPublishers": "Feed հրապարակողներ ({{count}})",
+    "unexpectedFeedPublishers": "Անսպասելի Feed հրապարակողներ ({{count}})",
     "lastUpdate": "Վերջին թարմացում՝ {{time}}",
     "waiting": "Սպասում է Heartbeat-ի...",
     "startAriaLabel": "Գործարկել {{name}} ռազմավարությունը",

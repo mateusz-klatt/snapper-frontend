@@ -68,6 +68,7 @@
     "inputs": "Είσοδοι ({{count}})",
     "outputs": "Έξοδοι ({{count}})",
     "feedPublishers": "Εκδότες Feed ({{count}})",
+    "unexpectedFeedPublishers": "Μη αναμενόμενοι εκδότες Feed ({{count}})",
     "lastUpdate": "Τελευταία ενημέρωση: {{time}}",
     "waiting": "Αναμονή για Heartbeat...",
     "startAriaLabel": "Έναρξη στρατηγικής {{name}}",

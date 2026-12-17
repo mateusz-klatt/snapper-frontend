@@ -68,6 +68,7 @@
     "inputs": "ইনপুট ({{count}})",
     "outputs": "আউটপুট ({{count}})",
     "feedPublishers": "ফিড প্রকাশক ({{count}})",
+    "unexpectedFeedPublishers": "অপ্রত্যাশিত ফিড প্রকাশক ({{count}})",
     "lastUpdate": "শেষ আপডেট: {{time}}",
     "waiting": "Heartbeat-এর জন্য অপেক্ষা হচ্ছে...",
     "startAriaLabel": "{{name}} কৌশল শুরু করুন",

@@ -68,6 +68,7 @@
     "inputs": "Wejścia ({{count}})",
     "outputs": "Wyjścia ({{count}})",
     "feedPublishers": "Wydawcy kanałów ({{count}})",
+    "unexpectedFeedPublishers": "Nieoczekiwani wydawcy kanałów ({{count}})",
     "lastUpdate": "Ostatnia aktualizacja: {{time}}",
     "waiting": "Oczekiwanie na heartbeat...",
     "startAriaLabel": "Uruchom strategię {{name}}",

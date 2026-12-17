@@ -68,6 +68,7 @@
     "inputs": "קלטים ({{count}})",
     "outputs": "פלטים ({{count}})",
     "feedPublishers": "מפרסמי Feed ({{count}})",
+    "unexpectedFeedPublishers": "מפרסמי Feed לא צפויים ({{count}})",
     "lastUpdate": "עדכון אחרון: {{time}}",
     "waiting": "ממתין ל-Heartbeat...",
     "startAriaLabel": "התחל את אסטרטגיית {{name}}",

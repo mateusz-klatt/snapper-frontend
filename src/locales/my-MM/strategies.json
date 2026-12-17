@@ -68,6 +68,7 @@
     "inputs": "Input များ ({{count}})",
     "outputs": "Output များ ({{count}})",
     "feedPublishers": "Feed Publisher များ ({{count}})",
+    "unexpectedFeedPublishers": "မမျှော်လင့်ထားသော Feed Publisher များ ({{count}})",
     "lastUpdate": "နောက်ဆုံး ပြင်ဆင်ချိန်: {{time}}",
     "waiting": "Heartbeat စောင့်နေသည်...",
     "startAriaLabel": "{{name}} ဗျူဟာကို စတင်ပါ",

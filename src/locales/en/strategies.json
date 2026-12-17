@@ -68,6 +68,7 @@
     "inputs": "Inputs ({{count}})",
     "outputs": "Outputs ({{count}})",
     "feedPublishers": "Feed Publishers ({{count}})",
+    "unexpectedFeedPublishers": "Unexpected Feed Publishers ({{count}})",
     "lastUpdate": "Last update: {{time}}",
     "waiting": "Waiting for heartbeat...",
     "startAriaLabel": "Start {{name}} strategy",

@@ -68,6 +68,7 @@
     "inputs": "Đầu vào ({{count}})",
     "outputs": "Đầu ra ({{count}})",
     "feedPublishers": "Feed Publisher ({{count}})",
+    "unexpectedFeedPublishers": "Feed Publisher ngoài dự kiến ({{count}})",
     "lastUpdate": "Cập nhật gần nhất: {{time}}",
     "waiting": "Đang chờ heartbeat...",
     "startAriaLabel": "Bắt đầu chiến lược {{name}}",

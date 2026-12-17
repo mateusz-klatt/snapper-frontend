@@ -68,6 +68,7 @@
     "inputs": "입력 ({{count}})",
     "outputs": "출력 ({{count}})",
     "feedPublishers": "피드 게시자 ({{count}})",
+    "unexpectedFeedPublishers": "예상치 못한 피드 게시자 ({{count}})",
     "lastUpdate": "마지막 업데이트: {{time}}",
     "waiting": "하트비트 대기 중...",
     "startAriaLabel": "{{name}} 전략 시작",

@@ -68,6 +68,7 @@
     "inputs": "Input ({{count}})",
     "outputs": "Output ({{count}})",
     "feedPublishers": "Penerbit Feed ({{count}})",
+    "unexpectedFeedPublishers": "Penerbit Feed tidak dijangka ({{count}})",
     "lastUpdate": "Kemas kini terakhir: {{time}}",
     "waiting": "Menunggu Heartbeat...",
     "startAriaLabel": "Mulakan strategi {{name}}",

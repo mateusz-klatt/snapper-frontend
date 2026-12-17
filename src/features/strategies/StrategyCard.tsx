@@ -73,6 +73,46 @@ const FeedPublisherEntry: React.FC<Readonly<{ feedKey: string; feed: FeedHealth 
   )
 }
 
+const partitionFeedKeys = (
+  health: HealthStatus | undefined
+): { expectedFeedKeys: string[]; unexpectedFeedKeys: string[] } => {
+  const feedHealth = health?.feed_health ?? {}
+
+  if (health?.expected_feeds === undefined) {
+    return { expectedFeedKeys: Object.keys(feedHealth), unexpectedFeedKeys: [] }
+  }
+
+  const expectedFeedKeys = [...new Set(health.expected_feeds)]
+  const expectedFeedSet = new Set(expectedFeedKeys)
+  const unexpectedFeedKeys = Object.keys(feedHealth).filter(
+    feedKey => !expectedFeedSet.has(feedKey)
+  )
+
+  return { expectedFeedKeys, unexpectedFeedKeys }
+}
+
+const FeedPublisherSection: React.FC<
+  Readonly<{
+    heading: string
+    headingClassName: string
+    feedKeys: string[]
+    feedHealth: Record<string, FeedHealth>
+  }>
+> = ({ heading, headingClassName, feedKeys, feedHealth }) => (
+  <div>
+    <div className={clsx('text-xs font-medium mb-2', headingClassName)}>{heading}</div>
+    <div className='space-y-2'>
+      {feedKeys.map(feedKey => (
+        <FeedPublisherEntry
+          key={feedKey}
+          feedKey={feedKey}
+          feed={Object.hasOwn(feedHealth, feedKey) ? feedHealth[feedKey] : undefined}
+        />
+      ))}
+    </div>
+  </div>
+)
+
 const useHealthFreshness = (health: HealthStatus | undefined): boolean => {
   const [now, setNow] = useState(() => Date.now())
 
@@ -257,7 +297,7 @@ export const StrategyCard: React.FC<Readonly<StrategyCardProps>> = React.memo(
     const healthStatusShort = (status: HealthStatus['status']): string =>
       t(`card.healthShort.${status}` as const)
     const feedHealth = health?.feed_health ?? {}
-    const feedKeys = [...new Set(health?.expected_feeds ?? Object.keys(feedHealth))]
+    const { expectedFeedKeys, unexpectedFeedKeys } = partitionFeedKeys(health)
 
     return (
       <article
@@ -409,23 +449,23 @@ export const StrategyCard: React.FC<Readonly<StrategyCardProps>> = React.memo(
                   </div>
                 )}
                 {}
-                {feedKeys.length > 0 && (
-                  <div>
-                    <div className='text-xs font-medium text-muted-500 mb-2'>
-                      {t('card.feedPublishers', { count: feedKeys.length })}
-                    </div>
-                    <div className='space-y-2'>
-                      {feedKeys.map(feedKey => (
-                        <FeedPublisherEntry
-                          key={feedKey}
-                          feedKey={feedKey}
-                          feed={
-                            Object.hasOwn(feedHealth, feedKey) ? feedHealth[feedKey] : undefined
-                          }
-                        />
-                      ))}
-                    </div>
-                  </div>
+                {expectedFeedKeys.length > 0 && (
+                  <FeedPublisherSection
+                    heading={t('card.feedPublishers', { count: expectedFeedKeys.length })}
+                    headingClassName='text-muted-500'
+                    feedKeys={expectedFeedKeys}
+                    feedHealth={feedHealth}
+                  />
+                )}
+                {unexpectedFeedKeys.length > 0 && (
+                  <FeedPublisherSection
+                    heading={t('card.unexpectedFeedPublishers', {
+                      count: unexpectedFeedKeys.length,
+                    })}
+                    headingClassName='text-warning-400'
+                    feedKeys={unexpectedFeedKeys}
+                    feedHealth={feedHealth}
+                  />
                 )}
                 {}
                 <div className='text-xs text-muted-400 text-center pt-2 border-t border-dark-600'>

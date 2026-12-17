@@ -68,6 +68,7 @@
     "inputs": "อินพุต ({{count}})",
     "outputs": "เอาต์พุต ({{count}})",
     "feedPublishers": "ผู้เผยแพร่ Feed ({{count}})",
+    "unexpectedFeedPublishers": "ผู้เผยแพร่ Feed ที่ไม่คาดคิด ({{count}})",
     "lastUpdate": "อัปเดตล่าสุด: {{time}}",
     "waiting": "กำลังรอ Heartbeat...",
     "startAriaLabel": "เริ่มกลยุทธ์ {{name}}",

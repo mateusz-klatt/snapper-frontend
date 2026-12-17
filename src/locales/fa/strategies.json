@@ -68,6 +68,7 @@
     "inputs": "ورودی‌ها ({{count}})",
     "outputs": "خروجی‌ها ({{count}})",
     "feedPublishers": "ناشران Feed ({{count}})",
+    "unexpectedFeedPublishers": "ناشران غیرمنتظره Feed ({{count}})",
     "lastUpdate": "آخرین به‌روزرسانی: {{time}}",
     "waiting": "در انتظار Heartbeat...",
     "startAriaLabel": "شروع استراتژی {{name}}",

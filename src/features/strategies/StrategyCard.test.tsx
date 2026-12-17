@@ -527,6 +527,127 @@ describe('StrategyCard', () => {
     expect(screen.getByText('Feed Publishers (2)')).toBeInTheDocument()
     expect(screen.getByText('kraken.BTC-USD')).toBeInTheDocument()
     expect(screen.getByText('binance.ETH-USD')).toBeInTheDocument()
+    expect(screen.queryByText(/Unexpected Feed Publishers/)).not.toBeInTheDocument()
+  })
+  it('lists expected feed publishers before unexpected heartbeating publishers', async () => {
+    const user = userEvent.setup()
+
+    renderWithMocks(
+      <StrategyCard
+        name='strategy_test'
+        running={true}
+        autoStartEnabled={false}
+        mode='thread'
+        onStart={mockOnStart}
+        onStop={mockOnStop}
+        health={{
+          status: 'healthy',
+          lag_ms: 500,
+          timestamp: Date.now(),
+          seq: 12,
+          expected_feeds: ['kraken', 'paper.kraken'],
+          feed_health: {
+            kraken: {
+              status: 'healthy',
+              lag_ms: 150,
+              heartbeat_age_ms: 1000,
+              healthy: true,
+            },
+            kraken_equities: {
+              status: 'warning',
+              lag_ms: 4200,
+              heartbeat_age_ms: 7000,
+              healthy: true,
+            },
+          },
+        }}
+      />
+    )
+    await user.click(screen.getByText('Show Details'))
+    const expectedHeading = screen.getByText('Feed Publishers (2)')
+    const unexpectedHeading = screen.getByText('Unexpected Feed Publishers (1)')
+    const expectedPublisher = screen.getByText('paper.kraken')
+    const strayPublisher = screen.getByText('kraken_equities')
+
+    expect(expectedHeading).toBeInTheDocument()
+    expect(unexpectedHeading).toBeInTheDocument()
+    expect(screen.getByText('kraken')).toBeInTheDocument()
+    expect(expectedPublisher).toBeInTheDocument()
+    expect(screen.getByText('No heartbeat received')).toBeInTheDocument()
+    expect(strayPublisher).toBeInTheDocument()
+    expect(screen.getByText('Publisher-wide lag: 4200ms')).toBeInTheDocument()
+    expect(screen.getByText('HB age: 7s')).toBeInTheDocument()
+    expect(
+      expectedHeading.compareDocumentPosition(unexpectedHeading) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).not.toBe(0)
+    expect(
+      expectedPublisher.compareDocumentPosition(strayPublisher) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).not.toBe(0)
+  })
+  it('shows unexpected heartbeating publishers even when expected_feeds is empty', async () => {
+    const user = userEvent.setup()
+
+    renderWithMocks(
+      <StrategyCard
+        name='strategy_test'
+        running={true}
+        autoStartEnabled={false}
+        mode='thread'
+        onStart={mockOnStart}
+        onStop={mockOnStop}
+        health={{
+          status: 'healthy',
+          lag_ms: 250,
+          timestamp: Date.now(),
+          seq: 13,
+          expected_feeds: [],
+          feed_health: {
+            stray_publisher: {
+              status: 'healthy',
+              lag_ms: 90,
+              heartbeat_age_ms: 1000,
+              healthy: true,
+            },
+          },
+        }}
+      />
+    )
+    await user.click(screen.getByText('Show Details'))
+    expect(screen.queryByText(/^Feed Publishers/)).not.toBeInTheDocument()
+    expect(screen.getByText('Unexpected Feed Publishers (1)')).toBeInTheDocument()
+    expect(screen.getByText('stray_publisher')).toBeInTheDocument()
+  })
+  it('omits unexpected publisher section when all heartbeating publishers are expected', async () => {
+    const user = userEvent.setup()
+
+    renderWithMocks(
+      <StrategyCard
+        name='strategy_test'
+        running={true}
+        autoStartEnabled={false}
+        mode='thread'
+        onStart={mockOnStart}
+        onStop={mockOnStop}
+        health={{
+          status: 'healthy',
+          lag_ms: 250,
+          timestamp: Date.now(),
+          seq: 14,
+          expected_feeds: ['kraken'],
+          feed_health: {
+            kraken: {
+              status: 'healthy',
+              lag_ms: 100,
+              heartbeat_age_ms: 1000,
+              healthy: true,
+            },
+          },
+        }}
+      />
+    )
+    await user.click(screen.getByText('Show Details'))
+    expect(screen.getByText('Feed Publishers (1)')).toBeInTheDocument()
+    expect(screen.queryByText(/Unexpected Feed Publishers/)).not.toBeInTheDocument()
   })
   it('calls onStart when start button is clicked', async () => {
     const user = userEvent.setup()

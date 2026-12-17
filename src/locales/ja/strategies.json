@@ -68,6 +68,7 @@
     "inputs": "入力 ({{count}})",
     "outputs": "出力 ({{count}})",
     "feedPublishers": "フィード発行元 ({{count}})",
+    "unexpectedFeedPublishers": "想定外のフィード発行元 ({{count}})",
     "lastUpdate": "最終更新: {{time}}",
     "waiting": "ハートビート待機中...",
     "startAriaLabel": "{{name}}戦略を開始",

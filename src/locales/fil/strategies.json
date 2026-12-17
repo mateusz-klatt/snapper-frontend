@@ -68,6 +68,7 @@
     "inputs": "Mga input ({{count}})",
     "outputs": "Mga output ({{count}})",
     "feedPublishers": "Feed publishers ({{count}})",
+    "unexpectedFeedPublishers": "Hindi inaasahang feed publishers ({{count}})",
     "lastUpdate": "Huling update: {{time}}",
     "waiting": "Naghihintay ng heartbeat...",
     "startAriaLabel": "I-start ang {{name}} strategy",

@@ -68,6 +68,7 @@
     "inputs": "Входы ({{count}})",
     "outputs": "Выходы ({{count}})",
     "feedPublishers": "Публикаторы Feed ({{count}})",
+    "unexpectedFeedPublishers": "Неожиданные публикаторы Feed ({{count}})",
     "lastUpdate": "Последнее обновление: {{time}}",
     "waiting": "Ожидание Heartbeat...",
     "startAriaLabel": "Запустить стратегию {{name}}",

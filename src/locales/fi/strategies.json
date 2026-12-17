@@ -68,6 +68,7 @@
     "inputs": "Syötteet ({{count}})",
     "outputs": "Ulostulot ({{count}})",
     "feedPublishers": "Feed-julkaisijat ({{count}})",
+    "unexpectedFeedPublishers": "Odottamattomat Feed-julkaisijat ({{count}})",
     "lastUpdate": "Viimeisin päivitys: {{time}}",
     "waiting": "Odotetaan heartbeatia...",
     "startAriaLabel": "Käynnistä strategia {{name}}",

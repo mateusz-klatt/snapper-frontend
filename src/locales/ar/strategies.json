@@ -68,6 +68,7 @@
     "inputs": "المدخلات ({{count}})",
     "outputs": "المخرجات ({{count}})",
     "feedPublishers": "ناشرو Feed ({{count}})",
+    "unexpectedFeedPublishers": "ناشرو Feed غير متوقعين ({{count}})",
     "lastUpdate": "آخر تحديث: {{time}}",
     "waiting": "في انتظار Heartbeat...",
     "startAriaLabel": "بدء استراتيجية {{name}}",

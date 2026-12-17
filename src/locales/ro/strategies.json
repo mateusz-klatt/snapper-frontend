@@ -68,6 +68,7 @@
     "inputs": "Intrări ({{count}})",
     "outputs": "Ieșiri ({{count}})",
     "feedPublishers": "Publicatori Feed ({{count}})",
+    "unexpectedFeedPublishers": "Publicatori Feed neașteptați ({{count}})",
     "lastUpdate": "Ultima actualizare: {{time}}",
     "waiting": "Se așteaptă Heartbeat...",
     "startAriaLabel": "Porniți strategia {{name}}",
