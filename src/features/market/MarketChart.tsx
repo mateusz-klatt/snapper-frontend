@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { LightweightChart, type ChartHandle } from '../../components/LightweightChart'
 import { LoadingSpinner } from '../../components/ui'
 import { getCandlesRange } from '../../lib/api/market'
+import { apiClient } from '../../lib/apiClient'
+import type { CandleData } from '../../types/api'
 import { useAppStore } from '../../stores/app'
 import { useAuthStore } from '../../stores/auth'
 import type { WSDispatcher } from '../../stores/wsDispatcher'
@@ -37,6 +39,21 @@ interface MarketChartProps {
   height?: number
 }
 
+const readScope = () =>
+  JSON.stringify([
+    apiClient.getSessionEpoch(),
+    apiClient.getOperatorScope(),
+    apiClient.getWalletScope(),
+  ])
+
+const PINNED_WINDOW_LIMIT = 8
+const PINNED_WINDOW_TTL_MS = 60_000
+
+interface PinnedWindow {
+  rows: CandleData[]
+  storedAt: number
+}
+
 const INITIAL_STATE: ControllerState = {
   barCount: 0,
   olderInFlight: false,
@@ -65,6 +82,8 @@ export function MarketChart({
 }: Readonly<MarketChartProps>) {
   const { t } = useTranslation('market')
   const asOf = useAppStore(s => s.asOf)
+  const operatorId = useAppStore(s => s.currentOperatorPublicId)
+  const walletId = useAppStore(s => s.currentWalletPublicId)
   const isAuthenticated = useAuthStore(s => s.isAuthenticated)
   const userId = useAuthStore(s => s.user?.public_id)
   const csrfToken = useAuthStore(s => s.csrfToken)
@@ -75,6 +94,7 @@ export function MarketChart({
   const [initialError, setInitialError] = useState<string | null>(null)
   const [reconciliationError, setReconciliationError] = useState<string | null>(null)
   const reconcilerRef = useRef<LateCandleReconciler | null>(null)
+  const pinnedWindows = useRef(new Map<string, PinnedWindow>())
   const [reloadRevision, setReloadRevision] = useState(0)
   const [reloadHorizon, setReloadHorizon] = useState<{ key: string; horizon: string } | null>(null)
   const [unresolved, setUnresolved] = useState<{
@@ -85,7 +105,9 @@ export function MarketChart({
   } | null>(null)
   /** Identity of the params whose initial window has been reset into the controller. */
   const [readyKey, setReadyKey] = useState<string | null>(null)
-  const selectionKey = `${exchange}|${instrument}|${timeframe}|${anchorMs ?? 'live'}|${asOf ?? 'now'}`
+  const apiScope = readScope()
+  const scopeKey = JSON.stringify([isAuthenticated, userId, operatorId, walletId, apiScope])
+  const selectionKey = JSON.stringify([exchange, instrument, timeframe, anchorMs, asOf, scopeKey])
   const liveHorizon = reloadHorizon?.key === selectionKey ? reloadHorizon.horizon : null
   const currentKey = `${selectionKey}|${reloadRevision}`
   const markUnresolved = useCallback(
@@ -108,6 +130,10 @@ export function MarketChart({
     setReloadHorizon(null)
     setUnresolved(null)
   }, [selectionKey])
+
+  useEffect(() => {
+    pinnedWindows.current.clear()
+  }, [scopeKey])
 
   const fetchOlder = useCallback(
     async (range: { start: string; end: string }) => {
@@ -165,7 +191,7 @@ export function MarketChart({
   )
 
   useEffect(() => {
-    if (!enabled || !exchange || !instrument) {
+    if (!enabled || !isAuthenticated || !exchange || !instrument) {
       return undefined
     }
 
@@ -177,23 +203,55 @@ export function MarketChart({
     controller.setTimeframe(timeframe)
 
     const requestAsOf = asOf ?? liveHorizon
-    const horizon = requestAsOf === null ? Date.now() : Date.parse(requestAsOf)
+    const now = Date.now()
+    const horizon = requestAsOf === null ? now : Date.parse(requestAsOf)
     const end = Math.min(anchorMs ?? horizon, horizon)
     const start = end - FETCH_PAGE_BARS * TIMEFRAME_SECONDS[timeframe] * 1000
+    const cacheKey =
+      userId !== undefined && asOf !== null && horizon <= now
+        ? JSON.stringify([
+            scopeKey,
+            exchange,
+            instrument,
+            timeframe,
+            start,
+            end,
+            FETCH_PAGE_BARS,
+            asOf,
+          ])
+        : null
+    const windows = pinnedWindows.current
+    const cached = cacheKey === null ? undefined : windows.get(cacheKey)
+    const reuse = cached !== undefined && now - cached.storedAt < PINNED_WINDOW_TTL_MS
+    const load = reuse
+      ? Promise.resolve(cached.rows)
+      : getCandlesRange(
+          instrument,
+          exchange,
+          timeframe,
+          new Date(start).toISOString(),
+          new Date(end).toISOString(),
+          FETCH_PAGE_BARS,
+          requestAsOf,
+          request.signal
+        )
 
-    getCandlesRange(
-      instrument,
-      exchange,
-      timeframe,
-      new Date(start).toISOString(),
-      new Date(end).toISOString(),
-      FETCH_PAGE_BARS,
-      requestAsOf,
-      request.signal
-    )
+    load
       .then(rows => {
-        if (request.signal.aborted) {
+        if (request.signal.aborted || readScope() !== apiScope) {
           return
+        }
+
+        if (cacheKey !== null && !reuse && rows.length > 0) {
+          windows.delete(cacheKey)
+          windows.set(cacheKey, { rows, storedAt: Date.now() })
+
+          if (windows.size > PINNED_WINDOW_LIMIT) {
+            const overflow = windows.size - PINNED_WINDOW_LIMIT
+            const oldestKeys = Array.from(windows.keys()).slice(0, overflow)
+
+            oldestKeys.forEach(key => windows.delete(key))
+          }
         }
 
         controller.reset(rows.map(toWindowCandle))
@@ -208,7 +266,7 @@ export function MarketChart({
         setInitialLoading(false)
       })
       .catch((error_: unknown) => {
-        if (request.signal.aborted) {
+        if (request.signal.aborted || readScope() !== apiScope) {
           return
         }
 
@@ -230,6 +288,10 @@ export function MarketChart({
     currentKey,
     liveHorizon,
     reloadRevision,
+    isAuthenticated,
+    userId,
+    scopeKey,
+    apiScope,
   ])
 
   useEffect(() => {

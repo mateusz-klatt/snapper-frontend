@@ -4,6 +4,7 @@ import { render, screen, waitFor, act, fireEvent } from '@testing-library/react'
 import type { CandleData, CachedCandlesResponse } from '../../types/api'
 import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query'
 import { WSDispatcher } from '../../stores/wsDispatcher'
+import { apiClient } from '../../lib/apiClient'
 import type { WebSocketMessages } from '../../types/ws'
 import { MarketChart } from './MarketChart'
 import { useAppStore } from '../../stores/app'
@@ -130,7 +131,14 @@ const candleDispatcher = () => {
 
 describe('MarketChart', () => {
   beforeEach(() => {
-    useAppStore.setState({ asOf: null, isTimeTraveling: false })
+    apiClient.setOperatorScope(null)
+    apiClient.setWalletScope(null)
+    useAppStore.setState({
+      asOf: null,
+      isTimeTraveling: false,
+      currentOperatorPublicId: null,
+      currentWalletPublicId: null,
+    })
     useAuthStore.setState({ isAuthenticated: true, user: null, csrfToken: null })
     useWebSocketStore.setState({ isConnected: true, wsClient: null })
     useMarketStore.setState({
@@ -665,6 +673,178 @@ describe('MarketChart', () => {
     })
 
     expect(mocks.series.setData).not.toHaveBeenCalled()
+  })
+
+  describe('pinned candle windows', () => {
+    const pin = '2026-06-10T12:00:00Z'
+
+    beforeEach(() => {
+      useAuthStore.setState({
+        isAuthenticated: true,
+        user: makeUserProfile({ username: 'pinned-reader', public_id: 'pinned-reader' }),
+      })
+      useAppStore.setState({ asOf: pin, isTimeTraveling: true })
+      mocks.getCandlesRange.mockResolvedValue([candleRow('2026-06-10T11:00:00Z')])
+    })
+
+    it('reuses the exact pinned 1m window after switching to 1h and back', async () => {
+      const first = candleRow('2026-06-10T11:59:00Z', 71)
+      const second = candleRow('2026-06-10T11:00:00Z', 84)
+
+      mocks.getCandlesRange.mockResolvedValueOnce([first]).mockResolvedValueOnce([second])
+      const { rerender } = render(<MarketChart {...baseProps} />)
+
+      await waitFor(() =>
+        expect(mocks.series.setData).toHaveBeenLastCalledWith([
+          expect.objectContaining({ close: 71 }),
+        ])
+      )
+      rerender(<MarketChart {...baseProps} timeframe='1h' />)
+      await waitFor(() =>
+        expect(mocks.series.setData).toHaveBeenLastCalledWith([
+          expect.objectContaining({ close: 84 }),
+        ])
+      )
+      rerender(<MarketChart {...baseProps} />)
+      await waitFor(() =>
+        expect(mocks.series.setData).toHaveBeenLastCalledWith([
+          expect.objectContaining({ close: 71 }),
+        ])
+      )
+
+      expect(mocks.getCandlesRange).toHaveBeenCalledTimes(2)
+    })
+
+    it.each([
+      {
+        dimension: 'operator',
+        change: () => useAppStore.getState().setCurrentOperatorPublicId('ops-2'),
+      },
+      {
+        dimension: 'wallet',
+        change: () => useAppStore.getState().setCurrentWalletPublicId('wallet-2'),
+      },
+      {
+        dimension: 'knowledge time',
+        change: () => useAppStore.getState().setAsOf('2026-06-10T12:01:00Z'),
+      },
+      {
+        dimension: 'session',
+        change: () => {
+          apiClient.advanceSessionEpoch()
+          useAuthStore.setState({
+            user: makeUserProfile({ username: 'another-reader', public_id: 'another-reader' }),
+          })
+        },
+      },
+    ])('loads a fresh window when $dimension changes', async ({ change }) => {
+      const { rerender } = render(<MarketChart {...baseProps} />)
+
+      await waitFor(() => expect(mocks.series.setData).toHaveBeenCalled())
+      expect(mocks.getCandlesRange).toHaveBeenCalledTimes(1)
+      rerender(<MarketChart {...baseProps} timeframe='1h' />)
+      await waitFor(() => expect(mocks.getCandlesRange).toHaveBeenCalledTimes(2))
+      act(change)
+      await waitFor(() => expect(mocks.getCandlesRange).toHaveBeenCalledTimes(3))
+      rerender(<MarketChart {...baseProps} />)
+      await waitFor(() => expect(mocks.getCandlesRange).toHaveBeenCalledTimes(4))
+    })
+
+    it.each([
+      {
+        context: 'business-time anchor without a knowledge pin',
+        asOf: null,
+        anchorMs: Date.parse(pin),
+      },
+      { context: 'future knowledge time', asOf: '2099-06-10T12:00:00Z', anchorMs: null },
+    ])('loads again for a $context', async ({ asOf, anchorMs }) => {
+      useAppStore.setState({ asOf, isTimeTraveling: asOf !== null })
+      const { rerender } = render(<MarketChart {...baseProps} anchorMs={anchorMs} />)
+
+      await waitFor(() => expect(mocks.series.setData).toHaveBeenCalled())
+      rerender(<MarketChart {...baseProps} timeframe='1h' anchorMs={anchorMs} />)
+      await waitFor(() => expect(mocks.getCandlesRange).toHaveBeenCalledTimes(2))
+      rerender(<MarketChart {...baseProps} anchorMs={anchorMs} />)
+      await waitFor(() => expect(mocks.getCandlesRange).toHaveBeenCalledTimes(3))
+    })
+
+    it('refreshes an expired pinned window', async () => {
+      const now = vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-06-11T00:00:00Z'))
+
+      try {
+        const { rerender } = render(<MarketChart {...baseProps} />)
+
+        await waitFor(() => expect(mocks.series.setData).toHaveBeenCalled())
+        rerender(<MarketChart {...baseProps} timeframe='1h' />)
+        await waitFor(() => expect(mocks.getCandlesRange).toHaveBeenCalledTimes(2))
+        now.mockReturnValue(Date.parse('2026-06-11T00:01:01Z'))
+        rerender(<MarketChart {...baseProps} />)
+        await waitFor(() => expect(mocks.getCandlesRange).toHaveBeenCalledTimes(3))
+      } finally {
+        now.mockRestore()
+      }
+    })
+
+    it('evicts the oldest pinned window when adding a ninth', async () => {
+      const anchor = Date.parse('2026-06-10T11:00:00Z')
+      const { rerender } = render(<MarketChart {...baseProps} anchorMs={anchor} />)
+
+      await waitFor(() => expect(mocks.series.setData).toHaveBeenCalled())
+
+      for (let index = 1; index <= 8; index += 1) {
+        mocks.series.setData.mockClear()
+        rerender(<MarketChart {...baseProps} anchorMs={anchor + index * 60_000} />)
+        await waitFor(() => expect(mocks.series.setData).toHaveBeenCalled())
+      }
+
+      rerender(<MarketChart {...baseProps} anchorMs={anchor} />)
+      await waitFor(() => expect(mocks.getCandlesRange).toHaveBeenCalledTimes(10))
+    })
+
+    it('does not request candle history after logout', async () => {
+      render(<MarketChart {...baseProps} />)
+      await waitFor(() => expect(mocks.series.setData).toHaveBeenCalled())
+
+      act(() => useAuthStore.setState({ isAuthenticated: false, user: null }))
+
+      expect(mocks.getCandlesRange).toHaveBeenCalledTimes(1)
+    })
+
+    it('requests a pinned window again after an empty result', async () => {
+      mocks.getCandlesRange.mockResolvedValueOnce([])
+      const { rerender } = render(<MarketChart {...baseProps} />)
+
+      await waitFor(() => expect(mocks.series.setData).toHaveBeenCalled())
+      rerender(<MarketChart {...baseProps} timeframe='1h' />)
+      await waitFor(() => expect(mocks.getCandlesRange).toHaveBeenCalledTimes(2))
+      rerender(<MarketChart {...baseProps} />)
+      await waitFor(() => expect(mocks.getCandlesRange).toHaveBeenCalledTimes(3))
+    })
+
+    it.each([
+      { scope: 'session', change: () => apiClient.advanceSessionEpoch() },
+      { scope: 'wallet', change: () => apiClient.setWalletScope('late-wallet') },
+      { scope: 'operator', change: () => apiClient.setOperatorScope('late-operator') },
+    ])(
+      'discards a response from the old API $scope before it can populate the chart or cache',
+      async ({ change }) => {
+        const pending = deferred<CandleData[]>()
+
+        mocks.getCandlesRange.mockReturnValueOnce(pending.promise)
+        const { rerender } = render(<MarketChart {...baseProps} />)
+
+        await waitFor(() => expect(mocks.getCandlesRange).toHaveBeenCalledTimes(1))
+        change()
+        await act(async () => {
+          pending.resolve([candleRow('2026-06-10T11:59:00Z', 91)])
+          await pending.promise
+        })
+
+        expect(mocks.series.setData).not.toHaveBeenCalled()
+        rerender(<MarketChart {...baseProps} />)
+        await waitFor(() => expect(mocks.getCandlesRange).toHaveBeenCalledTimes(2))
+      }
+    )
   })
 
   it('folds a live candle into the chart when not scrubbed', async () => {
