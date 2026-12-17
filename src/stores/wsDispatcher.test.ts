@@ -2601,9 +2601,11 @@ describe('WSDispatcher', () => {
       const dispatcher = new WSDispatcher({ queryClient })
 
       try {
+        await vi.waitFor(() => expect(observer.getCurrentResult().isSuccess).toBe(true))
         dispatcher.attach(mockWsClient)
-        await vi.waitFor(() => expect(observer.getCurrentResult().isFetching).toBe(false))
+        await Promise.resolve()
 
+        expect(observer.getCurrentResult().isFetching).toBe(false)
         expect(fetchPositions).toHaveBeenCalledTimes(1)
 
         dispatcher.detach()
