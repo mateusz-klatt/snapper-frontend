@@ -38,7 +38,7 @@ interface BareCandle {
 
 const buildCachedEnvelope = (
   bare: BareCandle[],
-  options: { isWarm?: boolean; source?: 'cache' | 'derived' | 'db' } = {}
+  options: { isWarm?: boolean; source?: 'cache' | 'derived' | 'db'; timeframe?: string } = {}
 ) => ({
   type: 'cached_candles' as const,
   sequence_id: 0,
@@ -49,7 +49,7 @@ const buildCachedEnvelope = (
   payload: {
     candles: bare.map(c => ({
       open_at_ms: new Date(c.open_at).getTime(),
-      timeframe: '1h',
+      timeframe: options.timeframe ?? '1h',
       open: c.open,
       high: c.high,
       low: c.low,
@@ -833,25 +833,61 @@ describe('MarketData', () => {
     }
   })
 
-  it('renders the cache-warming banner when the cache has not reached the requested limit', async () => {
-    const mockCandles = [
-      { open_at: '2024-01-01T00:00:00Z', open: 1.08, high: 1.085, low: 1.079, close: 1.082 },
-    ]
-    const { useCachedCandles } = await import('../../hooks/queries/market')
+  it.each([
+    { timeframe: '5m', minutes: 5, input: 'aligned', sampleCount: 20 },
+    { timeframe: '5m', minutes: 5, input: 'offset', sampleCount: 19 },
+    { timeframe: '5m', minutes: 5, input: 'gapped', sampleCount: 19 },
+    { timeframe: '15m', minutes: 15, input: 'aligned', sampleCount: 6 },
+    { timeframe: '15m', minutes: 15, input: 'offset', sampleCount: 5 },
+    { timeframe: '15m', minutes: 15, input: 'gapped', sampleCount: 5 },
+    { timeframe: '30m', minutes: 30, input: 'aligned', sampleCount: 3 },
+    { timeframe: '30m', minutes: 30, input: 'offset', sampleCount: 2 },
+    { timeframe: '30m', minutes: 30, input: 'gapped', sampleCount: 2 },
+  ])(
+    'reports the $timeframe snapshot from $input 1m data',
+    async ({ timeframe, minutes, input, sampleCount }) => {
+      const { useCachedCandles } = await import('../../hooks/queries/market')
+      const { useMarketStore } = await import('../../stores/market')
+      const firstBucket = input === 'offset' ? 1 : 0
+      const buckets = Array.from(
+        { length: sampleCount + (input === 'gapped' ? 1 : 0) },
+        (_, index) => index + firstBucket
+      ).filter(bucket => input !== 'gapped' || bucket !== 1)
+      const snapshot = buckets.map(bucket => ({
+        open_at: new Date(Date.UTC(2024, 0, 1, 0, bucket * minutes)).toISOString(),
+        open: 1.08,
+        high: 1.085,
+        low: 1.079,
+        close: 1.082,
+      }))
 
-    vi.mocked(useCachedCandles).mockReturnValueOnce({
-      data: buildCachedEnvelope(mockCandles, { isWarm: false, source: 'derived' }),
-      isLoading: false,
-      error: null,
-      isFetching: false,
-      refetch: vi.fn(),
-    } as never)
-    renderWithProviders(<MarketData />)
-    await waitFor(() => {
-      expect(screen.getByText(/Cache warming up/)).toBeInTheDocument()
-      expect(screen.getByText(/\(derived from 1m\)/)).toBeInTheDocument()
-    })
-  })
+      vi.mocked(useMarketStore).mockImplementationOnce(() => ({
+        selectedExchange: 'kraken',
+        selectedInstrument: 'EUR-USD',
+        selectedTimeframe: timeframe,
+        setSelectedExchange: mockSetSelectedExchange,
+        setSelectedInstrument: mockSetSelectedInstrument,
+        setSelectedMarket: mockSetSelectedMarket,
+        setSelectedTimeframe: mockSetSelectedTimeframe,
+      }))
+      vi.mocked(useCachedCandles).mockReturnValueOnce({
+        data: buildCachedEnvelope(snapshot, { isWarm: false, source: 'derived', timeframe }),
+        isLoading: false,
+        error: null,
+        isFetching: false,
+      } as never)
+      mockStatsResult(completeStats)
+
+      renderWithProviders(<MarketData />)
+      const label = `Candles in the ${timeframe} snapshot (derived from 1m)`
+      const snapshotBanner = screen.getByText(label).closest('[role="status"]')
+
+      expect(snapshotBanner).toHaveTextContent(`${label} ${sampleCount}`)
+      expect(screen.queryByText(/Cache warming up/)).not.toBeInTheDocument()
+      expect(screen.getByTestId('market-chart')).toHaveTextContent(`Chart EUR-USD ${timeframe}`)
+      expect(screen.queryByText('Complete 24h history unavailable')).not.toBeInTheDocument()
+    }
+  )
 
   it('clicking a related-instrument chip calls setSelectedMarket atomically', async () => {
     const { useRelatedInstruments } = await import('../../hooks/queries/market')

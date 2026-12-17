@@ -68,6 +68,7 @@
     "us-tech": "JAV technologijos"
   },
   "cacheBanner": {
+    "derivedSnapshot": "Žvakės {{timeframe}} intervalo momentinėje kopijoje {{sourceLabel}}",
     "message": "Talpykla šildoma: pasiekiama {{sampleCount}} / {{expected}} žvakių {{sourceLabel}}",
     "sources": {
       "cache": "",

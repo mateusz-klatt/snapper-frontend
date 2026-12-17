@@ -68,6 +68,7 @@
     "us-tech": "US Tech"
   },
   "cacheBanner": {
+    "derivedSnapshot": "Candles in the {{timeframe}} snapshot {{sourceLabel}}",
     "message": "Cache warming up: {{sampleCount}} / {{expected}} candles available {{sourceLabel}}",
     "sources": {
       "cache": "",

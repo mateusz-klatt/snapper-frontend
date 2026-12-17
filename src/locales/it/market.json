@@ -68,6 +68,7 @@
     "us-tech": "Tecnologia USA"
   },
   "cacheBanner": {
+    "derivedSnapshot": "Candele nell’istantanea a {{timeframe}} {{sourceLabel}}",
     "message": "Riscaldamento cache: {{sampleCount}} / {{expected}} candele disponibili {{sourceLabel}}",
     "sources": {
       "cache": "",

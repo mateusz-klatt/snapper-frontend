@@ -68,6 +68,7 @@
     "us-tech": "米国テクノロジー"
   },
   "cacheBanner": {
+    "derivedSnapshot": "{{timeframe}}スナップショットのローソク足{{sourceLabel}}",
     "message": "キャッシュをウォームアップ中: {{sampleCount}} / {{expected}}本のローソク足が利用可能 {{sourceLabel}}",
     "sources": {
       "cache": "",

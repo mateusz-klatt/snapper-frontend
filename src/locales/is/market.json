@@ -68,6 +68,7 @@
     "us-tech": "Bandarísk tækni"
   },
   "cacheBanner": {
+    "derivedSnapshot": "Kerti í skyndimynd fyrir {{timeframe}} {{sourceLabel}}",
     "message": "Skyndiminni að hitna: {{sampleCount}} / {{expected}} kerti tiltæk {{sourceLabel}}",
     "sources": {
       "cache": "",

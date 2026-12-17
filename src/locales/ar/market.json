@@ -68,6 +68,7 @@
     "us-tech": "التكنولوجيا الأمريكية"
   },
   "cacheBanner": {
+    "derivedSnapshot": "الشموع في لقطة {{timeframe}} {{sourceLabel}}",
     "message": "يجري تجهيز التخزين المؤقت: {{sampleCount}} / {{expected}} شموع متاحة {{sourceLabel}}",
     "sources": {
       "cache": "",
