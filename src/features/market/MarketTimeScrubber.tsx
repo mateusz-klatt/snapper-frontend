@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { History, Radio } from 'lucide-react'
 import { useAppStore } from '../../stores/app'
@@ -26,6 +26,9 @@ const PRESETS: readonly ScrubberPreset[] = [
   { key: 'mo1', deltaMs: 30 * DAY_MS },
 ]
 
+const replaySelection = (instant: number, horizon: number): number | null =>
+  instant >= horizon - LIVE_EDGE_MS ? null : instant
+
 interface MarketTimeScrubberProps {
   value: number | null
   onChange: (replayAt: number | null) => void
@@ -51,6 +54,8 @@ export function MarketTimeScrubber({
   const locale = useAppStore(s => s.locale)
   const asOf = useAppStore(s => s.asOf)
   const [now, setNow] = useState(() => Date.now())
+  const activeDrag = useRef<{ pointerId: number; changed: boolean } | null>(null)
+  const [draft, setDraft] = useState<{ instant: number; horizon: number } | null>(null)
 
   useEffect(() => {
     const id = setInterval(() => setNow(Date.now()), NOW_REFRESH_MS)
@@ -58,15 +63,49 @@ export function MarketTimeScrubber({
     return () => clearInterval(id)
   }, [])
 
-  const isReplay = value !== null
-  const horizon = asOf === null ? now : Date.parse(asOf)
+  const horizon = draft?.horizon ?? (asOf === null ? now : Date.parse(asOf))
+  const preview = draft === null ? value : replaySelection(draft.instant, horizon)
+  const isReplay = preview !== null
   const sliderMin = Math.min(horizon - SLIDER_LOOKBACK_MS, value ?? horizon)
-  const sliderValue = Math.min(value ?? horizon, horizon)
+  const sliderValue = Math.min(draft?.instant ?? value ?? horizon, horizon)
+
+  const beginDrag = (event: React.PointerEvent<HTMLInputElement>) => {
+    if (!event.isPrimary || event.button !== 0) return
+
+    event.currentTarget.setPointerCapture(event.pointerId)
+    activeDrag.current = { pointerId: event.pointerId, changed: false }
+    setDraft({ instant: sliderValue, horizon })
+  }
+
+  const clearDrag = () => {
+    activeDrag.current = null
+    setDraft(null)
+  }
+
+  const finishDrag = (event: React.PointerEvent<HTMLInputElement>, commit: boolean) => {
+    const drag = activeDrag.current
+
+    if (drag?.pointerId !== event.pointerId) return
+
+    clearDrag()
+
+    if (commit && drag.changed && !disabled) {
+      onChange(replaySelection(event.currentTarget.valueAsNumber, horizon))
+    }
+  }
 
   const handleSlider = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const next = Number(event.target.value)
+    const instant = event.currentTarget.valueAsNumber
+    const drag = activeDrag.current
 
-    onChange(next >= horizon - LIVE_EDGE_MS ? null : next)
+    if (drag === null) {
+      onChange(replaySelection(instant, horizon))
+
+      return
+    }
+
+    drag.changed = true
+    setDraft({ instant, horizon })
   }
 
   return (
@@ -82,7 +121,7 @@ export function MarketTimeScrubber({
           className={`font-semibold ${isReplay ? 'text-brand-600' : 'text-rising-600'}`}
           aria-live='polite'
         >
-          {value === null && asOf === null
+          {preview === null && asOf === null
             ? t('scrubber.live')
             : formatDateTime(new Date(sliderValue), locale)}
         </span>
@@ -96,6 +135,10 @@ export function MarketTimeScrubber({
         step={MINUTE_MS}
         value={sliderValue}
         onChange={handleSlider}
+        onPointerDown={beginDrag}
+        onPointerUp={event => finishDrag(event, true)}
+        onPointerCancel={event => finishDrag(event, false)}
+        onLostPointerCapture={event => finishDrag(event, false)}
         disabled={disabled}
         aria-label={t('scrubber.sliderAriaLabel')}
         className='w-full cursor-pointer accent-brand-500 disabled:cursor-not-allowed disabled:opacity-50'
@@ -109,7 +152,10 @@ export function MarketTimeScrubber({
               key={preset.key}
               type='button'
               disabled={disabled}
-              onClick={() => onChange(preset.deltaMs === null ? null : horizon - preset.deltaMs)}
+              onClick={() => {
+                clearDrag()
+                onChange(preset.deltaMs === null ? null : horizon - preset.deltaMs)
+              }}
               className={`rounded-sm px-2 py-1 text-xs font-medium transition-colors disabled:opacity-50 ${
                 active
                   ? 'bg-brand-500 text-white'
