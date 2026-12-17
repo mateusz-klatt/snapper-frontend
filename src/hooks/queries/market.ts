@@ -143,7 +143,7 @@ export const useMarketStats = (
 
   return useQuery({
     queryKey: queryKeys.marketStats(exchangeKey, symbolKey, anchorMs, asOf),
-    queryFn: () => getMarketStats(symbolKey, exchangeKey, anchorMs, asOf),
+    queryFn: ({ signal }) => getMarketStats(symbolKey, exchangeKey, anchorMs, asOf, signal),
     enabled: enabled && isAuthenticated && !!exchange && !!nativeSymbol,
     staleTime: asOf === null ? 30_000 : Infinity,
     refetchInterval: asOf === null && anchorMs === null ? 30_000 : false,

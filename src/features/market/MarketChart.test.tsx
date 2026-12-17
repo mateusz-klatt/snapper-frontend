@@ -644,15 +644,19 @@ describe('MarketChart', () => {
     expect(mocks.series.update).not.toHaveBeenCalled()
   })
 
-  it('discards a prior horizon result after a newer historical request completes', async () => {
+  it('aborts a prior horizon load and discards its late result', async () => {
     const previous = deferred<CandleData[]>()
 
     mocks.getCandlesRange.mockReturnValueOnce(previous.promise)
     render(<MarketChart {...baseProps} />)
+    const previousSignal = mocks.getCandlesRange.mock.calls[0]?.[7] as AbortSignal
+
+    expect(previousSignal.aborted).toBe(false)
     mocks.getCandlesRange.mockResolvedValueOnce([candleRow('2026-06-10T11:00:00Z')])
     act(() => useAppStore.getState().setAsOf('2026-06-10T12:00:00Z'))
     await waitFor(() => expect(mocks.getCandlesRange).toHaveBeenCalledTimes(2))
     await waitFor(() => expect(mocks.series.setData).toHaveBeenCalled())
+    expect(previousSignal.aborted).toBe(true)
     mocks.series.setData.mockClear()
 
     await act(async () => {
