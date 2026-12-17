@@ -34,7 +34,8 @@
     "loading": "Wczytywanie osi czasu P&L…",
     "error": {
       "title": "Nie udało się wczytać osi czasu P&L",
-      "message": "Spróbuj ponownie za chwilę."
+      "message": "Spróbuj ponownie za chwilę.",
+      "shortenRange": "Wybierz krótszy zakres dat."
     },
     "empty": {
       "title": "Brak historii P&L",

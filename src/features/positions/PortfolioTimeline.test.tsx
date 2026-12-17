@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react'
 import { PortfolioTimeline } from './PortfolioTimeline'
 import { usePortfolioPnlTimeline } from '../../hooks/queries/portfolio'
 import { useWallets } from '../../hooks/queries/wallets'
+import { APIError } from '../../lib/api/error'
 import { getIntlLocale } from '../../i18n/countryLanguages'
 import type { AppLocale } from '../../i18n/types'
 import type {
@@ -13,6 +14,9 @@ import type {
   PnlTimelineMarkerData,
   PnlTimelinePointData,
 } from '../../types/api'
+
+const WORK_LIMIT_DETAIL =
+  'Requested timeline requires 6,480,050 minute-instrument work units; maximum is 2,000,000. Shorten the window or narrow the wallet scope.'
 
 const scope = vi.hoisted(() => ({
   walletPublicId: 'wallet-1' as string | null,
@@ -274,13 +278,15 @@ const mockQuery = (
   data: PnlTimelineData | undefined,
   isLoading = false,
   isError = false,
-  isFetching = false
+  isFetching = false,
+  error: Error | null = null
 ): void => {
   vi.mocked(usePortfolioPnlTimeline).mockReturnValue({
     data,
     isLoading,
     isError,
     isFetching,
+    error,
   } as never)
 }
 
@@ -349,6 +355,49 @@ describe('PortfolioTimeline', () => {
 
     expect(screen.getByText('Could not load P&L timeline')).toBeInTheDocument()
     expect(screen.getByText('Try again in a moment.')).toBeInTheDocument()
+  })
+
+  it('suggests a shorter range after the request exceeds the work limit', () => {
+    const earlierData = timeline(
+      [point('2026-07-20T12:00:00Z', 'complete')],
+      [noFillSignal],
+      true,
+      'USD',
+      UNSAMPLED_COVERAGE,
+      CORRECTED_HISTORY
+    )
+    const { rerender } = render(<PortfolioTimeline />)
+    const window = screen.getByLabelText('Select timeline window')
+    const currency = screen.getByLabelText('Select valuation currency')
+
+    fireEvent.change(window, { target: { value: '90d' } })
+    fireEvent.change(currency, { target: { value: 'PLN' } })
+
+    mockQuery(earlierData, false, true, false, new APIError(WORK_LIMIT_DETAIL, 400, 'Bad Request'))
+
+    rerender(<PortfolioTimeline />)
+
+    expect(screen.getByText('Choose a shorter date range.')).toBeInTheDocument()
+    expect(screen.queryByText('Try again in a moment.')).not.toBeInTheDocument()
+    expect(screen.queryByText(WORK_LIMIT_DETAIL)).not.toBeInTheDocument()
+    expect(screen.queryByTestId('mock-pnl-chart')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('pnl-marker-truncation-warning')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('pnl-execution-history-banner')).not.toBeInTheDocument()
+    expect(window).toHaveValue('90d')
+    expect(currency).toHaveValue('PLN')
+  })
+
+  it.each([
+    new APIError('Unsupported timeline currency', 400, 'Bad Request'),
+    new APIError(WORK_LIMIT_DETAIL, 503, 'Service Unavailable'),
+  ])('keeps the generic error for %s', error => {
+    mockQuery(timeline([], [], true), false, true, false, error)
+    render(<PortfolioTimeline />)
+
+    expect(screen.getByText('Try again in a moment.')).toBeInTheDocument()
+    expect(screen.queryByText('Choose a shorter date range.')).not.toBeInTheDocument()
+    expect(screen.queryByText(error.message)).not.toBeInTheDocument()
+    expect(screen.queryByTestId('pnl-marker-truncation-warning')).not.toBeInTheDocument()
   })
 
   it('renders the translated empty state when the series has no points', () => {

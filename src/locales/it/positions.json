@@ -34,7 +34,8 @@
     "loading": "Caricamento della cronologia P&L…",
     "error": {
       "title": "Impossibile caricare la cronologia P&L",
-      "message": "Riprova tra qualche istante."
+      "message": "Riprova tra qualche istante.",
+      "shortenRange": "Scegli un intervallo di date più breve."
     },
     "empty": {
       "title": "Nessuna cronologia P&L",

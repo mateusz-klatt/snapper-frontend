@@ -34,7 +34,8 @@
     "loading": "Carregando a linha do tempo de P&L…",
     "error": {
       "title": "Não foi possível carregar a linha do tempo de P&L",
-      "message": "Tente novamente em instantes."
+      "message": "Tente novamente em instantes.",
+      "shortenRange": "Escolha um intervalo de datas mais curto."
     },
     "empty": {
       "title": "Sem histórico de P&L",

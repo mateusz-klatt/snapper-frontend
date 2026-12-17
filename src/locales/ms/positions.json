@@ -34,7 +34,8 @@
     "loading": "Memuatkan garis masa P&L…",
     "error": {
       "title": "Garis masa P&L tidak dapat dimuatkan",
-      "message": "Cuba lagi sebentar lagi."
+      "message": "Cuba lagi sebentar lagi.",
+      "shortenRange": "Pilih julat tarikh yang lebih pendek."
     },
     "empty": {
       "title": "Tiada sejarah P&L",

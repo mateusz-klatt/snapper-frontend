@@ -34,7 +34,8 @@
     "loading": "Nilo-load ang timeline ng P&L…",
     "error": {
       "title": "Hindi ma-load ang timeline ng P&L",
-      "message": "Subukan ulit maya-maya."
+      "message": "Subukan ulit maya-maya.",
+      "shortenRange": "Pumili ng mas maikling saklaw ng petsa."
     },
     "empty": {
       "title": "Walang kasaysayan ng P&L",
