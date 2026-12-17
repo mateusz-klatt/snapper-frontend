@@ -140,6 +140,7 @@ const PROCESS_SUMMARY_COORDINATOR_TTL_MS = 15_000
 
 export class WSDispatcher {
   private wsClient: WebSocketClient | null = null
+  private hasConnected = false
   private readonly queryClient: QueryClient
   private unsubscribers: UnsubscribeFn[] = []
   private readonly topics: string[]
@@ -240,11 +241,20 @@ export class WSDispatcher {
    * post-commit review caught that asymmetry — both paths must
    * invalidate the same set of caches or hooks that dropped polling
    * will go stale until the next manual refresh.
+   *
+   * Positions are skipped on this dispatcher's first connection (#716).
+   * The positions query has only just been fetched on page load, and
+   * invalidating it here cancelled that request and sent a second one.
+   * Its 5 s poll already covers frames missed before the subscription
+   * was live, so only a genuine reconnect refetches positions.
    */
   private invalidateOnReconnect(): void {
+    const isReconnect = this.hasConnected
+
+    this.hasConnected = true
     this.lastProcessSummarySignature.clear()
     this.invalidateActive(queryKeys.pendingAiReviewsAll)
-    this.invalidateActive(queryKeys.positionsAll)
+    if (isReconnect) this.invalidateActive(queryKeys.positionsAll)
     this.invalidateActive(queryKeys.trailingStopAll)
     this.invalidateActive(queryKeys.portfolioAccountsAll)
     this.invalidateActive(queryKeys.processSummaryAll)
