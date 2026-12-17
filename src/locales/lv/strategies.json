@@ -68,6 +68,7 @@
     "inputs": "Ievades ({{count}})",
     "outputs": "Izvades ({{count}})",
     "feedPublishers": "Feed publicētāji ({{count}})",
+    "unexpectedFeedPublishers": "Negaidīti Feed publicētāji ({{count}})",
     "lastUpdate": "Pēdējais atjauninājums: {{time}}",
     "waiting": "Gaida kontrolsignālu...",
     "startAriaLabel": "Palaist stratēģiju {{name}}",

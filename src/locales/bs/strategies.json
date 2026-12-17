@@ -68,6 +68,7 @@
     "inputs": "Ulazi ({{count}})",
     "outputs": "Izlazi ({{count}})",
     "feedPublishers": "Feed izdavači ({{count}})",
+    "unexpectedFeedPublishers": "Neočekivani Feed izdavači ({{count}})",
     "lastUpdate": "Posljednje ažuriranje: {{time}}",
     "waiting": "Čekanje Heartbeat signala...",
     "startAriaLabel": "Pokreni strategiju {{name}}",

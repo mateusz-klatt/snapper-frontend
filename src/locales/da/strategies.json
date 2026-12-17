@@ -68,6 +68,7 @@
     "inputs": "Input ({{count}})",
     "outputs": "Output ({{count}})",
     "feedPublishers": "Feed-producenter ({{count}})",
+    "unexpectedFeedPublishers": "Uventede Feed-producenter ({{count}})",
     "lastUpdate": "Seneste opdatering: {{time}}",
     "waiting": "Afventer heartbeat...",
     "startAriaLabel": "Start strategien {{name}}",

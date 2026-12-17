@@ -68,6 +68,7 @@
     "inputs": "Įvestys ({{count}})",
     "outputs": "Išvestys ({{count}})",
     "feedPublishers": "Feed leidėjai ({{count}})",
+    "unexpectedFeedPublishers": "Netikėti Feed leidėjai ({{count}})",
     "lastUpdate": "Paskutinis atnaujinimas: {{time}}",
     "waiting": "Laukiama Heartbeat...",
     "startAriaLabel": "Paleisti strategiją {{name}}",

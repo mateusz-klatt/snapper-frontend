@@ -68,6 +68,7 @@
     "inputs": "Inntök ({{count}})",
     "outputs": "Úttök ({{count}})",
     "feedPublishers": "Feed útgefendur ({{count}})",
+    "unexpectedFeedPublishers": "Óvæntir Feed útgefendur ({{count}})",
     "lastUpdate": "Síðasta uppfærsla: {{time}}",
     "waiting": "Bíð eftir Heartbeat...",
     "startAriaLabel": "Ræsa stefnu {{name}}",

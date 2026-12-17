@@ -68,6 +68,7 @@
     "inputs": "Vstupy ({{count}})",
     "outputs": "Výstupy ({{count}})",
     "feedPublishers": "Publikujúce Feedy ({{count}})",
+    "unexpectedFeedPublishers": "Neočakávané publikujúce Feedy ({{count}})",
     "lastUpdate": "Posledná aktualizácia: {{time}}",
     "waiting": "Čaká sa na Heartbeat...",
     "startAriaLabel": "Spustiť stratégiu {{name}}",

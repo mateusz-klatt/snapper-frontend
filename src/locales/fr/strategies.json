@@ -68,6 +68,7 @@
     "inputs": "Entrées ({{count}})",
     "outputs": "Sorties ({{count}})",
     "feedPublishers": "Publicateurs de flux ({{count}})",
+    "unexpectedFeedPublishers": "Publicateurs de flux inattendus ({{count}})",
     "lastUpdate": "Dernière mise à jour : {{time}}",
     "waiting": "En attente du heartbeat...",
     "startAriaLabel": "Démarrer la stratégie {{name}}",

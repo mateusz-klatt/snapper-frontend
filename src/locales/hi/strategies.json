@@ -68,6 +68,7 @@
     "inputs": "इनपुट ({{count}})",
     "outputs": "आउटपुट ({{count}})",
     "feedPublishers": "Feed पब्लिशर ({{count}})",
+    "unexpectedFeedPublishers": "अप्रत्याशित Feed पब्लिशर ({{count}})",
     "lastUpdate": "अंतिम अपडेट: {{time}}",
     "waiting": "Heartbeat की प्रतीक्षा...",
     "startAriaLabel": "{{name}} रणनीति शुरू करें",

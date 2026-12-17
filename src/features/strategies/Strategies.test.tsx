@@ -743,7 +743,7 @@ describe('Strategies', () => {
       expect(screen.getByText('Bus frame idle time')).toBeInTheDocument()
     })
   })
-  it('shows only expected publisher heartbeats and ages for exact candle inputs', async () => {
+  it('shows expected and unexpected publisher heartbeats and ages for exact candle inputs', async () => {
     const mockStrategies = [makeStrategyProcess({ name: 'strategy_test', running: true })]
     const { useStrategies } = await import('../../hooks/queries/strategies')
 
@@ -765,13 +765,19 @@ describe('Strategies', () => {
       heartbeat_age_ms: 1_000,
       healthy: true,
     }
+    const strayFeed = {
+      status: 'healthy',
+      lag_ms: 2_500,
+      heartbeat_age_ms: 500,
+      healthy: true,
+    }
 
     act(() => {
       storedHeartbeatCallback?.(
         createHeartbeat('strategy.test', 'healthy', 120, 10, {
           inputs: [primary, quiet],
           expected_feeds: ['kraken', 'paper.kraken'],
-          feed_health: { kraken: seenFeed, kraken_equities: seenFeed },
+          feed_health: { kraken: seenFeed, kraken_equities: strayFeed },
           closed_candle_age_ms: { [primary]: 0, [quiet]: null },
         })
       )
@@ -780,8 +786,10 @@ describe('Strategies', () => {
     expect(screen.getByText('Feed Publishers (2)')).toBeInTheDocument()
     expect(screen.getByText('paper.kraken')).toBeInTheDocument()
     expect(screen.getByText('No heartbeat received')).toBeInTheDocument()
-    expect(screen.queryByText('kraken_equities')).not.toBeInTheDocument()
+    expect(screen.getByText('Unexpected Feed Publishers (1)')).toBeInTheDocument()
+    expect(screen.getByText('kraken_equities')).toBeInTheDocument()
     expect(screen.getByText('Publisher-wide lag: 11000000ms')).toBeInTheDocument()
+    expect(screen.getByText('Publisher-wide lag: 2500ms')).toBeInTheDocument()
     expect(screen.getByText('Last closed candle: 0s ago')).toBeInTheDocument()
     expect(screen.getByText('No closed candle observed')).toBeInTheDocument()
   })

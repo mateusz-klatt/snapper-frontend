@@ -68,6 +68,7 @@
     "inputs": "Ionchuir ({{count}})",
     "outputs": "Aschuir ({{count}})",
     "feedPublishers": "Foilsitheoirí Fothaí ({{count}})",
+    "unexpectedFeedPublishers": "Foilsitheoirí Fothaí gan choinne ({{count}})",
     "lastUpdate": "Nuashonrú deireanach: {{time}}",
     "waiting": "Ag fanacht le heartbeat...",
     "startAriaLabel": "Tosaigh straitéis {{name}}",

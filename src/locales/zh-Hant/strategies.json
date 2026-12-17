@@ -68,6 +68,7 @@
     "inputs": "輸入 ({{count}})",
     "outputs": "輸出 ({{count}})",
     "feedPublishers": "Feed 發佈者 ({{count}})",
+    "unexpectedFeedPublishers": "意外的 Feed 發佈者 ({{count}})",
     "lastUpdate": "最後更新: {{time}}",
     "waiting": "等待 Heartbeat...",
     "startAriaLabel": "啟動 {{name}} 策略",

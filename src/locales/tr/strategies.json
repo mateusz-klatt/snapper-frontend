@@ -68,6 +68,7 @@
     "inputs": "Girdiler ({{count}})",
     "outputs": "Çıktılar ({{count}})",
     "feedPublishers": "Feed Yayıncıları ({{count}})",
+    "unexpectedFeedPublishers": "Beklenmeyen Feed Yayıncıları ({{count}})",
     "lastUpdate": "Son güncelleme: {{time}}",
     "waiting": "Heartbeat bekleniyor...",
     "startAriaLabel": "{{name}} stratejisini başlat",

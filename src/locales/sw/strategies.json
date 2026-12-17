@@ -68,6 +68,7 @@
     "inputs": "Maingizo ({{count}})",
     "outputs": "Matokeo ({{count}})",
     "feedPublishers": "Wachapishaji wa Feed ({{count}})",
+    "unexpectedFeedPublishers": "Wachapishaji wa Feed wasiotarajiwa ({{count}})",
     "lastUpdate": "Sasisho la mwisho: {{time}}",
     "waiting": "Inasubiri heartbeat...",
     "startAriaLabel": "Anzisha mkakati {{name}}",

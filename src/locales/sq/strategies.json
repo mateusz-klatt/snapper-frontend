@@ -68,6 +68,7 @@
     "inputs": "Inpute ({{count}})",
     "outputs": "Outpute ({{count}})",
     "feedPublishers": "Publikues Feed ({{count}})",
+    "unexpectedFeedPublishers": "Publikues Feed të papritur ({{count}})",
     "lastUpdate": "Përditësimi i fundit: {{time}}",
     "waiting": "Në pritje të Heartbeat...",
     "startAriaLabel": "Nis strategjinë {{name}}",
