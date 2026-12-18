@@ -68,6 +68,7 @@
     "us-tech": "Tech USA"
   },
   "cacheBanner": {
+    "derivedSnapshot": "Świece w migawce dla interwału {{timeframe}} {{sourceLabel}}",
     "message": "Wypełnianie cache’u: dostępne {{sampleCount}} / {{expected}} świec {{sourceLabel}}",
     "sources": {
       "cache": "",

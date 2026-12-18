@@ -101,6 +101,8 @@
     "timeTravelNotice": "Előzménynézet: a P&L a(z) {{asOf}} időpontban ismert állapotot mutatja.",
     "chart": {
       "title": "P&L időbeli alakulása",
+      "changeSince": "A nyereség és veszteség változása a követés kezdete óta ({{time}}).",
+      "firstPoint": "A nyereség és veszteség változása a követés kezdete óta. Első megjelenített adatpont: {{time}}.",
       "net": "Nettó P&L",
       "realized": "Realizált P&L",
       "unrealized": "Nem realizált P&L",
@@ -228,7 +230,7 @@
     "trailButton": "Követő stop",
     "quantity": "Mennyiség",
     "averageEntry": "Átlagos belépő",
-    "unrealizedPnl": "Nem realizált P&L",
+    "unrealizedPnl": "Nem realizált nyereség vagy veszteség (az átlagos belépési árhoz képest)",
     "realizedPnl": "Realizált P&L",
     "updated": "Frissítve: {{timestamp}}",
     "mark": "Referenciaár",

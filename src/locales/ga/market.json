@@ -68,6 +68,7 @@
     "us-tech": "Teicneolaíocht SAM"
   },
   "cacheBanner": {
+    "derivedSnapshot": "Coinnle sa léargas don eatramh {{timeframe}} {{sourceLabel}}",
     "message": "Cache á théamh: {{sampleCount}} / {{expected}} coinneal ar fáil {{sourceLabel}}",
     "sources": {
       "cache": "",

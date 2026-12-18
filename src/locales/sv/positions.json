@@ -101,6 +101,8 @@
     "timeTravelNotice": "Historisk vy: visar P&L enligt informationen vid {{asOf}}.",
     "chart": {
       "title": "P&L över tid",
+      "changeSince": "Förändring i vinst och förlust sedan registreringen började {{time}}.",
+      "firstPoint": "Förändring i vinst och förlust sedan registreringen började. Första visade datapunkt: {{time}}.",
       "net": "P&L netto",
       "realized": "Realiserad P&L",
       "unrealized": "Orealiserad P&L",
@@ -228,7 +230,7 @@
     "trailButton": "Trailing",
     "quantity": "Kvantitet",
     "averageEntry": "Snittinträde",
-    "unrealizedPnl": "Orealiserad P&L",
+    "unrealizedPnl": "Orealiserad vinst eller förlust (jämfört med genomsnittligt ingångspris)",
     "realizedPnl": "Realiserad P&L",
     "updated": "Uppdaterad {{timestamp}}",
     "mark": "Markpris",

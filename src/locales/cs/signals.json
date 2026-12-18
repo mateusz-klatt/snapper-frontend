@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "Celkem",
-    "buy": "Nákup",
-    "sell": "Prodej",
-    "avgStrength": "Prům. síla"
+    "long": "Dlouhá",
+    "short": "Krátká",
+    "flat": "Bez pozice"
   },
   "card": {
-    "strength": "Síla",
+    "target": "Cílová pozice",
     "price": "Cena",
     "exchange": "Burza",
     "reason": "Důvod:",
     "noPrice": "Není k dispozici"
-  },
-  "strength": {
-    "strong": "Silný",
-    "medium": "Střední",
-    "weak": "Slabý",
-    "veryWeak": "Velmi slabý"
   },
   "time": {
     "justNow": "Právě teď",

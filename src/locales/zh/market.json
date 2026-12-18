@@ -68,6 +68,7 @@
     "us-tech": "美国科技"
   },
   "cacheBanner": {
+    "derivedSnapshot": "{{timeframe}}快照中的K线 {{sourceLabel}}",
     "message": "缓存预热中: {{sampleCount}} / {{expected}} 根K线可用 {{sourceLabel}}",
     "sources": {
       "cache": "",

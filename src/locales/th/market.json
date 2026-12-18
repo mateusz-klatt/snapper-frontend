@@ -68,6 +68,7 @@
     "us-tech": "เทคโนโลยีสหรัฐฯ"
   },
   "cacheBanner": {
+    "derivedSnapshot": "แท่งเทียนในสแนปช็อต {{timeframe}} {{sourceLabel}}",
     "message": "กำลังอุ่น cache: มีแท่งเทียน {{sampleCount}} / {{expected}} แท่ง {{sourceLabel}}",
     "sources": {
       "cache": "",

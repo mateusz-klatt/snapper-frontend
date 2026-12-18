@@ -68,6 +68,7 @@
     "us-tech": "미국 기술주"
   },
   "cacheBanner": {
+    "derivedSnapshot": "{{timeframe}} 스냅샷의 캔들 {{sourceLabel}}",
     "message": "캐시 준비 중: 사용 가능한 캔들 {{sampleCount}} / {{expected}} {{sourceLabel}}",
     "sources": {
       "cache": "",

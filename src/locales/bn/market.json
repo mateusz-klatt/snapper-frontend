@@ -68,6 +68,7 @@
     "us-tech": "মার্কিন প্রযুক্তি"
   },
   "cacheBanner": {
+    "derivedSnapshot": "{{timeframe}} স্ন্যাপশটের ক্যান্ডল {{sourceLabel}}",
     "message": "Cache warm হচ্ছে: {{sampleCount}} / {{expected}} ক্যান্ডল উপলভ্য {{sourceLabel}}",
     "sources": {
       "cache": "",

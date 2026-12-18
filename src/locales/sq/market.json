@@ -68,6 +68,7 @@
     "us-tech": "Teknologji e SHBA-së"
   },
   "cacheBanner": {
+    "derivedSnapshot": "Qirinjtë në pamjen e çastit për intervalin {{timeframe}} {{sourceLabel}}",
     "message": "Cache po ngrohet: {{sampleCount}} / {{expected}} qirinj të disponueshëm {{sourceLabel}}",
     "sources": {
       "cache": "",

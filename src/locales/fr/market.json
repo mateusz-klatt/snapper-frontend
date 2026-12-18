@@ -68,6 +68,7 @@
     "us-tech": "Technologie US"
   },
   "cacheBanner": {
+    "derivedSnapshot": "Bougies dans l’instantané {{timeframe}} {{sourceLabel}}",
     "message": "Préchauffage du cache : {{sampleCount}} / {{expected}} bougies disponibles {{sourceLabel}}",
     "sources": {
       "cache": "",

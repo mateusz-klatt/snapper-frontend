@@ -68,6 +68,7 @@
     "us-tech": "Teknologi AS"
   },
   "cacheBanner": {
+    "derivedSnapshot": "Lilin dalam syot kilat bagi selang {{timeframe}} {{sourceLabel}}",
     "message": "Cache sedang dipanaskan: {{sampleCount}} / {{expected}} lilin tersedia {{sourceLabel}}",
     "sources": {
       "cache": "",

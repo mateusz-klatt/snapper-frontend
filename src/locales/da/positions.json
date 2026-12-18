@@ -101,6 +101,8 @@
     "timeTravelNotice": "Historisk visning: viser P&L som kendt pr. {{asOf}}.",
     "chart": {
       "title": "P&L over tid",
+      "changeSince": "Ændring i P&L siden {{time}}, hvor registreringen begyndte.",
+      "firstPoint": "Ændring i P&L siden registreringens start. Første viste punkt: {{time}}.",
       "net": "Netto-P&L",
       "realized": "Realiseret P&L",
       "unrealized": "Urealiseret P&L",
@@ -228,7 +230,7 @@
     "trailButton": "Trailing",
     "quantity": "Mængde",
     "averageEntry": "Gns. indgang",
-    "unrealizedPnl": "Urealiseret P&L",
+    "unrealizedPnl": "Urealiseret P&L (i forhold til den gennemsnitlige indgangspris)",
     "realizedPnl": "Realiseret P&L",
     "updated": "Opdateret {{timestamp}}",
     "mark": "Markpris",

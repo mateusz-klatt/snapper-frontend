@@ -68,6 +68,7 @@
     "us-tech": "Amerikansk teknologi"
   },
   "cacheBanner": {
+    "derivedSnapshot": "Candles i øjebliksbilledet for {{timeframe}} {{sourceLabel}}",
     "message": "Cache varmes op: {{sampleCount}} / {{expected}} candles tilgængelige {{sourceLabel}}",
     "sources": {
       "cache": "",

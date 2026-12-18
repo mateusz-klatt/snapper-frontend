@@ -68,6 +68,7 @@
     "us-tech": "Amerikaanse technologie"
   },
   "cacheBanner": {
+    "derivedSnapshot": "Candles in de momentopname voor {{timeframe}} {{sourceLabel}}",
     "message": "Cache aan het opwarmen: {{sampleCount}} / {{expected}} candles beschikbaar {{sourceLabel}}",
     "sources": {
       "cache": "",

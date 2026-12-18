@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "Kopā",
-    "buy": "Pirkšana",
-    "sell": "Pārdošana",
-    "avgStrength": "Vid. stiprums"
+    "long": "Garā",
+    "short": "Īsā",
+    "flat": "Bez pozīcijas"
   },
   "card": {
-    "strength": "Stiprums",
+    "target": "Mērķa pozīcija",
     "price": "Cena",
     "exchange": "Birža",
     "reason": "Iemesls:",
     "noPrice": "Nav datu"
-  },
-  "strength": {
-    "strong": "Spēcīgs",
-    "medium": "Vidējs",
-    "weak": "Vājš",
-    "veryWeak": "Ļoti vājš"
   },
   "time": {
     "justNow": "Tikko",

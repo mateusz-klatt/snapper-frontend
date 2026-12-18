@@ -68,6 +68,7 @@
     "us-tech": "Технології США"
   },
   "cacheBanner": {
+    "derivedSnapshot": "Свічки у знімку для інтервалу {{timeframe}} {{sourceLabel}}",
     "message": "Прогрів кешу: доступно {{sampleCount}} / {{expected}} свічок {{sourceLabel}}",
     "sources": {
       "cache": "",

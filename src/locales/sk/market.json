@@ -68,6 +68,7 @@
     "us-tech": "Americké technológie"
   },
   "cacheBanner": {
+    "derivedSnapshot": "Sviečky v snímke pre interval {{timeframe}} {{sourceLabel}}",
     "message": "Cache sa zahrieva: k dispozícii je {{sampleCount}} / {{expected}} sviečok {{sourceLabel}}",
     "sources": {
       "cache": "",

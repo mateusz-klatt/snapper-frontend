@@ -10,22 +10,16 @@
   },
   "stats": {
     "total": "Összesen",
-    "buy": "Vétel",
-    "sell": "Eladás",
-    "avgStrength": "Átlagos erősség"
+    "long": "Long",
+    "short": "Short",
+    "flat": "Nincs pozíció"
   },
   "card": {
-    "strength": "Erősség",
+    "target": "Célpozíció",
     "price": "Ár",
     "exchange": "Tőzsde",
     "reason": "Indok:",
     "noPrice": "Nem érhető el"
-  },
-  "strength": {
-    "strong": "Erős",
-    "medium": "Közepes",
-    "weak": "Gyenge",
-    "veryWeak": "Nagyon gyenge"
   },
   "time": {
     "justNow": "Épp most",

@@ -68,6 +68,7 @@
     "us-tech": "အမေရိကန် နည်းပညာ"
   },
   "cacheBanner": {
+    "derivedSnapshot": "{{timeframe}} snapshot ထဲရှိ candle များ {{sourceLabel}}",
     "message": "Cache warm up လုပ်နေသည်: candle {{sampleCount}} / {{expected}} ရနိုင်သည် {{sourceLabel}}",
     "sources": {
       "cache": "",

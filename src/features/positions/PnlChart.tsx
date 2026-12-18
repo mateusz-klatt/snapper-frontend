@@ -18,7 +18,6 @@ import { useTranslation } from 'react-i18next'
 import { NumericValue } from '../../components/NumericValue'
 import { getIntlLocale } from '../../i18n/countryLanguages'
 import type { AppLocale } from '../../i18n/types'
-import { formatDateTime } from '../../lib/dateFormat'
 import {
   currencyFractionDigits,
   formatMoney,
@@ -32,6 +31,7 @@ import type {
   PnlTimelinePointData,
 } from '../../types/api'
 import { latestSampledPoint } from './equityOverlay'
+import { createPnlTimeFormatters, formatPnlDateTime } from './pnlDateFormat'
 import { PNL_MARKER_COLORS } from './pnlMarkerStyles'
 
 type LineSeriesData = SeriesDataItemTypeMap<Time>['Line'][]
@@ -41,6 +41,7 @@ interface Props {
   markers?: readonly PnlTimelineMarkerData[]
   showMarkers?: boolean
   valuationCcy: string
+  dailyPoints?: boolean
   equitySampled?: boolean
   equityVenueScope?: PnlEquityCoverageData['venue_scope']
   height?: number
@@ -214,7 +215,7 @@ const MarkerDetail: React.FC<{ marker: PnlTimelineMarkerData; locale: AppLocale 
         <DetailRow label={t('timeline.markers.detail.type')} value={kindLabel} />
         <DetailRow
           label={t('timeline.markers.detail.time')}
-          value={formatDateTime(new Date(marker.marker_time), locale)}
+          value={formatPnlDateTime(new Date(marker.marker_time), locale)}
         />
         <DetailRow
           label={t('timeline.markers.detail.instrument')}
@@ -299,6 +300,7 @@ export const PnlChart: React.FC<Readonly<Props>> = ({
   markers = EMPTY_MARKERS,
   showMarkers = true,
   valuationCcy,
+  dailyPoints = false,
   equitySampled = false,
   equityVenueScope = null,
   height = 300,
@@ -351,6 +353,7 @@ export const PnlChart: React.FC<Readonly<Props>> = ({
         borderColor: LIGHT_THEME.border,
         timeVisible: true,
         secondsVisible: false,
+        tickMarkMaxCharacterLength: 20,
       },
     })
 
@@ -423,6 +426,7 @@ export const PnlChart: React.FC<Readonly<Props>> = ({
   }, [height])
 
   useEffect(() => {
+    const { tickMarkFormatter, timeFormatter } = createPnlTimeFormatters(locale, dailyPoints)
     const format = (value: number): string =>
       formatMoney(value, {
         locale: getIntlLocale(locale),
@@ -444,11 +448,13 @@ export const PnlChart: React.FC<Readonly<Props>> = ({
     chartRef.current?.applyOptions({
       localization: {
         locale: getIntlLocale(locale),
+        timeFormatter,
         priceFormatter: (value: BarPrice) => format(value),
         tickmarksPriceFormatter: (values: BarPrice[]) => values.map(value => format(value)),
       },
+      timeScale: { tickMarkFormatter },
     })
-  }, [height, locale, valuationCcy])
+  }, [dailyPoints, height, locale, valuationCcy])
 
   useEffect(() => {
     if (!chartRef.current) return

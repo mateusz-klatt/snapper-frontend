@@ -101,6 +101,8 @@
     "timeTravelNotice": "Historikal na view: ipinapakita ang P&L ayon sa nalalaman noong {{asOf}}.",
     "chart": {
       "title": "P&L sa paglipas ng panahon",
+      "changeSince": "Pagbabago sa kita at pagkalugi mula noong {{time}}, nang magsimula ang pagsubaybay.",
+      "firstPoint": "Pagbabago sa kita at pagkalugi mula nang magsimula ang pagsubaybay. Unang puntong ipinapakita: {{time}}.",
       "net": "Netong P&L",
       "realized": "Na-realize na P&L",
       "unrealized": "Hindi pa na-realize na P&L",
@@ -228,7 +230,7 @@
     "trailButton": "Trailing stop",
     "quantity": "Dami",
     "averageEntry": "Avg entry",
-    "unrealizedPnl": "Hindi pa na-realize na P&L",
+    "unrealizedPnl": "Hindi pa natatamong kita o pagkalugi (kumpara sa average na presyo ng pagpasok)",
     "realizedPnl": "Na-realize na P&L",
     "updated": "Na-update {{timestamp}}",
     "mark": "Presyong batayan",
