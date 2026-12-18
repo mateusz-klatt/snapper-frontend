@@ -48,13 +48,16 @@
     "autostartEnabled": "Automatikus indítás: engedélyezve",
     "autostartDisabled": "Automatikus indítás: letiltva",
     "statusAriaLabel": "Állapot: {{status}}",
-    "dataLagAriaLabel": "Adatkésés másodpercben: {{seconds}}",
-    "lagBadge": "késés: {{seconds}} s",
-    "feedLag": "Feed késés: {{ms}} ms",
+    "dataLagAriaLabel": "Az utolsó buszkeret óta eltelt idő: {{seconds}} mp",
+    "lagBadge": "Busz tétlen: {{seconds}} mp",
+    "feedLag": "Késleltetés a közzétevő szintjén: {{ms}} ms",
+    "feedUnseen": "Nem érkezett életjel",
+    "closedCandleAge": "Utolsó lezárt gyertya: {{seconds}} másodperce",
+    "closedCandleUnseen": "Még nem érkezett lezárt gyertya",
     "heartbeatAge": "Heartbeat kora: {{seconds}} s",
     "metrics": {
       "status": "Állapot",
-      "dataLag": "Adatkésés",
+      "dataLag": "Buszkeret nélküli idő",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "Életjel",
       "heartbeatValue": "#{{seq}}",
@@ -65,6 +68,7 @@
     "inputs": "Bemenetek ({{count}})",
     "outputs": "Kimenetek ({{count}})",
     "feedPublishers": "Feed publisherek ({{count}})",
+    "unexpectedFeedPublishers": "Váratlan Feed publisherek ({{count}})",
     "lastUpdate": "Legutóbbi frissítés: {{time}}",
     "waiting": "Várakozás Heartbeatre...",
     "startAriaLabel": "{{name}} stratégia indítása",
@@ -80,10 +84,10 @@
       "stopped": "leállítva"
     },
     "health": {
-      "healthy": "Egészséges — friss adatok érkeznek",
-      "warning": "Figyelmeztetés — az adatok elavultak",
-      "error": "Hiba — nincs friss adat",
-      "unknown": "Ismeretlen — nincs Heartbeat adat"
+      "healthy": "Stratégia állapota: rendben",
+      "warning": "Stratégia állapota: figyelmeztetés",
+      "error": "Stratégia állapota: hiba",
+      "unknown": "A stratégia állapota ismeretlen"
     },
     "healthShort": {
       "healthy": "EGÉSZSÉGES",

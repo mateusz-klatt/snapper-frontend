@@ -290,6 +290,29 @@ describe('market API methods', () => {
 
     expect(url.searchParams.get('as_of')).toBe(expected)
   })
+  it('does not refresh the session for a candle response after its request is aborted', async () => {
+    const controller = new AbortController()
+
+    mockFetch.mockResolvedValueOnce({ status: 401, ok: false })
+    const pending = getCandlesRange(
+      'BTC/USD',
+      'kraken',
+      '1m',
+      '2023-01-01T00:00:00Z',
+      '2023-01-02T00:00:00Z',
+      600,
+      null,
+      controller.signal
+    )
+
+    controller.abort()
+    await expect(pending).rejects.toMatchObject({ name: 'AbortError' })
+    expect(mockFetch).toHaveBeenCalledExactlyOnceWith(
+      expect.stringContaining('/api/candles?'),
+      expect.objectContaining({ signal: controller.signal })
+    )
+  })
+
   it('getExchanges returns exchange list', async () => {
     mockFetch.mockResolvedValueOnce({
       ok: true,

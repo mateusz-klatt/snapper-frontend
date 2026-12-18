@@ -34,7 +34,8 @@
     "loading": "Đang tải dòng thời gian P&L…",
     "error": {
       "title": "Không tải được dòng thời gian P&L",
-      "message": "Vui lòng thử lại sau giây lát."
+      "message": "Vui lòng thử lại sau giây lát.",
+      "shortenRange": "Vui lòng chọn khoảng thời gian ngắn hơn."
     },
     "empty": {
       "title": "Không có lịch sử P&L",

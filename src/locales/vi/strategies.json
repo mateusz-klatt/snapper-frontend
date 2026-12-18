@@ -48,13 +48,16 @@
     "autostartEnabled": "Autostart: bật",
     "autostartDisabled": "Autostart: tắt",
     "statusAriaLabel": "Trạng thái: {{status}}",
-    "dataLagAriaLabel": "Độ trễ dữ liệu: {{seconds}} giây",
-    "lagBadge": "trễ: {{seconds}} giây",
-    "feedLag": "Độ trễ Feed: {{ms}} ms",
+    "dataLagAriaLabel": "Thời gian kể từ khung cuối cùng trên bus thông điệp: {{seconds}} giây",
+    "lagBadge": "Bus không có khung: {{seconds}} giây",
+    "feedLag": "Độ trễ chung của nguồn phát dữ liệu: {{ms}} ms",
+    "feedUnseen": "Chưa nhận được tín hiệu heartbeat",
+    "closedCandleAge": "Nến đóng gần nhất: {{seconds}} giây trước",
+    "closedCandleUnseen": "Chưa ghi nhận nến đã đóng",
     "heartbeatAge": "Tuổi HB: {{seconds}} giây",
     "metrics": {
       "status": "Trạng thái",
-      "dataLag": "Độ trễ dữ liệu",
+      "dataLag": "Thời gian bus thông điệp không có khung",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "Nhịp hoạt động",
       "heartbeatValue": "#{{seq}}",
@@ -65,6 +68,7 @@
     "inputs": "Đầu vào ({{count}})",
     "outputs": "Đầu ra ({{count}})",
     "feedPublishers": "Feed Publisher ({{count}})",
+    "unexpectedFeedPublishers": "Feed Publisher ngoài dự kiến ({{count}})",
     "lastUpdate": "Cập nhật gần nhất: {{time}}",
     "waiting": "Đang chờ heartbeat...",
     "startAriaLabel": "Bắt đầu chiến lược {{name}}",
@@ -80,10 +84,10 @@
       "stopped": "đã dừng"
     },
     "health": {
-      "healthy": "Ổn định — đang nhận dữ liệu mới",
-      "warning": "Cảnh báo — dữ liệu đã cũ",
-      "error": "Lỗi — không có dữ liệu gần đây",
-      "unknown": "Không xác định — không có dữ liệu heartbeat"
+      "healthy": "Trạng thái chiến lược: bình thường",
+      "warning": "Trạng thái chiến lược: cảnh báo",
+      "error": "Trạng thái chiến lược: lỗi",
+      "unknown": "Không rõ trạng thái chiến lược"
     },
     "healthShort": {
       "healthy": "ỔN ĐỊNH",

@@ -85,7 +85,9 @@ describe('getMarketStats', () => {
   it('fetches two inclusive bounded pages with one explicit knowledge horizon', async () => {
     serve(fullWindow())
 
-    await getMarketStats('BTC/USD', 'kraken', null, null)
+    const { signal } = new AbortController()
+
+    await getMarketStats('BTC/USD', 'kraken', null, null, signal)
 
     const start = END - DAY
 
@@ -97,7 +99,8 @@ describe('getMarketStats', () => {
       new Date(start - MINUTE).toISOString(),
       new Date(start + 998 * MINUTE).toISOString(),
       1000,
-      new Date(NOW).toISOString()
+      new Date(NOW).toISOString(),
+      signal
     )
     expect(getCandlesRange).toHaveBeenNthCalledWith(
       2,
@@ -107,7 +110,8 @@ describe('getMarketStats', () => {
       new Date(start + 999 * MINUTE).toISOString(),
       new Date(END - MINUTE).toISOString(),
       441,
-      new Date(NOW).toISOString()
+      new Date(NOW).toISOString(),
+      signal
     )
     expect(Date.now).toHaveBeenCalledTimes(1)
   })
@@ -128,7 +132,8 @@ describe('getMarketStats', () => {
       expect.any(String),
       expect.any(String),
       1000,
-      new Date(NOW).toISOString()
+      new Date(NOW).toISOString(),
+      undefined
     )
   })
 
@@ -150,7 +155,8 @@ describe('getMarketStats', () => {
       expect.any(String),
       expect.any(String),
       441,
-      new Date(horizon).toISOString()
+      new Date(horizon).toISOString(),
+      undefined
     )
   })
 

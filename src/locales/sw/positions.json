@@ -34,7 +34,8 @@
     "loading": "Inapakia mfululizo wa muda wa P&L…",
     "error": {
       "title": "Imeshindikana kupakia mfululizo wa muda wa P&L",
-      "message": "Jaribu tena baada ya muda mfupi."
+      "message": "Jaribu tena baada ya muda mfupi.",
+      "shortenRange": "Chagua kipindi kifupi zaidi."
     },
     "empty": {
       "title": "Hakuna historia ya P&L",

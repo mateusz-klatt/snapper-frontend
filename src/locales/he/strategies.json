@@ -48,13 +48,16 @@
     "autostartEnabled": "הפעלה אוטומטית: מופעלת",
     "autostartDisabled": "הפעלה אוטומטית: מושבתת",
     "statusAriaLabel": "סטטוס: {{status}}",
-    "dataLagAriaLabel": "השהיית נתונים: {{seconds}} שניות",
-    "lagBadge": "השהיה: {{seconds}} שנ׳",
-    "feedLag": "השהיית Feed: {{ms}} ms",
+    "dataLagAriaLabel": "הזמן מאז המסגרת האחרונה באפיק ההודעות: {{seconds}} שנ׳",
+    "lagBadge": "אפיק ללא פעילות: {{seconds}} שנ׳",
+    "feedLag": "השהיה כוללת של מפרסם הנתונים: {{ms}} מ״ש",
+    "feedUnseen": "לא התקבל אות חיים",
+    "closedCandleAge": "הנר הסגור האחרון: לפני {{seconds}} שנ׳",
+    "closedCandleUnseen": "לא נצפה נר סגור",
     "heartbeatAge": "גיל Heartbeat: {{seconds}} שנ׳",
     "metrics": {
       "status": "סטטוס",
-      "dataLag": "השהיית נתונים",
+      "dataLag": "זמן ללא מסגרות באפיק ההודעות",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "אות חיים",
       "heartbeatValue": "#{{seq}}",
@@ -65,6 +68,7 @@
     "inputs": "קלטים ({{count}})",
     "outputs": "פלטים ({{count}})",
     "feedPublishers": "מפרסמי Feed ({{count}})",
+    "unexpectedFeedPublishers": "מפרסמי Feed לא צפויים ({{count}})",
     "lastUpdate": "עדכון אחרון: {{time}}",
     "waiting": "ממתין ל-Heartbeat...",
     "startAriaLabel": "התחל את אסטרטגיית {{name}}",
@@ -80,10 +84,10 @@
       "stopped": "נעצר"
     },
     "health": {
-      "healthy": "בריא — מתקבלים נתונים טריים",
-      "warning": "אזהרה — הנתונים מיושנים",
-      "error": "שגיאה — אין נתונים עדכניים",
-      "unknown": "לא ידוע — אין נתוני Heartbeat"
+      "healthy": "מצב האסטרטגיה: תקין",
+      "warning": "מצב האסטרטגיה: אזהרה",
+      "error": "מצב האסטרטגיה: שגיאה",
+      "unknown": "מצב האסטרטגיה אינו ידוע"
     },
     "healthShort": {
       "healthy": "בריא",

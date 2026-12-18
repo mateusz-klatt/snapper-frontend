@@ -48,13 +48,16 @@
     "autostartEnabled": "Démarrage auto : activé",
     "autostartDisabled": "Démarrage auto : désactivé",
     "statusAriaLabel": "Statut : {{status}}",
-    "dataLagAriaLabel": "Latence des données : {{seconds}} secondes",
-    "lagBadge": "latence : {{seconds}} s",
-    "feedLag": "Latence du flux : {{ms}} ms",
+    "dataLagAriaLabel": "Temps écoulé depuis le dernier message du bus : {{seconds}} s",
+    "lagBadge": "Bus inactif : {{seconds}} s",
+    "feedLag": "Retard maximal côté éditeur : {{ms}} ms",
+    "feedUnseen": "Aucun signal de vie reçu",
+    "closedCandleAge": "Dernière bougie clôturée : il y a {{seconds}} s",
+    "closedCandleUnseen": "Aucune bougie clôturée observée",
     "heartbeatAge": "Âge HB : {{seconds}} s",
     "metrics": {
       "status": "Statut",
-      "dataLag": "Latence des données",
+      "dataLag": "Temps sans message sur le bus",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "Signal de vie",
       "heartbeatValue": "#{{seq}}",
@@ -65,6 +68,7 @@
     "inputs": "Entrées ({{count}})",
     "outputs": "Sorties ({{count}})",
     "feedPublishers": "Publicateurs de flux ({{count}})",
+    "unexpectedFeedPublishers": "Publicateurs de flux inattendus ({{count}})",
     "lastUpdate": "Dernière mise à jour : {{time}}",
     "waiting": "En attente du heartbeat...",
     "startAriaLabel": "Démarrer la stratégie {{name}}",
@@ -80,10 +84,10 @@
       "stopped": "arrêtée"
     },
     "health": {
-      "healthy": "Sain — réception de données fraîches",
-      "warning": "Avertissement — données obsolètes",
-      "error": "Erreur — aucune donnée récente",
-      "unknown": "Inconnu — aucune donnée de heartbeat"
+      "healthy": "État de la stratégie : normal",
+      "warning": "État de la stratégie : avertissement",
+      "error": "État de la stratégie : erreur",
+      "unknown": "État de la stratégie inconnu"
     },
     "healthShort": {
       "healthy": "SAIN",

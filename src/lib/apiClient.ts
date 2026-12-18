@@ -14,6 +14,7 @@ export { APIError } from './api/error'
 interface RequestOptions {
   skipCSRF?: boolean
   skipRetry?: boolean
+  signal?: AbortSignal
   method?: string
   headers?: Record<string, string> | Headers
   body?: string | FormData | URLSearchParams | null | undefined
@@ -487,6 +488,8 @@ class APIClient {
       headers,
       credentials: 'include',
     })
+
+    options.signal?.throwIfAborted()
 
     if (response.status === 401 && !skipRetry) {
       this.assertSessionEpoch(epoch)

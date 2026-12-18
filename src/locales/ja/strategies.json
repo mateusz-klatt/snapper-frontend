@@ -48,13 +48,16 @@
     "autostartEnabled": "自動起動: 有効",
     "autostartDisabled": "自動起動: 無効",
     "statusAriaLabel": "ステータス: {{status}}",
-    "dataLagAriaLabel": "データ遅延: {{seconds}}秒",
-    "lagBadge": "遅延: {{seconds}}秒",
-    "feedLag": "フィード遅延: {{ms}} ms",
+    "dataLagAriaLabel": "メッセージバスで最後のフレームを受信してから：{{seconds}}秒",
+    "lagBadge": "バスの無通信：{{seconds}}秒",
+    "feedLag": "パブリッシャー全体の遅延：{{ms}}ミリ秒",
+    "feedUnseen": "ハートビートをまだ受信していません",
+    "closedCandleAge": "直近の確定足：{{seconds}}秒前",
+    "closedCandleUnseen": "確定足をまだ確認していません",
     "heartbeatAge": "HB経過: {{seconds}}秒",
     "metrics": {
       "status": "ステータス",
-      "dataLag": "データ遅延",
+      "dataLag": "メッセージバスのフレーム未受信時間",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "ハートビート",
       "heartbeatValue": "#{{seq}}",
@@ -65,6 +68,7 @@
     "inputs": "入力 ({{count}})",
     "outputs": "出力 ({{count}})",
     "feedPublishers": "フィード発行元 ({{count}})",
+    "unexpectedFeedPublishers": "想定外のフィード発行元 ({{count}})",
     "lastUpdate": "最終更新: {{time}}",
     "waiting": "ハートビート待機中...",
     "startAriaLabel": "{{name}}戦略を開始",
@@ -80,10 +84,10 @@
       "stopped": "停止中"
     },
     "health": {
-      "healthy": "正常 — 新鮮なデータを受信中",
-      "warning": "警告 — データが古くなっています",
-      "error": "エラー — 最近のデータがありません",
-      "unknown": "不明 — ハートビートデータがありません"
+      "healthy": "戦略の状態：正常",
+      "warning": "戦略の状態：警告",
+      "error": "戦略の状態：エラー",
+      "unknown": "戦略の状態は不明"
     },
     "healthShort": {
       "healthy": "正常",

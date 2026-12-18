@@ -48,13 +48,16 @@
     "autostartEnabled": "Автозапуск: увімкнено",
     "autostartDisabled": "Автозапуск: вимкнено",
     "statusAriaLabel": "Статус: {{status}}",
-    "dataLagAriaLabel": "Затримка даних: {{seconds}} секунд",
-    "lagBadge": "затримка: {{seconds}} с",
-    "feedLag": "Затримка Feed: {{ms}} мс",
+    "dataLagAriaLabel": "Час від останнього повідомлення на шині: {{seconds}} с",
+    "lagBadge": "Шина без активності: {{seconds}} с",
+    "feedLag": "Максимальна затримка джерела: {{ms}} мс",
+    "feedUnseen": "Сигнал активності не отримано",
+    "closedCandleAge": "Остання закрита свічка: {{seconds}} с тому",
+    "closedCandleUnseen": "Закритих свічок не зафіксовано",
     "heartbeatAge": "Вік HB: {{seconds}} с",
     "metrics": {
       "status": "Статус",
-      "dataLag": "Затримка даних",
+      "dataLag": "Час без повідомлень на шині",
       "dataLagValue": "{{ms}} мс",
       "heartbeat": "Сигнал активності",
       "heartbeatValue": "#{{seq}}",
@@ -65,6 +68,7 @@
     "inputs": "Входи ({{count}})",
     "outputs": "Виходи ({{count}})",
     "feedPublishers": "Публікатори Feed ({{count}})",
+    "unexpectedFeedPublishers": "Неочікувані публікатори Feed ({{count}})",
     "lastUpdate": "Останнє оновлення: {{time}}",
     "waiting": "Очікування Heartbeat...",
     "startAriaLabel": "Запустити стратегію {{name}}",
@@ -80,10 +84,10 @@
       "stopped": "зупинено"
     },
     "health": {
-      "healthy": "Справно — надходять свіжі дані",
-      "warning": "Попередження — дані застаріли",
-      "error": "Помилка — немає свіжих даних",
-      "unknown": "Невідомо — немає даних Heartbeat"
+      "healthy": "Стан стратегії: нормальний",
+      "warning": "Стан стратегії: попередження",
+      "error": "Стан стратегії: помилка",
+      "unknown": "Стан стратегії невідомий"
     },
     "healthShort": {
       "healthy": "СПРАВНО",

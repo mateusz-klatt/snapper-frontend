@@ -34,7 +34,8 @@
     "loading": "Učitavanje vremenske linije za P&L…",
     "error": {
       "title": "Vremensku liniju za P&L nije moguće učitati",
-      "message": "Pokušajte ponovo za nekoliko trenutaka."
+      "message": "Pokušajte ponovo za nekoliko trenutaka.",
+      "shortenRange": "Odaberite kraći vremenski raspon."
     },
     "empty": {
       "title": "Nema historije za P&L",

@@ -48,13 +48,16 @@
     "autostartEnabled": "Autostart: naka-enable",
     "autostartDisabled": "Autostart: naka-disable",
     "statusAriaLabel": "Katayuan: {{status}}",
-    "dataLagAriaLabel": "Pagkaantala ng data: {{seconds}} segundo",
-    "lagBadge": "pagkaantala: {{seconds}} segundo",
-    "feedLag": "Pagkaantala ng feed: {{ms}} ms",
+    "dataLagAriaLabel": "Oras mula sa huling frame sa bus: {{seconds}} s",
+    "lagBadge": "Walang frame sa bus: {{seconds}} s",
+    "feedLag": "Pangkalahatang pagkaantala ng publisher: {{ms}} ms",
+    "feedUnseen": "Wala pang natatanggap na heartbeat",
+    "closedCandleAge": "Huling nagsarang candlestick: {{seconds}} s ang nakalipas",
+    "closedCandleUnseen": "Wala pang naobserbahang nagsarang candlestick",
     "heartbeatAge": "HB: {{seconds}} segundo ang nakalipas",
     "metrics": {
       "status": "Katayuan",
-      "dataLag": "Pagkaantala ng Data",
+      "dataLag": "Tagal na walang frame sa bus",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "Tibok ng proseso",
       "heartbeatValue": "#{{seq}}",
@@ -65,6 +68,7 @@
     "inputs": "Mga input ({{count}})",
     "outputs": "Mga output ({{count}})",
     "feedPublishers": "Feed publishers ({{count}})",
+    "unexpectedFeedPublishers": "Hindi inaasahang feed publishers ({{count}})",
     "lastUpdate": "Huling update: {{time}}",
     "waiting": "Naghihintay ng heartbeat...",
     "startAriaLabel": "I-start ang {{name}} strategy",
@@ -80,10 +84,10 @@
       "stopped": "nakahinto"
     },
     "health": {
-      "healthy": "Healthy — tumatanggap ng fresh data",
-      "warning": "Warning — stale ang data",
-      "error": "Error — walang recent data",
-      "unknown": "Unknown — walang heartbeat data"
+      "healthy": "Katayuan ng estratehiya: maayos",
+      "warning": "Katayuan ng estratehiya: babala",
+      "error": "Katayuan ng estratehiya: error",
+      "unknown": "Hindi matukoy ang katayuan ng estratehiya"
     },
     "healthShort": {
       "healthy": "MALUSOG",

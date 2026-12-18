@@ -48,13 +48,16 @@
     "autostartEnabled": "Autostart: włączony",
     "autostartDisabled": "Autostart: wyłączony",
     "statusAriaLabel": "Status: {{status}}",
-    "dataLagAriaLabel": "Opóźnienie danych: {{seconds}} sekund",
-    "lagBadge": "opóźnienie: {{seconds}} s",
-    "feedLag": "Opóźnienie kanału: {{ms}} ms",
+    "dataLagAriaLabel": "Czas od ostatniej ramki na magistrali: {{seconds}} s",
+    "lagBadge": "Cisza na magistrali: {{seconds}} s",
+    "feedLag": "Opóźnienie całego wydawcy: {{ms}} ms",
+    "feedUnseen": "Nie odebrano sygnału aktywności",
+    "closedCandleAge": "Ostatnia zamknięta świeca: {{seconds}} s temu",
+    "closedCandleUnseen": "Nie zaobserwowano zamkniętej świecy",
     "heartbeatAge": "Wiek HB: {{seconds}} s",
     "metrics": {
       "status": "Status",
-      "dataLag": "Opóźnienie danych",
+      "dataLag": "Czas bez ramek na magistrali",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "Sygnał aktywności",
       "heartbeatValue": "#{{seq}}",
@@ -65,6 +68,7 @@
     "inputs": "Wejścia ({{count}})",
     "outputs": "Wyjścia ({{count}})",
     "feedPublishers": "Wydawcy kanałów ({{count}})",
+    "unexpectedFeedPublishers": "Nieoczekiwani wydawcy kanałów ({{count}})",
     "lastUpdate": "Ostatnia aktualizacja: {{time}}",
     "waiting": "Oczekiwanie na heartbeat...",
     "startAriaLabel": "Uruchom strategię {{name}}",
@@ -80,10 +84,10 @@
       "stopped": "zatrzymane"
     },
     "health": {
-      "healthy": "Sprawne — otrzymywanie świeżych danych",
-      "warning": "Ostrzeżenie — dane są nieświeże",
-      "error": "Błąd — brak ostatnich danych",
-      "unknown": "Nieznane — brak danych heartbeat"
+      "healthy": "Stan strategii: prawidłowy",
+      "warning": "Stan strategii: ostrzeżenie",
+      "error": "Stan strategii: błąd",
+      "unknown": "Nieznany stan strategii"
     },
     "healthShort": {
       "healthy": "SPRAWNE",

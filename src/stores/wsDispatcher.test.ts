@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { QueryClient } from '@tanstack/react-query'
+import { QueryClient, QueryObserver } from '@tanstack/react-query'
 import toast from 'react-hot-toast'
 import {
   WSDispatcher,
@@ -17,6 +17,7 @@ import { useMarketStore } from './market'
 import { useAppStore } from './app'
 import { useAuthStore } from './auth'
 import { useProcessMetricsStore } from './processMetrics'
+import { queryKeys } from '../hooks/queries/keys'
 import type {
   OrderData,
   ExecutionData,
@@ -2555,7 +2556,8 @@ describe('WSDispatcher', () => {
       expect(callKeys).toContainEqual(['ai-reviews', 'pending'])
     })
 
-    it('reconnect (connection true) invalidates all snapshot prefixes', () => {
+    it('first connection invalidates every snapshot prefix except positions', () => {
+      vi.mocked(mockWsClient.isConnected).mockReturnValue(false)
       const invalidate = vi.spyOn(queryClient, 'invalidateQueries')
       const dispatcher = new WSDispatcher({ queryClient })
 
@@ -2565,9 +2567,54 @@ describe('WSDispatcher', () => {
       const callKeys = invalidate.mock.calls.map(c => (c[0] as { queryKey: string[] }).queryKey)
 
       expect(callKeys).toContainEqual(['ai-reviews', 'pending'])
+      expect(callKeys).not.toContainEqual(['positions'])
+      expect(callKeys).toContainEqual(['trailingStopState'])
+      expect(callKeys).toContainEqual(['portfolio', 'accounts'])
+    })
+
+    it('reconnect (connection true) invalidates all snapshot prefixes', () => {
+      const invalidate = vi.spyOn(queryClient, 'invalidateQueries')
+      const dispatcher = new WSDispatcher({ queryClient })
+
+      dispatcher.attach(mockWsClient)
+      connectionHandlers.forEach(h => h(true))
+      connectionHandlers.forEach(h => h(false))
+      invalidate.mockClear()
+      connectionHandlers.forEach(h => h(true))
+      const callKeys = invalidate.mock.calls.map(c => (c[0] as { queryKey: string[] }).queryKey)
+
+      expect(callKeys).toContainEqual(['ai-reviews', 'pending'])
       expect(callKeys).toContainEqual(['positions'])
       expect(callKeys).toContainEqual(['trailingStopState'])
       expect(callKeys).toContainEqual(['portfolio', 'accounts'])
+    })
+
+    it('one page load sends a single positions request', async () => {
+      vi.mocked(mockWsClient.isConnected).mockReturnValue(true)
+      const fetchPositions = vi.fn().mockResolvedValue([])
+      const observer = new QueryObserver(queryClient, {
+        queryKey: queryKeys.positions(null, null, null),
+        queryFn: fetchPositions,
+        staleTime: Infinity,
+      })
+      const unsubscribe = observer.subscribe(() => undefined)
+      const dispatcher = new WSDispatcher({ queryClient })
+
+      try {
+        await vi.waitFor(() => expect(observer.getCurrentResult().isSuccess).toBe(true))
+        dispatcher.attach(mockWsClient)
+        await Promise.resolve()
+
+        expect(observer.getCurrentResult().isFetching).toBe(false)
+        expect(fetchPositions).toHaveBeenCalledTimes(1)
+
+        dispatcher.detach()
+        dispatcher.attach(mockWsClient)
+        await vi.waitFor(() => expect(fetchPositions).toHaveBeenCalledTimes(2))
+      } finally {
+        unsubscribe()
+        dispatcher.detach()
+      }
     })
 
     it('disconnect does not invalidate (no spurious refetch on tab background)', () => {
@@ -2580,11 +2627,16 @@ describe('WSDispatcher', () => {
       expect(invalidate).not.toHaveBeenCalled()
     })
 
-    it('attach onto an already-connected client invalidates all snapshot prefixes', () => {
+    it('re-attach onto an already-connected client invalidates all snapshot prefixes', () => {
       vi.mocked(mockWsClient.isConnected).mockReturnValue(true)
       const invalidate = vi.spyOn(queryClient, 'invalidateQueries')
       const dispatcher = new WSDispatcher({ queryClient })
 
+      dispatcher.attach(mockWsClient)
+      expect(
+        invalidate.mock.calls.map(c => (c[0] as { queryKey: string[] }).queryKey)
+      ).not.toContainEqual(['positions'])
+      invalidate.mockClear()
       dispatcher.attach(mockWsClient)
       const callKeys = invalidate.mock.calls.map(c => (c[0] as { queryKey: string[] }).queryKey)
 

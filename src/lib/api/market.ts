@@ -58,7 +58,8 @@ export async function getCandlesRange(
   start: string,
   end: string,
   limit: number = 1000,
-  asOf?: string | null
+  asOf?: string | null,
+  signal?: AbortSignal
 ): Promise<CandleData[]> {
   const params = new URLSearchParams({
     instrument,
@@ -73,10 +74,10 @@ export async function getCandlesRange(
     params.set('as_of', asOf)
   }
 
-  const response = await apiClient.get(
-    `/api/candles?${params}`,
-    asOf === undefined ? {} : { skipAsOf: true }
-  )
+  const response = await apiClient.get(`/api/candles?${params}`, {
+    skipAsOf: asOf !== undefined,
+    ...(signal === undefined ? {} : { signal }),
+  })
 
   if (!response.ok) {
     throw new Error(`HTTP ${response.status}: ${response.statusText}`)

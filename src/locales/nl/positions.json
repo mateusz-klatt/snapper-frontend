@@ -34,7 +34,8 @@
     "loading": "P&L-tijdlijn laden…",
     "error": {
       "title": "P&L-tijdlijn kon niet worden geladen",
-      "message": "Probeer het over een moment opnieuw."
+      "message": "Probeer het over een moment opnieuw.",
+      "shortenRange": "Kies een kortere periode."
     },
     "empty": {
       "title": "Geen P&L-geschiedenis",

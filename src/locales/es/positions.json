@@ -34,7 +34,8 @@
     "loading": "Cargando cronología de P&L…",
     "error": {
       "title": "No se ha podido cargar la cronología de P&L",
-      "message": "Vuelva a intentarlo en unos instantes."
+      "message": "Vuelva a intentarlo en unos instantes.",
+      "shortenRange": "Selecciona un intervalo de fechas más corto."
     },
     "empty": {
       "title": "Sin historial de P&L",

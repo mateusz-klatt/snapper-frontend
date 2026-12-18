@@ -48,13 +48,16 @@
     "autostartEnabled": "Autostart: aktiveret",
     "autostartDisabled": "Autostart: deaktiveret",
     "statusAriaLabel": "Status: {{status}}",
-    "dataLagAriaLabel": "Dataforsinkelse: {{seconds}} sekunder",
-    "lagBadge": "forsinkelse: {{seconds}} s",
-    "feedLag": "Feed-forsinkelse: {{ms}} ms",
+    "dataLagAriaLabel": "Tid siden sidste busmeddelelse: {{seconds}} s",
+    "lagBadge": "Bus uden aktivitet: {{seconds}} s",
+    "feedLag": "Største forsinkelse hos udgiveren: {{ms}} ms",
+    "feedUnseen": "Intet livstegn modtaget",
+    "closedCandleAge": "Seneste lukkede lys: for {{seconds}} s siden",
+    "closedCandleUnseen": "Intet lukket lys registreret",
     "heartbeatAge": "HB-alder: {{seconds}} s",
     "metrics": {
       "status": "Status",
-      "dataLag": "Dataforsinkelse",
+      "dataLag": "Tid uden busmeddelelser",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "Livstegn",
       "heartbeatValue": "#{{seq}}",
@@ -65,6 +68,7 @@
     "inputs": "Input ({{count}})",
     "outputs": "Output ({{count}})",
     "feedPublishers": "Feed-producenter ({{count}})",
+    "unexpectedFeedPublishers": "Uventede Feed-producenter ({{count}})",
     "lastUpdate": "Seneste opdatering: {{time}}",
     "waiting": "Afventer heartbeat...",
     "startAriaLabel": "Start strategien {{name}}",
@@ -80,10 +84,10 @@
       "stopped": "stoppet"
     },
     "health": {
-      "healthy": "Sund — modtager friske data",
-      "warning": "Advarsel — data er forældede",
-      "error": "Fejl — ingen seneste data",
-      "unknown": "Ukendt — ingen heartbeat-data"
+      "healthy": "Strategistatus: normal",
+      "warning": "Strategistatus: advarsel",
+      "error": "Strategistatus: fejl",
+      "unknown": "Ukendt strategistatus"
     },
     "healthShort": {
       "healthy": "SUND",

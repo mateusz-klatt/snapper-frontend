@@ -48,13 +48,16 @@
     "autostartEnabled": "Autostart: zapnutý",
     "autostartDisabled": "Autostart: vypnutý",
     "statusAriaLabel": "Stav: {{status}}",
-    "dataLagAriaLabel": "Zpoždění dat: {{seconds}} sekund",
-    "lagBadge": "zpoždění: {{seconds}} s",
-    "feedLag": "Zpoždění Feedu: {{ms}} ms",
+    "dataLagAriaLabel": "Čas od posledního rámce na sběrnici: {{seconds}} s",
+    "lagBadge": "Nečinnost sběrnice: {{seconds}} s",
+    "feedLag": "Zpoždění na úrovni vydavatele: {{ms}} ms",
+    "feedUnseen": "Nebyl přijat signál aktivity",
+    "closedCandleAge": "Poslední uzavřená svíčka: před {{seconds}} s",
+    "closedCandleUnseen": "Nebyla zaznamenána uzavřená svíčka",
     "heartbeatAge": "Stáří HB: {{seconds}} s",
     "metrics": {
       "status": "Stav",
-      "dataLag": "Zpoždění dat",
+      "dataLag": "Doba bez rámce na sběrnici",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "Signál aktivity",
       "heartbeatValue": "#{{seq}}",
@@ -65,6 +68,7 @@
     "inputs": "Vstupy ({{count}})",
     "outputs": "Výstupy ({{count}})",
     "feedPublishers": "Publikující Feedy ({{count}})",
+    "unexpectedFeedPublishers": "Neočekávané publikující Feedy ({{count}})",
     "lastUpdate": "Poslední aktualizace: {{time}}",
     "waiting": "Čeká se na Heartbeat...",
     "startAriaLabel": "Spustit strategii {{name}}",
@@ -80,10 +84,10 @@
       "stopped": "zastaveno"
     },
     "health": {
-      "healthy": "V pořádku — přijímá čerstvá data",
-      "warning": "Varování — data jsou zastaralá",
-      "error": "Chyba — chybí nedávná data",
-      "unknown": "Neznámé — nejsou data Heartbeat"
+      "healthy": "Stav strategie: v pořádku",
+      "warning": "Stav strategie: varování",
+      "error": "Stav strategie: chyba",
+      "unknown": "Neznámý stav strategie"
     },
     "healthShort": {
       "healthy": "V POŘÁDKU",
