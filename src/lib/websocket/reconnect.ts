@@ -42,7 +42,7 @@ export function flushThrottledMessages<T>(
   }
 }
 
-export function buildWebSocketUrl(endpoint: string = '/api/ws'): string {
+export function buildWebSocketUrl(endpoint: string = '/api/ws?order_terms=1'): string {
   const protocol = globalThis.location.protocol === 'https:' ? 'wss:' : 'ws:'
   const host = globalThis.location.host
 

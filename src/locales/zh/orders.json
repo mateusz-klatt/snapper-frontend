@@ -39,6 +39,7 @@
     "leverage": "杠杆",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "只减仓",
+    "ignoredInPaper": "模拟交易中忽略",
     "cancel": "取消",
     "cancelling": "取消中…",
     "cancelAriaLabel": "取消订单 {{orderId}}"

@@ -39,6 +39,7 @@
     "leverage": "Tőkeáttétel",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "CSAK CSÖKKENTÉS",
+    "ignoredInPaper": "Szimulált kereskedésben figyelmen kívül marad",
     "cancel": "Visszavonás",
     "cancelling": "Visszavonás…",
     "cancelAriaLabel": "{{orderId}} megbízás visszavonása"

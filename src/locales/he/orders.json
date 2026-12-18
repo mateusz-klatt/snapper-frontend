@@ -39,6 +39,7 @@
     "leverage": "מינוף",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "הפחתה-בלבד",
+    "ignoredInPaper": "לא חל במסחר מדומה",
     "cancel": "בטל",
     "cancelling": "מבטל…",
     "cancelAriaLabel": "בטל פקודה {{orderId}}"

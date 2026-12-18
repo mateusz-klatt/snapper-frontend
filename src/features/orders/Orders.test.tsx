@@ -1036,6 +1036,7 @@ describe('Orders', () => {
         'Leverage',
         'Reduce Only',
         'Created',
+        'Ignored in paper trading',
       ],
       expect.arrayContaining([expect.arrayContaining(['BTC/USD', 'buy', 'limit', 'open'])])
     )
@@ -1134,8 +1135,9 @@ describe('Orders', () => {
         'Leverage',
         'Reduce Only',
         'Created',
+        'Ignored in paper trading',
       ],
-      [['ETH/USD', '', 'market', 'open', '2', 'Market', '', 'false', '']]
+      [['ETH/USD', '', 'market', 'open', '2', 'Market', '', 'false', '', '']]
     )
   })
   it('exports executions with zero fee and null feeAsset', async () => {
@@ -1255,40 +1257,45 @@ describe('Orders', () => {
       expect(screen.getByTestId('order-reduce-only-ro-1')).toHaveTextContent('REDUCE-ONLY')
     })
   })
-  it('omits leverage and reduce-only badges for spot orders', async () => {
-    const mockOrders: Order[] = [
-      {
-        sequenceId: 0,
-        publicId: 'test-pid',
-        timestamp: new Date('2024-01-01T00:00:00Z'),
-        sessionId: 'test-sid',
-        clientOrderId: 'spot-1',
-        instrument: 'BTC/USD',
-        exchange: 'kraken',
-        side: 'buy',
-        orderType: 'limit',
-        size: 1,
-        filledSize: 0,
-        price: 50000,
-        status: 'open',
-        createdAt: new Date('2024-01-01T00:00:00Z'),
-        updatedAt: null,
-      },
-    ]
-    const { useOrders } = await import('../../hooks/queries/orders')
+  it.each(['live', 'paper'] as const)(
+    'does not invent modifiers for a %s cash order',
+    async mode => {
+      const mockOrders: Order[] = [
+        {
+          sequenceId: 0,
+          publicId: 'test-pid',
+          timestamp: new Date('2024-01-01T00:00:00Z'),
+          sessionId: 'test-sid',
+          clientOrderId: 'spot-1',
+          instrument: 'BTC/USD',
+          mode,
+          exchange: 'kraken',
+          side: 'buy',
+          orderType: 'limit',
+          size: 1,
+          filledSize: 0,
+          price: 50000,
+          status: 'open',
+          createdAt: new Date('2024-01-01T00:00:00Z'),
+          updatedAt: null,
+        },
+      ]
+      const { useOrders } = await import('../../hooks/queries/orders')
 
-    vi.mocked(useOrders).mockReturnValue({
-      data: mockOrders,
-      isLoading: false,
-      refetch: vi.fn(),
-    } as never)
-    renderWithProviders(<Orders />)
-    await waitFor(() => {
-      expect(screen.getByText('BTC/USD')).toBeInTheDocument()
-    })
-    expect(screen.queryByTestId('order-leverage-spot-1')).not.toBeInTheDocument()
-    expect(screen.queryByTestId('order-reduce-only-spot-1')).not.toBeInTheDocument()
-  })
+      vi.mocked(useOrders).mockReturnValue({
+        data: mockOrders,
+        isLoading: false,
+        refetch: vi.fn(),
+      } as never)
+      renderWithProviders(<Orders />)
+      await waitFor(() => {
+        expect(screen.getByText('BTC/USD')).toBeInTheDocument()
+      })
+      expect(screen.queryByTestId('order-leverage-spot-1')).not.toBeInTheDocument()
+      expect(screen.queryByTestId('order-reduce-only-spot-1')).not.toBeInTheDocument()
+      expect(screen.queryByTestId('order-post-only-spot-1')).not.toBeInTheDocument()
+    }
+  )
   it('exports orders CSV with leverage and reduce_only columns', async () => {
     const { exportToCSV } = await import('../../lib/csvExport')
     const user = userEvent.setup()
@@ -1340,10 +1347,97 @@ describe('Orders', () => {
         'Leverage',
         'Reduce Only',
         'Created',
+        'Ignored in paper trading',
       ],
-      [['BTC/USD', 'sell', 'limit', 'open', '1.5', '50000', '4', 'true', fmtDt(created)]]
+      [['BTC/USD', 'sell', 'limit', 'open', '1.5', '50000', '4', 'true', fmtDt(created), '']]
     )
   })
+
+  it.each([
+    {
+      description: 'explicit wire disclosure',
+      paperTerms: {
+        inertFlags: ['leverage', 'post_only', 'reduce_only'],
+        postOnly: true,
+      } satisfies Partial<Order>,
+      ignored: 'leverage, post_only, reduce_only',
+    },
+    {
+      description: 'authoritative explicit flags on a paper order',
+      paperTerms: {
+        mode: 'paper',
+        postOnly: true,
+        inertFlags: ['post_only'],
+      } satisfies Partial<Order>,
+      ignored: 'post_only',
+    },
+    {
+      description: 'legacy paper mode',
+      paperTerms: { mode: 'paper' } satisfies Partial<Order>,
+      ignored: 'leverage, reduce_only',
+    },
+    {
+      description: 'legacy paper exchange',
+      paperTerms: { exchange: 'paper', postOnly: true, inertFlags: [] } satisfies Partial<Order>,
+      ignored: 'leverage, post_only, reduce_only',
+    },
+  ])(
+    'discloses ignored paper terms on the order card and in CSV for $description',
+    async ({ paperTerms, ignored }) => {
+      const { exportToCSV } = await import('../../lib/csvExport')
+      const { useOrders } = await import('../../hooks/queries/orders')
+      const user = userEvent.setup()
+      const created = new Date('2024-01-01T00:00:00Z')
+      const order: Order = {
+        sequenceId: 0,
+        publicId: 'paper-disclosure',
+        timestamp: created,
+        sessionId: 'test-sid',
+        clientOrderId: 'paper-1',
+        instrument: 'ETH/EUR',
+        exchange: 'kraken',
+        side: 'sell',
+        orderType: 'limit',
+        size: 0.01,
+        filledSize: 0,
+        price: 2000,
+        status: 'open',
+        createdAt: created,
+        leverage: 2,
+        reduceOnly: true,
+        ...paperTerms,
+      }
+
+      vi.mocked(useOrders).mockReturnValue({
+        data: [order],
+        isLoading: false,
+        refetch: vi.fn(),
+      } as never)
+      renderWithProviders(<Orders />)
+
+      expect(await screen.findByTestId('order-leverage-paper-1')).toHaveTextContent(
+        ignored.includes('leverage') ? '2x · Ignored in paper trading' : /^2x$/
+      )
+      expect(screen.getByTestId('order-reduce-only-paper-1')).toHaveTextContent(
+        ignored.includes('reduce_only') ? 'REDUCE-ONLY · Ignored in paper trading' : /^REDUCE-ONLY$/
+      )
+
+      if (ignored.includes('post_only')) {
+        expect(screen.getByTestId('order-post-only-paper-1')).toHaveTextContent(
+          'Maker only · Ignored in paper trading'
+        )
+      } else {
+        expect(screen.queryByTestId('order-post-only-paper-1')).not.toBeInTheDocument()
+      }
+
+      await user.click(screen.getByRole('button', { name: /Export CSV/i }))
+      expect(exportToCSV).toHaveBeenCalledWith(
+        'orders.csv',
+        expect.arrayContaining(['Leverage', 'Reduce Only', 'Ignored in paper trading']),
+        [['ETH/EUR', 'sell', 'limit', 'open', '0.01', '2000', '2', 'true', fmtDt(created), ignored]]
+      )
+    }
+  )
 
   it('writes raw dot-decimal order numbers in the CSV', async () => {
     const { exportToCSV } = await import('../../lib/csvExport')

@@ -39,6 +39,7 @@
     "leverage": "Giring",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "KUN POSISJONSREDUKSJON",
+    "ignoredInPaper": "Ignoreres ved simulert handel",
     "cancel": "Kanseller",
     "cancelling": "Kansellerer…",
     "cancelAriaLabel": "Kanseller ordre {{orderId}}"

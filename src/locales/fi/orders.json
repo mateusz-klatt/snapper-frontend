@@ -39,6 +39,7 @@
     "leverage": "Vipuvaikutus",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "VAIN PIENENNYS",
+    "ignoredInPaper": "Ohitetaan simuloidussa kaupankäynnissä",
     "cancel": "Peruuta",
     "cancelling": "Perutaan…",
     "cancelAriaLabel": "Peruuta toimeksianto {{orderId}}"

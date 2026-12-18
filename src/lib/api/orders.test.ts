@@ -101,7 +101,7 @@ describe('orders API methods', () => {
       expect.any(Object)
     )
   })
-  it('getOrders passes exchange filter', async () => {
+  it('getOrders opts into order terms and preserves filters and pagination', async () => {
     mockFetch.mockResolvedValueOnce({
       ok: true,
       status: 200,
@@ -116,9 +116,15 @@ describe('orders API methods', () => {
       }),
     })
     await getOrders('BTC/USD', 50, 10, 'kraken')
-    const url = mockFetch.mock.calls[0]?.[0] as string
+    const url = new URL(mockFetch.mock.calls[0]?.[0] as string, 'https://example.com')
 
-    expect(url).toContain('exchange=kraken')
+    expect(Object.fromEntries(url.searchParams)).toEqual({
+      limit: '50',
+      offset: '10',
+      order_terms: '1',
+      symbol: 'BTC/USD',
+      exchange: 'kraken',
+    })
   })
   it('getExecutions returns executions', async () => {
     mockFetch.mockResolvedValueOnce({

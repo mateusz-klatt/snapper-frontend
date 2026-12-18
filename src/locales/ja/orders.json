@@ -39,6 +39,7 @@
     "leverage": "レバレッジ",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "決済専用",
+    "ignoredInPaper": "模擬取引では無視されます",
     "cancel": "キャンセル",
     "cancelling": "キャンセル中…",
     "cancelAriaLabel": "注文 {{orderId}} をキャンセル"

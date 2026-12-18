@@ -39,6 +39,7 @@
     "leverage": "Alavancagem",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "SOMENTE REDUÇÃO",
+    "ignoredInPaper": "Ignorado na simulação de negociação",
     "cancel": "Cancelar",
     "cancelling": "Cancelando…",
     "cancelAriaLabel": "Cancelar ordem {{orderId}}"

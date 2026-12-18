@@ -146,21 +146,23 @@ describe('reconnect utilities', () => {
         value: { protocol: 'https:', host: 'example.com' },
         writable: true,
       })
-      expect(buildWebSocketUrl()).toBe('wss://example.com/api/ws')
+      expect(buildWebSocketUrl()).toBe('wss://example.com/api/ws?order_terms=1')
     })
     it('builds ws URL for http', () => {
       Object.defineProperty(globalThis, 'location', {
         value: { protocol: 'http:', host: 'localhost:3000' },
         writable: true,
       })
-      expect(buildWebSocketUrl()).toBe('ws://localhost:3000/api/ws')
+      expect(buildWebSocketUrl()).toBe('ws://localhost:3000/api/ws?order_terms=1')
     })
-    it('uses custom endpoint', () => {
+    it('uses the supplied endpoint and query unchanged', () => {
       Object.defineProperty(globalThis, 'location', {
         value: { protocol: 'https:', host: 'example.com' },
         writable: true,
       })
-      expect(buildWebSocketUrl('/custom/ws')).toBe('wss://example.com/custom/ws')
+      expect(buildWebSocketUrl('/custom/ws?profile=test&order_terms=0')).toBe(
+        'wss://example.com/custom/ws?profile=test&order_terms=0'
+      )
     })
   })
 })

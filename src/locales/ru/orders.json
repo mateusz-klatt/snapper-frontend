@@ -39,6 +39,7 @@
     "leverage": "Плечо",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "ТОЛЬКО СОКРАЩЕНИЕ",
+    "ignoredInPaper": "Игнорируется в симуляции торговли",
     "cancel": "Отменить",
     "cancelling": "Отмена…",
     "cancelAriaLabel": "Отменить заявку {{orderId}}"

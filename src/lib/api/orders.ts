@@ -17,7 +17,11 @@ export async function getOrders(
   offset: number = 0,
   exchange?: string
 ): Promise<OrderListResponse> {
-  const params = new URLSearchParams({ limit: String(limit), offset: String(offset) })
+  const params = new URLSearchParams({
+    limit: String(limit),
+    offset: String(offset),
+    order_terms: '1',
+  })
 
   if (symbol) {
     params.set('symbol', symbol)

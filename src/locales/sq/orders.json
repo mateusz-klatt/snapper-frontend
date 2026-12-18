@@ -39,6 +39,7 @@
     "leverage": "Levë",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "VETËM-REDUKTIM",
+    "ignoredInPaper": "Shpërfillet në tregtimin e simuluar",
     "cancel": "Anulo",
     "cancelling": "Duke anuluar…",
     "cancelAriaLabel": "Anulo urdhrin {{orderId}}"

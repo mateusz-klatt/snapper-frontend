@@ -39,6 +39,7 @@
     "leverage": "Μόχλευση",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "ΜΟΝΟ ΜΕΙΩΣΗ",
+    "ignoredInPaper": "Αγνοείται στις εικονικές συναλλαγές",
     "cancel": "Ακύρωση",
     "cancelling": "Ακύρωση…",
     "cancelAriaLabel": "Ακύρωση εντολής {{orderId}}"

@@ -39,6 +39,7 @@
     "leverage": "Leverage",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "REDUCE-ONLY",
+    "ignoredInPaper": "Ignored in paper trading",
     "cancel": "Cancel",
     "cancelling": "Cancelling…",
     "cancelAriaLabel": "Cancel order {{orderId}}"

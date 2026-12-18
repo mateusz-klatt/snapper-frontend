@@ -39,6 +39,7 @@
     "leverage": "Leveraj",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "KURANGKAN SAHAJA",
+    "ignoredInPaper": "Diabaikan dalam simulasi dagangan",
     "cancel": "Batal",
     "cancelling": "Membatalkan…",
     "cancelAriaLabel": "Batalkan pesanan {{orderId}}"

@@ -39,6 +39,7 @@
     "leverage": "Levier",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "DOAR-REDUCERE",
+    "ignoredInPaper": "Ignorat în tranzacționarea simulată",
     "cancel": "Anulați",
     "cancelling": "Se anulează…",
     "cancelAriaLabel": "Anulați ordinul {{orderId}}"

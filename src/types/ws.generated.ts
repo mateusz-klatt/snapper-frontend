@@ -245,6 +245,7 @@ export type PairedGroupSize1 = number | null;
 export type PairedGroupIndex1 = number | null;
 export type PairedGroupPolicy1 = ("simultaneous" | "sequential_handoff") | null;
 export type IdempotencyKey1 = string | null;
+export type InertFlags = string[];
 export type Type26 = "order_event";
 export type Topic27 = string | null;
 export type Exchange6 = "paper" | "kraken" | "kraken_futures" | "walutomat";
@@ -1027,6 +1028,8 @@ export interface OrderData {
   paired_group_index?: PairedGroupIndex1;
   paired_group_policy?: PairedGroupPolicy1;
   idempotency_key?: IdempotencyKey1;
+  post_only?: boolean;
+  inert_flags?: InertFlags;
 }
 export interface OrderEventData {
   type: Type26;
