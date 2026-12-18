@@ -5,6 +5,7 @@ import { NativeSelect } from '../../components/NativeSelect'
 import { EmptyState, LoadingSpinner } from '../../components/ui'
 import { usePortfolioPnlTimeline } from '../../hooks/queries/portfolio'
 import { useWallets } from '../../hooks/queries/wallets'
+import { APIError } from '../../lib/api/error'
 import { useAppStore } from '../../stores/app'
 import { useAuth } from '../../stores/auth'
 import type { PortfolioPnlGranularity } from '../../types/api'
@@ -22,6 +23,8 @@ type TimelineWindow = '24h' | '7d' | '30d' | '90d'
 type TimelineValuationCurrency = 'USD' | 'PLN' | 'EUR'
 
 const MINUTE_MS = 60_000
+const TIMELINE_WORK_LIMIT =
+  /^Requested timeline requires [\d,]+ minute-instrument work units; maximum is [\d,]+\. Shorten the window or narrow the wallet scope\.$/
 
 const currentClosedMinute = (): number => Math.floor(Date.now() / MINUTE_MS) * MINUTE_MS
 
@@ -120,7 +123,8 @@ export const PortfolioTimeline: React.FC = () => {
   const from = new Date(anchorMs - WINDOW_DURATIONS_MS[window]).toISOString()
   const to = asOf === null ? undefined : new Date(anchorMs).toISOString()
   const {
-    data,
+    data: timelineData,
+    error: timelineError,
     isLoading: isTimelineLoading,
     isError: isTimelineError,
     isFetching,
@@ -145,6 +149,12 @@ export const PortfolioTimeline: React.FC = () => {
     }
   }, [submittedWindow, clockScope, asOf, isFetching, desiredLiveEnd])
 
+  const exceedsWorkLimit =
+    isTimelineError &&
+    timelineError instanceof APIError &&
+    timelineError.status === 400 &&
+    TIMELINE_WORK_LIMIT.test(timelineError.message)
+  const data = isTimelineError ? undefined : timelineData
   const points = data?.points ?? []
   const markers = data?.markers ?? []
   const executionHistory = data?.execution_history
@@ -317,7 +327,7 @@ export const PortfolioTimeline: React.FC = () => {
       <EmptyState
         icon={<TriangleAlert className='h-6 w-6' />}
         title={t('timeline.error.title')}
-        message={t('timeline.error.message')}
+        message={t(exceedsWorkLimit ? 'timeline.error.shortenRange' : 'timeline.error.message')}
       />
     )
   } else if (points.length === 0 && markers.length === 0) {

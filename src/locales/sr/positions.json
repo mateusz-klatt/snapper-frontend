@@ -34,7 +34,8 @@
     "loading": "Učitavanje vremenske linije P&L-a…",
     "error": {
       "title": "Učitavanje vremenske linije P&L-a nije uspelo",
-      "message": "Pokušajte ponovo za koji trenutak."
+      "message": "Pokušajte ponovo za koji trenutak.",
+      "shortenRange": "Izaberite kraći period."
     },
     "empty": {
       "title": "Nema istorije P&L-a",

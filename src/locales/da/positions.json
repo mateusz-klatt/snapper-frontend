@@ -34,7 +34,8 @@
     "loading": "Indlæser P&L-tidslinje…",
     "error": {
       "title": "P&L-tidslinjen kunne ikke indlæses",
-      "message": "Prøv igen om et øjeblik."
+      "message": "Prøv igen om et øjeblik.",
+      "shortenRange": "Vælg et kortere tidsvindue."
     },
     "empty": {
       "title": "Ingen P&L-historik",

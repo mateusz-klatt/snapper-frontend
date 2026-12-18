@@ -68,6 +68,7 @@
     "us-tech": "US-Technologie"
   },
   "cacheBanner": {
+    "derivedSnapshot": "Kerzen in der {{timeframe}}-Momentaufnahme {{sourceLabel}}",
     "message": "Cache wird aufgewärmt: {{sampleCount}} / {{expected}} Kerzen verfügbar {{sourceLabel}}",
     "sources": {
       "cache": "",

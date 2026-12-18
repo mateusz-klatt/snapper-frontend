@@ -48,13 +48,16 @@
     "autostartEnabled": "Autostart: imewashwa",
     "autostartDisabled": "Autostart: imezimwa",
     "statusAriaLabel": "Hali: {{status}}",
-    "dataLagAriaLabel": "Kuchelewa kwa data: sekunde {{seconds}}",
-    "lagBadge": "ucheleweshaji: sek {{seconds}}",
-    "feedLag": "Kuchelewa kwa feed: {{ms}} ms",
+    "dataLagAriaLabel": "Muda tangu fremu ya mwisho kwenye basi la data: sek {{seconds}}",
+    "lagBadge": "Bila fremu kwenye basi: sek {{seconds}}",
+    "feedLag": "Ucheleweshaji kwa mchapishaji mzima: {{ms}} ms",
+    "feedUnseen": "Hakuna ishara ya uhai iliyopokewa",
+    "closedCandleAge": "Mshumaa wa mwisho uliofungwa: sek {{seconds}} zilizopita",
+    "closedCandleUnseen": "Hakuna mshumaa uliofungwa ulioonekana",
     "heartbeatAge": "Umri wa HB: sek {{seconds}}",
     "metrics": {
       "status": "Hali",
-      "dataLag": "Kuchelewa kwa Data",
+      "dataLag": "Muda bila fremu kwenye basi la data",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "Mapigo ya uhai",
       "heartbeatValue": "#{{seq}}",
@@ -65,6 +68,7 @@
     "inputs": "Maingizo ({{count}})",
     "outputs": "Matokeo ({{count}})",
     "feedPublishers": "Wachapishaji wa Feed ({{count}})",
+    "unexpectedFeedPublishers": "Wachapishaji wa Feed wasiotarajiwa ({{count}})",
     "lastUpdate": "Sasisho la mwisho: {{time}}",
     "waiting": "Inasubiri heartbeat...",
     "startAriaLabel": "Anzisha mkakati {{name}}",
@@ -80,10 +84,10 @@
       "stopped": "imesimamishwa"
     },
     "health": {
-      "healthy": "Afya nzuri — inapokea data mpya",
-      "warning": "Onyo — data imepitwa na wakati",
-      "error": "Hitilafu — hakuna data ya karibuni",
-      "unknown": "Haijulikani — hakuna data ya heartbeat"
+      "healthy": "Hali ya mkakati: inafanya kazi vizuri",
+      "warning": "Hali ya mkakati: onyo",
+      "error": "Hali ya mkakati: hitilafu",
+      "unknown": "Hali ya mkakati haijulikani"
     },
     "healthShort": {
       "healthy": "AFYA NZURI",

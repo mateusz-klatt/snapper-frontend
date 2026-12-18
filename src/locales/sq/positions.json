@@ -34,7 +34,8 @@
     "loading": "Duke ngarkuar kronologjinë e P&L…",
     "error": {
       "title": "Kronologjia e P&L nuk mund të ngarkohej",
-      "message": "Provoni përsëri pas pak."
+      "message": "Provoni përsëri pas pak.",
+      "shortenRange": "Zgjidh një interval kohor më të shkurtër."
     },
     "empty": {
       "title": "Nuk ka historik P&L",

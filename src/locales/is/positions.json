@@ -34,7 +34,8 @@
     "loading": "Hleð P&L-tímalínu…",
     "error": {
       "title": "Mistókst að hlaða P&L-tímalínu",
-      "message": "Reyndu aftur eftir augnablik."
+      "message": "Reyndu aftur eftir augnablik.",
+      "shortenRange": "Veldu styttra tímabil."
     },
     "empty": {
       "title": "Engin P&L-saga",

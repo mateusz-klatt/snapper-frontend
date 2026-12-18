@@ -68,6 +68,7 @@
     "us-tech": "ABD teknoloji"
   },
   "cacheBanner": {
+    "derivedSnapshot": "{{timeframe}} aralığının anlık görüntüsündeki mumlar {{sourceLabel}}",
     "message": "Önbellek ısınıyor: {{sampleCount}} / {{expected}} mum mevcut {{sourceLabel}}",
     "sources": {
       "cache": "",

@@ -68,6 +68,7 @@
     "us-tech": "अमेरिकी टेक"
   },
   "cacheBanner": {
+    "derivedSnapshot": "{{timeframe}} स्नैपशॉट में कैंडल {{sourceLabel}}",
     "message": "कैश गर्म हो रहा है: {{sampleCount}} / {{expected}} कैंडल उपलब्ध {{sourceLabel}}",
     "sources": {
       "cache": "",

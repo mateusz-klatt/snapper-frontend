@@ -48,13 +48,16 @@
     "autostartEnabled": "ऑटोस्टार्ट: सक्षम",
     "autostartDisabled": "ऑटोस्टार्ट: अक्षम",
     "statusAriaLabel": "स्थिति: {{status}}",
-    "dataLagAriaLabel": "डेटा लैग: {{seconds}} सेकंड",
-    "lagBadge": "लैग: {{seconds}} सेकंड",
-    "feedLag": "Feed लैग: {{ms}} ms",
+    "dataLagAriaLabel": "संदेश बस के पिछले फ़्रेम से बीता समय: {{seconds}} सेकंड",
+    "lagBadge": "बस निष्क्रिय: {{seconds}} सेकंड",
+    "feedLag": "डेटा प्रकाशक की कुल देरी: {{ms}} मिलीसेकंड",
+    "feedUnseen": "कोई हार्टबीट नहीं मिला",
+    "closedCandleAge": "पिछली बंद कैंडल: {{seconds}} सेकंड पहले",
+    "closedCandleUnseen": "कोई बंद कैंडल नहीं देखी गई",
     "heartbeatAge": "Heartbeat आयु: {{seconds}} सेकंड",
     "metrics": {
       "status": "स्थिति",
-      "dataLag": "डेटा लैग",
+      "dataLag": "संदेश बस पर फ़्रेम न आने की अवधि",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "हार्टबीट",
       "heartbeatValue": "#{{seq}}",
@@ -65,6 +68,7 @@
     "inputs": "इनपुट ({{count}})",
     "outputs": "आउटपुट ({{count}})",
     "feedPublishers": "Feed पब्लिशर ({{count}})",
+    "unexpectedFeedPublishers": "अप्रत्याशित Feed पब्लिशर ({{count}})",
     "lastUpdate": "अंतिम अपडेट: {{time}}",
     "waiting": "Heartbeat की प्रतीक्षा...",
     "startAriaLabel": "{{name}} रणनीति शुरू करें",
@@ -80,10 +84,10 @@
       "stopped": "रुका हुआ"
     },
     "health": {
-      "healthy": "स्वस्थ — ताज़ा डेटा प्राप्त हो रहा है",
-      "warning": "चेतावनी — डेटा पुराना है",
-      "error": "त्रुटि — हाल का डेटा नहीं है",
-      "unknown": "अज्ञात — Heartbeat डेटा नहीं है"
+      "healthy": "रणनीति की स्थिति: सामान्य",
+      "warning": "रणनीति की स्थिति: चेतावनी",
+      "error": "रणनीति की स्थिति: त्रुटि",
+      "unknown": "रणनीति की स्थिति अज्ञात है"
     },
     "healthShort": {
       "healthy": "स्वस्थ",

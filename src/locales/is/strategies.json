@@ -48,13 +48,16 @@
     "autostartEnabled": "Autostart: virkt",
     "autostartDisabled": "Autostart: óvirkt",
     "statusAriaLabel": "Staða: {{status}}",
-    "dataLagAriaLabel": "Gagnatöf: {{seconds}} sekúndur",
-    "lagBadge": "töf: {{seconds}} s",
-    "feedLag": "Feed töf: {{ms}} ms",
+    "dataLagAriaLabel": "Tími frá síðasta ramma á gagnabraut: {{seconds}} s",
+    "lagBadge": "Gagnabraut óvirk: {{seconds}} s",
+    "feedLag": "Töf hjá útgefanda í heild: {{ms}} ms",
+    "feedUnseen": "Ekkert lífsmerki hefur borist",
+    "closedCandleAge": "Síðasta lokaða kerti: fyrir {{seconds}} s",
+    "closedCandleUnseen": "Ekkert lokað kerti hefur sést",
     "heartbeatAge": "Heartbeat aldur: {{seconds}} s",
     "metrics": {
       "status": "Staða",
-      "dataLag": "Gagnatöf",
+      "dataLag": "Tími án ramma á gagnabraut",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "Hjartsláttur",
       "heartbeatValue": "#{{seq}}",
@@ -65,6 +68,7 @@
     "inputs": "Inntök ({{count}})",
     "outputs": "Úttök ({{count}})",
     "feedPublishers": "Feed útgefendur ({{count}})",
+    "unexpectedFeedPublishers": "Óvæntir Feed útgefendur ({{count}})",
     "lastUpdate": "Síðasta uppfærsla: {{time}}",
     "waiting": "Bíð eftir Heartbeat...",
     "startAriaLabel": "Ræsa stefnu {{name}}",
@@ -80,10 +84,10 @@
       "stopped": "stöðvuð"
     },
     "health": {
-      "healthy": "Heilbrigt — fær fersk gögn",
-      "warning": "Viðvörun — gögn eru úrelt",
-      "error": "Villa — engin nýleg gögn",
-      "unknown": "Óþekkt — engin Heartbeat gögn"
+      "healthy": "Staða stefnu: í lagi",
+      "warning": "Staða stefnu: viðvörun",
+      "error": "Staða stefnu: villa",
+      "unknown": "Óþekkt staða stefnu"
     },
     "healthShort": {
       "healthy": "HEILBRIGT",

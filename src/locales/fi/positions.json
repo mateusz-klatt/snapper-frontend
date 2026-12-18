@@ -34,7 +34,8 @@
     "loading": "Ladataan P&L-aikajanaa…",
     "error": {
       "title": "P&L-aikajanan lataaminen epäonnistui",
-      "message": "Yritä hetken kuluttua uudelleen."
+      "message": "Yritä hetken kuluttua uudelleen.",
+      "shortenRange": "Valitse lyhyempi aikaväli."
     },
     "empty": {
       "title": "P&L-historiaa ei ole",

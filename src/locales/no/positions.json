@@ -34,7 +34,8 @@
     "loading": "Laster P&L-tidslinje…",
     "error": {
       "title": "Kunne ikke laste P&L-tidslinjen",
-      "message": "Prøv igjen om et øyeblikk."
+      "message": "Prøv igjen om et øyeblikk.",
+      "shortenRange": "Velg et kortere tidsrom."
     },
     "empty": {
       "title": "Ingen P&L-historikk",

@@ -48,13 +48,16 @@
     "autostartEnabled": "Autostart: aktivert",
     "autostartDisabled": "Autostart: deaktivert",
     "statusAriaLabel": "Status: {{status}}",
-    "dataLagAriaLabel": "Dataforsinkelse: {{seconds}} sekunder",
-    "lagBadge": "forsinkelse: {{seconds}} s",
-    "feedLag": "Feed-forsinkelse: {{ms}} ms",
+    "dataLagAriaLabel": "Tid siden siste bussmelding: {{seconds}} s",
+    "lagBadge": "Buss uten aktivitet: {{seconds}} s",
+    "feedLag": "Største forsinkelse hos utgiveren: {{ms}} ms",
+    "feedUnseen": "Ingen livstegn mottatt",
+    "closedCandleAge": "Siste lukkede kurslys: for {{seconds}} s siden",
+    "closedCandleUnseen": "Ingen lukkede kurslys registrert",
     "heartbeatAge": "HB-alder: {{seconds}} s",
     "metrics": {
       "status": "Status",
-      "dataLag": "Dataforsinkelse",
+      "dataLag": "Tid uten bussmeldinger",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "Livstegn",
       "heartbeatValue": "#{{seq}}",
@@ -65,6 +68,7 @@
     "inputs": "Inndata ({{count}})",
     "outputs": "Utdata ({{count}})",
     "feedPublishers": "Feed-publiserere ({{count}})",
+    "unexpectedFeedPublishers": "Uventede Feed-publiserere ({{count}})",
     "lastUpdate": "Siste oppdatering: {{time}}",
     "waiting": "Venter på heartbeat...",
     "startAriaLabel": "Start strategien {{name}}",
@@ -80,10 +84,10 @@
       "stopped": "stoppet"
     },
     "health": {
-      "healthy": "Frisk — mottar ferske data",
-      "warning": "Advarsel — data er utdaterte",
-      "error": "Feil — ingen nylige data",
-      "unknown": "Ukjent — ingen heartbeat-data"
+      "healthy": "Strategistatus: normal",
+      "warning": "Strategistatus: advarsel",
+      "error": "Strategistatus: feil",
+      "unknown": "Ukjent strategistatus"
     },
     "healthShort": {
       "healthy": "FRISK",

@@ -48,13 +48,16 @@
     "autostartEnabled": "Autostart: সক্রিয়",
     "autostartDisabled": "Autostart: নিষ্ক্রিয়",
     "statusAriaLabel": "স্ট্যাটাস: {{status}}",
-    "dataLagAriaLabel": "ডেটা ল্যাগ: {{seconds}} সেকেন্ড",
-    "lagBadge": "ল্যাগ: {{seconds}} সেকেন্ড",
-    "feedLag": "ফিড ল্যাগ: {{ms}} ms",
+    "dataLagAriaLabel": "মেসেজ বাসের শেষ ফ্রেমের পর কেটেছে: {{seconds}} সেকেন্ড",
+    "lagBadge": "বাস নিষ্ক্রিয়: {{seconds}} সেকেন্ড",
+    "feedLag": "ডেটা প্রকাশকের সামগ্রিক বিলম্ব: {{ms}} মিলিসেকেন্ড",
+    "feedUnseen": "কোনো হার্টবিট পাওয়া যায়নি",
+    "closedCandleAge": "শেষ বন্ধ ক্যান্ডেল: {{seconds}} সেকেন্ড আগে",
+    "closedCandleUnseen": "কোনো বন্ধ ক্যান্ডেল দেখা যায়নি",
     "heartbeatAge": "HB-এর বয়স: {{seconds}} সেকেন্ড",
     "metrics": {
       "status": "স্ট্যাটাস",
-      "dataLag": "ডেটা ল্যাগ",
+      "dataLag": "মেসেজ বাসে ফ্রেম না আসার সময়",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "হার্টবিট",
       "heartbeatValue": "#{{seq}}",
@@ -65,6 +68,7 @@
     "inputs": "ইনপুট ({{count}})",
     "outputs": "আউটপুট ({{count}})",
     "feedPublishers": "ফিড প্রকাশক ({{count}})",
+    "unexpectedFeedPublishers": "অপ্রত্যাশিত ফিড প্রকাশক ({{count}})",
     "lastUpdate": "শেষ আপডেট: {{time}}",
     "waiting": "Heartbeat-এর জন্য অপেক্ষা হচ্ছে...",
     "startAriaLabel": "{{name}} কৌশল শুরু করুন",
@@ -80,10 +84,10 @@
       "stopped": "বন্ধ"
     },
     "health": {
-      "healthy": "স্বাস্থ্যকর — নতুন ডেটা পাওয়া যাচ্ছে",
-      "warning": "সতর্কতা — ডেটা stale",
-      "error": "ত্রুটি — সাম্প্রতিক ডেটা নেই",
-      "unknown": "অজানা — Heartbeat ডেটা নেই"
+      "healthy": "কৌশলের অবস্থা: স্বাভাবিক",
+      "warning": "কৌশলের অবস্থা: সতর্কতা",
+      "error": "কৌশলের অবস্থা: ত্রুটি",
+      "unknown": "কৌশলের অবস্থা অজানা"
     },
     "healthShort": {
       "healthy": "স্বাস্থ্যকর",

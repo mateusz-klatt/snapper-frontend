@@ -94,6 +94,7 @@ export function MarketData() {
 
   const { isConnected } = useWebSocketStore()
   const isTimeTraveling = useAppStore(s => s.isTimeTraveling)
+  const asOf = useAppStore(s => s.asOf)
   const locale = useAppStore(s => s.locale)
   const dispatcher = useWSDispatcher({ enabled: !isTimeTraveling })
   const subscribed = useMarketSubscription({
@@ -340,7 +341,11 @@ export function MarketData() {
         </div>
       </div>
       {selectedInstrument !== null && isTimeframeValue(selectedTimeframe) && (
-        <MarketTimeScrubber value={replayAt} onChange={setReplayAt} />
+        <MarketTimeScrubber
+          key={JSON.stringify([selectedExchange, selectedInstrument, asOf])}
+          value={replayAt}
+          onChange={setReplayAt}
+        />
       )}
       <RelatedInstrumentsRow
         selectedExchange={selectedExchange}
@@ -433,6 +438,7 @@ export function MarketData() {
             sampleCount={sampleCount}
             expected={100}
             source={cacheSource}
+            timeframe={selectedTimeframe}
           />
         )}
         {selectedInstrument !== null && isTimeframeValue(selectedTimeframe) ? (

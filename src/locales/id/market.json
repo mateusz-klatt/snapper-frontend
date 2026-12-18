@@ -68,6 +68,7 @@
     "us-tech": "Teknologi AS"
   },
   "cacheBanner": {
+    "derivedSnapshot": "Candle dalam snapshot {{timeframe}} {{sourceLabel}}",
     "message": "Pemanasan cache: {{sampleCount}} / {{expected}} candle tersedia {{sourceLabel}}",
     "sources": {
       "cache": "",

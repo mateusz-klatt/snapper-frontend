@@ -68,6 +68,7 @@
     "us-tech": "Tehnologie SUA"
   },
   "cacheBanner": {
+    "derivedSnapshot": "Lumânări în instantaneul pentru intervalul {{timeframe}} {{sourceLabel}}",
     "message": "Cache în încălzire: {{sampleCount}} / {{expected}} lumânări disponibile {{sourceLabel}}",
     "sources": {
       "cache": "",

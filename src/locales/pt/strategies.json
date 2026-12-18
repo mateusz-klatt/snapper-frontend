@@ -48,13 +48,16 @@
     "autostartEnabled": "Autostart: habilitado",
     "autostartDisabled": "Autostart: desabilitado",
     "statusAriaLabel": "Status: {{status}}",
-    "dataLagAriaLabel": "Atraso dos dados: {{seconds}} segundos",
-    "lagBadge": "atraso: {{seconds}} s",
-    "feedLag": "Atraso do feed: {{ms}} ms",
+    "dataLagAriaLabel": "Tempo desde a última mensagem no barramento: {{seconds}} s",
+    "lagBadge": "Barramento inativo: {{seconds}} s",
+    "feedLag": "Atraso máximo do publicador: {{ms}} ms",
+    "feedUnseen": "Nenhum sinal de atividade recebido",
+    "closedCandleAge": "Última vela fechada: há {{seconds}} s",
+    "closedCandleUnseen": "Nenhuma vela fechada observada",
     "heartbeatAge": "idade do HB: {{seconds}} s",
     "metrics": {
       "status": "Status",
-      "dataLag": "Atraso dos dados",
+      "dataLag": "Tempo sem mensagens no barramento",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "Sinal de vida",
       "heartbeatValue": "#{{seq}}",
@@ -65,6 +68,7 @@
     "inputs": "Entradas ({{count}})",
     "outputs": "Saídas ({{count}})",
     "feedPublishers": "Publicadores de Feed ({{count}})",
+    "unexpectedFeedPublishers": "Publicadores de Feed inesperados ({{count}})",
     "lastUpdate": "Última atualização: {{time}}",
     "waiting": "Aguardando Heartbeat...",
     "startAriaLabel": "Iniciar estratégia {{name}}",
@@ -80,10 +84,10 @@
       "stopped": "parado"
     },
     "health": {
-      "healthy": "Saudável — recebendo dados recentes",
-      "warning": "Alerta — dados desatualizados",
-      "error": "Erro — sem dados recentes",
-      "unknown": "Desconhecido — sem dados de Heartbeat"
+      "healthy": "Estado da estratégia: normal",
+      "warning": "Estado da estratégia: aviso",
+      "error": "Estado da estratégia: erro",
+      "unknown": "Estado da estratégia desconhecido"
     },
     "healthShort": {
       "healthy": "SAUDÁVEL",

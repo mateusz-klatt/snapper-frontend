@@ -68,6 +68,7 @@
     "us-tech": "Teknolohiya ng US"
   },
   "cacheBanner": {
+    "derivedSnapshot": "Mga candle sa {{timeframe}} na snapshot {{sourceLabel}}",
     "message": "Nagwa-warm up ang cache: {{sampleCount}} / {{expected}} candles available {{sourceLabel}}",
     "sources": {
       "cache": "",
