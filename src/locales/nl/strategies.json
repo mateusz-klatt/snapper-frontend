@@ -48,13 +48,16 @@
     "autostartEnabled": "Autostart: ingeschakeld",
     "autostartDisabled": "Autostart: uitgeschakeld",
     "statusAriaLabel": "Status: {{status}}",
-    "dataLagAriaLabel": "Datavertraging: {{seconds}} seconden",
-    "lagBadge": "vertraging: {{seconds}} s",
-    "feedLag": "Feedvertraging: {{ms}} ms",
+    "dataLagAriaLabel": "Tijd sinds het laatste busbericht: {{seconds}} s",
+    "lagBadge": "Bus inactief: {{seconds}} s",
+    "feedLag": "Maximale vertraging bij de uitgever: {{ms}} ms",
+    "feedUnseen": "Geen heartbeat ontvangen",
+    "closedCandleAge": "Laatste gesloten candle: {{seconds}} s geleden",
+    "closedCandleUnseen": "Geen gesloten candle waargenomen",
     "heartbeatAge": "HB-leeftijd: {{seconds}} s",
     "metrics": {
       "status": "Status",
-      "dataLag": "Datavertraging",
+      "dataLag": "Tijd zonder busberichten",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "Levensteken",
       "heartbeatValue": "#{{seq}}",
@@ -65,6 +68,7 @@
     "inputs": "Invoer ({{count}})",
     "outputs": "Uitvoer ({{count}})",
     "feedPublishers": "Feedpublishers ({{count}})",
+    "unexpectedFeedPublishers": "Onverwachte feedpublishers ({{count}})",
     "lastUpdate": "Laatste update: {{time}}",
     "waiting": "Wachten op heartbeat...",
     "startAriaLabel": "Strategie {{name}} starten",
@@ -80,10 +84,10 @@
       "stopped": "gestopt"
     },
     "health": {
-      "healthy": "Gezond — ontvangt verse data",
-      "warning": "Waarschuwing — data is verouderd",
-      "error": "Fout — geen recente data",
-      "unknown": "Onbekend — geen heartbeat-data"
+      "healthy": "Strategiestatus: normaal",
+      "warning": "Strategiestatus: waarschuwing",
+      "error": "Strategiestatus: fout",
+      "unknown": "Onbekende strategiestatus"
     },
     "healthShort": {
       "healthy": "GEZOND",

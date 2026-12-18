@@ -34,7 +34,8 @@
     "loading": "Įkeliama P&L laiko skalė…",
     "error": {
       "title": "Nepavyko įkelti P&L laiko skalės",
-      "message": "Po akimirkos bandykite dar kartą."
+      "message": "Po akimirkos bandykite dar kartą.",
+      "shortenRange": "Pasirinkite trumpesnį laikotarpį."
     },
     "empty": {
       "title": "P&L istorijos nėra",

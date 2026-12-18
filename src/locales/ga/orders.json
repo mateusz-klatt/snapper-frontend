@@ -39,6 +39,7 @@
     "leverage": "Giaráil",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "LAGHDÚ-AMHÁIN",
+    "ignoredInPaper": "Déantar neamhaird de i dtrádáil ionsamhlaithe",
     "cancel": "Cealaigh",
     "cancelling": "Á chealú…",
     "cancelAriaLabel": "Cealaigh ordú {{orderId}}"

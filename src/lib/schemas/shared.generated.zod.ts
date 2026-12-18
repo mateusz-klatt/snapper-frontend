@@ -272,6 +272,8 @@ export const OrderDataSchema = z
     paired_group_index: z.number().int().nullable().optional(),
     paired_group_policy: z.enum(['simultaneous', 'sequential_handoff']).nullable().optional(),
     idempotency_key: z.string().nullable().optional(),
+    post_only: z.boolean().optional(),
+    inert_flags: z.array(z.string()).optional(),
   })
   .strict()
 

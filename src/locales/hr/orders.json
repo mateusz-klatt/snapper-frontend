@@ -39,6 +39,7 @@
     "leverage": "Poluga",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "SAMO-SMANJENJE",
+    "ignoredInPaper": "Zanemareno u simuliranom trgovanju",
     "cancel": "Otkaži",
     "cancelling": "Otkazivanje…",
     "cancelAriaLabel": "Otkaži nalog {{orderId}}"

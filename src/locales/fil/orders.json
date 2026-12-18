@@ -39,6 +39,7 @@
     "leverage": "Leverage",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "PAGBAWAS LAMANG",
+    "ignoredInPaper": "Binabalewala sa simuladong pangangalakal",
     "cancel": "Kanselahin",
     "cancelling": "Kinakansela…",
     "cancelAriaLabel": "Kanselahin ang order {{orderId}}"

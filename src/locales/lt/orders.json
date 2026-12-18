@@ -39,6 +39,7 @@
     "leverage": "Svertas",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "TIK MAŽINIMAS",
+    "ignoredInPaper": "Imituojant prekybą nepaisoma",
     "cancel": "Atšaukti",
     "cancelling": "Atšaukiama…",
     "cancelAriaLabel": "Atšaukti pavedimą {{orderId}}"

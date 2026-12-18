@@ -34,7 +34,8 @@
     "loading": "Chargement de la chronologie du P&L…",
     "error": {
       "title": "Impossible de charger la chronologie du P&L",
-      "message": "Réessayez dans un instant."
+      "message": "Réessayez dans un instant.",
+      "shortenRange": "Choisissez une période plus courte."
     },
     "empty": {
       "title": "Aucun historique du P&L",

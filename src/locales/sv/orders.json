@@ -39,6 +39,7 @@
     "leverage": "Hävstång",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "ENDAST MINSKNING",
+    "ignoredInPaper": "Ignoreras vid simulerad handel",
     "cancel": "Makulera",
     "cancelling": "Makulerar…",
     "cancelAriaLabel": "Makulera order {{orderId}}"

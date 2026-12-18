@@ -39,6 +39,7 @@
     "leverage": "লিভারেজ",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "রিডিউস-অনলি",
+    "ignoredInPaper": "অনুশীলনের ট্রেডিংয়ে উপেক্ষিত",
     "cancel": "বাতিল",
     "cancelling": "বাতিল হচ্ছে…",
     "cancelAriaLabel": "{{orderId}} অর্ডার বাতিল করুন"

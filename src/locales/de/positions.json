@@ -34,7 +34,8 @@
     "loading": "P&L-Zeitverlauf wird geladen…",
     "error": {
       "title": "P&L-Zeitverlauf konnte nicht geladen werden",
-      "message": "Versuchen Sie es gleich noch einmal."
+      "message": "Versuchen Sie es gleich noch einmal.",
+      "shortenRange": "Wählen Sie einen kürzeren Zeitraum."
     },
     "empty": {
       "title": "Kein P&L-Verlauf",

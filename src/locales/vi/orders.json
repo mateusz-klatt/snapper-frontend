@@ -39,6 +39,7 @@
     "leverage": "Đòn bẩy",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "CHỈ GIẢM VỊ THẾ",
+    "ignoredInPaper": "Bị bỏ qua khi giao dịch mô phỏng",
     "cancel": "Hủy",
     "cancelling": "Đang hủy…",
     "cancelAriaLabel": "Hủy lệnh {{orderId}}"

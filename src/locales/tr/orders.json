@@ -39,6 +39,7 @@
     "leverage": "Kaldıraç",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "SADECE-AZALT",
+    "ignoredInPaper": "Sanal işlemlerde yok sayılır",
     "cancel": "İptal",
     "cancelling": "İptal ediliyor…",
     "cancelAriaLabel": "{{orderId}} emrini iptal et"

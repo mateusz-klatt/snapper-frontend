@@ -48,13 +48,16 @@
     "autostartEnabled": "Autostart: didayakan",
     "autostartDisabled": "Autostart: dinyahdayakan",
     "statusAriaLabel": "Status: {{status}}",
-    "dataLagAriaLabel": "Lengahan data: {{seconds}} saat",
-    "lagBadge": "lengahan: {{seconds}} s",
-    "feedLag": "Lengahan feed: {{ms}} ms",
+    "dataLagAriaLabel": "Masa sejak bingkai terakhir pada bas mesej: {{seconds}} saat",
+    "lagBadge": "Bas tanpa bingkai: {{seconds}} saat",
+    "feedLag": "Kelewatan keseluruhan penerbit data: {{ms}} ms",
+    "feedUnseen": "Belum ada isyarat denyut yang diterima",
+    "closedCandleAge": "Candlestick tertutup terakhir: {{seconds}} saat lalu",
+    "closedCandleUnseen": "Belum ada candlestick tertutup yang dikesan",
     "heartbeatAge": "Usia HB: {{seconds}} s",
     "metrics": {
       "status": "Status",
-      "dataLag": "Lengahan Data",
+      "dataLag": "Tempoh bas mesej tanpa bingkai",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "Denyutan",
       "heartbeatValue": "#{{seq}}",
@@ -65,6 +68,7 @@
     "inputs": "Input ({{count}})",
     "outputs": "Output ({{count}})",
     "feedPublishers": "Penerbit Feed ({{count}})",
+    "unexpectedFeedPublishers": "Penerbit Feed tidak dijangka ({{count}})",
     "lastUpdate": "Kemas kini terakhir: {{time}}",
     "waiting": "Menunggu Heartbeat...",
     "startAriaLabel": "Mulakan strategi {{name}}",
@@ -80,10 +84,10 @@
       "stopped": "dihentikan"
     },
     "health": {
-      "healthy": "Sihat — menerima data segar",
-      "warning": "Amaran — data lapuk",
-      "error": "Ralat — tiada data terkini",
-      "unknown": "Tidak diketahui — tiada data Heartbeat"
+      "healthy": "Status strategi: normal",
+      "warning": "Status strategi: amaran",
+      "error": "Status strategi: ralat",
+      "unknown": "Status strategi tidak diketahui"
     },
     "healthShort": {
       "healthy": "SIHAT",

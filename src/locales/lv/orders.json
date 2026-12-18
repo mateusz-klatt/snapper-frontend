@@ -39,6 +39,7 @@
     "leverage": "Sviras efekts",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "TIKAI SAMAZINĀT",
+    "ignoredInPaper": "Simulētajā tirdzniecībā ignorēts",
     "cancel": "Atcelt",
     "cancelling": "Notiek atcelšana…",
     "cancelAriaLabel": "Atcelt rīkojumu {{orderId}}"

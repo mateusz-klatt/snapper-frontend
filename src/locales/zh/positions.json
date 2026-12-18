@@ -34,7 +34,8 @@
     "loading": "正在加载 P&L 时间线…",
     "error": {
       "title": "无法加载 P&L 时间线",
-      "message": "请稍后重试。"
+      "message": "请稍后重试。",
+      "shortenRange": "请选择更短的时间范围。"
     },
     "empty": {
       "title": "暂无 P&L 历史数据",

@@ -39,6 +39,7 @@
     "leverage": "Kiinua mtaji",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "PUNGUZA-TU",
+    "ignoredInPaper": "Hupuuzwa katika biashara ya majaribio",
     "cancel": "Ghairi",
     "cancelling": "Inaghairi…",
     "cancelAriaLabel": "Ghairi oda {{orderId}}"

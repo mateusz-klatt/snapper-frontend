@@ -34,7 +34,8 @@
     "loading": "Se încarcă cronologia P&L…",
     "error": {
       "title": "Cronologia P&L nu a putut fi încărcată",
-      "message": "Încercați din nou peste câteva momente."
+      "message": "Încercați din nou peste câteva momente.",
+      "shortenRange": "Selectați un interval mai scurt."
     },
     "empty": {
       "title": "Nu există istoric P&L",

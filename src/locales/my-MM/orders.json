@@ -39,6 +39,7 @@
     "leverage": "လီဗာရေ့ချ်",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "ပိုဇစ်ရှင် လျှော့ချရန်သာ",
+    "ignoredInPaper": "အရောင်းအဝယ် လေ့ကျင့်ရာတွင် လျစ်လျူရှုထားသည်",
     "cancel": "ပယ်ဖျက်",
     "cancelling": "ပယ်ဖျက်နေသည်…",
     "cancelAriaLabel": "အော်ဒါ {{orderId}} ကို ပယ်ဖျက်ပါ"

@@ -34,7 +34,8 @@
     "loading": "Načítání časové osy P&L…",
     "error": {
       "title": "Časovou osu P&L se nepodařilo načíst",
-      "message": "Zkuste to za chvíli znovu."
+      "message": "Zkuste to za chvíli znovu.",
+      "shortenRange": "Vyberte kratší období."
     },
     "empty": {
       "title": "Žádná historie P&L",

@@ -34,7 +34,8 @@
     "loading": "P&L zaman çizelgesi yükleniyor…",
     "error": {
       "title": "P&L zaman çizelgesi yüklenemedi",
-      "message": "Kısa bir süre sonra tekrar deneyin."
+      "message": "Kısa bir süre sonra tekrar deneyin.",
+      "shortenRange": "Daha kısa bir tarih aralığı seçin."
     },
     "empty": {
       "title": "P&L geçmişi yok",

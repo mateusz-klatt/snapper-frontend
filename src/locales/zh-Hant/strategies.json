@@ -48,13 +48,16 @@
     "autostartEnabled": "自動啟動: 已啟用",
     "autostartDisabled": "自動啟動: 已停用",
     "statusAriaLabel": "狀態: {{status}}",
-    "dataLagAriaLabel": "數據延遲: {{seconds}}秒",
-    "lagBadge": "延遲: {{seconds}}秒",
-    "feedLag": "Feed 延遲: {{ms}} ms",
+    "dataLagAriaLabel": "距訊息匯流排上一個訊框的時間：{{seconds}} 秒",
+    "lagBadge": "匯流排閒置：{{seconds}} 秒",
+    "feedLag": "資料發布端整體延遲：{{ms}} 毫秒",
+    "feedUnseen": "尚未收到心跳訊號",
+    "closedCandleAge": "最近一次 K 線收盤：{{seconds}} 秒前",
+    "closedCandleUnseen": "尚未觀測到已收盤的 K 線",
     "heartbeatAge": "HB 時長: {{seconds}}秒",
     "metrics": {
       "status": "狀態",
-      "dataLag": "數據延遲",
+      "dataLag": "訊息匯流排沒有收到訊框的時間",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "心跳",
       "heartbeatValue": "#{{seq}}",
@@ -65,6 +68,7 @@
     "inputs": "輸入 ({{count}})",
     "outputs": "輸出 ({{count}})",
     "feedPublishers": "Feed 發佈者 ({{count}})",
+    "unexpectedFeedPublishers": "意外的 Feed 發佈者 ({{count}})",
     "lastUpdate": "最後更新: {{time}}",
     "waiting": "等待 Heartbeat...",
     "startAriaLabel": "啟動 {{name}} 策略",
@@ -80,10 +84,10 @@
       "stopped": "已停止"
     },
     "health": {
-      "healthy": "健康 — 正在接收新鮮數據",
-      "warning": "警告 — 數據已過期",
-      "error": "錯誤 — 沒有近期數據",
-      "unknown": "未知 — 沒有 Heartbeat 數據"
+      "healthy": "策略狀態：正常",
+      "warning": "策略狀態：警告",
+      "error": "策略狀態：錯誤",
+      "unknown": "策略狀態未知"
     },
     "healthShort": {
       "healthy": "健康",

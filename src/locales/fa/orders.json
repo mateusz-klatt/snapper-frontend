@@ -39,6 +39,7 @@
     "leverage": "اهرم",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "فقط-کاهش",
+    "ignoredInPaper": "در معاملات آزمایشی نادیده گرفته می‌شود",
     "cancel": "لغو",
     "cancelling": "در حال لغو…",
     "cancelAriaLabel": "لغو سفارش {{orderId}}"

@@ -34,7 +34,8 @@
     "loading": "Memuat linimasa P&L…",
     "error": {
       "title": "Linimasa P&L tidak dapat dimuat",
-      "message": "Coba lagi beberapa saat lagi."
+      "message": "Coba lagi beberapa saat lagi.",
+      "shortenRange": "Pilih rentang tanggal yang lebih pendek."
     },
     "empty": {
       "title": "Tidak ada riwayat P&L",

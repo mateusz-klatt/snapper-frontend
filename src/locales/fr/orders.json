@@ -39,6 +39,7 @@
     "leverage": "Levier",
     "leverageValue": "{{leverage}}x",
     "reduceOnly": "RÉDUCTION SEULE",
+    "ignoredInPaper": "Ignoré en simulation",
     "cancel": "Annuler",
     "cancelling": "Annulation…",
     "cancelAriaLabel": "Annuler l'ordre {{orderId}}"

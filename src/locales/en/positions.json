@@ -34,7 +34,8 @@
     "loading": "Loading P&L timeline…",
     "error": {
       "title": "Could not load P&L timeline",
-      "message": "Try again in a moment."
+      "message": "Try again in a moment.",
+      "shortenRange": "Choose a shorter date range."
     },
     "empty": {
       "title": "No P&L history",

@@ -48,13 +48,16 @@
     "autostartEnabled": "Autostart: käytössä",
     "autostartDisabled": "Autostart: pois käytöstä",
     "statusAriaLabel": "Tila: {{status}}",
-    "dataLagAriaLabel": "Dataviive: {{seconds}} sekuntia",
-    "lagBadge": "viive: {{seconds}} s",
-    "feedLag": "Feed-viive: {{ms}} ms",
+    "dataLagAriaLabel": "Aika viimeisestä väyläviestistä: {{seconds}} s",
+    "lagBadge": "Väylä hiljaa: {{seconds}} s",
+    "feedLag": "Julkaisijan suurin viive: {{ms}} ms",
+    "feedUnseen": "Tilasignaalia ei ole saatu",
+    "closedCandleAge": "Viimeisin suljettu kynttilä: {{seconds}} s sitten",
+    "closedCandleUnseen": "Suljettua kynttilää ei ole havaittu",
     "heartbeatAge": "HB-ikä: {{seconds}} s",
     "metrics": {
       "status": "Tila",
-      "dataLag": "Dataviive",
+      "dataLag": "Aika ilman väyläviestejä",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "Elossaolosignaali",
       "heartbeatValue": "#{{seq}}",
@@ -65,6 +68,7 @@
     "inputs": "Syötteet ({{count}})",
     "outputs": "Ulostulot ({{count}})",
     "feedPublishers": "Feed-julkaisijat ({{count}})",
+    "unexpectedFeedPublishers": "Odottamattomat Feed-julkaisijat ({{count}})",
     "lastUpdate": "Viimeisin päivitys: {{time}}",
     "waiting": "Odotetaan heartbeatia...",
     "startAriaLabel": "Käynnistä strategia {{name}}",
@@ -80,10 +84,10 @@
       "stopped": "pysäytetty"
     },
     "health": {
-      "healthy": "Kunnossa — vastaanottaa tuoretta dataa",
-      "warning": "Varoitus — data on vanhentunutta",
-      "error": "Virhe — ei tuoretta dataa",
-      "unknown": "Tuntematon — ei heartbeat-dataa"
+      "healthy": "Strategian tila: normaali",
+      "warning": "Strategian tila: varoitus",
+      "error": "Strategian tila: virhe",
+      "unknown": "Strategian tila tuntematon"
     },
     "healthShort": {
       "healthy": "KUNNOSSA",

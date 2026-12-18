@@ -48,13 +48,16 @@
     "autostartEnabled": "Autostart: ieslēgts",
     "autostartDisabled": "Autostart: izslēgts",
     "statusAriaLabel": "Statuss: {{status}}",
-    "dataLagAriaLabel": "Datu aizture: {{seconds}} sekundes",
-    "lagBadge": "aizture: {{seconds}} s",
-    "feedLag": "Feed aizture: {{ms}} ms",
+    "dataLagAriaLabel": "Laiks kopš pēdējā kopnes kadra: {{seconds}} s",
+    "lagBadge": "Kopnes dīkstāve: {{seconds}} s",
+    "feedLag": "Aizkave publicētāja līmenī: {{ms}} ms",
+    "feedUnseen": "Nav saņemts aktivitātes signāls",
+    "closedCandleAge": "Pēdējā noslēgtā svece: pirms {{seconds}} s",
+    "closedCandleUnseen": "Nav reģistrēta neviena noslēgta svece",
     "heartbeatAge": "Kontrolsignāla vecums: {{seconds}} s",
     "metrics": {
       "status": "Statuss",
-      "dataLag": "Datu aizture",
+      "dataLag": "Laiks bez kopnes kadra",
       "dataLagValue": "{{ms}} ms",
       "heartbeat": "Kontrolsignāls",
       "heartbeatValue": "#{{seq}}",
@@ -65,6 +68,7 @@
     "inputs": "Ievades ({{count}})",
     "outputs": "Izvades ({{count}})",
     "feedPublishers": "Feed publicētāji ({{count}})",
+    "unexpectedFeedPublishers": "Negaidīti Feed publicētāji ({{count}})",
     "lastUpdate": "Pēdējais atjauninājums: {{time}}",
     "waiting": "Gaida kontrolsignālu...",
     "startAriaLabel": "Palaist stratēģiju {{name}}",
@@ -80,10 +84,10 @@
       "stopped": "apturēta"
     },
     "health": {
-      "healthy": "Vesela — tiek saņemti svaigi dati",
-      "warning": "Brīdinājums — dati ir novecojuši",
-      "error": "Kļūda — nav nesenu datu",
-      "unknown": "Nezināms — nav kontrolsignāla datu"
+      "healthy": "Stratēģijas statuss: darbojas pareizi",
+      "warning": "Stratēģijas statuss: brīdinājums",
+      "error": "Stratēģijas statuss: kļūda",
+      "unknown": "Nezināms stratēģijas statuss"
     },
     "healthShort": {
       "healthy": "VESELA",
