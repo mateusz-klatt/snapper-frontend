@@ -1,5 +1,5 @@
 import { apiClient, APIError } from '../apiClient'
-import { getLiveHaltFenceEpoch } from '../liveSafetyFence'
+import { getLiveHaltFenceEpoch, getLiveTradingModeFenceEpoch } from '../liveSafetyFence'
 import { validateResponse } from '../schemas/api'
 import { LiveHaltSweepReportSchema, SettingListResponseSchema } from '../schemas/api.generated.zod'
 import type { LiveHaltSweepReport } from '../../types/api'
@@ -10,6 +10,7 @@ export interface LiveTradingModeReadResult {
   readonly mode: LiveTradingModeValue | null
   readonly updatedAt: string | null
   readonly readStartedAt: number
+  readonly epoch: number
 }
 
 export interface LiveHaltStatusReadResult {
@@ -25,7 +26,7 @@ export interface LiveHaltStatusReadResult {
  */
 export const LIVE_SAFETY_REQUEST_TIMEOUT_MS = 15_000
 
-const LIVE_TRADING_MODE_KEY = 'live_trading_mode'
+export const LIVE_TRADING_MODE_SETTING_KEY = 'live_trading_mode'
 
 const VALID_LIVE_TRADING_MODES: ReadonlySet<string> = new Set<LiveTradingModeValue>([
   'halted',
@@ -137,25 +138,26 @@ async function readBoundedSafetyJSON(
  * sibling risk settings or arbitrary unvalidated strings.
  *
  * Uses a bounded read so wallet, operator, and historical ``as_of`` query
- * parameters are never attached, and ages the snapshot from read-start time
- * rather than completion time.
+ * parameters are never attached, captures the pre-request mode fence epoch,
+ * and ages the snapshot from read-start time rather than completion time.
  */
 export async function getLiveTradingMode(signal?: AbortSignal): Promise<LiveTradingModeReadResult> {
+  const epoch = getLiveTradingModeFenceEpoch()
   const { data, readStartedAt } = await readBoundedSafetyJSON('/api/settings?category=risk', signal)
   const parsed = validateResponse(data, SettingListResponseSchema, '/settings?category=risk')
-  const entry = parsed.payload.find(item => item.key === LIVE_TRADING_MODE_KEY)
+  const entry = parsed.payload.find(item => item.key === LIVE_TRADING_MODE_SETTING_KEY)
 
   if (entry === undefined) {
-    return { mode: null, updatedAt: null, readStartedAt }
+    return { mode: null, updatedAt: null, readStartedAt, epoch }
   }
 
   const mode = parseLiveTradingModeValue(entry.value)
 
   if (mode === null) {
-    return { mode: null, updatedAt: null, readStartedAt }
+    return { mode: null, updatedAt: null, readStartedAt, epoch }
   }
 
-  return { mode, updatedAt: entry.updated_at, readStartedAt }
+  return { mode, updatedAt: entry.updated_at, readStartedAt, epoch }
 }
 
 /**

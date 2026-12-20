@@ -96,13 +96,15 @@ export const isLiveSafetyFetchStale = (readStartedAt: number, now: number): bool
 /**
  * Derive the fail-closed display state for the global ``live_trading_mode`` setting.
  *
- * Any missing, restricted, failed, loading, or stale read (aged from read-start
- * time) collapses to ``unknown``. A failed background refetch overrides stale
- * cached data so the header never keeps showing a superseded mode.
+ * Any snapshot predating ``minEpoch`` (from a ``live_trading_mode`` write or
+ * delete), or any missing, restricted, failed, loading, or stale read (aged
+ * from read-start time) collapses to ``unknown`` until a fresh post-write read
+ * completes.
  */
 export const deriveTradingModeDisplay = (
   input: Readonly<LiveSafetyQueryInput<LiveTradingModeReadResult>>,
-  now: number
+  now: number,
+  minEpoch: number
 ): TradingModeDisplayState => {
   if (!input.authorized) {
     return { status: 'unknown', unknownReason: 'restricted', fetchedAt: null, updatedAt: null }
@@ -123,6 +125,15 @@ export const deriveTradingModeDisplay = (
 
   if (input.data === undefined || input.data.mode === null) {
     return { status: 'unknown', unknownReason: 'missing', fetchedAt: null, updatedAt: null }
+  }
+
+  if (input.data.epoch < minEpoch) {
+    return {
+      status: 'unknown',
+      unknownReason: input.isFetching ? 'loading' : 'stale',
+      fetchedAt: null,
+      updatedAt: null,
+    }
   }
 
   if (isLiveSafetyFetchStale(input.data.readStartedAt, now)) {

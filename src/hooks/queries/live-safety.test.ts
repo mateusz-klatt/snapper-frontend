@@ -8,7 +8,11 @@ import {
   getLiveTradingMode,
   type LiveHaltStatusReadResult,
 } from '../../lib/api/live-safety'
-import { fenceLiveHaltReads, useLiveHaltFenceStore } from '../../lib/liveSafetyFence'
+import {
+  fenceLiveHaltReads,
+  useLiveHaltFenceStore,
+  useLiveTradingModeFenceStore,
+} from '../../lib/liveSafetyFence'
 import { deriveHaltLatchDisplay } from '../../lib/liveSafetyTruth'
 import { useAuth } from '../../stores/auth'
 import { Permission } from '../../types/permissions.generated'
@@ -60,10 +64,12 @@ describe('live-safety query hooks', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     useLiveHaltFenceStore.getState().reset()
+    useLiveTradingModeFenceStore.getState().reset()
     vi.mocked(getLiveTradingMode).mockResolvedValue({
       mode: 'halted',
       updatedAt: '2026-12-20T14:00:00Z',
       readStartedAt: Date.now(),
+      epoch: 0,
     })
     vi.mocked(getLiveHaltStatus).mockResolvedValue({
       report: makeSweepReport(false),
