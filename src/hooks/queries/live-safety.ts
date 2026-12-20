@@ -1,5 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { getLiveHaltStatus, getLiveTradingMode, stopLiveTrading } from '../../lib/api/live-safety'
+import {
+  OfflineLiveStopError,
+  getLiveHaltStatus,
+  getLiveTradingMode,
+  isBrowserOffline,
+  stopLiveTrading,
+} from '../../lib/api/live-safety'
+import { fenceLiveHaltReads, useLiveHaltFenceStore } from '../../lib/liveSafetyFence'
 import { LIVE_SAFETY_POLL_INTERVAL_MS } from '../../lib/liveSafetyTruth'
 import { useAuth } from '../../stores/auth'
 import type { LiveHaltSweepReport } from '../../types/api'
@@ -25,8 +32,9 @@ export const useLiveTradingMode = () => {
 
   const query = useQuery({
     queryKey: queryKeys.liveTradingMode,
-    queryFn: getLiveTradingMode,
+    queryFn: ({ signal }) => getLiveTradingMode(signal),
     enabled: authorized,
+    networkMode: 'always',
     refetchInterval: authorized ? LIVE_SAFETY_POLL_INTERVAL_MS : false,
     retry: false,
     throwOnError: false,
@@ -44,14 +52,16 @@ export const useLiveTradingMode = () => {
  */
 export const useLiveHaltStatus = () => {
   const { isAuthenticated, user } = useAuth()
+  const queryEpoch = useLiveHaltFenceStore(s => s.queryEpoch)
   const authorized =
     isAuthenticated &&
     hasEffectivePermission(user?.effective_permissions, Permission.STOP_LIVE_TRADING)
 
   const query = useQuery({
-    queryKey: queryKeys.liveHaltStatus,
-    queryFn: getLiveHaltStatus,
+    queryKey: queryKeys.liveHaltStatusForEpoch(queryEpoch),
+    queryFn: ({ signal }) => getLiveHaltStatus(signal),
     enabled: authorized,
+    networkMode: 'always',
     refetchInterval: authorized ? LIVE_SAFETY_POLL_INTERVAL_MS : false,
     retry: false,
     throwOnError: false,
@@ -64,16 +74,33 @@ export const useLiveHaltStatus = () => {
 }
 
 /**
- * Trigger ``POST /api/live-halt/stop`` and always refresh ``GET /api/live-halt/status``
- * when the request settles (whether confirmed or lost/failed).
+ * Trigger ``POST /api/live-halt/stop`` with strict fail-closed fencing.
+ *
+ * Uses ``networkMode: 'always'`` and ``retry: false`` so offline clicks fail
+ * immediately without queueing a deferred replay on reconnect. Advances the
+ * live-halt epoch fence before sending (demoting any pre-attempt snapshot to
+ * ``unknown`` and cancelling in-flight reads) and advances+refetches after
+ * settlement so a fresh post-event ``GET /api/live-halt/status`` confirms
+ * durable state on both success and failure.
  */
 export const useStopLiveTrading = () => {
   const queryClient = useQueryClient()
 
   return useMutation<LiveHaltSweepReport, unknown, string>({
-    mutationFn: reason => stopLiveTrading(reason),
-    onSettled: () => {
-      void queryClient.invalidateQueries({ queryKey: queryKeys.liveHaltStatus })
+    networkMode: 'always',
+    retry: false,
+    mutationFn: async reason => {
+      if (isBrowserOffline()) {
+        throw new OfflineLiveStopError()
+      }
+
+      fenceLiveHaltReads(queryClient, { refetch: false })
+
+      try {
+        return await stopLiveTrading(reason)
+      } finally {
+        fenceLiveHaltReads(queryClient, { refetch: true })
+      }
     },
   })
 }

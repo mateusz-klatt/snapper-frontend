@@ -95,7 +95,9 @@
       "latchedAt": "Låst {{time}}",
       "cancelsSummary": "Aktive live-ordrer: {{pending}} venter · {{failed}} feilet",
       "cancelsNone": "Ingen aktive live-ordrer rapportert i denne gjennomgangen.",
-      "sweepError": "Siste kanselleringsrunde rapporterte en feil; kansellering på børsen kan være ufullstendig."
+      "sweepError": "Siste kanselleringsrunde rapporterte en feil; kansellering på børsen kan være ufullstendig.",
+      "protectionUnconfirmed": "Status for kansellering av beskyttelsesordrer er ikke bekreftet ennå.",
+      "protectionCancelledWithOpenPositions": "Beskyttelsesordrer ble kansellert mens posisjoner fortsatt er åpne. Kontroller åpne posisjoner umiddelbart."
     },
     "liveHaltStop": {
       "trigger": "Stopp live-handel",
@@ -125,12 +127,17 @@
         "notLatchedHeading": "Varig stopplås er ikke aktiv",
         "alreadyLatchedNote": "Live-handel var allerede låst; kanselleringsrunden ble kjørt på nytt for gjenværende ordrer.",
         "notProofNote": "Låst status blokkerer nye live-innganger, men beviser ikke alene at hver åpne børsordre er kansellert.",
-        "protectionUnconfirmed": "Status for kansellering av beskyttelsesordrer er ikke bekreftet ennå."
+        "liveStatusHeading": "Gjeldende status for varig stopplås",
+        "receiptHeading": "Kvittering for stoppforespørsel",
+        "liveReleasedHeading": "Varig stopplås er frigitt",
+        "liveReleasedNote": "Siste statusavlesning viser at stopplåsen er frigitt. Ikke anta at livehandel er stoppet.",
+        "liveUnknownHeading": "Status for varig stopplås er ukjent"
       },
       "errors": {
         "denied": "Tilgang nektet. Kun en autorisert aktiv menneskelig operatør kan stoppe live-handel.",
         "invalid_reason": "Stoppårsaken ble avvist. Oppgi en ikke-tom årsak på maks 256 tegn.",
-        "unknown_outcome": "Resultatet er ukjent fordi bekreftelse ikke ble mottatt. Oppdater stopplåsstatus før du antar at live-handel er stoppet."
+        "unknown_outcome": "Resultatet er ukjent fordi bekreftelse ikke ble mottatt. Oppdater stopplåsstatus før du antar at live-handel er stoppet.",
+        "offline": "Du ser ut til å være frakoblet — ingen stoppforespørsel ble sendt. Koble til på nytt og bekreft igjen for å stoppe livehandel."
       }
     }
   },

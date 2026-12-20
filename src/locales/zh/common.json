@@ -95,7 +95,9 @@
       "latchedAt": "锁存于 {{time}}",
       "cancelsSummary": "活跃实盘订单：{{pending}} 待处理 · {{failed}} 失败",
       "cancelsNone": "本次扫描未报告活跃实盘订单。",
-      "sweepError": "上次撤单扫描报告错误；交易所撤单可能尚未完成。"
+      "sweepError": "上次撤单扫描报告错误；交易所撤单可能尚未完成。",
+      "protectionUnconfirmed": "保护性订单的撤单状态尚未确认。",
+      "protectionCancelledWithOpenPositions": "在仍有未平仓头寸的情况下保护性订单已被撤销。请立即检查未平仓头寸。"
     },
     "liveHaltStop": {
       "trigger": "停止实盘交易",
@@ -125,12 +127,17 @@
         "notLatchedHeading": "持久化停止锁存未生效",
         "alreadyLatchedNote": "实盘交易此前已处于锁存状态；已对剩余活跃订单重新执行撤单扫描。",
         "notProofNote": "已锁存状态可阻止新的实盘开仓，但本身不能证明交易所上的每一笔挂单均已撤销。",
-        "protectionUnconfirmed": "保护性订单的撤单状态尚未确认。"
+        "liveStatusHeading": "当前持久化停止锁存状态",
+        "receiptHeading": "停止请求回执",
+        "liveReleasedHeading": "持久化停止锁存已释放",
+        "liveReleasedNote": "最新状态读取显示停止锁存已释放。请勿假设实盘交易已停止。",
+        "liveUnknownHeading": "持久化停止锁存状态未知"
       },
       "errors": {
         "denied": "权限被拒绝。只有经授权且处于激活状态的人类操作员可以停止实盘交易。",
         "invalid_reason": "停止原因被拒绝。请输入不超过 256 个字符的非空原因。",
-        "unknown_outcome": "未收到确认响应，停止结果未知。在确认实盘交易已停止前，请先刷新停止锁存状态。"
+        "unknown_outcome": "未收到确认响应，停止结果未知。在确认实盘交易已停止前，请先刷新停止锁存状态。",
+        "offline": "您似乎处于离线状态 — 未发送停止请求。请重新连接后再次确认以停止实盘交易。"
       }
     }
   },

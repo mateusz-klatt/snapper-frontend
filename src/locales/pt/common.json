@@ -95,7 +95,9 @@
       "latchedAt": "Ativada em {{time}}",
       "cancelsSummary": "Ordens ao vivo ativas: {{pending}} pendentes · {{failed}} falhadas",
       "cancelsNone": "Nenhuma ordem ao vivo ativa comunicada nesta varredura.",
-      "sweepError": "A última varredura de cancelamento comunicou um erro; o cancelamento na bolsa pode estar incompleto."
+      "sweepError": "A última varredura de cancelamento comunicou um erro; o cancelamento na bolsa pode estar incompleto.",
+      "protectionUnconfirmed": "O estado de cancelamento das ordens de proteção ainda não está confirmado.",
+      "protectionCancelledWithOpenPositions": "Foram canceladas ordens de proteção enquanto permanecem posições abertas. Reveja imediatamente as posições abertas."
     },
     "liveHaltStop": {
       "trigger": "Parar negociação ao vivo",
@@ -125,12 +127,17 @@
         "notLatchedHeading": "A trava persistente de paragem não está ativa",
         "alreadyLatchedNote": "A negociação ao vivo já estava travada; a varredura de cancelamento foi repetida para as ordens restantes.",
         "notProofNote": "O estado travado bloqueia novas entradas ao vivo, mas não prova por si só que todas as ordens abertas na bolsa foram canceladas.",
-        "protectionUnconfirmed": "O estado de cancelamento das ordens de proteção ainda não está confirmado."
+        "liveStatusHeading": "Status atual da trava persistente de parada",
+        "receiptHeading": "Comprovante da solicitação de parada",
+        "liveReleasedHeading": "A trava persistente de parada está liberada",
+        "liveReleasedNote": "A leitura mais recente informa que a trava está liberada. Não presuma que o trading ao vivo está parado.",
+        "liveUnknownHeading": "O status da trava persistente é desconhecido"
       },
       "errors": {
         "denied": "Permissão negada. Apenas um operador humano ativo autorizado pode parar a negociação ao vivo.",
         "invalid_reason": "O motivo foi rejeitado. Introduza um motivo não vazio de até 256 caracteres.",
-        "unknown_outcome": "O resultado é desconhecido porque não foi recebida confirmação. Atualize o estado da trava antes de assumir que a negociação parou."
+        "unknown_outcome": "O resultado é desconhecido porque não foi recebida confirmação. Atualize o estado da trava antes de assumir que a negociação parou.",
+        "offline": "Você parece estar offline — nenhuma solicitação de parada foi enviada. Reconecte-se e confirme novamente para parar o trading ao vivo."
       }
     }
   },

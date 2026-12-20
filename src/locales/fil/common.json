@@ -95,7 +95,9 @@
       "latchedAt": "Ni-latch noong {{time}}",
       "cancelsSummary": "Aktibong live orders: {{pending}} nakabinbin · {{failed}} nabigo",
       "cancelsNone": "Walang aktibong live orders na naiulat sa sweep na ito.",
-      "sweepError": "Nag-ulat ng error ang huling cancel sweep; maaaring hindi kumpleto ang pagkansela sa palitan."
+      "sweepError": "Nag-ulat ng error ang huling cancel sweep; maaaring hindi kumpleto ang pagkansela sa palitan.",
+      "protectionUnconfirmed": "Hindi pa kumpirmado ang katayuan ng pagkansela ng mga protective order.",
+      "protectionCancelledWithOpenPositions": "Nakansela ang mga protective order habang may bukas pang mga posisyon. Suriin agad ang mga bukas na posisyon."
     },
     "liveHaltStop": {
       "trigger": "Ihinto ang live trading",
@@ -125,12 +127,17 @@
         "notLatchedHeading": "Hindi aktibo ang permanenteng halt latch",
         "alreadyLatchedNote": "Naka-latch na ang live trading; muling pinatakbo ang cancel sweep para sa natitirang mga order.",
         "notProofNote": "Pinipigilan ng naka-latch na estado ang bagong live entry ngunit hindi ito patunay na nakansela na ang bawat bukas na order sa palitan.",
-        "protectionUnconfirmed": "Hindi pa kumpirmado ang katayuan ng pagkansela ng mga protective order."
+        "liveStatusHeading": "Kasalukuyang katayuan ng permanenteng halt latch",
+        "receiptHeading": "Resibo ng kahilingan sa paghinto",
+        "liveReleasedHeading": "Naka-release ang permanenteng halt latch",
+        "liveReleasedNote": "Ipinapakita ng pinakabagong pagbasa na naka-release ang halt latch. Huwag ipalagay na huminto na ang live trading.",
+        "liveUnknownHeading": "Hindi alam ang katayuan ng permanenteng halt latch"
       },
       "errors": {
         "denied": "Tinanggihan ang pahintulot. Awtorisadong aktibong tao na operator lamang ang makapagpapahinto ng live trading.",
         "invalid_reason": "Tinanggihan ang dahilan. Maglagay ng hindi walang-lamang dahilan na hanggang 256 character.",
-        "unknown_outcome": "Hindi alam ang resulta dahil walang natanggap na kumpirmasyon. I-refresh ang halt status bago ipalagay na huminto na ang trading."
+        "unknown_outcome": "Hindi alam ang resulta dahil walang natanggap na kumpirmasyon. I-refresh ang halt status bago ipalagay na huminto na ang trading.",
+        "offline": "Mukhang offline ka — walang ipinadalang kahilingan sa paghinto. Muling kumonekta at kumpirmahin ulit upang ihinto ang live trading."
       }
     }
   },

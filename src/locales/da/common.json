@@ -95,7 +95,9 @@
       "latchedAt": "Låst {{time}}",
       "cancelsSummary": "Aktive liveordrer: {{pending}} afventer · {{failed}} fejlede",
       "cancelsNone": "Ingen aktive liveordrer rapporteret i denne gennemgang.",
-      "sweepError": "Sidste annulleringsgennemgang rapporterede en fejl; annullering på børsen kan være ufuldstændig."
+      "sweepError": "Sidste annulleringsgennemgang rapporterede en fejl; annullering på børsen kan være ufuldstændig.",
+      "protectionUnconfirmed": "Status for annullering af beskyttelsesordrer er endnu ikke bekræftet.",
+      "protectionCancelledWithOpenPositions": "Beskyttelsesordrer blev annulleret, mens positioner fortsat er åbne. Gennemgå åbne positioner med det samme."
     },
     "liveHaltStop": {
       "trigger": "Stop livehandel",
@@ -125,12 +127,17 @@
         "notLatchedHeading": "Varig stoplås er ikke aktiv",
         "alreadyLatchedNote": "Livehandel var allerede låst; annulleringsgennemgangen blev kørt igen for resterende ordrer.",
         "notProofNote": "En låst tilstand blokerer nye live-indgange, men beviser ikke alene, at hver åben børsordre er annulleret.",
-        "protectionUnconfirmed": "Status for annullering af beskyttelsesordrer er endnu ikke bekræftet."
+        "liveStatusHeading": "Aktuel status for varig stoplås",
+        "receiptHeading": "Kvittering for stopanmodning",
+        "liveReleasedHeading": "Varig stoplås er frigivet",
+        "liveReleasedNote": "Seneste statusaflæsning viser, at stoplåsen er frigivet. Antag ikke, at livehandel er stoppet.",
+        "liveUnknownHeading": "Status for varig stoplås er ukendt"
       },
       "errors": {
         "denied": "Adgang nægtet. Kun en autoriseret aktiv menneskelig operatør kan stoppe livehandel.",
         "invalid_reason": "Stopårsagen blev afvist. Angiv en ikke-tom årsag på højst 256 tegn.",
-        "unknown_outcome": "Stopresultatet er ukendt, fordi der ikke blev modtaget nogen bekræftelse. Opdater stoplåsstatus før du antager, at livehandel er stoppet."
+        "unknown_outcome": "Stopresultatet er ukendt, fordi der ikke blev modtaget nogen bekræftelse. Opdater stoplåsstatus før du antager, at livehandel er stoppet.",
+        "offline": "Du ser ud til at være offline — ingen stopanmodning blev sendt. Opret forbindelse igen og bekræft på ny for at stoppe livehandel."
       }
     }
   },

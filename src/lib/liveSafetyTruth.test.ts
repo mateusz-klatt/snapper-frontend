@@ -1,11 +1,13 @@
 import { describe, it, expect } from 'vitest'
 import { APIError } from './api/error'
+import { OfflineLiveStopError } from './api/live-safety'
 import {
   LIVE_SAFETY_CLOCK_SKEW_TOLERANCE_MS,
   LIVE_SAFETY_STALENESS_MS,
   canStopLiveTrading,
   classifyStopLiveTradingError,
   deriveHaltLatchDisplay,
+  deriveHaltProtectionWarning,
   deriveTradingModeDisplay,
   isLiveSafetyFetchStale,
   summarizeHaltCancels,
@@ -18,7 +20,8 @@ const NOW = Date.parse('2026-12-20T14:15:00.000Z')
 
 const makeReport = (
   latched: boolean,
-  outcomes: Array<'requested' | 'pending' | 'failed' | 'unrequested'> = []
+  outcomes: Array<'requested' | 'pending' | 'failed' | 'unrequested'> = [],
+  protectionOverrides: Partial<LiveHaltSweepReport['protection']> = {}
 ): LiveHaltSweepReport => ({
   state: {
     latched,
@@ -47,6 +50,7 @@ const makeReport = (
     protective_cancels_state: 'known',
     cancelled_protective_orders: [],
     open_positions: [],
+    ...protectionOverrides,
   },
 })
 
@@ -58,7 +62,7 @@ describe('liveSafetyTruth', () => {
       expect(isLiveSafetyFetchStale(NOW + LIVE_SAFETY_CLOCK_SKEW_TOLERANCE_MS, NOW)).toBe(false)
     })
 
-    it('fails closed on expired, zero, non-finite, or far-future timestamps', () => {
+    it('fails closed on expired, zero, non-finite, or far-future read-start timestamps', () => {
       expect(isLiveSafetyFetchStale(NOW - LIVE_SAFETY_STALENESS_MS - 1, NOW)).toBe(true)
       expect(isLiveSafetyFetchStale(0, NOW)).toBe(true)
       expect(isLiveSafetyFetchStale(Number.NaN, NOW)).toBe(true)
@@ -74,9 +78,9 @@ describe('liveSafetyTruth', () => {
           {
             authorized: false,
             isPending: false,
-            data: { mode: 'enabled', updatedAt: '2026-12-20T14:00:00Z' },
+            isFetching: false,
+            data: { mode: 'enabled', updatedAt: '2026-12-20T14:00:00Z', readStartedAt: NOW },
             error: null,
-            dataUpdatedAt: NOW,
           },
           NOW
         )
@@ -95,9 +99,9 @@ describe('liveSafetyTruth', () => {
             {
               authorized: true,
               isPending: false,
-              data: { mode: 'enabled', updatedAt: '2026-12-20T14:00:00Z' },
+              isFetching: false,
+              data: { mode: 'enabled', updatedAt: '2026-12-20T14:00:00Z', readStartedAt: NOW },
               error: new APIError('Forbidden', status, 'Forbidden'),
-              dataUpdatedAt: NOW,
             },
             NOW
           )
@@ -116,9 +120,9 @@ describe('liveSafetyTruth', () => {
           {
             authorized: true,
             isPending: false,
-            data: { mode: 'halted', updatedAt: '2026-12-20T14:00:00Z' },
+            isFetching: false,
+            data: { mode: 'halted', updatedAt: '2026-12-20T14:00:00Z', readStartedAt: NOW },
             error: new APIError('Server error', 503, 'Service Unavailable'),
-            dataUpdatedAt: NOW,
           },
           NOW
         )
@@ -130,15 +134,15 @@ describe('liveSafetyTruth', () => {
       })
     })
 
-    it('returns loading unknown while initial read is pending', () => {
+    it('returns loading and missing unknown states accurately', () => {
       expect(
         deriveTradingModeDisplay(
           {
             authorized: true,
             isPending: true,
+            isFetching: true,
             data: undefined,
             error: null,
-            dataUpdatedAt: 0,
           },
           NOW
         )
@@ -148,17 +152,15 @@ describe('liveSafetyTruth', () => {
         fetchedAt: null,
         updatedAt: null,
       })
-    })
 
-    it('returns missing unknown when data or mode is absent', () => {
       expect(
         deriveTradingModeDisplay(
           {
             authorized: true,
             isPending: false,
+            isFetching: false,
             data: undefined,
             error: null,
-            dataUpdatedAt: NOW,
           },
           NOW
         )
@@ -174,9 +176,9 @@ describe('liveSafetyTruth', () => {
           {
             authorized: true,
             isPending: false,
-            data: { mode: null, updatedAt: null },
+            isFetching: false,
+            data: { mode: null, updatedAt: null, readStartedAt: NOW },
             error: null,
-            dataUpdatedAt: NOW,
           },
           NOW
         )
@@ -188,24 +190,28 @@ describe('liveSafetyTruth', () => {
       })
     })
 
-    it('demotes stale reads to unknown while preserving valid last fetch timestamp', () => {
-      const staleAt = NOW - LIVE_SAFETY_STALENESS_MS - 10_000
+    it('demotes responses delayed past staleness ceiling using read-start time', () => {
+      const started95sAgo = NOW - 95_000
 
       expect(
         deriveTradingModeDisplay(
           {
             authorized: true,
             isPending: false,
-            data: { mode: 'enabled', updatedAt: '2026-12-20T14:00:00Z' },
+            isFetching: false,
+            data: {
+              mode: 'enabled',
+              updatedAt: '2026-12-20T14:00:00Z',
+              readStartedAt: started95sAgo,
+            },
             error: null,
-            dataUpdatedAt: staleAt,
           },
           NOW
         )
       ).toEqual({
         status: 'unknown',
         unknownReason: 'stale',
-        fetchedAt: staleAt,
+        fetchedAt: started95sAgo,
         updatedAt: null,
       })
 
@@ -214,9 +220,9 @@ describe('liveSafetyTruth', () => {
           {
             authorized: true,
             isPending: false,
-            data: { mode: 'enabled', updatedAt: '2026-12-20T14:00:00Z' },
+            isFetching: false,
+            data: { mode: 'enabled', updatedAt: '2026-12-20T14:00:00Z', readStartedAt: 0 },
             error: null,
-            dataUpdatedAt: 0,
           },
           NOW
         )
@@ -236,9 +242,9 @@ describe('liveSafetyTruth', () => {
             {
               authorized: true,
               isPending: false,
-              data: { mode, updatedAt: '2026-12-20T14:00:00Z' },
+              isFetching: false,
+              data: { mode, updatedAt: '2026-12-20T14:00:00Z', readStartedAt: NOW },
               error: null,
-              dataUpdatedAt: NOW,
             },
             NOW
           )
@@ -259,11 +265,12 @@ describe('liveSafetyTruth', () => {
           {
             authorized: false,
             isPending: false,
-            data: makeReport(false),
+            isFetching: false,
+            data: { report: makeReport(false), readStartedAt: NOW, epoch: 0 },
             error: null,
-            dataUpdatedAt: NOW,
           },
-          NOW
+          NOW,
+          0
         )
       ).toEqual({
         status: 'unknown',
@@ -277,11 +284,12 @@ describe('liveSafetyTruth', () => {
           {
             authorized: true,
             isPending: false,
+            isFetching: false,
             data: undefined,
             error: new APIError('Forbidden', 403, 'Forbidden'),
-            dataUpdatedAt: 0,
           },
-          NOW
+          NOW,
+          0
         )
       ).toEqual({
         status: 'unknown',
@@ -291,17 +299,18 @@ describe('liveSafetyTruth', () => {
       })
     })
 
-    it('returns failed, loading, missing, and stale unknown states independently', () => {
+    it('returns failed, loading, missing, fenced, and stale unknown states independently', () => {
       expect(
         deriveHaltLatchDisplay(
           {
             authorized: true,
             isPending: false,
-            data: makeReport(true),
+            isFetching: false,
+            data: { report: makeReport(true), readStartedAt: NOW, epoch: 1 },
             error: new Error('network lost'),
-            dataUpdatedAt: NOW,
           },
-          NOW
+          NOW,
+          1
         )
       ).toEqual({
         status: 'unknown',
@@ -315,11 +324,12 @@ describe('liveSafetyTruth', () => {
           {
             authorized: true,
             isPending: true,
+            isFetching: true,
             data: undefined,
             error: null,
-            dataUpdatedAt: 0,
           },
-          NOW
+          NOW,
+          0
         )
       ).toEqual({
         status: 'unknown',
@@ -333,11 +343,12 @@ describe('liveSafetyTruth', () => {
           {
             authorized: true,
             isPending: false,
+            isFetching: false,
             data: undefined,
             error: null,
-            dataUpdatedAt: NOW,
           },
-          NOW
+          NOW,
+          0
         )
       ).toEqual({
         status: 'unknown',
@@ -346,28 +357,67 @@ describe('liveSafetyTruth', () => {
         report: null,
       })
 
-      const staleAt = NOW - LIVE_SAFETY_STALENESS_MS - 5_000
+      expect(
+        deriveHaltLatchDisplay(
+          {
+            authorized: true,
+            isPending: false,
+            isFetching: true,
+            data: { report: makeReport(false), readStartedAt: NOW, epoch: 0 },
+            error: null,
+          },
+          NOW,
+          1
+        )
+      ).toEqual({
+        status: 'unknown',
+        unknownReason: 'loading',
+        fetchedAt: null,
+        report: null,
+      })
 
       expect(
         deriveHaltLatchDisplay(
           {
             authorized: true,
             isPending: false,
-            data: makeReport(true),
+            isFetching: false,
+            data: { report: makeReport(false), readStartedAt: NOW, epoch: 0 },
             error: null,
-            dataUpdatedAt: staleAt,
           },
-          NOW
+          NOW,
+          1
         )
       ).toEqual({
         status: 'unknown',
         unknownReason: 'stale',
-        fetchedAt: staleAt,
+        fetchedAt: null,
+        report: null,
+      })
+
+      const started95sAgo = NOW - 95_000
+
+      expect(
+        deriveHaltLatchDisplay(
+          {
+            authorized: true,
+            isPending: false,
+            isFetching: false,
+            data: { report: makeReport(false), readStartedAt: started95sAgo, epoch: 1 },
+            error: null,
+          },
+          NOW,
+          1
+        )
+      ).toEqual({
+        status: 'unknown',
+        unknownReason: 'stale',
+        fetchedAt: started95sAgo,
         report: null,
       })
     })
 
-    it('distinguishes fresh latched and released states', () => {
+    it('distinguishes fresh post-fence latched and released states', () => {
       const latchedReport = makeReport(true)
       const releasedReport = makeReport(false)
 
@@ -376,11 +426,12 @@ describe('liveSafetyTruth', () => {
           {
             authorized: true,
             isPending: false,
-            data: latchedReport,
+            isFetching: false,
+            data: { report: latchedReport, readStartedAt: NOW, epoch: 2 },
             error: null,
-            dataUpdatedAt: NOW,
           },
-          NOW
+          NOW,
+          2
         )
       ).toEqual({
         status: 'latched',
@@ -394,11 +445,12 @@ describe('liveSafetyTruth', () => {
           {
             authorized: true,
             isPending: false,
-            data: releasedReport,
+            isFetching: false,
+            data: { report: releasedReport, readStartedAt: NOW, epoch: 2 },
             error: null,
-            dataUpdatedAt: NOW,
           },
-          NOW
+          NOW,
+          2
         )
       ).toEqual({
         status: 'released',
@@ -418,6 +470,52 @@ describe('liveSafetyTruth', () => {
         pendingCount: 2,
         failedCount: 2,
       })
+    })
+  })
+
+  describe('deriveHaltProtectionWarning', () => {
+    it('warns on unconfirmed protection and on confirmed protective cancels with open positions', () => {
+      expect(
+        deriveHaltProtectionWarning(makeReport(true, [], { protective_cancels_state: 'pending' }))
+      ).toBe('unconfirmed')
+      expect(
+        deriveHaltProtectionWarning(makeReport(true, [], { protective_cancels_state: 'unknown' }))
+      ).toBe('unconfirmed')
+      expect(
+        deriveHaltProtectionWarning(
+          makeReport(true, [], {
+            protective_cancels_state: 'known',
+            cancelled_protective_orders: [
+              {
+                wallet_public_id: 'w-1',
+                exchange: 'kraken',
+                instrument: 'BTC-EUR',
+                client_order_id: 'cid-1',
+                exchange_order_id: 'ex-1',
+                order_type: 'stop_loss',
+                reduce_only: true,
+              },
+            ],
+            open_positions: [
+              {
+                wallet_public_id: 'w-1',
+                instrument: 'BTC-EUR',
+                side: 'long',
+                quantity: 0.01,
+              },
+            ],
+          })
+        )
+      ).toBe('cancelled_with_open_positions')
+      expect(
+        deriveHaltProtectionWarning(
+          makeReport(true, [], {
+            protective_cancels_state: 'known',
+            cancelled_protective_orders: null,
+            open_positions: null,
+          })
+        )
+      ).toBeNull()
     })
   })
 
@@ -473,7 +571,8 @@ describe('liveSafetyTruth', () => {
   })
 
   describe('classifyStopLiveTradingError', () => {
-    it('classifies 401/403 as denied, 422 as invalid_reason, and all ambiguous errors as unknown_outcome', () => {
+    it('classifies offline, 401/403, 422, and ambiguous errors fail-closed', () => {
+      expect(classifyStopLiveTradingError(new OfflineLiveStopError())).toBe('offline')
       expect(classifyStopLiveTradingError(new APIError('Unauthorized', 401, 'Unauthorized'))).toBe(
         'denied'
       )

@@ -95,7 +95,9 @@
       "latchedAt": "Attivato {{time}}",
       "cancelsSummary": "Ordini live attivi: {{pending}} in sospeso · {{failed}} non riusciti",
       "cancelsNone": "Nessun ordine live attivo segnalato in questa scansione.",
-      "sweepError": "L’ultima scansione di annullamento ha segnalato un errore; l’annullamento sulla sede potrebbe essere incompleto."
+      "sweepError": "L’ultima scansione di annullamento ha segnalato un errore; l’annullamento sulla sede potrebbe essere incompleto.",
+      "protectionUnconfirmed": "Lo stato di annullamento degli ordini protettivi non è ancora confermato.",
+      "protectionCancelledWithOpenPositions": "Alcuni ordini protettivi sono stati annullati mentre restano posizioni aperte. Verifica subito le posizioni aperte."
     },
     "liveHaltStop": {
       "trigger": "Ferma trading live",
@@ -125,12 +127,17 @@
         "notLatchedHeading": "Il blocco di arresto persistente non è attivo",
         "alreadyLatchedNote": "Il trading live era già bloccato; la scansione di annullamento è stata rieseguita per gli ordini residui.",
         "notProofNote": "Lo stato bloccato impedisce nuovi ingressi live ma non dimostra da solo che ogni ordine aperto sulla sede sia stato annullato.",
-        "protectionUnconfirmed": "Lo stato di annullamento degli ordini protettivi non è ancora confermato."
+        "liveStatusHeading": "Stato attuale del blocco persistente",
+        "receiptHeading": "Ricevuta della richiesta di arresto",
+        "liveReleasedHeading": "Il blocco persistente di arresto è rilasciato",
+        "liveReleasedNote": "L’ultima lettura indica che il blocco di arresto è rilasciato. Non dare per scontato che il trading live sia fermo.",
+        "liveUnknownHeading": "Lo stato del blocco persistente è sconosciuto"
       },
       "errors": {
         "denied": "Autorizzazione negata. Solo un operatore umano attivo e autorizzato può fermare il trading live.",
         "invalid_reason": "Motivo dell’arresto rifiutato. Inserisci un motivo non vuoto di massimo 256 caratteri.",
-        "unknown_outcome": "L’esito è sconosciuto perché non è stata ricevuta conferma. Aggiorna lo stato del blocco prima di presumere che il trading sia fermo."
+        "unknown_outcome": "L’esito è sconosciuto perché non è stata ricevuta conferma. Aggiorna lo stato del blocco prima di presumere che il trading sia fermo.",
+        "offline": "Sembri offline — nessuna richiesta di arresto è stata inviata. Riconnettiti e conferma di nuovo per arrestare il trading live."
       }
     }
   },

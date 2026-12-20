@@ -95,7 +95,9 @@
       "latchedAt": "Vergrendeld op {{time}}",
       "cancelsSummary": "Actieve live orders: {{pending}} in behandeling · {{failed}} mislukt",
       "cancelsNone": "Geen actieve live orders gemeld in deze controle.",
-      "sweepError": "Laatste annuleringsronde meldde een fout; annulering op de beurs is mogelijk onvolledig."
+      "sweepError": "Laatste annuleringsronde meldde een fout; annulering op de beurs is mogelijk onvolledig.",
+      "protectionUnconfirmed": "De annuleringsstatus van beschermende orders is nog niet bevestigd.",
+      "protectionCancelledWithOpenPositions": "Beschermende orders zijn geannuleerd terwijl er nog posities openstaan. Controleer open posities onmiddellijk."
     },
     "liveHaltStop": {
       "trigger": "Live handel stoppen",
@@ -125,12 +127,17 @@
         "notLatchedHeading": "Blijvende stopvergrendeling is niet actief",
         "alreadyLatchedNote": "Live handel was al vergrendeld; de annuleringsronde is opnieuw uitgevoerd voor resterende orders.",
         "notProofNote": "Een vergrendelde status blokkeert nieuwe live orders, maar bewijst op zichzelf niet dat elke open beursorder is geannuleerd.",
-        "protectionUnconfirmed": "De annuleringsstatus van beschermende orders is nog niet bevestigd."
+        "liveStatusHeading": "Huidige status van de blijvende stopvergrendeling",
+        "receiptHeading": "Ontvangstbewijs van het stopverzoek",
+        "liveReleasedHeading": "Blijvende stopvergrendeling is vrijgegeven",
+        "liveReleasedNote": "De laatste statuscontrole meldt dat de stopvergrendeling is vrijgegeven. Ga er niet van uit dat live handel is gestopt.",
+        "liveUnknownHeading": "Status van de blijvende stopvergrendeling is onbekend"
       },
       "errors": {
         "denied": "Toegang geweigerd. Alleen een bevoegde actieve menselijke operator kan live handel stoppen.",
         "invalid_reason": "De stopreden is afgewezen. Voer een niet-lege reden van maximaal 256 tekens in.",
-        "unknown_outcome": "De uitkomst is onbekend omdat geen bevestiging is ontvangen. Vernieuw de vergrendelingsstatus voordat u aanneemt dat de handel is gestopt."
+        "unknown_outcome": "De uitkomst is onbekend omdat geen bevestiging is ontvangen. Vernieuw de vergrendelingsstatus voordat u aanneemt dat de handel is gestopt.",
+        "offline": "U lijkt offline te zijn — er is geen stopverzoek verzonden. Maak opnieuw verbinding en bevestig nogmaals om live handel te stoppen."
       }
     }
   },

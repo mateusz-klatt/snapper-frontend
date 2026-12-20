@@ -95,7 +95,9 @@
       "latchedAt": "Glasáilte ag {{time}}",
       "cancelsSummary": "Orduithe beo gníomhacha: {{pending}} ar feitheamh · {{failed}} teipthe",
       "cancelsNone": "Níor tuairiscíodh aon orduithe beo gníomhacha sa scuabadh seo.",
-      "sweepError": "Thuairiscigh an scuabadh cealaithe is déanaí earráid; d’fhéadfadh cealú ar an margadh bheith neamhiomlán."
+      "sweepError": "Thuairiscigh an scuabadh cealaithe is déanaí earráid; d’fhéadfadh cealú ar an margadh bheith neamhiomlán.",
+      "protectionUnconfirmed": "Níl stádas cealaithe orduithe cosanta deimhnithe fós.",
+      "protectionCancelledWithOpenPositions": "Cealaíodh orduithe cosanta fad a bhí suímh fós oscailte. Athbhreithnigh suímh oscailte láithreach."
     },
     "liveHaltStop": {
       "trigger": "Stop trádáil bheo",
@@ -125,12 +127,17 @@
         "notLatchedHeading": "Níl an laiste stad buan gníomhach",
         "alreadyLatchedNote": "Bhí trádáil bheo glasáilte cheana féin; ritheadh an scuabadh cealaithe arís do na horduithe eile.",
         "notProofNote": "Cuireann staid ghlasáilte bac ar iontrálacha nua, ach ní chruthaíonn sí léi féin gur cealaíodh gach ordú oscailte ar an margadh.",
-        "protectionUnconfirmed": "Níl stádas cealaithe orduithe cosanta deimhnithe fós."
+        "liveStatusHeading": "Stádas reatha an laiste stad buan",
+        "receiptHeading": "Admháil iarratais staid",
+        "liveReleasedHeading": "Tá an laiste stad buan scaoilte",
+        "liveReleasedNote": "Tuairiscíonn an léamh is déanaí go bhfuil an laiste scaoilte. Ná glac leis go bhfuil trádáil bheo stoptha.",
+        "liveUnknownHeading": "Tá stádas an laiste stad buan anaithnid"
       },
       "errors": {
         "denied": "Cead diúltaithe. Ní féidir ach le hoibreoir daonna gníomhach údaraithe trádáil bheo a stopadh.",
         "invalid_reason": "Diúltaíodh don chúis staid. Cuir isteach cúis neamhfholamh nach faide ná 256 carachtar.",
-        "unknown_outcome": "Tá toradh an staid anaithnid mar ní bhfuarthas deimhniú. Athnuaigh stádas an laiste sula nglacann tú leis go bhfuil trádáil stoptha."
+        "unknown_outcome": "Tá toradh an staid anaithnid mar ní bhfuarthas deimhniú. Athnuaigh stádas an laiste sula nglacann tú leis go bhfuil trádáil stoptha.",
+        "offline": "Dealraíonn sé go bhfuil tú as líne — níor seoladh aon iarratas staid. Athcheangail agus deimhnigh arís chun trádáil bheo a stopadh."
       }
     }
   },

@@ -95,7 +95,9 @@
       "latchedAt": "Zaistené {{time}}",
       "cancelsSummary": "Aktívne živé príkazy: {{pending}} prebieha · {{failed}} zlyhalo",
       "cancelsNone": "V tomto prechode neboli hlásené žiadne aktívne živé príkazy.",
-      "sweepError": "Posledný prechod rušenia nahlásil chybu; zrušenie na burze nemusí byť úplné."
+      "sweepError": "Posledný prechod rušenia nahlásil chybu; zrušenie na burze nemusí byť úplné.",
+      "protectionUnconfirmed": "Stav zrušenia ochranných príkazov ešte nie je potvrdený.",
+      "protectionCancelledWithOpenPositions": "Ochranné príkazy boli zrušené, zatiaľ čo pozície zostávajú otvorené. Okamžite skontrolujte otvorené pozície."
     },
     "liveHaltStop": {
       "trigger": "Zastaviť živé obchodovanie",
@@ -125,12 +127,17 @@
         "notLatchedHeading": "Trvalá západka zastavenia nie je aktívna",
         "alreadyLatchedNote": "Živé obchodovanie už bolo zaistené; prechod rušenia sa znova spustil pre zostávajúce príkazy.",
         "notProofNote": "Zaistený stav blokuje nové živé vstupy, ale sám o sebe nedokazuje, že každý otvorený príkaz na burze bol zrušený.",
-        "protectionUnconfirmed": "Stav zrušenia ochranných príkazov ešte nie je potvrdený."
+        "liveStatusHeading": "Aktuálny stav trvalej západky",
+        "receiptHeading": "Potvrdenie požiadavky na zastavenie",
+        "liveReleasedHeading": "Trvalá západka zastavenia je uvoľnená",
+        "liveReleasedNote": "Posledné načítanie stavu hlási, že západka je uvoľnená. Nepredpokladajte, že je živé obchodovanie zastavené.",
+        "liveUnknownHeading": "Stav trvalej západky je neznámy"
       },
       "errors": {
         "denied": "Prístup zamietnutý. Živé obchodovanie môže zastaviť iba oprávnený aktívny ľudský operátor.",
         "invalid_reason": "Dôvod zastavenia bol odmietnutý. Zadajte neprázdny dôvod do 256 znakov.",
-        "unknown_outcome": "Výsledok zastavenia je neznámy, pretože nedorazilo potvrdenie. Predpokladajte zastavenie až po obnovení stavu západky."
+        "unknown_outcome": "Výsledok zastavenia je neznámy, pretože nedorazilo potvrdenie. Predpokladajte zastavenie až po obnovení stavu západky.",
+        "offline": "Zdá sa, že ste offline — požiadavka na zastavenie nebola odoslaná. Znova sa pripojte a potvrďte zastavenie živého obchodovania."
       }
     }
   },

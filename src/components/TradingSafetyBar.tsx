@@ -1,4 +1,5 @@
 import React, { useId, useState } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
 import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
 import {
@@ -13,9 +14,11 @@ import {
 import { useLiveHaltStatus, useLiveTradingMode } from '../hooks/queries/live-safety'
 import { useNow } from '../hooks/useNow'
 import { formatDateTime, formatTime } from '../lib/dateFormat'
+import { fenceLiveHaltReads, useLiveHaltFenceStore } from '../lib/liveSafetyFence'
 import {
   LIVE_SAFETY_CLOCK_TICK_MS,
   deriveHaltLatchDisplay,
+  deriveHaltProtectionWarning,
   deriveTradingModeDisplay,
   summarizeHaltCancels,
   type HaltLatchDisplayState,
@@ -104,13 +107,16 @@ const getSummaryFetchedAt = (
  * Persistent read-only indicator distinguishing the global live trading mode
  * from the durable live halt latch across all trading screens.
  *
- * Each state is derived independently from its authorized server read and fails
- * closed to ``unknown`` on missing, restricted, stale, loading, or failed reads.
+ * Each state is derived independently from its authorized server read, aged
+ * from read-start time, and fails closed to ``unknown`` on missing, restricted,
+ * stale, fenced, loading, or failed reads.
  */
 export const TradingSafetyBar: React.FC = () => {
   const { t } = useTranslation('common')
+  const queryClient = useQueryClient()
   const locale = useAppStore(s => s.locale)
   const now = useNow(LIVE_SAFETY_CLOCK_TICK_MS)
+  const haltFenceEpoch = useLiveHaltFenceStore(s => s.epoch)
   const [detailsOpen, setDetailsOpen] = useState(false)
   const detailsId = useId()
 
@@ -121,9 +127,9 @@ export const TradingSafetyBar: React.FC = () => {
     {
       authorized: modeQuery.authorized,
       isPending: modeQuery.isPending,
+      isFetching: modeQuery.isFetching,
       data: modeQuery.data,
       error: modeQuery.error,
-      dataUpdatedAt: modeQuery.dataUpdatedAt,
     },
     now
   )
@@ -131,11 +137,12 @@ export const TradingSafetyBar: React.FC = () => {
     {
       authorized: latchQuery.authorized,
       isPending: latchQuery.isPending,
+      isFetching: latchQuery.isFetching,
       data: latchQuery.data,
       error: latchQuery.error,
-      dataUpdatedAt: latchQuery.dataUpdatedAt,
     },
-    now
+    now,
+    haltFenceEpoch
   )
 
   const modeValueLabel = t(`chrome.tradingSafety.modeValues.${mode.status}`)
@@ -158,6 +165,8 @@ export const TradingSafetyBar: React.FC = () => {
     latch.status === 'latched' &&
     typeof latch.report.sweep_error === 'string' &&
     latch.report.sweep_error.length > 0
+  const protectionWarning =
+    latch.status === 'latched' ? deriveHaltProtectionWarning(latch.report) : null
 
   return (
     <div
@@ -222,9 +231,9 @@ export const TradingSafetyBar: React.FC = () => {
         </div>
         <div className='flex flex-wrap items-center gap-2'>
           <StopLiveTradingControl
-            latchStatus={latch.status}
+            latch={latch}
             onRefreshStatus={() => {
-              void latchQuery.refetch()
+              fenceLiveHaltReads(queryClient, { refetch: true })
             }}
           />
           <button
@@ -275,19 +284,30 @@ export const TradingSafetyBar: React.FC = () => {
               {latchedAtLabel !== null && (
                 <div className='mt-1 tabular-nums text-loss-700'>{latchedAtLabel}</div>
               )}
-              {cancelSummary !== null && (
-                <div className='mt-1 text-muted-700'>
-                  {cancelSummary.total > 0
-                    ? t('chrome.tradingSafety.cancelsSummary', {
-                        pending: cancelSummary.pendingCount,
-                        failed: cancelSummary.failedCount,
-                      })
-                    : t('chrome.tradingSafety.cancelsNone')}
-                </div>
-              )}
+              {cancelSummary !== null &&
+                (cancelSummary.total > 0 ? (
+                  <div className='mt-1 text-muted-700'>
+                    {t('chrome.tradingSafety.cancelsSummary', {
+                      pending: cancelSummary.pendingCount,
+                      failed: cancelSummary.failedCount,
+                    })}
+                  </div>
+                ) : !hasSweepError ? (
+                  <div className='mt-1 text-muted-700'>{t('chrome.tradingSafety.cancelsNone')}</div>
+                ) : null)}
               {hasSweepError && (
                 <div role='alert' className='mt-1 font-medium text-loss-700'>
                   {t('chrome.tradingSafety.sweepError')}
+                </div>
+              )}
+              {protectionWarning === 'unconfirmed' && (
+                <div className='mt-1 text-warning-700'>
+                  {t('chrome.tradingSafety.protectionUnconfirmed')}
+                </div>
+              )}
+              {protectionWarning === 'cancelled_with_open_positions' && (
+                <div role='alert' className='mt-1 font-medium text-loss-700'>
+                  {t('chrome.tradingSafety.protectionCancelledWithOpenPositions')}
                 </div>
               )}
             </div>

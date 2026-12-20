@@ -95,7 +95,9 @@
       "latchedAt": "Fiksēts {{time}}",
       "cancelsSummary": "Aktīvie live orderi: {{pending}} gaida · {{failed}} neizdevās",
       "cancelsNone": "Šajā pārbaudē netika ziņots par aktīviem live orderiem.",
-      "sweepError": "Pēdējā atcelšanas pārbaude ziņoja par kļūdu; atcelšana biržā var nebūt pabeigta."
+      "sweepError": "Pēdējā atcelšanas pārbaude ziņoja par kļūdu; atcelšana biržā var nebūt pabeigta.",
+      "protectionUnconfirmed": "Aizsargorderu atcelšanas statuss vēl nav apstiprināts.",
+      "protectionCancelledWithOpenPositions": "Aizsargorderi tika atcelti, kamēr pozīcijas palika atvērtas. Nekavējoties pārskatiet atvērtās pozīcijas."
     },
     "liveHaltStop": {
       "trigger": "Apturēt tiešo tirdzniecību",
@@ -125,12 +127,17 @@
         "notLatchedHeading": "Noturīgais apturēšanas fiksators nav aktīvs",
         "alreadyLatchedNote": "Tiešā tirdzniecība jau bija fiksēta; atcelšanas pārbaude tika atkārtota atlikušajiem orderiem.",
         "notProofNote": "Fiksētais statuss bloķē jaunas ieejas, bet viens pats nepierāda, ka visi atvērtie biržas orderi ir atcelti.",
-        "protectionUnconfirmed": "Aizsargorderu atcelšanas statuss vēl nav apstiprināts."
+        "liveStatusHeading": "Pašreizējais pastāvīgā apturēšanas aiztura statuss",
+        "receiptHeading": "Apturēšanas pieprasījuma apstiprinājums",
+        "liveReleasedHeading": "Pastāvīgais apturēšanas aizturs ir atbrīvots",
+        "liveReleasedNote": "Jaunākais nolasījums rāda, ka aizturs ir atbrīvots. Nepieņemiet, ka tiešā tirdzniecība ir apturēta.",
+        "liveUnknownHeading": "Pastāvīgā apturēšanas aiztura statuss nav zināms"
       },
       "errors": {
         "denied": "Atļauja liegta. Tiešo tirdzniecību var apturēt tikai pilnvarots aktīvs cilvēks-operators.",
         "invalid_reason": "Apturēšanas iemesls noraidīts. Ievadiet netukšu iemeslu līdz 256 rakstzīmēm.",
-        "unknown_outcome": "Apturēšanas iznākums nav zināms, jo netika saņemts apstiprinājums. Pirms pieņemt, ka tirdzniecība apturēta, atsvaidziniet statusu."
+        "unknown_outcome": "Apturēšanas iznākums nav zināms, jo netika saņemts apstiprinājums. Pirms pieņemt, ka tirdzniecība apturēta, atsvaidziniet statusu.",
+        "offline": "Šķiet, ka esat bezsaistē — apturēšanas pieprasījums netika nosūtīts. Pievienojieties vēlreiz un apstipriniet atkārtoti, lai apturētu tiešo tirdzniecību."
       }
     }
   },

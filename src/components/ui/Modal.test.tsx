@@ -64,7 +64,7 @@ describe('Modal', () => {
     fireEvent.click(closeButton)
     expect(onClose).toHaveBeenCalledOnce()
   })
-  it('calls onClose when ESC key is pressed', () => {
+  it('calls onClose when ESC key is pressed and prevents default native dismissal', () => {
     const onClose = vi.fn()
 
     render(
@@ -72,8 +72,72 @@ describe('Modal', () => {
         <div>Modal content</div>
       </Modal>
     )
-    fireEvent.keyDown(document, { key: 'Escape' })
+    const event = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })
+
+    document.dispatchEvent(event)
+    expect(event.defaultPrevented).toBe(true)
     expect(onClose).toHaveBeenCalledOnce()
+  })
+  it('prevents native dialog cancel dismissal while onClose guards against closing and restores state cleanly on close and reopen', () => {
+    let blockClose = true
+    const onClose = vi.fn(() => {
+      if (!blockClose) {
+        isOpen = false
+      }
+    })
+    let isOpen = true
+
+    const { rerender } = render(
+      <Modal open={isOpen} onClose={onClose}>
+        <div>Pending modal content</div>
+      </Modal>
+    )
+    const dialog = document.querySelector('dialog')
+
+    expect(dialog).not.toBeNull()
+    expect(dialog).toHaveAttribute('open')
+    expect(document.body.style.overflow).toBe('hidden')
+
+    const escEvent = new KeyboardEvent('keydown', {
+      key: 'Escape',
+      bubbles: true,
+      cancelable: true,
+    })
+
+    document.dispatchEvent(escEvent)
+    expect(escEvent.defaultPrevented).toBe(true)
+    expect(onClose).toHaveBeenCalledTimes(1)
+    expect(dialog).toHaveAttribute('open')
+
+    const cancelEvent = new Event('cancel', { bubbles: false, cancelable: true })
+
+    dialog?.dispatchEvent(cancelEvent)
+    expect(cancelEvent.defaultPrevented).toBe(true)
+    expect(onClose).toHaveBeenCalledTimes(2)
+    expect(dialog).toHaveAttribute('open')
+    expect(screen.getByText('Pending modal content')).toBeInTheDocument()
+
+    blockClose = false
+    onClose()
+    rerender(
+      <Modal open={isOpen} onClose={onClose}>
+        <div>Pending modal content</div>
+      </Modal>
+    )
+    expect(document.body.style.overflow).toBe('unset')
+    expect(screen.queryByText('Pending modal content')).not.toBeInTheDocument()
+
+    isOpen = true
+    rerender(
+      <Modal open={isOpen} onClose={onClose}>
+        <div>Pending modal content</div>
+      </Modal>
+    )
+    const reopenedDialog = document.querySelector('dialog')
+
+    expect(reopenedDialog).toHaveAttribute('open')
+    expect(document.body.style.overflow).toBe('hidden')
+    expect(screen.getByText('Pending modal content')).toBeInTheDocument()
   })
   it('does not close on ESC that an inner layer already handled (defaultPrevented)', () => {
     const onClose = vi.fn()

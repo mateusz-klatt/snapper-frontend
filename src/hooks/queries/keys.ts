@@ -125,6 +125,7 @@ export const queryKeys = {
   settings: (category?: string, asOf?: string | null) => ['settings', category, asOf] as const,
   liveTradingMode: ['settings', 'live-trading-mode'] as const,
   liveHaltStatus: ['live-halt', 'status'] as const,
+  liveHaltStatusForEpoch: (epoch: number) => ['live-halt', 'status', epoch] as const,
   settingCategories: (asOf: string | null) => ['settings', 'categories', asOf] as const,
   users: (includeInactive: boolean, asOf: string | null) =>
     ['users', includeInactive, asOf] as const,

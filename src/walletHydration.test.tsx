@@ -20,17 +20,16 @@ vi.mock('./hooks/queries/live-safety', () => ({
   useLiveTradingMode: () => ({
     authorized: false,
     isPending: false,
+    isFetching: false,
     data: undefined,
     error: null,
-    dataUpdatedAt: 0,
   }),
   useLiveHaltStatus: () => ({
     authorized: false,
     isPending: false,
+    isFetching: false,
     data: undefined,
     error: null,
-    dataUpdatedAt: 0,
-    refetch: vi.fn(),
   }),
   useStopLiveTrading: () => ({
     mutateAsync: vi.fn(),

@@ -95,7 +95,9 @@
       "latchedAt": "Reteszelve: {{time}}",
       "cancelsSummary": "Aktív élő megbízások: {{pending}} folyamatban · {{failed}} sikertelen",
       "cancelsNone": "Ebben a körben nem jelentettek aktív élő megbízást.",
-      "sweepError": "Az utolsó törlési kör hibát jelzett; a tőzsdei törlés hiányos lehet."
+      "sweepError": "Az utolsó törlési kör hibát jelzett; a tőzsdei törlés hiányos lehet.",
+      "protectionUnconfirmed": "A védőmegbízások törlési állapota még nem megerősített.",
+      "protectionCancelledWithOpenPositions": "Védőmegbízások törlődtek, miközben nyitott pozíciók maradtak. Azonnal ellenőrizze a nyitott pozíciókat."
     },
     "liveHaltStop": {
       "trigger": "Élő kereskedés leállítása",
@@ -125,12 +127,17 @@
         "notLatchedHeading": "A tartós megállítási retesz nem aktív",
         "alreadyLatchedNote": "Az élő kereskedés már reteszelve volt; a törlési kör újra lefutott a fennmaradó megbízásokra.",
         "notProofNote": "A reteszelt állapot blokkolja az új élő belépéseket, de önmagában nem bizonyítja, hogy minden nyitott tőzsdei megbízás törlődött.",
-        "protectionUnconfirmed": "A védőmegbízások törlési állapota még nem megerősített."
+        "liveStatusHeading": "Tartós leállítási retesz aktuális állapota",
+        "receiptHeading": "Leállítási kérés nyugtája",
+        "liveReleasedHeading": "A tartós leállítási retesz ki van oldva",
+        "liveReleasedNote": "A legutóbbi lekérdezés szerint a retesz ki van oldva. Ne feltételezd, hogy az élő kereskedés leállt.",
+        "liveUnknownHeading": "A tartós leállítási retesz állapota ismeretlen"
       },
       "errors": {
         "denied": "Hozzáférés megtagadva. Csak jogosult, aktív emberi operátor állíthatja le az élő kereskedést.",
         "invalid_reason": "A leállítás oka elutasítva. Adjon meg legfeljebb 256 karakteres, nem üres okot.",
-        "unknown_outcome": "A leállítás eredménye ismeretlen, mert nem érkezett visszaigazolás. Frissítse a retesz állapotát, mielőtt megállítottnak tekinti a kereskedést."
+        "unknown_outcome": "A leállítás eredménye ismeretlen, mert nem érkezett visszaigazolás. Frissítse a retesz állapotát, mielőtt megállítottnak tekinti a kereskedést.",
+        "offline": "Úgy tűnik, offline vagy — nem került elküldésre leállítási kérés. Csatlakozz újra, majd erősítsd meg ismét az élő kereskedés leállítását."
       }
     }
   },

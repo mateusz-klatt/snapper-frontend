@@ -95,7 +95,9 @@
       "latchedAt": "Kyçur në {{time}}",
       "cancelsSummary": "Porosi aktive live: {{pending}} në pritje · {{failed}} të dështuara",
       "cancelsNone": "Nuk u raportuan porosi aktive live në këtë kontroll.",
-      "sweepError": "Kontrolli i fundit i anulimit raportoi gabim; anulimi në bursë mund të jetë i paplotë."
+      "sweepError": "Kontrolli i fundit i anulimit raportoi gabim; anulimi në bursë mund të jetë i paplotë.",
+      "protectionUnconfirmed": "Statusi i anulimit të porosive mbrojtëse nuk është konfirmuar ende.",
+      "protectionCancelledWithOpenPositions": "Porositë mbrojtëse u anuluan ndërsa pozicionet mbeten të hapura. Kontrolloni menjëherë pozicionet e hapura."
     },
     "liveHaltStop": {
       "trigger": "Ndalo tregtimin live",
@@ -125,12 +127,17 @@
         "notLatchedHeading": "Kyçi i qëndrueshëm i ndalimit nuk është aktiv",
         "alreadyLatchedNote": "Tregtimi live ishte tashmë i kyçur; kontrolli i anulimit u riekzekutua për porositë e mbetura.",
         "notProofNote": "Gjendja e kyçur bllokon hyrjet e reja live, por vetë nuk provon se çdo porosi e hapur në bursë është anuluar.",
-        "protectionUnconfirmed": "Statusi i anulimit të porosive mbrojtëse nuk është konfirmuar ende."
+        "liveStatusHeading": "Statusi aktual i bllokimit të përhershëm",
+        "receiptHeading": "Fatura e kërkesës së ndalimit",
+        "liveReleasedHeading": "Bllokimi i përhershëm i ndalimit është çliruar",
+        "liveReleasedNote": "Leximi më i fundit raporton se bllokimi është çliruar. Mos supozoni se tregtimi live është ndalur.",
+        "liveUnknownHeading": "Statusi i bllokimit të përhershëm është i panjohur"
       },
       "errors": {
         "denied": "Leja u refuzua. Vetëm një operator njerëzor aktiv i autorizuar mund të ndalojë tregtimin live.",
         "invalid_reason": "Arsyeja u refuzua. Vendosni një arsye jo të zbrazët deri në 256 karaktere.",
-        "unknown_outcome": "Rezultati i ndalimit është i panjohur sepse nuk u mor konfirmim. Rifreskoni statusin e kyçit para se të supozoni se tregtimi u ndalua."
+        "unknown_outcome": "Rezultati i ndalimit është i panjohur sepse nuk u mor konfirmim. Rifreskoni statusin e kyçit para se të supozoni se tregtimi u ndalua.",
+        "offline": "Duket se jeni jashtë linje — asnjë kërkesë ndalimi nuk u dërgua. Rilidhuni dhe konfirmoni sërish për të ndalur tregtimin live."
       }
     }
   },

@@ -95,7 +95,9 @@
       "latchedAt": "Lukittu {{time}}",
       "cancelsSummary": "Avoimet live-toimeksiannot: {{pending}} vireillä · {{failed}} epäonnistui",
       "cancelsNone": "Tässä tarkistuksessa ei raportoitu avoimia live-toimeksiantoja.",
-      "sweepError": "Viimeisin peruutuskierros ilmoitti virheestä; pörssiperuutukset voivat olla keskeneräisiä."
+      "sweepError": "Viimeisin peruutuskierros ilmoitti virheestä; pörssiperuutukset voivat olla keskeneräisiä.",
+      "protectionUnconfirmed": "Suojatoimeksiantojen peruutustilaa ei ole vielä vahvistettu.",
+      "protectionCancelledWithOpenPositions": "Suojatoimeksiantoja peruttiin samalla kun positioita on yhä auki. Tarkista avoimet positiot heti."
     },
     "liveHaltStop": {
       "trigger": "Pysäytä live-kaupankäynti",
@@ -125,12 +127,17 @@
         "notLatchedHeading": "Pysyvä pysäytyslukko ei ole aktiivinen",
         "alreadyLatchedNote": "Live-kaupankäynti oli jo lukittu; peruutuskierros ajettiin uudelleen jäljellä oleville toimeksiannoille.",
         "notProofNote": "Lukittu tila estää uudet live-merkinnät, mutta ei yksin todista, että jokainen avoin pörssitoimeksianto on peruttu.",
-        "protectionUnconfirmed": "Suojatoimeksiantojen peruutustilaa ei ole vielä vahvistettu."
+        "liveStatusHeading": "Nykyinen pysyvän pysäytyslukon tila",
+        "receiptHeading": "Pysäytyspyynnön kuittaus",
+        "liveReleasedHeading": "Pysyvä pysäytyslukko on vapautettu",
+        "liveReleasedNote": "Viimeisin tilan luku ilmoittaa, että pysäytyslukko on vapautettu. Älä oleta live-kaupankäynnin olevan pysäytetty.",
+        "liveUnknownHeading": "Pysyvän pysäytyslukon tila on tuntematon"
       },
       "errors": {
         "denied": "Käyttö estetty. Vain valtuutettu aktiivinen ihmisoperaattori voi pysäyttää live-kaupankäynnin.",
         "invalid_reason": "Pysäytyksen syy hylättiin. Anna ei-tyhjä, enintään 256 merkin syy.",
-        "unknown_outcome": "Pysäytyksen tulos on tuntematon, koska vahvistusta ei saatu. Päivitä lukon tila ennen kuin oletat kaupankäynnin pysähtyneen."
+        "unknown_outcome": "Pysäytyksen tulos on tuntematon, koska vahvistusta ei saatu. Päivitä lukon tila ennen kuin oletat kaupankäynnin pysähtyneen.",
+        "offline": "Näytät olevan offline-tilassa — pysäytyspyyntöä ei lähetetty. Yhdistä uudelleen ja vahvista uudestaan pysäyttääksesi live-kaupankäynnin."
       }
     }
   },

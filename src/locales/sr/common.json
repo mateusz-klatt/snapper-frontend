@@ -95,7 +95,9 @@
       "latchedAt": "Zaključano {{time}}",
       "cancelsSummary": "Aktivni nalozi uživo: {{pending}} na čekanju · {{failed}} neuspelo",
       "cancelsNone": "Nema aktivnih naloga uživo prijavljenih u ovom prolazu.",
-      "sweepError": "Poslednji prolaz otkazivanja prijavio je grešku; otkazivanje na berzi možda nije potpuno."
+      "sweepError": "Poslednji prolaz otkazivanja prijavio je grešku; otkazivanje na berzi možda nije potpuno.",
+      "protectionUnconfirmed": "Status otkazivanja zaštitnih naloga još nije potvrđen.",
+      "protectionCancelledWithOpenPositions": "Zaštitni nalozi su otkazani dok pozicije ostaju otvorene. Odmah pregledajte otvorene pozicije."
     },
     "liveHaltStop": {
       "trigger": "Zaustavi trgovanje uživo",
@@ -125,12 +127,17 @@
         "notLatchedHeading": "Trajna brava zaustavljanja nije aktivna",
         "alreadyLatchedNote": "Trgovanje uživo je već bilo zaključano; prolaz otkazivanja je ponovo pokrenut za preostale naloge.",
         "notProofNote": "Zaključano stanje blokira nove ulaze uživo, ali samo po sebi ne dokazuje da je svaki otvoreni nalog na berzi otkazan.",
-        "protectionUnconfirmed": "Status otkazivanja zaštitnih naloga još nije potvrđen."
+        "liveStatusHeading": "Тренутни статус трајне браве заустављања",
+        "receiptHeading": "Потврда захтева за заустављање",
+        "liveReleasedHeading": "Трајна брава заустављања је отпуштена",
+        "liveReleasedNote": "Најновије очитавање показује да је брава отпуштена. Не претпостављајте да је трговање уживо заустављено.",
+        "liveUnknownHeading": "Статус трајне браве заустављања је непознат"
       },
       "errors": {
         "denied": "Pristup odbijen. Samo ovlašćeni aktivni ljudski operator može zaustaviti trgovanje uživo.",
         "invalid_reason": "Razlog zaustavljanja je odbijen. Unesite neprazan razlog do 256 znakova.",
-        "unknown_outcome": "Ishod zaustavljanja je nepoznat jer potvrda nije primljena. Osvežite status brave pre pretpostavke da je trgovanje zaustavljeno."
+        "unknown_outcome": "Ishod zaustavljanja je nepoznat jer potvrda nije primljena. Osvežite status brave pre pretpostavke da je trgovanje zaustavljeno.",
+        "offline": "Изгледа да сте ван мреже — захтев за заустављање није послат. Повежите се поново и потврдите опет да зауставите трговање уживо."
       }
     }
   },

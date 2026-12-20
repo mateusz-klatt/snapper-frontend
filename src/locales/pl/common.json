@@ -95,7 +95,9 @@
       "latchedAt": "Zatrzaśnięto {{time}}",
       "cancelsSummary": "Aktywne zlecenia live: {{pending}} w toku · {{failed}} nieudane",
       "cancelsNone": "Brak aktywnych zleceń live w tym przeglądzie.",
-      "sweepError": "Ostatni przebieg anulowania zgłosił błąd; anulowanie na giełdzie może być niepełne."
+      "sweepError": "Ostatni przebieg anulowania zgłosił błąd; anulowanie na giełdzie może być niepełne.",
+      "protectionUnconfirmed": "Stan anulowania zleceń ochronnych nie jest jeszcze potwierdzony.",
+      "protectionCancelledWithOpenPositions": "Zlecenia ochronne zostały anulowane, podczas gdy pozycje pozostają otwarte. Natychmiast sprawdź otwarte pozycje."
     },
     "liveHaltStop": {
       "trigger": "Zatrzymaj handel live",
@@ -125,12 +127,17 @@
         "notLatchedHeading": "Trwały zatrzask zatrzymania nie jest aktywny",
         "alreadyLatchedNote": "Handel live był już zatrzaśnięty; ponowiono przebieg anulowania pozostałych aktywnych zleceń.",
         "notProofNote": "Zatrzaśnięty stan blokuje nowe wejścia live, ale sam w sobie nie dowodzi, że każde otwarte zlecenie na giełdzie zostało anulowane.",
-        "protectionUnconfirmed": "Stan anulowania zleceń ochronnych nie jest jeszcze potwierdzony."
+        "liveStatusHeading": "Bieżący stan trwałego zatrzasku",
+        "receiptHeading": "Potwierdzenie żądania zatrzymania",
+        "liveReleasedHeading": "Trwały zatrzask zatrzymania jest zwolniony",
+        "liveReleasedNote": "Ostatni odczyt wskazuje, że zatrzask zatrzymania jest zwolniony. Nie zakładaj, że handel live jest zatrzymany.",
+        "liveUnknownHeading": "Stan trwałego zatrzasku jest nieznany"
       },
       "errors": {
         "denied": "Brak uprawnień. Tylko uprawniony aktywny operator-człowiek może zatrzymać handel live.",
         "invalid_reason": "Powód zatrzymania został odrzucony. Podaj niepusty powód o długości do 256 znaków.",
-        "unknown_outcome": "Wynik zatrzymania jest nieznany, ponieważ nie otrzymano potwierdzenia. Odśwież stan zatrzasku, zanim założysz, że handel live został zatrzymany."
+        "unknown_outcome": "Wynik zatrzymania jest nieznany, ponieważ nie otrzymano potwierdzenia. Odśwież stan zatrzasku, zanim założysz, że handel live został zatrzymany.",
+        "offline": "Wygląda na to, że jesteś offline — żądanie zatrzymania nie zostało wysłane. Połącz się ponownie i potwierdź jeszcze raz, aby zatrzymać handel live."
       }
     }
   },

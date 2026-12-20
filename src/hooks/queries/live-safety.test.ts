@@ -1,61 +1,91 @@
 import { createElement, type ReactNode } from 'react'
-import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { renderHook, waitFor } from '@testing-library/react'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { act, renderHook, waitFor } from '@testing-library/react'
+import { QueryClient, QueryClientProvider, onlineManager } from '@tanstack/react-query'
 import { useLiveHaltStatus, useLiveTradingMode, useStopLiveTrading } from './live-safety'
-import { getLiveHaltStatus, getLiveTradingMode, stopLiveTrading } from '../../lib/api/live-safety'
-import { queryKeys } from './keys'
+import {
+  OfflineLiveStopError,
+  getLiveHaltStatus,
+  getLiveTradingMode,
+  isBrowserOffline,
+  stopLiveTrading,
+  type LiveHaltStatusReadResult,
+} from '../../lib/api/live-safety'
+import { fenceLiveHaltReads, useLiveHaltFenceStore } from '../../lib/liveSafetyFence'
+import { deriveHaltLatchDisplay } from '../../lib/liveSafetyTruth'
 import { useAuth } from '../../stores/auth'
 import { Permission } from '../../types/permissions.generated'
+import type { LiveHaltSweepReport } from '../../types/api'
 
-vi.mock('../../lib/api/live-safety', () => ({
-  getLiveTradingMode: vi.fn(),
-  getLiveHaltStatus: vi.fn(),
-  stopLiveTrading: vi.fn(),
-}))
+vi.mock('../../lib/api/live-safety', async importOriginal => {
+  const actual = await importOriginal<typeof import('../../lib/api/live-safety')>()
+
+  return {
+    ...actual,
+    getLiveTradingMode: vi.fn(),
+    getLiveHaltStatus: vi.fn(),
+    isBrowserOffline: vi.fn(() => false),
+    stopLiveTrading: vi.fn(),
+  }
+})
 
 vi.mock('../../stores/auth', () => ({
   useAuth: vi.fn(),
 }))
 
-const createWrapper = () => {
+const makeSweepReport = (latched: boolean): LiveHaltSweepReport => ({
+  state: {
+    latched,
+    episode_id: latched ? 'ep-1' : null,
+    reason: latched ? 'halt' : '',
+    actor_kind: latched ? 'owner' : 'system',
+    actor: latched ? 'owner-1' : 'system',
+    latched_at: latched ? '2026-12-20T14:00:00Z' : null,
+    changed_at: '2026-12-20T14:00:00Z',
+  },
+  already_latched: latched,
+  results: [],
+  sweep_error: null,
+  protection: {
+    protective_cancels_state: 'known',
+    cancelled_protective_orders: [],
+    open_positions: [],
+  },
+})
+
+const createHarness = () => {
   const queryClient = new QueryClient({
     defaultOptions: {
       queries: { retry: false },
     },
   })
 
-  return function Wrapper({ children }: { children: ReactNode }) {
-    return createElement(QueryClientProvider, { client: queryClient }, children)
-  }
+  const wrapper = ({ children }: { children: ReactNode }) =>
+    createElement(QueryClientProvider, { client: queryClient }, children)
+
+  return { queryClient, wrapper }
 }
 
 describe('live-safety query hooks', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    onlineManager.setOnline(true)
+    vi.mocked(isBrowserOffline).mockReturnValue(false)
+    useLiveHaltFenceStore.getState().reset()
     vi.mocked(getLiveTradingMode).mockResolvedValue({
       mode: 'halted',
       updatedAt: '2026-12-20T14:00:00Z',
+      readStartedAt: Date.now(),
     })
     vi.mocked(getLiveHaltStatus).mockResolvedValue({
-      state: {
-        latched: false,
-        episode_id: null,
-        reason: '',
-        actor_kind: 'system',
-        actor: 'system',
-        latched_at: null,
-        changed_at: '2026-12-20T14:00:00Z',
-      },
-      already_latched: false,
-      results: [],
-      sweep_error: null,
-      protection: {
-        protective_cancels_state: 'known',
-        cancelled_protective_orders: [],
-        open_positions: [],
-      },
+      report: makeSweepReport(false),
+      readStartedAt: Date.now(),
+      epoch: 0,
     })
+  })
+
+  afterEach(() => {
+    onlineManager.setOnline(true)
   })
 
   it('fetches live trading mode for users with READ_SYSTEM_SETTINGS or CONFIGURE_SYSTEM', async () => {
@@ -66,7 +96,8 @@ describe('live-safety query hooks', () => {
         user: { effective_permissions: [permission] },
       } as unknown as ReturnType<typeof useAuth>)
 
-      const { result } = renderHook(() => useLiveTradingMode(), { wrapper: createWrapper() })
+      const { wrapper } = createHarness()
+      const { result } = renderHook(() => useLiveTradingMode(), { wrapper })
 
       await waitFor(() => expect(result.current.isSuccess).toBe(true))
       expect(result.current.authorized).toBe(true)
@@ -80,7 +111,8 @@ describe('live-safety query hooks', () => {
       user: { effective_permissions: [Permission.READ_ORDERS] },
     } as unknown as ReturnType<typeof useAuth>)
 
-    const { result } = renderHook(() => useLiveTradingMode(), { wrapper: createWrapper() })
+    const { wrapper } = createHarness()
+    const { result } = renderHook(() => useLiveTradingMode(), { wrapper })
 
     await waitFor(() => expect(result.current.fetchStatus).toBe('idle'))
     expect(result.current.authorized).toBe(false)
@@ -91,7 +123,7 @@ describe('live-safety query hooks', () => {
       user: null,
     } as unknown as ReturnType<typeof useAuth>)
 
-    const unauth = renderHook(() => useLiveTradingMode(), { wrapper: createWrapper() })
+    const unauth = renderHook(() => useLiveTradingMode(), { wrapper: createHarness().wrapper })
 
     expect(unauth.result.current.authorized).toBe(false)
     expect(getLiveTradingMode).not.toHaveBeenCalled()
@@ -103,7 +135,8 @@ describe('live-safety query hooks', () => {
       user: { effective_permissions: [Permission.STOP_LIVE_TRADING] },
     } as unknown as ReturnType<typeof useAuth>)
 
-    const { result } = renderHook(() => useLiveHaltStatus(), { wrapper: createWrapper() })
+    const { wrapper } = createHarness()
+    const { result } = renderHook(() => useLiveHaltStatus(), { wrapper })
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true))
     expect(result.current.authorized).toBe(true)
@@ -115,53 +148,267 @@ describe('live-safety query hooks', () => {
       user: { effective_permissions: [Permission.READ_SYSTEM_SETTINGS] },
     } as unknown as ReturnType<typeof useAuth>)
 
-    const auditor = renderHook(() => useLiveHaltStatus(), { wrapper: createWrapper() })
+    const auditor = renderHook(() => useLiveHaltStatus(), { wrapper: createHarness().wrapper })
 
     await waitFor(() => expect(auditor.result.current.fetchStatus).toBe('idle'))
     expect(auditor.result.current.authorized).toBe(false)
     expect(getLiveHaltStatus).not.toHaveBeenCalled()
   })
 
-  it('posts stopLiveTrading and invalidates liveHaltStatus on both success and failure', async () => {
-    const queryClient = new QueryClient({
-      defaultOptions: {
-        queries: { retry: false },
-      },
-    })
-    const invalidateSpy = vi.spyOn(queryClient, 'invalidateQueries')
-    const wrapper = ({ children }: { children: ReactNode }) =>
-      createElement(QueryClientProvider, { client: queryClient }, children)
+  it('rejects offline stop attempts immediately and never queues or replays a POST on reconnect', async () => {
+    onlineManager.setOnline(false)
+    vi.mocked(isBrowserOffline).mockReturnValue(true)
 
-    vi.mocked(stopLiveTrading).mockResolvedValueOnce({
-      state: {
-        latched: true,
-        episode_id: 'ep-721',
-        reason: 'manual stop',
-        actor_kind: 'owner',
-        actor: 'owner-1',
-        latched_at: '2026-12-20T14:25:00Z',
-        changed_at: '2026-12-20T14:25:00Z',
-      },
-      already_latched: false,
-      results: [],
-      sweep_error: null,
-      protection: {
-        protective_cancels_state: 'known',
-        cancelled_protective_orders: [],
-        open_positions: [],
-      },
-    })
-
+    const { wrapper } = createHarness()
     const { result } = renderHook(() => useStopLiveTrading(), { wrapper })
 
-    await result.current.mutateAsync('manual stop')
-    expect(stopLiveTrading).toHaveBeenCalledWith('manual stop')
-    expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: queryKeys.liveHaltStatus })
+    await expect(result.current.mutateAsync('offline stop')).rejects.toBeInstanceOf(
+      OfflineLiveStopError
+    )
+    expect(stopLiveTrading).not.toHaveBeenCalled()
+    expect(useLiveHaltFenceStore.getState().epoch).toBe(0)
 
-    invalidateSpy.mockClear()
-    vi.mocked(stopLiveTrading).mockRejectedValueOnce(new TypeError('network lost'))
+    act(() => {
+      vi.mocked(isBrowserOffline).mockReturnValue(false)
+      onlineManager.setOnline(true)
+    })
+    await Promise.resolve()
 
-    await expect(result.current.mutateAsync('retry stop')).rejects.toThrow('network lost')
-    expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: queryKeys.liveHaltStatus })
+    expect(stopLiveTrading).not.toHaveBeenCalled()
+
+    vi.mocked(stopLiveTrading).mockResolvedValueOnce(makeSweepReport(true))
+    await act(async () => {
+      await result.current.mutateAsync('fresh online stop')
+    })
+    expect(stopLiveTrading).toHaveBeenCalledTimes(1)
+    expect(stopLiveTrading).toHaveBeenCalledWith('fresh online stop')
+  })
+
+  it('fences delayed bootstrap released GET across stop POST so old GET cannot overwrite post-stop truth', async () => {
+    vi.mocked(useAuth).mockReturnValue({
+      isAuthenticated: true,
+      user: { effective_permissions: [Permission.STOP_LIVE_TRADING] },
+    } as unknown as ReturnType<typeof useAuth>)
+
+    let resolveBootstrap!: (val: LiveHaltStatusReadResult) => void
+    let resolvePostStop!: (val: LiveHaltStatusReadResult) => void
+    const signals: Array<AbortSignal | undefined> = []
+
+    vi.mocked(getLiveHaltStatus)
+      .mockImplementationOnce(signal => {
+        signals.push(signal)
+
+        return new Promise<LiveHaltStatusReadResult>(resolve => {
+          resolveBootstrap = resolve
+        })
+      })
+      .mockImplementationOnce(signal => {
+        signals.push(signal)
+
+        return new Promise<LiveHaltStatusReadResult>(resolve => {
+          resolvePostStop = resolve
+        })
+      })
+    vi.mocked(stopLiveTrading).mockResolvedValueOnce(makeSweepReport(true))
+
+    const { wrapper } = createHarness()
+    const { result } = renderHook(
+      () => ({
+        status: useLiveHaltStatus(),
+        stop: useStopLiveTrading(),
+      }),
+      { wrapper }
+    )
+
+    await waitFor(() => expect(getLiveHaltStatus).toHaveBeenCalledTimes(1))
+
+    await act(async () => {
+      await result.current.stop.mutateAsync('operator stop')
+    })
+
+    expect(signals[0]?.aborted).toBe(true)
+    await waitFor(() => expect(getLiveHaltStatus).toHaveBeenCalledTimes(2))
+
+    await act(async () => {
+      resolveBootstrap({ report: makeSweepReport(false), readStartedAt: Date.now(), epoch: 0 })
+      await Promise.resolve()
+    })
+
+    const beforePostStopResolves = deriveHaltLatchDisplay(
+      {
+        authorized: result.current.status.authorized,
+        isPending: result.current.status.isPending,
+        isFetching: result.current.status.isFetching,
+        data: result.current.status.data,
+        error: result.current.status.error,
+      },
+      Date.now(),
+      useLiveHaltFenceStore.getState().epoch
+    )
+
+    expect(beforePostStopResolves.status).toBe('unknown')
+
+    await act(async () => {
+      resolvePostStop({
+        report: makeSweepReport(true),
+        readStartedAt: Date.now(),
+        epoch: useLiveHaltFenceStore.getState().epoch,
+      })
+      await Promise.resolve()
+    })
+
+    await waitFor(() => expect(result.current.status.data?.report.state.latched).toBe(true))
+  })
+
+  it('demotes pre-attempt released status immediately to unknown when stop POST aborts and post-settlement GET is held', async () => {
+    vi.mocked(useAuth).mockReturnValue({
+      isAuthenticated: true,
+      user: { effective_permissions: [Permission.STOP_LIVE_TRADING] },
+    } as unknown as ReturnType<typeof useAuth>)
+
+    vi.mocked(getLiveHaltStatus)
+      .mockResolvedValueOnce({
+        report: makeSweepReport(false),
+        readStartedAt: Date.now(),
+        epoch: 0,
+      })
+      .mockImplementationOnce(() => new Promise<LiveHaltStatusReadResult>(() => undefined))
+    vi.mocked(stopLiveTrading).mockRejectedValueOnce(new TypeError('Failed to fetch'))
+
+    const { wrapper } = createHarness()
+    const { result } = renderHook(
+      () => ({
+        status: useLiveHaltStatus(),
+        stop: useStopLiveTrading(),
+      }),
+      { wrapper }
+    )
+
+    await waitFor(() => expect(result.current.status.data?.report.state.latched).toBe(false))
+
+    await act(async () => {
+      await expect(result.current.stop.mutateAsync('aborted stop')).rejects.toThrow(
+        'Failed to fetch'
+      )
+    })
+
+    await waitFor(() => expect(getLiveHaltStatus).toHaveBeenCalledTimes(2))
+    const afterAbortedStop = deriveHaltLatchDisplay(
+      {
+        authorized: result.current.status.authorized,
+        isPending: result.current.status.isPending,
+        isFetching: result.current.status.isFetching,
+        data: result.current.status.data,
+        error: result.current.status.error,
+      },
+      Date.now(),
+      useLiveHaltFenceStore.getState().epoch
+    )
+
+    expect(afterAbortedStop.status).toBe('unknown')
+  })
+
+  it('cancels a delayed bootstrap GET on fence advance, ignores its late released response, and accepts post-event latched or failed replacement reads', async () => {
+    vi.mocked(useAuth).mockReturnValue({
+      isAuthenticated: true,
+      user: { effective_permissions: [Permission.STOP_LIVE_TRADING] },
+    } as unknown as ReturnType<typeof useAuth>)
+
+    let resolveFirst!: (val: LiveHaltStatusReadResult) => void
+    let resolveSecond!: (val: LiveHaltStatusReadResult) => void
+    let rejectThird!: (err: Error) => void
+    const signals: Array<AbortSignal | undefined> = []
+
+    vi.mocked(getLiveHaltStatus)
+      .mockImplementationOnce(signal => {
+        signals.push(signal)
+
+        return new Promise<LiveHaltStatusReadResult>(resolve => {
+          resolveFirst = resolve
+        })
+      })
+      .mockImplementationOnce(signal => {
+        signals.push(signal)
+
+        return new Promise<LiveHaltStatusReadResult>(resolve => {
+          resolveSecond = resolve
+        })
+      })
+      .mockImplementationOnce(signal => {
+        signals.push(signal)
+
+        return new Promise<LiveHaltStatusReadResult>((_resolve, reject) => {
+          rejectThird = reject
+        })
+      })
+
+    const { queryClient, wrapper } = createHarness()
+    const { result } = renderHook(() => useLiveHaltStatus(), { wrapper })
+
+    await waitFor(() => expect(getLiveHaltStatus).toHaveBeenCalledTimes(1))
+
+    act(() => {
+      fenceLiveHaltReads(queryClient, { refetch: true })
+    })
+
+    await waitFor(() => expect(getLiveHaltStatus).toHaveBeenCalledTimes(2))
+    expect(signals[0]?.aborted).toBe(true)
+
+    await act(async () => {
+      resolveFirst({ report: makeSweepReport(false), readStartedAt: Date.now(), epoch: 0 })
+      await Promise.resolve()
+    })
+
+    const duringReplacement = deriveHaltLatchDisplay(
+      {
+        authorized: result.current.authorized,
+        isPending: result.current.isPending,
+        isFetching: result.current.isFetching,
+        data: result.current.data,
+        error: result.current.error,
+      },
+      Date.now(),
+      useLiveHaltFenceStore.getState().epoch
+    )
+
+    expect(duringReplacement.status).toBe('unknown')
+
+    await act(async () => {
+      resolveSecond({ report: makeSweepReport(true), readStartedAt: Date.now(), epoch: 1 })
+      await Promise.resolve()
+    })
+
+    await waitFor(() => expect(result.current.data?.report.state.latched).toBe(true))
+
+    act(() => {
+      fenceLiveHaltReads(queryClient, { refetch: true })
+    })
+
+    await waitFor(() => expect(getLiveHaltStatus).toHaveBeenCalledTimes(3))
+
+    await act(async () => {
+      rejectThird(new Error('replacement read failed'))
+      await Promise.resolve()
+    })
+
+    await waitFor(() => expect(result.current.isError).toBe(true))
+    const afterFailedReplacement = deriveHaltLatchDisplay(
+      {
+        authorized: result.current.authorized,
+        isPending: result.current.isPending,
+        isFetching: result.current.isFetching,
+        data: result.current.data,
+        error: result.current.error,
+      },
+      Date.now(),
+      useLiveHaltFenceStore.getState().epoch
+    )
+
+    expect(afterFailedReplacement).toEqual({
+      status: 'unknown',
+      unknownReason: 'failed',
+      fetchedAt: null,
+      report: null,
+    })
   })
 })

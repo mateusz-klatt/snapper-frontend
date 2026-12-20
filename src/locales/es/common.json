@@ -95,7 +95,9 @@
       "latchedAt": "Activado {{time}}",
       "cancelsSummary": "Órdenes en vivo activas: {{pending}} pendientes · {{failed}} fallidas",
       "cancelsNone": "No se reportaron órdenes en vivo activas en este barrido.",
-      "sweepError": "El último barrido de cancelación reportó un error; la cancelación en el mercado puede estar incompleta."
+      "sweepError": "El último barrido de cancelación reportó un error; la cancelación en el mercado puede estar incompleta.",
+      "protectionUnconfirmed": "El estado de cancelación de órdenes protectoras aún no está confirmado.",
+      "protectionCancelledWithOpenPositions": "Se cancelaron órdenes protectoras mientras quedan posiciones abiertas. Revise las posiciones abiertas de inmediato."
     },
     "liveHaltStop": {
       "trigger": "Detener trading en vivo",
@@ -125,12 +127,17 @@
         "notLatchedHeading": "El bloqueo persistente de detención no está activo",
         "alreadyLatchedNote": "El trading en vivo ya estaba bloqueado; se volvió a ejecutar el barrido de cancelación para las órdenes restantes.",
         "notProofNote": "El estado bloqueado impide nuevas entradas en vivo, pero no demuestra por sí solo que se haya cancelado cada orden abierta en el mercado.",
-        "protectionUnconfirmed": "El estado de cancelación de órdenes protectoras aún no está confirmado."
+        "liveStatusHeading": "Estado actual del bloqueo persistente",
+        "receiptHeading": "Comprobante de solicitud de detención",
+        "liveReleasedHeading": "El bloqueo persistente de detención está liberado",
+        "liveReleasedNote": "La última lectura indica que el bloqueo está liberado. No asuma que el trading en vivo está detenido.",
+        "liveUnknownHeading": "El estado del bloqueo persistente es desconocido"
       },
       "errors": {
         "denied": "Permiso denegado. Solo un operador humano activo y autorizado puede detener el trading en vivo.",
         "invalid_reason": "El motivo de detención fue rechazado. Introduzca un motivo no vacío de hasta 256 caracteres.",
-        "unknown_outcome": "El resultado es desconocido porque no se recibió confirmación. Actualice el estado del bloqueo antes de asumir que el trading se detuvo."
+        "unknown_outcome": "El resultado es desconocido porque no se recibió confirmación. Actualice el estado del bloqueo antes de asumir que el trading se detuvo.",
+        "offline": "Parece que está sin conexión: no se envió ninguna solicitud de detención. Vuelva a conectarse y confirme de nuevo para detener el trading en vivo."
       }
     }
   },

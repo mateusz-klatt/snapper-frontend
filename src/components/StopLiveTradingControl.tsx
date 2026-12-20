@@ -1,11 +1,12 @@
 import React, { useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { OctagonAlert, RefreshCw, ShieldAlert, ShieldOff } from 'lucide-react'
+import { HelpCircle, OctagonAlert, RefreshCw, ShieldAlert, ShieldOff } from 'lucide-react'
 import { useStopLiveTrading } from '../hooks/queries/live-safety'
 import { LIVE_HALT_STOP_REASON_MAX_LENGTH } from '../lib/api/live-safety'
 import {
   canStopLiveTrading,
   classifyStopLiveTradingError,
+  deriveHaltProtectionWarning,
   summarizeHaltCancels,
   type HaltLatchDisplayState,
   type StopLiveTradingErrorKind,
@@ -15,8 +16,79 @@ import type { LiveHaltSweepReport } from '../types/api'
 import { Modal } from './ui/Modal'
 
 interface StopLiveTradingControlProps {
-  readonly latchStatus: HaltLatchDisplayState['status']
+  readonly latch: HaltLatchDisplayState
   readonly onRefreshStatus: () => void
+}
+
+interface SweepReportDetailsProps {
+  readonly report: LiveHaltSweepReport
+  readonly testIdPrefix: 'stop-live' | 'stop-result'
+}
+
+const SweepReportDetails: React.FC<SweepReportDetailsProps> = ({ report, testIdPrefix }) => {
+  const { t } = useTranslation('common')
+  const hasSweepError = typeof report.sweep_error === 'string' && report.sweep_error.length > 0
+  const protectionWarning = deriveHaltProtectionWarning(report)
+  const cancelSummary = summarizeHaltCancels(report)
+  const showDetailsCard = cancelSummary.total > 0 || !hasSweepError || protectionWarning !== null
+
+  return (
+    <div className='space-y-2'>
+      {hasSweepError && (
+        <div
+          role='alert'
+          data-testid={`${testIdPrefix}-sweep-error`}
+          className='rounded-xl border border-loss-200 bg-loss-50 p-3 text-xs font-medium text-loss-800'
+        >
+          {t('chrome.tradingSafety.sweepError')}
+        </div>
+      )}
+      {showDetailsCard && (
+        <div className='space-y-2 rounded-xl border border-dark-600 bg-dark-700 p-3 text-xs text-muted-700'>
+          {cancelSummary.total > 0 ? (
+            <>
+              <div className='font-semibold text-alpine-900'>
+                {t('chrome.tradingSafety.cancelsSummary', {
+                  pending: cancelSummary.pendingCount,
+                  failed: cancelSummary.failedCount,
+                })}
+              </div>
+              <ul className='space-y-1.5' data-testid={`${testIdPrefix}-orders`}>
+                {report.results.map(item => (
+                  <li
+                    key={`${item.exchange}:${item.instrument}:${item.attempt}:${item.outcome}:${item.target_command_public_id}`}
+                    className='flex flex-wrap items-center justify-between gap-2 rounded-lg border border-dark-600 bg-alpine-50 px-2.5 py-1.5'
+                  >
+                    <span className='font-medium text-alpine-900'>
+                      {item.exchange} · {item.instrument}
+                    </span>
+                    <span className='tabular-nums text-muted-600'>
+                      {t(`chrome.liveHaltStop.outcomes.${item.outcome}`)}
+                      {item.attempt > 0
+                        ? ` · ${t('chrome.liveHaltStop.attemptLabel', { attempt: item.attempt })}`
+                        : ''}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : !hasSweepError ? (
+            <div className='font-semibold text-alpine-900'>
+              {t('chrome.tradingSafety.cancelsNone')}
+            </div>
+          ) : null}
+          {protectionWarning === 'unconfirmed' && (
+            <p className='text-warning-700'>{t('chrome.tradingSafety.protectionUnconfirmed')}</p>
+          )}
+          {protectionWarning === 'cancelled_with_open_positions' && (
+            <p role='alert' className='font-medium text-loss-700'>
+              {t('chrome.tradingSafety.protectionCancelledWithOpenPositions')}
+            </p>
+          )}
+        </div>
+      )}
+    </div>
+  )
 }
 
 /**
@@ -24,11 +96,12 @@ interface StopLiveTradingControlProps {
  * human operators (``stop:live_trading``).
  *
  * Commits the account-wide durable live halt latch via ``POST /api/live-halt/stop``
- * after deliberate confirmation. Deliberately exposes no reset, mode change, or
+ * after deliberate confirmation. Displays live durable halt status alongside the
+ * historical POST receipt, and deliberately exposes no reset, mode change, or
  * enable control.
  */
 export const StopLiveTradingControl: React.FC<StopLiveTradingControlProps> = ({
-  latchStatus,
+  latch,
   onRefreshStatus,
 }) => {
   const { t } = useTranslation('common')
@@ -89,9 +162,7 @@ export const StopLiveTradingControl: React.FC<StopLiveTradingControlProps> = ({
     }
   }
 
-  const hasSweepError =
-    result !== null && typeof result.sweep_error === 'string' && result.sweep_error.length > 0
-  const currentLatchLabel = t(`chrome.tradingSafety.latchValues.${latchStatus}`)
+  const currentLatchLabel = t(`chrome.tradingSafety.latchValues.${latch.status}`)
 
   return (
     <>
@@ -210,72 +281,78 @@ export const StopLiveTradingControl: React.FC<StopLiveTradingControlProps> = ({
           </form>
         ) : (
           <div className='space-y-4 text-sm' data-testid='stop-live-trading-result'>
-            <div
-              className={
-                result.state.latched
-                  ? 'space-y-2 rounded-xl border border-loss-200 bg-loss-50 p-3 text-loss-800'
-                  : 'space-y-2 rounded-xl border border-warning-200 bg-warning-50 p-3 text-warning-800'
-              }
+            <section
+              className='space-y-2'
+              data-testid='stop-live-status'
+              data-status={latch.status}
             >
-              <div className='flex items-center gap-2 font-semibold'>
-                <ShieldOff size={16} aria-hidden='true' className='shrink-0' />
-                <span data-testid='stop-result-latch-status'>
-                  {result.state.latched
-                    ? t('chrome.liveHaltStop.result.latchedHeading')
-                    : t('chrome.liveHaltStop.result.notLatchedHeading')}
-                </span>
-              </div>
-              {result.already_latched && (
-                <p className='text-xs'>{t('chrome.liveHaltStop.result.alreadyLatchedNote')}</p>
+              <h4 className='text-xs font-semibold uppercase tracking-wide text-muted-600'>
+                {t('chrome.liveHaltStop.result.liveStatusHeading')}
+              </h4>
+              {latch.status === 'latched' && (
+                <>
+                  <div className='space-y-2 rounded-xl border border-loss-200 bg-loss-50 p-3 text-loss-800'>
+                    <div className='flex items-center gap-2 font-semibold'>
+                      <ShieldOff size={16} aria-hidden='true' className='shrink-0' />
+                      <span>{t('chrome.liveHaltStop.result.latchedHeading')}</span>
+                    </div>
+                    <p className='text-xs'>{t('chrome.liveHaltStop.result.notProofNote')}</p>
+                  </div>
+                  <SweepReportDetails report={latch.report} testIdPrefix='stop-live' />
+                </>
               )}
-              {result.state.latched && (
-                <p className='text-xs'>{t('chrome.liveHaltStop.result.notProofNote')}</p>
+              {latch.status === 'released' && (
+                <div
+                  role='alert'
+                  className='space-y-1.5 rounded-xl border border-warning-200 bg-warning-50 p-3 text-warning-800'
+                >
+                  <div className='flex items-center gap-2 font-semibold'>
+                    <ShieldAlert size={16} aria-hidden='true' className='shrink-0' />
+                    <span>{t('chrome.liveHaltStop.result.liveReleasedHeading')}</span>
+                  </div>
+                  <p className='text-xs'>{t('chrome.liveHaltStop.result.liveReleasedNote')}</p>
+                </div>
               )}
-            </div>
-            {hasSweepError && (
+              {latch.status === 'unknown' && (
+                <div className='space-y-1.5 rounded-xl border border-muted-300 bg-muted-100 p-3 text-muted-700'>
+                  <div className='flex items-center gap-2 font-semibold text-alpine-900'>
+                    <HelpCircle size={16} aria-hidden='true' className='shrink-0' />
+                    <span>{t('chrome.liveHaltStop.result.liveUnknownHeading')}</span>
+                  </div>
+                  <p className='text-xs'>
+                    {t(`chrome.tradingSafety.freshness.${latch.unknownReason}`)}
+                  </p>
+                </div>
+              )}
+            </section>
+            <section
+              className='space-y-2 border-t border-dark-600 pt-3'
+              data-testid='stop-post-receipt'
+            >
+              <h4 className='text-xs font-semibold uppercase tracking-wide text-muted-600'>
+                {t('chrome.liveHaltStop.result.receiptHeading')}
+              </h4>
               <div
-                role='alert'
-                data-testid='stop-result-sweep-error'
-                className='rounded-xl border border-loss-200 bg-loss-50 p-3 text-xs font-medium text-loss-800'
+                className={
+                  result.state.latched
+                    ? 'space-y-1.5 rounded-xl border border-loss-200 bg-loss-50 p-3 text-loss-800'
+                    : 'space-y-1.5 rounded-xl border border-warning-200 bg-warning-50 p-3 text-warning-800'
+                }
               >
-                {t('chrome.tradingSafety.sweepError')}
+                <div className='flex items-center gap-2 font-semibold'>
+                  <ShieldOff size={16} aria-hidden='true' className='shrink-0' />
+                  <span data-testid='stop-result-latch-status'>
+                    {result.state.latched
+                      ? t('chrome.liveHaltStop.result.latchedHeading')
+                      : t('chrome.liveHaltStop.result.notLatchedHeading')}
+                  </span>
+                </div>
+                {result.already_latched && (
+                  <p className='text-xs'>{t('chrome.liveHaltStop.result.alreadyLatchedNote')}</p>
+                )}
               </div>
-            )}
-            <div className='space-y-2 rounded-xl border border-dark-600 bg-dark-700 p-3 text-xs text-muted-700'>
-              <div className='font-semibold text-alpine-900'>
-                {result.results.length > 0
-                  ? t('chrome.tradingSafety.cancelsSummary', {
-                      pending: summarizeHaltCancels(result).pendingCount,
-                      failed: summarizeHaltCancels(result).failedCount,
-                    })
-                  : t('chrome.tradingSafety.cancelsNone')}
-              </div>
-              {result.results.length > 0 && (
-                <ul className='space-y-1.5' data-testid='stop-result-orders'>
-                  {result.results.map(item => (
-                    <li
-                      key={`${item.exchange}:${item.instrument}:${item.attempt}:${item.outcome}:${item.target_command_public_id}`}
-                      className='flex flex-wrap items-center justify-between gap-2 rounded-lg border border-dark-600 bg-alpine-50 px-2.5 py-1.5'
-                    >
-                      <span className='font-medium text-alpine-900'>
-                        {item.exchange} · {item.instrument}
-                      </span>
-                      <span className='tabular-nums text-muted-600'>
-                        {t(`chrome.liveHaltStop.outcomes.${item.outcome}`)}
-                        {item.attempt > 0
-                          ? ` · ${t('chrome.liveHaltStop.attemptLabel', { attempt: item.attempt })}`
-                          : ''}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {result.protection.protective_cancels_state !== 'known' && (
-                <p className='text-warning-700'>
-                  {t('chrome.liveHaltStop.result.protectionUnconfirmed')}
-                </p>
-              )}
-            </div>
+              <SweepReportDetails report={result} testIdPrefix='stop-result' />
+            </section>
             <div className='flex flex-col-reverse gap-2 border-t border-dark-600 pt-4 sm:flex-row'>
               <button
                 type='button'

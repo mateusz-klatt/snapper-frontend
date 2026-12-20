@@ -95,7 +95,9 @@
       "latchedAt": "Blocat la {{time}}",
       "cancelsSummary": "Ordine live active: {{pending}} în așteptare · {{failed}} eșuate",
       "cancelsNone": "Nu au fost raportate ordine live active în această scanare.",
-      "sweepError": "Ultima rundă de anulare a raportat o eroare; anularea pe piață poate fi incompletă."
+      "sweepError": "Ultima rundă de anulare a raportat o eroare; anularea pe piață poate fi incompletă.",
+      "protectionUnconfirmed": "Starea anulării ordinelor de protecție nu este încă confirmată.",
+      "protectionCancelledWithOpenPositions": "Ordine de protecție au fost anulate în timp ce rămân poziții deschise. Verificați imediat pozițiile deschise."
     },
     "liveHaltStop": {
       "trigger": "Oprește tranzacționarea live",
@@ -125,12 +127,17 @@
         "notLatchedHeading": "Blocajul persistent de oprire nu este activ",
         "alreadyLatchedNote": "Tranzacționarea live era deja blocată; runda de anulare a fost reluată pentru ordinele rămase.",
         "notProofNote": "Starea blocată oprește intrările noi, dar nu dovedește singură că fiecare ordin deschis din piață a fost anulat.",
-        "protectionUnconfirmed": "Starea anulării ordinelor de protecție nu este încă confirmată."
+        "liveStatusHeading": "Starea curentă a blocajului persistent",
+        "receiptHeading": "Confirmarea cererii de oprire",
+        "liveReleasedHeading": "Blocajul persistent de oprire este eliberat",
+        "liveReleasedNote": "Ultima citire indică faptul că blocajul de oprire este eliberat. Nu presupune că tranzacționarea live este oprită.",
+        "liveUnknownHeading": "Starea blocajului persistent este necunoscută"
       },
       "errors": {
         "denied": "Permisiune refuzată. Doar un operator uman activ și autorizat poate opri tranzacționarea live.",
         "invalid_reason": "Motivul opririi a fost respins. Introduceți un motiv nevid de cel mult 256 de caractere.",
-        "unknown_outcome": "Rezultatul opririi este necunoscut deoarece nu s-a primit confirmare. Actualizați starea blocajului înainte de a presupune că tranzacționarea s-a oprit."
+        "unknown_outcome": "Rezultatul opririi este necunoscut deoarece nu s-a primit confirmare. Actualizați starea blocajului înainte de a presupune că tranzacționarea s-a oprit.",
+        "offline": "Se pare că ești offline — nu a fost trimisă nicio cerere de oprire. Reconectează-te și confirmă din nou pentru a opri tranzacționarea live."
       }
     }
   },

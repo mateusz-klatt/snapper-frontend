@@ -95,7 +95,9 @@
       "latchedAt": "Latched at {{time}}",
       "cancelsSummary": "Working live orders: {{pending}} pending · {{failed}} failed",
       "cancelsNone": "No working live orders reported in this sweep.",
-      "sweepError": "Last cancel sweep reported an error; venue cancellation may be incomplete."
+      "sweepError": "Last cancel sweep reported an error; venue cancellation may be incomplete.",
+      "protectionUnconfirmed": "Protective-order cancellation status is not yet confirmed.",
+      "protectionCancelledWithOpenPositions": "Protective orders were cancelled while positions remain open. Review open positions immediately."
     },
     "liveHaltStop": {
       "trigger": "Stop live trading",
@@ -125,12 +127,17 @@
         "notLatchedHeading": "Durable halt latch is not active",
         "alreadyLatchedNote": "Live trading was already latched; the cancel sweep was re-run for remaining working orders.",
         "notProofNote": "A latched state blocks new live entries, but does not by itself prove that every open venue order has been cancelled.",
-        "protectionUnconfirmed": "Protective-order cancellation status is not yet confirmed."
+        "liveStatusHeading": "Current durable halt status",
+        "receiptHeading": "Stop request receipt",
+        "liveReleasedHeading": "Durable halt latch is released",
+        "liveReleasedNote": "The latest status read reports the halt latch is released. Do not assume live trading is stopped.",
+        "liveUnknownHeading": "Durable halt status is unknown"
       },
       "errors": {
         "denied": "Permission denied. Only an authorised active human operator can stop live trading.",
         "invalid_reason": "The stop reason was rejected. Enter a non-empty reason of at most 256 characters.",
-        "unknown_outcome": "Stop outcome is unknown because no confirmation was received. Refresh the durable halt status before assuming live trading is stopped."
+        "unknown_outcome": "Stop outcome is unknown because no confirmation was received. Refresh the durable halt status before assuming live trading is stopped.",
+        "offline": "You appear to be offline — no stop request was sent. Reconnect and confirm again to stop live trading."
       }
     }
   },

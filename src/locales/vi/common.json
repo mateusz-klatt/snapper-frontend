@@ -95,7 +95,9 @@
       "latchedAt": "Chốt lúc {{time}}",
       "cancelsSummary": "Lệnh thực đang hoạt động: {{pending}} đang chờ · {{failed}} thất bại",
       "cancelsNone": "Không có lệnh thực nào đang hoạt động được báo cáo trong lượt quét này.",
-      "sweepError": "Lượt quét hủy gần nhất báo lỗi; việc hủy lệnh trên sàn có thể chưa hoàn tất."
+      "sweepError": "Lượt quét hủy gần nhất báo lỗi; việc hủy lệnh trên sàn có thể chưa hoàn tất.",
+      "protectionUnconfirmed": "Trạng thái hủy lệnh bảo vệ vẫn chưa được xác nhận.",
+      "protectionCancelledWithOpenPositions": "Các lệnh bảo vệ đã bị hủy trong khi vẫn còn vị thế mở. Hãy kiểm tra ngay các vị thế đang mở."
     },
     "liveHaltStop": {
       "trigger": "Dừng giao dịch thực",
@@ -125,12 +127,17 @@
         "notLatchedHeading": "Chốt dừng bền vững chưa hoạt động",
         "alreadyLatchedNote": "Giao dịch thực đã được chốt từ trước; lượt quét hủy đã chạy lại cho các lệnh còn lại.",
         "notProofNote": "Trạng thái đã chốt chặn lệnh vào mới nhưng tự nó không chứng minh mọi lệnh mở trên sàn đã bị hủy.",
-        "protectionUnconfirmed": "Trạng thái hủy lệnh bảo vệ vẫn chưa được xác nhận."
+        "liveStatusHeading": "Trạng thái hiện tại của chốt dừng bền vững",
+        "receiptHeading": "Biên nhận yêu cầu dừng",
+        "liveReleasedHeading": "Chốt dừng bền vững đã được nhả",
+        "liveReleasedNote": "Lần đọc trạng thái mới nhất cho biết chốt dừng đã được nhả. Đừng cho rằng giao dịch trực tiếp đã dừng.",
+        "liveUnknownHeading": "Không rõ trạng thái chốt dừng bền vững"
       },
       "errors": {
         "denied": "Bị từ chối quyền. Chỉ người vận hành con người đang hoạt động có thẩm quyền mới có thể dừng giao dịch thực.",
         "invalid_reason": "Lý do dừng bị từ chối. Nhập lý do không trống tối đa 256 ký tự.",
-        "unknown_outcome": "Không rõ kết quả dừng vì không nhận được xác nhận. Hãy làm mới trạng thái chốt trước khi cho rằng giao dịch đã dừng."
+        "unknown_outcome": "Không rõ kết quả dừng vì không nhận được xác nhận. Hãy làm mới trạng thái chốt trước khi cho rằng giao dịch đã dừng.",
+        "offline": "Bạn có vẻ đang ngoại tuyến — chưa gửi yêu cầu dừng. Hãy kết nối lại và xác nhận lần nữa để dừng giao dịch trực tiếp."
       }
     }
   },

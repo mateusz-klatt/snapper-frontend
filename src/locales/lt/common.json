@@ -95,7 +95,9 @@
       "latchedAt": "Užfiksuota {{time}}",
       "cancelsSummary": "Aktyvūs live pavedimai: {{pending}} vykdomi · {{failed}} nepavyko",
       "cancelsNone": "Šios patikros metu aktyvių live pavedimų nenustatyta.",
-      "sweepError": "Paskutinė atšaukimo patikra pranešė apie klaidą; atšaukimas biržoje gali būti nebaigtas."
+      "sweepError": "Paskutinė atšaukimo patikra pranešė apie klaidą; atšaukimas biržoje gali būti nebaigtas.",
+      "protectionUnconfirmed": "Apsauginių pavedimų atšaukimo būsena dar nepatvirtinta.",
+      "protectionCancelledWithOpenPositions": "Apsauginiai pavedimai buvo atšaukti, nors pozicijos liko atviros. Nedelsdami peržiūrėkite atviras pozicijas."
     },
     "liveHaltStop": {
       "trigger": "Sustabdyti tiesioginę prekybą",
@@ -125,12 +127,17 @@
         "notLatchedHeading": "Patvarus sustabdymo fiksatorius neaktyvus",
         "alreadyLatchedNote": "Tiesioginė prekyba jau buvo užfiksuota; atšaukimo patikra paleista dar kartą likusiems pavedimams.",
         "notProofNote": "Užfiksuota būsena blokuoja naujus įėjimus, bet vien pati savaime neįrodo, kad kiekvienas atviras biržos pavedimas atšauktas.",
-        "protectionUnconfirmed": "Apsauginių pavedimų atšaukimo būsena dar nepatvirtinta."
+        "liveStatusHeading": "Dabartinė nuolatinio sustabdymo užrakto būsena",
+        "receiptHeading": "Sustabdymo užklausos kvitas",
+        "liveReleasedHeading": "Nuolatinio sustabdymo užraktas atrakintas",
+        "liveReleasedNote": "Naujausias būsenos nuskaitymas rodo, kad užraktas atrakintas. Nemanykite, kad tiesioginė prekyba sustabdyta.",
+        "liveUnknownHeading": "Nuolatinio sustabdymo užrakto būsena nežinoma"
       },
       "errors": {
         "denied": "Leidimas atmestas. Tiesioginę prekybą gali sustabdyti tik įgaliotas aktyvus žmogus-operatorius.",
         "invalid_reason": "Sustabdymo priežastis atmesta. Įveskite netuščią iki 256 simbolių priežastį.",
-        "unknown_outcome": "Sustabdymo rezultatas nežinomas, nes negauta patvirtinimo. Prieš laikydami prekybą sustabdyta, atnaujinkite būseną."
+        "unknown_outcome": "Sustabdymo rezultatas nežinomas, nes negauta patvirtinimo. Prieš laikydami prekybą sustabdyta, atnaujinkite būseną.",
+        "offline": "Atrodo, kad esate neprisijungę — sustabdymo užklausa nebuvo išsiųsta. Prisijunkite iš naujo ir dar kartą patvirtinkite tiesioginės prekybos sustabdymą."
       }
     }
   },

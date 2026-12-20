@@ -95,7 +95,9 @@
       "latchedAt": "Låst {{time}}",
       "cancelsSummary": "Aktiva liveordrar: {{pending}} väntar · {{failed}} misslyckades",
       "cancelsNone": "Inga aktiva liveordrar rapporterades i denna genomgång.",
-      "sweepError": "Senaste annulleringsomgången rapporterade ett fel; annullering på börsen kan vara ofullständig."
+      "sweepError": "Senaste annulleringsomgången rapporterade ett fel; annullering på börsen kan vara ofullständig.",
+      "protectionUnconfirmed": "Status för annullering av skyddsordrar är ännu inte bekräftad.",
+      "protectionCancelledWithOpenPositions": "Skyddsordrar annullerades medan positioner fortfarande är öppna. Granska öppna positioner omedelbart."
     },
     "liveHaltStop": {
       "trigger": "Stoppa livehandel",
@@ -125,12 +127,17 @@
         "notLatchedHeading": "Beständigt stopplås är inte aktivt",
         "alreadyLatchedNote": "Livehandeln var redan låst; annulleringsomgången kördes igen för kvarvarande ordrar.",
         "notProofNote": "Ett låst tillstånd blockerar nya liveingångar men bevisar inte i sig att varje öppen börsorder har annullerats.",
-        "protectionUnconfirmed": "Status för annullering av skyddsordrar är ännu inte bekräftad."
+        "liveStatusHeading": "Aktuell status för varaktig stopplåsning",
+        "receiptHeading": "Kvittens på stoppbegäran",
+        "liveReleasedHeading": "Varaktig stopplåsning är släppt",
+        "liveReleasedNote": "Senaste statusläsningen visar att stopplåsningen är släppt. Anta inte att livehandel är stoppad.",
+        "liveUnknownHeading": "Status för varaktig stopplåsning är okänd"
       },
       "errors": {
         "denied": "Åtkomst nekad. Endast en behörig aktiv mänsklig operatör kan stoppa livehandel.",
         "invalid_reason": "Stopporsaken avvisades. Ange en icke-tom orsak på högst 256 tecken.",
-        "unknown_outcome": "Resultatet är okänt eftersom ingen bekräftelse mottogs. Uppdatera låsstatus innan du antar att handeln har stoppats."
+        "unknown_outcome": "Resultatet är okänt eftersom ingen bekräftelse mottogs. Uppdatera låsstatus innan du antar att handeln har stoppats.",
+        "offline": "Du verkar vara offline — ingen stoppbegäran skickades. Återanslut och bekräfta igen för att stoppa livehandel."
       }
     }
   },

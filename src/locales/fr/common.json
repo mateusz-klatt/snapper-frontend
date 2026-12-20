@@ -95,7 +95,9 @@
       "latchedAt": "Verrouillé à {{time}}",
       "cancelsSummary": "Ordres en direct actifs : {{pending}} en attente · {{failed}} en échec",
       "cancelsNone": "Aucun ordre en direct actif signalé lors de ce balayage.",
-      "sweepError": "Le dernier balayage d’annulation a signalé une erreur ; l’annulation sur la place peut être incomplète."
+      "sweepError": "Le dernier balayage d’annulation a signalé une erreur ; l’annulation sur la place peut être incomplète.",
+      "protectionUnconfirmed": "L’état d’annulation des ordres de protection n’est pas encore confirmé.",
+      "protectionCancelledWithOpenPositions": "Des ordres de protection ont été annulés alors que des positions restent ouvertes. Vérifiez immédiatement les positions ouvertes."
     },
     "liveHaltStop": {
       "trigger": "Arrêter le trading en direct",
@@ -125,12 +127,17 @@
         "notLatchedHeading": "Le verrou d’arrêt durable n’est pas actif",
         "alreadyLatchedNote": "Le trading en direct était déjà verrouillé ; le balayage d’annulation a été relancé pour les ordres restants.",
         "notProofNote": "Un état verrouillé bloque les nouvelles entrées en direct mais ne prouve pas à lui seul que chaque ordre ouvert sur la place a été annulé.",
-        "protectionUnconfirmed": "L’état d’annulation des ordres de protection n’est pas encore confirmé."
+        "liveStatusHeading": "État actuel du verrou d’arrêt durable",
+        "receiptHeading": "Reçu de la demande d’arrêt",
+        "liveReleasedHeading": "Le verrou d’arrêt durable est relâché",
+        "liveReleasedNote": "La dernière lecture indique que le verrou d’arrêt est relâché. Ne supposez pas que le trading en direct est arrêté.",
+        "liveUnknownHeading": "L’état du verrou d’arrêt durable est inconnu"
       },
       "errors": {
         "denied": "Autorisation refusée. Seul un opérateur humain actif et autorisé peut arrêter le trading en direct.",
         "invalid_reason": "Le motif d’arrêt a été rejeté. Saisissez un motif non vide de 256 caractères maximum.",
-        "unknown_outcome": "Le résultat de l’arrêt est inconnu car aucune confirmation n’a été reçue. Actualisez l’état du verrou avant de supposer que le trading est arrêté."
+        "unknown_outcome": "Le résultat de l’arrêt est inconnu car aucune confirmation n’a été reçue. Actualisez l’état du verrou avant de supposer que le trading est arrêté.",
+        "offline": "Vous semblez hors ligne — aucune demande d’arrêt n’a été envoyée. Reconnectez-vous puis confirmez à nouveau pour arrêter le trading en direct."
       }
     }
   },
