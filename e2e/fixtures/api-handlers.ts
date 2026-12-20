@@ -242,6 +242,29 @@ const DEFAULTS: Array<[string | RegExp, RouteOverride]> = [
     route => json(route, listEnvelope('setting_categories', [] as string[])),
   ],
   ['**/api/settings*', route => json(route, listEnvelope('setting_list', []))],
+  [
+    '**/api/live-halt/status',
+    route =>
+      json(route, {
+        state: {
+          latched: false,
+          episode_id: null,
+          reason: '',
+          actor_kind: 'system',
+          actor: 'system',
+          latched_at: null,
+          changed_at: '2026-12-20T00:00:00Z',
+        },
+        already_latched: false,
+        results: [],
+        sweep_error: null,
+        protection: {
+          protective_cancels_state: 'known',
+          cancelled_protective_orders: [],
+          open_positions: [],
+        },
+      }),
+  ],
   ['**/api/auth/users*', route => json(route, listEnvelope('user_list', [TEST_USER]))],
   ['**/api/scope-grants*', route => json(route, listEnvelope('scope_grant_list_response', []))],
   ['**/api/credentials*', route => json(route, listEnvelope('credential_list_response', []))],

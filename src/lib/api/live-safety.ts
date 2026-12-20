@@ -1,0 +1,61 @@
+import { apiClient } from '../apiClient'
+import { validateResponse } from '../schemas/api'
+import { LiveHaltSweepReportSchema, SettingListResponseSchema } from '../schemas/api.generated.zod'
+import type { LiveHaltSweepReport } from '../../types/api'
+
+export type LiveTradingModeValue = 'halted' | 'reduce_only' | 'enabled'
+
+export interface LiveTradingModeReadResult {
+  readonly mode: LiveTradingModeValue | null
+  readonly updatedAt: string | null
+}
+
+const LIVE_TRADING_MODE_KEY = 'live_trading_mode'
+
+const VALID_LIVE_TRADING_MODES: ReadonlySet<string> = new Set<LiveTradingModeValue>([
+  'halted',
+  'reduce_only',
+  'enabled',
+])
+
+const parseLiveTradingModeValue = (raw: string): LiveTradingModeValue | null => {
+  if (VALID_LIVE_TRADING_MODES.has(raw)) {
+    return raw as LiveTradingModeValue
+  }
+
+  return null
+}
+
+/**
+ * Read the current global ``live_trading_mode`` setting without exposing any
+ * sibling risk settings or arbitrary unvalidated strings.
+ *
+ * Uses ``requestJSON`` directly so wallet, operator, and historical ``as_of``
+ * query parameters are never attached to an account-wide live safety read.
+ */
+export async function getLiveTradingMode(): Promise<LiveTradingModeReadResult> {
+  const data = await apiClient.requestJSON('/api/settings?category=risk', { method: 'GET' })
+  const parsed = validateResponse(data, SettingListResponseSchema, '/settings?category=risk')
+  const entry = parsed.payload.find(item => item.key === LIVE_TRADING_MODE_KEY)
+
+  if (entry === undefined) {
+    return { mode: null, updatedAt: null }
+  }
+
+  const mode = parseLiveTradingModeValue(entry.value)
+
+  if (mode === null) {
+    return { mode: null, updatedAt: null }
+  }
+
+  return { mode, updatedAt: entry.updated_at }
+}
+
+/**
+ * Read the current account-wide durable live halt latch and cancel-sweep status.
+ */
+export async function getLiveHaltStatus(): Promise<LiveHaltSweepReport> {
+  const data = await apiClient.requestJSON('/api/live-halt/status', { method: 'GET' })
+
+  return validateResponse(data, LiveHaltSweepReportSchema, '/live-halt/status')
+}

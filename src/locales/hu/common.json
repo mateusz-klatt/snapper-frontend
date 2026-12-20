@@ -57,6 +57,45 @@
     },
     "liveOnly": {
       "notice": "Ez a lap az aktuális állapotot mutatja — előzmény nézet nem érhető el."
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "Globális élő kereskedési biztonsági állapot",
+      "scopeLabel": "Globális élő:",
+      "scopeNote": "Teljes fiókra kiterjedő élő vezérlők. Függetlenek a stratégia futtatási modelljétől és a tárcaszűrőtől.",
+      "independenceNote": "A feloldott megállítási retesz önmagában nem engedélyezi az élő kereskedést.",
+      "modeLabel": "Mód:",
+      "modeAriaLabel": "Globális élő kereskedési mód: {{status}}",
+      "modeValues": {
+        "halted": "Leállítva",
+        "reduce_only": "Csak csökkentés",
+        "enabled": "Engedélyezve",
+        "unknown": "Ismeretlen"
+      },
+      "latchLabel": "Megállítási retesz:",
+      "latchAriaLabel": "Tartós élő megállítási retesz: {{status}}",
+      "latchValues": {
+        "latched": "Reteszelve",
+        "released": "Feloldva",
+        "unknown": "Ismeretlen"
+      },
+      "freshness": {
+        "checkedAt": "Ellenőrizve {{time}}",
+        "staleAt": "Elavult (utoljára {{time}})",
+        "stale": "Elavult",
+        "restricted": "Korlátozott",
+        "failed": "Olvasási hiba",
+        "missing": "Nincs beállítva",
+        "loading": "Ellenőrzés..."
+      },
+      "detailsToggle": "Részletek",
+      "detailsHide": "Részletek elrejtése",
+      "detailsRegionAriaLabel": "Globális élő kereskedési biztonsági részletek",
+      "modeDetailHeading": "Globális élő kereskedési mód",
+      "latchDetailHeading": "Tartós megállítási retesz",
+      "latchedAt": "Reteszelve: {{time}}",
+      "cancelsSummary": "Aktív élő megbízások: {{pending}} folyamatban · {{failed}} sikertelen",
+      "cancelsNone": "Ebben a körben nem jelentettek aktív élő megbízást.",
+      "sweepError": "Az utolsó törlési kör hibát jelzett; a tőzsdei törlés hiányos lehet."
     }
   },
   "errorBoundary": {

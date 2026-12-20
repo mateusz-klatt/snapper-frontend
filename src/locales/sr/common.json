@@ -57,6 +57,45 @@
     },
     "liveOnly": {
       "notice": "Ova kartica prikazuje trenutno stanje — istorijski prikaz nije dostupan."
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "Globalni status bezbednosti trgovanja uživo",
+      "scopeLabel": "Globalno uživo:",
+      "scopeNote": "Kontrole uživo za ceo nalog. Nezavisne od modela izvršavanja strategije i filtera novčanika.",
+      "independenceNote": "Samo otpuštena brava zaustavljanja ne uključuje trgovanje uživo.",
+      "modeLabel": "Režim:",
+      "modeAriaLabel": "Globalni režim trgovanja uživo: {{status}}",
+      "modeValues": {
+        "halted": "Zaustavljeno",
+        "reduce_only": "Samo smanjenje",
+        "enabled": "Omogućeno",
+        "unknown": "Nepoznato"
+      },
+      "latchLabel": "Brava zaustavljanja:",
+      "latchAriaLabel": "Trajna brava zaustavljanja uživo: {{status}}",
+      "latchValues": {
+        "latched": "Zaključano",
+        "released": "Otpušteno",
+        "unknown": "Nepoznato"
+      },
+      "freshness": {
+        "checkedAt": "Provereno {{time}}",
+        "staleAt": "Zastarelo (poslednja provera {{time}})",
+        "stale": "Zastarelo",
+        "restricted": "Ograničeno",
+        "failed": "Čitanje nije uspelo",
+        "missing": "Nije konfigurisano",
+        "loading": "Provera..."
+      },
+      "detailsToggle": "Detalji",
+      "detailsHide": "Sakrij detalje",
+      "detailsRegionAriaLabel": "Detalji globalne bezbednosti trgovanja uživo",
+      "modeDetailHeading": "Globalni režim trgovanja uživo",
+      "latchDetailHeading": "Trajna brava zaustavljanja",
+      "latchedAt": "Zaključano {{time}}",
+      "cancelsSummary": "Aktivni nalozi uživo: {{pending}} na čekanju · {{failed}} neuspelo",
+      "cancelsNone": "Nema aktivnih naloga uživo prijavljenih u ovom prolazu.",
+      "sweepError": "Poslednji prolaz otkazivanja prijavio je grešku; otkazivanje na berzi možda nije potpuno."
     }
   },
   "errorBoundary": {

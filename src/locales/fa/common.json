@@ -57,6 +57,45 @@
     },
     "liveOnly": {
       "notice": "این زبانه وضعیت فعلی را نشان می‌دهد — نمای تاریخی در دسترس نیست."
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "وضعیت ایمنی سراسری معاملات زنده",
+      "scopeLabel": "زنده سراسری:",
+      "scopeNote": "کنترل‌های زنده در سطح کل حساب. مستقل از مدل اجرای استراتژی و فیلتر کیف‌پول.",
+      "independenceNote": "آزاد بودن قفل توقف به‌تنهایی معاملات زنده را فعال نمی‌کند.",
+      "modeLabel": "حالت:",
+      "modeAriaLabel": "حالت سراسری معاملات زنده: {{status}}",
+      "modeValues": {
+        "halted": "متوقف",
+        "reduce_only": "فقط کاهش",
+        "enabled": "فعال",
+        "unknown": "نامشخص"
+      },
+      "latchLabel": "قفل توقف:",
+      "latchAriaLabel": "قفل توقف ماندگار معاملات زنده: {{status}}",
+      "latchValues": {
+        "latched": "قفل‌شده",
+        "released": "آزاد",
+        "unknown": "نامشخص"
+      },
+      "freshness": {
+        "checkedAt": "بررسی‌شده {{time}}",
+        "staleAt": "منقضی (آخرین بررسی {{time}})",
+        "stale": "منقضی",
+        "restricted": "محدود",
+        "failed": "خطای خواندن",
+        "missing": "پیکربندی نشده",
+        "loading": "در حال بررسی..."
+      },
+      "detailsToggle": "جزئیات",
+      "detailsHide": "پنهان کردن جزئیات",
+      "detailsRegionAriaLabel": "جزئیات ایمنی سراسری معاملات زنده",
+      "modeDetailHeading": "حالت سراسری معاملات زنده",
+      "latchDetailHeading": "قفل توقف ماندگار",
+      "latchedAt": "قفل‌شده در {{time}}",
+      "cancelsSummary": "سفارش‌های زنده فعال: {{pending}} در انتظار · {{failed}} ناموفق",
+      "cancelsNone": "در این بررسی هیچ سفارش زنده فعالی گزارش نشد.",
+      "sweepError": "آخرین چرخه لغو با خطا مواجه شد؛ ممکن است لغو در بازار کامل نشده باشد."
     }
   },
   "errorBoundary": {

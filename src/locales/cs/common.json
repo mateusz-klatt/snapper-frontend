@@ -57,6 +57,45 @@
     },
     "liveOnly": {
       "notice": "Tato karta zobrazuje aktuální stav — historický pohled není dostupný."
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "Globální stav bezpečnosti živého obchodování",
+      "scopeLabel": "Globální live:",
+      "scopeNote": "Ovládání živého obchodování pro celý účet. Nezávislé na modelu běhu strategie a filtru peněženky.",
+      "independenceNote": "Samotné uvolnění západky zastavení nepovoluje živé obchodování.",
+      "modeLabel": "Režim:",
+      "modeAriaLabel": "Globální režim živého obchodování: {{status}}",
+      "modeValues": {
+        "halted": "Pozastaveno",
+        "reduce_only": "Pouze redukce",
+        "enabled": "Povoleno",
+        "unknown": "Neznámý"
+      },
+      "latchLabel": "Západka zastavení:",
+      "latchAriaLabel": "Trvalá západka zastavení live: {{status}}",
+      "latchValues": {
+        "latched": "Zajištěna",
+        "released": "Uvolněna",
+        "unknown": "Neznámá"
+      },
+      "freshness": {
+        "checkedAt": "Ověřeno {{time}}",
+        "staleAt": "Zastaralé (naposledy {{time}})",
+        "stale": "Zastaralé",
+        "restricted": "Omezeno",
+        "failed": "Čtení selhalo",
+        "missing": "Nenastaveno",
+        "loading": "Ověřování..."
+      },
+      "detailsToggle": "Podrobnosti",
+      "detailsHide": "Skrýt podrobnosti",
+      "detailsRegionAriaLabel": "Podrobnosti globální bezpečnosti živého obchodování",
+      "modeDetailHeading": "Globální režim živého obchodování",
+      "latchDetailHeading": "Trvalá západka zastavení",
+      "latchedAt": "Zajištěno {{time}}",
+      "cancelsSummary": "Aktivní živé příkazy: {{pending}} probíhá · {{failed}} selhalo",
+      "cancelsNone": "V tomto průchodu nebyly hlášeny žádné aktivní živé příkazy.",
+      "sweepError": "Poslední průchod rušení ohlásil chybu; zrušení na burze nemusí být úplné."
     }
   },
   "errorBoundary": {

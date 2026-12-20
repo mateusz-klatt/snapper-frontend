@@ -57,6 +57,45 @@
     },
     "liveOnly": {
       "notice": "Questa scheda mostra lo stato corrente — la vista storica non è disponibile."
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "Stato globale di sicurezza del trading live",
+      "scopeLabel": "Live globale:",
+      "scopeNote": "Controlli live validi per l’intero account. Indipendenti dal modello di esecuzione della strategia e dal filtro wallet.",
+      "independenceNote": "Un blocco di arresto rilasciato da solo non abilita il trading live.",
+      "modeLabel": "Modalità:",
+      "modeAriaLabel": "Modalità globale di trading live: {{status}}",
+      "modeValues": {
+        "halted": "Sospeso",
+        "reduce_only": "Solo riduzione",
+        "enabled": "Abilitato",
+        "unknown": "Sconosciuto"
+      },
+      "latchLabel": "Blocco di arresto:",
+      "latchAriaLabel": "Blocco di arresto persistente live: {{status}}",
+      "latchValues": {
+        "latched": "Attivo",
+        "released": "Rilasciato",
+        "unknown": "Sconosciuto"
+      },
+      "freshness": {
+        "checkedAt": "Verificato {{time}}",
+        "staleAt": "Obsoleto (ultima verifica {{time}})",
+        "stale": "Obsoleto",
+        "restricted": "Limitato",
+        "failed": "Lettura non riuscita",
+        "missing": "Non configurato",
+        "loading": "Verifica..."
+      },
+      "detailsToggle": "Dettagli",
+      "detailsHide": "Nascondi dettagli",
+      "detailsRegionAriaLabel": "Dettagli globali di sicurezza del trading live",
+      "modeDetailHeading": "Modalità globale di trading live",
+      "latchDetailHeading": "Blocco di arresto persistente",
+      "latchedAt": "Attivato {{time}}",
+      "cancelsSummary": "Ordini live attivi: {{pending}} in sospeso · {{failed}} non riusciti",
+      "cancelsNone": "Nessun ordine live attivo segnalato in questa scansione.",
+      "sweepError": "L’ultima scansione di annullamento ha segnalato un errore; l’annullamento sulla sede potrebbe essere incompleto."
     }
   },
   "errorBoundary": {

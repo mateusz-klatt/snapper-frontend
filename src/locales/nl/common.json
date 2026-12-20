@@ -57,6 +57,45 @@
     },
     "liveOnly": {
       "notice": "Dit tabblad toont de huidige status — een historische weergave is niet beschikbaar."
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "Globale veiligheidsstatus voor live handel",
+      "scopeLabel": "Live globaal:",
+      "scopeNote": "Accountbrede live-bediening. Onafhankelijk van het uitvoeringsmodel van de strategie en het wallet-filter.",
+      "independenceNote": "Een vrijgegeven stopvergrendeling alleen schakelt live handel niet in.",
+      "modeLabel": "Modus:",
+      "modeAriaLabel": "Globale live handelsmodus: {{status}}",
+      "modeValues": {
+        "halted": "Gepauzeerd",
+        "reduce_only": "Alleen afbouwen",
+        "enabled": "Ingeschakeld",
+        "unknown": "Onbekend"
+      },
+      "latchLabel": "Stopvergrendeling:",
+      "latchAriaLabel": "Blijvende live stopvergrendeling: {{status}}",
+      "latchValues": {
+        "latched": "Vergrendeld",
+        "released": "Vrijgegeven",
+        "unknown": "Onbekend"
+      },
+      "freshness": {
+        "checkedAt": "Gecontroleerd {{time}}",
+        "staleAt": "Verouderd (laatst gecontroleerd {{time}})",
+        "stale": "Verouderd",
+        "restricted": "Beperkt",
+        "failed": "Lezen mislukt",
+        "missing": "Niet geconfigureerd",
+        "loading": "Controleren..."
+      },
+      "detailsToggle": "Details",
+      "detailsHide": "Details verbergen",
+      "detailsRegionAriaLabel": "Details globale veiligheid live handel",
+      "modeDetailHeading": "Globale live handelsmodus",
+      "latchDetailHeading": "Blijvende stopvergrendeling",
+      "latchedAt": "Vergrendeld op {{time}}",
+      "cancelsSummary": "Actieve live orders: {{pending}} in behandeling · {{failed}} mislukt",
+      "cancelsNone": "Geen actieve live orders gemeld in deze controle.",
+      "sweepError": "Laatste annuleringsronde meldde een fout; annulering op de beurs is mogelijk onvolledig."
     }
   },
   "errorBoundary": {

@@ -57,6 +57,45 @@
     },
     "liveOnly": {
       "notice": "Kjo skedë shfaq gjendjen aktuale — pamja historike nuk është e disponueshme."
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "Statusi global i sigurisë së tregtimit live",
+      "scopeLabel": "Live global:",
+      "scopeNote": "Kontrolle live për të gjithë llogarinë. Të pavarura nga modeli i ekzekutimit të strategjisë dhe filtri i portofolit.",
+      "independenceNote": "Vetëm lëshimi i kyçit të ndalimit nuk e aktivizon tregtimin live.",
+      "modeLabel": "Modaliteti:",
+      "modeAriaLabel": "Modaliteti global i tregtimit live: {{status}}",
+      "modeValues": {
+        "halted": "Ndaluar",
+        "reduce_only": "Vetëm reduktim",
+        "enabled": "Aktivizuar",
+        "unknown": "I panjohur"
+      },
+      "latchLabel": "Kyçi i ndalimit:",
+      "latchAriaLabel": "Kyçi i qëndrueshëm i ndalimit live: {{status}}",
+      "latchValues": {
+        "latched": "I kyçur",
+        "released": "I lëshuar",
+        "unknown": "I panjohur"
+      },
+      "freshness": {
+        "checkedAt": "Kontrolluar {{time}}",
+        "staleAt": "I vjetruar (kontrolli i fundit {{time}})",
+        "stale": "I vjetruar",
+        "restricted": "I kufizuar",
+        "failed": "Leximi dështoi",
+        "missing": "I pakonfiguruar",
+        "loading": "Duke kontrolluar..."
+      },
+      "detailsToggle": "Detaje",
+      "detailsHide": "Fshih detajet",
+      "detailsRegionAriaLabel": "Detajet globale të sigurisë së tregtimit live",
+      "modeDetailHeading": "Modaliteti global i tregtimit live",
+      "latchDetailHeading": "Kyçi i qëndrueshëm i ndalimit",
+      "latchedAt": "Kyçur në {{time}}",
+      "cancelsSummary": "Porosi aktive live: {{pending}} në pritje · {{failed}} të dështuara",
+      "cancelsNone": "Nuk u raportuan porosi aktive live në këtë kontroll.",
+      "sweepError": "Kontrolli i fundit i anulimit raportoi gabim; anulimi në bursë mund të jetë i paplotë."
     }
   },
   "errorBoundary": {

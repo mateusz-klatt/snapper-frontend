@@ -57,6 +57,45 @@
     },
     "liveOnly": {
       "notice": "此分頁顯示目前狀態 — 不支援歷史檢視。"
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "全域實盤交易安全狀態",
+      "scopeLabel": "全域實盤：",
+      "scopeNote": "帳戶級實盤控制。獨立於策略執行模型與錢包篩選條件。",
+      "independenceNote": "僅解除停止鎖存不會啟用實盤交易。",
+      "modeLabel": "模式：",
+      "modeAriaLabel": "全域實盤交易模式：{{status}}",
+      "modeValues": {
+        "halted": "已暫停",
+        "reduce_only": "僅減倉",
+        "enabled": "已啟用",
+        "unknown": "未知"
+      },
+      "latchLabel": "停止鎖存：",
+      "latchAriaLabel": "持久化實盤停止鎖存：{{status}}",
+      "latchValues": {
+        "latched": "已鎖存",
+        "released": "已解除",
+        "unknown": "未知"
+      },
+      "freshness": {
+        "checkedAt": "檢查於 {{time}}",
+        "staleAt": "已過期（上次檢查 {{time}}）",
+        "stale": "已過期",
+        "restricted": "受限",
+        "failed": "讀取失敗",
+        "missing": "未設定",
+        "loading": "檢查中..."
+      },
+      "detailsToggle": "詳情",
+      "detailsHide": "隱藏詳情",
+      "detailsRegionAriaLabel": "全域實盤交易安全詳情",
+      "modeDetailHeading": "全域實盤交易模式",
+      "latchDetailHeading": "持久化停止鎖存",
+      "latchedAt": "鎖存於 {{time}}",
+      "cancelsSummary": "活躍實盤委託：{{pending}} 待處理 · {{failed}} 失敗",
+      "cancelsNone": "本次掃描未回報活躍實盤委託。",
+      "sweepError": "上次撤單掃描回報錯誤；交易所撤單可能尚未完成。"
     }
   },
   "errorBoundary": {

@@ -57,6 +57,45 @@
     },
     "liveOnly": {
       "notice": "Denne fane viser aktuel status — historisk visning er ikke tilgængelig."
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "Global sikkerhedsstatus for livehandel",
+      "scopeLabel": "Global live:",
+      "scopeNote": "Kontodækkende live-kontroller. Uafhængige af strategiens udførelsesmodel og wallet-filter.",
+      "independenceNote": "En frigivet stoplås alene aktiverer ikke livehandel.",
+      "modeLabel": "Tilstand:",
+      "modeAriaLabel": "Global livehandelstilstand: {{status}}",
+      "modeValues": {
+        "halted": "Standsning",
+        "reduce_only": "Kun reduktion",
+        "enabled": "Aktiveret",
+        "unknown": "Ukendt"
+      },
+      "latchLabel": "Stoplås:",
+      "latchAriaLabel": "Varig stoplås for livehandel: {{status}}",
+      "latchValues": {
+        "latched": "Låst",
+        "released": "Frigivet",
+        "unknown": "Ukendt"
+      },
+      "freshness": {
+        "checkedAt": "Kontrolleret {{time}}",
+        "staleAt": "Forældet (sidst kontrolleret {{time}})",
+        "stale": "Forældet",
+        "restricted": "Begrænset",
+        "failed": "Læsning fejlede",
+        "missing": "Ikke konfigureret",
+        "loading": "Kontrollerer..."
+      },
+      "detailsToggle": "Detaljer",
+      "detailsHide": "Skjul detaljer",
+      "detailsRegionAriaLabel": "Detaljer om global sikkerhed for livehandel",
+      "modeDetailHeading": "Global livehandelstilstand",
+      "latchDetailHeading": "Varig stoplås",
+      "latchedAt": "Låst {{time}}",
+      "cancelsSummary": "Aktive liveordrer: {{pending}} afventer · {{failed}} fejlede",
+      "cancelsNone": "Ingen aktive liveordrer rapporteret i denne gennemgang.",
+      "sweepError": "Sidste annulleringsgennemgang rapporterede en fejl; annullering på børsen kan være ufuldstændig."
     }
   },
   "errorBoundary": {

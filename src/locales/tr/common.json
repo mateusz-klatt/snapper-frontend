@@ -57,6 +57,45 @@
     },
     "liveOnly": {
       "notice": "Bu sekme güncel durumu gösterir — geçmiş görünüm kullanılamaz."
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "Genel canlı işlem güvenlik durumu",
+      "scopeLabel": "Genel canlı:",
+      "scopeNote": "Hesap genelindeki canlı kontroller. Strateji yürütme modelinden ve cüzdan filtresinden bağımsızdır.",
+      "independenceNote": "Serbest bırakılmış bir durdurma mandalı tek başına canlı işlemi etkinleştirmez.",
+      "modeLabel": "Mod:",
+      "modeAriaLabel": "Genel canlı işlem modu: {{status}}",
+      "modeValues": {
+        "halted": "Durduruldu",
+        "reduce_only": "Yalnızca azaltma",
+        "enabled": "Etkin",
+        "unknown": "Bilinmiyor"
+      },
+      "latchLabel": "Durdurma mandalı:",
+      "latchAriaLabel": "Kalıcı canlı durdurma mandalı: {{status}}",
+      "latchValues": {
+        "latched": "Kilitli",
+        "released": "Serbest",
+        "unknown": "Bilinmiyor"
+      },
+      "freshness": {
+        "checkedAt": "Kontrol edildi {{time}}",
+        "staleAt": "Güncel değil (son kontrol {{time}})",
+        "stale": "Güncel değil",
+        "restricted": "Kısıtlı",
+        "failed": "Okuma başarısız",
+        "missing": "Yapılandırılmamış",
+        "loading": "Kontrol ediliyor..."
+      },
+      "detailsToggle": "Ayrıntılar",
+      "detailsHide": "Ayrıntıları gizle",
+      "detailsRegionAriaLabel": "Genel canlı işlem güvenlik ayrıntıları",
+      "modeDetailHeading": "Genel canlı işlem modu",
+      "latchDetailHeading": "Kalıcı durdurma mandalı",
+      "latchedAt": "Kilitlenme zamanı {{time}}",
+      "cancelsSummary": "Aktif canlı emirler: {{pending}} bekliyor · {{failed}} başarısız",
+      "cancelsNone": "Bu taramada aktif canlı emir bildirilmedi.",
+      "sweepError": "Son iptal taraması hata bildirdi; borsadaki iptaller eksik kalmış olabilir."
     }
   },
   "errorBoundary": {

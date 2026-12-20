@@ -204,3 +204,5 @@ export type EgressContainerSummary = Components['schemas']['EgressContainerSumma
 export type EgressHealthResponse = Components['schemas']['EgressHealthResponse']
 export type EgressHealthData = Components['schemas']['EgressHealthData']
 export type EgressRouteStatusSnapshot = Components['schemas']['EgressRouteStatusSnapshot']
+
+export type LiveHaltSweepReport = Components['schemas']['LiveHaltSweepReport']

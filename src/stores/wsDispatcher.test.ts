@@ -2296,6 +2296,29 @@ describe('WSDispatcher', () => {
           refetchType: 'active',
         })
       )
+      expect(spy).not.toHaveBeenCalledWith(
+        expect.objectContaining({
+          queryKey: ['live-halt', 'status'],
+        })
+      )
+    })
+
+    it('also invalidates live-halt status when alert_type is live_halt_latched', () => {
+      const dispatcher = new WSDispatcher({ queryClient })
+
+      dispatcher.attach(mockWsClient)
+      const spy = vi.spyOn(queryClient, 'invalidateQueries')
+
+      messageHandlers.get('alert_event')?.(
+        makeAlert({ alert_type: 'live_halt_latched', priority: 'high', is_safety_critical: true })
+      )
+
+      expect(spy).toHaveBeenCalledWith(
+        expect.objectContaining({
+          queryKey: ['live-halt', 'status'],
+          refetchType: 'active',
+        })
+      )
     })
 
     it('skips the toast when priority=low and not safety-critical', () => {

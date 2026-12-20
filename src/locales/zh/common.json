@@ -57,6 +57,45 @@
     },
     "liveOnly": {
       "notice": "此标签页显示当前状态 — 不支持历史视图。"
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "全局实盘交易安全状态",
+      "scopeLabel": "全局实盘：",
+      "scopeNote": "账户级实盘控制。独立于策略执行模型和钱包筛选条件。",
+      "independenceNote": "仅解除停止锁存不会启用实盘交易。",
+      "modeLabel": "模式：",
+      "modeAriaLabel": "全局实盘交易模式：{{status}}",
+      "modeValues": {
+        "halted": "已暂停",
+        "reduce_only": "仅减仓",
+        "enabled": "已启用",
+        "unknown": "未知"
+      },
+      "latchLabel": "停止锁存：",
+      "latchAriaLabel": "持久化实盘停止锁存：{{status}}",
+      "latchValues": {
+        "latched": "已锁存",
+        "released": "已解除",
+        "unknown": "未知"
+      },
+      "freshness": {
+        "checkedAt": "检查于 {{time}}",
+        "staleAt": "已过期（上次检查 {{time}}）",
+        "stale": "已过期",
+        "restricted": "受限",
+        "failed": "读取失败",
+        "missing": "未配置",
+        "loading": "检查中..."
+      },
+      "detailsToggle": "详情",
+      "detailsHide": "隐藏详情",
+      "detailsRegionAriaLabel": "全局实盘交易安全详情",
+      "modeDetailHeading": "全局实盘交易模式",
+      "latchDetailHeading": "持久化停止锁存",
+      "latchedAt": "锁存于 {{time}}",
+      "cancelsSummary": "活跃实盘订单：{{pending}} 待处理 · {{failed}} 失败",
+      "cancelsNone": "本次扫描未报告活跃实盘订单。",
+      "sweepError": "上次撤单扫描报告错误；交易所撤单可能尚未完成。"
     }
   },
   "errorBoundary": {

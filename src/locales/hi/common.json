@@ -57,6 +57,45 @@
     },
     "liveOnly": {
       "notice": "यह टैब वर्तमान स्थिति दिखाता है — ऐतिहासिक दृश्य उपलब्ध नहीं है।"
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "वैश्विक लाइव ट्रेडिंग सुरक्षा स्थिति",
+      "scopeLabel": "वैश्विक लाइव:",
+      "scopeNote": "पूरे खाते के लाइव नियंत्रण। रणनीति निष्पादन मॉडल और वॉलेट फ़िल्टर से स्वतंत्र।",
+      "independenceNote": "केवल हॉल्ट लैच मुक्त होने से लाइव ट्रेडिंग सक्षम नहीं होती।",
+      "modeLabel": "मोड:",
+      "modeAriaLabel": "वैश्विक लाइव ट्रेडिंग मोड: {{status}}",
+      "modeValues": {
+        "halted": "रोका गया",
+        "reduce_only": "केवल कम करें",
+        "enabled": "सक्षम",
+        "unknown": "अज्ञात"
+      },
+      "latchLabel": "हॉल्ट लैच:",
+      "latchAriaLabel": "स्थायी लाइव हॉल्ट लैच: {{status}}",
+      "latchValues": {
+        "latched": "लॉक",
+        "released": "मुक्त",
+        "unknown": "अज्ञात"
+      },
+      "freshness": {
+        "checkedAt": "जांचा गया {{time}}",
+        "staleAt": "पुराना (अंतिम जांच {{time}})",
+        "stale": "पुराना",
+        "restricted": "प्रतिबंधित",
+        "failed": "पठन विफल",
+        "missing": "कॉन्फ़िगर नहीं",
+        "loading": "जांच हो रही है..."
+      },
+      "detailsToggle": "विवरण",
+      "detailsHide": "विवरण छिपाएं",
+      "detailsRegionAriaLabel": "वैश्विक लाइव ट्रेडिंग सुरक्षा विवरण",
+      "modeDetailHeading": "वैश्विक लाइव ट्रेडिंग मोड",
+      "latchDetailHeading": "स्थायी हॉल्ट लैच",
+      "latchedAt": "लॉक समय {{time}}",
+      "cancelsSummary": "सक्रिय लाइव ऑर्डर: {{pending}} लंबित · {{failed}} विफल",
+      "cancelsNone": "इस स्वीप में कोई सक्रिय लाइव ऑर्डर रिपोर्ट नहीं हुआ।",
+      "sweepError": "अंतिम रद्द स्वीप में त्रुटि आई; एक्सचेंज पर रद्दीकरण अधूरा हो सकता है।"
     }
   },
   "errorBoundary": {

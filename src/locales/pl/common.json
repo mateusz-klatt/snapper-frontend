@@ -57,6 +57,45 @@
     },
     "liveOnly": {
       "notice": "Ta zakładka pokazuje bieżący stan — widok historyczny nie jest dostępny."
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "Globalny stan bezpieczeństwa handlu live",
+      "scopeLabel": "Live globalnie:",
+      "scopeNote": "Kontrolki live dla całego konta. Niezależne od modelu wykonania strategii i filtra portfela.",
+      "independenceNote": "Samo zwolnienie zatrzasku zatrzymania nie włącza handlu live.",
+      "modeLabel": "Tryb:",
+      "modeAriaLabel": "Globalny tryb handlu live: {{status}}",
+      "modeValues": {
+        "halted": "Wstrzymany",
+        "reduce_only": "Tylko redukcja",
+        "enabled": "Włączony",
+        "unknown": "Nieznany"
+      },
+      "latchLabel": "Zatrzask zatrzymania:",
+      "latchAriaLabel": "Trwały zatrzask zatrzymania live: {{status}}",
+      "latchValues": {
+        "latched": "Zatrzaśnięty",
+        "released": "Zwolniony",
+        "unknown": "Nieznany"
+      },
+      "freshness": {
+        "checkedAt": "Sprawdzono {{time}}",
+        "staleAt": "Nieaktualne (ostatnio {{time}})",
+        "stale": "Nieaktualne",
+        "restricted": "Ograniczony dostęp",
+        "failed": "Błąd odczytu",
+        "missing": "Brak konfiguracji",
+        "loading": "Sprawdzanie..."
+      },
+      "detailsToggle": "Szczegóły",
+      "detailsHide": "Ukryj szczegóły",
+      "detailsRegionAriaLabel": "Szczegóły globalnego bezpieczeństwa handlu live",
+      "modeDetailHeading": "Globalny tryb handlu live",
+      "latchDetailHeading": "Trwały zatrzask zatrzymania",
+      "latchedAt": "Zatrzaśnięto {{time}}",
+      "cancelsSummary": "Aktywne zlecenia live: {{pending}} w toku · {{failed}} nieudane",
+      "cancelsNone": "Brak aktywnych zleceń live w tym przeglądzie.",
+      "sweepError": "Ostatni przebieg anulowania zgłosił błąd; anulowanie na giełdzie może być niepełne."
     }
   },
   "errorBoundary": {

@@ -57,6 +57,45 @@
     },
     "liveOnly": {
       "notice": "Dieser Tab zeigt den aktuellen Stand — historische Ansicht ist nicht verfügbar."
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "Globaler Sicherheitsstatus für Live-Handel",
+      "scopeLabel": "Global Live:",
+      "scopeNote": "Kontoweite Live-Steuerung. Unabhängig vom Ausführungsmodell der Strategie und dem Wallet-Filter.",
+      "independenceNote": "Eine gelöste Stopp-Verriegelung allein aktiviert den Live-Handel nicht.",
+      "modeLabel": "Modus:",
+      "modeAriaLabel": "Globaler Live-Handelsmodus: {{status}}",
+      "modeValues": {
+        "halted": "Angehalten",
+        "reduce_only": "Nur Reduzierung",
+        "enabled": "Aktiviert",
+        "unknown": "Unbekannt"
+      },
+      "latchLabel": "Stopp-Verriegelung:",
+      "latchAriaLabel": "Dauerhafte Live-Stopp-Verriegelung: {{status}}",
+      "latchValues": {
+        "latched": "Verriegelt",
+        "released": "Gelöst",
+        "unknown": "Unbekannt"
+      },
+      "freshness": {
+        "checkedAt": "Geprüft {{time}}",
+        "staleAt": "Veraltet (zuletzt geprüft {{time}})",
+        "stale": "Veraltet",
+        "restricted": "Eingeschränkt",
+        "failed": "Lesefehler",
+        "missing": "Nicht konfiguriert",
+        "loading": "Prüfung..."
+      },
+      "detailsToggle": "Details",
+      "detailsHide": "Details ausblenden",
+      "detailsRegionAriaLabel": "Details zum globalen Sicherheitsstatus für Live-Handel",
+      "modeDetailHeading": "Globaler Live-Handelsmodus",
+      "latchDetailHeading": "Dauerhafte Stopp-Verriegelung",
+      "latchedAt": "Verriegelt am {{time}}",
+      "cancelsSummary": "Aktive Live-Orders: {{pending}} ausstehend · {{failed}} fehlgeschlagen",
+      "cancelsNone": "In diesem Durchlauf wurden keine aktiven Live-Orders gemeldet.",
+      "sweepError": "Der letzte Stornierungsdurchlauf meldete einen Fehler; die Börsenstornierung ist möglicherweise unvollständig."
     }
   },
   "errorBoundary": {

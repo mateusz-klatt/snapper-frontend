@@ -57,6 +57,45 @@
     },
     "liveOnly": {
       "notice": "Esta aba mostra o estado atual — a visualização histórica não está disponível."
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "Estado global de segurança da negociação ao vivo",
+      "scopeLabel": "Ao vivo global:",
+      "scopeNote": "Controlos ao vivo para toda a conta. Independentes do modelo de execução da estratégia e do filtro de carteira.",
+      "independenceNote": "Uma trava de paragem libertada por si só não ativa a negociação ao vivo.",
+      "modeLabel": "Modo:",
+      "modeAriaLabel": "Modo global de negociação ao vivo: {{status}}",
+      "modeValues": {
+        "halted": "Suspenso",
+        "reduce_only": "Apenas redução",
+        "enabled": "Ativado",
+        "unknown": "Desconhecido"
+      },
+      "latchLabel": "Trava de paragem:",
+      "latchAriaLabel": "Trava persistente de paragem ao vivo: {{status}}",
+      "latchValues": {
+        "latched": "Ativa",
+        "released": "Libertada",
+        "unknown": "Desconhecido"
+      },
+      "freshness": {
+        "checkedAt": "Verificado {{time}}",
+        "staleAt": "Desatualizado (última verificação {{time}})",
+        "stale": "Desatualizado",
+        "restricted": "Restrito",
+        "failed": "Falha na leitura",
+        "missing": "Não configurado",
+        "loading": "A verificar..."
+      },
+      "detailsToggle": "Detalhes",
+      "detailsHide": "Ocultar detalhes",
+      "detailsRegionAriaLabel": "Detalhes globais de segurança da negociação ao vivo",
+      "modeDetailHeading": "Modo global de negociação ao vivo",
+      "latchDetailHeading": "Trava persistente de paragem",
+      "latchedAt": "Ativada em {{time}}",
+      "cancelsSummary": "Ordens ao vivo ativas: {{pending}} pendentes · {{failed}} falhadas",
+      "cancelsNone": "Nenhuma ordem ao vivo ativa comunicada nesta varredura.",
+      "sweepError": "A última varredura de cancelamento comunicou um erro; o cancelamento na bolsa pode estar incompleto."
     }
   },
   "errorBoundary": {

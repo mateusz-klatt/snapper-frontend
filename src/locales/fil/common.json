@@ -57,6 +57,45 @@
     },
     "liveOnly": {
       "notice": "Kasalukuyang state ang ipinapakita ng tab na ito — walang historical view."
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "Pandaigdigang katayuan ng kaligtasan sa live trading",
+      "scopeLabel": "Global live:",
+      "scopeNote": "Mga live na kontrol para sa buong account. Hiwalay sa modelo ng pagpapatakbo ng estratehiya at filter ng wallet.",
+      "independenceNote": "Hindi sapat ang nakabukas na halt latch upang paganahin ang live trading.",
+      "modeLabel": "Mode:",
+      "modeAriaLabel": "Global na mode ng live trading: {{status}}",
+      "modeValues": {
+        "halted": "Nakapahinto",
+        "reduce_only": "Pagbabawas lang",
+        "enabled": "Naka-enable",
+        "unknown": "Hindi alam"
+      },
+      "latchLabel": "Halt latch:",
+      "latchAriaLabel": "Permanenteng live halt latch: {{status}}",
+      "latchValues": {
+        "latched": "Naka-latch",
+        "released": "Nakabukas",
+        "unknown": "Hindi alam"
+      },
+      "freshness": {
+        "checkedAt": "Sinuri {{time}}",
+        "staleAt": "Luma na (huling sinuri {{time}})",
+        "stale": "Luma na",
+        "restricted": "Pinaghihigpitan",
+        "failed": "Nabigo ang pagbasa",
+        "missing": "Hindi nakakonfigura",
+        "loading": "Sinusuri..."
+      },
+      "detailsToggle": "Mga detalye",
+      "detailsHide": "Itago ang mga detalye",
+      "detailsRegionAriaLabel": "Mga detalye ng kaligtasan sa live trading",
+      "modeDetailHeading": "Global na mode ng live trading",
+      "latchDetailHeading": "Permanenteng halt latch",
+      "latchedAt": "Ni-latch noong {{time}}",
+      "cancelsSummary": "Aktibong live orders: {{pending}} nakabinbin · {{failed}} nabigo",
+      "cancelsNone": "Walang aktibong live orders na naiulat sa sweep na ito.",
+      "sweepError": "Nag-ulat ng error ang huling cancel sweep; maaaring hindi kumpleto ang pagkansela sa palitan."
     }
   },
   "errorBoundary": {

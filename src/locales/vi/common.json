@@ -57,6 +57,45 @@
     },
     "liveOnly": {
       "notice": "Tab này hiển thị trạng thái hiện tại — không có chế độ xem lịch sử."
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "Trạng thái an toàn giao dịch thực toàn tài khoản",
+      "scopeLabel": "Thực toàn cục:",
+      "scopeNote": "Điều khiển giao dịch thực cho toàn bộ tài khoản. Độc lập với mô hình chạy chiến lược và bộ lọc ví.",
+      "independenceNote": "Chỉ riêng chốt dừng được mở không kích hoạt giao dịch thực.",
+      "modeLabel": "Chế độ:",
+      "modeAriaLabel": "Chế độ giao dịch thực toàn cục: {{status}}",
+      "modeValues": {
+        "halted": "Đã tạm dừng",
+        "reduce_only": "Chỉ giảm vị thế",
+        "enabled": "Đã bật",
+        "unknown": "Không rõ"
+      },
+      "latchLabel": "Chốt dừng:",
+      "latchAriaLabel": "Chốt dừng giao dịch thực bền vững: {{status}}",
+      "latchValues": {
+        "latched": "Đang chốt",
+        "released": "Đã mở",
+        "unknown": "Không rõ"
+      },
+      "freshness": {
+        "checkedAt": "Kiểm tra {{time}}",
+        "staleAt": "Cũ (kiểm tra lần cuối {{time}})",
+        "stale": "Cũ",
+        "restricted": "Bị hạn chế",
+        "failed": "Đọc thất bại",
+        "missing": "Chưa cấu hình",
+        "loading": "Đang kiểm tra..."
+      },
+      "detailsToggle": "Chi tiết",
+      "detailsHide": "Ẩn chi tiết",
+      "detailsRegionAriaLabel": "Chi tiết an toàn giao dịch thực toàn tài khoản",
+      "modeDetailHeading": "Chế độ giao dịch thực toàn cục",
+      "latchDetailHeading": "Chốt dừng bền vững",
+      "latchedAt": "Chốt lúc {{time}}",
+      "cancelsSummary": "Lệnh thực đang hoạt động: {{pending}} đang chờ · {{failed}} thất bại",
+      "cancelsNone": "Không có lệnh thực nào đang hoạt động được báo cáo trong lượt quét này.",
+      "sweepError": "Lượt quét hủy gần nhất báo lỗi; việc hủy lệnh trên sàn có thể chưa hoàn tất."
     }
   },
   "errorBoundary": {

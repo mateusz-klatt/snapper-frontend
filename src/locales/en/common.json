@@ -57,6 +57,45 @@
     },
     "liveOnly": {
       "notice": "This tab shows current state — historical view is not available."
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "Global live trading safety status",
+      "scopeLabel": "Global live:",
+      "scopeNote": "Account-wide live controls. Independent from strategy execution model and wallet filter.",
+      "independenceNote": "A released halt latch alone does not enable live trading.",
+      "modeLabel": "Mode:",
+      "modeAriaLabel": "Global live trading mode: {{status}}",
+      "modeValues": {
+        "halted": "Halted",
+        "reduce_only": "Reduce-only",
+        "enabled": "Enabled",
+        "unknown": "Unknown"
+      },
+      "latchLabel": "Halt latch:",
+      "latchAriaLabel": "Durable live halt latch: {{status}}",
+      "latchValues": {
+        "latched": "Latched",
+        "released": "Released",
+        "unknown": "Unknown"
+      },
+      "freshness": {
+        "checkedAt": "Checked {{time}}",
+        "staleAt": "Stale (last checked {{time}})",
+        "stale": "Stale",
+        "restricted": "Restricted",
+        "failed": "Read failed",
+        "missing": "Not configured",
+        "loading": "Checking..."
+      },
+      "detailsToggle": "Details",
+      "detailsHide": "Hide details",
+      "detailsRegionAriaLabel": "Global live trading safety details",
+      "modeDetailHeading": "Global live trading mode",
+      "latchDetailHeading": "Durable halt latch",
+      "latchedAt": "Latched at {{time}}",
+      "cancelsSummary": "Working live orders: {{pending}} pending · {{failed}} failed",
+      "cancelsNone": "No working live orders reported in this sweep.",
+      "sweepError": "Last cancel sweep reported an error; venue cancellation may be incomplete."
     }
   },
   "errorBoundary": {

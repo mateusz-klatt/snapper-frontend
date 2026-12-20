@@ -57,6 +57,45 @@
     },
     "liveOnly": {
       "notice": "Kichupo hiki kinaonyesha hali ya sasa — mwonekano wa kihistoria haupatikani."
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "Hali ya usalama ya biashara ya moja kwa moja kwa akaunti nzima",
+      "scopeLabel": "Moja kwa moja (jumla):",
+      "scopeNote": "Vidhibiti vya moja kwa moja kwa akaunti nzima. Hujitegemea na muundo wa utekelezaji wa mkakati na kichujio cha pochi.",
+      "independenceNote": "Kufunguliwa kwa lachi ya kusimamisha pekee hakuwashi biashara ya moja kwa moja.",
+      "modeLabel": "Hali:",
+      "modeAriaLabel": "Hali ya jumla ya biashara ya moja kwa moja: {{status}}",
+      "modeValues": {
+        "halted": "Imesimamishwa",
+        "reduce_only": "Kupunguza pekee",
+        "enabled": "Imewashwa",
+        "unknown": "Haijulikani"
+      },
+      "latchLabel": "Lachi ya kusimamisha:",
+      "latchAriaLabel": "Lachi ya kudumu ya kusimamisha biashara: {{status}}",
+      "latchValues": {
+        "latched": "Imefungwa",
+        "released": "Imefunguliwa",
+        "unknown": "Haijulikani"
+      },
+      "freshness": {
+        "checkedAt": "Imekaguliwa {{time}}",
+        "staleAt": "Imepitwa na wakati (mwisho {{time}})",
+        "stale": "Imepitwa na wakati",
+        "restricted": "Imezuiwa",
+        "failed": "Usomaji umeshindwa",
+        "missing": "Haijasanidiwa",
+        "loading": "Inakagua..."
+      },
+      "detailsToggle": "Maelezo",
+      "detailsHide": "Ficha maelezo",
+      "detailsRegionAriaLabel": "Maelezo ya usalama wa biashara ya moja kwa moja",
+      "modeDetailHeading": "Hali ya jumla ya biashara ya moja kwa moja",
+      "latchDetailHeading": "Lachi ya kudumu ya kusimamisha",
+      "latchedAt": "Ilifungwa {{time}}",
+      "cancelsSummary": "Maagizo hai ya moja kwa moja: {{pending}} yanasubiri · {{failed}} yameshindwa",
+      "cancelsNone": "Hakuna maagizo hai ya moja kwa moja yaliyoripotiwa katika ukaguzi huu.",
+      "sweepError": "Ukaguzi wa mwisho wa kughairi uliripoti hitilafu; kughairi sokoni kunaweza kuwa hakujakamilika."
     }
   },
   "errorBoundary": {

@@ -57,6 +57,45 @@
     },
     "liveOnly": {
       "notice": "Den här fliken visar aktuellt läge — historisk vy är inte tillgänglig."
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "Global säkerhetsstatus för livehandel",
+      "scopeLabel": "Global live:",
+      "scopeNote": "Kontoövergripande livekontroller. Oberoende av strategins körningsmodell och plånboksfilter.",
+      "independenceNote": "En frigjord stopplåsning aktiverar inte livehandel på egen hand.",
+      "modeLabel": "Läge:",
+      "modeAriaLabel": "Globalt läge för livehandel: {{status}}",
+      "modeValues": {
+        "halted": "Stoppad",
+        "reduce_only": "Endast minskning",
+        "enabled": "Aktiverad",
+        "unknown": "Okänd"
+      },
+      "latchLabel": "Stopplås:",
+      "latchAriaLabel": "Beständigt stopplås för livehandel: {{status}}",
+      "latchValues": {
+        "latched": "Låst",
+        "released": "Frigjord",
+        "unknown": "Okänd"
+      },
+      "freshness": {
+        "checkedAt": "Kontrollerad {{time}}",
+        "staleAt": "Inaktuell (senast kontrollerad {{time}})",
+        "stale": "Inaktuell",
+        "restricted": "Begränsad",
+        "failed": "Läsning misslyckades",
+        "missing": "Ej konfigurerad",
+        "loading": "Kontrollerar..."
+      },
+      "detailsToggle": "Detaljer",
+      "detailsHide": "Dölj detaljer",
+      "detailsRegionAriaLabel": "Detaljer om global säkerhet för livehandel",
+      "modeDetailHeading": "Globalt läge för livehandel",
+      "latchDetailHeading": "Beständigt stopplås",
+      "latchedAt": "Låst {{time}}",
+      "cancelsSummary": "Aktiva liveordrar: {{pending}} väntar · {{failed}} misslyckades",
+      "cancelsNone": "Inga aktiva liveordrar rapporterades i denna genomgång.",
+      "sweepError": "Senaste annulleringsomgången rapporterade ett fel; annullering på börsen kan vara ofullständig."
     }
   },
   "errorBoundary": {

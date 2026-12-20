@@ -600,6 +600,11 @@ export class WSDispatcher {
     if (!isAlertEvent(message)) return
 
     this.invalidateActive([...ALERT_HISTORY_QUERY_KEY_PREFIX])
+
+    if (message.alert_type === 'live_halt_latched') {
+      this.invalidateActive(queryKeys.liveHaltStatus)
+    }
+
     this.scheduleAlertToast(message)
   }
   /**

@@ -57,6 +57,45 @@
     },
     "liveOnly": {
       "notice": "Šis skirtukas rodo dabartinę būseną — istorinis vaizdas nepasiekiamas."
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "Globali tiesioginės prekybos saugos būsena",
+      "scopeLabel": "Globali live:",
+      "scopeNote": "Visos paskyros tiesioginės prekybos valdikliai. Nepriklausomi nuo strategijos vykdymo modelio ir piniginės filtro.",
+      "independenceNote": "Vien atleistas sustabdymo fiksatorius neįjungia tiesioginės prekybos.",
+      "modeLabel": "Režimas:",
+      "modeAriaLabel": "Globalus tiesioginės prekybos režimas: {{status}}",
+      "modeValues": {
+        "halted": "Sustabdyta",
+        "reduce_only": "Tik mažinimas",
+        "enabled": "Įjungta",
+        "unknown": "Nežinoma"
+      },
+      "latchLabel": "Sustabdymo fiksatorius:",
+      "latchAriaLabel": "Patvarus tiesioginės prekybos sustabdymo fiksatorius: {{status}}",
+      "latchValues": {
+        "latched": "Užfiksuotas",
+        "released": "Atleistas",
+        "unknown": "Nežinoma"
+      },
+      "freshness": {
+        "checkedAt": "Tikrinta {{time}}",
+        "staleAt": "Pasenę (paskutinį kartą {{time}})",
+        "stale": "Pasenę",
+        "restricted": "Apribota",
+        "failed": "Nepavyko nuskaityti",
+        "missing": "Nesukonfigūruota",
+        "loading": "Tikrinama..."
+      },
+      "detailsToggle": "Išsamiau",
+      "detailsHide": "Slėpti išsamiau",
+      "detailsRegionAriaLabel": "Globalios tiesioginės prekybos saugos informacija",
+      "modeDetailHeading": "Globalus tiesioginės prekybos režimas",
+      "latchDetailHeading": "Patvarus sustabdymo fiksatorius",
+      "latchedAt": "Užfiksuota {{time}}",
+      "cancelsSummary": "Aktyvūs live pavedimai: {{pending}} vykdomi · {{failed}} nepavyko",
+      "cancelsNone": "Šios patikros metu aktyvių live pavedimų nenustatyta.",
+      "sweepError": "Paskutinė atšaukimo patikra pranešė apie klaidą; atšaukimas biržoje gali būti nebaigtas."
     }
   },
   "errorBoundary": {

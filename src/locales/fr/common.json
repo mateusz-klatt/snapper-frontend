@@ -57,6 +57,45 @@
     },
     "liveOnly": {
       "notice": "Cet onglet affiche l'état courant — la vue historique n'est pas disponible."
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "État global de sécurité du trading en direct",
+      "scopeLabel": "Direct global :",
+      "scopeNote": "Contrôles en direct pour l’ensemble du compte. Indépendants du modèle d’exécution de stratégie et du filtre de portefeuille.",
+      "independenceNote": "Un verrou d’arrêt relâché seul n’active pas le trading en direct.",
+      "modeLabel": "Mode :",
+      "modeAriaLabel": "Mode global de trading en direct : {{status}}",
+      "modeValues": {
+        "halted": "Suspendu",
+        "reduce_only": "Réduction uniquement",
+        "enabled": "Activé",
+        "unknown": "Inconnu"
+      },
+      "latchLabel": "Verrou d’arrêt :",
+      "latchAriaLabel": "Verrou d’arrêt durable en direct : {{status}}",
+      "latchValues": {
+        "latched": "Verrouillé",
+        "released": "Relâché",
+        "unknown": "Inconnu"
+      },
+      "freshness": {
+        "checkedAt": "Vérifié {{time}}",
+        "staleAt": "Obsolète (dernière vérification {{time}})",
+        "stale": "Obsolète",
+        "restricted": "Restreint",
+        "failed": "Échec de lecture",
+        "missing": "Non configuré",
+        "loading": "Vérification..."
+      },
+      "detailsToggle": "Détails",
+      "detailsHide": "Masquer les détails",
+      "detailsRegionAriaLabel": "Détails de sécurité globale du trading en direct",
+      "modeDetailHeading": "Mode global de trading en direct",
+      "latchDetailHeading": "Verrou d’arrêt durable",
+      "latchedAt": "Verrouillé à {{time}}",
+      "cancelsSummary": "Ordres en direct actifs : {{pending}} en attente · {{failed}} en échec",
+      "cancelsNone": "Aucun ordre en direct actif signalé lors de ce balayage.",
+      "sweepError": "Le dernier balayage d’annulation a signalé une erreur ; l’annulation sur la place peut être incomplète."
     }
   },
   "errorBoundary": {

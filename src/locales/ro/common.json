@@ -57,6 +57,45 @@
     },
     "liveOnly": {
       "notice": "Această filă afișează starea curentă — vizualizarea istorică nu este disponibilă."
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "Starea globală de siguranță pentru tranzacționarea live",
+      "scopeLabel": "Live global:",
+      "scopeNote": "Controale live la nivelul întregului cont. Independente de modelul de execuție al strategiei și filtrul portofelului.",
+      "independenceNote": "Un blocaj de oprire eliberat nu activează singur tranzacționarea live.",
+      "modeLabel": "Mod:",
+      "modeAriaLabel": "Mod global de tranzacționare live: {{status}}",
+      "modeValues": {
+        "halted": "Oprit",
+        "reduce_only": "Doar reducere",
+        "enabled": "Activat",
+        "unknown": "Necunoscut"
+      },
+      "latchLabel": "Blocaj de oprire:",
+      "latchAriaLabel": "Blocaj persistent de oprire live: {{status}}",
+      "latchValues": {
+        "latched": "Blocat",
+        "released": "Eliberat",
+        "unknown": "Necunoscut"
+      },
+      "freshness": {
+        "checkedAt": "Verificat {{time}}",
+        "staleAt": "Expirat (ultima verificare {{time}})",
+        "stale": "Expirat",
+        "restricted": "Restricționat",
+        "failed": "Citire eșuată",
+        "missing": "Neconfigurat",
+        "loading": "Se verifică..."
+      },
+      "detailsToggle": "Detalii",
+      "detailsHide": "Ascunde detalii",
+      "detailsRegionAriaLabel": "Detalii globale de siguranță pentru tranzacționarea live",
+      "modeDetailHeading": "Mod global de tranzacționare live",
+      "latchDetailHeading": "Blocaj persistent de oprire",
+      "latchedAt": "Blocat la {{time}}",
+      "cancelsSummary": "Ordine live active: {{pending}} în așteptare · {{failed}} eșuate",
+      "cancelsNone": "Nu au fost raportate ordine live active în această scanare.",
+      "sweepError": "Ultima rundă de anulare a raportat o eroare; anularea pe piață poate fi incompletă."
     }
   },
   "errorBoundary": {
