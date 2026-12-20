@@ -96,6 +96,42 @@
       "cancelsSummary": "活跃实盘订单：{{pending}} 待处理 · {{failed}} 失败",
       "cancelsNone": "本次扫描未报告活跃实盘订单。",
       "sweepError": "上次撤单扫描报告错误；交易所撤单可能尚未完成。"
+    },
+    "liveHaltStop": {
+      "trigger": "停止实盘交易",
+      "modalTitle": "停止实盘交易",
+      "impactHeading": "全账户紧急停止",
+      "impactBody": "此操作将为整个账户启用持久化停止锁存，而不仅限于当前选定的钱包或策略。",
+      "reconcileNote": "新的实盘开仓将立即被阻止，现有活跃交易所订单将进入撤单队列。未平仓头寸不会被平仓，全局实盘模式也不会被修改。",
+      "reasonLabel": "停止原因",
+      "reasonPlaceholder": "说明停止实盘交易的原因",
+      "reasonCount": "{{count}} / {{max}}",
+      "reasonRequired": "请输入非空的停止原因。",
+      "reasonTooLong": "原因长度不能超过 {{max}} 个字符。",
+      "defaultReason": "操作员手动停止",
+      "confirm": "确认停止实盘交易",
+      "submitting": "正在停止实盘交易...",
+      "refreshStatus": "刷新锁存状态",
+      "currentLatchLine": "当前停止锁存：{{status}}",
+      "attemptLabel": "第 {{attempt}} 次尝试",
+      "outcomes": {
+        "requested": "已请求撤单",
+        "pending": "撤单处理中",
+        "failed": "撤单失败",
+        "unrequested": "尚未请求撤单"
+      },
+      "result": {
+        "latchedHeading": "持久化停止锁存已生效",
+        "notLatchedHeading": "持久化停止锁存未生效",
+        "alreadyLatchedNote": "实盘交易此前已处于锁存状态；已对剩余活跃订单重新执行撤单扫描。",
+        "notProofNote": "已锁存状态可阻止新的实盘开仓，但本身不能证明交易所上的每一笔挂单均已撤销。",
+        "protectionUnconfirmed": "保护性订单的撤单状态尚未确认。"
+      },
+      "errors": {
+        "denied": "权限被拒绝。只有经授权且处于激活状态的人类操作员可以停止实盘交易。",
+        "invalid_reason": "停止原因被拒绝。请输入不超过 256 个字符的非空原因。",
+        "unknown_outcome": "未收到确认响应，停止结果未知。在确认实盘交易已停止前，请先刷新停止锁存状态。"
+      }
     }
   },
   "errorBoundary": {

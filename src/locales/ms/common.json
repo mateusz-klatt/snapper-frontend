@@ -96,6 +96,42 @@
       "cancelsSummary": "Pesanan langsung aktif: {{pending}} menunggu · {{failed}} gagal",
       "cancelsNone": "Tiada pesanan langsung aktif dilaporkan dalam sapuan ini.",
       "sweepError": "Sapuan pembatalan terakhir melaporkan ralat; pembatalan di bursa mungkin belum selesai."
+    },
+    "liveHaltStop": {
+      "trigger": "Hentikan dagangan langsung",
+      "modalTitle": "Hentikan dagangan langsung",
+      "impactHeading": "Henti kecemasan seluruh akaun",
+      "impactBody": "Mengaktifkan selak henti kekal untuk seluruh akaun, bukan hanya dompet atau strategi yang dipilih.",
+      "reconcileNote": "Kemasukan langsung baharu disekat serta-merta manakala pesanan aktif di bursa dihantar untuk dibatalkan. Kedudukan terbuka tidak ditutup dan mod global tidak diubah.",
+      "reasonLabel": "Sebab penghentian",
+      "reasonPlaceholder": "Terangkan sebab dagangan langsung dihentikan",
+      "reasonCount": "{{count}} / {{max}}",
+      "reasonRequired": "Masukkan sebab penghentian yang tidak kosong.",
+      "reasonTooLong": "Sebab mestilah maksimum {{max}} aksara.",
+      "defaultReason": "Henti manual pengendali",
+      "confirm": "Sahkan hentikan dagangan langsung",
+      "submitting": "Menghentikan dagangan langsung...",
+      "refreshStatus": "Muat semula status selak",
+      "currentLatchLine": "Selak henti semasa: {{status}}",
+      "attemptLabel": "cubaan {{attempt}}",
+      "outcomes": {
+        "requested": "Pembatalan diminta",
+        "pending": "Pembatalan menunggu",
+        "failed": "Pembatalan gagal",
+        "unrequested": "Pembatalan tidak diminta"
+      },
+      "result": {
+        "latchedHeading": "Selak henti kekal aktif",
+        "notLatchedHeading": "Selak henti kekal tidak aktif",
+        "alreadyLatchedNote": "Dagangan langsung sudah terkunci; sapuan pembatalan dijalankan semula bagi pesanan berbaki.",
+        "notProofNote": "Keadaan terkunci menyekat kemasukan baharu tetapi tidak membuktikan dengan sendirinya semua pesanan terbuka di bursa telah dibatalkan.",
+        "protectionUnconfirmed": "Status pembatalan pesanan perlindungan belum disahkan."
+      },
+      "errors": {
+        "denied": "Kebenaran ditolak. Hanya pengendali manusia aktif yang dibenarkan boleh menghentikan dagangan langsung.",
+        "invalid_reason": "Sebab penghentian ditolak. Masukkan sebab tidak kosong maksimum 256 aksara.",
+        "unknown_outcome": "Keputusan tidak diketahui kerana tiada pengesahan diterima. Muat semula status selak sebelum menganggap dagangan telah berhenti."
+      }
     }
   },
   "errorBoundary": {

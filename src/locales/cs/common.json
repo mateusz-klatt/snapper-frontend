@@ -96,6 +96,42 @@
       "cancelsSummary": "Aktivní živé příkazy: {{pending}} probíhá · {{failed}} selhalo",
       "cancelsNone": "V tomto průchodu nebyly hlášeny žádné aktivní živé příkazy.",
       "sweepError": "Poslední průchod rušení ohlásil chybu; zrušení na burze nemusí být úplné."
+    },
+    "liveHaltStop": {
+      "trigger": "Zastavit živé obchodování",
+      "modalTitle": "Zastavit živé obchodování",
+      "impactHeading": "Nouzové zastavení celého účtu",
+      "impactBody": "Aktivuje trvalou západku zastavení pro celý účet, nejen pro vybranou peněženku nebo strategii.",
+      "reconcileNote": "Nové živé vstupy jsou okamžitě blokovány a stávající aktivní příkazy na burze jsou předány ke zrušení. Otevřené pozice se neuzavírají a globální režim se nemění.",
+      "reasonLabel": "Důvod zastavení",
+      "reasonPlaceholder": "Uveďte důvod zastavení živého obchodování",
+      "reasonCount": "{{count}} / {{max}}",
+      "reasonRequired": "Zadejte neprázdný důvod zastavení.",
+      "reasonTooLong": "Důvod může mít nejvýše {{max}} znaků.",
+      "defaultReason": "Ruční zastavení operátorem",
+      "confirm": "Potvrdit zastavení živého obchodování",
+      "submitting": "Zastavování živého obchodování...",
+      "refreshStatus": "Obnovit stav západky",
+      "currentLatchLine": "Aktuální západka zastavení: {{status}}",
+      "attemptLabel": "pokus {{attempt}}",
+      "outcomes": {
+        "requested": "Zrušení vyžádáno",
+        "pending": "Zrušení probíhá",
+        "failed": "Zrušení selhalo",
+        "unrequested": "Zrušení nevyžádáno"
+      },
+      "result": {
+        "latchedHeading": "Trvalá západka zastavení je aktivní",
+        "notLatchedHeading": "Trvalá západka zastavení není aktivní",
+        "alreadyLatchedNote": "Živé obchodování již bylo zajištěno; průchod rušení byl znovu spuštěn pro zbývající příkazy.",
+        "notProofNote": "Zajištěný stav blokuje nové živé vstupy, ale sám o sobě nedokazuje, že byl každý otevřený příkaz na burze zrušen.",
+        "protectionUnconfirmed": "Stav zrušení ochranných příkazů ještě není potvrzen."
+      },
+      "errors": {
+        "denied": "Přístup odepřen. Živé obchodování může zastavit pouze oprávněný aktivní lidský operátor.",
+        "invalid_reason": "Důvod zastavení byl odmítnut. Zadejte neprázdný důvod do 256 znaků.",
+        "unknown_outcome": "Výsledek zastavení je neznámý, protože nedorazilo potvrzení. Předpokládejte zastavení až po obnovení stavu západky."
+      }
     }
   },
   "errorBoundary": {

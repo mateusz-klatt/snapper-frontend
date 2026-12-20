@@ -96,6 +96,42 @@
       "cancelsSummary": "Ordini live attivi: {{pending}} in sospeso · {{failed}} non riusciti",
       "cancelsNone": "Nessun ordine live attivo segnalato in questa scansione.",
       "sweepError": "L’ultima scansione di annullamento ha segnalato un errore; l’annullamento sulla sede potrebbe essere incompleto."
+    },
+    "liveHaltStop": {
+      "trigger": "Ferma trading live",
+      "modalTitle": "Ferma trading live",
+      "impactHeading": "Arresto di emergenza per tutto l’account",
+      "impactBody": "Attiva il blocco di arresto persistente per l’intero account, non solo per il wallet o la strategia selezionati.",
+      "reconcileNote": "I nuovi ingressi live vengono bloccati immediatamente, mentre gli ordini attivi sulla sede vengono inviati in cancellazione. Le posizioni aperte non vengono chiuse e la modalità globale non cambia.",
+      "reasonLabel": "Motivo dell’arresto",
+      "reasonPlaceholder": "Descrivi perché viene fermato il trading live",
+      "reasonCount": "{{count}} / {{max}}",
+      "reasonRequired": "Inserisci un motivo non vuoto.",
+      "reasonTooLong": "Il motivo può contenere al massimo {{max}} caratteri.",
+      "defaultReason": "Arresto manuale dell’operatore",
+      "confirm": "Conferma arresto del trading live",
+      "submitting": "Arresto del trading live...",
+      "refreshStatus": "Aggiorna stato del blocco",
+      "currentLatchLine": "Blocco di arresto attuale: {{status}}",
+      "attemptLabel": "tentativo {{attempt}}",
+      "outcomes": {
+        "requested": "Annullamento richiesto",
+        "pending": "Annullamento in sospeso",
+        "failed": "Annullamento fallito",
+        "unrequested": "Annullamento non richiesto"
+      },
+      "result": {
+        "latchedHeading": "Il blocco di arresto persistente è attivo",
+        "notLatchedHeading": "Il blocco di arresto persistente non è attivo",
+        "alreadyLatchedNote": "Il trading live era già bloccato; la scansione di annullamento è stata rieseguita per gli ordini residui.",
+        "notProofNote": "Lo stato bloccato impedisce nuovi ingressi live ma non dimostra da solo che ogni ordine aperto sulla sede sia stato annullato.",
+        "protectionUnconfirmed": "Lo stato di annullamento degli ordini protettivi non è ancora confermato."
+      },
+      "errors": {
+        "denied": "Autorizzazione negata. Solo un operatore umano attivo e autorizzato può fermare il trading live.",
+        "invalid_reason": "Motivo dell’arresto rifiutato. Inserisci un motivo non vuoto di massimo 256 caratteri.",
+        "unknown_outcome": "L’esito è sconosciuto perché non è stata ricevuta conferma. Aggiorna lo stato del blocco prima di presumere che il trading sia fermo."
+      }
     }
   },
   "errorBoundary": {

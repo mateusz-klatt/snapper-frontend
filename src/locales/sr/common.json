@@ -96,6 +96,42 @@
       "cancelsSummary": "Aktivni nalozi uživo: {{pending}} na čekanju · {{failed}} neuspelo",
       "cancelsNone": "Nema aktivnih naloga uživo prijavljenih u ovom prolazu.",
       "sweepError": "Poslednji prolaz otkazivanja prijavio je grešku; otkazivanje na berzi možda nije potpuno."
+    },
+    "liveHaltStop": {
+      "trigger": "Zaustavi trgovanje uživo",
+      "modalTitle": "Zaustavi trgovanje uživo",
+      "impactHeading": "Hitno zaustavljanje celog naloga",
+      "impactBody": "Postavlja trajnu bravu zaustavljanja za ceo nalog, ne samo za izabrani novčanik ili strategiju.",
+      "reconcileNote": "Novi ulazi uživo se odmah blokiraju, dok se postojeći aktivni nalozi na berzi šalju na otkazivanje. Otvorene pozicije se ne zatvaraju i globalni režim se ne menja.",
+      "reasonLabel": "Razlog zaustavljanja",
+      "reasonPlaceholder": "Opišite zašto se zaustavlja trgovanje uživo",
+      "reasonCount": "{{count}} / {{max}}",
+      "reasonRequired": "Unesite neprazan razlog zaustavljanja.",
+      "reasonTooLong": "Razlog može imati najviše {{max}} znakova.",
+      "defaultReason": "Ručno zaustavljanje operatora",
+      "confirm": "Potvrdi zaustavljanje trgovanja uživo",
+      "submitting": "Zaustavljanje trgovanja uživo...",
+      "refreshStatus": "Osveži status brave",
+      "currentLatchLine": "Trenutna brava zaustavljanja: {{status}}",
+      "attemptLabel": "pokušaj {{attempt}}",
+      "outcomes": {
+        "requested": "Otkazivanje zatraženo",
+        "pending": "Otkazivanje na čekanju",
+        "failed": "Otkazivanje neuspelo",
+        "unrequested": "Otkazivanje nije zatraženo"
+      },
+      "result": {
+        "latchedHeading": "Trajna brava zaustavljanja je aktivna",
+        "notLatchedHeading": "Trajna brava zaustavljanja nije aktivna",
+        "alreadyLatchedNote": "Trgovanje uživo je već bilo zaključano; prolaz otkazivanja je ponovo pokrenut za preostale naloge.",
+        "notProofNote": "Zaključano stanje blokira nove ulaze uživo, ali samo po sebi ne dokazuje da je svaki otvoreni nalog na berzi otkazan.",
+        "protectionUnconfirmed": "Status otkazivanja zaštitnih naloga još nije potvrđen."
+      },
+      "errors": {
+        "denied": "Pristup odbijen. Samo ovlašćeni aktivni ljudski operator može zaustaviti trgovanje uživo.",
+        "invalid_reason": "Razlog zaustavljanja je odbijen. Unesite neprazan razlog do 256 znakova.",
+        "unknown_outcome": "Ishod zaustavljanja je nepoznat jer potvrda nije primljena. Osvežite status brave pre pretpostavke da je trgovanje zaustavljeno."
+      }
     }
   },
   "errorBoundary": {

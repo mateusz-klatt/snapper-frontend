@@ -96,6 +96,42 @@
       "cancelsSummary": "Orduithe beo gníomhacha: {{pending}} ar feitheamh · {{failed}} teipthe",
       "cancelsNone": "Níor tuairiscíodh aon orduithe beo gníomhacha sa scuabadh seo.",
       "sweepError": "Thuairiscigh an scuabadh cealaithe is déanaí earráid; d’fhéadfadh cealú ar an margadh bheith neamhiomlán."
+    },
+    "liveHaltStop": {
+      "trigger": "Stop trádáil bheo",
+      "modalTitle": "Stop trádáil bheo",
+      "impactHeading": "Stad éigeandála ar fud an chuntais",
+      "impactBody": "Socraíonn sé seo an laiste stad buan don chuntas iomlán, ní don sparán nó don straitéis roghnaithe amháin.",
+      "reconcileNote": "Cuirtear bac láithreach ar iontrálacha beo nua agus seoltar orduithe gníomhacha reatha chuig cealú. Ní dhúntar suímh oscailte agus ní athraítear an mód domhanda.",
+      "reasonLabel": "Cúis an staid",
+      "reasonPlaceholder": "Déan cur síos ar cén fáth a bhfuil trádáil bheo á stopadh",
+      "reasonCount": "{{count}} / {{max}}",
+      "reasonRequired": "Cuir isteach cúis neamhfholamh.",
+      "reasonTooLong": "Ní mór don chúis a bheith {{max}} carachtar ar a mhéad.",
+      "defaultReason": "Stad láimhe oibreora",
+      "confirm": "Deimhnigh stad trádála beo",
+      "submitting": "Ag stopadh trádála beo...",
+      "refreshStatus": "Athnuaigh stádas an laiste",
+      "currentLatchLine": "Laiste stad reatha: {{status}}",
+      "attemptLabel": "iarracht {{attempt}}",
+      "outcomes": {
+        "requested": "Cealú iarrtha",
+        "pending": "Cealú ar feitheamh",
+        "failed": "Theip ar chealú",
+        "unrequested": "Cealú gan iarraidh"
+      },
+      "result": {
+        "latchedHeading": "Tá an laiste stad buan gníomhach",
+        "notLatchedHeading": "Níl an laiste stad buan gníomhach",
+        "alreadyLatchedNote": "Bhí trádáil bheo glasáilte cheana féin; ritheadh an scuabadh cealaithe arís do na horduithe eile.",
+        "notProofNote": "Cuireann staid ghlasáilte bac ar iontrálacha nua, ach ní chruthaíonn sí léi féin gur cealaíodh gach ordú oscailte ar an margadh.",
+        "protectionUnconfirmed": "Níl stádas cealaithe orduithe cosanta deimhnithe fós."
+      },
+      "errors": {
+        "denied": "Cead diúltaithe. Ní féidir ach le hoibreoir daonna gníomhach údaraithe trádáil bheo a stopadh.",
+        "invalid_reason": "Diúltaíodh don chúis staid. Cuir isteach cúis neamhfholamh nach faide ná 256 carachtar.",
+        "unknown_outcome": "Tá toradh an staid anaithnid mar ní bhfuarthas deimhniú. Athnuaigh stádas an laiste sula nglacann tú leis go bhfuil trádáil stoptha."
+      }
     }
   },
   "errorBoundary": {

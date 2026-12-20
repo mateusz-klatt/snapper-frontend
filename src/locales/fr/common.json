@@ -96,6 +96,42 @@
       "cancelsSummary": "Ordres en direct actifs : {{pending}} en attente · {{failed}} en échec",
       "cancelsNone": "Aucun ordre en direct actif signalé lors de ce balayage.",
       "sweepError": "Le dernier balayage d’annulation a signalé une erreur ; l’annulation sur la place peut être incomplète."
+    },
+    "liveHaltStop": {
+      "trigger": "Arrêter le trading en direct",
+      "modalTitle": "Arrêter le trading en direct",
+      "impactHeading": "Arrêt d’urgence sur tout le compte",
+      "impactBody": "Active le verrou d’arrêt durable pour l’ensemble du compte, pas seulement pour le portefeuille ou la stratégie sélectionnés.",
+      "reconcileNote": "Les nouvelles entrées en direct sont bloquées immédiatement et les ordres actifs sur la place sont envoyés en annulation. Les positions ouvertes ne sont pas liquidées et le mode global reste inchangé.",
+      "reasonLabel": "Motif de l’arrêt",
+      "reasonPlaceholder": "Indiquez pourquoi le trading en direct est arrêté",
+      "reasonCount": "{{count}} / {{max}}",
+      "reasonRequired": "Saisissez un motif d’arrêt non vide.",
+      "reasonTooLong": "Le motif doit contenir au maximum {{max}} caractères.",
+      "defaultReason": "Arrêt manuel par l’opérateur",
+      "confirm": "Confirmer l’arrêt du trading en direct",
+      "submitting": "Arrêt du trading en direct...",
+      "refreshStatus": "Actualiser l’état du verrou",
+      "currentLatchLine": "Verrou d’arrêt actuel : {{status}}",
+      "attemptLabel": "tentative {{attempt}}",
+      "outcomes": {
+        "requested": "Annulation demandée",
+        "pending": "Annulation en attente",
+        "failed": "Annulation échouée",
+        "unrequested": "Annulation non demandée"
+      },
+      "result": {
+        "latchedHeading": "Le verrou d’arrêt durable est actif",
+        "notLatchedHeading": "Le verrou d’arrêt durable n’est pas actif",
+        "alreadyLatchedNote": "Le trading en direct était déjà verrouillé ; le balayage d’annulation a été relancé pour les ordres restants.",
+        "notProofNote": "Un état verrouillé bloque les nouvelles entrées en direct mais ne prouve pas à lui seul que chaque ordre ouvert sur la place a été annulé.",
+        "protectionUnconfirmed": "L’état d’annulation des ordres de protection n’est pas encore confirmé."
+      },
+      "errors": {
+        "denied": "Autorisation refusée. Seul un opérateur humain actif et autorisé peut arrêter le trading en direct.",
+        "invalid_reason": "Le motif d’arrêt a été rejeté. Saisissez un motif non vide de 256 caractères maximum.",
+        "unknown_outcome": "Le résultat de l’arrêt est inconnu car aucune confirmation n’a été reçue. Actualisez l’état du verrou avant de supposer que le trading est arrêté."
+      }
     }
   },
   "errorBoundary": {

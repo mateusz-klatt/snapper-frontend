@@ -1,17 +1,29 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { TradingSafetyBar } from './TradingSafetyBar'
-import { useLiveHaltStatus, useLiveTradingMode } from '../hooks/queries/live-safety'
+import {
+  useLiveHaltStatus,
+  useLiveTradingMode,
+  useStopLiveTrading,
+} from '../hooks/queries/live-safety'
 import { useNow } from '../hooks/useNow'
 import { APIError } from '../lib/api/error'
 import { LIVE_SAFETY_STALENESS_MS } from '../lib/liveSafetyTruth'
 import { useAppStore } from '../stores/app'
+import { useAuth } from '../stores/auth'
+import { makeUserProfile } from '../test/factories'
+import { ROLE_PERMISSIONS } from '../types/permissions.generated'
 import type { LiveHaltSweepReport } from '../types/api'
 import type { LiveTradingModeReadResult } from '../lib/api/live-safety'
 
 vi.mock('../hooks/queries/live-safety', () => ({
   useLiveTradingMode: vi.fn(),
   useLiveHaltStatus: vi.fn(),
+  useStopLiveTrading: vi.fn(),
+}))
+
+vi.mock('../stores/auth', () => ({
+  useAuth: vi.fn(),
 }))
 
 vi.mock('../hooks/useNow', () => ({
@@ -72,6 +84,8 @@ const mockModeQuery = (overrides: {
   } as unknown as ReturnType<typeof useLiveTradingMode>)
 }
 
+const latchRefetch = vi.fn()
+
 const mockLatchQuery = (overrides: {
   authorized?: boolean
   isPending?: boolean
@@ -85,6 +99,7 @@ const mockLatchQuery = (overrides: {
     data: overrides.data,
     error: overrides.error ?? null,
     dataUpdatedAt: overrides.dataUpdatedAt ?? NOW,
+    refetch: latchRefetch,
   } as unknown as ReturnType<typeof useLiveHaltStatus>)
 }
 
@@ -93,6 +108,17 @@ describe('TradingSafetyBar', () => {
     vi.clearAllMocks()
     vi.mocked(useNow).mockReturnValue(NOW)
     useAppStore.setState({ locale: 'ie', isConnected: false })
+    vi.mocked(useStopLiveTrading).mockReturnValue({
+      mutateAsync: vi.fn(),
+    } as unknown as ReturnType<typeof useStopLiveTrading>)
+    vi.mocked(useAuth).mockReturnValue({
+      isAuthenticated: true,
+      user: makeUserProfile({
+        username: 'auditor',
+        role: 'auditor',
+        effective_permissions: [...ROLE_PERMISSIONS.auditor],
+      }),
+    } as unknown as ReturnType<typeof useAuth>)
   })
 
   it('shows halted + released independently with clear labels and never implies enabled', () => {
@@ -289,5 +315,35 @@ describe('TradingSafetyBar', () => {
     expect(screen.getByTestId('trading-safety-details')).toBeInTheDocument()
     fireEvent.click(hideBtn)
     expect(screen.queryByTestId('trading-safety-details')).not.toBeInTheDocument()
+  })
+
+  it('exposes the Stop live trading action in the header for an authorised active human and wires status refresh', async () => {
+    const mutateAsync = vi.fn().mockRejectedValueOnce(new TypeError('network dropped'))
+
+    vi.mocked(useStopLiveTrading).mockReturnValue({
+      mutateAsync,
+    } as unknown as ReturnType<typeof useStopLiveTrading>)
+    vi.mocked(useAuth).mockReturnValue({
+      isAuthenticated: true,
+      user: makeUserProfile({
+        username: 'owner',
+        role: 'admin',
+        is_active: true,
+        delegate_public_id: null,
+        effective_permissions: [...ROLE_PERMISSIONS.admin],
+      }),
+    } as unknown as ReturnType<typeof useAuth>)
+    mockModeQuery({ data: { mode: 'enabled', updatedAt: '2026-12-20T14:00:00Z' } })
+    mockLatchQuery({ data: makeSweepReport({ latched: false }) })
+
+    render(<TradingSafetyBar />)
+
+    fireEvent.click(screen.getByTestId('stop-live-trading-button'))
+    fireEvent.click(screen.getByTestId('confirm-stop-live-trading'))
+
+    const refreshBtn = await screen.findByRole('button', { name: 'Refresh halt status' })
+
+    fireEvent.click(refreshBtn)
+    expect(latchRefetch).toHaveBeenCalledTimes(1)
   })
 })

@@ -22,6 +22,7 @@ import {
   type TradingModeDisplayState,
 } from '../lib/liveSafetyTruth'
 import { useAppStore } from '../stores/app'
+import { StopLiveTradingControl } from './StopLiveTradingControl'
 
 const MODE_BADGE_CLASSES: Readonly<Record<TradingModeDisplayState['status'], string>> = {
   halted: 'border-warning-300 bg-warning-50 text-warning-800',
@@ -219,7 +220,13 @@ export const TradingSafetyBar: React.FC = () => {
             </span>
           )}
         </div>
-        <div className='flex items-center gap-2'>
+        <div className='flex flex-wrap items-center gap-2'>
+          <StopLiveTradingControl
+            latchStatus={latch.status}
+            onRefreshStatus={() => {
+              void latchQuery.refetch()
+            }}
+          />
           <button
             type='button'
             aria-expanded={detailsOpen}

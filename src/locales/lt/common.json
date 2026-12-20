@@ -96,6 +96,42 @@
       "cancelsSummary": "Aktyvūs live pavedimai: {{pending}} vykdomi · {{failed}} nepavyko",
       "cancelsNone": "Šios patikros metu aktyvių live pavedimų nenustatyta.",
       "sweepError": "Paskutinė atšaukimo patikra pranešė apie klaidą; atšaukimas biržoje gali būti nebaigtas."
+    },
+    "liveHaltStop": {
+      "trigger": "Sustabdyti tiesioginę prekybą",
+      "modalTitle": "Sustabdyti tiesioginę prekybą",
+      "impactHeading": "Visos paskyros avarinis sustabdymas",
+      "impactBody": "Įjungia patvarų sustabdymo fiksatorių visai paskyrai, ne tik pasirinktai piniginei ar strategijai.",
+      "reconcileNote": "Nauji tiesioginiai įėjimai užblokuojami iš karto, o aktyvūs biržos pavedimai siunčiami atšaukti. Atviros pozicijos neuždaromos ir globalus režimas nekeičiamas.",
+      "reasonLabel": "Sustabdymo priežastis",
+      "reasonPlaceholder": "Aprašykite, kodėl stabdoma tiesioginė prekyba",
+      "reasonCount": "{{count}} / {{max}}",
+      "reasonRequired": "Įveskite netuščią sustabdymo priežastį.",
+      "reasonTooLong": "Priežastis negali viršyti {{max}} simbolių.",
+      "defaultReason": "Rankinis operatoriaus sustabdymas",
+      "confirm": "Patvirtinti tiesioginės prekybos sustabdymą",
+      "submitting": "Stabdoma tiesioginė prekyba...",
+      "refreshStatus": "Atnaujinti fiksatoriaus būseną",
+      "currentLatchLine": "Dabartinis sustabdymo fiksatorius: {{status}}",
+      "attemptLabel": "bandymas {{attempt}}",
+      "outcomes": {
+        "requested": "Atšaukimas pateiktas",
+        "pending": "Atšaukimas vykdomas",
+        "failed": "Atšaukimas nepavyko",
+        "unrequested": "Atšaukimas nepateiktas"
+      },
+      "result": {
+        "latchedHeading": "Patvarus sustabdymo fiksatorius aktyvus",
+        "notLatchedHeading": "Patvarus sustabdymo fiksatorius neaktyvus",
+        "alreadyLatchedNote": "Tiesioginė prekyba jau buvo užfiksuota; atšaukimo patikra paleista dar kartą likusiems pavedimams.",
+        "notProofNote": "Užfiksuota būsena blokuoja naujus įėjimus, bet vien pati savaime neįrodo, kad kiekvienas atviras biržos pavedimas atšauktas.",
+        "protectionUnconfirmed": "Apsauginių pavedimų atšaukimo būsena dar nepatvirtinta."
+      },
+      "errors": {
+        "denied": "Leidimas atmestas. Tiesioginę prekybą gali sustabdyti tik įgaliotas aktyvus žmogus-operatorius.",
+        "invalid_reason": "Sustabdymo priežastis atmesta. Įveskite netuščią iki 256 simbolių priežastį.",
+        "unknown_outcome": "Sustabdymo rezultatas nežinomas, nes negauta patvirtinimo. Prieš laikydami prekybą sustabdyta, atnaujinkite būseną."
+      }
     }
   },
   "errorBoundary": {

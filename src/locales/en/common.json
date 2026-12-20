@@ -96,6 +96,42 @@
       "cancelsSummary": "Working live orders: {{pending}} pending · {{failed}} failed",
       "cancelsNone": "No working live orders reported in this sweep.",
       "sweepError": "Last cancel sweep reported an error; venue cancellation may be incomplete."
+    },
+    "liveHaltStop": {
+      "trigger": "Stop live trading",
+      "modalTitle": "Stop live trading",
+      "impactHeading": "Account-wide emergency stop",
+      "impactBody": "This sets the durable halt latch for the entire account, not only the selected wallet or strategy.",
+      "reconcileNote": "New live entries are blocked immediately, while existing working venue orders are swept into cancel requests. Open positions are not flattened and global live trading mode is not changed.",
+      "reasonLabel": "Stop reason",
+      "reasonPlaceholder": "Describe why live trading is being stopped",
+      "reasonCount": "{{count}} / {{max}}",
+      "reasonRequired": "Enter a non-empty stop reason.",
+      "reasonTooLong": "Reason must be at most {{max}} characters.",
+      "defaultReason": "Manual operator stop",
+      "confirm": "Confirm stop live trading",
+      "submitting": "Stopping live trading...",
+      "refreshStatus": "Refresh halt status",
+      "currentLatchLine": "Current halt latch: {{status}}",
+      "attemptLabel": "attempt {{attempt}}",
+      "outcomes": {
+        "requested": "Cancel requested",
+        "pending": "Cancel pending",
+        "failed": "Cancel failed",
+        "unrequested": "Cancel not requested"
+      },
+      "result": {
+        "latchedHeading": "Durable halt latch is active",
+        "notLatchedHeading": "Durable halt latch is not active",
+        "alreadyLatchedNote": "Live trading was already latched; the cancel sweep was re-run for remaining working orders.",
+        "notProofNote": "A latched state blocks new live entries, but does not by itself prove that every open venue order has been cancelled.",
+        "protectionUnconfirmed": "Protective-order cancellation status is not yet confirmed."
+      },
+      "errors": {
+        "denied": "Permission denied. Only an authorised active human operator can stop live trading.",
+        "invalid_reason": "The stop reason was rejected. Enter a non-empty reason of at most 256 characters.",
+        "unknown_outcome": "Stop outcome is unknown because no confirmation was received. Refresh the durable halt status before assuming live trading is stopped."
+      }
     }
   },
   "errorBoundary": {

@@ -96,6 +96,42 @@
       "cancelsSummary": "稼働中の本番注文: 処理中 {{pending}} · 失敗 {{failed}}",
       "cancelsNone": "今回のスキャンで稼働中の本番注文は報告されませんでした。",
       "sweepError": "直近の取消スキャンでエラーが報告されました。取引所での取消が未完了の可能性があります。"
+    },
+    "liveHaltStop": {
+      "trigger": "本番取引を停止",
+      "modalTitle": "本番取引を停止",
+      "impactHeading": "アカウント全体の緊急停止",
+      "impactBody": "選択中のウォレットや戦略だけでなく、アカウント全体に永続停止ラッチを設定します。",
+      "reconcileNote": "新規の本番エントリーは即座にブロックされ、稼働中の取引所注文は取消要求へ回されます。保有ポジションは決済されず、グローバルモードも変更されません。",
+      "reasonLabel": "停止理由",
+      "reasonPlaceholder": "本番取引を停止する理由を入力してください",
+      "reasonCount": "{{count}} / {{max}}",
+      "reasonRequired": "空でない停止理由を入力してください。",
+      "reasonTooLong": "理由は {{max}} 文字以内で入力してください。",
+      "defaultReason": "オペレーターによる手動停止",
+      "confirm": "本番取引の停止を確定",
+      "submitting": "本番取引を停止中...",
+      "refreshStatus": "ラッチ状態を更新",
+      "currentLatchLine": "現在の停止ラッチ: {{status}}",
+      "attemptLabel": "試行 {{attempt}}",
+      "outcomes": {
+        "requested": "取消要求済み",
+        "pending": "取消処理中",
+        "failed": "取消失敗",
+        "unrequested": "取消未要求"
+      },
+      "result": {
+        "latchedHeading": "永続停止ラッチが有効になりました",
+        "notLatchedHeading": "永続停止ラッチは有効ではありません",
+        "alreadyLatchedNote": "本番取引はすでにラッチ済みでした。残存する稼働注文に対して取消スキャンを再実行しました。",
+        "notProofNote": "ラッチ状態は新規エントリーをブロックしますが、それだけで取引所の未約定注文がすべて取り消された証明にはなりません。",
+        "protectionUnconfirmed": "保護注文の取消状況はまだ確認されていません。"
+      },
+      "errors": {
+        "denied": "権限がありません。権限を持つ有効な人間のオペレーターのみ本番取引を停止できます。",
+        "invalid_reason": "停止理由が拒否されました。256文字以内の空でない理由を入力してください。",
+        "unknown_outcome": "確認応答を受信できなかったため停止結果は不明です。停止済みと判断する前にラッチ状態を更新してください。"
+      }
     }
   },
   "errorBoundary": {

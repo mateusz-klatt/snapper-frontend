@@ -96,6 +96,42 @@
       "cancelsSummary": "Aktiva liveordrar: {{pending}} väntar · {{failed}} misslyckades",
       "cancelsNone": "Inga aktiva liveordrar rapporterades i denna genomgång.",
       "sweepError": "Senaste annulleringsomgången rapporterade ett fel; annullering på börsen kan vara ofullständig."
+    },
+    "liveHaltStop": {
+      "trigger": "Stoppa livehandel",
+      "modalTitle": "Stoppa livehandel",
+      "impactHeading": "Kontoövergripande nödstopp",
+      "impactBody": "Aktiverar det beständiga stopplåset för hela kontot, inte bara vald plånbok eller strategi.",
+      "reconcileNote": "Nya liveingångar blockeras omedelbart medan befintliga aktiva börsordrar skickas för annullering. Öppna positioner stängs inte och det globala läget ändras inte.",
+      "reasonLabel": "Orsak till stopp",
+      "reasonPlaceholder": "Beskriv varför livehandeln stoppas",
+      "reasonCount": "{{count}} / {{max}}",
+      "reasonRequired": "Ange en icke-tom orsak till stopp.",
+      "reasonTooLong": "Orsaken får vara högst {{max}} tecken.",
+      "defaultReason": "Manuellt operatörsstopp",
+      "confirm": "Bekräfta stopp av livehandel",
+      "submitting": "Stoppar livehandel...",
+      "refreshStatus": "Uppdatera låsstatus",
+      "currentLatchLine": "Aktuellt stopplås: {{status}}",
+      "attemptLabel": "försök {{attempt}}",
+      "outcomes": {
+        "requested": "Annullering begärd",
+        "pending": "Annullering väntar",
+        "failed": "Annullering misslyckades",
+        "unrequested": "Annullering ej begärd"
+      },
+      "result": {
+        "latchedHeading": "Beständigt stopplås är aktivt",
+        "notLatchedHeading": "Beständigt stopplås är inte aktivt",
+        "alreadyLatchedNote": "Livehandeln var redan låst; annulleringsomgången kördes igen för kvarvarande ordrar.",
+        "notProofNote": "Ett låst tillstånd blockerar nya liveingångar men bevisar inte i sig att varje öppen börsorder har annullerats.",
+        "protectionUnconfirmed": "Status för annullering av skyddsordrar är ännu inte bekräftad."
+      },
+      "errors": {
+        "denied": "Åtkomst nekad. Endast en behörig aktiv mänsklig operatör kan stoppa livehandel.",
+        "invalid_reason": "Stopporsaken avvisades. Ange en icke-tom orsak på högst 256 tecken.",
+        "unknown_outcome": "Resultatet är okänt eftersom ingen bekräftelse mottogs. Uppdatera låsstatus innan du antar att handeln har stoppats."
+      }
     }
   },
   "errorBoundary": {

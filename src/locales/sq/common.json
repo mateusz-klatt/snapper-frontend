@@ -96,6 +96,42 @@
       "cancelsSummary": "Porosi aktive live: {{pending}} në pritje · {{failed}} të dështuara",
       "cancelsNone": "Nuk u raportuan porosi aktive live në këtë kontroll.",
       "sweepError": "Kontrolli i fundit i anulimit raportoi gabim; anulimi në bursë mund të jetë i paplotë."
+    },
+    "liveHaltStop": {
+      "trigger": "Ndalo tregtimin live",
+      "modalTitle": "Ndalo tregtimin live",
+      "impactHeading": "Ndalim emergjent për të gjithë llogarinë",
+      "impactBody": "Aktivizon kyçin e qëndrueshëm të ndalimit për të gjithë llogarinë, jo vetëm për portofolin apo strategjinë e zgjedhur.",
+      "reconcileNote": "Hyrjet e reja live bllokohen menjëherë, ndërsa porositë aktive në bursë dërgohen për anulim. Pozicionet e hapura nuk mbyllen dhe modaliteti global nuk ndryshon.",
+      "reasonLabel": "Arsyeja e ndalimit",
+      "reasonPlaceholder": "Përshkruani pse po ndalohet tregtimi live",
+      "reasonCount": "{{count}} / {{max}}",
+      "reasonRequired": "Vendosni një arsye ndalimi jo të zbrazët.",
+      "reasonTooLong": "Arsyeja duhet të ketë maksimumi {{max}} karaktere.",
+      "defaultReason": "Ndalim manual nga operatori",
+      "confirm": "Konfirmo ndalimin e tregtimit live",
+      "submitting": "Duke ndaluar tregtimin live...",
+      "refreshStatus": "Rifresko statusin e kyçit",
+      "currentLatchLine": "Kyçi aktual i ndalimit: {{status}}",
+      "attemptLabel": "përpjekja {{attempt}}",
+      "outcomes": {
+        "requested": "Anulimi u kërkua",
+        "pending": "Anulimi në pritje",
+        "failed": "Anulimi dështoi",
+        "unrequested": "Anulimi nuk u kërkua"
+      },
+      "result": {
+        "latchedHeading": "Kyçi i qëndrueshëm i ndalimit është aktiv",
+        "notLatchedHeading": "Kyçi i qëndrueshëm i ndalimit nuk është aktiv",
+        "alreadyLatchedNote": "Tregtimi live ishte tashmë i kyçur; kontrolli i anulimit u riekzekutua për porositë e mbetura.",
+        "notProofNote": "Gjendja e kyçur bllokon hyrjet e reja live, por vetë nuk provon se çdo porosi e hapur në bursë është anuluar.",
+        "protectionUnconfirmed": "Statusi i anulimit të porosive mbrojtëse nuk është konfirmuar ende."
+      },
+      "errors": {
+        "denied": "Leja u refuzua. Vetëm një operator njerëzor aktiv i autorizuar mund të ndalojë tregtimin live.",
+        "invalid_reason": "Arsyeja u refuzua. Vendosni një arsye jo të zbrazët deri në 256 karaktere.",
+        "unknown_outcome": "Rezultati i ndalimit është i panjohur sepse nuk u mor konfirmim. Rifreskoni statusin e kyçit para se të supozoni se tregtimi u ndalua."
+      }
     }
   },
   "errorBoundary": {

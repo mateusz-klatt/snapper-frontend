@@ -1,7 +1,13 @@
 import { apiClient } from '../apiClient'
 import { validateResponse } from '../schemas/api'
-import { LiveHaltSweepReportSchema, SettingListResponseSchema } from '../schemas/api.generated.zod'
+import {
+  LiveHaltStopRequestSchema,
+  LiveHaltSweepReportSchema,
+  SettingListResponseSchema,
+} from '../schemas/api.generated.zod'
 import type { LiveHaltSweepReport } from '../../types/api'
+
+export const LIVE_HALT_STOP_REASON_MAX_LENGTH = 256
 
 export type LiveTradingModeValue = 'halted' | 'reduce_only' | 'enabled'
 
@@ -58,4 +64,21 @@ export async function getLiveHaltStatus(): Promise<LiveHaltSweepReport> {
   const data = await apiClient.requestJSON('/api/live-halt/status', { method: 'GET' })
 
   return validateResponse(data, LiveHaltSweepReportSchema, '/live-halt/status')
+}
+
+/**
+ * Commit the account-wide durable live halt latch and run the cancel sweep.
+ *
+ * Posts the strict ``{ reason }`` JSON body via ``apiClient.requestJSON`` so
+ * authenticated cookies and CSRF headers are attached without wrapping the body
+ * in a provenance envelope (``LiveHaltStopRequest`` uses ``extra="forbid"``).
+ */
+export async function stopLiveTrading(reason: string): Promise<LiveHaltSweepReport> {
+  const payload = LiveHaltStopRequestSchema.parse({ reason: reason.trim() })
+  const data = await apiClient.requestJSON('/api/live-halt/stop', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+
+  return validateResponse(data, LiveHaltSweepReportSchema, '/live-halt/stop')
 }

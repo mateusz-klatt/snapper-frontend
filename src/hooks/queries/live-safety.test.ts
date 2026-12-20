@@ -2,14 +2,16 @@ import { createElement, type ReactNode } from 'react'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { renderHook, waitFor } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { useLiveHaltStatus, useLiveTradingMode } from './live-safety'
-import { getLiveHaltStatus, getLiveTradingMode } from '../../lib/api/live-safety'
+import { useLiveHaltStatus, useLiveTradingMode, useStopLiveTrading } from './live-safety'
+import { getLiveHaltStatus, getLiveTradingMode, stopLiveTrading } from '../../lib/api/live-safety'
+import { queryKeys } from './keys'
 import { useAuth } from '../../stores/auth'
 import { Permission } from '../../types/permissions.generated'
 
 vi.mock('../../lib/api/live-safety', () => ({
   getLiveTradingMode: vi.fn(),
   getLiveHaltStatus: vi.fn(),
+  stopLiveTrading: vi.fn(),
 }))
 
 vi.mock('../../stores/auth', () => ({
@@ -118,5 +120,48 @@ describe('live-safety query hooks', () => {
     await waitFor(() => expect(auditor.result.current.fetchStatus).toBe('idle'))
     expect(auditor.result.current.authorized).toBe(false)
     expect(getLiveHaltStatus).not.toHaveBeenCalled()
+  })
+
+  it('posts stopLiveTrading and invalidates liveHaltStatus on both success and failure', async () => {
+    const queryClient = new QueryClient({
+      defaultOptions: {
+        queries: { retry: false },
+      },
+    })
+    const invalidateSpy = vi.spyOn(queryClient, 'invalidateQueries')
+    const wrapper = ({ children }: { children: ReactNode }) =>
+      createElement(QueryClientProvider, { client: queryClient }, children)
+
+    vi.mocked(stopLiveTrading).mockResolvedValueOnce({
+      state: {
+        latched: true,
+        episode_id: 'ep-721',
+        reason: 'manual stop',
+        actor_kind: 'owner',
+        actor: 'owner-1',
+        latched_at: '2026-12-20T14:25:00Z',
+        changed_at: '2026-12-20T14:25:00Z',
+      },
+      already_latched: false,
+      results: [],
+      sweep_error: null,
+      protection: {
+        protective_cancels_state: 'known',
+        cancelled_protective_orders: [],
+        open_positions: [],
+      },
+    })
+
+    const { result } = renderHook(() => useStopLiveTrading(), { wrapper })
+
+    await result.current.mutateAsync('manual stop')
+    expect(stopLiveTrading).toHaveBeenCalledWith('manual stop')
+    expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: queryKeys.liveHaltStatus })
+
+    invalidateSpy.mockClear()
+    vi.mocked(stopLiveTrading).mockRejectedValueOnce(new TypeError('network lost'))
+
+    await expect(result.current.mutateAsync('retry stop')).rejects.toThrow('network lost')
+    expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: queryKeys.liveHaltStatus })
   })
 })

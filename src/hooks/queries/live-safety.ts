@@ -1,7 +1,8 @@
-import { useQuery } from '@tanstack/react-query'
-import { getLiveHaltStatus, getLiveTradingMode } from '../../lib/api/live-safety'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { getLiveHaltStatus, getLiveTradingMode, stopLiveTrading } from '../../lib/api/live-safety'
 import { LIVE_SAFETY_POLL_INTERVAL_MS } from '../../lib/liveSafetyTruth'
 import { useAuth } from '../../stores/auth'
+import type { LiveHaltSweepReport } from '../../types/api'
 import { Permission } from '../../types/permissions.generated'
 import { queryKeys } from './keys'
 
@@ -60,4 +61,19 @@ export const useLiveHaltStatus = () => {
     ...query,
     authorized,
   }
+}
+
+/**
+ * Trigger ``POST /api/live-halt/stop`` and always refresh ``GET /api/live-halt/status``
+ * when the request settles (whether confirmed or lost/failed).
+ */
+export const useStopLiveTrading = () => {
+  const queryClient = useQueryClient()
+
+  return useMutation<LiveHaltSweepReport, unknown, string>({
+    mutationFn: reason => stopLiveTrading(reason),
+    onSettled: () => {
+      void queryClient.invalidateQueries({ queryKey: queryKeys.liveHaltStatus })
+    },
+  })
 }

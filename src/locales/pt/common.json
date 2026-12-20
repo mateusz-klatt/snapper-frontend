@@ -96,6 +96,42 @@
       "cancelsSummary": "Ordens ao vivo ativas: {{pending}} pendentes · {{failed}} falhadas",
       "cancelsNone": "Nenhuma ordem ao vivo ativa comunicada nesta varredura.",
       "sweepError": "A última varredura de cancelamento comunicou um erro; o cancelamento na bolsa pode estar incompleto."
+    },
+    "liveHaltStop": {
+      "trigger": "Parar negociação ao vivo",
+      "modalTitle": "Parar negociação ao vivo",
+      "impactHeading": "Paragem de emergência em toda a conta",
+      "impactBody": "Ativa a trava persistente de paragem para toda a conta, não apenas para a carteira ou estratégia selecionada.",
+      "reconcileNote": "Novas entradas ao vivo são bloqueadas de imediato e as ordens ativas existentes são enviadas para cancelamento. As posições abertas não são fechadas e o modo global não é alterado.",
+      "reasonLabel": "Motivo da paragem",
+      "reasonPlaceholder": "Descreva porque a negociação ao vivo está a ser parada",
+      "reasonCount": "{{count}} / {{max}}",
+      "reasonRequired": "Introduza um motivo não vazio.",
+      "reasonTooLong": "O motivo deve ter no máximo {{max}} caracteres.",
+      "defaultReason": "Paragem manual do operador",
+      "confirm": "Confirmar paragem da negociação ao vivo",
+      "submitting": "A parar negociação ao vivo...",
+      "refreshStatus": "Atualizar estado da trava",
+      "currentLatchLine": "Trava de paragem atual: {{status}}",
+      "attemptLabel": "tentativa {{attempt}}",
+      "outcomes": {
+        "requested": "Cancelamento pedido",
+        "pending": "Cancelamento pendente",
+        "failed": "Cancelamento falhado",
+        "unrequested": "Cancelamento não pedido"
+      },
+      "result": {
+        "latchedHeading": "A trava persistente de paragem está ativa",
+        "notLatchedHeading": "A trava persistente de paragem não está ativa",
+        "alreadyLatchedNote": "A negociação ao vivo já estava travada; a varredura de cancelamento foi repetida para as ordens restantes.",
+        "notProofNote": "O estado travado bloqueia novas entradas ao vivo, mas não prova por si só que todas as ordens abertas na bolsa foram canceladas.",
+        "protectionUnconfirmed": "O estado de cancelamento das ordens de proteção ainda não está confirmado."
+      },
+      "errors": {
+        "denied": "Permissão negada. Apenas um operador humano ativo autorizado pode parar a negociação ao vivo.",
+        "invalid_reason": "O motivo foi rejeitado. Introduza um motivo não vazio de até 256 caracteres.",
+        "unknown_outcome": "O resultado é desconhecido porque não foi recebida confirmação. Atualize o estado da trava antes de assumir que a negociação parou."
+      }
     }
   },
   "errorBoundary": {

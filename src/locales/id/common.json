@@ -96,6 +96,42 @@
       "cancelsSummary": "Order live aktif: {{pending}} tertunda · {{failed}} gagal",
       "cancelsNone": "Tidak ada order live aktif yang dilaporkan pada pemindaian ini.",
       "sweepError": "Pemindaian pembatalan terakhir melaporkan galat; pembatalan di bursa mungkin belum lengkap."
+    },
+    "liveHaltStop": {
+      "trigger": "Hentikan perdagangan live",
+      "modalTitle": "Hentikan perdagangan live",
+      "impactHeading": "Penghentian darurat seluruh akun",
+      "impactBody": "Mengaktifkan kait henti permanen untuk seluruh akun, bukan hanya dompet atau strategi yang dipilih.",
+      "reconcileNote": "Entri live baru langsung diblokir, sementara order aktif di bursa dikirim untuk dibatalkan. Posisi terbuka tidak ditutup dan mode global tidak berubah.",
+      "reasonLabel": "Alasan penghentian",
+      "reasonPlaceholder": "Jelaskan mengapa perdagangan live dihentikan",
+      "reasonCount": "{{count}} / {{max}}",
+      "reasonRequired": "Masukkan alasan penghentian yang tidak kosong.",
+      "reasonTooLong": "Alasan maksimal {{max}} karakter.",
+      "defaultReason": "Penghentian manual operator",
+      "confirm": "Konfirmasi hentikan perdagangan live",
+      "submitting": "Menghentikan perdagangan live...",
+      "refreshStatus": "Muat ulang status kait",
+      "currentLatchLine": "Kait henti saat ini: {{status}}",
+      "attemptLabel": "percobaan {{attempt}}",
+      "outcomes": {
+        "requested": "Pembatalan diminta",
+        "pending": "Pembatalan tertunda",
+        "failed": "Pembatalan gagal",
+        "unrequested": "Pembatalan belum diminta"
+      },
+      "result": {
+        "latchedHeading": "Kait henti permanen aktif",
+        "notLatchedHeading": "Kait henti permanen tidak aktif",
+        "alreadyLatchedNote": "Perdagangan live sudah terkunci; pemindaian pembatalan dijalankan ulang untuk order yang tersisa.",
+        "notProofNote": "Status terkunci memblokir entri live baru, tetapi tidak dengan sendirinya membuktikan setiap order terbuka di bursa telah dibatalkan.",
+        "protectionUnconfirmed": "Status pembatalan order protektif belum dikonfirmasi."
+      },
+      "errors": {
+        "denied": "Izin ditolak. Hanya operator manusia aktif yang berwenang dapat menghentikan perdagangan live.",
+        "invalid_reason": "Alasan penghentian ditolak. Masukkan alasan tidak kosong maksimal 256 karakter.",
+        "unknown_outcome": "Hasil penghentian tidak diketahui karena konfirmasi tidak diterima. Muat ulang status kait sebelum menganggap perdagangan telah berhenti."
+      }
     }
   },
   "errorBoundary": {

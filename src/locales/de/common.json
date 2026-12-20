@@ -96,6 +96,42 @@
       "cancelsSummary": "Aktive Live-Orders: {{pending}} ausstehend · {{failed}} fehlgeschlagen",
       "cancelsNone": "In diesem Durchlauf wurden keine aktiven Live-Orders gemeldet.",
       "sweepError": "Der letzte Stornierungsdurchlauf meldete einen Fehler; die Börsenstornierung ist möglicherweise unvollständig."
+    },
+    "liveHaltStop": {
+      "trigger": "Live-Handel stoppen",
+      "modalTitle": "Live-Handel stoppen",
+      "impactHeading": "Kontoweiter Not-Stopp",
+      "impactBody": "Aktiviert die dauerhafte Stopp-Verriegelung für das gesamte Konto, nicht nur für die gewählte Wallet oder Strategie.",
+      "reconcileNote": "Neue Live-Einstiege werden sofort blockiert, während laufende Börsenorders zur Stornierung eingereiht werden. Offene Positionen werden nicht geschlossen und der globale Modus bleibt unverändert.",
+      "reasonLabel": "Grund für den Stopp",
+      "reasonPlaceholder": "Beschreiben Sie, warum der Live-Handel gestoppt wird",
+      "reasonCount": "{{count}} / {{max}}",
+      "reasonRequired": "Geben Sie einen nicht-leeren Grund an.",
+      "reasonTooLong": "Der Grund darf höchstens {{max}} Zeichen umfassen.",
+      "defaultReason": "Manueller Operator-Stopp",
+      "confirm": "Live-Handel endgültig stoppen",
+      "submitting": "Live-Handel wird gestoppt...",
+      "refreshStatus": "Verriegelungsstatus aktualisieren",
+      "currentLatchLine": "Aktuelle Stopp-Verriegelung: {{status}}",
+      "attemptLabel": "Versuch {{attempt}}",
+      "outcomes": {
+        "requested": "Stornierung angefordert",
+        "pending": "Stornierung ausstehend",
+        "failed": "Stornierung fehlgeschlagen",
+        "unrequested": "Nicht angefordert"
+      },
+      "result": {
+        "latchedHeading": "Dauerhafte Stopp-Verriegelung ist aktiv",
+        "notLatchedHeading": "Dauerhafte Stopp-Verriegelung ist nicht aktiv",
+        "alreadyLatchedNote": "Der Live-Handel war bereits verriegelt; der Stornierungsdurchlauf wurde für verbleibende Orders erneut ausgeführt.",
+        "notProofNote": "Eine aktive Verriegelung blockiert neue Live-Einstiege, beweist aber allein nicht, dass jede offene Börsenorder storniert wurde.",
+        "protectionUnconfirmed": "Der Stornierungsstatus von Schutzorders ist noch nicht bestätigt."
+      },
+      "errors": {
+        "denied": "Zugriff verweigert. Nur ein berechtigter aktiver menschlicher Operator kann den Live-Handel stoppen.",
+        "invalid_reason": "Der Stoppgrund wurde abgelehnt. Geben Sie einen nicht-leeren Grund mit maximal 256 Zeichen ein.",
+        "unknown_outcome": "Das Ergebnis ist unbekannt, da keine Bestätigung empfangen wurde. Aktualisieren Sie den Verriegelungsstatus, bevor Sie von einem Stopp ausgehen."
+      }
     }
   },
   "errorBoundary": {

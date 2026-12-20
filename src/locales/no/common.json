@@ -96,6 +96,42 @@
       "cancelsSummary": "Aktive live-ordrer: {{pending}} venter · {{failed}} feilet",
       "cancelsNone": "Ingen aktive live-ordrer rapportert i denne gjennomgangen.",
       "sweepError": "Siste kanselleringsrunde rapporterte en feil; kansellering på børsen kan være ufullstendig."
+    },
+    "liveHaltStop": {
+      "trigger": "Stopp live-handel",
+      "modalTitle": "Stopp live-handel",
+      "impactHeading": "Nødstopp for hele kontoen",
+      "impactBody": "Aktiverer den varige stopplåsen for hele kontoen, ikke bare den valgte lommeboken eller strategien.",
+      "reconcileNote": "Nye live-innganger blokkeres umiddelbart, mens eksisterende aktive børsordrer sendes til kansellering. Åpne posisjoner lukkes ikke og global modus endres ikke.",
+      "reasonLabel": "Årsak til stopp",
+      "reasonPlaceholder": "Beskriv hvorfor live-handel stoppes",
+      "reasonCount": "{{count}} / {{max}}",
+      "reasonRequired": "Oppgi en ikke-tom årsak til stopp.",
+      "reasonTooLong": "Årsaken kan være maks {{max}} tegn.",
+      "defaultReason": "Manuell operatørstopp",
+      "confirm": "Bekreft stopp av live-handel",
+      "submitting": "Stopper live-handel...",
+      "refreshStatus": "Oppdater stopplåsstatus",
+      "currentLatchLine": "Gjeldende stopplås: {{status}}",
+      "attemptLabel": "forsøk {{attempt}}",
+      "outcomes": {
+        "requested": "Kansellering forespurt",
+        "pending": "Kansellering venter",
+        "failed": "Kansellering feilet",
+        "unrequested": "Kansellering ikke forespurt"
+      },
+      "result": {
+        "latchedHeading": "Varig stopplås er aktiv",
+        "notLatchedHeading": "Varig stopplås er ikke aktiv",
+        "alreadyLatchedNote": "Live-handel var allerede låst; kanselleringsrunden ble kjørt på nytt for gjenværende ordrer.",
+        "notProofNote": "Låst status blokkerer nye live-innganger, men beviser ikke alene at hver åpne børsordre er kansellert.",
+        "protectionUnconfirmed": "Status for kansellering av beskyttelsesordrer er ikke bekreftet ennå."
+      },
+      "errors": {
+        "denied": "Tilgang nektet. Kun en autorisert aktiv menneskelig operatør kan stoppe live-handel.",
+        "invalid_reason": "Stoppårsaken ble avvist. Oppgi en ikke-tom årsak på maks 256 tegn.",
+        "unknown_outcome": "Resultatet er ukjent fordi bekreftelse ikke ble mottatt. Oppdater stopplåsstatus før du antar at live-handel er stoppet."
+      }
     }
   },
   "errorBoundary": {

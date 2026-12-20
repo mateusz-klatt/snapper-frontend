@@ -1,6 +1,16 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { apiClient } from '../apiClient'
-import { getLiveHaltStatus, getLiveTradingMode } from './live-safety'
+import {
+  LIVE_HALT_STOP_REASON_MAX_LENGTH,
+  getLiveHaltStatus,
+  getLiveTradingMode,
+  stopLiveTrading,
+} from './live-safety'
+import { getCookie } from '../utils'
+
+vi.mock('../utils', () => ({
+  getCookie: vi.fn(() => 'csrf-stop-token'),
+}))
 import type { LiveHaltSweepReport, SettingListResponse } from '../../types/api'
 
 const makeSettingList = (
@@ -97,5 +107,42 @@ describe('live-safety API client', () => {
 
     expect(spy).toHaveBeenCalledWith('/api/live-halt/status', { method: 'GET' })
     expect(result).toEqual(report)
+  })
+
+  it('posts a trimmed strict reason JSON body to /api/live-halt/stop with CSRF header and validates the sweep report', async () => {
+    const report = makeSweepReport(true)
+    const mockFetch = vi.fn().mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => report,
+    })
+
+    vi.stubGlobal('fetch', mockFetch)
+    vi.mocked(getCookie).mockReturnValue('csrf-stop-token')
+
+    const result = await stopLiveTrading('  manual operator halt  ')
+
+    expect(result).toEqual(report)
+    expect(mockFetch).toHaveBeenCalledTimes(1)
+    const [url, init] = mockFetch.mock.calls[0] as [string, RequestInit]
+    const headers = init.headers as Headers
+
+    expect(url).toBe('/api/live-halt/stop')
+    expect(init.method).toBe('POST')
+    expect(init.credentials).toBe('include')
+    expect(headers.get('X-CSRF-Token')).toBe('csrf-stop-token')
+    expect(headers.get('Content-Type')).toBe('application/json')
+    expect(JSON.parse(String(init.body))).toEqual({ reason: 'manual operator halt' })
+    vi.unstubAllGlobals()
+  })
+
+  it('rejects empty or overlong stop reasons before sending any HTTP request', async () => {
+    const spy = vi.spyOn(apiClient, 'requestJSON')
+
+    await expect(stopLiveTrading('   ')).rejects.toThrow()
+    await expect(
+      stopLiveTrading('x'.repeat(LIVE_HALT_STOP_REASON_MAX_LENGTH + 1))
+    ).rejects.toThrow()
+    expect(spy).not.toHaveBeenCalled()
   })
 })

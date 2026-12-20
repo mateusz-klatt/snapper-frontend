@@ -1143,6 +1143,20 @@ describe('cacheWsTicketFromResponse', () => {
       )
       expect(mockFetch).not.toHaveBeenCalled()
     })
+    it('allows emergency POST /api/live-halt/stop even when time-traveling', async () => {
+      apiClient.setTimeTravelAsOf('2026-03-15T10:00:00Z')
+      mockFetch.mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({}) })
+
+      await apiClient.request('/api/live-halt/stop', {
+        method: 'POST',
+        body: JSON.stringify({ reason: 'emergency stop' }),
+      })
+
+      expect(mockFetch).toHaveBeenCalledWith(
+        '/api/live-halt/stop',
+        expect.objectContaining({ method: 'POST' })
+      )
+    })
     it('allows POST requests when not time-traveling', async () => {
       mockFetch.mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({}) })
       await apiClient.post('/api/settings/foo/set', { value: 'bar' })

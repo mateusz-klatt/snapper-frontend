@@ -96,6 +96,42 @@
       "cancelsSummary": "Aktīvie live orderi: {{pending}} gaida · {{failed}} neizdevās",
       "cancelsNone": "Šajā pārbaudē netika ziņots par aktīviem live orderiem.",
       "sweepError": "Pēdējā atcelšanas pārbaude ziņoja par kļūdu; atcelšana biržā var nebūt pabeigta."
+    },
+    "liveHaltStop": {
+      "trigger": "Apturēt tiešo tirdzniecību",
+      "modalTitle": "Apturēt tiešo tirdzniecību",
+      "impactHeading": "Avārijas apturēšana visam kontam",
+      "impactBody": "Aktivizē noturīgo apturēšanas fiksatoru visam kontam, ne tikai izvēlētajam makam vai stratēģijai.",
+      "reconcileNote": "Jaunas tiešās ieejas tiek bloķētas nekavējoties, bet esošie aktīvie biržas orderi tiek nodoti atcelšanai. Atvērtās pozīcijas netiek slēgtas un globālais režīms nemainās.",
+      "reasonLabel": "Apturēšanas iemesls",
+      "reasonPlaceholder": "Aprakstiet, kāpēc tiešā tirdzniecība tiek apturēta",
+      "reasonCount": "{{count}} / {{max}}",
+      "reasonRequired": "Ievadiet netukšu apturēšanas iemeslu.",
+      "reasonTooLong": "Iemesls nedrīkst pārsniegt {{max}} rakstzīmes.",
+      "defaultReason": "Manuāla operatora apturēšana",
+      "confirm": "Apstiprināt tiešās tirdzniecības apturēšanu",
+      "submitting": "Aptur tiešo tirdzniecību...",
+      "refreshStatus": "Atsvaidzināt fiksatora statusu",
+      "currentLatchLine": "Pašreizējais apturēšanas fiksators: {{status}}",
+      "attemptLabel": "mēģinājums {{attempt}}",
+      "outcomes": {
+        "requested": "Atcelšana pieprasīta",
+        "pending": "Atcelšana procesā",
+        "failed": "Atcelšana neizdevās",
+        "unrequested": "Atcelšana nav pieprasīta"
+      },
+      "result": {
+        "latchedHeading": "Noturīgais apturēšanas fiksators ir aktīvs",
+        "notLatchedHeading": "Noturīgais apturēšanas fiksators nav aktīvs",
+        "alreadyLatchedNote": "Tiešā tirdzniecība jau bija fiksēta; atcelšanas pārbaude tika atkārtota atlikušajiem orderiem.",
+        "notProofNote": "Fiksētais statuss bloķē jaunas ieejas, bet viens pats nepierāda, ka visi atvērtie biržas orderi ir atcelti.",
+        "protectionUnconfirmed": "Aizsargorderu atcelšanas statuss vēl nav apstiprināts."
+      },
+      "errors": {
+        "denied": "Atļauja liegta. Tiešo tirdzniecību var apturēt tikai pilnvarots aktīvs cilvēks-operators.",
+        "invalid_reason": "Apturēšanas iemesls noraidīts. Ievadiet netukšu iemeslu līdz 256 rakstzīmēm.",
+        "unknown_outcome": "Apturēšanas iznākums nav zināms, jo netika saņemts apstiprinājums. Pirms pieņemt, ka tirdzniecība apturēta, atsvaidziniet statusu."
+      }
     }
   },
   "errorBoundary": {
