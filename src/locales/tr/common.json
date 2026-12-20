@@ -95,7 +95,9 @@
       "latchedAt": "Kilitlenme zamanı {{time}}",
       "cancelsSummary": "Aktif canlı emirler: {{pending}} bekliyor · {{failed}} başarısız",
       "cancelsNone": "Bu taramada aktif canlı emir bildirilmedi.",
-      "sweepError": "Son iptal taraması hata bildirdi; borsadaki iptaller eksik kalmış olabilir."
+      "sweepError": "Son iptal taraması hata bildirdi; borsadaki iptaller eksik kalmış olabilir.",
+      "protectionUnconfirmed": "Koruyucu emir iptal durumu henüz doğrulanmadı.",
+      "protectionCancelledWithOpenPositions": "Pozisyonlar açık kalırken koruyucu emirler iptal edildi. Açık pozisyonları derhal gözden geçirin."
     }
   },
   "errorBoundary": {

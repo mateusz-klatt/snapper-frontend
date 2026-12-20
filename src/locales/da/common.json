@@ -95,7 +95,9 @@
       "latchedAt": "Låst {{time}}",
       "cancelsSummary": "Aktive liveordrer: {{pending}} afventer · {{failed}} fejlede",
       "cancelsNone": "Ingen aktive liveordrer rapporteret i denne gennemgang.",
-      "sweepError": "Sidste annulleringsgennemgang rapporterede en fejl; annullering på børsen kan være ufuldstændig."
+      "sweepError": "Sidste annulleringsgennemgang rapporterede en fejl; annullering på børsen kan være ufuldstændig.",
+      "protectionUnconfirmed": "Status for annullering af beskyttelsesordrer er endnu ikke bekræftet.",
+      "protectionCancelledWithOpenPositions": "Beskyttelsesordrer blev annulleret, mens positioner fortsat er åbne. Gennemgå åbne positioner med det samme."
     }
   },
   "errorBoundary": {

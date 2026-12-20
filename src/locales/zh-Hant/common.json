@@ -95,7 +95,9 @@
       "latchedAt": "鎖存於 {{time}}",
       "cancelsSummary": "活躍實盤委託：{{pending}} 待處理 · {{failed}} 失敗",
       "cancelsNone": "本次掃描未回報活躍實盤委託。",
-      "sweepError": "上次撤單掃描回報錯誤；交易所撤單可能尚未完成。"
+      "sweepError": "上次撤單掃描回報錯誤；交易所撤單可能尚未完成。",
+      "protectionUnconfirmed": "保護性委託的撤單狀態尚未確認。",
+      "protectionCancelledWithOpenPositions": "在仍有未平倉部位的情況下保護性委託已被撤銷。請立即檢查未平倉部位。"
     }
   },
   "errorBoundary": {

@@ -95,7 +95,9 @@
       "latchedAt": "Blocat la {{time}}",
       "cancelsSummary": "Ordine live active: {{pending}} în așteptare · {{failed}} eșuate",
       "cancelsNone": "Nu au fost raportate ordine live active în această scanare.",
-      "sweepError": "Ultima rundă de anulare a raportat o eroare; anularea pe piață poate fi incompletă."
+      "sweepError": "Ultima rundă de anulare a raportat o eroare; anularea pe piață poate fi incompletă.",
+      "protectionUnconfirmed": "Starea anulării ordinelor de protecție nu este încă confirmată.",
+      "protectionCancelledWithOpenPositions": "Ordine de protecție au fost anulate în timp ce rămân poziții deschise. Verificați imediat pozițiile deschise."
     }
   },
   "errorBoundary": {

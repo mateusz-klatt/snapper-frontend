@@ -95,7 +95,9 @@
       "latchedAt": "Terkunci pada {{time}}",
       "cancelsSummary": "Order live aktif: {{pending}} tertunda · {{failed}} gagal",
       "cancelsNone": "Tidak ada order live aktif yang dilaporkan pada pemindaian ini.",
-      "sweepError": "Pemindaian pembatalan terakhir melaporkan galat; pembatalan di bursa mungkin belum lengkap."
+      "sweepError": "Pemindaian pembatalan terakhir melaporkan galat; pembatalan di bursa mungkin belum lengkap.",
+      "protectionUnconfirmed": "Status pembatalan order protektif belum dikonfirmasi.",
+      "protectionCancelledWithOpenPositions": "Order protektif dibatalkan sementara posisi masih terbuka. Segera tinjau posisi terbuka."
     }
   },
   "errorBoundary": {

@@ -95,7 +95,9 @@
       "latchedAt": "Låst {{time}}",
       "cancelsSummary": "Aktiva liveordrar: {{pending}} väntar · {{failed}} misslyckades",
       "cancelsNone": "Inga aktiva liveordrar rapporterades i denna genomgång.",
-      "sweepError": "Senaste annulleringsomgången rapporterade ett fel; annullering på börsen kan vara ofullständig."
+      "sweepError": "Senaste annulleringsomgången rapporterade ett fel; annullering på börsen kan vara ofullständig.",
+      "protectionUnconfirmed": "Status för annullering av skyddsordrar är ännu inte bekräftad.",
+      "protectionCancelledWithOpenPositions": "Skyddsordrar annullerades medan positioner fortfarande är öppna. Granska öppna positioner omedelbart."
     }
   },
   "errorBoundary": {

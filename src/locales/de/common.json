@@ -95,7 +95,9 @@
       "latchedAt": "Verriegelt am {{time}}",
       "cancelsSummary": "Aktive Live-Orders: {{pending}} ausstehend · {{failed}} fehlgeschlagen",
       "cancelsNone": "In diesem Durchlauf wurden keine aktiven Live-Orders gemeldet.",
-      "sweepError": "Der letzte Stornierungsdurchlauf meldete einen Fehler; die Börsenstornierung ist möglicherweise unvollständig."
+      "sweepError": "Der letzte Stornierungsdurchlauf meldete einen Fehler; die Börsenstornierung ist möglicherweise unvollständig.",
+      "protectionUnconfirmed": "Der Stornierungsstatus von Schutzorders ist noch nicht bestätigt.",
+      "protectionCancelledWithOpenPositions": "Schutzorders wurden storniert, während Positionen noch offen sind. Prüfen Sie offene Positionen sofort."
     }
   },
   "errorBoundary": {

@@ -95,7 +95,9 @@
       "latchedAt": "ラッチ時刻 {{time}}",
       "cancelsSummary": "稼働中の本番注文: 処理中 {{pending}} · 失敗 {{failed}}",
       "cancelsNone": "今回のスキャンで稼働中の本番注文は報告されませんでした。",
-      "sweepError": "直近の取消スキャンでエラーが報告されました。取引所での取消が未完了の可能性があります。"
+      "sweepError": "直近の取消スキャンでエラーが報告されました。取引所での取消が未完了の可能性があります。",
+      "protectionUnconfirmed": "保護注文の取消状況はまだ確認されていません。",
+      "protectionCancelledWithOpenPositions": "ポジションが開いたまま保護注文が取り消されました。直ちに建玉を確認してください。"
     }
   },
   "errorBoundary": {

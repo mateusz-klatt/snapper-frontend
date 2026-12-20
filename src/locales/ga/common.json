@@ -95,7 +95,9 @@
       "latchedAt": "Glasáilte ag {{time}}",
       "cancelsSummary": "Orduithe beo gníomhacha: {{pending}} ar feitheamh · {{failed}} teipthe",
       "cancelsNone": "Níor tuairiscíodh aon orduithe beo gníomhacha sa scuabadh seo.",
-      "sweepError": "Thuairiscigh an scuabadh cealaithe is déanaí earráid; d’fhéadfadh cealú ar an margadh bheith neamhiomlán."
+      "sweepError": "Thuairiscigh an scuabadh cealaithe is déanaí earráid; d’fhéadfadh cealú ar an margadh bheith neamhiomlán.",
+      "protectionUnconfirmed": "Níl stádas cealaithe orduithe cosanta deimhnithe fós.",
+      "protectionCancelledWithOpenPositions": "Cealaíodh orduithe cosanta fad a bhí suímh fós oscailte. Athbhreithnigh suímh oscailte láithreach."
     }
   },
   "errorBoundary": {

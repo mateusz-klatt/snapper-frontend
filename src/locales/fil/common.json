@@ -95,7 +95,9 @@
       "latchedAt": "Ni-latch noong {{time}}",
       "cancelsSummary": "Aktibong live orders: {{pending}} nakabinbin · {{failed}} nabigo",
       "cancelsNone": "Walang aktibong live orders na naiulat sa sweep na ito.",
-      "sweepError": "Nag-ulat ng error ang huling cancel sweep; maaaring hindi kumpleto ang pagkansela sa palitan."
+      "sweepError": "Nag-ulat ng error ang huling cancel sweep; maaaring hindi kumpleto ang pagkansela sa palitan.",
+      "protectionUnconfirmed": "Hindi pa kumpirmado ang katayuan ng pagkansela ng mga protective order.",
+      "protectionCancelledWithOpenPositions": "Nakansela ang mga protective order habang may bukas pang mga posisyon. Suriin agad ang mga bukas na posisyon."
     }
   },
   "errorBoundary": {

@@ -95,7 +95,9 @@
       "latchedAt": "Ilifungwa {{time}}",
       "cancelsSummary": "Maagizo hai ya moja kwa moja: {{pending}} yanasubiri · {{failed}} yameshindwa",
       "cancelsNone": "Hakuna maagizo hai ya moja kwa moja yaliyoripotiwa katika ukaguzi huu.",
-      "sweepError": "Ukaguzi wa mwisho wa kughairi uliripoti hitilafu; kughairi sokoni kunaweza kuwa hakujakamilika."
+      "sweepError": "Ukaguzi wa mwisho wa kughairi uliripoti hitilafu; kughairi sokoni kunaweza kuwa hakujakamilika.",
+      "protectionUnconfirmed": "Hali ya kughairi maagizo ya ulinzi bado haijathibitishwa.",
+      "protectionCancelledWithOpenPositions": "Maagizo ya ulinzi yameghairiwa huku nafasi zikiwa bado wazi. Kagua nafasi zilizo wazi mara moja."
     }
   },
   "errorBoundary": {

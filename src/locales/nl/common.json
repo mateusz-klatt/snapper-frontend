@@ -95,7 +95,9 @@
       "latchedAt": "Vergrendeld op {{time}}",
       "cancelsSummary": "Actieve live orders: {{pending}} in behandeling · {{failed}} mislukt",
       "cancelsNone": "Geen actieve live orders gemeld in deze controle.",
-      "sweepError": "Laatste annuleringsronde meldde een fout; annulering op de beurs is mogelijk onvolledig."
+      "sweepError": "Laatste annuleringsronde meldde een fout; annulering op de beurs is mogelijk onvolledig.",
+      "protectionUnconfirmed": "De annuleringsstatus van beschermende orders is nog niet bevestigd.",
+      "protectionCancelledWithOpenPositions": "Beschermende orders zijn geannuleerd terwijl er nog posities openstaan. Controleer open posities onmiddellijk."
     }
   },
   "errorBoundary": {

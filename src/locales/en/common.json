@@ -95,7 +95,9 @@
       "latchedAt": "Latched at {{time}}",
       "cancelsSummary": "Working live orders: {{pending}} pending · {{failed}} failed",
       "cancelsNone": "No working live orders reported in this sweep.",
-      "sweepError": "Last cancel sweep reported an error; venue cancellation may be incomplete."
+      "sweepError": "Last cancel sweep reported an error; venue cancellation may be incomplete.",
+      "protectionUnconfirmed": "Protective-order cancellation status is not yet confirmed.",
+      "protectionCancelledWithOpenPositions": "Protective orders were cancelled while positions remain open. Review open positions immediately."
     }
   },
   "errorBoundary": {

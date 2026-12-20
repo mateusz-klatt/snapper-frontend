@@ -95,7 +95,9 @@
       "latchedAt": "Zaključano {{time}}",
       "cancelsSummary": "Aktivni nalozi uživo: {{pending}} na čekanju · {{failed}} neuspelo",
       "cancelsNone": "Nema aktivnih naloga uživo prijavljenih u ovom prolazu.",
-      "sweepError": "Poslednji prolaz otkazivanja prijavio je grešku; otkazivanje na berzi možda nije potpuno."
+      "sweepError": "Poslednji prolaz otkazivanja prijavio je grešku; otkazivanje na berzi možda nije potpuno.",
+      "protectionUnconfirmed": "Status otkazivanja zaštitnih naloga još nije potvrđen.",
+      "protectionCancelledWithOpenPositions": "Zaštitni nalozi su otkazani dok pozicije ostaju otvorene. Odmah pregledajte otvorene pozicije."
     }
   },
   "errorBoundary": {

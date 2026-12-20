@@ -95,7 +95,9 @@
       "latchedAt": "Ativada em {{time}}",
       "cancelsSummary": "Ordens ao vivo ativas: {{pending}} pendentes · {{failed}} falhadas",
       "cancelsNone": "Nenhuma ordem ao vivo ativa comunicada nesta varredura.",
-      "sweepError": "A última varredura de cancelamento comunicou um erro; o cancelamento na bolsa pode estar incompleto."
+      "sweepError": "A última varredura de cancelamento comunicou um erro; o cancelamento na bolsa pode estar incompleto.",
+      "protectionUnconfirmed": "O estado de cancelamento das ordens de proteção ainda não está confirmado.",
+      "protectionCancelledWithOpenPositions": "Foram canceladas ordens de proteção enquanto permanecem posições abertas. Reveja imediatamente as posições abertas."
     }
   },
   "errorBoundary": {

@@ -95,7 +95,9 @@
       "latchedAt": "Chốt lúc {{time}}",
       "cancelsSummary": "Lệnh thực đang hoạt động: {{pending}} đang chờ · {{failed}} thất bại",
       "cancelsNone": "Không có lệnh thực nào đang hoạt động được báo cáo trong lượt quét này.",
-      "sweepError": "Lượt quét hủy gần nhất báo lỗi; việc hủy lệnh trên sàn có thể chưa hoàn tất."
+      "sweepError": "Lượt quét hủy gần nhất báo lỗi; việc hủy lệnh trên sàn có thể chưa hoàn tất.",
+      "protectionUnconfirmed": "Trạng thái hủy lệnh bảo vệ vẫn chưa được xác nhận.",
+      "protectionCancelledWithOpenPositions": "Các lệnh bảo vệ đã bị hủy trong khi vẫn còn vị thế mở. Hãy kiểm tra ngay các vị thế đang mở."
     }
   },
   "errorBoundary": {

@@ -95,7 +95,9 @@
       "latchedAt": "Lukittu {{time}}",
       "cancelsSummary": "Avoimet live-toimeksiannot: {{pending}} vireillä · {{failed}} epäonnistui",
       "cancelsNone": "Tässä tarkistuksessa ei raportoitu avoimia live-toimeksiantoja.",
-      "sweepError": "Viimeisin peruutuskierros ilmoitti virheestä; pörssiperuutukset voivat olla keskeneräisiä."
+      "sweepError": "Viimeisin peruutuskierros ilmoitti virheestä; pörssiperuutukset voivat olla keskeneräisiä.",
+      "protectionUnconfirmed": "Suojatoimeksiantojen peruutustilaa ei ole vielä vahvistettu.",
+      "protectionCancelledWithOpenPositions": "Suojatoimeksiantoja peruttiin samalla kun positioita on yhä auki. Tarkista avoimet positiot heti."
     }
   },
   "errorBoundary": {

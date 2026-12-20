@@ -4,10 +4,10 @@ import { TradingSafetyBar } from './TradingSafetyBar'
 import { useLiveHaltStatus, useLiveTradingMode } from '../hooks/queries/live-safety'
 import { useNow } from '../hooks/useNow'
 import { APIError } from '../lib/api/error'
-import { LIVE_SAFETY_STALENESS_MS } from '../lib/liveSafetyTruth'
+import { useLiveHaltFenceStore } from '../lib/liveSafetyFence'
 import { useAppStore } from '../stores/app'
 import type { LiveHaltSweepReport } from '../types/api'
-import type { LiveTradingModeReadResult } from '../lib/api/live-safety'
+import type { LiveHaltStatusReadResult, LiveTradingModeReadResult } from '../lib/api/live-safety'
 
 vi.mock('../hooks/queries/live-safety', () => ({
   useLiveTradingMode: vi.fn(),
@@ -26,6 +26,7 @@ const makeSweepReport = (
     latched_at: string | null
     sweep_error: string | null
     results: LiveHaltSweepReport['results']
+    protection: Partial<LiveHaltSweepReport['protection']>
   }> = {}
 ): LiveHaltSweepReport => {
   const latched = overrides.latched ?? false
@@ -52,6 +53,7 @@ const makeSweepReport = (
       protective_cancels_state: 'known',
       cancelled_protective_orders: [],
       open_positions: [],
+      ...overrides.protection,
     },
   }
 }
@@ -59,32 +61,32 @@ const makeSweepReport = (
 const mockModeQuery = (overrides: {
   authorized?: boolean
   isPending?: boolean
+  isFetching?: boolean
   data?: LiveTradingModeReadResult | undefined
   error?: unknown
-  dataUpdatedAt?: number
 }) => {
   vi.mocked(useLiveTradingMode).mockReturnValue({
     authorized: overrides.authorized ?? true,
     isPending: overrides.isPending ?? false,
+    isFetching: overrides.isFetching ?? false,
     data: overrides.data,
     error: overrides.error ?? null,
-    dataUpdatedAt: overrides.dataUpdatedAt ?? NOW,
   } as unknown as ReturnType<typeof useLiveTradingMode>)
 }
 
 const mockLatchQuery = (overrides: {
   authorized?: boolean
   isPending?: boolean
-  data?: LiveHaltSweepReport | undefined
+  isFetching?: boolean
+  data?: LiveHaltStatusReadResult | undefined
   error?: unknown
-  dataUpdatedAt?: number
 }) => {
   vi.mocked(useLiveHaltStatus).mockReturnValue({
     authorized: overrides.authorized ?? true,
     isPending: overrides.isPending ?? false,
+    isFetching: overrides.isFetching ?? false,
     data: overrides.data,
     error: overrides.error ?? null,
-    dataUpdatedAt: overrides.dataUpdatedAt ?? NOW,
   } as unknown as ReturnType<typeof useLiveHaltStatus>)
 }
 
@@ -92,12 +94,17 @@ describe('TradingSafetyBar', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     vi.mocked(useNow).mockReturnValue(NOW)
+    useLiveHaltFenceStore.getState().reset()
     useAppStore.setState({ locale: 'ie', isConnected: false })
   })
 
   it('shows halted + released independently with clear labels and never implies enabled', () => {
-    mockModeQuery({ data: { mode: 'halted', updatedAt: '2026-12-20T14:00:00Z' } })
-    mockLatchQuery({ data: makeSweepReport({ latched: false }) })
+    mockModeQuery({
+      data: { mode: 'halted', updatedAt: '2026-12-20T14:00:00Z', readStartedAt: NOW },
+    })
+    mockLatchQuery({
+      data: { report: makeSweepReport({ latched: false }), readStartedAt: NOW, epoch: 0 },
+    })
 
     render(<TradingSafetyBar />)
 
@@ -131,40 +138,43 @@ describe('TradingSafetyBar', () => {
     ).toBeInTheDocument()
   })
 
-  it('shows enabled + latched independently and surfaces latched timestamp, cancel counts, and sweep error in details', () => {
-    mockModeQuery({ data: { mode: 'enabled', updatedAt: '2026-12-20T14:00:00Z' } })
+  it('shows enabled + latched independently, suppresses empty-sweep all-clear alongside sweep_error, and warns on confirmed protective cancels with open positions', () => {
+    mockModeQuery({
+      data: { mode: 'enabled', updatedAt: '2026-12-20T14:00:00Z', readStartedAt: NOW },
+    })
     mockLatchQuery({
-      data: makeSweepReport({
-        latched: true,
-        latched_at: '2026-12-20T14:15:00Z',
-        sweep_error: 'OperationalError',
-        results: [
-          {
-            target_command_public_id: 't-1',
-            client_order_id: 'cid-1',
-            exchange: 'kraken',
-            instrument: 'BTC-EUR',
-            target_status: 'open',
-            cancel_command_public_id: 'c-1',
-            cancel_status: 'created',
-            cancel_error: null,
-            attempt: 1,
-            outcome: 'pending',
+      data: {
+        report: makeSweepReport({
+          latched: true,
+          latched_at: '2026-12-20T14:15:00Z',
+          sweep_error: 'OperationalError',
+          results: [],
+          protection: {
+            protective_cancels_state: 'known',
+            cancelled_protective_orders: [
+              {
+                wallet_public_id: 'w-1',
+                exchange: 'kraken',
+                instrument: 'BTC-EUR',
+                client_order_id: 'cid-1',
+                exchange_order_id: 'ex-1',
+                order_type: 'stop_loss',
+                reduce_only: true,
+              },
+            ],
+            open_positions: [
+              {
+                wallet_public_id: 'w-1',
+                instrument: 'BTC-EUR',
+                side: 'long',
+                quantity: 0.01,
+              },
+            ],
           },
-          {
-            target_command_public_id: 't-2',
-            client_order_id: 'cid-2',
-            exchange: 'kraken',
-            instrument: 'ETH-EUR',
-            target_status: 'open',
-            cancel_command_public_id: 'c-2',
-            cancel_status: 'rejected',
-            cancel_error: 'venue busy',
-            attempt: 1,
-            outcome: 'failed',
-          },
-        ],
-      }),
+        }),
+        readStartedAt: NOW,
+        epoch: 0,
+      },
     })
 
     render(<TradingSafetyBar />)
@@ -174,43 +184,113 @@ describe('TradingSafetyBar', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Details' }))
     expect(screen.getByText(/Latched at/)).toBeInTheDocument()
-    expect(screen.getByText('Working live orders: 1 pending · 1 failed')).toBeInTheDocument()
-    expect(screen.getByRole('alert')).toHaveTextContent(
-      'Last cancel sweep reported an error; venue cancellation may be incomplete.'
-    )
+    expect(
+      screen.queryByText('No working live orders reported in this sweep.')
+    ).not.toBeInTheDocument()
+    expect(
+      screen.getByText('Last cancel sweep reported an error; venue cancellation may be incomplete.')
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'Protective orders were cancelled while positions remain open. Review open positions immediately.'
+      )
+    ).toBeInTheDocument()
     expect(screen.queryByText('OperationalError')).not.toBeInTheDocument()
     expect(screen.queryByText('owner-id')).not.toBeInTheDocument()
   })
 
-  it('shows enabled + released and reduce_only + latched without empty-order error banners', () => {
-    mockModeQuery({ data: { mode: 'enabled', updatedAt: '2026-12-20T14:00:00Z' } })
-    mockLatchQuery({ data: makeSweepReport({ latched: false }) })
+  it('shows working cancel counts, clean empty sweep when no sweep_error, and unconfirmed protection note', () => {
+    mockModeQuery({
+      data: { mode: 'reduce_only', updatedAt: '2026-12-20T14:00:00Z', readStartedAt: NOW },
+    })
+    mockLatchQuery({
+      data: {
+        report: makeSweepReport({
+          latched: true,
+          latched_at: null,
+          results: [
+            {
+              target_command_public_id: 't-1',
+              client_order_id: 'cid-1',
+              exchange: 'kraken',
+              instrument: 'BTC-EUR',
+              target_status: 'open',
+              cancel_command_public_id: 'c-1',
+              cancel_status: 'created',
+              cancel_error: null,
+              attempt: 1,
+              outcome: 'pending',
+            },
+            {
+              target_command_public_id: 't-2',
+              client_order_id: 'cid-2',
+              exchange: 'kraken',
+              instrument: 'ETH-EUR',
+              target_status: 'open',
+              cancel_command_public_id: 'c-2',
+              cancel_status: 'rejected',
+              cancel_error: 'venue busy',
+              attempt: 1,
+              outcome: 'failed',
+            },
+          ],
+          protection: { protective_cancels_state: 'pending' },
+        }),
+        readStartedAt: NOW,
+        epoch: 0,
+      },
+    })
 
     const { rerender } = render(<TradingSafetyBar />)
 
-    expect(screen.getByTestId('trading-mode-indicator')).toHaveAttribute('data-status', 'enabled')
-    expect(screen.getByTestId('halt-latch-indicator')).toHaveAttribute('data-status', 'released')
-
-    mockModeQuery({ data: { mode: 'reduce_only', updatedAt: '2026-12-20T14:00:00Z' } })
-    mockLatchQuery({ data: makeSweepReport({ latched: true, latched_at: null, results: [] }) })
-
-    rerender(<TradingSafetyBar />)
-    expect(screen.getByTestId('trading-mode-indicator')).toHaveAttribute(
-      'data-status',
-      'reduce_only'
-    )
-    expect(screen.getByTestId('halt-latch-indicator')).toHaveAttribute('data-status', 'latched')
-
     fireEvent.click(screen.getByRole('button', { name: 'Details' }))
-    expect(screen.getByText('No working live orders reported in this sweep.')).toBeInTheDocument()
+    expect(screen.getByText('Working live orders: 1 pending · 1 failed')).toBeInTheDocument()
+    expect(
+      screen.getByText('Protective-order cancellation status is not yet confirmed.')
+    ).toBeInTheDocument()
     expect(screen.queryByText(/Latched at/)).not.toBeInTheDocument()
+
+    mockLatchQuery({
+      data: {
+        report: makeSweepReport({ latched: true, latched_at: null, results: [] }),
+        readStartedAt: NOW,
+        epoch: 0,
+      },
+    })
+    rerender(<TradingSafetyBar />)
+    expect(screen.getByText('No working live orders reported in this sweep.')).toBeInTheDocument()
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
+  it('demotes pre-fence latch snapshots immediately to unknown when the halt fence advances', () => {
+    mockModeQuery({
+      data: { mode: 'halted', updatedAt: '2026-12-20T14:00:00Z', readStartedAt: NOW },
+    })
+    mockLatchQuery({
+      isFetching: true,
+      data: { report: makeSweepReport({ latched: false }), readStartedAt: NOW, epoch: 0 },
+    })
+    useLiveHaltFenceStore.getState().advance(false)
+
+    const { rerender } = render(<TradingSafetyBar />)
+
+    expect(screen.getByTestId('halt-latch-indicator')).toHaveAttribute('data-status', 'unknown')
+    expect(screen.getByTestId('halt-latch-indicator')).toHaveTextContent('Checking...')
+
+    mockLatchQuery({
+      isFetching: false,
+      data: { report: makeSweepReport({ latched: false }), readStartedAt: NOW, epoch: 0 },
+    })
+    rerender(<TradingSafetyBar />)
+
+    expect(screen.getByTestId('halt-latch-indicator')).toHaveAttribute('data-status', 'unknown')
+    expect(screen.getByTestId('halt-latch-indicator')).toHaveTextContent('Stale')
   })
 
   it('shows unknown independently for restricted, failed, missing, and loading states', () => {
     mockModeQuery({
       authorized: true,
-      data: { mode: 'halted', updatedAt: '2026-12-20T14:00:00Z' },
+      data: { mode: 'halted', updatedAt: '2026-12-20T14:00:00Z', readStartedAt: NOW },
     })
     mockLatchQuery({ authorized: false, data: undefined })
 
@@ -228,7 +308,7 @@ describe('TradingSafetyBar', () => {
     })
     mockLatchQuery({
       authorized: true,
-      data: makeSweepReport({ latched: false }),
+      data: { report: makeSweepReport({ latched: false }), readStartedAt: NOW, epoch: 0 },
     })
     rerender(<TradingSafetyBar />)
 
@@ -237,7 +317,7 @@ describe('TradingSafetyBar', () => {
     expect(screen.getByTestId('halt-latch-indicator')).toHaveAttribute('data-status', 'released')
     expect(screen.getByTestId('trading-safety-freshness')).toBeInTheDocument()
 
-    mockModeQuery({ authorized: true, isPending: true, data: undefined, dataUpdatedAt: 0 })
+    mockModeQuery({ authorized: true, isPending: true, isFetching: true, data: undefined })
     mockLatchQuery({ authorized: true, data: undefined, error: new Error('timeout') })
     rerender(<TradingSafetyBar />)
 
@@ -246,16 +326,14 @@ describe('TradingSafetyBar', () => {
     expect(screen.queryByTestId('trading-safety-freshness')).not.toBeInTheDocument()
   })
 
-  it('demotes fresh reads to unknown (stale) when wall-clock time passes staleness ceiling', () => {
-    const fetchedAt = NOW - LIVE_SAFETY_STALENESS_MS - 1_000
+  it('demotes responses whose read-start time is 95s old to unknown (stale)', () => {
+    const started95sAgo = NOW - 95_000
 
     mockModeQuery({
-      data: { mode: 'enabled', updatedAt: '2026-12-20T14:00:00Z' },
-      dataUpdatedAt: fetchedAt,
+      data: { mode: 'enabled', updatedAt: '2026-12-20T14:00:00Z', readStartedAt: started95sAgo },
     })
     mockLatchQuery({
-      data: makeSweepReport({ latched: false }),
-      dataUpdatedAt: 0,
+      data: { report: makeSweepReport({ latched: false }), readStartedAt: 0, epoch: 0 },
     })
 
     render(<TradingSafetyBar />)
@@ -273,13 +351,21 @@ describe('TradingSafetyBar', () => {
   })
 
   it('toggles details closed again via keyboard-accessible button and never uses hidden responsive classes on badges', () => {
-    mockModeQuery({ data: { mode: 'halted', updatedAt: '2026-12-20T14:00:00Z' } })
-    mockLatchQuery({ data: makeSweepReport({ latched: false }) })
+    mockModeQuery({
+      data: { mode: 'halted', updatedAt: '2026-12-20T14:00:00Z', readStartedAt: NOW },
+    })
+    mockLatchQuery({
+      data: { report: makeSweepReport({ latched: false }), readStartedAt: NOW, epoch: 0 },
+    })
 
     render(<TradingSafetyBar />)
 
-    expect(screen.getByTestId('trading-mode-indicator').className).not.toContain('hidden')
-    expect(screen.getByTestId('halt-latch-indicator').className).not.toContain('hidden')
+    expect(screen.getByTestId('trading-mode-indicator').className.split(/\s+/)).not.toContain(
+      'hidden'
+    )
+    expect(screen.getByTestId('halt-latch-indicator').className.split(/\s+/)).not.toContain(
+      'hidden'
+    )
 
     const showBtn = screen.getByRole('button', { name: 'Details' })
 

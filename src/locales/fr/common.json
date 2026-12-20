@@ -95,7 +95,9 @@
       "latchedAt": "Verrouillé à {{time}}",
       "cancelsSummary": "Ordres en direct actifs : {{pending}} en attente · {{failed}} en échec",
       "cancelsNone": "Aucun ordre en direct actif signalé lors de ce balayage.",
-      "sweepError": "Le dernier balayage d’annulation a signalé une erreur ; l’annulation sur la place peut être incomplète."
+      "sweepError": "Le dernier balayage d’annulation a signalé une erreur ; l’annulation sur la place peut être incomplète.",
+      "protectionUnconfirmed": "L’état d’annulation des ordres de protection n’est pas encore confirmé.",
+      "protectionCancelledWithOpenPositions": "Des ordres de protection ont été annulés alors que des positions restent ouvertes. Vérifiez immédiatement les positions ouvertes."
     }
   },
   "errorBoundary": {

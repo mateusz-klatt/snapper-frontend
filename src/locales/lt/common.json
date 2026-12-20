@@ -95,7 +95,9 @@
       "latchedAt": "Užfiksuota {{time}}",
       "cancelsSummary": "Aktyvūs live pavedimai: {{pending}} vykdomi · {{failed}} nepavyko",
       "cancelsNone": "Šios patikros metu aktyvių live pavedimų nenustatyta.",
-      "sweepError": "Paskutinė atšaukimo patikra pranešė apie klaidą; atšaukimas biržoje gali būti nebaigtas."
+      "sweepError": "Paskutinė atšaukimo patikra pranešė apie klaidą; atšaukimas biržoje gali būti nebaigtas.",
+      "protectionUnconfirmed": "Apsauginių pavedimų atšaukimo būsena dar nepatvirtinta.",
+      "protectionCancelledWithOpenPositions": "Apsauginiai pavedimai buvo atšaukti, nors pozicijos liko atviros. Nedelsdami peržiūrėkite atviras pozicijas."
     }
   },
   "errorBoundary": {

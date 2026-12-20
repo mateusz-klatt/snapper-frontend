@@ -95,7 +95,9 @@
       "latchedAt": "Kyçur në {{time}}",
       "cancelsSummary": "Porosi aktive live: {{pending}} në pritje · {{failed}} të dështuara",
       "cancelsNone": "Nuk u raportuan porosi aktive live në këtë kontroll.",
-      "sweepError": "Kontrolli i fundit i anulimit raportoi gabim; anulimi në bursë mund të jetë i paplotë."
+      "sweepError": "Kontrolli i fundit i anulimit raportoi gabim; anulimi në bursë mund të jetë i paplotë.",
+      "protectionUnconfirmed": "Statusi i anulimit të porosive mbrojtëse nuk është konfirmuar ende.",
+      "protectionCancelledWithOpenPositions": "Porositë mbrojtëse u anuluan ndërsa pozicionet mbeten të hapura. Kontrolloni menjëherë pozicionet e hapura."
     }
   },
   "errorBoundary": {

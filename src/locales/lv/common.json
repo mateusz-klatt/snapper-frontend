@@ -95,7 +95,9 @@
       "latchedAt": "Fiksēts {{time}}",
       "cancelsSummary": "Aktīvie live orderi: {{pending}} gaida · {{failed}} neizdevās",
       "cancelsNone": "Šajā pārbaudē netika ziņots par aktīviem live orderiem.",
-      "sweepError": "Pēdējā atcelšanas pārbaude ziņoja par kļūdu; atcelšana biržā var nebūt pabeigta."
+      "sweepError": "Pēdējā atcelšanas pārbaude ziņoja par kļūdu; atcelšana biržā var nebūt pabeigta.",
+      "protectionUnconfirmed": "Aizsargorderu atcelšanas statuss vēl nav apstiprināts.",
+      "protectionCancelledWithOpenPositions": "Aizsargorderi tika atcelti, kamēr pozīcijas palika atvērtas. Nekavējoties pārskatiet atvērtās pozīcijas."
     }
   },
   "errorBoundary": {

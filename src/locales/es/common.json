@@ -95,7 +95,9 @@
       "latchedAt": "Activado {{time}}",
       "cancelsSummary": "Órdenes en vivo activas: {{pending}} pendientes · {{failed}} fallidas",
       "cancelsNone": "No se reportaron órdenes en vivo activas en este barrido.",
-      "sweepError": "El último barrido de cancelación reportó un error; la cancelación en el mercado puede estar incompleta."
+      "sweepError": "El último barrido de cancelación reportó un error; la cancelación en el mercado puede estar incompleta.",
+      "protectionUnconfirmed": "El estado de cancelación de órdenes protectoras aún no está confirmado.",
+      "protectionCancelledWithOpenPositions": "Se cancelaron órdenes protectoras mientras quedan posiciones abiertas. Revise las posiciones abiertas de inmediato."
     }
   },
   "errorBoundary": {

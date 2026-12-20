@@ -95,7 +95,9 @@
       "latchedAt": "Zatrzaśnięto {{time}}",
       "cancelsSummary": "Aktywne zlecenia live: {{pending}} w toku · {{failed}} nieudane",
       "cancelsNone": "Brak aktywnych zleceń live w tym przeglądzie.",
-      "sweepError": "Ostatni przebieg anulowania zgłosił błąd; anulowanie na giełdzie może być niepełne."
+      "sweepError": "Ostatni przebieg anulowania zgłosił błąd; anulowanie na giełdzie może być niepełne.",
+      "protectionUnconfirmed": "Stan anulowania zleceń ochronnych nie jest jeszcze potwierdzony.",
+      "protectionCancelledWithOpenPositions": "Zlecenia ochronne zostały anulowane, podczas gdy pozycje pozostają otwarte. Natychmiast sprawdź otwarte pozycje."
     }
   },
   "errorBoundary": {

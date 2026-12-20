@@ -95,7 +95,9 @@
       "latchedAt": "Reteszelve: {{time}}",
       "cancelsSummary": "Aktív élő megbízások: {{pending}} folyamatban · {{failed}} sikertelen",
       "cancelsNone": "Ebben a körben nem jelentettek aktív élő megbízást.",
-      "sweepError": "Az utolsó törlési kör hibát jelzett; a tőzsdei törlés hiányos lehet."
+      "sweepError": "Az utolsó törlési kör hibát jelzett; a tőzsdei törlés hiányos lehet.",
+      "protectionUnconfirmed": "A védőmegbízások törlési állapota még nem megerősített.",
+      "protectionCancelledWithOpenPositions": "Védőmegbízások törlődtek, miközben nyitott pozíciók maradtak. Azonnal ellenőrizze a nyitott pozíciókat."
     }
   },
   "errorBoundary": {

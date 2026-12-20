@@ -1,5 +1,9 @@
 import { APIError } from './api/error'
-import type { LiveTradingModeReadResult, LiveTradingModeValue } from './api/live-safety'
+import type {
+  LiveHaltStatusReadResult,
+  LiveTradingModeReadResult,
+  LiveTradingModeValue,
+} from './api/live-safety'
 import type { LiveHaltSweepReport } from '../types/api'
 
 /**
@@ -8,9 +12,10 @@ import type { LiveHaltSweepReport } from '../types/api'
 export const LIVE_SAFETY_POLL_INTERVAL_MS = 30_000
 
 /**
- * Maximum age of a successful read before client wall-clock time demotes it to
- * ``unknown`` (stale). Set to three missed polls so transient hiccups do not
- * flap the indicator while prolonged disconnection fails closed.
+ * Maximum age of a successful read (measured from read-start time) before
+ * client wall-clock time demotes it to ``unknown`` (stale). Set to three missed
+ * polls so transient hiccups do not flap the indicator while prolonged delays
+ * or disconnection fail closed.
  */
 export const LIVE_SAFETY_STALENESS_MS = 90_000
 
@@ -21,7 +26,7 @@ export const LIVE_SAFETY_CLOCK_TICK_MS = 1_000
 
 /**
  * Sub-tick tolerance for future-timestamp checks because ``useNow`` ticks once
- * per second while React Query records ``dataUpdatedAt`` immediately on fetch.
+ * per second while requests capture ``readStartedAt`` immediately on send.
  */
 export const LIVE_SAFETY_CLOCK_SKEW_TOLERANCE_MS = 2_000
 
@@ -58,9 +63,9 @@ export type HaltLatchDisplayState =
 export interface LiveSafetyQueryInput<T> {
   readonly authorized: boolean
   readonly isPending: boolean
+  readonly isFetching: boolean
   readonly data: T | undefined
   readonly error: unknown
-  readonly dataUpdatedAt: number
 }
 
 export interface HaltCancelSummary {
@@ -69,29 +74,31 @@ export interface HaltCancelSummary {
   readonly failedCount: number
 }
 
+export type HaltProtectionWarningKind = 'unconfirmed' | 'cancelled_with_open_positions' | null
+
 const isPermissionDeniedError = (error: unknown): boolean =>
   error instanceof APIError && (error.status === 401 || error.status === 403)
 
-const normalizeFetchedAt = (dataUpdatedAt: number): number | null =>
-  Number.isFinite(dataUpdatedAt) && dataUpdatedAt > 0 ? dataUpdatedAt : null
+const normalizeFetchedAt = (readStartedAt: number): number | null =>
+  Number.isFinite(readStartedAt) && readStartedAt > 0 ? readStartedAt : null
 
 /**
  * Determine whether a previously fetched safety snapshot has expired or carries
- * an implausible clock value relative to ``now``.
+ * an implausible clock value relative to ``now`` using its read-start timestamp.
  */
-export const isLiveSafetyFetchStale = (dataUpdatedAt: number, now: number): boolean =>
+export const isLiveSafetyFetchStale = (readStartedAt: number, now: number): boolean =>
   !Number.isFinite(now) ||
-  !Number.isFinite(dataUpdatedAt) ||
-  dataUpdatedAt <= 0 ||
-  dataUpdatedAt > now + LIVE_SAFETY_CLOCK_SKEW_TOLERANCE_MS ||
-  now - dataUpdatedAt > LIVE_SAFETY_STALENESS_MS
+  !Number.isFinite(readStartedAt) ||
+  readStartedAt <= 0 ||
+  readStartedAt > now + LIVE_SAFETY_CLOCK_SKEW_TOLERANCE_MS ||
+  now - readStartedAt > LIVE_SAFETY_STALENESS_MS
 
 /**
  * Derive the fail-closed display state for the global ``live_trading_mode`` setting.
  *
- * Any missing, restricted, failed, loading, or stale read collapses to ``unknown``.
- * A failed background refetch overrides stale cached data so the header never keeps
- * showing a superseded mode after reads start failing.
+ * Any missing, restricted, failed, loading, or stale read (aged from read-start
+ * time) collapses to ``unknown``. A failed background refetch overrides stale
+ * cached data so the header never keeps showing a superseded mode.
  */
 export const deriveTradingModeDisplay = (
   input: Readonly<LiveSafetyQueryInput<LiveTradingModeReadResult>>,
@@ -118,11 +125,11 @@ export const deriveTradingModeDisplay = (
     return { status: 'unknown', unknownReason: 'missing', fetchedAt: null, updatedAt: null }
   }
 
-  if (isLiveSafetyFetchStale(input.dataUpdatedAt, now)) {
+  if (isLiveSafetyFetchStale(input.data.readStartedAt, now)) {
     return {
       status: 'unknown',
       unknownReason: 'stale',
-      fetchedAt: normalizeFetchedAt(input.dataUpdatedAt),
+      fetchedAt: normalizeFetchedAt(input.data.readStartedAt),
       updatedAt: null,
     }
   }
@@ -130,7 +137,7 @@ export const deriveTradingModeDisplay = (
   return {
     status: input.data.mode,
     unknownReason: null,
-    fetchedAt: input.dataUpdatedAt,
+    fetchedAt: input.data.readStartedAt,
     updatedAt: input.data.updatedAt,
   }
 }
@@ -139,12 +146,15 @@ export const deriveTradingModeDisplay = (
  * Derive the fail-closed display state for the durable live halt latch.
  *
  * Independent of ``live_trading_mode``: a released latch alone never establishes
- * that live trading is enabled, and any missing, restricted, failed, loading, or
- * stale read displays as ``unknown``.
+ * that live trading is enabled. Any snapshot predating ``minEpoch`` (from a
+ * ``live_halt_latched`` alert or stop attempt), or any missing, restricted,
+ * failed, loading, or stale read (aged from read-start time) displays as
+ * ``unknown`` until a fresh post-event read completes.
  */
 export const deriveHaltLatchDisplay = (
-  input: Readonly<LiveSafetyQueryInput<LiveHaltSweepReport>>,
-  now: number
+  input: Readonly<LiveSafetyQueryInput<LiveHaltStatusReadResult>>,
+  now: number,
+  minEpoch: number
 ): HaltLatchDisplayState => {
   if (!input.authorized) {
     return { status: 'unknown', unknownReason: 'restricted', fetchedAt: null, report: null }
@@ -167,20 +177,29 @@ export const deriveHaltLatchDisplay = (
     return { status: 'unknown', unknownReason: 'missing', fetchedAt: null, report: null }
   }
 
-  if (isLiveSafetyFetchStale(input.dataUpdatedAt, now)) {
+  if (input.data.epoch < minEpoch) {
+    return {
+      status: 'unknown',
+      unknownReason: input.isFetching ? 'loading' : 'stale',
+      fetchedAt: null,
+      report: null,
+    }
+  }
+
+  if (isLiveSafetyFetchStale(input.data.readStartedAt, now)) {
     return {
       status: 'unknown',
       unknownReason: 'stale',
-      fetchedAt: normalizeFetchedAt(input.dataUpdatedAt),
+      fetchedAt: normalizeFetchedAt(input.data.readStartedAt),
       report: null,
     }
   }
 
   return {
-    status: input.data.state.latched ? 'latched' : 'released',
+    status: input.data.report.state.latched ? 'latched' : 'released',
     unknownReason: null,
-    fetchedAt: input.dataUpdatedAt,
-    report: input.data,
+    fetchedAt: input.data.readStartedAt,
+    report: input.data.report,
   }
 }
 
@@ -204,4 +223,27 @@ export const summarizeHaltCancels = (report: Readonly<LiveHaltSweepReport>): Hal
     pendingCount,
     failedCount,
   }
+}
+
+/**
+ * Evaluate whether a sweep report requires a protective-order warning.
+ *
+ * Alerts both when protective cancel state is not yet ``known`` and when
+ * ``known`` reports confirmed protective cancellations alongside open positions.
+ */
+export const deriveHaltProtectionWarning = (
+  report: Readonly<LiveHaltSweepReport>
+): HaltProtectionWarningKind => {
+  if (report.protection.protective_cancels_state !== 'known') {
+    return 'unconfirmed'
+  }
+
+  const cancelledCount = report.protection.cancelled_protective_orders?.length ?? 0
+  const openPositionCount = report.protection.open_positions?.length ?? 0
+
+  if (cancelledCount > 0 && openPositionCount > 0) {
+    return 'cancelled_with_open_positions'
+  }
+
+  return null
 }

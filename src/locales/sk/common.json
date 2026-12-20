@@ -95,7 +95,9 @@
       "latchedAt": "Zaistené {{time}}",
       "cancelsSummary": "Aktívne živé príkazy: {{pending}} prebieha · {{failed}} zlyhalo",
       "cancelsNone": "V tomto prechode neboli hlásené žiadne aktívne živé príkazy.",
-      "sweepError": "Posledný prechod rušenia nahlásil chybu; zrušenie na burze nemusí byť úplné."
+      "sweepError": "Posledný prechod rušenia nahlásil chybu; zrušenie na burze nemusí byť úplné.",
+      "protectionUnconfirmed": "Stav zrušenia ochranných príkazov ešte nie je potvrdený.",
+      "protectionCancelledWithOpenPositions": "Ochranné príkazy boli zrušené, zatiaľ čo pozície zostávajú otvorené. Okamžite skontrolujte otvorené pozície."
     }
   },
   "errorBoundary": {

@@ -95,7 +95,9 @@
       "latchedAt": "锁存于 {{time}}",
       "cancelsSummary": "活跃实盘订单：{{pending}} 待处理 · {{failed}} 失败",
       "cancelsNone": "本次扫描未报告活跃实盘订单。",
-      "sweepError": "上次撤单扫描报告错误；交易所撤单可能尚未完成。"
+      "sweepError": "上次撤单扫描报告错误；交易所撤单可能尚未完成。",
+      "protectionUnconfirmed": "保护性订单的撤单状态尚未确认。",
+      "protectionCancelledWithOpenPositions": "在仍有未平仓头寸的情况下保护性订单已被撤销。请立即检查未平仓头寸。"
     }
   },
   "errorBoundary": {

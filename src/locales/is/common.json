@@ -95,7 +95,9 @@
       "latchedAt": "Læst {{time}}",
       "cancelsSummary": "Virkar raunpantanir: {{pending}} í bið · {{failed}} mistókust",
       "cancelsNone": "Engar virkar raunpantanir fundust í þessari yfirferð.",
-      "sweepError": "Síðasta afpöntunaryfirferð skilaði villu; afpöntun á markaði gæti verið ófullkomin."
+      "sweepError": "Síðasta afpöntunaryfirferð skilaði villu; afpöntun á markaði gæti verið ófullkomin.",
+      "protectionUnconfirmed": "Staða afpöntunar verndarpantana hefur ekki enn verið staðfest.",
+      "protectionCancelledWithOpenPositions": "Verndarpantanir voru afpantaðar á meðan stöður eru enn opnar. Farðu strax yfir opnar stöður."
     }
   },
   "errorBoundary": {

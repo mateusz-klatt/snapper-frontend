@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { getLiveHaltStatus, getLiveTradingMode } from '../../lib/api/live-safety'
+import { useLiveHaltFenceStore } from '../../lib/liveSafetyFence'
 import { LIVE_SAFETY_POLL_INTERVAL_MS } from '../../lib/liveSafetyTruth'
 import { useAuth } from '../../stores/auth'
 import { Permission } from '../../types/permissions.generated'
@@ -24,8 +25,9 @@ export const useLiveTradingMode = () => {
 
   const query = useQuery({
     queryKey: queryKeys.liveTradingMode,
-    queryFn: getLiveTradingMode,
+    queryFn: ({ signal }) => getLiveTradingMode(signal),
     enabled: authorized,
+    networkMode: 'always',
     refetchInterval: authorized ? LIVE_SAFETY_POLL_INTERVAL_MS : false,
     retry: false,
     throwOnError: false,
@@ -43,14 +45,16 @@ export const useLiveTradingMode = () => {
  */
 export const useLiveHaltStatus = () => {
   const { isAuthenticated, user } = useAuth()
+  const queryEpoch = useLiveHaltFenceStore(s => s.queryEpoch)
   const authorized =
     isAuthenticated &&
     hasEffectivePermission(user?.effective_permissions, Permission.STOP_LIVE_TRADING)
 
   const query = useQuery({
-    queryKey: queryKeys.liveHaltStatus,
-    queryFn: getLiveHaltStatus,
+    queryKey: queryKeys.liveHaltStatusForEpoch(queryEpoch),
+    queryFn: ({ signal }) => getLiveHaltStatus(signal),
     enabled: authorized,
+    networkMode: 'always',
     refetchInterval: authorized ? LIVE_SAFETY_POLL_INTERVAL_MS : false,
     retry: false,
     throwOnError: false,
