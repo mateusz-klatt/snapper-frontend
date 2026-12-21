@@ -57,6 +57,47 @@
     },
     "liveOnly": {
       "notice": "Šī cilne rāda pašreizējo stāvokli — vēsturiskais skats nav pieejams."
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "Globālais tiešās tirdzniecības drošības statuss",
+      "scopeLabel": "Globālais live:",
+      "scopeNote": "Visa konta tiešās tirdzniecības vadīklas. Neatkarīgas no stratēģijas izpildes modeļa un maka filtra.",
+      "independenceNote": "Atbrīvots apturēšanas fiksators viens pats neieslēdz tiešo tirdzniecību.",
+      "modeLabel": "Režīms:",
+      "modeAriaLabel": "Globālais tiešās tirdzniecības režīms: {{status}}",
+      "modeValues": {
+        "halted": "Apturēts",
+        "reduce_only": "Tikai samazināšana",
+        "enabled": "Iespējots",
+        "unknown": "Nezināms"
+      },
+      "latchLabel": "Apturēšanas fiksators:",
+      "latchAriaLabel": "Noturīgais tiešās tirdzniecības apturēšanas fiksators: {{status}}",
+      "latchValues": {
+        "latched": "Fiksēts",
+        "released": "Atbrīvots",
+        "unknown": "Nezināms"
+      },
+      "freshness": {
+        "checkedAt": "Pārbaudīts {{time}}",
+        "staleAt": "Novecojis (pēdējoreiz {{time}})",
+        "stale": "Novecojis",
+        "restricted": "Ierobežots",
+        "failed": "Lasīšana neizdevās",
+        "missing": "Nav konfigurēts",
+        "loading": "Pārbauda..."
+      },
+      "detailsToggle": "Detaļas",
+      "detailsHide": "Slēpt detaļas",
+      "detailsRegionAriaLabel": "Globālās tiešās tirdzniecības drošības detaļas",
+      "modeDetailHeading": "Globālais tiešās tirdzniecības režīms",
+      "latchDetailHeading": "Noturīgais apturēšanas fiksators",
+      "latchedAt": "Fiksēts {{time}}",
+      "cancelsSummary": "Aktīvie live orderi: {{pending}} gaida · {{failed}} neizdevās",
+      "cancelsNone": "Šajā pārbaudē netika ziņots par aktīviem live orderiem.",
+      "sweepError": "Pēdējā atcelšanas pārbaude ziņoja par kļūdu; atcelšana biržā var nebūt pabeigta.",
+      "protectionUnconfirmed": "Aizsargorderu atcelšanas statuss vēl nav apstiprināts.",
+      "protectionCancelledWithOpenPositions": "Aizsargorderi tika atcelti, kamēr pozīcijas palika atvērtas. Nekavējoties pārskatiet atvērtās pozīcijas."
     }
   },
   "errorBoundary": {

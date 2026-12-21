@@ -1,0 +1,235 @@
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { apiClient, APIError } from '../apiClient'
+import { useLiveHaltFenceStore, useLiveTradingModeFenceStore } from '../liveSafetyFence'
+import {
+  LIVE_SAFETY_REQUEST_TIMEOUT_MS,
+  getLiveHaltStatus,
+  getLiveTradingMode,
+} from './live-safety'
+import type { LiveHaltSweepReport, SettingListResponse } from '../../types/api'
+
+const makeSettingList = (
+  items: Array<{ key: string; value: string; category?: string; updated_at?: string }>
+): SettingListResponse => ({
+  type: 'setting_list',
+  sequence_id: 1,
+  public_id: '01950000-0000-7000-8000-000000000001',
+  timestamp: '2026-12-20T14:00:00Z',
+  session_id: 'session-1',
+  payload: items.map((item, idx) => ({
+    type: 'setting_read',
+    sequence_id: idx + 1,
+    public_id: `01950000-0000-7000-8000-00000000001${idx}`,
+    timestamp: '2026-12-20T14:00:00Z',
+    session_id: 'session-1',
+    key: item.key,
+    value: item.value,
+    category: item.category ?? 'risk',
+    updated_at: item.updated_at ?? '2026-12-20T13:55:00Z',
+  })),
+  count: items.length,
+})
+
+const makeSweepReport = (latched: boolean): LiveHaltSweepReport => ({
+  state: {
+    latched,
+    episode_id: latched ? 'ep-1' : null,
+    reason: latched ? 'manual stop' : '',
+    actor_kind: latched ? 'owner' : 'system',
+    actor: latched ? 'user-1' : 'system',
+    latched_at: latched ? '2026-12-20T14:00:00Z' : null,
+    changed_at: '2026-12-20T14:00:00Z',
+  },
+  already_latched: latched,
+  results: [],
+  sweep_error: null,
+  protection: {
+    protective_cancels_state: 'known',
+    cancelled_protective_orders: [],
+    open_positions: [],
+  },
+})
+
+const okResponse = (body: unknown): Response =>
+  ({
+    ok: true,
+    status: 200,
+    statusText: 'OK',
+    json: async () => body,
+  }) as unknown as Response
+
+describe('live-safety API client', () => {
+  beforeEach(() => {
+    vi.restoreAllMocks()
+    vi.useRealTimers()
+    useLiveHaltFenceStore.getState().reset()
+    useLiveTradingModeFenceStore.getState().reset()
+    apiClient.setTimeTravelAsOf('2026-01-01T00:00:00Z')
+    apiClient.setOperatorScope('op-1')
+    apiClient.setWalletScope('wallet-1')
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  it.each(['halted', 'reduce_only', 'enabled'] as const)(
+    'reads valid live_trading_mode %s via bounded GET, captures read-start time, and discards sibling settings',
+    async modeValue => {
+      vi.useFakeTimers()
+      vi.setSystemTime(new Date('2026-12-20T14:00:00.000Z'))
+      const expectedStart = Date.now()
+      const spy = vi.spyOn(apiClient, 'request').mockImplementationOnce(async () => {
+        useLiveTradingModeFenceStore.getState().advance(false)
+        vi.advanceTimersByTime(5_000)
+
+        return okResponse(
+          makeSettingList([
+            { key: 'egress_tunnel_secret', value: 'do-not-expose' },
+            { key: 'live_trading_mode', value: modeValue, updated_at: '2026-12-20T13:59:00Z' },
+          ])
+        )
+      })
+
+      const result = await getLiveTradingMode()
+
+      expect(spy).toHaveBeenCalledWith(
+        '/api/settings?category=risk',
+        expect.objectContaining({ method: 'GET', signal: expect.any(AbortSignal) })
+      )
+      expect(result).toEqual({
+        mode: modeValue,
+        updatedAt: '2026-12-20T13:59:00Z',
+        readStartedAt: expectedStart,
+        epoch: 0,
+      })
+    }
+  )
+
+  it('returns null mode when live_trading_mode key is absent or holds an unexpected value', async () => {
+    vi.spyOn(apiClient, 'request')
+      .mockResolvedValueOnce(
+        okResponse(makeSettingList([{ key: 'live_max_order_notional_eur', value: '25' }]))
+      )
+      .mockResolvedValueOnce(
+        okResponse(makeSettingList([{ key: 'live_trading_mode', value: 'secret_invalid_mode' }]))
+      )
+
+    const absent = await getLiveTradingMode()
+    const invalid = await getLiveTradingMode()
+
+    expect(absent.mode).toBeNull()
+    expect(absent.updatedAt).toBeNull()
+    expect(invalid.mode).toBeNull()
+    expect(invalid.updatedAt).toBeNull()
+  })
+
+  it('reads durable live halt status capturing read-start time and pre-request fence epoch', async () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-12-20T14:05:00.000Z'))
+    const expectedStart = Date.now()
+    const report = makeSweepReport(true)
+    const spy = vi.spyOn(apiClient, 'request').mockImplementationOnce(async () => {
+      useLiveHaltFenceStore.getState().advance(false)
+      vi.advanceTimersByTime(2_000)
+
+      return okResponse(report)
+    })
+
+    const result = await getLiveHaltStatus()
+
+    expect(spy).toHaveBeenCalledWith(
+      '/api/live-halt/status',
+      expect.objectContaining({ method: 'GET', signal: expect.any(AbortSignal) })
+    )
+    expect(result).toEqual({
+      report,
+      readStartedAt: expectedStart,
+      epoch: 0,
+    })
+  })
+
+  it('aborts delayed headers or stalled JSON body reads at the request timeout deadline', async () => {
+    vi.useFakeTimers()
+    vi.spyOn(apiClient, 'request').mockImplementationOnce(
+      () => new Promise<Response>(() => undefined)
+    )
+
+    const headerHang = getLiveHaltStatus()
+    const headerExpectation = expect(headerHang).rejects.toThrow('Live safety request timed out')
+
+    await vi.advanceTimersByTimeAsync(LIVE_SAFETY_REQUEST_TIMEOUT_MS)
+    await headerExpectation
+
+    vi.spyOn(apiClient, 'request').mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      statusText: 'OK',
+      json: () => new Promise<unknown>(() => undefined),
+    } as unknown as Response)
+
+    const bodyHang = getLiveTradingMode()
+    const bodyExpectation = expect(bodyHang).rejects.toThrow('Live safety request timed out')
+
+    await vi.advanceTimersByTimeAsync(LIVE_SAFETY_REQUEST_TIMEOUT_MS)
+    await bodyExpectation
+  })
+
+  it('propagates external AbortSignal cancellation (already-aborted and mid-flight)', async () => {
+    const preAborted = new AbortController()
+
+    preAborted.abort(new DOMException('Pre-aborted', 'AbortError'))
+    vi.spyOn(apiClient, 'request').mockImplementationOnce(
+      () => new Promise<Response>(() => undefined)
+    )
+    await expect(getLiveHaltStatus(preAborted.signal)).rejects.toThrow('Pre-aborted')
+
+    const midFlight = new AbortController()
+
+    vi.spyOn(apiClient, 'request').mockImplementationOnce(
+      () => new Promise<Response>(() => undefined)
+    )
+    const pending = getLiveHaltStatus(midFlight.signal)
+
+    midFlight.abort(new DOMException('Superseded by alert', 'AbortError'))
+    await expect(pending).rejects.toThrow('Superseded by alert')
+  })
+
+  it('throws APIError with detail string or fallback status text on HTTP failures', async () => {
+    vi.spyOn(apiClient, 'request')
+      .mockResolvedValueOnce({
+        ok: false,
+        status: 403,
+        statusText: 'Forbidden',
+        json: async () => ({ detail: 'Permission denied' }),
+      } as unknown as Response)
+      .mockResolvedValueOnce({
+        ok: false,
+        status: 503,
+        statusText: 'Service Unavailable',
+        json: async () => ({ detail: { error_code: 'unavailable' } }),
+      } as unknown as Response)
+      .mockResolvedValueOnce({
+        ok: false,
+        status: 502,
+        statusText: 'Bad Gateway',
+        json: async () => {
+          throw new SyntaxError('invalid json')
+        },
+      } as unknown as Response)
+      .mockRejectedValueOnce(new TypeError('Failed to fetch'))
+
+    await expect(getLiveHaltStatus()).rejects.toMatchObject({
+      name: 'APIError',
+      status: 403,
+      message: 'Permission denied',
+    })
+    await expect(getLiveHaltStatus()).rejects.toMatchObject({
+      name: 'APIError',
+      status: 503,
+      message: 'HTTP 503: Service Unavailable',
+    })
+    await expect(getLiveHaltStatus()).rejects.toBeInstanceOf(APIError)
+    await expect(getLiveHaltStatus()).rejects.toThrow('Failed to fetch')
+  })
+})

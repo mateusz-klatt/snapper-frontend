@@ -1,0 +1,594 @@
+import { describe, it, expect } from 'vitest'
+import { APIError } from './api/error'
+import {
+  LIVE_SAFETY_CLOCK_SKEW_TOLERANCE_MS,
+  LIVE_SAFETY_STALENESS_MS,
+  deriveHaltLatchDisplay,
+  deriveHaltProtectionWarning,
+  deriveTradingModeDisplay,
+  isLiveSafetyFetchStale,
+  summarizeHaltCancels,
+} from './liveSafetyTruth'
+import type { LiveHaltSweepReport } from '../types/api'
+
+const NOW = Date.parse('2026-12-20T14:15:00.000Z')
+
+const makeReport = (
+  latched: boolean,
+  outcomes: Array<'requested' | 'pending' | 'failed' | 'unrequested'> = [],
+  protectionOverrides: Partial<LiveHaltSweepReport['protection']> = {}
+): LiveHaltSweepReport => ({
+  state: {
+    latched,
+    episode_id: latched ? 'ep-1' : null,
+    reason: latched ? 'operator stop' : '',
+    actor_kind: latched ? 'owner' : 'system',
+    actor: latched ? 'owner-1' : 'system',
+    latched_at: latched ? '2026-12-20T14:10:00Z' : null,
+    changed_at: '2026-12-20T14:10:00Z',
+  },
+  already_latched: latched,
+  results: outcomes.map((outcome, index) => ({
+    target_command_public_id: `target-${index}`,
+    client_order_id: `cid-${index}`,
+    exchange: 'kraken',
+    instrument: 'BTC-EUR',
+    target_status: 'open',
+    cancel_command_public_id: outcome === 'unrequested' ? null : `cancel-${index}`,
+    cancel_status: outcome === 'unrequested' ? null : 'created',
+    cancel_error: outcome === 'failed' ? 'timeout' : null,
+    attempt: outcome === 'unrequested' ? 0 : 1,
+    outcome,
+  })),
+  sweep_error: null,
+  protection: {
+    protective_cancels_state: 'known',
+    cancelled_protective_orders: [],
+    open_positions: [],
+    ...protectionOverrides,
+  },
+})
+
+describe('liveSafetyTruth', () => {
+  describe('isLiveSafetyFetchStale', () => {
+    it('treats recent reads and small sub-tick clock skew as fresh', () => {
+      expect(isLiveSafetyFetchStale(NOW, NOW)).toBe(false)
+      expect(isLiveSafetyFetchStale(NOW - LIVE_SAFETY_STALENESS_MS, NOW)).toBe(false)
+      expect(isLiveSafetyFetchStale(NOW + LIVE_SAFETY_CLOCK_SKEW_TOLERANCE_MS, NOW)).toBe(false)
+    })
+
+    it('fails closed on expired, zero, non-finite, or far-future read-start timestamps', () => {
+      expect(isLiveSafetyFetchStale(NOW - LIVE_SAFETY_STALENESS_MS - 1, NOW)).toBe(true)
+      expect(isLiveSafetyFetchStale(0, NOW)).toBe(true)
+      expect(isLiveSafetyFetchStale(Number.NaN, NOW)).toBe(true)
+      expect(isLiveSafetyFetchStale(NOW, Number.NaN)).toBe(true)
+      expect(isLiveSafetyFetchStale(NOW + LIVE_SAFETY_CLOCK_SKEW_TOLERANCE_MS + 1, NOW)).toBe(true)
+    })
+  })
+
+  describe('deriveTradingModeDisplay', () => {
+    it('returns restricted unknown when caller lacks permission', () => {
+      expect(
+        deriveTradingModeDisplay(
+          {
+            authorized: false,
+            isPending: false,
+            isFetching: false,
+            data: {
+              mode: 'enabled',
+              updatedAt: '2026-12-20T14:00:00Z',
+              readStartedAt: NOW,
+              epoch: 0,
+            },
+            error: null,
+          },
+          NOW,
+          0
+        )
+      ).toEqual({
+        status: 'unknown',
+        unknownReason: 'restricted',
+        fetchedAt: null,
+        updatedAt: null,
+      })
+    })
+
+    it('maps 401 and 403 API errors to restricted unknown even when cached data exists', () => {
+      for (const status of [401, 403]) {
+        expect(
+          deriveTradingModeDisplay(
+            {
+              authorized: true,
+              isPending: false,
+              isFetching: false,
+              data: {
+                mode: 'enabled',
+                updatedAt: '2026-12-20T14:00:00Z',
+                readStartedAt: NOW,
+                epoch: 0,
+              },
+              error: new APIError('Forbidden', status, 'Forbidden'),
+            },
+            NOW,
+            0
+          )
+        ).toEqual({
+          status: 'unknown',
+          unknownReason: 'restricted',
+          fetchedAt: null,
+          updatedAt: null,
+        })
+      }
+    })
+
+    it('maps non-auth errors to failed unknown and overrides stale cached data', () => {
+      expect(
+        deriveTradingModeDisplay(
+          {
+            authorized: true,
+            isPending: false,
+            isFetching: false,
+            data: {
+              mode: 'halted',
+              updatedAt: '2026-12-20T14:00:00Z',
+              readStartedAt: NOW,
+              epoch: 0,
+            },
+            error: new APIError('Server error', 503, 'Service Unavailable'),
+          },
+          NOW,
+          0
+        )
+      ).toEqual({
+        status: 'unknown',
+        unknownReason: 'failed',
+        fetchedAt: null,
+        updatedAt: null,
+      })
+    })
+
+    it('returns loading, missing, and fenced unknown states accurately', () => {
+      expect(
+        deriveTradingModeDisplay(
+          {
+            authorized: true,
+            isPending: true,
+            isFetching: true,
+            data: undefined,
+            error: null,
+          },
+          NOW,
+          0
+        )
+      ).toEqual({
+        status: 'unknown',
+        unknownReason: 'loading',
+        fetchedAt: null,
+        updatedAt: null,
+      })
+
+      expect(
+        deriveTradingModeDisplay(
+          {
+            authorized: true,
+            isPending: false,
+            isFetching: false,
+            data: undefined,
+            error: null,
+          },
+          NOW,
+          0
+        )
+      ).toEqual({
+        status: 'unknown',
+        unknownReason: 'missing',
+        fetchedAt: null,
+        updatedAt: null,
+      })
+
+      expect(
+        deriveTradingModeDisplay(
+          {
+            authorized: true,
+            isPending: false,
+            isFetching: false,
+            data: { mode: null, updatedAt: null, readStartedAt: NOW, epoch: 0 },
+            error: null,
+          },
+          NOW,
+          0
+        )
+      ).toEqual({
+        status: 'unknown',
+        unknownReason: 'missing',
+        fetchedAt: null,
+        updatedAt: null,
+      })
+
+      expect(
+        deriveTradingModeDisplay(
+          {
+            authorized: true,
+            isPending: false,
+            isFetching: true,
+            data: {
+              mode: 'enabled',
+              updatedAt: '2026-12-20T14:00:00Z',
+              readStartedAt: NOW,
+              epoch: 0,
+            },
+            error: null,
+          },
+          NOW,
+          1
+        )
+      ).toEqual({
+        status: 'unknown',
+        unknownReason: 'loading',
+        fetchedAt: null,
+        updatedAt: null,
+      })
+
+      expect(
+        deriveTradingModeDisplay(
+          {
+            authorized: true,
+            isPending: false,
+            isFetching: false,
+            data: {
+              mode: 'enabled',
+              updatedAt: '2026-12-20T14:00:00Z',
+              readStartedAt: NOW,
+              epoch: 0,
+            },
+            error: null,
+          },
+          NOW,
+          1
+        )
+      ).toEqual({
+        status: 'unknown',
+        unknownReason: 'stale',
+        fetchedAt: null,
+        updatedAt: null,
+      })
+    })
+
+    it('demotes responses delayed past staleness ceiling using read-start time', () => {
+      const started95sAgo = NOW - 95_000
+
+      expect(
+        deriveTradingModeDisplay(
+          {
+            authorized: true,
+            isPending: false,
+            isFetching: false,
+            data: {
+              mode: 'enabled',
+              updatedAt: '2026-12-20T14:00:00Z',
+              readStartedAt: started95sAgo,
+              epoch: 1,
+            },
+            error: null,
+          },
+          NOW,
+          1
+        )
+      ).toEqual({
+        status: 'unknown',
+        unknownReason: 'stale',
+        fetchedAt: started95sAgo,
+        updatedAt: null,
+      })
+
+      expect(
+        deriveTradingModeDisplay(
+          {
+            authorized: true,
+            isPending: false,
+            isFetching: false,
+            data: {
+              mode: 'enabled',
+              updatedAt: '2026-12-20T14:00:00Z',
+              readStartedAt: 0,
+              epoch: 1,
+            },
+            error: null,
+          },
+          NOW,
+          1
+        )
+      ).toEqual({
+        status: 'unknown',
+        unknownReason: 'stale',
+        fetchedAt: null,
+        updatedAt: null,
+      })
+    })
+
+    it.each(['halted', 'reduce_only', 'enabled'] as const)(
+      'returns %s when authorized and fresh',
+      mode => {
+        expect(
+          deriveTradingModeDisplay(
+            {
+              authorized: true,
+              isPending: false,
+              isFetching: false,
+              data: { mode, updatedAt: '2026-12-20T14:00:00Z', readStartedAt: NOW, epoch: 1 },
+              error: null,
+            },
+            NOW,
+            1
+          )
+        ).toEqual({
+          status: mode,
+          unknownReason: null,
+          fetchedAt: NOW,
+          updatedAt: '2026-12-20T14:00:00Z',
+        })
+      }
+    )
+  })
+
+  describe('deriveHaltLatchDisplay', () => {
+    it('returns restricted unknown when unauthorized or denied with 403', () => {
+      expect(
+        deriveHaltLatchDisplay(
+          {
+            authorized: false,
+            isPending: false,
+            isFetching: false,
+            data: { report: makeReport(false), readStartedAt: NOW, epoch: 0 },
+            error: null,
+          },
+          NOW,
+          0
+        )
+      ).toEqual({
+        status: 'unknown',
+        unknownReason: 'restricted',
+        fetchedAt: null,
+        report: null,
+      })
+
+      expect(
+        deriveHaltLatchDisplay(
+          {
+            authorized: true,
+            isPending: false,
+            isFetching: false,
+            data: undefined,
+            error: new APIError('Forbidden', 403, 'Forbidden'),
+          },
+          NOW,
+          0
+        )
+      ).toEqual({
+        status: 'unknown',
+        unknownReason: 'restricted',
+        fetchedAt: null,
+        report: null,
+      })
+    })
+
+    it('returns failed, loading, missing, fenced, and stale unknown states independently', () => {
+      expect(
+        deriveHaltLatchDisplay(
+          {
+            authorized: true,
+            isPending: false,
+            isFetching: false,
+            data: { report: makeReport(true), readStartedAt: NOW, epoch: 1 },
+            error: new Error('network lost'),
+          },
+          NOW,
+          1
+        )
+      ).toEqual({
+        status: 'unknown',
+        unknownReason: 'failed',
+        fetchedAt: null,
+        report: null,
+      })
+
+      expect(
+        deriveHaltLatchDisplay(
+          {
+            authorized: true,
+            isPending: true,
+            isFetching: true,
+            data: undefined,
+            error: null,
+          },
+          NOW,
+          0
+        )
+      ).toEqual({
+        status: 'unknown',
+        unknownReason: 'loading',
+        fetchedAt: null,
+        report: null,
+      })
+
+      expect(
+        deriveHaltLatchDisplay(
+          {
+            authorized: true,
+            isPending: false,
+            isFetching: false,
+            data: undefined,
+            error: null,
+          },
+          NOW,
+          0
+        )
+      ).toEqual({
+        status: 'unknown',
+        unknownReason: 'missing',
+        fetchedAt: null,
+        report: null,
+      })
+
+      expect(
+        deriveHaltLatchDisplay(
+          {
+            authorized: true,
+            isPending: false,
+            isFetching: true,
+            data: { report: makeReport(false), readStartedAt: NOW, epoch: 0 },
+            error: null,
+          },
+          NOW,
+          1
+        )
+      ).toEqual({
+        status: 'unknown',
+        unknownReason: 'loading',
+        fetchedAt: null,
+        report: null,
+      })
+
+      expect(
+        deriveHaltLatchDisplay(
+          {
+            authorized: true,
+            isPending: false,
+            isFetching: false,
+            data: { report: makeReport(false), readStartedAt: NOW, epoch: 0 },
+            error: null,
+          },
+          NOW,
+          1
+        )
+      ).toEqual({
+        status: 'unknown',
+        unknownReason: 'stale',
+        fetchedAt: null,
+        report: null,
+      })
+
+      const started95sAgo = NOW - 95_000
+
+      expect(
+        deriveHaltLatchDisplay(
+          {
+            authorized: true,
+            isPending: false,
+            isFetching: false,
+            data: { report: makeReport(false), readStartedAt: started95sAgo, epoch: 1 },
+            error: null,
+          },
+          NOW,
+          1
+        )
+      ).toEqual({
+        status: 'unknown',
+        unknownReason: 'stale',
+        fetchedAt: started95sAgo,
+        report: null,
+      })
+    })
+
+    it('distinguishes fresh post-fence latched and released states', () => {
+      const latchedReport = makeReport(true)
+      const releasedReport = makeReport(false)
+
+      expect(
+        deriveHaltLatchDisplay(
+          {
+            authorized: true,
+            isPending: false,
+            isFetching: false,
+            data: { report: latchedReport, readStartedAt: NOW, epoch: 2 },
+            error: null,
+          },
+          NOW,
+          2
+        )
+      ).toEqual({
+        status: 'latched',
+        unknownReason: null,
+        fetchedAt: NOW,
+        report: latchedReport,
+      })
+
+      expect(
+        deriveHaltLatchDisplay(
+          {
+            authorized: true,
+            isPending: false,
+            isFetching: false,
+            data: { report: releasedReport, readStartedAt: NOW, epoch: 2 },
+            error: null,
+          },
+          NOW,
+          2
+        )
+      ).toEqual({
+        status: 'released',
+        unknownReason: null,
+        fetchedAt: NOW,
+        report: releasedReport,
+      })
+    })
+  })
+
+  describe('summarizeHaltCancels', () => {
+    it('counts pending and failed cancel outcomes separately', () => {
+      const report = makeReport(true, ['requested', 'pending', 'failed', 'unrequested'])
+
+      expect(summarizeHaltCancels(report)).toEqual({
+        total: 4,
+        pendingCount: 2,
+        failedCount: 2,
+      })
+    })
+  })
+
+  describe('deriveHaltProtectionWarning', () => {
+    it('warns on unconfirmed protection and on confirmed protective cancels with open positions', () => {
+      expect(
+        deriveHaltProtectionWarning(makeReport(true, [], { protective_cancels_state: 'pending' }))
+      ).toBe('unconfirmed')
+      expect(
+        deriveHaltProtectionWarning(makeReport(true, [], { protective_cancels_state: 'unknown' }))
+      ).toBe('unconfirmed')
+      expect(
+        deriveHaltProtectionWarning(
+          makeReport(true, [], {
+            protective_cancels_state: 'known',
+            cancelled_protective_orders: [
+              {
+                wallet_public_id: 'w-1',
+                exchange: 'kraken',
+                instrument: 'BTC-EUR',
+                client_order_id: 'cid-1',
+                exchange_order_id: 'ex-1',
+                order_type: 'stop_loss',
+                reduce_only: true,
+              },
+            ],
+            open_positions: [
+              {
+                wallet_public_id: 'w-1',
+                instrument: 'BTC-EUR',
+                side: 'long',
+                quantity: 0.01,
+              },
+            ],
+          })
+        )
+      ).toBe('cancelled_with_open_positions')
+      expect(
+        deriveHaltProtectionWarning(
+          makeReport(true, [], {
+            protective_cancels_state: 'known',
+            cancelled_protective_orders: null,
+            open_positions: null,
+          })
+        )
+      ).toBeNull()
+    })
+  })
+})

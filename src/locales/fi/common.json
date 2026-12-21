@@ -57,6 +57,47 @@
     },
     "liveOnly": {
       "notice": "Tämä välilehti näyttää nykytilan — historiallinen näkymä ei ole käytettävissä."
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "Globaali live-kaupankäynnin turvallisuustila",
+      "scopeLabel": "Globaali live:",
+      "scopeNote": "Koko tilin laajuiset live-ohjaimet. Riippumattomia strategian suoritusmallista ja lompakkosuodattimesta.",
+      "independenceNote": "Vapautettu pysäytyslukko ei yksinään ota live-kaupankäyntiä käyttöön.",
+      "modeLabel": "Tila:",
+      "modeAriaLabel": "Globaali live-kaupankäyntitila: {{status}}",
+      "modeValues": {
+        "halted": "Pysäytetty",
+        "reduce_only": "Vain vähennys",
+        "enabled": "Käytössä",
+        "unknown": "Tuntematon"
+      },
+      "latchLabel": "Pysäytyslukko:",
+      "latchAriaLabel": "Pysyvä live-pysäytyslukko: {{status}}",
+      "latchValues": {
+        "latched": "Lukittu",
+        "released": "Vapautettu",
+        "unknown": "Tuntematon"
+      },
+      "freshness": {
+        "checkedAt": "Tarkistettu {{time}}",
+        "staleAt": "Vanhentunut (viimeksi {{time}})",
+        "stale": "Vanhentunut",
+        "restricted": "Rajoitettu",
+        "failed": "Luku epäonnistui",
+        "missing": "Ei määritetty",
+        "loading": "Tarkistetaan..."
+      },
+      "detailsToggle": "Tiedot",
+      "detailsHide": "Piilota tiedot",
+      "detailsRegionAriaLabel": "Globaalin live-kaupankäynnin turvallisuuden tiedot",
+      "modeDetailHeading": "Globaali live-kaupankäyntitila",
+      "latchDetailHeading": "Pysyvä pysäytyslukko",
+      "latchedAt": "Lukittu {{time}}",
+      "cancelsSummary": "Avoimet live-toimeksiannot: {{pending}} vireillä · {{failed}} epäonnistui",
+      "cancelsNone": "Tässä tarkistuksessa ei raportoitu avoimia live-toimeksiantoja.",
+      "sweepError": "Viimeisin peruutuskierros ilmoitti virheestä; pörssiperuutukset voivat olla keskeneräisiä.",
+      "protectionUnconfirmed": "Suojatoimeksiantojen peruutustilaa ei ole vielä vahvistettu.",
+      "protectionCancelledWithOpenPositions": "Suojatoimeksiantoja peruttiin samalla kun positioita on yhä auki. Tarkista avoimet positiot heti."
     }
   },
   "errorBoundary": {

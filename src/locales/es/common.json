@@ -57,6 +57,47 @@
     },
     "liveOnly": {
       "notice": "Esta pestaña muestra el estado actual — la vista histórica no está disponible."
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "Estado global de seguridad de trading en vivo",
+      "scopeLabel": "En vivo global:",
+      "scopeNote": "Controles en vivo para toda la cuenta. Independientes del modelo de ejecución de la estrategia y del filtro de billetera.",
+      "independenceNote": "Un bloqueo de detención liberado por sí solo no habilita el trading en vivo.",
+      "modeLabel": "Modo:",
+      "modeAriaLabel": "Modo global de trading en vivo: {{status}}",
+      "modeValues": {
+        "halted": "Detenido",
+        "reduce_only": "Solo reducción",
+        "enabled": "Habilitado",
+        "unknown": "Desconocido"
+      },
+      "latchLabel": "Bloqueo de detención:",
+      "latchAriaLabel": "Bloqueo persistente de detención en vivo: {{status}}",
+      "latchValues": {
+        "latched": "Activado",
+        "released": "Liberado",
+        "unknown": "Desconocido"
+      },
+      "freshness": {
+        "checkedAt": "Comprobado {{time}}",
+        "staleAt": "Desactualizado (última comprobación {{time}})",
+        "stale": "Desactualizado",
+        "restricted": "Restringido",
+        "failed": "Error de lectura",
+        "missing": "Sin configurar",
+        "loading": "Comprobando..."
+      },
+      "detailsToggle": "Detalles",
+      "detailsHide": "Ocultar detalles",
+      "detailsRegionAriaLabel": "Detalles globales de seguridad de trading en vivo",
+      "modeDetailHeading": "Modo global de trading en vivo",
+      "latchDetailHeading": "Bloqueo persistente de detención",
+      "latchedAt": "Activado {{time}}",
+      "cancelsSummary": "Órdenes en vivo activas: {{pending}} pendientes · {{failed}} fallidas",
+      "cancelsNone": "No se reportaron órdenes en vivo activas en este barrido.",
+      "sweepError": "El último barrido de cancelación reportó un error; la cancelación en el mercado puede estar incompleta.",
+      "protectionUnconfirmed": "El estado de cancelación de órdenes protectoras aún no está confirmado.",
+      "protectionCancelledWithOpenPositions": "Se cancelaron órdenes protectoras mientras quedan posiciones abiertas. Revise las posiciones abiertas de inmediato."
     }
   },
   "errorBoundary": {

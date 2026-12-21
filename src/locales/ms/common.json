@@ -57,6 +57,47 @@
     },
     "liveOnly": {
       "notice": "Tab ini menunjukkan keadaan semasa — paparan sejarah tidak tersedia."
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "Status keselamatan dagangan langsung global",
+      "scopeLabel": "Langsung global:",
+      "scopeNote": "Kawalan langsung seluruh akaun. Bebas daripada model pelaksanaan strategi dan penapis dompet.",
+      "independenceNote": "Selak henti yang dilepaskan sahaja tidak mengaktifkan dagangan langsung.",
+      "modeLabel": "Mod:",
+      "modeAriaLabel": "Mod dagangan langsung global: {{status}}",
+      "modeValues": {
+        "halted": "Dihentikan",
+        "reduce_only": "Kurangkan sahaja",
+        "enabled": "Diaktifkan",
+        "unknown": "Tidak diketahui"
+      },
+      "latchLabel": "Selak henti:",
+      "latchAriaLabel": "Selak henti langsung kekal: {{status}}",
+      "latchValues": {
+        "latched": "Terkunci",
+        "released": "Dilepaskan",
+        "unknown": "Tidak diketahui"
+      },
+      "freshness": {
+        "checkedAt": "Disemak {{time}}",
+        "staleAt": "Lapuk (semakan terakhir {{time}})",
+        "stale": "Lapuk",
+        "restricted": "Terhad",
+        "failed": "Bacaan gagal",
+        "missing": "Tidak dikonfigurasi",
+        "loading": "Menyemak..."
+      },
+      "detailsToggle": "Butiran",
+      "detailsHide": "Sembunyikan butiran",
+      "detailsRegionAriaLabel": "Butiran keselamatan dagangan langsung global",
+      "modeDetailHeading": "Mod dagangan langsung global",
+      "latchDetailHeading": "Selak henti kekal",
+      "latchedAt": "Dikunci pada {{time}}",
+      "cancelsSummary": "Pesanan langsung aktif: {{pending}} menunggu · {{failed}} gagal",
+      "cancelsNone": "Tiada pesanan langsung aktif dilaporkan dalam sapuan ini.",
+      "sweepError": "Sapuan pembatalan terakhir melaporkan ralat; pembatalan di bursa mungkin belum selesai.",
+      "protectionUnconfirmed": "Status pembatalan pesanan perlindungan belum disahkan.",
+      "protectionCancelledWithOpenPositions": "Pesanan perlindungan telah dibatalkan ketika kedudukan masih terbuka. Semak kedudukan terbuka dengan segera."
     }
   },
   "errorBoundary": {

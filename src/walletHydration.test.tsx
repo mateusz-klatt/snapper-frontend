@@ -16,6 +16,22 @@ vi.mock('./hooks/queries/wallets', () => ({
   useWallets: () => ({ data: { payload: [{ public_id: 'w-main', label: 'Main' }] } }),
   useOperators: () => ({ data: { payload: [] } }),
 }))
+vi.mock('./hooks/queries/live-safety', () => ({
+  useLiveTradingMode: () => ({
+    authorized: false,
+    isPending: false,
+    isFetching: false,
+    data: undefined,
+    error: null,
+  }),
+  useLiveHaltStatus: () => ({
+    authorized: false,
+    isPending: false,
+    isFetching: false,
+    data: undefined,
+    error: null,
+  }),
+}))
 vi.mock('./hooks/useAppShell', () => ({
   useAppShell: () => ({ isConnected: false, connectionLag: 0, subscribedTopicsCount: 0 }),
 }))

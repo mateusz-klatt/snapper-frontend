@@ -57,6 +57,47 @@
     },
     "liveOnly": {
       "notice": "Denne fanen viser gjeldende tilstand — historisk visning er ikke tilgjengelig."
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "Global sikkerhetsstatus for live-handel",
+      "scopeLabel": "Global live:",
+      "scopeNote": "Kontodekkende live-kontroller. Uavhengig av strategiens kjøremodell og lommebokfilter.",
+      "independenceNote": "En frigitt stopplås alene aktiverer ikke live-handel.",
+      "modeLabel": "Modus:",
+      "modeAriaLabel": "Global live-handelsmodus: {{status}}",
+      "modeValues": {
+        "halted": "Stanset",
+        "reduce_only": "Kun reduksjon",
+        "enabled": "Aktivert",
+        "unknown": "Ukjent"
+      },
+      "latchLabel": "Stopplås:",
+      "latchAriaLabel": "Varig stopplås for live-handel: {{status}}",
+      "latchValues": {
+        "latched": "Låst",
+        "released": "Frigitt",
+        "unknown": "Ukjent"
+      },
+      "freshness": {
+        "checkedAt": "Sjekket {{time}}",
+        "staleAt": "Utdatert (sist sjekket {{time}})",
+        "stale": "Utdatert",
+        "restricted": "Begrenset",
+        "failed": "Lesing feilet",
+        "missing": "Ikke konfigurert",
+        "loading": "Sjekker..."
+      },
+      "detailsToggle": "Detaljer",
+      "detailsHide": "Skjul detaljer",
+      "detailsRegionAriaLabel": "Detaljer om global sikkerhet for live-handel",
+      "modeDetailHeading": "Global live-handelsmodus",
+      "latchDetailHeading": "Varig stopplås",
+      "latchedAt": "Låst {{time}}",
+      "cancelsSummary": "Aktive live-ordrer: {{pending}} venter · {{failed}} feilet",
+      "cancelsNone": "Ingen aktive live-ordrer rapportert i denne gjennomgangen.",
+      "sweepError": "Siste kanselleringsrunde rapporterte en feil; kansellering på børsen kan være ufullstendig.",
+      "protectionUnconfirmed": "Status for kansellering av beskyttelsesordrer er ikke bekreftet ennå.",
+      "protectionCancelledWithOpenPositions": "Beskyttelsesordrer ble kansellert mens posisjoner fortsatt er åpne. Kontroller åpne posisjoner umiddelbart."
     }
   },
   "errorBoundary": {

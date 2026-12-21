@@ -57,6 +57,47 @@
     },
     "liveOnly": {
       "notice": "このタブは現在の状態を表示します — 履歴ビューは利用できません。"
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "グローバル本番取引の安全状態",
+      "scopeLabel": "本番全体:",
+      "scopeNote": "アカウント全体の本番制御です。戦略の実行モデルやウォレットフィルターとは独立しています。",
+      "independenceNote": "停止ラッチの解除のみでは本番取引は有効になりません。",
+      "modeLabel": "モード:",
+      "modeAriaLabel": "グローバル本番取引モード: {{status}}",
+      "modeValues": {
+        "halted": "停止中",
+        "reduce_only": "縮小のみ",
+        "enabled": "有効",
+        "unknown": "不明"
+      },
+      "latchLabel": "停止ラッチ:",
+      "latchAriaLabel": "永続本番停止ラッチ: {{status}}",
+      "latchValues": {
+        "latched": "ラッチ中",
+        "released": "解除済み",
+        "unknown": "不明"
+      },
+      "freshness": {
+        "checkedAt": "確認 {{time}}",
+        "staleAt": "古い情報 (最終確認 {{time}})",
+        "stale": "古い情報",
+        "restricted": "権限制限",
+        "failed": "取得失敗",
+        "missing": "未設定",
+        "loading": "確認中..."
+      },
+      "detailsToggle": "詳細",
+      "detailsHide": "詳細を隠す",
+      "detailsRegionAriaLabel": "グローバル本番取引の安全詳細",
+      "modeDetailHeading": "グローバル本番取引モード",
+      "latchDetailHeading": "永続停止ラッチ",
+      "latchedAt": "ラッチ時刻 {{time}}",
+      "cancelsSummary": "稼働中の本番注文: 処理中 {{pending}} · 失敗 {{failed}}",
+      "cancelsNone": "今回のスキャンで稼働中の本番注文は報告されませんでした。",
+      "sweepError": "直近の取消スキャンでエラーが報告されました。取引所での取消が未完了の可能性があります。",
+      "protectionUnconfirmed": "保護注文の取消状況はまだ確認されていません。",
+      "protectionCancelledWithOpenPositions": "ポジションが開いたまま保護注文が取り消されました。直ちに建玉を確認してください。"
     }
   },
   "errorBoundary": {

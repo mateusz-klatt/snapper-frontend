@@ -18,6 +18,7 @@ import { useAppStore } from './app'
 import { useAuthStore } from './auth'
 import { useProcessMetricsStore } from './processMetrics'
 import { queryKeys } from '../hooks/queries/keys'
+import { useLiveHaltFenceStore } from '../lib/liveSafetyFence'
 import type {
   OrderData,
   ExecutionData,
@@ -2296,6 +2297,43 @@ describe('WSDispatcher', () => {
           refetchType: 'active',
         })
       )
+      expect(spy).not.toHaveBeenCalledWith(
+        expect.objectContaining({
+          queryKey: ['live-halt', 'status'],
+        })
+      )
+    })
+
+    it('fences live-halt reads immediately when visible and defers queryEpoch sync while tab is hidden', () => {
+      const dispatcher = new WSDispatcher({ queryClient })
+
+      dispatcher.attach(mockWsClient)
+      const cancelSpy = vi.spyOn(queryClient, 'cancelQueries').mockResolvedValue(undefined)
+      const beforeEpoch = useLiveHaltFenceStore.getState().epoch
+
+      messageHandlers.get('alert_event')?.(
+        makeAlert({ alert_type: 'live_halt_latched', priority: 'high', is_safety_critical: true })
+      )
+
+      expect(useLiveHaltFenceStore.getState().epoch).toBe(beforeEpoch + 1)
+      expect(useLiveHaltFenceStore.getState().queryEpoch).toBe(beforeEpoch + 1)
+      expect(cancelSpy).toHaveBeenCalledWith({ queryKey: ['live-halt', 'status'] })
+
+      cancelSpy.mockClear()
+      Object.defineProperty(document, 'hidden', { configurable: true, value: true })
+
+      messageHandlers.get('alert_event')?.(
+        makeAlert({ alert_type: 'live_halt_latched', priority: 'high', is_safety_critical: true })
+      )
+
+      expect(useLiveHaltFenceStore.getState().epoch).toBe(beforeEpoch + 2)
+      expect(useLiveHaltFenceStore.getState().queryEpoch).toBe(beforeEpoch + 1)
+      expect(cancelSpy).toHaveBeenCalledWith({ queryKey: ['live-halt', 'status'] })
+
+      Object.defineProperty(document, 'hidden', { configurable: true, value: false })
+      document.dispatchEvent(new Event('visibilitychange'))
+
+      expect(useLiveHaltFenceStore.getState().queryEpoch).toBe(beforeEpoch + 2)
     })
 
     it('skips the toast when priority=low and not safety-critical', () => {

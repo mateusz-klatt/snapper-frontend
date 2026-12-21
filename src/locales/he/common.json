@@ -57,6 +57,47 @@
     },
     "liveOnly": {
       "notice": "לשונית זו מציגה מצב נוכחי — תצוגה היסטורית אינה זמינה."
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "מצב בטיחות גלובלי למסחר חי",
+      "scopeLabel": "חי גלובלי:",
+      "scopeNote": "בקרות מסחר חי ברמת החשבון כולו. בלתי תלויות במודל ביצוע האסטרטגיה ובמסנן הארנק.",
+      "independenceNote": "שחרור נצרת העצירה לבדו אינו מפעיל מסחר חי.",
+      "modeLabel": "מצב:",
+      "modeAriaLabel": "מצב מסחר חי גלובלי: {{status}}",
+      "modeValues": {
+        "halted": "מושהה",
+        "reduce_only": "צמצום בלבד",
+        "enabled": "מופעל",
+        "unknown": "לא ידוע"
+      },
+      "latchLabel": "נצרת עצירה:",
+      "latchAriaLabel": "נצרת עצירה מתמשכת למסחר חי: {{status}}",
+      "latchValues": {
+        "latched": "נעולה",
+        "released": "משוחררת",
+        "unknown": "לא ידוע"
+      },
+      "freshness": {
+        "checkedAt": "נבדק {{time}}",
+        "staleAt": "מיושן (בדיקה אחרונה {{time}})",
+        "stale": "מיושן",
+        "restricted": "מוגבל",
+        "failed": "הקריאה נכשלה",
+        "missing": "לא מוגדר",
+        "loading": "בודק..."
+      },
+      "detailsToggle": "פרטים",
+      "detailsHide": "הסתר פרטים",
+      "detailsRegionAriaLabel": "פרטי בטיחות גלובלית למסחר חי",
+      "modeDetailHeading": "מצב מסחר חי גלובלי",
+      "latchDetailHeading": "נצרת עצירה מתמשכת",
+      "latchedAt": "ננעל בשעה {{time}}",
+      "cancelsSummary": "פקודות חיות פעילות: {{pending}} בהמתנה · {{failed}} נכשלו",
+      "cancelsNone": "לא דווחו פקודות חיות פעילות בסריקה זו.",
+      "sweepError": "סריקת הביטולים האחרונה דיווחה על שגיאה; ייתכן שהביטול בזירה אינו מלא.",
+      "protectionUnconfirmed": "מצב ביטול פקודות ההגנה טרם אושר.",
+      "protectionCancelledWithOpenPositions": "פקודות הגנה בוטלו בזמן שפוזיציות נותרו פתוחות. בדוק מיד את הפוזיציות הפתוחות."
     }
   },
   "errorBoundary": {

@@ -45,6 +45,7 @@ import {
   signalDataFromEnvelope,
 } from '../lib/transforms'
 import { queryKeys } from '../hooks/queries/keys'
+import { fenceLiveHaltReads, syncLiveHaltQueryEpoch } from '../lib/liveSafetyFence'
 
 export type AiReviewActivityFrame =
   AiReviewRequestFrameData | AiReviewDecisionAckFrameData | AiReviewCapsViolationFrameData
@@ -600,6 +601,19 @@ export class WSDispatcher {
     if (!isAlertEvent(message)) return
 
     this.invalidateActive([...ALERT_HISTORY_QUERY_KEY_PREFIX])
+
+    if (message.alert_type === 'live_halt_latched') {
+      if (document.hidden) {
+        fenceLiveHaltReads(this.queryClient, { refetch: false })
+        this.pendingHiddenInvalidations.set(
+          JSON.stringify(queryKeys.liveHaltStatus),
+          queryKeys.liveHaltStatus
+        )
+      } else {
+        fenceLiveHaltReads(this.queryClient, { refetch: true })
+      }
+    }
+
     this.scheduleAlertToast(message)
   }
   /**
@@ -753,7 +767,15 @@ export class WSDispatcher {
     const pending = [...this.pendingHiddenInvalidations.values()]
 
     this.pendingHiddenInvalidations.clear()
-    pending.forEach(queryKey => this.invalidateActive(queryKey))
+    pending.forEach(queryKey => {
+      if (queryKey === queryKeys.liveHaltStatus) {
+        syncLiveHaltQueryEpoch()
+
+        return
+      }
+
+      this.invalidateActive(queryKey)
+    })
   }
   private mergeAiReviewActivity(frame: AiReviewActivityFrame): void {
     const userPublicId = useAuthStore.getState().user?.public_id ?? null

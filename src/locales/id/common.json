@@ -57,6 +57,47 @@
     },
     "liveOnly": {
       "notice": "Tab ini menampilkan status saat ini — tampilan historis tidak tersedia."
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "Status keamanan perdagangan live global",
+      "scopeLabel": "Live global:",
+      "scopeNote": "Kontrol live di seluruh akun. Terpisah dari model eksekusi strategi dan filter dompet.",
+      "independenceNote": "Kait henti yang dilepas saja tidak mengaktifkan perdagangan live.",
+      "modeLabel": "Mode:",
+      "modeAriaLabel": "Mode perdagangan live global: {{status}}",
+      "modeValues": {
+        "halted": "Dihentikan",
+        "reduce_only": "Hanya kurangi",
+        "enabled": "Aktif",
+        "unknown": "Tidak diketahui"
+      },
+      "latchLabel": "Kait henti:",
+      "latchAriaLabel": "Kait henti live permanen: {{status}}",
+      "latchValues": {
+        "latched": "Terkunci",
+        "released": "Dilepas",
+        "unknown": "Tidak diketahui"
+      },
+      "freshness": {
+        "checkedAt": "Diperiksa {{time}}",
+        "staleAt": "Kedaluwarsa (terakhir diperiksa {{time}})",
+        "stale": "Kedaluwarsa",
+        "restricted": "Terbatas",
+        "failed": "Gagal membaca",
+        "missing": "Belum dikonfigurasi",
+        "loading": "Memeriksa..."
+      },
+      "detailsToggle": "Detail",
+      "detailsHide": "Sembunyikan detail",
+      "detailsRegionAriaLabel": "Detail keamanan perdagangan live global",
+      "modeDetailHeading": "Mode perdagangan live global",
+      "latchDetailHeading": "Kait henti permanen",
+      "latchedAt": "Terkunci pada {{time}}",
+      "cancelsSummary": "Order live aktif: {{pending}} tertunda · {{failed}} gagal",
+      "cancelsNone": "Tidak ada order live aktif yang dilaporkan pada pemindaian ini.",
+      "sweepError": "Pemindaian pembatalan terakhir melaporkan galat; pembatalan di bursa mungkin belum lengkap.",
+      "protectionUnconfirmed": "Status pembatalan order protektif belum dikonfirmasi.",
+      "protectionCancelledWithOpenPositions": "Order protektif dibatalkan sementara posisi masih terbuka. Segera tinjau posisi terbuka."
     }
   },
   "errorBoundary": {

@@ -11,6 +11,7 @@ import UserProfile from './components/auth/UserProfile'
 import { TimeTravelPicker } from './components/TimeTravelPicker'
 import { OperatorPicker } from './components/OperatorPicker'
 import { WalletPicker } from './components/WalletPicker'
+import { TradingSafetyBar } from './components/TradingSafetyBar'
 import { LoadingSpinner } from './components/ui'
 import LocaleSwitcher from './components/LocaleSwitcher'
 import { Menu, Wifi, WifiOff, X, Sun, Moon, Clock } from 'lucide-react'
@@ -158,6 +159,7 @@ function App() {
               <UserProfile />
             </div>
           </div>
+          <TradingSafetyBar />
         </header>
         {isTimeTraveling &&
           activeTab !== 'processes' &&

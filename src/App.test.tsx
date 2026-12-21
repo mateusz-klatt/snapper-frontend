@@ -54,6 +54,9 @@ vi.mock('./components/OperatorPicker', () => ({
 vi.mock('./components/WalletPicker', () => ({
   WalletPicker: () => <div data-testid='wallet-picker'>WalletPicker</div>,
 }))
+vi.mock('./components/TradingSafetyBar', () => ({
+  TradingSafetyBar: () => <div data-testid='trading-safety-bar'>TradingSafetyBar</div>,
+}))
 const createQueryClient = () =>
   new QueryClient({
     defaultOptions: {
@@ -162,6 +165,7 @@ describe('App', () => {
     renderWithProviders(<App />)
     await waitFor(() => {
       expect(screen.getByText('Trading Console')).toBeInTheDocument()
+      expect(screen.getByTestId('trading-safety-bar')).toBeInTheDocument()
     })
   })
   it('renders navigation tabs', async () => {

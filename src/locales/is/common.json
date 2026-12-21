@@ -57,6 +57,47 @@
     },
     "liveOnly": {
       "notice": "Þessi flipi sýnir núverandi stöðu — söguleg sýn er ekki tiltæk."
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "Heildaröryggisstaða raunviðskipta",
+      "scopeLabel": "Raunviðskipti (heild):",
+      "scopeNote": "Stýringar raunviðskipta fyrir allan reikninginn. Óháð keyrslulíkani stefnu og veskissíu.",
+      "independenceNote": "Losuð stöðvunarlæsing ein og sér virkjar ekki raunviðskipti.",
+      "modeLabel": "Hamur:",
+      "modeAriaLabel": "Heildarhamur raunviðskipta: {{status}}",
+      "modeValues": {
+        "halted": "Stöðvað",
+        "reduce_only": "Aðeins minnkun",
+        "enabled": "Virkt",
+        "unknown": "Óþekkt"
+      },
+      "latchLabel": "Stöðvunarlæsing:",
+      "latchAriaLabel": "Varanleg stöðvunarlæsing raunviðskipta: {{status}}",
+      "latchValues": {
+        "latched": "Læst",
+        "released": "Losuð",
+        "unknown": "Óþekkt"
+      },
+      "freshness": {
+        "checkedAt": "Athugað {{time}}",
+        "staleAt": "Úrelt (síðast athugað {{time}})",
+        "stale": "Úrelt",
+        "restricted": "Takmarkað",
+        "failed": "Lestur mistókst",
+        "missing": "Ekki stillt",
+        "loading": "Athuga..."
+      },
+      "detailsToggle": "Nánar",
+      "detailsHide": "Fela nánar",
+      "detailsRegionAriaLabel": "Nánari upplýsingar um öryggi raunviðskipta",
+      "modeDetailHeading": "Heildarhamur raunviðskipta",
+      "latchDetailHeading": "Varanleg stöðvunarlæsing",
+      "latchedAt": "Læst {{time}}",
+      "cancelsSummary": "Virkar raunpantanir: {{pending}} í bið · {{failed}} mistókust",
+      "cancelsNone": "Engar virkar raunpantanir fundust í þessari yfirferð.",
+      "sweepError": "Síðasta afpöntunaryfirferð skilaði villu; afpöntun á markaði gæti verið ófullkomin.",
+      "protectionUnconfirmed": "Staða afpöntunar verndarpantana hefur ekki enn verið staðfest.",
+      "protectionCancelledWithOpenPositions": "Verndarpantanir voru afpantaðar á meðan stöður eru enn opnar. Farðu strax yfir opnar stöður."
     }
   },
   "errorBoundary": {

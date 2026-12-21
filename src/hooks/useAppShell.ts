@@ -1,5 +1,6 @@
 import { useAppStore } from '../stores/app'
 import { useWebSocketConnection } from '../stores/websocket'
+import { useLiveSafetyAlerts } from './useLiveSafetyAlerts'
 import { useWSDispatcher } from './useWSDispatcher'
 
 interface AppShellState {
@@ -22,6 +23,7 @@ export function useAppShell(): AppShellState {
 
   useWSDispatcher({ enabled: !isTimeTraveling, topics: APP_SHELL_TOPICS as string[] })
   useWebSocketConnection(undefined, { autoDisconnect: true })
+  useLiveSafetyAlerts()
   const { isConnected, connectionLag, subscribedTopics } = useAppStore()
 
   return {

@@ -1,26 +1,13 @@
 import { useEffect } from 'react'
+import { retainAlertsSubscription } from '../../../lib/websocket/alertsSubscription'
 import { useWebSocketStore } from '../../../stores/websocket'
 
 /**
- * Live subscription to the ``alerts.*`` ZMQ topic family.
+ * Live subscription to the ``alerts.*`` ZMQ topic family for the Alerts tab.
  *
- * Owns the WS subscription lifecycle scoped to the Alerts tab. The
- * Phase E sidecar fanout publishes one ``AlertEventData`` frame per
- * persisted alert; the bridge forwards frames whose
- * ``user_public_id`` matches the authenticated principal. The
- * dispatcher (see ``stores/wsDispatcher.ts``) invalidates the
- * ``['alerts', 'history']`` query family on each received frame and
- * spawns a priority-tinted toast.
- *
- * Subscribe-on-mount mirrors the
- * ``useBacktestProgressSubscription`` precedent: users who never
- * open the Alerts tab don't need the ZMQ stream open. On
- * reconnect (``onConnection(true)``) we re-issue the subscribe so
- * the bridge re-creates its per-prefix SUB socket.
- *
- * Calling code: invoke once at the top of `Notifications.tsx` body —
- * the cleanup returned by `useEffect` handles unsubscribe on
- * unmount.
+ * Acquires a shared ref-counted lease via ``retainAlertsSubscription`` so
+ * mounting or unmounting the Alerts page never clobbers a persistent
+ * app-shell live-safety ``alerts.`` lease held by authorized operators.
  */
 export function useAlertsLiveSubscription(): void {
   const { wsClient } = useWebSocketStore()
@@ -30,16 +17,6 @@ export function useAlertsLiveSubscription(): void {
       return
     }
 
-    wsClient.subscribeToAlerts()
-    const unsubscribeConnection = wsClient.onConnection((connected: boolean) => {
-      if (connected) {
-        wsClient.subscribeToAlerts()
-      }
-    })
-
-    return () => {
-      unsubscribeConnection()
-      wsClient.unsubscribeFromAlerts()
-    }
+    return retainAlertsSubscription(wsClient)
   }, [wsClient])
 }

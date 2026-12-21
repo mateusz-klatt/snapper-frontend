@@ -57,6 +57,47 @@
     },
     "liveOnly": {
       "notice": "Taispeánann an cluaisín seo an staid reatha — níl amharc stairiúil ar fáil."
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "Stádas sábháilteachta domhanda trádála beo",
+      "scopeLabel": "Beo domhanda:",
+      "scopeNote": "Rialuithe beo ar fud an chuntais. Neamhspleách ar mhúnla forghníomhaithe straitéise agus scagaire sparán.",
+      "independenceNote": "Ní chumasaíonn laiste stad scaoilte leis féin trádáil bheo.",
+      "modeLabel": "Mód:",
+      "modeAriaLabel": "Mód trádála beo domhanda: {{status}}",
+      "modeValues": {
+        "halted": "Stoptha",
+        "reduce_only": "Laghdú amháin",
+        "enabled": "Cumasaithe",
+        "unknown": "Anaithnid"
+      },
+      "latchLabel": "Laiste stad:",
+      "latchAriaLabel": "Laiste stad beo buan: {{status}}",
+      "latchValues": {
+        "latched": "Glasáilte",
+        "released": "Scaoilte",
+        "unknown": "Anaithnid"
+      },
+      "freshness": {
+        "checkedAt": "Seiceáilte {{time}}",
+        "staleAt": "As dáta (seiceáilte {{time}})",
+        "stale": "As dáta",
+        "restricted": "Srianta",
+        "failed": "Theip ar léamh",
+        "missing": "Gan chumrú",
+        "loading": "Ag seiceáil..."
+      },
+      "detailsToggle": "Sonraí",
+      "detailsHide": "Folaigh sonraí",
+      "detailsRegionAriaLabel": "Sonraí sábháilteachta domhanda trádála beo",
+      "modeDetailHeading": "Mód trádála beo domhanda",
+      "latchDetailHeading": "Laiste stad buan",
+      "latchedAt": "Glasáilte ag {{time}}",
+      "cancelsSummary": "Orduithe beo gníomhacha: {{pending}} ar feitheamh · {{failed}} teipthe",
+      "cancelsNone": "Níor tuairiscíodh aon orduithe beo gníomhacha sa scuabadh seo.",
+      "sweepError": "Thuairiscigh an scuabadh cealaithe is déanaí earráid; d’fhéadfadh cealú ar an margadh bheith neamhiomlán.",
+      "protectionUnconfirmed": "Níl stádas cealaithe orduithe cosanta deimhnithe fós.",
+      "protectionCancelledWithOpenPositions": "Cealaíodh orduithe cosanta fad a bhí suímh fós oscailte. Athbhreithnigh suímh oscailte láithreach."
     }
   },
   "errorBoundary": {

@@ -57,6 +57,47 @@
     },
     "liveOnly": {
       "notice": "تعرض هذه علامة التبويب الحالة الحالية — العرض التاريخي غير متاح."
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "حالة أمان التداول المباشر العامة",
+      "scopeLabel": "المباشر العام:",
+      "scopeNote": "ضوابط مباشرة على مستوى الحساب بالكامل. مستقلة عن نموذج تنفيذ الاستراتيجية ومرشح المحفظة.",
+      "independenceNote": "تحرير قفل الإيقاف وحده لا يُفعّل التداول المباشر.",
+      "modeLabel": "الوضع:",
+      "modeAriaLabel": "وضع التداول المباشر العام: {{status}}",
+      "modeValues": {
+        "halted": "متوقف",
+        "reduce_only": "تقليص فقط",
+        "enabled": "مُفعّل",
+        "unknown": "غير معروف"
+      },
+      "latchLabel": "قفل الإيقاف:",
+      "latchAriaLabel": "قفل الإيقاف المباشر الدائم: {{status}}",
+      "latchValues": {
+        "latched": "مُقفل",
+        "released": "محرر",
+        "unknown": "غير معروف"
+      },
+      "freshness": {
+        "checkedAt": "تم التحقق {{time}}",
+        "staleAt": "قديم (آخر تحقق {{time}})",
+        "stale": "قديم",
+        "restricted": "مقيد",
+        "failed": "فشلت القراءة",
+        "missing": "غير مهيأ",
+        "loading": "جارٍ التحقق..."
+      },
+      "detailsToggle": "التفاصيل",
+      "detailsHide": "إخفاء التفاصيل",
+      "detailsRegionAriaLabel": "تفاصيل أمان التداول المباشر العامة",
+      "modeDetailHeading": "وضع التداول المباشر العام",
+      "latchDetailHeading": "قفل الإيقاف الدائم",
+      "latchedAt": "تم القفل في {{time}}",
+      "cancelsSummary": "أوامر مباشرة نشطة: {{pending}} قيد الانتظار · {{failed}} فاشلة",
+      "cancelsNone": "لم يتم الإبلاغ عن أوامر مباشرة نشطة في هذا الفحص.",
+      "sweepError": "أبلغ آخر فحص إلغاء عن خطأ؛ قد يكون الإلغاء في السوق غير مكتمل.",
+      "protectionUnconfirmed": "حالة إلغاء أوامر الحماية غير مؤكدة بعد.",
+      "protectionCancelledWithOpenPositions": "تم إلغاء أوامر الحماية بينما لا تزال هناك مراكز مفتوحة. راجع المراكز المفتوحة فوراً."
     }
   },
   "errorBoundary": {

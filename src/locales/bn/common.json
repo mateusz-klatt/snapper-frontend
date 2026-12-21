@@ -57,6 +57,47 @@
     },
     "liveOnly": {
       "notice": "এই ট্যাব বর্তমান অবস্থা দেখায় — ঐতিহাসিক ভিউ উপলভ্য নয়।"
+    },
+    "tradingSafety": {
+      "regionAriaLabel": "বৈশ্বিক লাইভ ট্রেডিং নিরাপত্তা অবস্থা",
+      "scopeLabel": "গ্লোবাল লাইভ:",
+      "scopeNote": "সম্পূর্ণ অ্যাকাউন্টব্যাপী লাইভ নিয়ন্ত্রণ। কৌশল নির্বাহ মডেল ও ওয়ালেট ফিল্টার থেকে স্বাধীন।",
+      "independenceNote": "হল্ট ল্যাচ মুক্ত থাকলেই লাইভ ট্রেডিং চালু হয় না।",
+      "modeLabel": "মোড:",
+      "modeAriaLabel": "গ্লোবাল লাইভ ট্রেডিং মোড: {{status}}",
+      "modeValues": {
+        "halted": "স্থগিত",
+        "reduce_only": "শুধু কমানো",
+        "enabled": "সক্রিয়",
+        "unknown": "অজানা"
+      },
+      "latchLabel": "হল্ট ল্যাচ:",
+      "latchAriaLabel": "স্থায়ী লাইভ হল্ট ল্যাচ: {{status}}",
+      "latchValues": {
+        "latched": "আটকানো",
+        "released": "মুক্ত",
+        "unknown": "অজানা"
+      },
+      "freshness": {
+        "checkedAt": "যাচাই {{time}}",
+        "staleAt": "পুরনো (শেষ যাচাই {{time}})",
+        "stale": "পুরনো",
+        "restricted": "সীমাবদ্ধ",
+        "failed": "পড়া ব্যর্থ",
+        "missing": "কনফিগার করা হয়নি",
+        "loading": "যাচাই হচ্ছে..."
+      },
+      "detailsToggle": "বিবরণ",
+      "detailsHide": "বিবরণ লুকান",
+      "detailsRegionAriaLabel": "গ্লোবাল লাইভ ট্রেডিং নিরাপত্তার বিবরণ",
+      "modeDetailHeading": "গ্লোবাল লাইভ ট্রেডিং মোড",
+      "latchDetailHeading": "স্থায়ী হল্ট ল্যাচ",
+      "latchedAt": "আটকানোর সময় {{time}}",
+      "cancelsSummary": "সক্রিয় লাইভ অর্ডার: {{pending}} মুলতুবি · {{failed}} ব্যর্থ",
+      "cancelsNone": "এই সুইপে কোনো সক্রিয় লাইভ অর্ডার পাওয়া যায়নি।",
+      "sweepError": "সর্বশেষ বাতিল সুইপে ত্রুটি হয়েছে; ভেন্যুতে বাতিলকরণ অসম্পূর্ণ থাকতে পারে।",
+      "protectionUnconfirmed": "সুরক্ষামূলক অর্ডার বাতিলের অবস্থা এখনো নিশ্চিত নয়।",
+      "protectionCancelledWithOpenPositions": "পজিশন খোলা থাকা অবস্থায় সুরক্ষামূলক অর্ডার বাতিল হয়েছে। অবিলম্বে খোলা পজিশন পর্যালোচনা করুন।"
     }
   },
   "errorBoundary": {
