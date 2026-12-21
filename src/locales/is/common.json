@@ -98,6 +98,47 @@
       "sweepError": "Síðasta afpöntunaryfirferð skilaði villu; afpöntun á markaði gæti verið ófullkomin.",
       "protectionUnconfirmed": "Staða afpöntunar verndarpantana hefur ekki enn verið staðfest.",
       "protectionCancelledWithOpenPositions": "Verndarpantanir voru afpantaðar á meðan stöður eru enn opnar. Farðu strax yfir opnar stöður."
+    },
+    "liveHaltStop": {
+      "trigger": "Stöðva raunviðskipti",
+      "modalTitle": "Stöðva raunviðskipti",
+      "impactHeading": "Neyðarstöðvun fyrir allan reikninginn",
+      "impactBody": "Virkjar varanlega stöðvunarlæsingu fyrir allan reikninginn, ekki aðeins valið veski eða stefnu.",
+      "reconcileNote": "Nýjar raunpantanir eru stöðvaðar strax en virkar markaðspantanir eru sendar í afpöntun. Opnum stöðum er ekki lokað og heildarhamur breytist ekki.",
+      "reasonLabel": "Ástæða stöðvunar",
+      "reasonPlaceholder": "Lýstu hvers vegna raunviðskipti eru stöðvuð",
+      "reasonCount": "{{count}} / {{max}}",
+      "reasonRequired": "Sláðu inn ótóma ástæðu stöðvunar.",
+      "reasonTooLong": "Ástæðan má vera mest {{max}} stafir.",
+      "defaultReason": "Handvirk stöðvun stjórnanda",
+      "confirm": "Staðfesta stöðvun raunviðskipta",
+      "submitting": "Stöðva raunviðskipti...",
+      "refreshStatus": "Endurhlaða stöðu læsingar",
+      "currentLatchLine": "Núverandi stöðvunarlæsing: {{status}}",
+      "attemptLabel": "tilraun {{attempt}}",
+      "outcomes": {
+        "requested": "Afpöntun beðin",
+        "pending": "Afpöntun í bið",
+        "failed": "Afpöntun mistókst",
+        "unrequested": "Afpöntun ekki beðin"
+      },
+      "result": {
+        "latchedHeading": "Varanleg stöðvunarlæsing er virk",
+        "notLatchedHeading": "Varanleg stöðvunarlæsing er ekki virk",
+        "alreadyLatchedNote": "Raunviðskipti voru þegar læst; afpöntunaryfirferð var keyrð aftur fyrir eftirstandandi pantanir.",
+        "notProofNote": "Læst staða hindrar nýjar rauninngöngur en sannar ekki ein og sér að allar opnar markaðspantanir hafi verið afpantaðar.",
+        "liveStatusHeading": "Núverandi staða varanlegrar stöðvunarlæsingar",
+        "receiptHeading": "Kvittun stöðvunarbeiðni",
+        "liveReleasedHeading": "Varanleg stöðvunarlæsing er laus",
+        "liveReleasedNote": "Nýjasta stöðulestur sýnir að læsingin er laus. Gerðu ekki ráð fyrir að lifandi viðskipti séu stöðvuð.",
+        "liveUnknownHeading": "Staða varanlegrar stöðvunarlæsingar er óþekkt"
+      },
+      "errors": {
+        "denied": "Aðgangi hafnað. Aðeins heimilaður virkur mannlegur stjórnandi getur stöðvað raunviðskipti.",
+        "invalid_reason": "Ástæðu stöðvunar var hafnað. Sláðu inn ótóma ástæðu að hámarki 256 stafi.",
+        "unknown_outcome": "Niðurstaða er óþekkt þar sem engin staðfesting barst. Endurhladdu stöðu læsingar áður en þú gerir ráð fyrir að viðskipti séu stöðvuð.",
+        "offline": "Þú virðist vera án nettengingar — engin stöðvunarbeiðni var send. Tengstu aftur og staðfestu á ný til að stöðva lifandi viðskipti."
+      }
     }
   },
   "errorBoundary": {

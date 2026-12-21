@@ -98,6 +98,47 @@
       "sweepError": "上次撤單掃描回報錯誤；交易所撤單可能尚未完成。",
       "protectionUnconfirmed": "保護性委託的撤單狀態尚未確認。",
       "protectionCancelledWithOpenPositions": "在仍有未平倉部位的情況下保護性委託已被撤銷。請立即檢查未平倉部位。"
+    },
+    "liveHaltStop": {
+      "trigger": "停止實盤交易",
+      "modalTitle": "停止實盤交易",
+      "impactHeading": "全帳戶緊急停止",
+      "impactBody": "此操作將為整個帳戶啟用持久化停止鎖存，而不僅限於目前選定的錢包或策略。",
+      "reconcileNote": "新的實盤進場將立即遭到阻擋，現有活躍交易所委託將進入撤單佇列。未平倉部位不會被平倉，全域實盤模式也不會被變更。",
+      "reasonLabel": "停止原因",
+      "reasonPlaceholder": "說明停止實盤交易的原因",
+      "reasonCount": "{{count}} / {{max}}",
+      "reasonRequired": "請輸入非空的停止原因。",
+      "reasonTooLong": "原因長度不可超過 {{max}} 個字元。",
+      "defaultReason": "操作員手動停止",
+      "confirm": "確認停止實盤交易",
+      "submitting": "正在停止實盤交易...",
+      "refreshStatus": "重新整理鎖存狀態",
+      "currentLatchLine": "目前停止鎖存：{{status}}",
+      "attemptLabel": "第 {{attempt}} 次嘗試",
+      "outcomes": {
+        "requested": "已請求撤單",
+        "pending": "撤單處理中",
+        "failed": "撤單失敗",
+        "unrequested": "尚未請求撤單"
+      },
+      "result": {
+        "latchedHeading": "持久化停止鎖存已生效",
+        "notLatchedHeading": "持久化停止鎖存未生效",
+        "alreadyLatchedNote": "實盤交易先前已處於鎖存狀態；已對剩餘活躍委託重新執行撤單掃描。",
+        "notProofNote": "已鎖存狀態可阻擋新的實盤進場，但本身不能證明交易所上的每一筆掛單皆已撤銷。",
+        "liveStatusHeading": "目前持久化停止鎖存狀態",
+        "receiptHeading": "停止請求回執",
+        "liveReleasedHeading": "持久化停止鎖存已釋放",
+        "liveReleasedNote": "最新狀態讀取顯示停止鎖存已釋放。請勿假設實盤交易已停止。",
+        "liveUnknownHeading": "持久化停止鎖存狀態未知"
+      },
+      "errors": {
+        "denied": "權限遭拒。僅經授權且處於啟用狀態的人類操作員可停止實盤交易。",
+        "invalid_reason": "停止原因遭拒。請輸入不超過 256 個字元的非空原因。",
+        "unknown_outcome": "未收到確認回應，停止結果未知。在確認實盤交易已停止前，請先重新整理停止鎖存狀態。",
+        "offline": "您似乎處於離線狀態 — 未發送停止請求。請重新連線後再次確認以停止實盤交易。"
+      }
     }
   },
   "errorBoundary": {

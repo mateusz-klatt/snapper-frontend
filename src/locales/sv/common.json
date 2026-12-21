@@ -98,6 +98,47 @@
       "sweepError": "Senaste annulleringsomgången rapporterade ett fel; annullering på börsen kan vara ofullständig.",
       "protectionUnconfirmed": "Status för annullering av skyddsordrar är ännu inte bekräftad.",
       "protectionCancelledWithOpenPositions": "Skyddsordrar annullerades medan positioner fortfarande är öppna. Granska öppna positioner omedelbart."
+    },
+    "liveHaltStop": {
+      "trigger": "Stoppa livehandel",
+      "modalTitle": "Stoppa livehandel",
+      "impactHeading": "Kontoövergripande nödstopp",
+      "impactBody": "Aktiverar det beständiga stopplåset för hela kontot, inte bara vald plånbok eller strategi.",
+      "reconcileNote": "Nya liveingångar blockeras omedelbart medan befintliga aktiva börsordrar skickas för annullering. Öppna positioner stängs inte och det globala läget ändras inte.",
+      "reasonLabel": "Orsak till stopp",
+      "reasonPlaceholder": "Beskriv varför livehandeln stoppas",
+      "reasonCount": "{{count}} / {{max}}",
+      "reasonRequired": "Ange en icke-tom orsak till stopp.",
+      "reasonTooLong": "Orsaken får vara högst {{max}} tecken.",
+      "defaultReason": "Manuellt operatörsstopp",
+      "confirm": "Bekräfta stopp av livehandel",
+      "submitting": "Stoppar livehandel...",
+      "refreshStatus": "Uppdatera låsstatus",
+      "currentLatchLine": "Aktuellt stopplås: {{status}}",
+      "attemptLabel": "försök {{attempt}}",
+      "outcomes": {
+        "requested": "Annullering begärd",
+        "pending": "Annullering väntar",
+        "failed": "Annullering misslyckades",
+        "unrequested": "Annullering ej begärd"
+      },
+      "result": {
+        "latchedHeading": "Beständigt stopplås är aktivt",
+        "notLatchedHeading": "Beständigt stopplås är inte aktivt",
+        "alreadyLatchedNote": "Livehandeln var redan låst; annulleringsomgången kördes igen för kvarvarande ordrar.",
+        "notProofNote": "Ett låst tillstånd blockerar nya liveingångar men bevisar inte i sig att varje öppen börsorder har annullerats.",
+        "liveStatusHeading": "Aktuell status för varaktig stopplåsning",
+        "receiptHeading": "Kvittens på stoppbegäran",
+        "liveReleasedHeading": "Varaktig stopplåsning är släppt",
+        "liveReleasedNote": "Senaste statusläsningen visar att stopplåsningen är släppt. Anta inte att livehandel är stoppad.",
+        "liveUnknownHeading": "Status för varaktig stopplåsning är okänd"
+      },
+      "errors": {
+        "denied": "Åtkomst nekad. Endast en behörig aktiv mänsklig operatör kan stoppa livehandel.",
+        "invalid_reason": "Stopporsaken avvisades. Ange en icke-tom orsak på högst 256 tecken.",
+        "unknown_outcome": "Resultatet är okänt eftersom ingen bekräftelse mottogs. Uppdatera låsstatus innan du antar att handeln har stoppats.",
+        "offline": "Du verkar vara offline — ingen stoppbegäran skickades. Återanslut och bekräfta igen för att stoppa livehandel."
+      }
     }
   },
   "errorBoundary": {

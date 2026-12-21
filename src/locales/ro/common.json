@@ -98,6 +98,47 @@
       "sweepError": "Ultima rundă de anulare a raportat o eroare; anularea pe piață poate fi incompletă.",
       "protectionUnconfirmed": "Starea anulării ordinelor de protecție nu este încă confirmată.",
       "protectionCancelledWithOpenPositions": "Ordine de protecție au fost anulate în timp ce rămân poziții deschise. Verificați imediat pozițiile deschise."
+    },
+    "liveHaltStop": {
+      "trigger": "Oprește tranzacționarea live",
+      "modalTitle": "Oprește tranzacționarea live",
+      "impactHeading": "Oprire de urgență pe întregul cont",
+      "impactBody": "Activează blocajul persistent de oprire pentru întregul cont, nu doar pentru portofelul sau strategia selectată.",
+      "reconcileNote": "Noile intrări live sunt blocate imediat, iar ordinele active din piață sunt trimise spre anulare. Pozițiile deschise nu sunt închise, iar modul global nu este modificat.",
+      "reasonLabel": "Motivul opririi",
+      "reasonPlaceholder": "Descrieți motivul opririi tranzacționării live",
+      "reasonCount": "{{count}} / {{max}}",
+      "reasonRequired": "Introduceți un motiv nevid pentru oprire.",
+      "reasonTooLong": "Motivul poate avea cel mult {{max}} caractere.",
+      "defaultReason": "Oprire manuală de către operator",
+      "confirm": "Confirmă oprirea tranzacționării live",
+      "submitting": "Se oprește tranzacționarea live...",
+      "refreshStatus": "Actualizează starea blocajului",
+      "currentLatchLine": "Blocaj de oprire curent: {{status}}",
+      "attemptLabel": "încercarea {{attempt}}",
+      "outcomes": {
+        "requested": "Anulare solicitată",
+        "pending": "Anulare în așteptare",
+        "failed": "Anulare eșuată",
+        "unrequested": "Anulare nesolicitată"
+      },
+      "result": {
+        "latchedHeading": "Blocajul persistent de oprire este activ",
+        "notLatchedHeading": "Blocajul persistent de oprire nu este activ",
+        "alreadyLatchedNote": "Tranzacționarea live era deja blocată; runda de anulare a fost reluată pentru ordinele rămase.",
+        "notProofNote": "Starea blocată oprește intrările noi, dar nu dovedește singură că fiecare ordin deschis din piață a fost anulat.",
+        "liveStatusHeading": "Starea curentă a blocajului persistent",
+        "receiptHeading": "Confirmarea cererii de oprire",
+        "liveReleasedHeading": "Blocajul persistent de oprire este eliberat",
+        "liveReleasedNote": "Ultima citire indică faptul că blocajul de oprire este eliberat. Nu presupune că tranzacționarea live este oprită.",
+        "liveUnknownHeading": "Starea blocajului persistent este necunoscută"
+      },
+      "errors": {
+        "denied": "Permisiune refuzată. Doar un operator uman activ și autorizat poate opri tranzacționarea live.",
+        "invalid_reason": "Motivul opririi a fost respins. Introduceți un motiv nevid de cel mult 256 de caractere.",
+        "unknown_outcome": "Rezultatul opririi este necunoscut deoarece nu s-a primit confirmare. Actualizați starea blocajului înainte de a presupune că tranzacționarea s-a oprit.",
+        "offline": "Se pare că ești offline — nu a fost trimisă nicio cerere de oprire. Reconectează-te și confirmă din nou pentru a opri tranzacționarea live."
+      }
     }
   },
   "errorBoundary": {

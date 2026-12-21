@@ -1,10 +1,12 @@
 import { APIError } from './api/error'
-import type {
-  LiveHaltStatusReadResult,
-  LiveTradingModeReadResult,
-  LiveTradingModeValue,
+import {
+  OfflineLiveStopError,
+  type LiveHaltStatusReadResult,
+  type LiveTradingModeReadResult,
+  type LiveTradingModeValue,
 } from './api/live-safety'
-import type { LiveHaltSweepReport } from '../types/api'
+import type { LiveHaltSweepReport, UserProfile } from '../types/api'
+import { Permission } from '../types/permissions.generated'
 
 /**
  * Safety-net polling cadence for account-wide trading mode and halt latch reads.
@@ -257,4 +259,53 @@ export const deriveHaltProtectionWarning = (
   }
 
   return null
+}
+
+const AI_PRINCIPAL_ROLES: ReadonlySet<UserProfile['role']> = new Set([
+  'ai_researcher',
+  'ai_reviewer',
+  'ai_delegate',
+])
+
+/**
+ * Determine whether the active authenticated principal is an active human
+ * holding the backend ``stop:live_trading`` permission.
+ */
+export const canStopLiveTrading = (
+  isAuthenticated: boolean,
+  user: Readonly<UserProfile> | null
+): boolean =>
+  isAuthenticated &&
+  user !== null &&
+  user.is_active &&
+  (user.delegate_public_id === undefined || user.delegate_public_id === null) &&
+  !AI_PRINCIPAL_ROLES.has(user.role) &&
+  user.effective_permissions.includes(Permission.STOP_LIVE_TRADING)
+
+export type StopLiveTradingErrorKind = 'offline' | 'denied' | 'invalid_reason' | 'unknown_outcome'
+
+/**
+ * Classify a failed ``POST /api/live-halt/stop`` attempt fail-closed.
+ *
+ * Explicit offline refusal, 401/403, and 422 responses confirm no commit
+ * occurred; every other error (503, 5xx, timeout, network drop, malformed body)
+ * is treated as an unknown outcome until ``GET /api/live-halt/status`` confirms
+ * the latch.
+ */
+export const classifyStopLiveTradingError = (error: unknown): StopLiveTradingErrorKind => {
+  if (error instanceof OfflineLiveStopError) {
+    return 'offline'
+  }
+
+  if (error instanceof APIError) {
+    if (error.status === 401 || error.status === 403) {
+      return 'denied'
+    }
+
+    if (error.status === 422) {
+      return 'invalid_reason'
+    }
+  }
+
+  return 'unknown_outcome'
 }

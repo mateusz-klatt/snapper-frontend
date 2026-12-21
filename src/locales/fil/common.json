@@ -98,6 +98,47 @@
       "sweepError": "Nag-ulat ng error ang huling cancel sweep; maaaring hindi kumpleto ang pagkansela sa palitan.",
       "protectionUnconfirmed": "Hindi pa kumpirmado ang katayuan ng pagkansela ng mga protective order.",
       "protectionCancelledWithOpenPositions": "Nakansela ang mga protective order habang may bukas pang mga posisyon. Suriin agad ang mga bukas na posisyon."
+    },
+    "liveHaltStop": {
+      "trigger": "Ihinto ang live trading",
+      "modalTitle": "Ihinto ang live trading",
+      "impactHeading": "Emergency stop para sa buong account",
+      "impactBody": "Itinatakda nito ang permanenteng halt latch para sa buong account, hindi lang sa napiling wallet o estratehiya.",
+      "reconcileNote": "Agad na bina-block ang mga bagong live entry habang isinusumite sa kanselasyon ang mga aktibong order sa palitan. Hindi isinasara ang bukas na posisyon at hindi binabago ang global mode.",
+      "reasonLabel": "Dahilan ng paghinto",
+      "reasonPlaceholder": "Ilarawan kung bakit ihihinto ang live trading",
+      "reasonCount": "{{count}} / {{max}}",
+      "reasonRequired": "Maglagay ng hindi walang-lamang dahilan ng paghinto.",
+      "reasonTooLong": "Ang dahilan ay hanggang {{max}} character lamang.",
+      "defaultReason": "Manwal na paghinto ng operator",
+      "confirm": "Kumpirmahin ang paghinto ng live trading",
+      "submitting": "Inihihinto ang live trading...",
+      "refreshStatus": "I-refresh ang halt status",
+      "currentLatchLine": "Kasalukuyang halt latch: {{status}}",
+      "attemptLabel": "subok {{attempt}}",
+      "outcomes": {
+        "requested": "Hiniling ang kanselasyon",
+        "pending": "Nakabinbin ang kanselasyon",
+        "failed": "Nabigo ang kanselasyon",
+        "unrequested": "Hindi hiniling ang kanselasyon"
+      },
+      "result": {
+        "latchedHeading": "Aktibo ang permanenteng halt latch",
+        "notLatchedHeading": "Hindi aktibo ang permanenteng halt latch",
+        "alreadyLatchedNote": "Naka-latch na ang live trading; muling pinatakbo ang cancel sweep para sa natitirang mga order.",
+        "notProofNote": "Pinipigilan ng naka-latch na estado ang bagong live entry ngunit hindi ito patunay na nakansela na ang bawat bukas na order sa palitan.",
+        "liveStatusHeading": "Kasalukuyang katayuan ng permanenteng halt latch",
+        "receiptHeading": "Resibo ng kahilingan sa paghinto",
+        "liveReleasedHeading": "Naka-release ang permanenteng halt latch",
+        "liveReleasedNote": "Ipinapakita ng pinakabagong pagbasa na naka-release ang halt latch. Huwag ipalagay na huminto na ang live trading.",
+        "liveUnknownHeading": "Hindi alam ang katayuan ng permanenteng halt latch"
+      },
+      "errors": {
+        "denied": "Tinanggihan ang pahintulot. Awtorisadong aktibong tao na operator lamang ang makapagpapahinto ng live trading.",
+        "invalid_reason": "Tinanggihan ang dahilan. Maglagay ng hindi walang-lamang dahilan na hanggang 256 character.",
+        "unknown_outcome": "Hindi alam ang resulta dahil walang natanggap na kumpirmasyon. I-refresh ang halt status bago ipalagay na huminto na ang trading.",
+        "offline": "Mukhang offline ka — walang ipinadalang kahilingan sa paghinto. Muling kumonekta at kumpirmahin ulit upang ihinto ang live trading."
+      }
     }
   },
   "errorBoundary": {

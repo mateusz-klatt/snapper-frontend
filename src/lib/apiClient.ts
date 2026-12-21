@@ -465,10 +465,13 @@ class APIClient {
     const epoch = this.sessionEpoch
     const method = (options.method ?? 'GET').toUpperCase()
 
+    const requestPath = url.split('?')[0] as string
+
     if (
       this.timeTravelAsOf &&
       MUTATING_METHODS.has(method) &&
-      !APIClient.AUTH_PATHS.has(url.split('?')[0] as string)
+      !APIClient.AUTH_PATHS.has(requestPath) &&
+      !APIClient.EMERGENCY_SAFETY_PATHS.has(requestPath)
     ) {
       throw new Error('Write operations are disabled in time-travel mode')
     }
@@ -549,6 +552,11 @@ class APIClient {
     '/api/auth/refresh',
     '/api/auth/logout',
   ])
+  /**
+   * Emergency account-wide stop paths that must remain reachable even while the
+   * operator is inspecting historical data in time-travel mode.
+   */
+  private static readonly EMERGENCY_SAFETY_PATHS = new Set(['/api/live-halt/stop'])
   public async post(url: string, body?: unknown, options: RequestOptions = {}): Promise<Response> {
     return this.request(url, {
       ...options,

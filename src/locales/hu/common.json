@@ -98,6 +98,47 @@
       "sweepError": "Az utolsó törlési kör hibát jelzett; a tőzsdei törlés hiányos lehet.",
       "protectionUnconfirmed": "A védőmegbízások törlési állapota még nem megerősített.",
       "protectionCancelledWithOpenPositions": "Védőmegbízások törlődtek, miközben nyitott pozíciók maradtak. Azonnal ellenőrizze a nyitott pozíciókat."
+    },
+    "liveHaltStop": {
+      "trigger": "Élő kereskedés leállítása",
+      "modalTitle": "Élő kereskedés leállítása",
+      "impactHeading": "Teljes fiókra kiterjedő vészleállítás",
+      "impactBody": "Aktiválja a tartós megállítási reteszt a teljes fiókra, nem csak a kiválasztott tárcára vagy stratégiára.",
+      "reconcileNote": "Az új élő belépések azonnal blokkolódnak, a meglévő aktív tőzsdei megbízások pedig törlési kérelem alá kerülnek. A nyitott pozíciók nem záródnak le, és a globális mód nem változik.",
+      "reasonLabel": "Leállítás oka",
+      "reasonPlaceholder": "Írja le, miért állítja le az élő kereskedést",
+      "reasonCount": "{{count}} / {{max}}",
+      "reasonRequired": "Adjon meg egy nem üres leállítási okot.",
+      "reasonTooLong": "Az ok legfeljebb {{max}} karakter lehet.",
+      "defaultReason": "Kézi operátori leállítás",
+      "confirm": "Élő kereskedés leállításának megerősítése",
+      "submitting": "Élő kereskedés leállítása...",
+      "refreshStatus": "Retesz állapotának frissítése",
+      "currentLatchLine": "Aktuális megállítási retesz: {{status}}",
+      "attemptLabel": "{{attempt}}. próbálkozás",
+      "outcomes": {
+        "requested": "Törlés kérve",
+        "pending": "Törlés folyamatban",
+        "failed": "Törlés sikertelen",
+        "unrequested": "Törlés nem kérve"
+      },
+      "result": {
+        "latchedHeading": "A tartós megállítási retesz aktív",
+        "notLatchedHeading": "A tartós megállítási retesz nem aktív",
+        "alreadyLatchedNote": "Az élő kereskedés már reteszelve volt; a törlési kör újra lefutott a fennmaradó megbízásokra.",
+        "notProofNote": "A reteszelt állapot blokkolja az új élő belépéseket, de önmagában nem bizonyítja, hogy minden nyitott tőzsdei megbízás törlődött.",
+        "liveStatusHeading": "Tartós leállítási retesz aktuális állapota",
+        "receiptHeading": "Leállítási kérés nyugtája",
+        "liveReleasedHeading": "A tartós leállítási retesz ki van oldva",
+        "liveReleasedNote": "A legutóbbi lekérdezés szerint a retesz ki van oldva. Ne feltételezd, hogy az élő kereskedés leállt.",
+        "liveUnknownHeading": "A tartós leállítási retesz állapota ismeretlen"
+      },
+      "errors": {
+        "denied": "Hozzáférés megtagadva. Csak jogosult, aktív emberi operátor állíthatja le az élő kereskedést.",
+        "invalid_reason": "A leállítás oka elutasítva. Adjon meg legfeljebb 256 karakteres, nem üres okot.",
+        "unknown_outcome": "A leállítás eredménye ismeretlen, mert nem érkezett visszaigazolás. Frissítse a retesz állapotát, mielőtt megállítottnak tekinti a kereskedést.",
+        "offline": "Úgy tűnik, offline vagy — nem került elküldésre leállítási kérés. Csatlakozz újra, majd erősítsd meg ismét az élő kereskedés leállítását."
+      }
     }
   },
   "errorBoundary": {

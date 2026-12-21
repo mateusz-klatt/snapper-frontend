@@ -1,14 +1,19 @@
 import { describe, it, expect } from 'vitest'
 import { APIError } from './api/error'
+import { OfflineLiveStopError } from './api/live-safety'
 import {
   LIVE_SAFETY_CLOCK_SKEW_TOLERANCE_MS,
   LIVE_SAFETY_STALENESS_MS,
+  canStopLiveTrading,
+  classifyStopLiveTradingError,
   deriveHaltLatchDisplay,
   deriveHaltProtectionWarning,
   deriveTradingModeDisplay,
   isLiveSafetyFetchStale,
   summarizeHaltCancels,
 } from './liveSafetyTruth'
+import { makeUserProfile } from '../test/factories'
+import { Permission, ROLE_PERMISSIONS } from '../types/permissions.generated'
 import type { LiveHaltSweepReport } from '../types/api'
 
 const NOW = Date.parse('2026-12-20T14:15:00.000Z')
@@ -589,6 +594,76 @@ describe('liveSafetyTruth', () => {
           })
         )
       ).toBeNull()
+    })
+  })
+
+  describe('canStopLiveTrading', () => {
+    it('permits an active human principal with stop:live_trading', () => {
+      const admin = makeUserProfile({
+        username: 'owner',
+        role: 'admin',
+        is_active: true,
+        delegate_public_id: null,
+        effective_permissions: [...ROLE_PERMISSIONS.admin],
+      })
+
+      expect(canStopLiveTrading(true, admin)).toBe(true)
+      expect(
+        canStopLiveTrading(
+          true,
+          makeUserProfile({
+            username: 'owner2',
+            role: 'admin',
+            is_active: true,
+            effective_permissions: [Permission.STOP_LIVE_TRADING],
+          })
+        )
+      ).toBe(true)
+    })
+
+    it('denies unauthenticated, null, inactive, delegated, AI-role, and unpermitted actors', () => {
+      const admin = makeUserProfile({
+        username: 'owner',
+        role: 'admin',
+        is_active: true,
+        effective_permissions: [...ROLE_PERMISSIONS.admin],
+      })
+
+      expect(canStopLiveTrading(false, admin)).toBe(false)
+      expect(canStopLiveTrading(true, null)).toBe(false)
+      expect(canStopLiveTrading(true, { ...admin, is_active: false })).toBe(false)
+      expect(canStopLiveTrading(true, { ...admin, delegate_public_id: 'del-1' })).toBe(false)
+      expect(canStopLiveTrading(true, { ...admin, role: 'ai_delegate' })).toBe(false)
+      expect(
+        canStopLiveTrading(
+          true,
+          makeUserProfile({
+            username: 'operator',
+            role: 'operator',
+            is_active: true,
+            effective_permissions: [...ROLE_PERMISSIONS.operator],
+          })
+        )
+      ).toBe(false)
+    })
+  })
+
+  describe('classifyStopLiveTradingError', () => {
+    it('classifies offline, 401/403, 422, and ambiguous errors fail-closed', () => {
+      expect(classifyStopLiveTradingError(new OfflineLiveStopError())).toBe('offline')
+      expect(classifyStopLiveTradingError(new APIError('Unauthorized', 401, 'Unauthorized'))).toBe(
+        'denied'
+      )
+      expect(classifyStopLiveTradingError(new APIError('Forbidden', 403, 'Forbidden'))).toBe(
+        'denied'
+      )
+      expect(classifyStopLiveTradingError(new APIError('Invalid', 422, 'Unprocessable'))).toBe(
+        'invalid_reason'
+      )
+      expect(classifyStopLiveTradingError(new APIError('Unavailable', 503, 'Unavailable'))).toBe(
+        'unknown_outcome'
+      )
+      expect(classifyStopLiveTradingError(new TypeError('Failed to fetch'))).toBe('unknown_outcome')
     })
   })
 })

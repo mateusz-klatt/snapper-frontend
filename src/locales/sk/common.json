@@ -98,6 +98,47 @@
       "sweepError": "Posledný prechod rušenia nahlásil chybu; zrušenie na burze nemusí byť úplné.",
       "protectionUnconfirmed": "Stav zrušenia ochranných príkazov ešte nie je potvrdený.",
       "protectionCancelledWithOpenPositions": "Ochranné príkazy boli zrušené, zatiaľ čo pozície zostávajú otvorené. Okamžite skontrolujte otvorené pozície."
+    },
+    "liveHaltStop": {
+      "trigger": "Zastaviť živé obchodovanie",
+      "modalTitle": "Zastaviť živé obchodovanie",
+      "impactHeading": "Núdzové zastavenie celého účtu",
+      "impactBody": "Aktivuje trvalú západku zastavenia pre celý účet, nielen pre vybranú peňaženku alebo stratégiu.",
+      "reconcileNote": "Nové živé vstupy sa okamžite blokujú a existujúce aktívne príkazy na burze sa posielajú na zrušenie. Otvorené pozície sa nezatvárajú a globálny režim sa nemení.",
+      "reasonLabel": "Dôvod zastavenia",
+      "reasonPlaceholder": "Popíšte dôvod zastavenia živého obchodovania",
+      "reasonCount": "{{count}} / {{max}}",
+      "reasonRequired": "Zadajte neprázdny dôvod zastavenia.",
+      "reasonTooLong": "Dôvod môže mať najviac {{max}} znakov.",
+      "defaultReason": "Ručné zastavenie operátorom",
+      "confirm": "Potvrdiť zastavenie živého obchodovania",
+      "submitting": "Zastavuje sa živé obchodovanie...",
+      "refreshStatus": "Obnoviť stav západky",
+      "currentLatchLine": "Aktuálna západka zastavenia: {{status}}",
+      "attemptLabel": "pokus {{attempt}}",
+      "outcomes": {
+        "requested": "Zrušenie vyžiadané",
+        "pending": "Zrušenie prebieha",
+        "failed": "Zrušenie zlyhalo",
+        "unrequested": "Zrušenie nevyžiadané"
+      },
+      "result": {
+        "latchedHeading": "Trvalá západka zastavenia je aktívna",
+        "notLatchedHeading": "Trvalá západka zastavenia nie je aktívna",
+        "alreadyLatchedNote": "Živé obchodovanie už bolo zaistené; prechod rušenia sa znova spustil pre zostávajúce príkazy.",
+        "notProofNote": "Zaistený stav blokuje nové živé vstupy, ale sám o sebe nedokazuje, že každý otvorený príkaz na burze bol zrušený.",
+        "liveStatusHeading": "Aktuálny stav trvalej západky",
+        "receiptHeading": "Potvrdenie požiadavky na zastavenie",
+        "liveReleasedHeading": "Trvalá západka zastavenia je uvoľnená",
+        "liveReleasedNote": "Posledné načítanie stavu hlási, že západka je uvoľnená. Nepredpokladajte, že je živé obchodovanie zastavené.",
+        "liveUnknownHeading": "Stav trvalej západky je neznámy"
+      },
+      "errors": {
+        "denied": "Prístup zamietnutý. Živé obchodovanie môže zastaviť iba oprávnený aktívny ľudský operátor.",
+        "invalid_reason": "Dôvod zastavenia bol odmietnutý. Zadajte neprázdny dôvod do 256 znakov.",
+        "unknown_outcome": "Výsledok zastavenia je neznámy, pretože nedorazilo potvrdenie. Predpokladajte zastavenie až po obnovení stavu západky.",
+        "offline": "Zdá sa, že ste offline — požiadavka na zastavenie nebola odoslaná. Znova sa pripojte a potvrďte zastavenie živého obchodovania."
+      }
     }
   },
   "errorBoundary": {

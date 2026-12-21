@@ -1,17 +1,30 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { TradingSafetyBar } from './TradingSafetyBar'
-import { useLiveHaltStatus, useLiveTradingMode } from '../hooks/queries/live-safety'
+import {
+  useLiveHaltStatus,
+  useLiveTradingMode,
+  useStopLiveTrading,
+} from '../hooks/queries/live-safety'
 import { useNow } from '../hooks/useNow'
 import { APIError } from '../lib/api/error'
 import { useLiveHaltFenceStore, useLiveTradingModeFenceStore } from '../lib/liveSafetyFence'
 import { useAppStore } from '../stores/app'
+import { useAuth } from '../stores/auth'
+import { makeUserProfile } from '../test/factories'
+import { ROLE_PERMISSIONS } from '../types/permissions.generated'
 import type { LiveHaltSweepReport } from '../types/api'
 import type { LiveHaltStatusReadResult, LiveTradingModeReadResult } from '../lib/api/live-safety'
 
 vi.mock('../hooks/queries/live-safety', () => ({
   useLiveTradingMode: vi.fn(),
   useLiveHaltStatus: vi.fn(),
+  useStopLiveTrading: vi.fn(),
+}))
+
+vi.mock('../stores/auth', () => ({
+  useAuth: vi.fn(),
 }))
 
 vi.mock('../hooks/useNow', () => ({
@@ -19,6 +32,29 @@ vi.mock('../hooks/useNow', () => ({
 }))
 
 const NOW = Date.parse('2026-12-20T14:20:00.000Z')
+
+const renderBar = () => {
+  const queryClient = new QueryClient({
+    defaultOptions: {
+      queries: { retry: false },
+    },
+  })
+  const view = render(
+    <QueryClientProvider client={queryClient}>
+      <TradingSafetyBar />
+    </QueryClientProvider>
+  )
+
+  return {
+    ...view,
+    rerenderBar: () =>
+      view.rerender(
+        <QueryClientProvider client={queryClient}>
+          <TradingSafetyBar />
+        </QueryClientProvider>
+      ),
+  }
+}
 
 const makeSweepReport = (
   overrides: Partial<{
@@ -97,6 +133,17 @@ describe('TradingSafetyBar', () => {
     useLiveHaltFenceStore.getState().reset()
     useLiveTradingModeFenceStore.getState().reset()
     useAppStore.setState({ locale: 'ie', isConnected: false })
+    vi.mocked(useStopLiveTrading).mockReturnValue({
+      mutateAsync: vi.fn(),
+    } as unknown as ReturnType<typeof useStopLiveTrading>)
+    vi.mocked(useAuth).mockReturnValue({
+      isAuthenticated: true,
+      user: makeUserProfile({
+        username: 'auditor',
+        role: 'auditor',
+        effective_permissions: [...ROLE_PERMISSIONS.auditor],
+      }),
+    } as unknown as ReturnType<typeof useAuth>)
   })
 
   it('shows halted + released independently with clear labels and never implies enabled', () => {
@@ -107,7 +154,7 @@ describe('TradingSafetyBar', () => {
       data: { report: makeSweepReport({ latched: false }), readStartedAt: NOW, epoch: 0 },
     })
 
-    render(<TradingSafetyBar />)
+    renderBar()
 
     const region = screen.getByRole('region', { name: 'Global live trading safety status' })
 
@@ -178,7 +225,7 @@ describe('TradingSafetyBar', () => {
       },
     })
 
-    render(<TradingSafetyBar />)
+    renderBar()
 
     expect(screen.getByTestId('trading-mode-indicator')).toHaveAttribute('data-status', 'enabled')
     expect(screen.getByTestId('halt-latch-indicator')).toHaveAttribute('data-status', 'latched')
@@ -247,7 +294,7 @@ describe('TradingSafetyBar', () => {
       },
     })
 
-    const { rerender } = render(<TradingSafetyBar />)
+    const { rerenderBar } = renderBar()
 
     fireEvent.click(screen.getByRole('button', { name: 'Details' }))
     expect(screen.getByText('Working live orders: 1 pending · 1 failed')).toBeInTheDocument()
@@ -263,7 +310,7 @@ describe('TradingSafetyBar', () => {
         epoch: 0,
       },
     })
-    rerender(<TradingSafetyBar />)
+    rerenderBar()
     expect(screen.getByText('No working live orders reported in this sweep.')).toBeInTheDocument()
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
@@ -278,7 +325,7 @@ describe('TradingSafetyBar', () => {
     })
     useLiveHaltFenceStore.getState().advance(false)
 
-    const { rerender } = render(<TradingSafetyBar />)
+    const { rerenderBar } = renderBar()
 
     expect(screen.getByTestId('halt-latch-indicator')).toHaveAttribute('data-status', 'unknown')
     expect(screen.getByTestId('halt-latch-indicator')).toHaveTextContent('Checking...')
@@ -287,7 +334,7 @@ describe('TradingSafetyBar', () => {
       isFetching: false,
       data: { report: makeSweepReport({ latched: false }), readStartedAt: NOW, epoch: 0 },
     })
-    rerender(<TradingSafetyBar />)
+    rerenderBar()
 
     expect(screen.getByTestId('halt-latch-indicator')).toHaveAttribute('data-status', 'unknown')
     expect(screen.getByTestId('halt-latch-indicator')).toHaveTextContent('Stale')
@@ -300,7 +347,7 @@ describe('TradingSafetyBar', () => {
     })
     mockLatchQuery({ authorized: false, data: undefined })
 
-    const { rerender } = render(<TradingSafetyBar />)
+    const { rerenderBar } = renderBar()
 
     expect(screen.getByTestId('trading-mode-indicator')).toHaveAttribute('data-status', 'halted')
     expect(screen.getByTestId('halt-latch-indicator')).toHaveAttribute('data-status', 'unknown')
@@ -316,7 +363,7 @@ describe('TradingSafetyBar', () => {
       authorized: true,
       data: { report: makeSweepReport({ latched: false }), readStartedAt: NOW, epoch: 0 },
     })
-    rerender(<TradingSafetyBar />)
+    rerenderBar()
 
     expect(screen.getByTestId('trading-mode-indicator')).toHaveAttribute('data-status', 'unknown')
     expect(screen.getByTestId('trading-mode-indicator')).toHaveTextContent('Restricted')
@@ -325,7 +372,7 @@ describe('TradingSafetyBar', () => {
 
     mockModeQuery({ authorized: true, isPending: true, isFetching: true, data: undefined })
     mockLatchQuery({ authorized: true, data: undefined, error: new Error('timeout') })
-    rerender(<TradingSafetyBar />)
+    rerenderBar()
 
     expect(screen.getByTestId('trading-mode-indicator')).toHaveTextContent('Checking...')
     expect(screen.getByTestId('halt-latch-indicator')).toHaveTextContent('Read failed')
@@ -347,7 +394,7 @@ describe('TradingSafetyBar', () => {
       data: { report: makeSweepReport({ latched: false }), readStartedAt: 0, epoch: 0 },
     })
 
-    render(<TradingSafetyBar />)
+    renderBar()
 
     const modeBadge = screen.getByTestId('trading-mode-indicator')
     const latchBadge = screen.getByTestId('halt-latch-indicator')
@@ -369,7 +416,7 @@ describe('TradingSafetyBar', () => {
       data: { report: makeSweepReport({ latched: false }), readStartedAt: NOW, epoch: 0 },
     })
 
-    render(<TradingSafetyBar />)
+    renderBar()
 
     expect(screen.getByTestId('trading-mode-indicator').className.split(/\s+/)).not.toContain(
       'hidden'
@@ -386,5 +433,41 @@ describe('TradingSafetyBar', () => {
     expect(screen.getByTestId('trading-safety-details')).toBeInTheDocument()
     fireEvent.click(hideBtn)
     expect(screen.queryByTestId('trading-safety-details')).not.toBeInTheDocument()
+  })
+
+  it('exposes the Stop live trading action in the header for an authorised active human and wires fenced status refresh', async () => {
+    const mutateAsync = vi.fn().mockRejectedValueOnce(new TypeError('network dropped'))
+
+    vi.mocked(useStopLiveTrading).mockReturnValue({
+      mutateAsync,
+    } as unknown as ReturnType<typeof useStopLiveTrading>)
+    vi.mocked(useAuth).mockReturnValue({
+      isAuthenticated: true,
+      user: makeUserProfile({
+        username: 'owner',
+        role: 'admin',
+        is_active: true,
+        delegate_public_id: null,
+        effective_permissions: [...ROLE_PERMISSIONS.admin],
+      }),
+    } as unknown as ReturnType<typeof useAuth>)
+    mockModeQuery({
+      data: { mode: 'enabled', updatedAt: '2026-12-20T14:00:00Z', readStartedAt: NOW, epoch: 0 },
+    })
+    mockLatchQuery({
+      data: { report: makeSweepReport({ latched: false }), readStartedAt: NOW, epoch: 0 },
+    })
+
+    renderBar()
+
+    fireEvent.click(screen.getByTestId('stop-live-trading-button'))
+    fireEvent.click(screen.getByTestId('confirm-stop-live-trading'))
+
+    const refreshBtn = await screen.findByRole('button', { name: 'Refresh halt status' })
+
+    expect(useLiveHaltFenceStore.getState().epoch).toBe(0)
+    fireEvent.click(refreshBtn)
+    expect(useLiveHaltFenceStore.getState().epoch).toBe(1)
+    expect(useLiveHaltFenceStore.getState().queryEpoch).toBe(1)
   })
 })

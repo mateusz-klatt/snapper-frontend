@@ -98,6 +98,47 @@
       "sweepError": "Son iptal taraması hata bildirdi; borsadaki iptaller eksik kalmış olabilir.",
       "protectionUnconfirmed": "Koruyucu emir iptal durumu henüz doğrulanmadı.",
       "protectionCancelledWithOpenPositions": "Pozisyonlar açık kalırken koruyucu emirler iptal edildi. Açık pozisyonları derhal gözden geçirin."
+    },
+    "liveHaltStop": {
+      "trigger": "Canlı işlemi durdur",
+      "modalTitle": "Canlı işlemi durdur",
+      "impactHeading": "Hesap genelinde acil durdurma",
+      "impactBody": "Yalnızca seçili cüzdan veya strateji için değil, tüm hesap için kalıcı durdurma mandalını etkinleştirir.",
+      "reconcileNote": "Yeni canlı girişler hemen engellenir ve borsadaki aktif emirler iptal edilmek üzere taranır. Açık pozisyonlar kapatılmaz ve genel canlı işlem modu değiştirilmez.",
+      "reasonLabel": "Durdurma nedeni",
+      "reasonPlaceholder": "Canlı işlemin neden durdurulduğunu açıklayın",
+      "reasonCount": "{{count}} / {{max}}",
+      "reasonRequired": "Boş olmayan bir durdurma nedeni girin.",
+      "reasonTooLong": "Neden en fazla {{max}} karakter olabilir.",
+      "defaultReason": "Manuel operatör durdurması",
+      "confirm": "Canlı işlemi durdurmayı onayla",
+      "submitting": "Canlı işlem durduruluyor...",
+      "refreshStatus": "Mandal durumunu yenile",
+      "currentLatchLine": "Mevcut durdurma mandalı: {{status}}",
+      "attemptLabel": "deneme {{attempt}}",
+      "outcomes": {
+        "requested": "İptal istendi",
+        "pending": "İptal bekliyor",
+        "failed": "İptal başarısız",
+        "unrequested": "İptal istenmedi"
+      },
+      "result": {
+        "latchedHeading": "Kalıcı durdurma mandalı etkin",
+        "notLatchedHeading": "Kalıcı durdurma mandalı etkin değil",
+        "alreadyLatchedNote": "Canlı işlem zaten kilitliydi; kalan aktif emirler için iptal taraması yeniden çalıştırıldı.",
+        "notProofNote": "Kilitli durum yeni canlı girişleri engeller ancak tek başına borsadaki tüm açık emirlerin iptal edildiğini kanıtlamaz.",
+        "liveStatusHeading": "Güncel kalıcı durdurma kilidi durumu",
+        "receiptHeading": "Durdurma isteği makbuzu",
+        "liveReleasedHeading": "Kalıcı durdurma kilidi serbest bırakıldı",
+        "liveReleasedNote": "En son durum okuması durdurma kilidinin serbest olduğunu bildiriyor. Canlı ticaretin durduğunu varsaymayın.",
+        "liveUnknownHeading": "Kalıcı durdurma kilidi durumu bilinmiyor"
+      },
+      "errors": {
+        "denied": "İzin reddedildi. Yalnızca yetkili ve aktif bir insan operatör canlı işlemi durdurabilir.",
+        "invalid_reason": "Durdurma nedeni reddedildi. En fazla 256 karakterlik boş olmayan bir neden girin.",
+        "unknown_outcome": "Onay alınamadığı için durdurma sonucu bilinmiyor. İşlemin durduğunu varsaymadan önce mandal durumunu yenileyin.",
+        "offline": "Çevrimdışı görünüyorsunuz — durdurma isteği gönderilmedi. Canlı ticareti durdurmak için yeniden bağlanıp tekrar onaylayın."
+      }
     }
   },
   "errorBoundary": {

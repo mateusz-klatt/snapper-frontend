@@ -1,12 +1,21 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { apiClient, APIError } from '../apiClient'
 import { useLiveHaltFenceStore, useLiveTradingModeFenceStore } from '../liveSafetyFence'
+import { getCookie } from '../utils'
 import {
+  LIVE_HALT_STOP_REASON_MAX_LENGTH,
   LIVE_SAFETY_REQUEST_TIMEOUT_MS,
+  OfflineLiveStopError,
   getLiveHaltStatus,
   getLiveTradingMode,
+  isBrowserOffline,
+  stopLiveTrading,
 } from './live-safety'
 import type { LiveHaltSweepReport, SettingListResponse } from '../../types/api'
+
+vi.mock('../utils', () => ({
+  getCookie: vi.fn(() => 'csrf-stop-token'),
+}))
 
 const makeSettingList = (
   items: Array<{ key: string; value: string; category?: string; updated_at?: string }>
@@ -58,10 +67,18 @@ const okResponse = (body: unknown): Response =>
     json: async () => body,
   }) as unknown as Response
 
+const setNavigatorOnline = (online: boolean) => {
+  Object.defineProperty(navigator, 'onLine', {
+    configurable: true,
+    value: online,
+  })
+}
+
 describe('live-safety API client', () => {
   beforeEach(() => {
     vi.restoreAllMocks()
     vi.useRealTimers()
+    setNavigatorOnline(true)
     useLiveHaltFenceStore.getState().reset()
     useLiveTradingModeFenceStore.getState().reset()
     apiClient.setTimeTravelAsOf('2026-01-01T00:00:00Z')
@@ -71,6 +88,8 @@ describe('live-safety API client', () => {
 
   afterEach(() => {
     vi.useRealTimers()
+    vi.unstubAllGlobals()
+    setNavigatorOnline(true)
   })
 
   it.each(['halted', 'reduce_only', 'enabled'] as const)(
@@ -231,5 +250,104 @@ describe('live-safety API client', () => {
     })
     await expect(getLiveHaltStatus()).rejects.toBeInstanceOf(APIError)
     await expect(getLiveHaltStatus()).rejects.toThrow('Failed to fetch')
+  })
+
+  it('rejects stopLiveTrading immediately while offline without sending any HTTP request', async () => {
+    setNavigatorOnline(false)
+    expect(isBrowserOffline()).toBe(true)
+    const mockFetch = vi.fn()
+
+    vi.stubGlobal('fetch', mockFetch)
+    await expect(stopLiveTrading('manual stop')).rejects.toBeInstanceOf(OfflineLiveStopError)
+    expect(mockFetch).not.toHaveBeenCalled()
+  })
+
+  it('posts a trimmed strict reason JSON body to /api/live-halt/stop with CSRF header, bounded timeout, and skipRetry=true', async () => {
+    const report = makeSweepReport(true)
+    const mockFetch = vi.fn().mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      statusText: 'OK',
+      json: async () => report,
+    })
+
+    vi.stubGlobal('fetch', mockFetch)
+    vi.mocked(getCookie).mockReturnValue('csrf-stop-token')
+
+    const result = await stopLiveTrading('  manual operator halt  ')
+
+    expect(result).toEqual(report)
+    expect(mockFetch).toHaveBeenCalledTimes(1)
+    const [url, init] = mockFetch.mock.calls[0] as [string, RequestInit]
+    const headers = init.headers as Headers
+
+    expect(url).toBe('/api/live-halt/stop')
+    expect(init.method).toBe('POST')
+    expect(init.credentials).toBe('include')
+    expect(init.signal).toBeInstanceOf(AbortSignal)
+    expect(headers.get('X-CSRF-Token')).toBe('csrf-stop-token')
+    expect(headers.get('Content-Type')).toBe('application/json')
+    expect(JSON.parse(String(init.body))).toEqual({ reason: 'manual operator halt' })
+  })
+
+  it('does not trigger generic 401 refresh or 403 CSRF retry on stopLiveTrading', async () => {
+    const mockFetch = vi
+      .fn()
+      .mockResolvedValueOnce({
+        ok: false,
+        status: 401,
+        statusText: 'Unauthorized',
+        json: async () => ({ detail: 'Session expired' }),
+        clone() {
+          return this
+        },
+      })
+      .mockResolvedValueOnce({
+        ok: false,
+        status: 403,
+        statusText: 'Forbidden',
+        json: async () => ({ detail: 'CSRF token mismatch' }),
+        clone() {
+          return this
+        },
+      })
+
+    vi.stubGlobal('fetch', mockFetch)
+    vi.mocked(getCookie).mockReturnValue('csrf-stop-token')
+
+    await expect(stopLiveTrading('stop now')).rejects.toMatchObject({
+      name: 'APIError',
+      status: 401,
+      message: 'Session expired',
+    })
+    await expect(stopLiveTrading('stop now')).rejects.toMatchObject({
+      name: 'APIError',
+      status: 403,
+      message: 'CSRF token mismatch',
+    })
+    expect(mockFetch).toHaveBeenCalledTimes(2)
+  })
+
+  it('aborts hung stopLiveTrading POST headers or body reads at the bounded timeout deadline', async () => {
+    vi.useFakeTimers()
+    vi.spyOn(apiClient, 'request').mockImplementationOnce(
+      () => new Promise<Response>(() => undefined)
+    )
+
+    const stopHang = stopLiveTrading('bounded stop')
+    const stopExpectation = expect(stopHang).rejects.toThrow('Live safety request timed out')
+
+    await vi.advanceTimersByTimeAsync(LIVE_SAFETY_REQUEST_TIMEOUT_MS)
+    await stopExpectation
+  })
+
+  it('rejects empty or overlong stop reasons before sending any HTTP request', async () => {
+    const spy = vi.spyOn(apiClient, 'request')
+
+    await expect(stopLiveTrading('   ')).rejects.toThrow()
+    await expect(
+      stopLiveTrading('x'.repeat(LIVE_HALT_STOP_REASON_MAX_LENGTH + 1))
+    ).rejects.toThrow()
+    expect(spy).not.toHaveBeenCalled()
   })
 })

@@ -31,6 +31,9 @@ vi.mock('./hooks/queries/live-safety', () => ({
     data: undefined,
     error: null,
   }),
+  useStopLiveTrading: () => ({
+    mutateAsync: vi.fn(),
+  }),
 }))
 vi.mock('./hooks/useAppShell', () => ({
   useAppShell: () => ({ isConnected: false, connectionLag: 0, subscribedTopicsCount: 0 }),

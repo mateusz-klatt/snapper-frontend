@@ -1,4 +1,5 @@
 import React, { useId, useState } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
 import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
 import {
@@ -13,7 +14,11 @@ import {
 import { useLiveHaltStatus, useLiveTradingMode } from '../hooks/queries/live-safety'
 import { useNow } from '../hooks/useNow'
 import { formatDateTime, formatTime } from '../lib/dateFormat'
-import { useLiveHaltFenceStore, useLiveTradingModeFenceStore } from '../lib/liveSafetyFence'
+import {
+  fenceLiveHaltReads,
+  useLiveHaltFenceStore,
+  useLiveTradingModeFenceStore,
+} from '../lib/liveSafetyFence'
 import {
   LIVE_SAFETY_CLOCK_TICK_MS,
   deriveHaltLatchDisplay,
@@ -24,6 +29,7 @@ import {
   type TradingModeDisplayState,
 } from '../lib/liveSafetyTruth'
 import { useAppStore } from '../stores/app'
+import { StopLiveTradingControl } from './StopLiveTradingControl'
 
 const MODE_BADGE_CLASSES: Readonly<Record<TradingModeDisplayState['status'], string>> = {
   halted: 'border-warning-300 bg-warning-50 text-warning-800',
@@ -111,6 +117,7 @@ const getSummaryFetchedAt = (
  */
 export const TradingSafetyBar: React.FC = () => {
   const { t } = useTranslation('common')
+  const queryClient = useQueryClient()
   const locale = useAppStore(s => s.locale)
   const now = useNow(LIVE_SAFETY_CLOCK_TICK_MS)
   const modeFenceEpoch = useLiveTradingModeFenceStore(s => s.epoch)
@@ -228,7 +235,13 @@ export const TradingSafetyBar: React.FC = () => {
             </span>
           )}
         </div>
-        <div className='flex items-center gap-2'>
+        <div className='flex flex-wrap items-center gap-2'>
+          <StopLiveTradingControl
+            latch={latch}
+            onRefreshStatus={() => {
+              fenceLiveHaltReads(queryClient, { refetch: true })
+            }}
+          />
           <button
             type='button'
             aria-expanded={detailsOpen}

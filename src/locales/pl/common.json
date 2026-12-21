@@ -98,6 +98,47 @@
       "sweepError": "Ostatni przebieg anulowania zgłosił błąd; anulowanie na giełdzie może być niepełne.",
       "protectionUnconfirmed": "Stan anulowania zleceń ochronnych nie jest jeszcze potwierdzony.",
       "protectionCancelledWithOpenPositions": "Zlecenia ochronne zostały anulowane, podczas gdy pozycje pozostają otwarte. Natychmiast sprawdź otwarte pozycje."
+    },
+    "liveHaltStop": {
+      "trigger": "Zatrzymaj handel live",
+      "modalTitle": "Zatrzymaj handel live",
+      "impactHeading": "Awaryjne zatrzymanie całego konta",
+      "impactBody": "Ustawia trwały zatrzask zatrzymania dla całego konta, a nie tylko dla wybranego portfela lub strategii.",
+      "reconcileNote": "Nowe zlecenia live są blokowane natychmiast, a aktywne zlecenia na giełdzie trafiają do kolejki anulowania. Otwarte pozycje nie są zamykane, a globalny tryb handlu live nie ulega zmianie.",
+      "reasonLabel": "Powód zatrzymania",
+      "reasonPlaceholder": "Opisz powód zatrzymania handlu live",
+      "reasonCount": "{{count}} / {{max}}",
+      "reasonRequired": "Podaj niepusty powód zatrzymania.",
+      "reasonTooLong": "Powód może mieć maksymalnie {{max}} znaków.",
+      "defaultReason": "Ręczne zatrzymanie przez operatora",
+      "confirm": "Potwierdź zatrzymanie handlu live",
+      "submitting": "Zatrzymywanie handlu live...",
+      "refreshStatus": "Odśwież stan zatrzasku",
+      "currentLatchLine": "Bieżący zatrzask zatrzymania: {{status}}",
+      "attemptLabel": "próba {{attempt}}",
+      "outcomes": {
+        "requested": "Wysłano anulowanie",
+        "pending": "Anulowanie w toku",
+        "failed": "Anulowanie nieudane",
+        "unrequested": "Nie wysłano anulowania"
+      },
+      "result": {
+        "latchedHeading": "Trwały zatrzask zatrzymania jest aktywny",
+        "notLatchedHeading": "Trwały zatrzask zatrzymania nie jest aktywny",
+        "alreadyLatchedNote": "Handel live był już zatrzaśnięty; ponowiono przebieg anulowania pozostałych aktywnych zleceń.",
+        "notProofNote": "Zatrzaśnięty stan blokuje nowe wejścia live, ale sam w sobie nie dowodzi, że każde otwarte zlecenie na giełdzie zostało anulowane.",
+        "liveStatusHeading": "Bieżący stan trwałego zatrzasku",
+        "receiptHeading": "Potwierdzenie żądania zatrzymania",
+        "liveReleasedHeading": "Trwały zatrzask zatrzymania jest zwolniony",
+        "liveReleasedNote": "Ostatni odczyt wskazuje, że zatrzask zatrzymania jest zwolniony. Nie zakładaj, że handel live jest zatrzymany.",
+        "liveUnknownHeading": "Stan trwałego zatrzasku jest nieznany"
+      },
+      "errors": {
+        "denied": "Brak uprawnień. Tylko uprawniony aktywny operator-człowiek może zatrzymać handel live.",
+        "invalid_reason": "Powód zatrzymania został odrzucony. Podaj niepusty powód o długości do 256 znaków.",
+        "unknown_outcome": "Wynik zatrzymania jest nieznany, ponieważ nie otrzymano potwierdzenia. Odśwież stan zatrzasku, zanim założysz, że handel live został zatrzymany.",
+        "offline": "Wygląda na to, że jesteś offline — żądanie zatrzymania nie zostało wysłane. Połącz się ponownie i potwierdź jeszcze raz, aby zatrzymać handel live."
+      }
     }
   },
   "errorBoundary": {

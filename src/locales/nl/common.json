@@ -98,6 +98,47 @@
       "sweepError": "Laatste annuleringsronde meldde een fout; annulering op de beurs is mogelijk onvolledig.",
       "protectionUnconfirmed": "De annuleringsstatus van beschermende orders is nog niet bevestigd.",
       "protectionCancelledWithOpenPositions": "Beschermende orders zijn geannuleerd terwijl er nog posities openstaan. Controleer open posities onmiddellijk."
+    },
+    "liveHaltStop": {
+      "trigger": "Live handel stoppen",
+      "modalTitle": "Live handel stoppen",
+      "impactHeading": "Noodstop voor het hele account",
+      "impactBody": "Activeert de blijvende stopvergrendeling voor het volledige account, niet alleen voor de gekozen wallet of strategie.",
+      "reconcileNote": "Nieuwe live orders worden direct geblokkeerd en bestaande actieve beursorders worden ter annulering aangeboden. Open posities worden niet gesloten en de globale modus blijft ongewijzigd.",
+      "reasonLabel": "Reden voor stop",
+      "reasonPlaceholder": "Beschrijf waarom de live handel wordt gestopt",
+      "reasonCount": "{{count}} / {{max}}",
+      "reasonRequired": "Voer een niet-lege reden in.",
+      "reasonTooLong": "De reden mag maximaal {{max}} tekens bevatten.",
+      "defaultReason": "Handmatige operatorstop",
+      "confirm": "Stoppen van live handel bevestigen",
+      "submitting": "Live handel wordt gestopt...",
+      "refreshStatus": "Vergrendelingsstatus vernieuwen",
+      "currentLatchLine": "Huidige stopvergrendeling: {{status}}",
+      "attemptLabel": "poging {{attempt}}",
+      "outcomes": {
+        "requested": "Annulering aangevraagd",
+        "pending": "Annulering in behandeling",
+        "failed": "Annulering mislukt",
+        "unrequested": "Annulering niet aangevraagd"
+      },
+      "result": {
+        "latchedHeading": "Blijvende stopvergrendeling is actief",
+        "notLatchedHeading": "Blijvende stopvergrendeling is niet actief",
+        "alreadyLatchedNote": "Live handel was al vergrendeld; de annuleringsronde is opnieuw uitgevoerd voor resterende orders.",
+        "notProofNote": "Een vergrendelde status blokkeert nieuwe live orders, maar bewijst op zichzelf niet dat elke open beursorder is geannuleerd.",
+        "liveStatusHeading": "Huidige status van de blijvende stopvergrendeling",
+        "receiptHeading": "Ontvangstbewijs van het stopverzoek",
+        "liveReleasedHeading": "Blijvende stopvergrendeling is vrijgegeven",
+        "liveReleasedNote": "De laatste statuscontrole meldt dat de stopvergrendeling is vrijgegeven. Ga er niet van uit dat live handel is gestopt.",
+        "liveUnknownHeading": "Status van de blijvende stopvergrendeling is onbekend"
+      },
+      "errors": {
+        "denied": "Toegang geweigerd. Alleen een bevoegde actieve menselijke operator kan live handel stoppen.",
+        "invalid_reason": "De stopreden is afgewezen. Voer een niet-lege reden van maximaal 256 tekens in.",
+        "unknown_outcome": "De uitkomst is onbekend omdat geen bevestiging is ontvangen. Vernieuw de vergrendelingsstatus voordat u aanneemt dat de handel is gestopt.",
+        "offline": "U lijkt offline te zijn — er is geen stopverzoek verzonden. Maak opnieuw verbinding en bevestig nogmaals om live handel te stoppen."
+      }
     }
   },
   "errorBoundary": {

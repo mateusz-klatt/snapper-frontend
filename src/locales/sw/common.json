@@ -98,6 +98,47 @@
       "sweepError": "Ukaguzi wa mwisho wa kughairi uliripoti hitilafu; kughairi sokoni kunaweza kuwa hakujakamilika.",
       "protectionUnconfirmed": "Hali ya kughairi maagizo ya ulinzi bado haijathibitishwa.",
       "protectionCancelledWithOpenPositions": "Maagizo ya ulinzi yameghairiwa huku nafasi zikiwa bado wazi. Kagua nafasi zilizo wazi mara moja."
+    },
+    "liveHaltStop": {
+      "trigger": "Simamisha biashara ya moja kwa moja",
+      "modalTitle": "Simamisha biashara ya moja kwa moja",
+      "impactHeading": "Kusimamisha kwa dharura kwa akaunti nzima",
+      "impactBody": "Hii inawasha lachi ya kudumu ya kusimamisha kwa akaunti nzima, si pochi au mkakati uliouchagua pekee.",
+      "reconcileNote": "Maingizo mapya ya moja kwa moja huzuiwa mara moja huku maagizo hai ya sokoni yakitumwa kughairiwa. Nafasi zilizo wazi hazifungwi na hali ya jumla haibadiliki.",
+      "reasonLabel": "Sababu ya kusimamisha",
+      "reasonPlaceholder": "Eleza kwa nini biashara ya moja kwa moja inasimamishwa",
+      "reasonCount": "{{count}} / {{max}}",
+      "reasonRequired": "Weka sababu isiyo tupu ya kusimamisha.",
+      "reasonTooLong": "Sababu lazima iwe na herufi zisizozidi {{max}}.",
+      "defaultReason": "Kusimamisha kwa mikono na mwendeshaji",
+      "confirm": "Thibitisha kusimamisha biashara ya moja kwa moja",
+      "submitting": "Inasimamisha biashara ya moja kwa moja...",
+      "refreshStatus": "Sasisha hali ya lachi",
+      "currentLatchLine": "Lachi ya sasa ya kusimamisha: {{status}}",
+      "attemptLabel": "jaribio {{attempt}}",
+      "outcomes": {
+        "requested": "Kughairi kumeombwa",
+        "pending": "Kughairi kunasubiri",
+        "failed": "Kughairi kumeshindwa",
+        "unrequested": "Kughairi hakukuombwa"
+      },
+      "result": {
+        "latchedHeading": "Lachi ya kudumu ya kusimamisha inafanya kazi",
+        "notLatchedHeading": "Lachi ya kudumu ya kusimamisha haifanyi kazi",
+        "alreadyLatchedNote": "Biashara ya moja kwa moja ilikuwa tayari imefungwa; ukaguzi wa kughairi uliendeshwa tena kwa maagizo yaliyobaki.",
+        "notProofNote": "Hali iliyofungwa huzuia maingizo mapya lakini haihakikishi peke yake kuwa kila agizo wazi sokoni limeghairiwa.",
+        "liveStatusHeading": "Hali ya sasa ya kufuli ya kudumu ya kusimamisha",
+        "receiptHeading": "Risiti ya ombi la kusimamisha",
+        "liveReleasedHeading": "Kufuli ya kudumu ya kusimamisha imefunguliwa",
+        "liveReleasedNote": "Usomaji wa hivi karibuni unaonyesha kufuli imefunguliwa. Usidhani biashara ya moja kwa moja imesimamishwa.",
+        "liveUnknownHeading": "Hali ya kufuli ya kudumu haijulikani"
+      },
+      "errors": {
+        "denied": "Ruhusa imekataliwa. Mwendeshaji binadamu aliyeidhinishwa na aliye hai pekee ndiye anayeweza kusimamisha biashara ya moja kwa moja.",
+        "invalid_reason": "Sababu ya kusimamisha imekataliwa. Weka sababu isiyo tupu isiyozidi herufi 256.",
+        "unknown_outcome": "Matokeo hayajulikani kwa sababu hakuna uthibitisho uliopokelewa. Sasisha hali ya lachi kabla ya kudhani biashara imesimama.",
+        "offline": "Inaonekana uko nje ya mtandao — hakuna ombi la kusimamisha lililotumwa. Unganisha tena kisha uthibitishe upya ili kusimamisha biashara ya moja kwa moja."
+      }
     }
   },
   "errorBoundary": {

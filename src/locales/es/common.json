@@ -98,6 +98,47 @@
       "sweepError": "El último barrido de cancelación reportó un error; la cancelación en el mercado puede estar incompleta.",
       "protectionUnconfirmed": "El estado de cancelación de órdenes protectoras aún no está confirmado.",
       "protectionCancelledWithOpenPositions": "Se cancelaron órdenes protectoras mientras quedan posiciones abiertas. Revise las posiciones abiertas de inmediato."
+    },
+    "liveHaltStop": {
+      "trigger": "Detener trading en vivo",
+      "modalTitle": "Detener trading en vivo",
+      "impactHeading": "Parada de emergencia en toda la cuenta",
+      "impactBody": "Activa el bloqueo persistente de detención para toda la cuenta, no solo para la billetera o estrategia seleccionada.",
+      "reconcileNote": "Las nuevas entradas en vivo se bloquean de inmediato y las órdenes activas existentes se envían a cancelación. Las posiciones abiertas no se cierran y el modo global no cambia.",
+      "reasonLabel": "Motivo de la detención",
+      "reasonPlaceholder": "Describa por qué se detiene el trading en vivo",
+      "reasonCount": "{{count}} / {{max}}",
+      "reasonRequired": "Introduzca un motivo de detención no vacío.",
+      "reasonTooLong": "El motivo debe tener como máximo {{max}} caracteres.",
+      "defaultReason": "Parada manual del operador",
+      "confirm": "Confirmar detención del trading en vivo",
+      "submitting": "Deteniendo trading en vivo...",
+      "refreshStatus": "Actualizar estado del bloqueo",
+      "currentLatchLine": "Bloqueo de detención actual: {{status}}",
+      "attemptLabel": "intento {{attempt}}",
+      "outcomes": {
+        "requested": "Cancelación solicitada",
+        "pending": "Cancelación pendiente",
+        "failed": "Cancelación fallida",
+        "unrequested": "Cancelación no solicitada"
+      },
+      "result": {
+        "latchedHeading": "El bloqueo persistente de detención está activo",
+        "notLatchedHeading": "El bloqueo persistente de detención no está activo",
+        "alreadyLatchedNote": "El trading en vivo ya estaba bloqueado; se volvió a ejecutar el barrido de cancelación para las órdenes restantes.",
+        "notProofNote": "El estado bloqueado impide nuevas entradas en vivo, pero no demuestra por sí solo que se haya cancelado cada orden abierta en el mercado.",
+        "liveStatusHeading": "Estado actual del bloqueo persistente",
+        "receiptHeading": "Comprobante de solicitud de detención",
+        "liveReleasedHeading": "El bloqueo persistente de detención está liberado",
+        "liveReleasedNote": "La última lectura indica que el bloqueo está liberado. No asuma que el trading en vivo está detenido.",
+        "liveUnknownHeading": "El estado del bloqueo persistente es desconocido"
+      },
+      "errors": {
+        "denied": "Permiso denegado. Solo un operador humano activo y autorizado puede detener el trading en vivo.",
+        "invalid_reason": "El motivo de detención fue rechazado. Introduzca un motivo no vacío de hasta 256 caracteres.",
+        "unknown_outcome": "El resultado es desconocido porque no se recibió confirmación. Actualice el estado del bloqueo antes de asumir que el trading se detuvo.",
+        "offline": "Parece que está sin conexión: no se envió ninguna solicitud de detención. Vuelva a conectarse y confirme de nuevo para detener el trading en vivo."
+      }
     }
   },
   "errorBoundary": {

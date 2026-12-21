@@ -98,6 +98,47 @@
       "sweepError": "直近の取消スキャンでエラーが報告されました。取引所での取消が未完了の可能性があります。",
       "protectionUnconfirmed": "保護注文の取消状況はまだ確認されていません。",
       "protectionCancelledWithOpenPositions": "ポジションが開いたまま保護注文が取り消されました。直ちに建玉を確認してください。"
+    },
+    "liveHaltStop": {
+      "trigger": "本番取引を停止",
+      "modalTitle": "本番取引を停止",
+      "impactHeading": "アカウント全体の緊急停止",
+      "impactBody": "選択中のウォレットや戦略だけでなく、アカウント全体に永続停止ラッチを設定します。",
+      "reconcileNote": "新規の本番エントリーは即座にブロックされ、稼働中の取引所注文は取消要求へ回されます。保有ポジションは決済されず、グローバルモードも変更されません。",
+      "reasonLabel": "停止理由",
+      "reasonPlaceholder": "本番取引を停止する理由を入力してください",
+      "reasonCount": "{{count}} / {{max}}",
+      "reasonRequired": "空でない停止理由を入力してください。",
+      "reasonTooLong": "理由は {{max}} 文字以内で入力してください。",
+      "defaultReason": "オペレーターによる手動停止",
+      "confirm": "本番取引の停止を確定",
+      "submitting": "本番取引を停止中...",
+      "refreshStatus": "ラッチ状態を更新",
+      "currentLatchLine": "現在の停止ラッチ: {{status}}",
+      "attemptLabel": "試行 {{attempt}}",
+      "outcomes": {
+        "requested": "取消要求済み",
+        "pending": "取消処理中",
+        "failed": "取消失敗",
+        "unrequested": "取消未要求"
+      },
+      "result": {
+        "latchedHeading": "永続停止ラッチが有効になりました",
+        "notLatchedHeading": "永続停止ラッチは有効ではありません",
+        "alreadyLatchedNote": "本番取引はすでにラッチ済みでした。残存する稼働注文に対して取消スキャンを再実行しました。",
+        "notProofNote": "ラッチ状態は新規エントリーをブロックしますが、それだけで取引所の未約定注文がすべて取り消された証明にはなりません。",
+        "liveStatusHeading": "現在の永続停止ラッチ状態",
+        "receiptHeading": "停止リクエストの応答記録",
+        "liveReleasedHeading": "永続停止ラッチは解除されています",
+        "liveReleasedNote": "最新の状態取得では停止ラッチが解除されています。ライブ取引が停止していると見なさないでください。",
+        "liveUnknownHeading": "永続停止ラッチの状態は不明です"
+      },
+      "errors": {
+        "denied": "権限がありません。権限を持つ有効な人間のオペレーターのみ本番取引を停止できます。",
+        "invalid_reason": "停止理由が拒否されました。256文字以内の空でない理由を入力してください。",
+        "unknown_outcome": "確認応答を受信できなかったため停止結果は不明です。停止済みと判断する前にラッチ状態を更新してください。",
+        "offline": "オフラインのようです — 停止リクエストは送信されませんでした。再接続してから再度確認してライブ取引を停止してください。"
+      }
     }
   },
   "errorBoundary": {

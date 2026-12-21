@@ -61,6 +61,7 @@ export const Modal: React.FC<Readonly<ModalProps>> = ({
     focusable[0]?.focus()
 
     return () => {
+      dialog.close()
       document.body.style.overflow = 'unset'
       previousActiveElement.current?.focus()
       previousActiveElement.current = null
@@ -78,6 +79,7 @@ export const Modal: React.FC<Readonly<ModalProps>> = ({
           return
         }
 
+        event.preventDefault()
         onClose()
 
         return
@@ -125,6 +127,10 @@ export const Modal: React.FC<Readonly<ModalProps>> = ({
   const modalContent = (
     <dialog
       ref={setDialogNode}
+      onCancel={event => {
+        event.preventDefault()
+        onClose()
+      }}
       className='fixed inset-0 z-50 m-0 h-full max-h-none w-full max-w-none overflow-y-auto bg-transparent p-0 backdrop:bg-muted-900/40'
       aria-labelledby={title ? titleId : undefined}
     >

@@ -1,8 +1,19 @@
-import { useQuery } from '@tanstack/react-query'
-import { getLiveHaltStatus, getLiveTradingMode } from '../../lib/api/live-safety'
-import { useLiveHaltFenceStore, useLiveTradingModeFenceStore } from '../../lib/liveSafetyFence'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import {
+  OfflineLiveStopError,
+  getLiveHaltStatus,
+  getLiveTradingMode,
+  isBrowserOffline,
+  stopLiveTrading,
+} from '../../lib/api/live-safety'
+import {
+  fenceLiveHaltReads,
+  useLiveHaltFenceStore,
+  useLiveTradingModeFenceStore,
+} from '../../lib/liveSafetyFence'
 import { LIVE_SAFETY_POLL_INTERVAL_MS } from '../../lib/liveSafetyTruth'
 import { useAuth } from '../../stores/auth'
+import type { LiveHaltSweepReport } from '../../types/api'
 import { Permission } from '../../types/permissions.generated'
 import { queryKeys } from './keys'
 
@@ -65,4 +76,36 @@ export const useLiveHaltStatus = () => {
     ...query,
     authorized,
   }
+}
+
+/**
+ * Trigger ``POST /api/live-halt/stop`` with strict fail-closed fencing.
+ *
+ * Uses ``networkMode: 'always'`` and ``retry: false`` so offline clicks fail
+ * immediately without queueing a deferred replay on reconnect. Advances the
+ * live-halt epoch fence before sending (demoting any pre-attempt snapshot to
+ * ``unknown`` and cancelling in-flight reads) and advances+refetches after
+ * settlement so a fresh post-event ``GET /api/live-halt/status`` confirms
+ * durable state on both success and failure.
+ */
+export const useStopLiveTrading = () => {
+  const queryClient = useQueryClient()
+
+  return useMutation<LiveHaltSweepReport, unknown, string>({
+    networkMode: 'always',
+    retry: false,
+    mutationFn: async reason => {
+      if (isBrowserOffline()) {
+        throw new OfflineLiveStopError()
+      }
+
+      fenceLiveHaltReads(queryClient, { refetch: false })
+
+      try {
+        return await stopLiveTrading(reason)
+      } finally {
+        fenceLiveHaltReads(queryClient, { refetch: true })
+      }
+    },
+  })
 }

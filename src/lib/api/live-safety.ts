@@ -1,8 +1,14 @@
 import { apiClient, APIError } from '../apiClient'
 import { getLiveHaltFenceEpoch, getLiveTradingModeFenceEpoch } from '../liveSafetyFence'
 import { validateResponse } from '../schemas/api'
-import { LiveHaltSweepReportSchema, SettingListResponseSchema } from '../schemas/api.generated.zod'
+import {
+  LiveHaltStopRequestSchema,
+  LiveHaltSweepReportSchema,
+  SettingListResponseSchema,
+} from '../schemas/api.generated.zod'
 import type { LiveHaltSweepReport } from '../../types/api'
+
+export const LIVE_HALT_STOP_REASON_MAX_LENGTH = 256
 
 export type LiveTradingModeValue = 'halted' | 'reduce_only' | 'enabled'
 
@@ -20,11 +26,29 @@ export interface LiveHaltStatusReadResult {
 }
 
 /**
- * Maximum total wall-clock budget for a live-safety read (HTTP response headers
- * plus JSON body consumption) so delayed reads fail closed instead of landing
- * stale responses as fresh.
+ * Maximum total wall-clock budget for a live-safety request (HTTP response
+ * headers plus JSON body consumption) so delayed reads and stop attempts fail
+ * closed instead of landing stale responses as fresh or hanging indefinitely.
  */
 export const LIVE_SAFETY_REQUEST_TIMEOUT_MS = 15_000
+
+/**
+ * Explicit fail-closed error thrown before sending ``POST /api/live-halt/stop``
+ * when the browser reports it is offline so emergency stop actions are never
+ * queued and replayed later without fresh confirmation.
+ */
+export class OfflineLiveStopError extends Error {
+  public constructor(message = 'Cannot stop live trading while offline') {
+    super(message)
+    this.name = 'OfflineLiveStopError'
+  }
+}
+
+/**
+ * Return true when the runtime explicitly reports the browser is offline.
+ */
+export const isBrowserOffline = (): boolean =>
+  typeof navigator !== 'undefined' && navigator.onLine === false
 
 export const LIVE_TRADING_MODE_SETTING_KEY = 'live_trading_mode'
 
@@ -84,26 +108,35 @@ const extractFailureMessage = async (response: Response, signal: AbortSignal): P
   return fallback
 }
 
-async function readBoundedSafetyJSON(
+interface BoundedSafetyRequestOptions {
+  readonly method: 'GET' | 'POST'
+  readonly body?: string
+  readonly skipRetry?: boolean
+  readonly signal?: AbortSignal | undefined
+}
+
+async function requestBoundedSafetyJSON(
   url: string,
-  signal?: AbortSignal
+  options: BoundedSafetyRequestOptions
 ): Promise<{ readonly data: unknown; readonly readStartedAt: number }> {
   const readStartedAt = Date.now()
   const controller = new AbortController()
   let detachExternal: (() => void) | null = null
 
-  if (signal !== undefined) {
-    if (signal.aborted) {
-      controller.abort(signal.reason)
+  if (options.signal !== undefined) {
+    const externalSignal = options.signal
+
+    if (externalSignal.aborted) {
+      controller.abort(externalSignal.reason)
     } else {
       const onExternalAbort = () => {
-        controller.abort(signal.reason)
+        controller.abort(externalSignal.reason)
       }
 
-      signal.addEventListener('abort', onExternalAbort, { once: true })
+      externalSignal.addEventListener('abort', onExternalAbort, { once: true })
 
       detachExternal = () => {
-        signal.removeEventListener('abort', onExternalAbort)
+        externalSignal.removeEventListener('abort', onExternalAbort)
       }
     }
   }
@@ -112,9 +145,27 @@ async function readBoundedSafetyJSON(
     controller.abort(new DOMException('Live safety request timed out', 'TimeoutError'))
   }, LIVE_SAFETY_REQUEST_TIMEOUT_MS)
 
+  const requestOptions: {
+    method: 'GET' | 'POST'
+    signal: AbortSignal
+    body?: string
+    skipRetry?: boolean
+  } = {
+    method: options.method,
+    signal: controller.signal,
+  }
+
+  if (options.body !== undefined) {
+    requestOptions.body = options.body
+  }
+
+  if (options.skipRetry !== undefined) {
+    requestOptions.skipRetry = options.skipRetry
+  }
+
   try {
     const response = await raceWithAbortSignal(
-      apiClient.request(url, { method: 'GET', signal: controller.signal }),
+      apiClient.request(url, requestOptions),
       controller.signal
     )
 
@@ -143,7 +194,10 @@ async function readBoundedSafetyJSON(
  */
 export async function getLiveTradingMode(signal?: AbortSignal): Promise<LiveTradingModeReadResult> {
   const epoch = getLiveTradingModeFenceEpoch()
-  const { data, readStartedAt } = await readBoundedSafetyJSON('/api/settings?category=risk', signal)
+  const { data, readStartedAt } = await requestBoundedSafetyJSON('/api/settings?category=risk', {
+    method: 'GET',
+    signal,
+  })
   const parsed = validateResponse(data, SettingListResponseSchema, '/settings?category=risk')
   const entry = parsed.payload.find(item => item.key === LIVE_TRADING_MODE_SETTING_KEY)
 
@@ -166,8 +220,34 @@ export async function getLiveTradingMode(signal?: AbortSignal): Promise<LiveTrad
  */
 export async function getLiveHaltStatus(signal?: AbortSignal): Promise<LiveHaltStatusReadResult> {
   const epoch = getLiveHaltFenceEpoch()
-  const { data, readStartedAt } = await readBoundedSafetyJSON('/api/live-halt/status', signal)
+  const { data, readStartedAt } = await requestBoundedSafetyJSON('/api/live-halt/status', {
+    method: 'GET',
+    signal,
+  })
   const report = validateResponse(data, LiveHaltSweepReportSchema, '/live-halt/status')
 
   return { report, readStartedAt, epoch }
+}
+
+/**
+ * Commit the account-wide durable live halt latch and run the cancel sweep.
+ *
+ * Rejects immediately while offline, disables generic auth/CSRF retries
+ * (``skipRetry: true``), enforces a bounded request+body deadline, and posts
+ * the strict ``{ reason }`` JSON body with CSRF protection and without wrapping
+ * in a provenance envelope (``LiveHaltStopRequest`` uses ``extra="forbid"``).
+ */
+export async function stopLiveTrading(reason: string): Promise<LiveHaltSweepReport> {
+  if (isBrowserOffline()) {
+    throw new OfflineLiveStopError()
+  }
+
+  const payload = LiveHaltStopRequestSchema.parse({ reason: reason.trim() })
+  const { data } = await requestBoundedSafetyJSON('/api/live-halt/stop', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+    skipRetry: true,
+  })
+
+  return validateResponse(data, LiveHaltSweepReportSchema, '/live-halt/stop')
 }

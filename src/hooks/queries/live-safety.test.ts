@@ -1,11 +1,14 @@
 import { createElement, type ReactNode } from 'react'
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { act, renderHook, waitFor } from '@testing-library/react'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { useLiveHaltStatus, useLiveTradingMode } from './live-safety'
+import { QueryClient, QueryClientProvider, onlineManager } from '@tanstack/react-query'
+import { useLiveHaltStatus, useLiveTradingMode, useStopLiveTrading } from './live-safety'
 import {
+  OfflineLiveStopError,
   getLiveHaltStatus,
   getLiveTradingMode,
+  isBrowserOffline,
+  stopLiveTrading,
   type LiveHaltStatusReadResult,
 } from '../../lib/api/live-safety'
 import {
@@ -18,10 +21,17 @@ import { useAuth } from '../../stores/auth'
 import { Permission } from '../../types/permissions.generated'
 import type { LiveHaltSweepReport } from '../../types/api'
 
-vi.mock('../../lib/api/live-safety', () => ({
-  getLiveTradingMode: vi.fn(),
-  getLiveHaltStatus: vi.fn(),
-}))
+vi.mock('../../lib/api/live-safety', async importOriginal => {
+  const actual = await importOriginal<typeof import('../../lib/api/live-safety')>()
+
+  return {
+    ...actual,
+    getLiveTradingMode: vi.fn(),
+    getLiveHaltStatus: vi.fn(),
+    isBrowserOffline: vi.fn(() => false),
+    stopLiveTrading: vi.fn(),
+  }
+})
 
 vi.mock('../../stores/auth', () => ({
   useAuth: vi.fn(),
@@ -63,6 +73,8 @@ const createHarness = () => {
 describe('live-safety query hooks', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    onlineManager.setOnline(true)
+    vi.mocked(isBrowserOffline).mockReturnValue(false)
     useLiveHaltFenceStore.getState().reset()
     useLiveTradingModeFenceStore.getState().reset()
     vi.mocked(getLiveTradingMode).mockResolvedValue({
@@ -76,6 +88,10 @@ describe('live-safety query hooks', () => {
       readStartedAt: Date.now(),
       epoch: 0,
     })
+  })
+
+  afterEach(() => {
+    onlineManager.setOnline(true)
   })
 
   it('fetches live trading mode for users with READ_SYSTEM_SETTINGS or CONFIGURE_SYSTEM', async () => {
@@ -143,6 +159,159 @@ describe('live-safety query hooks', () => {
     await waitFor(() => expect(auditor.result.current.fetchStatus).toBe('idle'))
     expect(auditor.result.current.authorized).toBe(false)
     expect(getLiveHaltStatus).not.toHaveBeenCalled()
+  })
+
+  it('rejects offline stop attempts immediately and never queues or replays a POST on reconnect', async () => {
+    onlineManager.setOnline(false)
+    vi.mocked(isBrowserOffline).mockReturnValue(true)
+
+    const { wrapper } = createHarness()
+    const { result } = renderHook(() => useStopLiveTrading(), { wrapper })
+
+    await expect(result.current.mutateAsync('offline stop')).rejects.toBeInstanceOf(
+      OfflineLiveStopError
+    )
+    expect(stopLiveTrading).not.toHaveBeenCalled()
+    expect(useLiveHaltFenceStore.getState().epoch).toBe(0)
+
+    act(() => {
+      vi.mocked(isBrowserOffline).mockReturnValue(false)
+      onlineManager.setOnline(true)
+    })
+    await Promise.resolve()
+
+    expect(stopLiveTrading).not.toHaveBeenCalled()
+
+    vi.mocked(stopLiveTrading).mockResolvedValueOnce(makeSweepReport(true))
+    await act(async () => {
+      await result.current.mutateAsync('fresh online stop')
+    })
+    expect(stopLiveTrading).toHaveBeenCalledTimes(1)
+    expect(stopLiveTrading).toHaveBeenCalledWith('fresh online stop')
+  })
+
+  it('fences delayed bootstrap released GET across stop POST so old GET cannot overwrite post-stop truth', async () => {
+    vi.mocked(useAuth).mockReturnValue({
+      isAuthenticated: true,
+      user: { effective_permissions: [Permission.STOP_LIVE_TRADING] },
+    } as unknown as ReturnType<typeof useAuth>)
+
+    let resolveBootstrap!: (val: LiveHaltStatusReadResult) => void
+    let resolvePostStop!: (val: LiveHaltStatusReadResult) => void
+    const signals: Array<AbortSignal | undefined> = []
+
+    vi.mocked(getLiveHaltStatus)
+      .mockImplementationOnce(signal => {
+        signals.push(signal)
+
+        return new Promise<LiveHaltStatusReadResult>(resolve => {
+          resolveBootstrap = resolve
+        })
+      })
+      .mockImplementationOnce(signal => {
+        signals.push(signal)
+
+        return new Promise<LiveHaltStatusReadResult>(resolve => {
+          resolvePostStop = resolve
+        })
+      })
+    vi.mocked(stopLiveTrading).mockResolvedValueOnce(makeSweepReport(true))
+
+    const { wrapper } = createHarness()
+    const { result } = renderHook(
+      () => ({
+        status: useLiveHaltStatus(),
+        stop: useStopLiveTrading(),
+      }),
+      { wrapper }
+    )
+
+    await waitFor(() => expect(getLiveHaltStatus).toHaveBeenCalledTimes(1))
+
+    await act(async () => {
+      await result.current.stop.mutateAsync('operator stop')
+    })
+
+    expect(signals[0]?.aborted).toBe(true)
+    await waitFor(() => expect(getLiveHaltStatus).toHaveBeenCalledTimes(2))
+
+    await act(async () => {
+      resolveBootstrap({ report: makeSweepReport(false), readStartedAt: Date.now(), epoch: 0 })
+      await Promise.resolve()
+    })
+
+    const beforePostStopResolves = deriveHaltLatchDisplay(
+      {
+        authorized: result.current.status.authorized,
+        isPending: result.current.status.isPending,
+        isFetching: result.current.status.isFetching,
+        data: result.current.status.data,
+        error: result.current.status.error,
+      },
+      Date.now(),
+      useLiveHaltFenceStore.getState().epoch
+    )
+
+    expect(beforePostStopResolves.status).toBe('unknown')
+
+    await act(async () => {
+      resolvePostStop({
+        report: makeSweepReport(true),
+        readStartedAt: Date.now(),
+        epoch: useLiveHaltFenceStore.getState().epoch,
+      })
+      await Promise.resolve()
+    })
+
+    await waitFor(() => expect(result.current.status.data?.report.state.latched).toBe(true))
+  })
+
+  it('demotes pre-attempt released status immediately to unknown when stop POST aborts and post-settlement GET is held', async () => {
+    vi.mocked(useAuth).mockReturnValue({
+      isAuthenticated: true,
+      user: { effective_permissions: [Permission.STOP_LIVE_TRADING] },
+    } as unknown as ReturnType<typeof useAuth>)
+
+    vi.mocked(getLiveHaltStatus)
+      .mockResolvedValueOnce({
+        report: makeSweepReport(false),
+        readStartedAt: Date.now(),
+        epoch: 0,
+      })
+      .mockImplementationOnce(() => new Promise<LiveHaltStatusReadResult>(() => undefined))
+    vi.mocked(stopLiveTrading).mockRejectedValueOnce(new TypeError('Failed to fetch'))
+
+    const { wrapper } = createHarness()
+    const { result } = renderHook(
+      () => ({
+        status: useLiveHaltStatus(),
+        stop: useStopLiveTrading(),
+      }),
+      { wrapper }
+    )
+
+    await waitFor(() => expect(result.current.status.data?.report.state.latched).toBe(false))
+
+    await act(async () => {
+      await expect(result.current.stop.mutateAsync('aborted stop')).rejects.toThrow(
+        'Failed to fetch'
+      )
+    })
+
+    await waitFor(() => expect(getLiveHaltStatus).toHaveBeenCalledTimes(2))
+    const afterAbortedStop = deriveHaltLatchDisplay(
+      {
+        authorized: result.current.status.authorized,
+        isPending: result.current.status.isPending,
+        isFetching: result.current.status.isFetching,
+        data: result.current.status.data,
+        error: result.current.status.error,
+      },
+      Date.now(),
+      useLiveHaltFenceStore.getState().epoch
+    )
+
+    expect(afterAbortedStop.status).toBe('unknown')
   })
 
   it('cancels a delayed bootstrap GET on fence advance, ignores its late released response, and accepts post-event latched or failed replacement reads', async () => {
