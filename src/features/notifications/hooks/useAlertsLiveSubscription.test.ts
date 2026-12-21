@@ -1,15 +1,15 @@
 import { renderHook } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-
+import { retainAlertsSubscription } from '../../../lib/websocket/alertsSubscription'
 import { useWebSocketStore } from '../../../stores/websocket'
 import { useAlertsLiveSubscription } from './useAlertsLiveSubscription'
 
 type ConnectionHandler = (connected: boolean) => void
 
 interface MockWsClient {
-  subscribeToAlerts: ReturnType<typeof vi.fn>
-  unsubscribeFromAlerts: ReturnType<typeof vi.fn>
-  onConnection: ReturnType<typeof vi.fn>
+  subscribeToAlerts: ReturnType<typeof vi.fn<() => void>>
+  unsubscribeFromAlerts: ReturnType<typeof vi.fn<() => void>>
+  onConnection: ReturnType<typeof vi.fn<(handler: ConnectionHandler) => () => void>>
 }
 
 function buildMockClient(): {
@@ -48,7 +48,7 @@ describe('useAlertsLiveSubscription', () => {
     unmount()
   })
 
-  it('subscribes to alerts on mount and unsubscribes on unmount', () => {
+  it('subscribes to alerts on mount and unsubscribes on unmount when no other lease exists', () => {
     const { client, unsubscribeConnection } = buildMockClient()
 
     useWebSocketStore.setState({ wsClient: client as never })
@@ -64,6 +64,25 @@ describe('useAlertsLiveSubscription', () => {
 
     expect(unsubscribeConnection).toHaveBeenCalledTimes(1)
     expect(client.unsubscribeFromAlerts).toHaveBeenCalledTimes(1)
+  })
+
+  it('does not unsubscribe on unmount when a persistent shell lease is also held', () => {
+    const { client, unsubscribeConnection } = buildMockClient()
+
+    useWebSocketStore.setState({ wsClient: client as never })
+
+    const releaseShell = retainAlertsSubscription(client)
+    const { unmount } = renderHook(() => useAlertsLiveSubscription())
+
+    expect(client.subscribeToAlerts).toHaveBeenCalledTimes(1)
+
+    unmount()
+    expect(client.unsubscribeFromAlerts).not.toHaveBeenCalled()
+    expect(unsubscribeConnection).not.toHaveBeenCalled()
+
+    releaseShell()
+    expect(client.unsubscribeFromAlerts).toHaveBeenCalledTimes(1)
+    expect(unsubscribeConnection).toHaveBeenCalledTimes(1)
   })
 
   it('re-subscribes when the connection callback fires with connected=true', () => {

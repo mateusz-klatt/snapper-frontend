@@ -79,10 +79,16 @@ describe('liveSafetyTruth', () => {
             authorized: false,
             isPending: false,
             isFetching: false,
-            data: { mode: 'enabled', updatedAt: '2026-12-20T14:00:00Z', readStartedAt: NOW },
+            data: {
+              mode: 'enabled',
+              updatedAt: '2026-12-20T14:00:00Z',
+              readStartedAt: NOW,
+              epoch: 0,
+            },
             error: null,
           },
-          NOW
+          NOW,
+          0
         )
       ).toEqual({
         status: 'unknown',
@@ -100,10 +106,16 @@ describe('liveSafetyTruth', () => {
               authorized: true,
               isPending: false,
               isFetching: false,
-              data: { mode: 'enabled', updatedAt: '2026-12-20T14:00:00Z', readStartedAt: NOW },
+              data: {
+                mode: 'enabled',
+                updatedAt: '2026-12-20T14:00:00Z',
+                readStartedAt: NOW,
+                epoch: 0,
+              },
               error: new APIError('Forbidden', status, 'Forbidden'),
             },
-            NOW
+            NOW,
+            0
           )
         ).toEqual({
           status: 'unknown',
@@ -121,10 +133,16 @@ describe('liveSafetyTruth', () => {
             authorized: true,
             isPending: false,
             isFetching: false,
-            data: { mode: 'halted', updatedAt: '2026-12-20T14:00:00Z', readStartedAt: NOW },
+            data: {
+              mode: 'halted',
+              updatedAt: '2026-12-20T14:00:00Z',
+              readStartedAt: NOW,
+              epoch: 0,
+            },
             error: new APIError('Server error', 503, 'Service Unavailable'),
           },
-          NOW
+          NOW,
+          0
         )
       ).toEqual({
         status: 'unknown',
@@ -134,7 +152,7 @@ describe('liveSafetyTruth', () => {
       })
     })
 
-    it('returns loading and missing unknown states accurately', () => {
+    it('returns loading, missing, and fenced unknown states accurately', () => {
       expect(
         deriveTradingModeDisplay(
           {
@@ -144,7 +162,8 @@ describe('liveSafetyTruth', () => {
             data: undefined,
             error: null,
           },
-          NOW
+          NOW,
+          0
         )
       ).toEqual({
         status: 'unknown',
@@ -162,7 +181,8 @@ describe('liveSafetyTruth', () => {
             data: undefined,
             error: null,
           },
-          NOW
+          NOW,
+          0
         )
       ).toEqual({
         status: 'unknown',
@@ -177,14 +197,63 @@ describe('liveSafetyTruth', () => {
             authorized: true,
             isPending: false,
             isFetching: false,
-            data: { mode: null, updatedAt: null, readStartedAt: NOW },
+            data: { mode: null, updatedAt: null, readStartedAt: NOW, epoch: 0 },
             error: null,
           },
-          NOW
+          NOW,
+          0
         )
       ).toEqual({
         status: 'unknown',
         unknownReason: 'missing',
+        fetchedAt: null,
+        updatedAt: null,
+      })
+
+      expect(
+        deriveTradingModeDisplay(
+          {
+            authorized: true,
+            isPending: false,
+            isFetching: true,
+            data: {
+              mode: 'enabled',
+              updatedAt: '2026-12-20T14:00:00Z',
+              readStartedAt: NOW,
+              epoch: 0,
+            },
+            error: null,
+          },
+          NOW,
+          1
+        )
+      ).toEqual({
+        status: 'unknown',
+        unknownReason: 'loading',
+        fetchedAt: null,
+        updatedAt: null,
+      })
+
+      expect(
+        deriveTradingModeDisplay(
+          {
+            authorized: true,
+            isPending: false,
+            isFetching: false,
+            data: {
+              mode: 'enabled',
+              updatedAt: '2026-12-20T14:00:00Z',
+              readStartedAt: NOW,
+              epoch: 0,
+            },
+            error: null,
+          },
+          NOW,
+          1
+        )
+      ).toEqual({
+        status: 'unknown',
+        unknownReason: 'stale',
         fetchedAt: null,
         updatedAt: null,
       })
@@ -203,10 +272,12 @@ describe('liveSafetyTruth', () => {
               mode: 'enabled',
               updatedAt: '2026-12-20T14:00:00Z',
               readStartedAt: started95sAgo,
+              epoch: 1,
             },
             error: null,
           },
-          NOW
+          NOW,
+          1
         )
       ).toEqual({
         status: 'unknown',
@@ -221,10 +292,16 @@ describe('liveSafetyTruth', () => {
             authorized: true,
             isPending: false,
             isFetching: false,
-            data: { mode: 'enabled', updatedAt: '2026-12-20T14:00:00Z', readStartedAt: 0 },
+            data: {
+              mode: 'enabled',
+              updatedAt: '2026-12-20T14:00:00Z',
+              readStartedAt: 0,
+              epoch: 1,
+            },
             error: null,
           },
-          NOW
+          NOW,
+          1
         )
       ).toEqual({
         status: 'unknown',
@@ -243,10 +320,11 @@ describe('liveSafetyTruth', () => {
               authorized: true,
               isPending: false,
               isFetching: false,
-              data: { mode, updatedAt: '2026-12-20T14:00:00Z', readStartedAt: NOW },
+              data: { mode, updatedAt: '2026-12-20T14:00:00Z', readStartedAt: NOW, epoch: 1 },
               error: null,
             },
-            NOW
+            NOW,
+            1
           )
         ).toEqual({
           status: mode,

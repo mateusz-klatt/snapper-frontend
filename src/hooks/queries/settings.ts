@@ -1,10 +1,12 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { LIVE_TRADING_MODE_SETTING_KEY } from '../../lib/api/live-safety'
 import {
   getSettings,
   getSettingCategories,
   updateSetting,
   removeSetting,
 } from '../../lib/api/settings'
+import { fenceLiveTradingModeReads } from '../../lib/liveSafetyFence'
 import { useAppStore } from '../../stores/app'
 import { useAuth } from '../../stores/auth'
 import type { SettingResponse, SettingUpdateBody } from '../../types/api'
@@ -40,7 +42,11 @@ export const useUpdateSetting = () => {
 
   return useMutation<SettingResponse, Error, { key: string; data: SettingUpdateBody }>({
     mutationFn: ({ key, data }) => updateSetting(key, data),
-    onSuccess: () => {
+    onSuccess: (_data, variables) => {
+      if (variables.key === LIVE_TRADING_MODE_SETTING_KEY) {
+        fenceLiveTradingModeReads(queryClient, { refetch: true })
+      }
+
       void queryClient.invalidateQueries({ queryKey: queryKeys.settingsAll })
     },
   })
@@ -51,7 +57,11 @@ export const useDeleteSetting = () => {
 
   return useMutation<{ payload: string }, Error, string>({
     mutationFn: key => removeSetting(key),
-    onSuccess: () => {
+    onSuccess: (_data, key) => {
+      if (key === LIVE_TRADING_MODE_SETTING_KEY) {
+        fenceLiveTradingModeReads(queryClient, { refetch: true })
+      }
+
       void queryClient.invalidateQueries({ queryKey: queryKeys.settingsAll })
     },
   })

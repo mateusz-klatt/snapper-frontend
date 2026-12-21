@@ -14,7 +14,11 @@ import {
 import { useLiveHaltStatus, useLiveTradingMode } from '../hooks/queries/live-safety'
 import { useNow } from '../hooks/useNow'
 import { formatDateTime, formatTime } from '../lib/dateFormat'
-import { fenceLiveHaltReads, useLiveHaltFenceStore } from '../lib/liveSafetyFence'
+import {
+  fenceLiveHaltReads,
+  useLiveHaltFenceStore,
+  useLiveTradingModeFenceStore,
+} from '../lib/liveSafetyFence'
 import {
   LIVE_SAFETY_CLOCK_TICK_MS,
   deriveHaltLatchDisplay,
@@ -116,6 +120,7 @@ export const TradingSafetyBar: React.FC = () => {
   const queryClient = useQueryClient()
   const locale = useAppStore(s => s.locale)
   const now = useNow(LIVE_SAFETY_CLOCK_TICK_MS)
+  const modeFenceEpoch = useLiveTradingModeFenceStore(s => s.epoch)
   const haltFenceEpoch = useLiveHaltFenceStore(s => s.epoch)
   const [detailsOpen, setDetailsOpen] = useState(false)
   const detailsId = useId()
@@ -131,7 +136,8 @@ export const TradingSafetyBar: React.FC = () => {
       data: modeQuery.data,
       error: modeQuery.error,
     },
-    now
+    now,
+    modeFenceEpoch
   )
   const latch = deriveHaltLatchDisplay(
     {

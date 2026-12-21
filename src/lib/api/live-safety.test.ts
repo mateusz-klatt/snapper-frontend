@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { apiClient, APIError } from '../apiClient'
-import { useLiveHaltFenceStore } from '../liveSafetyFence'
+import { useLiveHaltFenceStore, useLiveTradingModeFenceStore } from '../liveSafetyFence'
 import { getCookie } from '../utils'
 import {
   LIVE_HALT_STOP_REASON_MAX_LENGTH,
@@ -80,6 +80,7 @@ describe('live-safety API client', () => {
     vi.useRealTimers()
     setNavigatorOnline(true)
     useLiveHaltFenceStore.getState().reset()
+    useLiveTradingModeFenceStore.getState().reset()
     apiClient.setTimeTravelAsOf('2026-01-01T00:00:00Z')
     apiClient.setOperatorScope('op-1')
     apiClient.setWalletScope('wallet-1')
@@ -98,6 +99,7 @@ describe('live-safety API client', () => {
       vi.setSystemTime(new Date('2026-12-20T14:00:00.000Z'))
       const expectedStart = Date.now()
       const spy = vi.spyOn(apiClient, 'request').mockImplementationOnce(async () => {
+        useLiveTradingModeFenceStore.getState().advance(false)
         vi.advanceTimersByTime(5_000)
 
         return okResponse(
@@ -118,6 +120,7 @@ describe('live-safety API client', () => {
         mode: modeValue,
         updatedAt: '2026-12-20T13:59:00Z',
         readStartedAt: expectedStart,
+        epoch: 0,
       })
     }
   )

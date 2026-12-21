@@ -6,7 +6,11 @@ import {
   isBrowserOffline,
   stopLiveTrading,
 } from '../../lib/api/live-safety'
-import { fenceLiveHaltReads, useLiveHaltFenceStore } from '../../lib/liveSafetyFence'
+import {
+  fenceLiveHaltReads,
+  useLiveHaltFenceStore,
+  useLiveTradingModeFenceStore,
+} from '../../lib/liveSafetyFence'
 import { LIVE_SAFETY_POLL_INTERVAL_MS } from '../../lib/liveSafetyTruth'
 import { useAuth } from '../../stores/auth'
 import type { LiveHaltSweepReport } from '../../types/api'
@@ -24,6 +28,7 @@ const hasEffectivePermission = (
  */
 export const useLiveTradingMode = () => {
   const { isAuthenticated, user } = useAuth()
+  const queryEpoch = useLiveTradingModeFenceStore(s => s.queryEpoch)
   const permissions = user?.effective_permissions
   const authorized =
     isAuthenticated &&
@@ -31,7 +36,7 @@ export const useLiveTradingMode = () => {
       hasEffectivePermission(permissions, Permission.CONFIGURE_SYSTEM))
 
   const query = useQuery({
-    queryKey: queryKeys.liveTradingMode,
+    queryKey: queryKeys.liveTradingModeForEpoch(queryEpoch),
     queryFn: ({ signal }) => getLiveTradingMode(signal),
     enabled: authorized,
     networkMode: 'always',

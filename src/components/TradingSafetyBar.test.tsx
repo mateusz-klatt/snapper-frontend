@@ -9,7 +9,7 @@ import {
 } from '../hooks/queries/live-safety'
 import { useNow } from '../hooks/useNow'
 import { APIError } from '../lib/api/error'
-import { useLiveHaltFenceStore } from '../lib/liveSafetyFence'
+import { useLiveHaltFenceStore, useLiveTradingModeFenceStore } from '../lib/liveSafetyFence'
 import { useAppStore } from '../stores/app'
 import { useAuth } from '../stores/auth'
 import { makeUserProfile } from '../test/factories'
@@ -131,6 +131,7 @@ describe('TradingSafetyBar', () => {
     vi.clearAllMocks()
     vi.mocked(useNow).mockReturnValue(NOW)
     useLiveHaltFenceStore.getState().reset()
+    useLiveTradingModeFenceStore.getState().reset()
     useAppStore.setState({ locale: 'ie', isConnected: false })
     vi.mocked(useStopLiveTrading).mockReturnValue({
       mutateAsync: vi.fn(),
@@ -147,7 +148,7 @@ describe('TradingSafetyBar', () => {
 
   it('shows halted + released independently with clear labels and never implies enabled', () => {
     mockModeQuery({
-      data: { mode: 'halted', updatedAt: '2026-12-20T14:00:00Z', readStartedAt: NOW },
+      data: { mode: 'halted', updatedAt: '2026-12-20T14:00:00Z', readStartedAt: NOW, epoch: 0 },
     })
     mockLatchQuery({
       data: { report: makeSweepReport({ latched: false }), readStartedAt: NOW, epoch: 0 },
@@ -187,7 +188,7 @@ describe('TradingSafetyBar', () => {
 
   it('shows enabled + latched independently, suppresses empty-sweep all-clear alongside sweep_error, and warns on confirmed protective cancels with open positions', () => {
     mockModeQuery({
-      data: { mode: 'enabled', updatedAt: '2026-12-20T14:00:00Z', readStartedAt: NOW },
+      data: { mode: 'enabled', updatedAt: '2026-12-20T14:00:00Z', readStartedAt: NOW, epoch: 0 },
     })
     mockLatchQuery({
       data: {
@@ -248,7 +249,12 @@ describe('TradingSafetyBar', () => {
 
   it('shows working cancel counts, clean empty sweep when no sweep_error, and unconfirmed protection note', () => {
     mockModeQuery({
-      data: { mode: 'reduce_only', updatedAt: '2026-12-20T14:00:00Z', readStartedAt: NOW },
+      data: {
+        mode: 'reduce_only',
+        updatedAt: '2026-12-20T14:00:00Z',
+        readStartedAt: NOW,
+        epoch: 0,
+      },
     })
     mockLatchQuery({
       data: {
@@ -311,7 +317,7 @@ describe('TradingSafetyBar', () => {
 
   it('demotes pre-fence latch snapshots immediately to unknown when the halt fence advances', () => {
     mockModeQuery({
-      data: { mode: 'halted', updatedAt: '2026-12-20T14:00:00Z', readStartedAt: NOW },
+      data: { mode: 'halted', updatedAt: '2026-12-20T14:00:00Z', readStartedAt: NOW, epoch: 0 },
     })
     mockLatchQuery({
       isFetching: true,
@@ -337,7 +343,7 @@ describe('TradingSafetyBar', () => {
   it('shows unknown independently for restricted, failed, missing, and loading states', () => {
     mockModeQuery({
       authorized: true,
-      data: { mode: 'halted', updatedAt: '2026-12-20T14:00:00Z', readStartedAt: NOW },
+      data: { mode: 'halted', updatedAt: '2026-12-20T14:00:00Z', readStartedAt: NOW, epoch: 0 },
     })
     mockLatchQuery({ authorized: false, data: undefined })
 
@@ -377,7 +383,12 @@ describe('TradingSafetyBar', () => {
     const started95sAgo = NOW - 95_000
 
     mockModeQuery({
-      data: { mode: 'enabled', updatedAt: '2026-12-20T14:00:00Z', readStartedAt: started95sAgo },
+      data: {
+        mode: 'enabled',
+        updatedAt: '2026-12-20T14:00:00Z',
+        readStartedAt: started95sAgo,
+        epoch: 0,
+      },
     })
     mockLatchQuery({
       data: { report: makeSweepReport({ latched: false }), readStartedAt: 0, epoch: 0 },
@@ -399,7 +410,7 @@ describe('TradingSafetyBar', () => {
 
   it('toggles details closed again via keyboard-accessible button and never uses hidden responsive classes on badges', () => {
     mockModeQuery({
-      data: { mode: 'halted', updatedAt: '2026-12-20T14:00:00Z', readStartedAt: NOW },
+      data: { mode: 'halted', updatedAt: '2026-12-20T14:00:00Z', readStartedAt: NOW, epoch: 0 },
     })
     mockLatchQuery({
       data: { report: makeSweepReport({ latched: false }), readStartedAt: NOW, epoch: 0 },
@@ -441,7 +452,7 @@ describe('TradingSafetyBar', () => {
       }),
     } as unknown as ReturnType<typeof useAuth>)
     mockModeQuery({
-      data: { mode: 'enabled', updatedAt: '2026-12-20T14:00:00Z', readStartedAt: NOW },
+      data: { mode: 'enabled', updatedAt: '2026-12-20T14:00:00Z', readStartedAt: NOW, epoch: 0 },
     })
     mockLatchQuery({
       data: { report: makeSweepReport({ latched: false }), readStartedAt: NOW, epoch: 0 },
