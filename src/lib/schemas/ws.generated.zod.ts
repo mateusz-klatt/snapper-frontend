@@ -298,6 +298,7 @@ export const OrderEventDataSchema = z
       'unknown',
     ]),
     reason: z.string().nullable().optional(),
+    cumulative_filled_quantity: z.number().nullable().optional(),
     wallet_public_id: z.string(),
     operator_public_id: z.string().nullable().optional(),
     user_public_id: z.string().nullable().optional(),

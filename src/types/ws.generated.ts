@@ -251,6 +251,7 @@ export type Topic27 = string | null;
 export type Exchange6 = "paper" | "kraken" | "kraken_futures" | "walutomat";
 export type Event1 = "submitted" | "accepted" | "rejected" | "cancelled" | "expired" | "replaced" | "unknown";
 export type Reason1 = string | null;
+export type CumulativeFilledQuantity = number | null;
 export type OperatorPublicId5 = string | null;
 export type UserPublicId3 = string | null;
 export type PairedGroupId2 = string | null;
@@ -1044,6 +1045,7 @@ export interface OrderEventData {
   instrument: string;
   event: Event1;
   reason?: Reason1;
+  cumulative_filled_quantity?: CumulativeFilledQuantity;
   wallet_public_id?: string;
   operator_public_id?: OperatorPublicId5;
   user_public_id?: UserPublicId3;
