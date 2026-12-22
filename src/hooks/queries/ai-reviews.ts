@@ -1,7 +1,9 @@
 import React from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import {
+  getAiReviewDetail,
   listAiReviews,
+  listMarketViews,
   listPendingAiReviews,
   submitAiReviewDecision,
 } from '../../lib/api/ai-reviews'
@@ -73,6 +75,47 @@ export const useAiReviews = (limit: number = AI_REVIEWS_DEFAULT_LIMIT) => {
     enabled: isAuthenticated && canReadDecisions,
     staleTime: 15 * 1000,
     refetchInterval: 30 * 1000,
+    throwOnError: false,
+  })
+}
+
+const MARKET_VIEWS_DEFAULT_LIMIT = 20
+
+/**
+ * Fetch one terminal AI review's exact-scope aftermath for operator audit.
+ *
+ * Gated by READ_AI_REVIEWS and deferred until the row is expanded for a
+ * terminal review so list rendering never triggers N+1 requests.
+ */
+export const useAiReviewDetail = (reviewPublicId: string | null, enabled: boolean = true) => {
+  const { isAuthenticated, hasPermission } = useAuth()
+  const canReadDecisions = hasPermission(Permission.READ_AI_REVIEWS)
+
+  return useQuery({
+    queryKey: queryKeys.aiReviewDetail(reviewPublicId),
+    queryFn: () => getAiReviewDetail(reviewPublicId as string),
+    enabled: isAuthenticated && canReadDecisions && enabled && reviewPublicId !== null,
+    staleTime: 15 * 1000,
+    throwOnError: false,
+  })
+}
+
+/**
+ * Fetch the active AI market view, recent views, and recent research rounds.
+ *
+ * Gated by READ_MARKET_VIEWS and polled softly to keep the operator overview
+ * aligned with hourly research runs.
+ */
+export const useMarketViews = (limit: number = MARKET_VIEWS_DEFAULT_LIMIT) => {
+  const { isAuthenticated, hasPermission } = useAuth()
+  const canReadMarketViews = hasPermission(Permission.READ_MARKET_VIEWS)
+
+  return useQuery({
+    queryKey: queryKeys.marketViews(limit),
+    queryFn: () => listMarketViews({ limit }),
+    enabled: isAuthenticated && canReadMarketViews,
+    staleTime: 30 * 1000,
+    refetchInterval: 60 * 1000,
     throwOnError: false,
   })
 }

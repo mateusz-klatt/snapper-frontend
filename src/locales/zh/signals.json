@@ -19,7 +19,8 @@
     "price": "价格",
     "exchange": "交易所",
     "reason": "原因：",
-    "noPrice": "暂无数据"
+    "noPrice": "暂无数据",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "刚刚",

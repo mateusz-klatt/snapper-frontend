@@ -19,7 +19,8 @@
     "price": "Kaina",
     "exchange": "Birža",
     "reason": "Priežastis:",
-    "noPrice": "Nėra duomenų"
+    "noPrice": "Nėra duomenų",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "Ką tik",

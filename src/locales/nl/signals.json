@@ -19,7 +19,8 @@
     "price": "Prijs",
     "exchange": "Beurs",
     "reason": "Reden:",
-    "noPrice": "N.v.t."
+    "noPrice": "N.v.t.",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "Zojuist",

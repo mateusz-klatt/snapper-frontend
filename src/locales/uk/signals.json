@@ -19,7 +19,8 @@
     "price": "Ціна",
     "exchange": "Біржа",
     "reason": "Причина:",
-    "noPrice": "Н/Д"
+    "noPrice": "Н/Д",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "Щойно",

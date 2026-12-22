@@ -19,7 +19,8 @@
     "price": "価格",
     "exchange": "取引所",
     "reason": "理由:",
-    "noPrice": "データなし"
+    "noPrice": "データなし",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "たった今",

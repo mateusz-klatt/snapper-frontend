@@ -19,7 +19,8 @@
     "price": "Cena",
     "exchange": "Burza",
     "reason": "Dôvod:",
-    "noPrice": "Nie je k dispozícii"
+    "noPrice": "Nie je k dispozícii",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "Práve teraz",

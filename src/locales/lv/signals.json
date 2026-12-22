@@ -19,7 +19,8 @@
     "price": "Cena",
     "exchange": "Birža",
     "reason": "Iemesls:",
-    "noPrice": "Nav datu"
+    "noPrice": "Nav datu",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "Tikko",

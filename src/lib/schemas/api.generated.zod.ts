@@ -173,6 +173,21 @@ export const AccountPositionEntrySchema = _AccountPositionEntryRawSchema as unkn
   Components['schemas']['AccountPositionEntry']
 >
 
+const _AiResearchRoundItemRawSchema = z
+  .object({
+    public_id: z.string(),
+    trigger: z.string(),
+    status: z.string(),
+    created_at: z.iso.datetime(),
+    updated_at: z.iso.datetime(),
+    resolved_at: z.iso.datetime().nullable(),
+  })
+  .strict()
+
+export const AiResearchRoundItemSchema = _AiResearchRoundItemRawSchema as unknown as z.ZodType<
+  Components['schemas']['AiResearchRoundItem']
+>
+
 const _AiReviewAftermathExecutionRawSchema = z
   .object({
     public_id: z.string(),
@@ -1048,6 +1063,33 @@ export const MarketDataCoverageExchangeSchema =
   _MarketDataCoverageExchangeRawSchema as unknown as z.ZodType<
     Components['schemas']['MarketDataCoverageExchange']
   >
+
+const _MarketViewNextEventRawSchema = z
+  .object({
+    when_utc: z.iso.datetime(),
+    name: z.string(),
+    severity: z.string(),
+  })
+  .strict()
+
+export const MarketViewNextEventSchema = _MarketViewNextEventRawSchema as unknown as z.ZodType<
+  Components['schemas']['MarketViewNextEvent']
+>
+
+const _MarketViewSourceItemRawSchema = z
+  .object({
+    public_id: z.string(),
+    market_view_public_id: z.string(),
+    ordinal: z.number().int(),
+    url: z.string(),
+    title: z.string(),
+    retrieved_at: z.iso.datetime(),
+  })
+  .strict()
+
+export const MarketViewSourceItemSchema = _MarketViewSourceItemRawSchema as unknown as z.ZodType<
+  Components['schemas']['MarketViewSourceItem']
+>
 
 const _MemoryMetricsRawSchema = z
   .object({
@@ -3183,6 +3225,31 @@ export const MarketDataCoveragePayloadSchema =
     Components['schemas']['MarketDataCoveragePayload']
   >
 
+const _MarketViewReadItemRawSchema = z
+  .object({
+    public_id: z.string(),
+    research_round_public_id: z.string(),
+    trigger: z.string(),
+    status: z.string(),
+    as_of: z.iso.datetime(),
+    submitted_at: z.iso.datetime(),
+    valid_until: z.iso.datetime(),
+    is_active: z.boolean(),
+    regime: z.string(),
+    bias: z.string(),
+    confidence: z.number(),
+    horizon_hours: z.number().int(),
+    key_risks: z.array(z.string()),
+    next_events: z.array(MarketViewNextEventSchema),
+    rationale: z.string(),
+    sources: z.array(MarketViewSourceItemSchema),
+  })
+  .strict()
+
+export const MarketViewReadItemSchema = _MarketViewReadItemRawSchema as unknown as z.ZodType<
+  Components['schemas']['MarketViewReadItem']
+>
+
 const _NotificationDeviceListResponseRawSchema = z
   .object({
     type: z.literal('notification_device_list_response'),
@@ -4997,6 +5064,19 @@ export const MarketDataCoverageResponseSchema =
     Components['schemas']['MarketDataCoverageResponse']
   >
 
+const _MarketViewOverviewResponseRawSchema = z
+  .object({
+    active_view: MarketViewReadItemSchema.nullable(),
+    views: z.array(MarketViewReadItemSchema),
+    recent_rounds: z.array(AiResearchRoundItemSchema),
+  })
+  .strict()
+
+export const MarketViewOverviewResponseSchema =
+  _MarketViewOverviewResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['MarketViewOverviewResponse']
+  >
+
 const _PairedExecutionIncidentRawSchema = z
   .object({
     type: z.literal('paired_execution_incident'),
@@ -5549,6 +5629,7 @@ const _AdminAiReviewItemRawSchema = z
     instrument_public_id: z.string(),
     selected_delegate_public_id: z.string(),
     responding_delegate_public_id: z.string().nullable(),
+    instrument: z.string().nullable().optional(),
     status: z.string(),
     decision: z.string().nullable(),
     rationale: z.string().nullable(),
@@ -6711,6 +6792,7 @@ export const DelegateCreatedResponseSchema =
 // Type exports
 export type AccountBalanceEntry = Components['schemas']['AccountBalanceEntry']
 export type AccountPositionEntry = Components['schemas']['AccountPositionEntry']
+export type AiResearchRoundItem = Components['schemas']['AiResearchRoundItem']
 export type AiReviewAftermathExecution = Components['schemas']['AiReviewAftermathExecution']
 export type AiReviewAftermathOrder = Components['schemas']['AiReviewAftermathOrder']
 export type AiReviewAftermathPosition = Components['schemas']['AiReviewAftermathPosition']
@@ -6778,6 +6860,8 @@ export type LossAnchorStatus = Components['schemas']['LossAnchorStatus']
 export type LossFundingStatus = Components['schemas']['LossFundingStatus']
 export type LossHolding = Components['schemas']['LossHolding']
 export type MarketDataCoverageExchange = Components['schemas']['MarketDataCoverageExchange']
+export type MarketViewNextEvent = Components['schemas']['MarketViewNextEvent']
+export type MarketViewSourceItem = Components['schemas']['MarketViewSourceItem']
 export type MemoryMetrics = Components['schemas']['MemoryMetrics']
 export type MessageResponse = Components['schemas']['MessageResponse']
 export type MetricDiffRow = Components['schemas']['MetricDiffRow']
@@ -6939,6 +7023,7 @@ export type JsonValue = Components['schemas']['JsonValue']
 export type OtherAccountBudget = Components['schemas']['OtherAccountBudget']
 export type LossSampleStatus = Components['schemas']['LossSampleStatus']
 export type MarketDataCoveragePayload = Components['schemas']['MarketDataCoveragePayload']
+export type MarketViewReadItem = Components['schemas']['MarketViewReadItem']
 export type NotificationDeviceListResponse = Components['schemas']['NotificationDeviceListResponse']
 export type NotificationDeviceResponse = Components['schemas']['NotificationDeviceResponse']
 export type NotificationMetricsResponse = Components['schemas']['NotificationMetricsResponse']
@@ -7051,6 +7136,7 @@ export type MarketFeedHealthResponse = Components['schemas']['MarketFeedHealthRe
 export type JsonObject = Components['schemas']['JsonObject']
 export type LiveLossStatus = Components['schemas']['LiveLossStatus']
 export type MarketDataCoverageResponse = Components['schemas']['MarketDataCoverageResponse']
+export type MarketViewOverviewResponse = Components['schemas']['MarketViewOverviewResponse']
 export type PairedExecutionIncident = Components['schemas']['PairedExecutionIncident']
 export type PairedGroupTerminalizeResponse = Components['schemas']['PairedGroupTerminalizeResponse']
 export type LoginRequest = Components['schemas']['LoginRequest']

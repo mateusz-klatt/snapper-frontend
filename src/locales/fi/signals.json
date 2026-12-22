@@ -19,7 +19,8 @@
     "price": "Hinta",
     "exchange": "Pörssi",
     "reason": "Syy:",
-    "noPrice": "Ei saatavilla"
+    "noPrice": "Ei saatavilla",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "Juuri nyt",

@@ -19,7 +19,8 @@
     "price": "စျေးနှုန်း",
     "exchange": "အိတ်ချိန်း",
     "reason": "အကြောင်းရင်း:",
-    "noPrice": "မရရှိနိုင်ပါ"
+    "noPrice": "မရရှိနိုင်ပါ",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "ယခုလေးတင်",

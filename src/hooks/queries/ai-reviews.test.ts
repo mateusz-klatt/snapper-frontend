@@ -6,18 +6,33 @@ import {
   usePendingAiReviews,
   useSubmitAiReviewDecision,
   useAiReviewActivity,
+  useAiReviewDetail,
   useAiReviews,
+  useMarketViews,
 } from './ai-reviews'
 import { aiReviewActivityQueryKey, type AiReviewActivityFrame } from '../../stores/wsDispatcher'
 import { useAuth } from '../../stores/auth'
 import {
+  getAiReviewDetail,
   listAiReviews,
+  listMarketViews,
   listPendingAiReviews,
   submitAiReviewDecision,
 } from '../../lib/api/ai-reviews'
 
 vi.mock('../../lib/api/ai-reviews', () => ({
+  getAiReviewDetail: vi.fn(() =>
+    Promise.resolve({
+      review: { public_id: 'rev-1' },
+      orders: [],
+      executions: [],
+      current_positions: [],
+    })
+  ),
   listAiReviews: vi.fn(() => Promise.resolve({ items: [], count: 0 })),
+  listMarketViews: vi.fn(() =>
+    Promise.resolve({ active_view: null, views: [], recent_rounds: [] })
+  ),
   listPendingAiReviews: vi.fn(() => Promise.resolve({ items: [], count: 0 })),
   submitAiReviewDecision: vi.fn(() =>
     Promise.resolve({ success: true, error_code: null, message: 'recorded', details: {} })
@@ -72,6 +87,7 @@ const authFor = (
 describe('ai-reviews queries', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    vi.mocked(useAuth).mockReturnValue(authFor(['read:ai_reviews'], null, 'viewer'))
   })
 
   describe('AI Reviews hooks', () => {
@@ -290,6 +306,50 @@ describe('ai-reviews queries', () => {
         ])
       })
       expect(result.current).toEqual([])
+    })
+    it('useAiReviewDetail stays disabled without permission, enabled flag, or review id', () => {
+      vi.mocked(useAuth).mockReturnValueOnce(authFor([], null, 'viewer'))
+      const noPerm = renderHook(() => useAiReviewDetail('rev-1'), { wrapper: createWrapper() })
+
+      expect(noPerm.result.current.isPending).toBe(true)
+      expect(vi.mocked(getAiReviewDetail)).not.toHaveBeenCalled()
+
+      vi.mocked(useAuth).mockReturnValueOnce(authFor(['read:ai_reviews'], null, 'viewer'))
+      const disabled = renderHook(() => useAiReviewDetail('rev-1', false), {
+        wrapper: createWrapper(),
+      })
+
+      expect(disabled.result.current.isPending).toBe(true)
+      expect(vi.mocked(getAiReviewDetail)).not.toHaveBeenCalled()
+
+      vi.mocked(useAuth).mockReturnValueOnce(authFor(['read:ai_reviews'], null, 'viewer'))
+      const missingId = renderHook(() => useAiReviewDetail(null), { wrapper: createWrapper() })
+
+      expect(missingId.result.current.isPending).toBe(true)
+      expect(vi.mocked(getAiReviewDetail)).not.toHaveBeenCalled()
+    })
+    it('useAiReviewDetail fetches detail when authorized and enabled', async () => {
+      vi.mocked(useAuth).mockReturnValue(authFor(['read:ai_reviews'], null, 'viewer'))
+      const { result } = renderHook(() => useAiReviewDetail('rev-42'), {
+        wrapper: createWrapper(),
+      })
+
+      await waitFor(() => expect(result.current.isSuccess).toBe(true))
+      expect(vi.mocked(getAiReviewDetail)).toHaveBeenCalledWith('rev-42')
+    })
+    it('useMarketViews stays disabled without READ_MARKET_VIEWS', () => {
+      vi.mocked(useAuth).mockReturnValueOnce(authFor([], null, 'viewer'))
+      const { result } = renderHook(() => useMarketViews(), { wrapper: createWrapper() })
+
+      expect(result.current.isPending).toBe(true)
+      expect(vi.mocked(listMarketViews)).not.toHaveBeenCalled()
+    })
+    it('useMarketViews fetches overview with READ_MARKET_VIEWS', async () => {
+      vi.mocked(useAuth).mockReturnValue(authFor(['read:market_views'], null, 'viewer'))
+      const { result } = renderHook(() => useMarketViews(15), { wrapper: createWrapper() })
+
+      await waitFor(() => expect(result.current.isSuccess).toBe(true))
+      expect(vi.mocked(listMarketViews)).toHaveBeenCalledWith({ limit: 15 })
     })
   })
 })

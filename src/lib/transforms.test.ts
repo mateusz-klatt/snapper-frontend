@@ -417,6 +417,7 @@ describe('Signal Transformers', () => {
       reason: 'RSI oversold',
       strategy_name: 'momentum_v1',
       price: 49500,
+      ai_review_public_id: 'rev-api-1',
     }
     const result = signalFromAPI(apiSignal)
 
@@ -425,6 +426,7 @@ describe('Signal Transformers', () => {
     expect(result.instrument).toBe('BTC/USD')
     expect(result.strategyName).toBe('momentum_v1')
     expect(result.firedAt).toEqual(new Date('2026-01-15T10:30:00Z'))
+    expect(result.aiReviewPublicId).toBe('rev-api-1')
   })
   it('transforms WebSocket signal to canonical entity', () => {
     const wsSignal: SignalData = {
@@ -441,12 +443,14 @@ describe('Signal Transformers', () => {
       strategy_name: null,
       price: null,
       fired_at: '2026-01-15T10:30:00Z',
+      ai_review_public_id: 'rev-ws-1',
     }
     const result = signalFromWS(wsSignal)
 
     expect(result.exchange).toBe('kraken')
     expect(result.strategyName).toBeNull()
     expect(result.firedAt).toEqual(new Date('2026-01-15T10:30:00Z'))
+    expect(result.aiReviewPublicId).toBe('rev-ws-1')
   })
   it('throws when fired_at and timestamp are missing in WebSocket signal', () => {
     const wsSignal = {
@@ -492,6 +496,7 @@ describe('Signal Transformers', () => {
     expect(result.firedAt).toBeDefined()
     expect(result.firedAt).toEqual(new Date('2026-01-15T10:30:00Z'))
     expect(result.strategyName).toBeNull()
+    expect(result.aiReviewPublicId).toBeNull()
   })
   it('falls back to timestamp when fired_at is undefined in WS signal', () => {
     const wsSignal = {
@@ -509,6 +514,7 @@ describe('Signal Transformers', () => {
 
     expect(result.firedAt).toEqual(new Date('2026-01-15T10:30:00Z'))
     expect(result.timestamp).toEqual(new Date('2026-01-15T10:30:00Z'))
+    expect(result.aiReviewPublicId).toBeNull()
   })
 })
 describe('Position Transformers', () => {
@@ -1361,12 +1367,14 @@ describe('Safe API Transformers', () => {
       price: 50000,
       strategy_name: 'macd',
       fired_at: '2026-01-15T10:00:00Z',
+      ai_review_public_id: 'rev-env-1',
     }
     const data = signalDataFromEnvelope(envelope)
 
     expect(data.public_id).toBe('uuid-3')
     expect(data.strategy_name).toBe('macd')
     expect(data.fired_at).toBe('2026-01-15T10:00:00Z')
+    expect(data.ai_review_public_id).toBe('rev-env-1')
     expect(data.type).toBe('signal')
     expect(data.timestamp).toBe('2026-01-15T10:00:00Z')
   })
@@ -1387,5 +1395,6 @@ describe('Safe API Transformers', () => {
     const data = signalDataFromEnvelope(envelope)
 
     expect(data.fired_at).toBe('2026-01-15T10:30:00Z')
+    expect(data.ai_review_public_id).toBeUndefined()
   })
 })

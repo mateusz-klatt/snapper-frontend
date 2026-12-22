@@ -19,7 +19,8 @@
     "price": "Pris",
     "exchange": "Börs",
     "reason": "Orsak:",
-    "noPrice": "Ej tillgängligt"
+    "noPrice": "Ej tillgängligt",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "Just nu",

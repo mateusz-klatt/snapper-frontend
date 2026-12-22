@@ -40,6 +40,14 @@ const SignalCard: React.FC<{ signal: Signal }> = ({ signal }) => {
               {signal.strategyName}
             </span>
           )}
+          {Boolean(signal.aiReviewPublicId) && (
+            <span
+              data-testid='signal-ai-reviewed-badge'
+              className='rounded-md bg-brand-50 px-2 py-1 text-xs font-medium text-brand-700'
+            >
+              {t('card.aiReviewed')}
+            </span>
+          )}
         </div>
         <div className='text-xs text-muted-500'>{formatTime(signal.firedAt)}</div>
       </div>

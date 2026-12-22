@@ -60,8 +60,39 @@
     "emptyMessage": "ဖြေရှင်းပြီး CONSULT ပြန်လည်သုံးသပ်မှုများသည် ကိုယ်စားလှယ်၏ ဆုံးဖြတ်ချက်နှင့် အကြောင်းပြချက်နှင့်အတူ ဤနေရာတွင် ပေါ်လာမည်။",
     "columns": {
       "rationale": "အကြောင်းပြချက်",
-      "decidedAt": "ဆုံးဖြတ်သည့်အချိန်"
+      "decidedAt": "ဆုံးဖြတ်သည့်အချိန်",
+      "strategy": "Strategy",
+      "details": "Details"
     },
-    "decisionPending": "စောင့်ဆိုင်းဆဲ"
+    "decisionPending": "စောင့်ဆိုင်းဆဲ",
+    "showDetails": "Details",
+    "hideDetails": "Hide",
+    "detailAriaLabel": "Toggle details for review {{reviewId}}",
+    "fullRationale": "Full rationale",
+    "noRationale": "No rationale recorded",
+    "signalContext": "Signal snapshot",
+    "closePrice": "Close: {{price}}",
+    "proposedStrength": "Strength: {{strength}}",
+    "aftermathTitle": "Execution aftermath",
+    "aftermathLoading": "Loading aftermath…",
+    "aftermathError": "Failed to load aftermath: {{message}}",
+    "aftermathPending": "Aftermath becomes available once the review resolves.",
+    "aftermathCounts": "Orders: {{orders}} · Fills: {{executions}} · Current positions: {{positions}}"
+  },
+  "research": {
+    "title": "AI Market Research",
+    "loading": "Loading market research…",
+    "loadError": "Failed to load market research: {{message}}",
+    "emptyTitle": "No market views yet",
+    "emptyMessage": "Completed AI research rounds and market views will appear here.",
+    "activeBadge": "Active view",
+    "expiredBadge": "Expired",
+    "regimeLabel": "Regime: {{regime}}",
+    "biasLabel": "Bias: {{bias}}",
+    "confidenceLabel": "Confidence: {{confidence}}%",
+    "validUntilLabel": "Valid until {{time}}",
+    "keyRisksLabel": "Key risks",
+    "sourcesLabel": "Sources ({{count}})",
+    "roundsSummary": "Recent rounds: {{completed}} completed · {{pending}} pending · {{superseded}} superseded"
   }
 }

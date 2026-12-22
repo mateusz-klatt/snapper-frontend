@@ -19,7 +19,8 @@
     "price": "Precio",
     "exchange": "Plataforma de intercambio",
     "reason": "Motivo:",
-    "noPrice": "N/D"
+    "noPrice": "N/D",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "Justo ahora",

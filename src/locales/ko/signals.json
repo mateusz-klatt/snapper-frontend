@@ -19,7 +19,8 @@
     "price": "가격",
     "exchange": "거래소",
     "reason": "사유:",
-    "noPrice": "데이터 없음"
+    "noPrice": "데이터 없음",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "방금 전",

@@ -19,7 +19,8 @@
     "price": "Preț",
     "exchange": "Bursă",
     "reason": "Motiv:",
-    "noPrice": "Indisponibil"
+    "noPrice": "Indisponibil",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "Chiar acum",

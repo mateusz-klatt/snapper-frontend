@@ -82,6 +82,7 @@ interface SignalApiInput {
   strategy_name?: string | null | undefined
   price?: number | null | undefined
   fired_at?: string | undefined
+  ai_review_public_id?: string | null | undefined
 }
 
 function requireTimestamp(value: unknown, context: string): string {
@@ -267,6 +268,7 @@ export function signalFromAPI(api: SignalApiInput): Signal {
     strategyName: api.strategy_name ?? null,
     price: api.price ?? null,
     firedAt: new Date(api.fired_at ?? api.timestamp),
+    aiReviewPublicId: api.ai_review_public_id ?? null,
   }
 }
 
@@ -287,6 +289,7 @@ export function signalFromWS(ws: WsSignalData): Signal {
     strategyName: ws.strategy_name ?? null,
     price: ws.price ?? null,
     firedAt: new Date(firedAtSource),
+    aiReviewPublicId: ws.ai_review_public_id ?? null,
   }
 }
 
@@ -482,6 +485,9 @@ export function signalDataFromEnvelope(env: WsSignalData): WsSignalData {
     reason: env.reason,
     ...(env.price === undefined ? {} : { price: env.price }),
     ...(env.strategy_name === undefined ? {} : { strategy_name: env.strategy_name }),
+    ...(env.ai_review_public_id === undefined
+      ? {}
+      : { ai_review_public_id: env.ai_review_public_id }),
     fired_at: env.fired_at,
   }
 }

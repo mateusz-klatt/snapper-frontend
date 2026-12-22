@@ -19,7 +19,8 @@
     "price": "Giá",
     "exchange": "Sàn",
     "reason": "Lý do:",
-    "noPrice": "Không có dữ liệu"
+    "noPrice": "Không có dữ liệu",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "Vừa xong",

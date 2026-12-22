@@ -19,7 +19,8 @@
     "price": "Cena",
     "exchange": "Berza",
     "reason": "Razlog:",
-    "noPrice": "N/D"
+    "noPrice": "N/D",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "Upravo sada",

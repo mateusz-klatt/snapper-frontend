@@ -156,6 +156,9 @@ export const queryKeys = {
    */
   pendingAiReviewsAll: ['ai-reviews', 'pending'] as const,
   aiReviews: (limit: number | null) => ['ai-reviews', 'all', limit] as const,
+  aiReviewDetail: (reviewPublicId: string | null) =>
+    ['ai-reviews', 'detail', reviewPublicId] as const,
+  marketViews: (limit: number | null) => ['market-views', limit] as const,
 
   ordersAll: ['orders'] as const,
   positionsAll: ['positions'] as const,

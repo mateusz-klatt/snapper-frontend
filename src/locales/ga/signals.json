@@ -19,7 +19,8 @@
     "price": "Praghas",
     "exchange": "Malartán",
     "reason": "Cúis:",
-    "noPrice": "N/B"
+    "noPrice": "N/B",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "Anois díreach",

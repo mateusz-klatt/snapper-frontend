@@ -19,7 +19,8 @@
     "price": "Ár",
     "exchange": "Tőzsde",
     "reason": "Indok:",
-    "noPrice": "Nem érhető el"
+    "noPrice": "Nem érhető el",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "Épp most",
