@@ -787,4 +787,45 @@ describe('Signals', () => {
       selector: (s: Record<string, unknown>) => unknown
     ) => selector({ asOf: null, isTimeTraveling: false })) as never)
   })
+  it('renders an AI reviewed badge when aiReviewPublicId is present and omits it otherwise', async () => {
+    vi.mocked(getSignals).mockResolvedValueOnce({
+      payload: [
+        {
+          type: 'signal',
+          public_id: 'sig-ai',
+          instrument: 'BTC-USD',
+          exchange: 'kraken',
+          timestamp: new Date().toISOString(),
+          fired_at: new Date().toISOString(),
+          side: 'buy',
+          strength: 0.5,
+          reason: 'Reviewed signal',
+          strategy_name: 'heartbeat_consult',
+          price: 50000,
+          ai_review_public_id: 'rev-123',
+        },
+        {
+          type: 'signal',
+          public_id: 'sig-plain',
+          instrument: 'ETH-USD',
+          exchange: 'kraken',
+          timestamp: new Date().toISOString(),
+          fired_at: new Date().toISOString(),
+          side: 'buy',
+          strength: 0.5,
+          reason: 'Plain signal',
+          strategy_name: 'macd',
+          price: 3000,
+          ai_review_public_id: null,
+        },
+      ],
+      count: 2,
+    } as never)
+    const qc = createTestQueryClient()
+
+    renderSignals(qc)
+    await screen.findByText('BTC-USD')
+    expect(screen.getAllByTestId('signal-ai-reviewed-badge')).toHaveLength(1)
+    expect(screen.getByText('AI reviewed')).toBeInTheDocument()
+  })
 })

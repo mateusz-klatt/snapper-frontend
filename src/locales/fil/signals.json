@@ -19,7 +19,8 @@
     "price": "Presyo",
     "exchange": "Palitan",
     "reason": "Dahilan:",
-    "noPrice": "Hindi available"
+    "noPrice": "Hindi available",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "Ngayon lang",

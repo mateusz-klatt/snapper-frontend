@@ -8,7 +8,9 @@ import type { AiReviewActivityFrame } from '../../stores/wsDispatcher'
 const mockUseAuth = vi.fn()
 const mockUsePendingAiReviews = vi.fn()
 const mockUseAiReviewActivity = vi.fn()
+const mockUseAiReviewDetail = vi.fn()
 const mockUseAiReviews = vi.fn()
+const mockUseMarketViews = vi.fn()
 const mockSubmitMutate = vi.fn()
 
 const auditAuth = () => ({
@@ -43,7 +45,9 @@ vi.mock('../../stores/auth', () => ({
 vi.mock('../../hooks/queries/ai-reviews', () => ({
   usePendingAiReviews: () => mockUsePendingAiReviews(),
   useAiReviewActivity: () => mockUseAiReviewActivity(),
+  useAiReviewDetail: (...args: unknown[]) => mockUseAiReviewDetail(...args),
   useAiReviews: () => mockUseAiReviews(),
+  useMarketViews: () => mockUseMarketViews(),
   useSubmitAiReviewDecision: () => mockUseSubmitAiReviewDecision(),
 }))
 
@@ -81,10 +85,20 @@ describe('AiReviewInbox', () => {
       data: { items: [], count: 0 },
     })
     mockUseAiReviewActivity.mockReturnValue([])
+    mockUseAiReviewDetail.mockReturnValue({
+      isLoading: false,
+      error: null,
+      data: undefined,
+    })
     mockUseAiReviews.mockReturnValue({
       isLoading: false,
       error: null,
       data: { items: [], count: 0 },
+    })
+    mockUseMarketViews.mockReturnValue({
+      isLoading: false,
+      error: null,
+      data: { active_view: null, views: [], recent_rounds: [] },
     })
   })
 
@@ -627,5 +641,307 @@ describe('AiReviewInbox', () => {
     expect(screen.getByText('Showing 50 of 60 buffered')).toBeTruthy()
     expect(screen.queryByTestId('ai-review-activity-row-rev-0')).toBeNull()
     expect(screen.getByTestId('ai-review-activity-row-rev-59')).toBeTruthy()
+  })
+
+  it('hides the market research section without READ_MARKET_VIEWS', () => {
+    renderWithProviders(<AiReviewInbox />)
+    expect(screen.queryByTestId('market-research-section')).toBeNull()
+  })
+
+  it('renders market research loading, error, and empty states when permitted', () => {
+    mockUseAuth.mockReturnValue({
+      user: { role: 'operator', delegate_public_id: null },
+      hasPermission: (permission: string) =>
+        permission === 'read:ai_reviews' || permission === 'read:market_views',
+    })
+    mockUseMarketViews.mockReturnValueOnce({ isLoading: true, error: null, data: undefined })
+    const { rerender } = renderWithProviders(<AiReviewInbox />)
+
+    expect(screen.getByText(/Loading market research/)).toBeTruthy()
+
+    mockUseMarketViews.mockReturnValueOnce({
+      isLoading: false,
+      error: new Error('research 503'),
+      data: undefined,
+    })
+    rerender(
+      <QueryClientProvider
+        client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
+      >
+        <AiReviewInbox />
+      </QueryClientProvider>
+    )
+    expect(screen.getByText(/research 503/)).toBeTruthy()
+
+    mockUseMarketViews.mockReturnValueOnce({
+      isLoading: false,
+      error: null,
+      data: { active_view: null, views: [], recent_rounds: [] },
+    })
+    rerender(
+      <QueryClientProvider
+        client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
+      >
+        <AiReviewInbox />
+      </QueryClientProvider>
+    )
+    expect(screen.getByText('No market views yet')).toBeTruthy()
+  })
+
+  it('renders active market view details with risks, sources, and round counts', () => {
+    mockUseAuth.mockReturnValue({
+      user: { role: 'operator', delegate_public_id: null },
+      hasPermission: (permission: string) =>
+        permission === 'read:ai_reviews' || permission === 'read:market_views',
+    })
+    mockUseMarketViews.mockReturnValue({
+      isLoading: false,
+      error: null,
+      data: {
+        active_view: {
+          public_id: 'mv-1',
+          research_round_public_id: 'round-1',
+          trigger: 'periodic',
+          status: 'completed',
+          as_of: '2026-12-22T10:00:00Z',
+          submitted_at: '2026-12-22T10:01:00Z',
+          valid_until: '2026-12-22T14:00:00Z',
+          is_active: true,
+          regime: 'risk_on',
+          bias: 'longs_ok',
+          confidence: 0.82,
+          horizon_hours: 4,
+          key_risks: ['CPI surprise', 'Liquidity drop'],
+          next_events: [],
+          rationale: 'Macro tape favors controlled longs.',
+          sources: [
+            {
+              public_id: 'src-1',
+              market_view_public_id: 'mv-1',
+              ordinal: 0,
+              url: 'https://example.com/1',
+              title: 'Brief',
+              retrieved_at: '2026-12-22T10:00:00Z',
+            },
+          ],
+        },
+        views: [],
+        recent_rounds: [
+          {
+            public_id: 'r-1',
+            trigger: 'periodic',
+            status: 'completed',
+            created_at: '2026-12-22T10:00:00Z',
+            updated_at: '2026-12-22T10:01:00Z',
+            resolved_at: '2026-12-22T10:01:00Z',
+          },
+          {
+            public_id: 'r-2',
+            trigger: 'periodic',
+            status: 'pending',
+            created_at: '2026-12-22T11:00:00Z',
+            updated_at: '2026-12-22T11:00:00Z',
+            resolved_at: null,
+          },
+          {
+            public_id: 'r-3',
+            trigger: 'periodic',
+            status: 'superseded',
+            created_at: '2026-12-22T09:00:00Z',
+            updated_at: '2026-12-22T09:30:00Z',
+            resolved_at: '2026-12-22T09:30:00Z',
+          },
+        ],
+      },
+    })
+    renderWithProviders(<AiReviewInbox />)
+    expect(screen.getByText('Active view')).toBeTruthy()
+    expect(screen.getByText('Regime: risk_on')).toBeTruthy()
+    expect(screen.getByText('Bias: longs_ok')).toBeTruthy()
+    expect(screen.getByText('Confidence: 82%')).toBeTruthy()
+    expect(screen.getByText('CPI surprise')).toBeTruthy()
+    expect(screen.getByText('Sources (1)')).toBeTruthy()
+    expect(screen.getByText(/1 completed · 1 pending · 1 superseded/)).toBeTruthy()
+  })
+
+  it('renders expired market view fallback without risks and rounds-only overview', () => {
+    mockUseAuth.mockReturnValue({
+      user: { role: 'operator', delegate_public_id: null },
+      hasPermission: (permission: string) =>
+        permission === 'read:ai_reviews' || permission === 'read:market_views',
+    })
+    mockUseMarketViews.mockReturnValueOnce({
+      isLoading: false,
+      error: null,
+      data: {
+        active_view: null,
+        views: [
+          {
+            public_id: 'mv-expired',
+            research_round_public_id: 'round-exp',
+            trigger: 'periodic',
+            status: 'completed',
+            as_of: '2026-12-22T05:00:00Z',
+            submitted_at: '2026-12-22T05:01:00Z',
+            valid_until: '2026-12-22T07:00:00Z',
+            is_active: false,
+            regime: 'neutral',
+            bias: 'neutral',
+            confidence: 0.5,
+            horizon_hours: 2,
+            key_risks: [],
+            next_events: [],
+            rationale: 'Expired summary.',
+            sources: [],
+          },
+        ],
+        recent_rounds: [],
+      },
+    })
+    const { rerender } = renderWithProviders(<AiReviewInbox />)
+
+    expect(screen.getByText('Expired')).toBeTruthy()
+    expect(screen.queryByText('Key risks')).toBeNull()
+
+    mockUseMarketViews.mockReturnValueOnce({
+      isLoading: false,
+      error: null,
+      data: {
+        active_view: null,
+        views: [],
+        recent_rounds: [
+          {
+            public_id: 'r-only',
+            trigger: 'periodic',
+            status: 'pending',
+            created_at: '2026-12-22T11:00:00Z',
+            updated_at: '2026-12-22T11:00:00Z',
+            resolved_at: null,
+          },
+        ],
+      },
+    })
+    rerender(
+      <QueryClientProvider
+        client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
+      >
+        <AiReviewInbox />
+      </QueryClientProvider>
+    )
+    expect(screen.queryByTestId('market-view-card')).toBeNull()
+    expect(screen.getByText(/0 completed · 1 pending · 0 superseded/)).toBeTruthy()
+  })
+
+  it('expands decision details with resolved instrument, strategy, signal snapshot, and aftermath', () => {
+    mockUseAiReviews.mockReturnValue({
+      isLoading: false,
+      error: null,
+      data: {
+        items: [
+          _decidedItem({
+            review_public_id: 'rev-expand',
+            instrument: 'ETH-USD',
+            signal_envelope: {
+              strategy: 'heartbeat_consult',
+              proposed_side: 'buy',
+              close: 3400.5,
+              proposed_strength: 0.25,
+            },
+            rationale: 'Full untruncated explanation.',
+          }),
+        ],
+        count: 1,
+      },
+    })
+    mockUseAiReviewDetail.mockReturnValue({
+      isLoading: false,
+      error: null,
+      data: {
+        orders: [{}],
+        executions: [{}, {}],
+        current_positions: [{}],
+      },
+    })
+    renderWithProviders(<AiReviewInbox />)
+    expect(screen.getByText('ETH-USD')).toBeTruthy()
+    expect(screen.getByText('heartbeat_consult')).toBeTruthy()
+    expect(screen.getByText('buy')).toBeTruthy()
+
+    const toggle = screen.getByTestId('toggle-ai-decision-rev-expand')
+
+    fireEvent.click(toggle)
+    expect(screen.getByTestId('ai-decision-detail-rev-expand')).toBeTruthy()
+    expect(screen.getByText('Close: 3400.5')).toBeTruthy()
+    expect(screen.getByText('Strength: 0.25')).toBeTruthy()
+    expect(screen.getByText('Orders: 1 · Fills: 2 · Current positions: 1')).toBeTruthy()
+    expect(mockUseAiReviewDetail).toHaveBeenCalledWith('rev-expand', true)
+
+    fireEvent.click(toggle)
+    expect(screen.queryByTestId('ai-decision-detail-rev-expand')).toBeNull()
+  })
+
+  it('covers decision detail pending, loading, error, empty rationale, and symbol fallback states', () => {
+    mockUseAiReviews.mockReturnValue({
+      isLoading: false,
+      error: null,
+      data: {
+        items: [
+          _decidedItem({
+            review_public_id: 'rev-pend-det',
+            status: 'pending',
+            decision: null,
+            rationale: '',
+            resolved_at: null,
+            instrument: null,
+            signal_envelope: { symbol: 'SOL-USD' },
+          }),
+          _decidedItem({
+            review_public_id: 'rev-term-load',
+            status: 'timeout',
+            decision: null,
+            rationale: null,
+            resolved_at: null,
+            instrument: null,
+            signal_envelope: null,
+          }),
+        ],
+        count: 2,
+      },
+    })
+    mockUseAiReviewDetail.mockImplementation((id: string | null) => {
+      if (id === 'rev-term-load') {
+        return { isLoading: true, error: null, data: undefined }
+      }
+
+      return { isLoading: false, error: null, data: undefined }
+    })
+    renderWithProviders(<AiReviewInbox />)
+    expect(screen.getByText('SOL-USD')).toBeTruthy()
+    expect(screen.getAllByText('strat-1')).toHaveLength(2)
+
+    fireEvent.click(screen.getByTestId('toggle-ai-decision-rev-pend-det'))
+    expect(screen.getByText('No rationale recorded')).toBeTruthy()
+    expect(screen.getByText('Aftermath becomes available once the review resolves.')).toBeTruthy()
+
+    fireEvent.click(screen.getByTestId('toggle-ai-decision-rev-term-load'))
+    expect(screen.getByText(/Loading aftermath/)).toBeTruthy()
+
+    mockUseAiReviewDetail.mockReturnValue({
+      isLoading: false,
+      error: new Error('detail 500'),
+      data: undefined,
+    })
+    fireEvent.click(screen.getByTestId('toggle-ai-decision-rev-term-load'))
+    fireEvent.click(screen.getByTestId('toggle-ai-decision-rev-term-load'))
+    expect(screen.getByText(/detail 500/)).toBeTruthy()
+
+    mockUseAiReviewDetail.mockReturnValue({
+      isLoading: false,
+      error: null,
+      data: undefined,
+    })
+    fireEvent.click(screen.getByTestId('toggle-ai-decision-rev-term-load'))
+    fireEvent.click(screen.getByTestId('toggle-ai-decision-rev-term-load'))
+    expect(screen.queryByText(/detail 500/)).toBeNull()
   })
 })

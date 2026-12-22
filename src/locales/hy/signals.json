@@ -19,7 +19,8 @@
     "price": "Գին",
     "exchange": "Բորսա",
     "reason": "Պատճառ՝",
-    "noPrice": "Հասանելի չէ"
+    "noPrice": "Հասանելի չէ",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "Հենց հիմա",

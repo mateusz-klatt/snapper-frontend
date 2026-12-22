@@ -19,7 +19,8 @@
     "price": "ราคา",
     "exchange": "ตลาดซื้อขาย",
     "reason": "เหตุผล:",
-    "noPrice": "ไม่มีข้อมูล"
+    "noPrice": "ไม่มีข้อมูล",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "เมื่อครู่นี้",

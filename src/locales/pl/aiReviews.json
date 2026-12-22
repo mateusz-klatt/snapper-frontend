@@ -60,8 +60,39 @@
     "emptyMessage": "Rozstrzygnięte przeglądy CONSULT pojawią się tutaj wraz z decyzją i uzasadnieniem delegata.",
     "columns": {
       "rationale": "Uzasadnienie",
-      "decidedAt": "Zdecydowano"
+      "decidedAt": "Zdecydowano",
+      "strategy": "Strategia",
+      "details": "Szczegóły"
     },
-    "decisionPending": "Oczekuje"
+    "decisionPending": "Oczekuje",
+    "showDetails": "Szczegóły",
+    "hideDetails": "Ukryj",
+    "detailAriaLabel": "Przełącz szczegóły przeglądu {{reviewId}}",
+    "fullRationale": "Pełne uzasadnienie",
+    "noRationale": "Brak zapisanego uzasadnienia",
+    "signalContext": "Migawka sygnału",
+    "closePrice": "Zamknięcie: {{price}}",
+    "proposedStrength": "Siła: {{strength}}",
+    "aftermathTitle": "Skutki wykonawcze",
+    "aftermathLoading": "Ładowanie skutków…",
+    "aftermathError": "Nie udało się załadować skutków: {{message}}",
+    "aftermathPending": "Skutki będą dostępne po rozstrzygnięciu przeglądu.",
+    "aftermathCounts": "Zlecenia: {{orders}} · Wykonania: {{executions}} · Bieżące pozycje: {{positions}}"
+  },
+  "research": {
+    "title": "Badania rynku AI",
+    "loading": "Ładowanie badań rynku…",
+    "loadError": "Nie udało się załadować badań rynku: {{message}}",
+    "emptyTitle": "Brak ocen rynku",
+    "emptyMessage": "Zakończone rundy badawcze AI oraz oceny rynku pojawią się tutaj.",
+    "activeBadge": "Aktywna ocena",
+    "expiredBadge": "Wygasła",
+    "regimeLabel": "Reżim: {{regime}}",
+    "biasLabel": "Nastawienie: {{bias}}",
+    "confidenceLabel": "Pewność: {{confidence}}%",
+    "validUntilLabel": "Ważna do {{time}}",
+    "keyRisksLabel": "Główne ryzyka",
+    "sourcesLabel": "Źródła ({{count}})",
+    "roundsSummary": "Ostatnie rundy: {{completed}} zakończone · {{pending}} oczekujące · {{superseded}} zastąpione"
   }
 }

@@ -19,7 +19,8 @@
     "price": "Fiyat",
     "exchange": "Borsa",
     "reason": "Neden:",
-    "noPrice": "Yok"
+    "noPrice": "Yok",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "Az önce",

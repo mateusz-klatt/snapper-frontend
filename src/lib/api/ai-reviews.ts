@@ -4,9 +4,13 @@ import {
   PendingReviewListResponseSchema,
   AiReviewDecisionResponseSchema,
   AdminAiReviewListResponseSchema,
+  AiReviewAftermathResponseSchema,
+  MarketViewOverviewResponseSchema,
   type PendingReviewListResponse,
   type AiReviewDecisionResponse,
   type AdminAiReviewListResponse,
+  type AiReviewAftermathResponse,
+  type MarketViewOverviewResponse,
 } from '../schemas/api.generated.zod'
 
 export async function listAiReviews(
@@ -62,4 +66,31 @@ export async function submitAiReviewDecision(
   )
 
   return validateResponse(data, AiReviewDecisionResponseSchema, '/ai-reviews/decision POST')
+}
+
+export async function getAiReviewDetail(
+  reviewPublicId: string
+): Promise<AiReviewAftermathResponse> {
+  const data = await apiClient.requestJSON(
+    `/api/ai-reviews/${encodeURIComponent(reviewPublicId)}/detail`,
+    { method: 'GET' }
+  )
+
+  return validateResponse(data, AiReviewAftermathResponseSchema, '/ai-reviews/detail')
+}
+
+export async function listMarketViews(
+  params: Readonly<{ limit?: number | undefined }> = {}
+): Promise<MarketViewOverviewResponse> {
+  const search = new URLSearchParams()
+
+  if (params.limit !== undefined) {
+    search.set('limit', String(params.limit))
+  }
+
+  const qs = search.toString()
+  const path = qs ? `/api/market-views?${qs}` : '/api/market-views'
+  const data = await apiClient.requestJSON(path, { method: 'GET' })
+
+  return validateResponse(data, MarketViewOverviewResponseSchema, '/market-views')
 }

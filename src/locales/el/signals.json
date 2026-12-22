@@ -19,7 +19,8 @@
     "price": "Τιμή",
     "exchange": "Ανταλλακτήριο",
     "reason": "Αιτία:",
-    "noPrice": "Μη διαθέσιμο"
+    "noPrice": "Μη διαθέσιμο",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "Μόλις τώρα",

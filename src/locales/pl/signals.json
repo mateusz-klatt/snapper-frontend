@@ -19,7 +19,8 @@
     "price": "Cena",
     "exchange": "Giełda",
     "reason": "Powód:",
-    "noPrice": "N/D"
+    "noPrice": "N/D",
+    "aiReviewed": "Zweryfikowano przez AI"
   },
   "time": {
     "justNow": "Przed chwilą",

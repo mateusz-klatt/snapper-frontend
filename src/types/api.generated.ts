@@ -49,6 +49,7 @@ type OpenApiOperationDeleteDeviceApiDevicesDevicePublicIdDelete = Operations["de
 type OpenApiOperationDenyConsentApiMcpOauthConsentDenyPost = Operations["deny_consent_api_mcp_oauth_consent_deny_post"];
 type OpenApiOperationDetachViewerFromDeskApiAuthDesksOperatorPublicIdMembersUsernameDelete = Operations["detach_viewer_from_desk_api_auth_desks__operator_public_id__members__username__delete"];
 type OpenApiOperationGetAiReviewAftermathRouteApiAiReviewsReviewPublicIdAftermathGet = Operations["get_ai_review_aftermath_route_api_ai_reviews__review_public_id__aftermath_get"];
+type OpenApiOperationGetAiReviewDetailRouteApiAiReviewsReviewPublicIdDetailGet = Operations["get_ai_review_detail_route_api_ai_reviews__review_public_id__detail_get"];
 type OpenApiOperationGetAlertEventApiAlertsAlertPublicIdGet = Operations["get_alert_event_api_alerts__alert_public_id__get"];
 type OpenApiOperationGetAllSettingsApiSettingsGet = Operations["get_all_settings_api_settings_get"];
 type OpenApiOperationGetBacktestApiBacktestsRunIdGet = Operations["get_backtest_api_backtests__run_id__get"];
@@ -122,6 +123,7 @@ type OpenApiOperationListDelegatesApiAiDelegatesGet = Operations["list_delegates
 type OpenApiOperationListDeskMembersApiAuthDesksOperatorPublicIdMembersGet = Operations["list_desk_members_api_auth_desks__operator_public_id__members_get"];
 type OpenApiOperationListDevicePrefsApiDevicesDevicePublicIdPrefsGet = Operations["list_device_prefs_api_devices__device_public_id__prefs_get"];
 type OpenApiOperationListDevicesApiDevicesGet = Operations["list_devices_api_devices_get"];
+type OpenApiOperationListMarketViewsOverviewRouteApiMarketViewsGet = Operations["list_market_views_overview_route_api_market_views_get"];
 type OpenApiOperationListOpenCyclesApiPositionCyclesOpenGet = Operations["list_open_cycles_api_position_cycles_open_get"];
 type OpenApiOperationListOperatorsApiOperatorsGet = Operations["list_operators_api_operators_get"];
 type OpenApiOperationListPairedExecutionIncidentsApiPairedExecutionIncidentsGet = Operations["list_paired_execution_incidents_api_paired_execution_incidents_get"];
@@ -291,8 +293,14 @@ export type Paths = {
     "/api/ai-reviews/{review_public_id}/aftermath": OpenApiPathItem<{
         get: OpenApiOperationGetAiReviewAftermathRouteApiAiReviewsReviewPublicIdAftermathGet;
     }>;
+    "/api/ai-reviews/{review_public_id}/detail": OpenApiPathItem<{
+        get: OpenApiOperationGetAiReviewDetailRouteApiAiReviewsReviewPublicIdDetailGet;
+    }>;
     "/api/ai-reviews": OpenApiPathItem<{
         get: OpenApiOperationListAiReviewsRouteApiAiReviewsGet;
+    }>;
+    "/api/market-views": OpenApiPathItem<{
+        get: OpenApiOperationListMarketViewsOverviewRouteApiMarketViewsGet;
     }>;
     "/api/processes/available": OpenApiPathItem<{
         get: OpenApiOperationListAvailableProcessesApiProcessesAvailableGet;
@@ -677,6 +685,7 @@ export type Components = {
             instrument_public_id: string;
             selected_delegate_public_id: string;
             responding_delegate_public_id: string | null;
+            instrument?: string | null | undefined;
             status: string;
             decision: string | null;
             rationale: string | null;
@@ -690,6 +699,14 @@ export type Components = {
         AdminAiReviewListResponse: {
             items: Components["schemas"]["AdminAiReviewItem"][];
             count: number;
+        };
+        AiResearchRoundItem: {
+            public_id: string;
+            trigger: string;
+            status: string;
+            created_at: string;
+            updated_at: string;
+            resolved_at: string | null;
         };
         AiReviewAftermathExecution: {
             public_id: string;
@@ -2328,6 +2345,42 @@ export type Components = {
             session_id: string;
             topic?: string | null | undefined;
             payload: Components["schemas"]["MarketSnapshotFreshnessData"];
+        };
+        MarketViewNextEvent: {
+            when_utc: string;
+            name: string;
+            severity: string;
+        };
+        MarketViewOverviewResponse: {
+            active_view: Components["schemas"]["MarketViewReadItem"] | null;
+            views: Components["schemas"]["MarketViewReadItem"][];
+            recent_rounds: Components["schemas"]["AiResearchRoundItem"][];
+        };
+        MarketViewReadItem: {
+            public_id: string;
+            research_round_public_id: string;
+            trigger: string;
+            status: string;
+            as_of: string;
+            submitted_at: string;
+            valid_until: string;
+            is_active: boolean;
+            regime: string;
+            bias: string;
+            confidence: number;
+            horizon_hours: number;
+            key_risks: string[];
+            next_events: Components["schemas"]["MarketViewNextEvent"][];
+            rationale: string;
+            sources: Components["schemas"]["MarketViewSourceItem"][];
+        };
+        MarketViewSourceItem: {
+            public_id: string;
+            market_view_public_id: string;
+            ordinal: number;
+            url: string;
+            title: string;
+            retrieved_at: string;
         };
         MemoryMetrics: {
             rss_bytes: number;
@@ -5666,6 +5719,53 @@ export interface Operations {
             };
         };
     };
+    get_ai_review_detail_route_api_ai_reviews__review_public_id__detail_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                review_public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["AiReviewAftermathResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_ai_reviews_route_api_ai_reviews_get: {
         parameters: {
             query?: {
@@ -5686,6 +5786,41 @@ export interface Operations {
                 };
                 content: {
                     "application/json": Components["schemas"]["AdminAiReviewListResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_market_views_overview_route_api_market_views_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["MarketViewOverviewResponse"];
                 };
             };
             403: {

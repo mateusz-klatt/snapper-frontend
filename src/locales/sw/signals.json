@@ -19,7 +19,8 @@
     "price": "Bei",
     "exchange": "Soko",
     "reason": "Sababu:",
-    "noPrice": "Haipatikani"
+    "noPrice": "Haipatikani",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "Sasa hivi",

@@ -19,7 +19,8 @@
     "price": "السعر",
     "exchange": "البورصة",
     "reason": "السبب:",
-    "noPrice": "غير متاح"
+    "noPrice": "غير متاح",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "الآن",

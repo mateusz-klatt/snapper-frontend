@@ -19,7 +19,8 @@
     "price": "Harga",
     "exchange": "Bursa",
     "reason": "Alasan:",
-    "noPrice": "Tidak tersedia"
+    "noPrice": "Tidak tersedia",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "Baru saja",

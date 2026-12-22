@@ -19,7 +19,8 @@
     "price": "মূল্য",
     "exchange": "এক্সচেঞ্জ",
     "reason": "কারণ:",
-    "noPrice": "উপলভ্য নয়"
+    "noPrice": "উপলভ্য নয়",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "এইমাত্র",

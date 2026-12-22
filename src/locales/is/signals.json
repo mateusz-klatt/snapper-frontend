@@ -19,7 +19,8 @@
     "price": "Verð",
     "exchange": "Kauphöll",
     "reason": "Ástæða:",
-    "noPrice": "Ekki tiltækt"
+    "noPrice": "Ekki tiltækt",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "Rétt í þessu",

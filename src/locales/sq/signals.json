@@ -19,7 +19,8 @@
     "price": "Çmim",
     "exchange": "Bursë",
     "reason": "Arsye:",
-    "noPrice": "Nuk ka të dhëna"
+    "noPrice": "Nuk ka të dhëna",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "Tani sapo",

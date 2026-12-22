@@ -19,7 +19,8 @@
     "price": "Preis",
     "exchange": "Börse",
     "reason": "Grund:",
-    "noPrice": "n. v."
+    "noPrice": "n. v.",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "Gerade eben",

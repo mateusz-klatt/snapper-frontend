@@ -19,7 +19,8 @@
     "price": "कीमत",
     "exchange": "एक्सचेंज",
     "reason": "कारण:",
-    "noPrice": "लागू नहीं"
+    "noPrice": "लागू नहीं",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "अभी",

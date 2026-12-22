@@ -19,7 +19,8 @@
     "price": "قیمت",
     "exchange": "صرافی",
     "reason": "دلیل:",
-    "noPrice": "ناموجود"
+    "noPrice": "ناموجود",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "همین حالا",

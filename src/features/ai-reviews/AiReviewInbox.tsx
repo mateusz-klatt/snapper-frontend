@@ -9,7 +9,9 @@ import type { AdminAiReviewItem } from '../../types/api'
 import { Permission } from '../../types/permissions.generated'
 import {
   useAiReviewActivity,
+  useAiReviewDetail,
   useAiReviews,
+  useMarketViews,
   usePendingAiReviews,
   useSubmitAiReviewDecision,
 } from '../../hooks/queries/ai-reviews'
@@ -381,6 +383,112 @@ function ActivitySection({
   )
 }
 
+const TERMINAL_REVIEW_STATUSES = new Set([
+  'resolved_approved',
+  'resolved_rejected',
+  'timeout',
+  'superseded',
+])
+
+function MarketResearchSection(): React.ReactElement {
+  const { t, i18n } = useTranslation('aiReviews')
+  const marketViewsQuery = useMarketViews()
+  const data = marketViewsQuery.data
+  const latestView = data?.active_view ?? data?.views[0] ?? null
+  const rounds = data?.recent_rounds ?? []
+  const error = marketViewsQuery.error
+  const errorText = error !== null ? t('research.loadError', { message: error.message }) : ''
+  const completedCount = rounds.filter(round => round.status === 'completed').length
+  const pendingCount = rounds.filter(round => round.status === 'pending').length
+  const supersededCount = rounds.filter(round => round.status === 'superseded').length
+
+  return (
+    <section data-testid='market-research-section'>
+      <div className='flex items-center gap-2 mb-3'>
+        <Activity className='w-4 h-4 text-brand-600' />
+        <h2 className='text-sm font-semibold text-muted-800'>{t('research.title')}</h2>
+      </div>
+      <ReviewSectionState
+        loading={marketViewsQuery.isLoading}
+        error={error}
+        isEmpty={latestView === null && rounds.length === 0}
+        loadingText={t('research.loading')}
+        errorText={errorText}
+        emptyIcon={<Activity className='w-5 h-5' />}
+        emptyTitle={t('research.emptyTitle')}
+        emptyMessage={t('research.emptyMessage')}
+      >
+        <div className='space-y-3 rounded-lg border border-dark-600 bg-alpine-50 p-4 text-sm'>
+          {latestView !== null && (
+            <div className='space-y-2' data-testid='market-view-card'>
+              <div className='flex flex-wrap items-center gap-2'>
+                <span
+                  className={
+                    latestView.is_active
+                      ? 'rounded bg-gain-50 px-2 py-0.5 text-xs font-medium text-gain-700'
+                      : 'rounded bg-dark-700 px-2 py-0.5 text-xs font-medium text-muted-600'
+                  }
+                >
+                  {latestView.is_active ? t('research.activeBadge') : t('research.expiredBadge')}
+                </span>
+                <span className='rounded bg-info-50 px-2 py-0.5 text-xs text-info-700'>
+                  {t('research.regimeLabel', { regime: latestView.regime })}
+                </span>
+                <span className='rounded bg-brand-50 px-2 py-0.5 text-xs text-brand-700'>
+                  {t('research.biasLabel', { bias: latestView.bias })}
+                </span>
+                <span className='text-xs text-muted-700'>
+                  {t('research.confidenceLabel', {
+                    confidence: Math.round(latestView.confidence * 100),
+                  })}
+                </span>
+                <span className='text-xs text-muted-500'>
+                  {t('research.validUntilLabel', {
+                    time: formatDateTime(
+                      new Date(latestView.valid_until),
+                      i18n.language as AppLocale
+                    ),
+                  })}
+                </span>
+              </div>
+              <p className='text-xs text-alpine-800 whitespace-pre-wrap'>{latestView.rationale}</p>
+              {latestView.key_risks.length > 0 && (
+                <div className='space-y-1'>
+                  <div className='text-[11px] font-medium text-muted-600'>
+                    {t('research.keyRisksLabel')}
+                  </div>
+                  <div className='flex flex-wrap gap-1.5'>
+                    {latestView.key_risks.map(risk => (
+                      <span
+                        key={risk}
+                        className='rounded border border-dark-600 bg-dark-700 px-2 py-0.5 text-[11px] text-muted-700'
+                      >
+                        {risk}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+              <div className='text-[11px] text-muted-500'>
+                {t('research.sourcesLabel', { count: latestView.sources.length })}
+              </div>
+            </div>
+          )}
+          {rounds.length > 0 && (
+            <div className='border-t border-dark-600 pt-2 text-xs text-muted-600'>
+              {t('research.roundsSummary', {
+                completed: completedCount,
+                pending: pendingCount,
+                superseded: supersededCount,
+              })}
+            </div>
+          )}
+        </div>
+      </ReviewSectionState>
+    </section>
+  )
+}
+
 /**
  * Permission-gated read-only AI decisions view.
  *
@@ -391,6 +499,8 @@ function ActivitySection({
  */
 function AuditDecisionsView(): React.ReactElement {
   const { t, i18n } = useTranslation('aiReviews')
+  const { hasPermission } = useAuth()
+  const canReadMarketViews = hasPermission(Permission.READ_MARKET_VIEWS)
   const reviewsQuery = useAiReviews()
   const items = reviewsQuery.data?.items ?? []
   const error = reviewsQuery.error
@@ -402,6 +512,7 @@ function AuditDecisionsView(): React.ReactElement {
         <h1 className='text-2xl font-bold'>{t('decisions.title')}</h1>
         <p className='text-sm text-muted-500'>{t('decisions.subtitle')}</p>
       </header>
+      {canReadMarketViews && <MarketResearchSection />}
       <section>
         <div className='flex items-center gap-2 mb-3'>
           <InboxIcon className='w-4 h-4 text-brand-600' />
@@ -420,10 +531,12 @@ function AuditDecisionsView(): React.ReactElement {
           <ReviewTable
             headers={[
               t('pending.columns.instrument'),
+              t('decisions.columns.strategy'),
               t('pending.columns.status'),
               t('pending.columns.decision'),
               t('decisions.columns.rationale'),
               t('decisions.columns.decidedAt'),
+              t('decisions.columns.details'),
             ]}
           >
             {items.map(item => (
@@ -436,39 +549,150 @@ function AuditDecisionsView(): React.ReactElement {
   )
 }
 
+function AiDecisionDetailPanel({
+  item,
+}: Readonly<{ item: AdminAiReviewItem }>): React.ReactElement {
+  const { t } = useTranslation('aiReviews')
+  const envelope = item.signal_envelope ?? {}
+  const closeValue = typeof envelope['close'] === 'number' ? envelope['close'] : null
+  const strengthValue =
+    typeof envelope['proposed_strength'] === 'number' ? envelope['proposed_strength'] : null
+  const isTerminal = item.resolved_at !== null || TERMINAL_REVIEW_STATUSES.has(item.status)
+  const detailQuery = useAiReviewDetail(item.review_public_id, isTerminal)
+
+  let aftermathContent: React.ReactNode
+
+  if (!isTerminal) {
+    aftermathContent = <p className='text-xs text-muted-500'>{t('decisions.aftermathPending')}</p>
+  } else if (detailQuery.isLoading) {
+    aftermathContent = (
+      <div className='flex items-center gap-2 text-xs text-muted-500'>
+        <Loader2 className='w-3 h-3 animate-spin' />
+        {t('decisions.aftermathLoading')}
+      </div>
+    )
+  } else if (detailQuery.error !== null) {
+    aftermathContent = (
+      <p className='text-xs text-loss-700'>
+        {t('decisions.aftermathError', { message: detailQuery.error.message })}
+      </p>
+    )
+  } else if (detailQuery.data !== undefined) {
+    aftermathContent = (
+      <p className='text-xs text-alpine-800'>
+        {t('decisions.aftermathCounts', {
+          orders: detailQuery.data.orders.length,
+          executions: detailQuery.data.executions.length,
+          positions: detailQuery.data.current_positions.length,
+        })}
+      </p>
+    )
+  }
+
+  return (
+    <div className='space-y-3 bg-dark-700/40 p-3 rounded-lg text-xs'>
+      <div>
+        <div className='font-semibold text-muted-700 mb-1'>{t('decisions.fullRationale')}</div>
+        <p className='whitespace-pre-wrap text-alpine-900'>
+          {item.rationale === null || item.rationale.length === 0
+            ? t('decisions.noRationale')
+            : item.rationale}
+        </p>
+      </div>
+      {(closeValue !== null || strengthValue !== null) && (
+        <div>
+          <div className='font-semibold text-muted-700 mb-1'>{t('decisions.signalContext')}</div>
+          <div className='flex flex-wrap gap-2'>
+            {closeValue !== null && (
+              <span className='rounded border border-dark-600 bg-alpine-50 px-2 py-0.5 font-mono text-alpine-900'>
+                {t('decisions.closePrice', { price: String(closeValue) })}
+              </span>
+            )}
+            {strengthValue !== null && (
+              <span className='rounded border border-dark-600 bg-alpine-50 px-2 py-0.5 font-mono text-alpine-900'>
+                {t('decisions.proposedStrength', { strength: String(strengthValue) })}
+              </span>
+            )}
+          </div>
+        </div>
+      )}
+      <div>
+        <div className='font-semibold text-muted-700 mb-1'>{t('decisions.aftermathTitle')}</div>
+        {aftermathContent}
+      </div>
+    </div>
+  )
+}
+
 function AiDecisionRow({
   item,
   locale,
 }: Readonly<{ item: AdminAiReviewItem; locale: string }>): React.ReactElement {
   const { t } = useTranslation('aiReviews')
+  const [expanded, setExpanded] = useState(false)
   const envelope = item.signal_envelope ?? {}
-  const instrument = (envelope['instrument'] ?? envelope['symbol'] ?? null) as string | null
+  const instrument =
+    item.instrument ?? ((envelope['instrument'] ?? envelope['symbol'] ?? null) as string | null)
+  const strategy =
+    typeof envelope['strategy'] === 'string' ? envelope['strategy'] : item.strategy_public_id
+  const proposedSide = (envelope['proposed_side'] ?? envelope['side'] ?? null) as string | null
   const rationale = item.rationale
 
   return (
-    <tr data-testid={`ai-decision-row-${item.review_public_id}`}>
-      <InstrumentCell instrument={instrument} />
-      <td className='px-4 py-2'>{item.status}</td>
-      <td className='px-4 py-2'>
-        {item.decision === null ? (
-          <span className='text-muted-500'>{t('decisions.decisionPending')}</span>
-        ) : (
-          <span
-            className={item.decision === 'approve' ? 'text-gain-700' : 'text-loss-700'}
-            data-testid={`ai-decision-value-${item.review_public_id}`}
+    <>
+      <tr data-testid={`ai-decision-row-${item.review_public_id}`}>
+        <InstrumentCell
+          instrument={instrument}
+          badge={
+            proposedSide !== null && (
+              <span className='ml-2 rounded bg-brand-50 px-1.5 py-0.5 text-[10px] uppercase text-brand-700'>
+                {proposedSide}
+              </span>
+            )
+          }
+        />
+        <td className='px-4 py-2 font-mono text-xs text-muted-700'>{strategy}</td>
+        <td className='px-4 py-2'>{item.status}</td>
+        <td className='px-4 py-2'>
+          {item.decision === null ? (
+            <span className='text-muted-500'>{t('decisions.decisionPending')}</span>
+          ) : (
+            <span
+              className={item.decision === 'approve' ? 'text-gain-700' : 'text-loss-700'}
+              data-testid={`ai-decision-value-${item.review_public_id}`}
+            >
+              {item.decision === 'approve' ? t('pending.approve') : t('pending.reject')}
+            </span>
+          )}
+        </td>
+        <TruncatedCell text={rationale} />
+        <td className='px-4 py-2 text-muted-600'>
+          {item.resolved_at === null ? (
+            <span className='text-muted-500'>—</span>
+          ) : (
+            formatDateTime(new Date(item.resolved_at), locale as AppLocale)
+          )}
+        </td>
+        <td className='px-4 py-2'>
+          <button
+            type='button'
+            onClick={() => setExpanded(prev => !prev)}
+            aria-expanded={expanded}
+            aria-label={t('decisions.detailAriaLabel', { reviewId: item.review_public_id })}
+            data-testid={`toggle-ai-decision-${item.review_public_id}`}
+            className='rounded border border-dark-600 px-2 py-1 text-xs font-medium text-alpine-900 hover:bg-dark-700'
           >
-            {item.decision === 'approve' ? t('pending.approve') : t('pending.reject')}
-          </span>
-        )}
-      </td>
-      <TruncatedCell text={rationale} />
-      <td className='px-4 py-2 text-muted-600'>
-        {item.resolved_at === null ? (
-          <span className='text-muted-500'>—</span>
-        ) : (
-          formatDateTime(new Date(item.resolved_at), locale as AppLocale)
-        )}
-      </td>
-    </tr>
+            {expanded ? t('decisions.hideDetails') : t('decisions.showDetails')}
+          </button>
+        </td>
+      </tr>
+      {expanded && (
+        <tr data-testid={`ai-decision-detail-${item.review_public_id}`}>
+          <td colSpan={7} className='px-4 py-3'>
+            <AiDecisionDetailPanel item={item} />
+          </td>
+        </tr>
+      )}
+    </>
   )
 }

@@ -19,7 +19,8 @@
     "price": "מחיר",
     "exchange": "בורסה",
     "reason": "סיבה:",
-    "noPrice": "לא זמין"
+    "noPrice": "לא זמין",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "כרגע",

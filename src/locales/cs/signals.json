@@ -19,7 +19,8 @@
     "price": "Cena",
     "exchange": "Burza",
     "reason": "Důvod:",
-    "noPrice": "Není k dispozici"
+    "noPrice": "Není k dispozici",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "Právě teď",

@@ -1,7 +1,13 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { getCookie } from '../utils'
 import { apiClient as sharedApiClient } from '../apiClient'
-import { listAiReviews, listPendingAiReviews, submitAiReviewDecision } from './ai-reviews'
+import {
+  getAiReviewDetail,
+  listAiReviews,
+  listMarketViews,
+  listPendingAiReviews,
+  submitAiReviewDecision,
+} from './ai-reviews'
 
 vi.mock('../utils', () => ({
   getCookie: vi.fn(() => 'test-csrf-token'),
@@ -228,6 +234,79 @@ describe('ai-reviews API methods', () => {
         clone: () => ({ json: jsonFn }),
       })
       await expect(submitAiReviewDecision('rev-4', 'approve')).rejects.toThrow()
+    })
+    it('getAiReviewDetail fetches and validates terminal review aftermath', async () => {
+      mockFetch.mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({
+          review: {
+            public_id: 'rev-detail-1',
+            session_id: 'sess-1',
+            sequence_id: 1,
+            user_public_id: 'user-1',
+            operator_public_id: 'op-1',
+            wallet_public_id: 'wal-1',
+            instrument_public_id: 'inst-1',
+            strategy_public_id: 'strat-1',
+            selected_delegate_public_id: 'del-1',
+            responding_delegate_public_id: 'del-1',
+            resolution_mode: 'pick_one_primary',
+            status: 'resolved_approved',
+            signal_envelope: { instrument: 'BTC-USD' },
+            signal_snapshot_hash: 'h',
+            instrument_metadata: {},
+            deadline: '2026-07-08T10:05:00Z',
+            fanout_after: '2026-07-08T10:00:30Z',
+            decision: 'approve',
+            rationale: 'ok',
+            dispatch_version: 0,
+            counter_decremented_at: '2026-07-08T10:00:30Z',
+            created_at: '2026-07-08T10:00:00Z',
+            updated_at: '2026-07-08T10:00:30Z',
+            resolved_at: '2026-07-08T10:00:30Z',
+          },
+          window_started_at: '2026-07-08T10:00:00Z',
+          as_of: '2026-07-08T10:01:00Z',
+          orders: [],
+          executions: [],
+          position_cycle_transitions: [],
+          current_positions: [],
+        }),
+      })
+      const result = await getAiReviewDetail('rev-detail/1')
+
+      expect(result.review.public_id).toBe('rev-detail-1')
+      expect(mockFetch).toHaveBeenCalledWith(
+        expect.stringMatching(/\/api\/ai-reviews\/rev-detail%2F1\/detail$/),
+        expect.any(Object)
+      )
+    })
+    it('listMarketViews returns the validated overview without params', async () => {
+      mockFetch.mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({ active_view: null, views: [], recent_rounds: [] }),
+      })
+      const result = await listMarketViews()
+
+      expect(result.active_view).toBeNull()
+      expect(mockFetch).toHaveBeenCalledWith(
+        expect.stringMatching(/\/api\/market-views$/),
+        expect.any(Object)
+      )
+    })
+    it('listMarketViews appends the limit query param', async () => {
+      mockFetch.mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({ active_view: null, views: [], recent_rounds: [] }),
+      })
+      await listMarketViews({ limit: 10 })
+      const calledUrl = mockFetch.mock.calls[0]?.[0] as string
+
+      expect(calledUrl).toContain('/api/market-views?')
+      expect(calledUrl).toContain('limit=10')
     })
   })
 })

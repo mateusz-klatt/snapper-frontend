@@ -19,7 +19,8 @@
     "price": "Cijena",
     "exchange": "Berza",
     "reason": "Razlog:",
-    "noPrice": "Nije dostupno"
+    "noPrice": "Nije dostupno",
+    "aiReviewed": "AI reviewed"
   },
   "time": {
     "justNow": "Upravo sada",
