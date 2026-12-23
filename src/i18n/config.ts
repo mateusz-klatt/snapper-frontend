@@ -7,6 +7,7 @@ import { getCatalogLanguage, resolveLanguageTag } from './countryLanguages'
 import type { AppLocale, CatalogLanguage } from './types'
 
 const STORAGE_KEY = 'snapper-locale'
+const FALLBACK_LANGUAGE: CatalogLanguage = 'en'
 
 const parseStoredLocale = (): AppLocale | null => {
   try {
@@ -60,7 +61,7 @@ void i18n
   .init({
     resources: BOOT_RESOURCES,
     lng: initialLanguage,
-    fallbackLng: 'en',
+    fallbackLng: FALLBACK_LANGUAGE,
     fallbackNS: 'common',
     defaultNS: 'common',
     ns: [
@@ -132,6 +133,23 @@ void i18n
     interpolation: { escapeValue: false },
     react: { useSuspense: false },
   })
+
+/**
+ * Switch the language as soon as its own catalogs are there.
+ *
+ * i18next reads ten catalogs at a time and also waits for the English fallback, so slow catalogs of
+ * other languages could hold up the switch. Both are settled while `changeLanguage` is called. The
+ * start of the page keeps the limit, because more catalogs at once would delay the first API call
+ * over HTTP/1.1.
+ *
+ * Don't load languages ahead with `i18n.loadLanguages`: every later switch would wait for them.
+ */
+export const switchLanguage = (language: CatalogLanguage): void => {
+  i18n.services.backendConnector.maxParallelReads = Infinity
+  i18n.options.fallbackLng = false
+  void i18n.changeLanguage(language)
+  i18n.options.fallbackLng = FALLBACK_LANGUAGE
+}
 
 export { STORAGE_KEY as LOCALE_STORAGE_KEY }
 export default i18n
