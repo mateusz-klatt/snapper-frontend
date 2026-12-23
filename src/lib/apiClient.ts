@@ -445,10 +445,18 @@ class APIClient {
 
     return this.request(url, { ...options, skipRetry: true })
   }
+  /**
+   * Renew the session after a CSRF refusal and send the request once more.
+   *
+   * The server compares the token in the cookie with the one in the header, so
+   * only a request with a new token can succeed. It refuses before it does
+   * anything, which makes the repeat safe.
+   */
   private async handleCSRFError(
     url: string,
     options: RequestOptions,
-    response: Response
+    response: Response,
+    epoch: number
   ): Promise<Response> {
     const errorData = await response
       .clone()
@@ -456,7 +464,9 @@ class APIClient {
       .catch(() => ({}))
 
     if (typeof errorData?.detail === 'string' && errorData.detail.includes('CSRF')) {
-      return this.request(url, { ...options, skipRetry: true, skipCSRF: true })
+      this.assertSessionEpoch(epoch)
+
+      return this.refreshAndRetry(url, options)
     }
 
     return this.raiseHttpError(response)
@@ -501,7 +511,7 @@ class APIClient {
     }
 
     if (response.status === 403 && !skipCSRF && !skipRetry) {
-      return this.handleCSRFError(url, options, response)
+      return this.handleCSRFError(url, options, response, epoch)
     }
 
     return response

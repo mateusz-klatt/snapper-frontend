@@ -733,24 +733,86 @@ describe('APIClient', () => {
       expect(response.status).toBe(401)
       expect(mockFetch).toHaveBeenCalledTimes(1)
     })
-    it('handles 403 CSRF error with retry', async () => {
-      mockFetch.mockResolvedValueOnce({
-        ok: false,
-        status: 403,
-        clone: function () {
-          return {
-            json: async () => ({ detail: 'CSRF token invalid' }),
-          }
-        },
-      })
-      mockFetch.mockResolvedValueOnce({
-        ok: true,
-        status: 200,
-      })
-      const response = await apiClient.request('/test', { method: 'POST' })
+    describe('after a CSRF refusal', () => {
+      const refusal = 'CSRF token mismatch between cookie and header'
+      let cookieToken: string
 
-      expect(response.ok).toBe(true)
-      expect(mockFetch).toHaveBeenCalledTimes(2)
+      const refuse = () =>
+        Response.json({ detail: refusal }, { status: 403, statusText: 'Forbidden' })
+      const sentRequests = () =>
+        mockFetch.mock.calls.map(([url, init]) => ({
+          url,
+          token: new Headers(init.headers).get('X-CSRF-Token'),
+        }))
+
+      beforeEach(() => {
+        cookieToken = 'old-token'
+        vi.mocked(getCookie).mockImplementation(() => cookieToken)
+      })
+      afterEach(() => {
+        vi.mocked(getCookie).mockImplementation(() => 'test-csrf-token')
+      })
+      it('renews the session and repeats the request once with the new token', async () => {
+        mockFetch.mockImplementation(async (url: string, init: RequestInit) => {
+          if (url === '/api/auth/refresh') {
+            cookieToken = 'new-token'
+
+            return Response.json({ payload: {} })
+          }
+
+          return new Headers(init.headers).get('X-CSRF-Token') === 'new-token'
+            ? Response.json({ saved: true })
+            : refuse()
+        })
+
+        await expect(apiClient.postJSON('/test', { value: 1 })).resolves.toEqual({ saved: true })
+        expect(sentRequests()).toEqual([
+          { url: '/test', token: 'old-token' },
+          { url: '/api/auth/refresh', token: 'old-token' },
+          { url: '/test', token: 'new-token' },
+        ])
+        expect(mockFetch.mock.calls[2]?.[1].body).toBe(mockFetch.mock.calls[0]?.[1].body)
+      })
+      it('reports a second refusal as it is and sends no third request', async () => {
+        mockFetch.mockImplementation(async (url: string) =>
+          url === '/api/auth/refresh' ? Response.json({ payload: {} }) : refuse()
+        )
+
+        await expect(apiClient.postJSON('/test', { value: 1 })).rejects.toMatchObject({
+          name: 'APIError',
+          status: 403,
+          message: refusal,
+        })
+        expect(sentRequests().map(({ url }) => url)).toEqual([
+          '/test',
+          '/api/auth/refresh',
+          '/test',
+        ])
+      })
+      it('neither renews nor repeats when the session ends before the refusal is read', async () => {
+        let finishBody!: (body: unknown) => void
+        const response = refuse()
+        const cloned = response.clone()
+
+        vi.spyOn(cloned, 'json').mockReturnValueOnce(
+          new Promise(resolve => {
+            finishBody = resolve
+          })
+        )
+        const clone = vi.spyOn(response, 'clone').mockReturnValueOnce(cloned)
+
+        mockFetch.mockResolvedValueOnce(response)
+        const pending = expect(apiClient.post('/test')).rejects.toMatchObject({
+          name: 'AbortError',
+        })
+
+        await vi.waitFor(() => expect(clone).toHaveBeenCalled())
+        apiClient.advanceSessionEpoch()
+        finishBody({ detail: refusal })
+        await pending
+
+        expect(sentRequests()).toEqual([{ url: '/test', token: 'old-token' }])
+      })
     })
     it('handles non-CSRF 403 error', async () => {
       mockFetch.mockResolvedValueOnce({

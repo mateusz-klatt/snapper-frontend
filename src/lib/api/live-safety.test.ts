@@ -375,17 +375,9 @@ describe('live-safety API client', () => {
   })
 
   it.each([
-    [
-      'an expired session',
-      { status: 401, detail: 'Session expired' },
-      ['/api/live-halt/reset', '/api/auth/refresh', '/api/live-halt/reset'],
-    ],
-    [
-      'an old CSRF token',
-      { status: 403, detail: 'CSRF token mismatch' },
-      ['/api/live-halt/reset', '/api/live-halt/reset'],
-    ],
-  ])('sends the release again after %s', async (_reason, { status, detail }, urls) => {
+    ['an expired session', { status: 401, detail: 'Session expired' }],
+    ['an old CSRF token', { status: 403, detail: 'CSRF token mismatch' }],
+  ])('sends the release again after %s', async (_reason, { status, detail }) => {
     const { state } = makeSweepReport(false)
     const mockFetch = vi.fn((url: string) => {
       const isRefused = mockFetch.mock.calls.length === 1
@@ -403,7 +395,11 @@ describe('live-safety API client', () => {
     await expect(
       releaseLiveStop({ episodeId: 'ep-1', reason: 'Spread is normal again' })
     ).resolves.toEqual(state)
-    expect(mockFetch.mock.calls.map(([url]) => url)).toEqual(urls)
+    expect(mockFetch.mock.calls.map(([url]) => url)).toEqual([
+      '/api/live-halt/reset',
+      '/api/auth/refresh',
+      '/api/live-halt/reset',
+    ])
   })
 
   it('takes no answer for a release that still shows a stop', async () => {
