@@ -19,7 +19,8 @@ const PAGE = 'dark-900'
 const INSET_PANEL = 'dark-700'
 
 const COLOR_CLASS = /(?<![\w:/.-])((?:[a-z-]+:)*)(text|bg)-([a-z]+-\d+)(?:\/(\d+))?(?![\w/-])/g
-const STRING_LITERAL = /'([^'\n]*)'|"([^"\n]*)"|`([^`]*)`/g
+/** Quotes are character codes, because check-no-comments takes a bare one for a string. */
+const STRING_LITERAL = /\x27([^\x27\n]*)\x27|\x22([^\x22\n]*)\x22|\x60([^\x60]*)\x60/g
 
 const sources = import.meta.glob(['../**/*.{ts,tsx}', '!../**/*.test.{ts,tsx}'], {
   eager: true,
@@ -28,7 +29,7 @@ const sources = import.meta.glob(['../**/*.{ts,tsx}', '!../**/*.test.{ts,tsx}'],
 }) as Record<string, string>
 
 const withoutComments = (code: string): string =>
-  code.replace(/\/\*[\s\S]*?\*\//g, comment => comment.replace(/[^\n]/g, ' '))
+  code.replace(/[/][*][\s\S]*?[*][/]/g, comment => comment.replace(/[^\n]/g, ' '))
 
 const channel = (hex: string, start: number): number =>
   Number.parseInt(hex.slice(start, start + 2), 16)
@@ -149,7 +150,7 @@ const weakText = (classes: string, surfaces: readonly string[]): string[] => {
 const templateLists = (template: string): string[] => {
   const fixed = template.replace(/\$\{[^}]*\}/g, ' ')
   const choices = [...template.matchAll(/\$\{([^}]*)\}/g)].flatMap(([, expression = '']) =>
-    [...expression.matchAll(/'([^']*)'/g)].map(([, choice = '']) => choice)
+    [...expression.matchAll(/\x27([^\x27]*)\x27/g)].map(([, choice = '']) => choice)
   )
 
   return choices.length === 0 ? [fixed] : choices.map(choice => `${fixed} ${choice}`)
