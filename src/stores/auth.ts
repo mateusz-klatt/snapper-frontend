@@ -3,7 +3,8 @@ import { persist } from 'zustand/middleware'
 import type { Components } from '../types/api.generated'
 import type { LoginBody } from '../types/api'
 import { Permission, RESOURCE_PERMISSIONS } from '../types/permissions.generated'
-import i18n from '../i18n/config'
+import i18n, { switchLanguage } from '../i18n/config'
+import type { CatalogLanguage } from '../i18n/types'
 import { apiClient } from '../lib/apiClient'
 import { APIError, RefreshBodyReadError, isTransientRefreshError } from '../lib/api/error'
 import { getCookie } from '../lib/utils'
@@ -119,7 +120,7 @@ export const useAuthStore = create<AuthState>()(
               data.user.default_language &&
               data.user.default_language !== i18n.language
             ) {
-              void i18n.changeLanguage(data.user.default_language)
+              switchLanguage(data.user.default_language as CatalogLanguage)
             }
 
             apiClient.advanceSessionEpoch()

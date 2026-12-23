@@ -5,6 +5,8 @@ import arAuth from '../../locales/ar/auth.json'
 import enAuth from '../../locales/en/auth.json'
 import plAuth from '../../locales/pl/auth.json'
 import type { AppLocale } from '../../i18n/types'
+import { makeUserProfile } from '../../test/factories'
+import { Permission } from '../../types/permissions.generated'
 
 type LoadCatalog = (language: string, namespace: string) => Promise<unknown>
 
@@ -98,6 +100,23 @@ describe('choosing a language on the login screen', () => {
 
     await choose('ae')
     await expectForm(arAuth, 'ar', 'rtl')
+  })
+
+  it('changes to the language of the account while an English catalog is still on its way', async () => {
+    await openLoginScreen(catalog => (catalog === 'en/orders' ? late : undefined))
+    const { apiClient } = await import('../../lib/apiClient')
+    const user = makeUserProfile({
+      username: 'anna',
+      default_language: 'pl',
+      effective_permissions: [Permission.MANAGE_SELF_ACCOUNT],
+    })
+
+    vi.spyOn(apiClient, 'post').mockResolvedValue(Response.json({ payload: { user } }))
+    await userEvent.type(screen.getByLabelText(enAuth.login.usernameLabel), 'anna')
+    await userEvent.type(screen.getByLabelText(enAuth.login.passwordLabel), 'password')
+    await userEvent.click(screen.getByRole('button', { name: enAuth.login.submit }))
+
+    await expectForm(plAuth, 'pl', 'ltr')
   })
 
   it('goes on to the next choice while the first one is still on its way', async () => {
