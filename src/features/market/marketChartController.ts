@@ -56,7 +56,8 @@ export type FetchOlder = (range: OlderRange, signal: AbortSignal) => Promise<Win
 
 export interface MarketChartControllerOptions {
   timeframe: TimeframeValue
-  fetchOlder: FetchOlder
+  /** Undefined while no market is selected. */
+  fetchOlder: FetchOlder | undefined
   onStateChange?: (state: ControllerState) => void
   maxBars?: number
   /** Injectable clock for the LOD dwell lockout (defaults to Date.now). */
@@ -88,7 +89,7 @@ export class MarketChartController {
   private onLodTimeframe: ((timeframe: TimeframeValue) => void) | undefined
   private readonly maxBars: number
   private readonly now: () => number
-  private fetchOlder: FetchOlder
+  private fetchOlder: FetchOlder | undefined
   private readonly onStateChange: ((state: ControllerState) => void) | undefined
 
   constructor(options: MarketChartControllerOptions) {
@@ -101,7 +102,7 @@ export class MarketChartController {
   }
 
   /** Swap the older-history fetcher (e.g. when the instrument/exchange/timeframe change). */
-  setFetchOlder(fetchOlder: FetchOlder): void {
+  setFetchOlder(fetchOlder: FetchOlder | undefined): void {
     this.fetchOlder = fetchOlder
     this.windowRequests.abort()
   }
@@ -499,10 +500,11 @@ export class MarketChartController {
 
   private async loadOlder(capturedRange: LogicalSpan): Promise<void> {
     const oldest = this.window.at(0)
+    const { fetchOlder } = this
     const { signal } = this.windowRequests
 
     /** A window that is about to be replaced must not grow with candles of the new selection. */
-    if (!oldest || signal.aborted) {
+    if (!oldest || !fetchOlder || signal.aborted) {
       return
     }
 
@@ -518,7 +520,7 @@ export class MarketChartController {
         emptyMs: oldest.openAtMs - this.readFromMs,
         barMs: this.tfSeconds * 1000,
         read: async range => {
-          const candles = await this.fetchOlder(range, signal)
+          const candles = await fetchOlder(range, signal)
 
           signal.throwIfAborted()
 

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { LightweightChart, type ChartHandle } from '../../components/LightweightChart'
 import { LoadingSpinner } from '../../components/ui'
@@ -145,12 +145,12 @@ export function MarketChart({
     pinnedWindows.current.clear()
   }, [scopeKey])
 
-  const fetchOlder = useCallback<FetchOlder>(
-    async (range, signal) => {
-      if (!exchange || !instrument) {
-        return []
-      }
+  const fetchOlder = useMemo<FetchOlder | undefined>(() => {
+    if (!exchange || !instrument) {
+      return undefined
+    }
 
+    return async (range, signal) => {
       const rows = await getCandlesRange(
         instrument,
         exchange,
@@ -163,9 +163,8 @@ export function MarketChart({
       )
 
       return rows.map(toWindowCandle)
-    },
-    [exchange, instrument, timeframe, asOf]
-  )
+    }
+  }, [exchange, instrument, timeframe, asOf])
 
   const [controller] = useState(
     () => new MarketChartController({ timeframe, onStateChange: setState, fetchOlder })
