@@ -348,7 +348,7 @@ export const PortfolioTimeline: React.FC = () => {
     const firstRecordedPoint = points[firstRecordedIndex]
     const previousPoint = points[firstRecordedIndex - 1]
     const firstRecordedTime = Date.parse(firstRecordedPoint?.point_time ?? '')
-    // Consecutive minutes spanning activation identify its exact time, even if valuation is incomplete.
+    /** Consecutive minutes spanning activation identify its exact time, even if valuation is incomplete. */
     const hasExactStart =
       previousPoint !== undefined &&
       firstRecordedTime - Date.parse(previousPoint.point_time) === MINUTE_MS

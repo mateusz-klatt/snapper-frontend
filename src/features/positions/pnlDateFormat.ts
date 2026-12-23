@@ -37,7 +37,7 @@ export const createPnlTimeFormatters = (locale: AppLocale, dailyPoints: boolean)
 
     if (dailyPoints) return canvasLabel(fullDate.format(date))
 
-    // Tick weights follow the UTC Gregorian calendar. Use the displayed calendar for boundaries.
+    /** Tick weights follow the UTC Gregorian calendar. Use the displayed calendar for boundaries. */
     const {
       hour,
       minute,
