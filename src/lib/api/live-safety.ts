@@ -274,8 +274,10 @@ export async function stopLiveTrading(reason: string): Promise<LiveHaltSweepRepo
  *
  * Sends the reviewed ``episode_id``, so the server refuses when another stop
  * has happened since. Never overrides unresolved orders and never closes a loss
- * budget, because both stay with the operator. Bounded, offline-refusing and
- * without retries, like the stop.
+ * budget: both need a request by hand. Bounded and offline-refusing, like the
+ * stop. Unlike the stop, an expired session or CSRF token is renewed once,
+ * because the server refused that request before it did anything. An answer that
+ * doesn't say that the stop is released is an error.
  */
 export async function releaseLiveStop(release: LiveStopRelease): Promise<LiveHaltState> {
   if (isBrowserOffline()) {
@@ -290,8 +292,12 @@ export async function releaseLiveStop(release: LiveStopRelease): Promise<LiveHal
   const { data } = await requestBoundedSafetyJSON('/api/live-halt/reset', {
     method: 'POST',
     body: JSON.stringify(payload),
-    skipRetry: true,
   })
+  const state = validateResponse(data, LiveHaltStateSchema, '/live-halt/reset')
 
-  return validateResponse(data, LiveHaltStateSchema, '/live-halt/reset')
+  if (state.latched) {
+    throw new Error('The answer to the release still shows a stop')
+  }
+
+  return state
 }

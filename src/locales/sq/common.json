@@ -147,12 +147,13 @@
       "setBy": "Vendosur nga",
       "actorOperator": "{{name}} (rreshti i komandave)",
       "actorSystem": "Automatikisht ({{name}})",
-      "positionsHeading": "Pozicionet live të hapura",
-      "positionsNone": "Nuk ka pozicione live të hapura.",
+      "positionsHeading": "Pozicionet live të hapura që njeh Snapper",
+      "positionsNone": "Snapper nuk njeh asnjë pozicion live të hapur.",
       "positionsUnknown": "Pozicionet live të hapura nuk mund të lexoheshin. Kontrollojini në bursë.",
       "reasonLabel": "Arsyeja e heqjes",
       "reasonPlaceholder": "Çfarë u kontrollua dhe pse është e sigurt të hiqet ndalimi?",
       "confirmLabel": "E kam kontrolluar këtë ndalim, porositë e tij dhe pozicionet e hapura.",
+      "reviewChanged": "Këto të dhëna kanë ndryshuar që nga konfirmimi. Shqyrtojini dhe konfirmoni përsëri.",
       "submitting": "Ndalimi po hiqet...",
       "errors": {
         "offline": "Duket se jeni jashtë linje, prandaj nuk u dërgua asgjë. Rilidhuni dhe provoni përsëri.",
@@ -161,10 +162,10 @@
         "episode_mismatch": "Ndërkohë është vendosur një ndalim tjetër. Shqyrtojeni dhe konfirmoni përsëri.",
         "not_latched": "Nuk ka më asnjë ndalim të vendosur.",
         "mode_not_halted": "Ndalimi mund të hiqet vetëm kur modaliteti i tregtimit është “{{halted}}”. Ndryshoni së pari modalitetin te cilësimet.",
-        "unresolved_orders": "Disa porosi të këtij ndalimi nuk janë zgjidhur ende. Kontrollojini në bursë dhe provoni më vonë.",
+        "unresolved_orders": "Disa porosi nuk janë zgjidhur ende. Mund t’i njohë vetëm bursa, prandaj kontrollojini atje. Nëse serveri vazhdon të refuzojë, hapi tjetër përshkruhet në docs/operations.md.",
         "loss_limit_reached": "Kufiri i humbjes është arritur ose mund të jetë arritur. Ndalimi mbetet në fuqi.",
-        "loss_sample_stale": "Llogaria nuk është lexuar prej dy minutash, prandaj humbja nuk dihet. Prisni pak dhe provoni përsëri.",
-        "budget_displaced": "Portofoli tani përdor një llogari tjetër Kraken nga ajo ku nisi kufiri i humbjes. Këtë duhet ta kontrollojë operatori.",
+        "loss_sample_stale": "Llogaria nuk është lexuar prej dy minutash, prandaj humbja nuk dihet. Kontrolloni që procesi executor_kraken po funksionon dhe provoni përsëri.",
+        "budget_displaced": "Portofoli tani përdor një llogari tjetër Kraken nga ajo ku nisi kufiri i humbjes. Kjo nuk mund të zgjidhet në këtë dritare. Hapi tjetër përshkruhet në docs/operations.md.",
         "refused": "Serveri refuzoi. Ndalimi mbetet në fuqi."
       }
     }

@@ -147,12 +147,13 @@
       "setBy": "Posé par",
       "actorOperator": "{{name}} (ligne de commande)",
       "actorSystem": "Automatique ({{name}})",
-      "positionsHeading": "Positions en direct ouvertes",
-      "positionsNone": "Aucune position en direct ouverte.",
+      "positionsHeading": "Positions en direct ouvertes connues de Snapper",
+      "positionsNone": "Snapper ne connaît aucune position en direct ouverte.",
       "positionsUnknown": "Impossible de lire les positions en direct ouvertes. Vérifiez-les sur la plateforme d’échange.",
       "reasonLabel": "Motif de la levée",
       "reasonPlaceholder": "Qu’est-ce qui a été vérifié, et pourquoi peut-on lever l’arrêt ?",
       "confirmLabel": "J’ai vérifié cet arrêt, ses ordres et les positions ouvertes.",
+      "reviewChanged": "Ces informations ont changé depuis la confirmation. Vérifiez-les et confirmez à nouveau.",
       "submitting": "Levée de l’arrêt...",
       "errors": {
         "offline": "Vous semblez hors ligne, rien n’a donc été envoyé. Reconnectez-vous puis réessayez.",
@@ -161,10 +162,10 @@
         "episode_mismatch": "Un autre arrêt a été posé entre-temps. Vérifiez-le et confirmez à nouveau.",
         "not_latched": "Aucun arrêt n’est plus en place.",
         "mode_not_halted": "L’arrêt ne peut être levé que si le mode de trading est « {{halted}} ». Changez d’abord le mode dans les paramètres.",
-        "unresolved_orders": "Certains ordres de cet arrêt ne sont pas encore réglés. Vérifiez-les sur la plateforme d’échange et réessayez plus tard.",
+        "unresolved_orders": "Certains ordres ne sont pas encore réglés. Il se peut que seule la plateforme d’échange les connaisse, vérifiez-les donc là-bas. Si le serveur continue de refuser, docs/operations.md décrit l’étape suivante.",
         "loss_limit_reached": "La limite de perte est atteinte ou a pu l’être. L’arrêt reste en place.",
-        "loss_sample_stale": "Le compte n’a pas été lu depuis deux minutes, la perte est donc inconnue. Patientez un instant et réessayez.",
-        "budget_displaced": "Le portefeuille utilise maintenant un autre compte Kraken que celui sur lequel la limite de perte a commencé. L’opérateur doit vérifier cela.",
+        "loss_sample_stale": "Le compte n’a pas été lu depuis deux minutes, la perte est donc inconnue. Vérifiez que le processus executor_kraken est en cours d’exécution, puis réessayez.",
+        "budget_displaced": "Le portefeuille utilise maintenant un autre compte Kraken que celui sur lequel la limite de perte a commencé. Cette fenêtre ne permet pas de résoudre ce cas. docs/operations.md décrit l’étape suivante.",
         "refused": "Le serveur a refusé. L’arrêt reste en place."
       }
     }

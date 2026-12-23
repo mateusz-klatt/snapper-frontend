@@ -1,4 +1,4 @@
-import React, { useId, useState } from 'react'
+import React, { useId, useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
@@ -125,6 +125,7 @@ export const TradingSafetyBar: React.FC = () => {
   const haltFenceEpoch = useLiveHaltFenceStore(s => s.epoch)
   const [detailsOpen, setDetailsOpen] = useState(false)
   const detailsId = useId()
+  const latchIndicatorRef = useRef<HTMLSpanElement>(null)
 
   const modeQuery = useLiveTradingMode()
   const latchQuery = useLiveHaltStatus()
@@ -211,6 +212,8 @@ export const TradingSafetyBar: React.FC = () => {
             )}
           </span>
           <span
+            ref={latchIndicatorRef}
+            tabIndex={-1}
             data-testid='halt-latch-indicator'
             data-status={latch.status}
             title={latchFreshness}
@@ -242,7 +245,15 @@ export const TradingSafetyBar: React.FC = () => {
         </div>
         <div className='flex flex-wrap items-center gap-2'>
           <StopLiveTradingControl latch={latch} onRefreshStatus={refreshLatch} />
-          <ReleaseLiveStopControl mode={mode} latch={latch} onRefreshStatus={refreshLatch} />
+          <ReleaseLiveStopControl
+            mode={mode}
+            latch={latch}
+            onRefreshStatus={refreshLatch}
+            onReviewOpen={() => {
+              void latchQuery.refetch()
+            }}
+            returnFocusRef={latchIndicatorRef}
+          />
           <button
             type='button'
             aria-expanded={detailsOpen}

@@ -147,12 +147,13 @@
       "setBy": "Ayarlayan",
       "actorOperator": "{{name}} (komut satırı)",
       "actorSystem": "Otomatik ({{name}})",
-      "positionsHeading": "Açık canlı pozisyonlar",
-      "positionsNone": "Açık canlı pozisyon yok.",
+      "positionsHeading": "Snapper’ın bildiği açık canlı pozisyonlar",
+      "positionsNone": "Snapper’ın bildiği açık canlı pozisyon yok.",
       "positionsUnknown": "Açık canlı pozisyonlar okunamadı. Onları borsada kontrol edin.",
       "reasonLabel": "Kaldırma nedeni",
       "reasonPlaceholder": "Neler kontrol edildi ve durdurmayı kaldırmak neden güvenli?",
       "confirmLabel": "Bu durdurmayı, emirlerini ve açık pozisyonları kontrol ettim.",
+      "reviewChanged": "Bu bilgiler onayınızdan sonra değişti. Onları inceleyip yeniden onaylayın.",
       "submitting": "Durdurma kaldırılıyor...",
       "errors": {
         "offline": "Çevrimdışı görünüyorsunuz, bu yüzden hiçbir şey gönderilmedi. Yeniden bağlanıp tekrar deneyin.",
@@ -161,10 +162,10 @@
         "episode_mismatch": "Bu arada başka bir durdurma ayarlandı. Onu inceleyip yeniden onaylayın.",
         "not_latched": "Artık ayarlı bir durdurma yok.",
         "mode_not_halted": "Durdurma yalnızca işlem modu “{{halted}}” iken kaldırılabilir. Önce ayarlardan modu değiştirin.",
-        "unresolved_orders": "Bu durdurmanın bazı emirleri henüz sonuçlanmadı. Onları borsada kontrol edip daha sonra tekrar deneyin.",
+        "unresolved_orders": "Bazı emirler henüz sonuçlanmadı. Bunları yalnızca borsa biliyor olabilir, bu yüzden orada kontrol edin. Sunucu reddetmeye devam ederse sonraki adım docs/operations.md içinde açıklanır.",
         "loss_limit_reached": "Zarar sınırına ulaşıldı veya ulaşılmış olabilir. Durdurma yürürlükte kalıyor.",
-        "loss_sample_stale": "Hesap iki dakikadır okunmadı, bu yüzden zarar bilinmiyor. Biraz bekleyip tekrar deneyin.",
-        "budget_displaced": "Cüzdan artık zarar sınırının başlatıldığı hesaptan farklı bir Kraken hesabı kullanıyor. Bunu operatörün incelemesi gerekiyor.",
+        "loss_sample_stale": "Hesap iki dakikadır okunmadı, bu yüzden zarar bilinmiyor. executor_kraken sürecinin çalıştığını kontrol edip tekrar deneyin.",
+        "budget_displaced": "Cüzdan artık zarar sınırının başlatıldığı hesaptan farklı bir Kraken hesabı kullanıyor. Bu, bu pencerede çözülemez. Sonraki adım docs/operations.md içinde açıklanır.",
         "refused": "Sunucu reddetti. Durdurma yürürlükte kalıyor."
       }
     }

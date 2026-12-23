@@ -1,3 +1,4 @@
+import { createRef } from 'react'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { ReleaseLiveStopControl } from './ReleaseLiveStopControl'
@@ -5,8 +6,9 @@ import { useReleaseLiveStop } from '../hooks/queries/live-safety'
 import { useUsers } from '../hooks/queries/users'
 import { OfflineLiveStopError, type LiveStopRelease } from '../lib/api/live-safety'
 import { APIError } from '../lib/api/error'
-import { formatDateTime } from '../lib/dateFormat'
+import { formatDateTime, formatTime } from '../lib/dateFormat'
 import type { HaltLatchDisplayState, TradingModeDisplayState } from '../lib/liveSafetyTruth'
+import { useAppStore } from '../stores/app'
 import { useAuth } from '../stores/auth'
 import { makeUserProfile } from '../test/factories'
 import type { LiveHaltState, LiveHaltSweepReport, UserProfile } from '../types/api'
@@ -40,6 +42,7 @@ const makeReport = (
   state: Partial<LiveHaltState> = {},
   overrides: Partial<Pick<LiveHaltSweepReport, 'results' | 'sweep_error'>> & {
     readonly openPositions?: LiveHaltSweepReport['protection']['open_positions']
+    readonly cancelsState?: LiveHaltSweepReport['protection']['protective_cancels_state']
   } = {}
 ): LiveHaltSweepReport => ({
   state: {
@@ -56,7 +59,7 @@ const makeReport = (
   results: overrides.results ?? [],
   sweep_error: overrides.sweep_error ?? null,
   protection: {
-    protective_cancels_state: 'known',
+    protective_cancels_state: overrides.cancelsState ?? 'known',
     cancelled_protective_orders: [],
     open_positions: overrides.openPositions === undefined ? [] : overrides.openPositions,
   },
@@ -78,12 +81,45 @@ const UNKNOWN_MODE: TradingModeDisplayState = {
   updatedAt: null,
 }
 
-const latched = (report: LiveHaltSweepReport = makeReport()): HaltLatchDisplayState => ({
+const latched = (
+  report: LiveHaltSweepReport = makeReport(),
+  fetchedAt = NOW
+): HaltLatchDisplayState => ({
   status: 'latched',
   unknownReason: null,
-  fetchedAt: NOW,
+  fetchedAt,
   report,
 })
+
+const makeOrder = (
+  overrides: Partial<LiveHaltSweepReport['results'][number]> = {}
+): LiveHaltSweepReport['results'][number] => ({
+  target_command_public_id: 'order-1',
+  client_order_id: 'cid-1',
+  exchange: 'kraken',
+  instrument: 'BTC-EUR',
+  target_status: 'open',
+  cancel_command_public_id: 'cancel-1',
+  cancel_status: 'failed',
+  cancel_error: 'raw answer of the exchange',
+  attempt: 2,
+  outcome: 'failed',
+  ...overrides,
+})
+
+const BTC_POSITION = {
+  wallet_public_id: 'w-1',
+  instrument: 'BTC-EUR',
+  side: 'long',
+  quantity: 0.002,
+} as const
+
+const ETH_POSITION = {
+  wallet_public_id: 'w-1',
+  instrument: 'ETH-EUR',
+  side: 'short',
+  quantity: 0.5,
+} as const
 
 const RELEASED: HaltLatchDisplayState = {
   status: 'released',
@@ -105,9 +141,20 @@ const refusal = (code: string) =>
 describe('ReleaseLiveStopControl', () => {
   const mutateAsync = vi.fn<(release: LiveStopRelease) => Promise<LiveHaltState>>()
   const onRefreshStatus = vi.fn()
+  const onReviewOpen = vi.fn()
+  const returnFocusRef = createRef<HTMLParagraphElement>()
 
   const element = (latch: HaltLatchDisplayState, mode: TradingModeDisplayState = HALTED) => (
-    <ReleaseLiveStopControl mode={mode} latch={latch} onRefreshStatus={onRefreshStatus} />
+    <>
+      <p ref={returnFocusRef} tabIndex={-1} data-testid='state-of-the-stop' />
+      <ReleaseLiveStopControl
+        mode={mode}
+        latch={latch}
+        onRefreshStatus={onRefreshStatus}
+        onReviewOpen={onReviewOpen}
+        returnFocusRef={returnFocusRef}
+      />
+    </>
   )
 
   const openDialog = (latch = latched(), mode = HALTED) => {
@@ -131,9 +178,22 @@ describe('ReleaseLiveStopControl', () => {
 
   const sendButton = () => screen.getByTestId('confirm-release-live-stop')
 
+  const release = async (view: ReturnType<typeof render>) => {
+    mutateAsync.mockImplementationOnce(async () => {
+      view.rerender(element(UNKNOWN))
+
+      return makeReport({ latched: false }).state
+    })
+    writeReason('Spread is normal again')
+    fireEvent.click(confirmBox())
+    fireEvent.click(sendButton())
+    await screen.findByTestId('release-live-result')
+  }
+
   beforeEach(() => {
     vi.clearAllMocks()
     mutateAsync.mockReset()
+    useAppStore.setState({ isTimeTraveling: false })
     vi.mocked(useReleaseLiveStop).mockReturnValue({
       mutateAsync,
     } as unknown as ReturnType<typeof useReleaseLiveStop>)
@@ -164,11 +224,21 @@ describe('ReleaseLiveStopControl', () => {
 
     for (const actor of actors) {
       vi.mocked(useAuth).mockReturnValue(actor as unknown as ReturnType<typeof useAuth>)
-      const { container, unmount } = render(element(latched()))
+      const { unmount } = render(element(latched()))
 
-      expect(container).toBeEmptyDOMElement()
+      expect(screen.queryByRole('button')).not.toBeInTheDocument()
       unmount()
     }
+  })
+
+  it('is hidden in time travel, because the web app sends no changes there', () => {
+    useAppStore.setState({ isTimeTraveling: true })
+    render(element(latched()))
+
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
+
+    act(() => useAppStore.setState({ isTimeTraveling: false }))
+    expect(screen.getByTestId('release-live-stop-button')).toBeInTheDocument()
   })
 
   it('offers the button only while a stop is known to be set, also on phones', () => {
@@ -193,24 +263,8 @@ describe('ReleaseLiveStopControl', () => {
         makeReport(
           {},
           {
-            results: [
-              {
-                target_command_public_id: 'order-1',
-                client_order_id: 'cid-1',
-                exchange: 'kraken',
-                instrument: 'BTC-EUR',
-                target_status: 'open',
-                cancel_command_public_id: 'cancel-1',
-                cancel_status: 'failed',
-                cancel_error: 'raw answer of the exchange',
-                attempt: 2,
-                outcome: 'failed',
-              },
-            ],
-            openPositions: [
-              { wallet_public_id: 'w-1', instrument: 'BTC-EUR', side: 'long', quantity: 0.002 },
-              { wallet_public_id: 'w-1', instrument: 'ETH-EUR', side: 'short', quantity: 0.5 },
-            ],
+            results: [makeOrder()],
+            openPositions: [BTC_POSITION, ETH_POSITION],
           }
         )
       )
@@ -233,6 +287,26 @@ describe('ReleaseLiveStopControl', () => {
       'BTC-EUR+0.002',
       'ETH-EUR-0.5',
     ])
+  })
+
+  it('reads the stop again when it opens and says when the shown state was read', () => {
+    const { rerender } = render(element(latched()))
+
+    expect(onReviewOpen).not.toHaveBeenCalled()
+
+    fireEvent.click(screen.getByTestId('release-live-stop-button'))
+    expect(onReviewOpen).toHaveBeenCalledTimes(1)
+    expect(onRefreshStatus).not.toHaveBeenCalled()
+    expect(screen.getByTestId('release-live-review')).toHaveTextContent(
+      `Checked ${formatTime(new Date(NOW), 'en')}`
+    )
+
+    const later = NOW + 60_000
+
+    rerender(element(latched(makeReport(), later)))
+    expect(screen.getByTestId('release-live-review')).toHaveTextContent(
+      `Checked ${formatTime(new Date(later), 'en')}`
+    )
   })
 
   it('says that releasing the stop leaves the trading mode as it is', () => {
@@ -290,10 +364,10 @@ describe('ReleaseLiveStopControl', () => {
   it('tells no open position apart from positions that could not be read', () => {
     const { rerender } = openDialog()
 
-    expect(screen.getByText('No open live positions.')).toBeInTheDocument()
+    expect(screen.getByText('Snapper knows of no open live positions.')).toBeInTheDocument()
 
     rerender(element(latched(makeReport({}, { openPositions: null }))))
-    expect(screen.queryByText('No open live positions.')).not.toBeInTheDocument()
+    expect(screen.queryByText('Snapper knows of no open live positions.')).not.toBeInTheDocument()
     expect(screen.getByRole('alert')).toHaveTextContent(
       'The open live positions could not be read. Check them at the exchange.'
     )
@@ -313,7 +387,7 @@ describe('ReleaseLiveStopControl', () => {
     fireEvent.submit(form)
 
     writeReason('Spread is normal again')
-    expect(screen.getByText('22 / 256')).toBeInTheDocument()
+    expect(screen.getByLabelText('Reason for the release')).toHaveAccessibleDescription('22 / 256')
     expect(sendButton()).toBeEnabled()
 
     fireEvent.click(confirmBox())
@@ -372,14 +446,46 @@ describe('ReleaseLiveStopControl', () => {
     expect(result).toHaveTextContent('Durable halt latch is released')
     expect(result).toHaveTextContent('The trading mode stays as it is.')
     expect(result).toHaveTextContent('Global live trading mode: Halted')
+    expect(screen.getByText('Durable halt latch is released')).toHaveFocus()
 
     fireEvent.click(within(result).getByRole('button', { name: 'Close' }))
     expect(screen.queryByTestId('release-live-result')).not.toBeInTheDocument()
+    expect(screen.getByTestId('state-of-the-stop')).toHaveFocus()
 
     rerender(element(latched(makeReport({ episode_id: 'ep-2' }))))
     fireEvent.click(screen.getByTestId('release-live-stop-button'))
     expect(screen.getByLabelText('Reason for the release')).toHaveValue('')
     expect(confirmBox()).not.toBeChecked()
+  })
+
+  it('gives the focus back to its button when the dialog is cancelled', () => {
+    render(element(latched()))
+    const button = screen.getByTestId('release-live-stop-button')
+
+    button.focus()
+    fireEvent.click(button)
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+
+    expect(button).toHaveFocus()
+  })
+
+  it('never calls a stop released that was set after the release', async () => {
+    const view = openDialog()
+
+    await release(view)
+    view.rerender(
+      element(latched(makeReport({ episode_id: 'ep-2', reason: 'Loss limit reached' })))
+    )
+
+    expect(screen.queryByTestId('release-live-result')).not.toBeInTheDocument()
+    expect(screen.getByTestId('release-live-review')).toHaveTextContent('Loss limit reached')
+    expect(screen.getByTestId('release-live-changed')).toBeInTheDocument()
+    expect(screen.getByLabelText('Reason for the release')).toHaveValue('')
+    expect(confirmBox()).not.toBeChecked()
+
+    view.rerender(element(UNKNOWN))
+    expect(screen.queryByTestId('release-live-result')).not.toBeInTheDocument()
+    expect(screen.getByTestId('release-live-not-shown')).toBeInTheDocument()
   })
 
   it('asks for a new confirmation when another stop takes the place of the reviewed one', () => {
@@ -402,6 +508,91 @@ describe('ReleaseLiveStopControl', () => {
     })
   })
 
+  const REVIEWED = {
+    results: [makeOrder(), makeOrder({ target_command_public_id: 'order-2' })],
+    openPositions: [BTC_POSITION, ETH_POSITION],
+  }
+
+  it.each([
+    ['an order is settled', { ...REVIEWED, results: [makeOrder()] }],
+    [
+      'the cancel of an order has another outcome',
+      {
+        ...REVIEWED,
+        results: [makeOrder({ outcome: 'pending' }), REVIEWED.results[1] ?? makeOrder()],
+      },
+    ],
+    ['a position is closed', { ...REVIEWED, openPositions: [BTC_POSITION] }],
+    [
+      'a position has another size',
+      { ...REVIEWED, openPositions: [{ ...BTC_POSITION, quantity: 0.001 }, ETH_POSITION] },
+    ],
+    ['the positions can not be read', { ...REVIEWED, openPositions: null }],
+    ['the list of orders is not complete', { ...REVIEWED, sweep_error: 'timeout' }],
+    [
+      'cancelled protective orders are not confirmed',
+      { ...REVIEWED, cancelsState: 'unknown' as const },
+    ],
+  ])('asks for a new confirmation when %s', (_change, changed) => {
+    const { rerender } = openDialog(latched(makeReport({}, REVIEWED)))
+
+    writeReason('Spread is normal again')
+    fireEvent.click(confirmBox())
+    expect(screen.queryByTestId('release-live-changed')).not.toBeInTheDocument()
+
+    rerender(element(latched(makeReport({}, changed))))
+    expect(screen.getByTestId('release-live-changed')).toHaveTextContent(
+      'This information has changed since you confirmed it. Review it and confirm again.'
+    )
+    expect(confirmBox()).not.toBeChecked()
+    expect(sendButton()).toBeDisabled()
+
+    fireEvent.click(confirmBox())
+    expect(screen.queryByTestId('release-live-changed')).not.toBeInTheDocument()
+    expect(sendButton()).toBeEnabled()
+  })
+
+  it('keeps the confirmation while a newer reading shows the same stop', () => {
+    const { rerender } = openDialog(latched(makeReport({}, REVIEWED)))
+
+    fireEvent.click(confirmBox())
+    rerender(
+      element(
+        latched(
+          makeReport(
+            {},
+            {
+              results: [...REVIEWED.results].reverse().map(order => ({ ...order, attempt: 3 })),
+              openPositions: [ETH_POSITION, BTC_POSITION],
+            }
+          ),
+          NOW + 30_000
+        )
+      )
+    )
+
+    expect(confirmBox()).toBeChecked()
+    expect(screen.queryByTestId('release-live-changed')).not.toBeInTheDocument()
+  })
+
+  it('says once that another stop has been set when the server refuses because of it', async () => {
+    mutateAsync.mockRejectedValueOnce(refusal('live_halt_episode_mismatch'))
+    const { rerender } = openDialog()
+
+    writeReason('Spread is normal again')
+    fireEvent.click(confirmBox())
+    fireEvent.click(sendButton())
+    await screen.findByTestId('release-live-error')
+
+    rerender(element(latched(makeReport({ episode_id: 'ep-2' }))))
+    expect(screen.getByTestId('release-live-error')).toHaveAttribute(
+      'data-error-kind',
+      'episode_mismatch'
+    )
+    expect(screen.queryByTestId('release-live-changed')).not.toBeInTheDocument()
+    expect(confirmBox()).not.toBeChecked()
+  })
+
   it('can not be confirmed while the state of the stop is unknown', () => {
     const { rerender } = openDialog()
 
@@ -422,6 +613,22 @@ describe('ReleaseLiveStopControl', () => {
     rerender(element(latched()))
     expect(confirmBox()).toBeChecked()
     expect(sendButton()).toBeEnabled()
+  })
+
+  it('drops the old error while it sends again', async () => {
+    mutateAsync
+      .mockRejectedValueOnce(refusal('live_halt_unresolved_orders'))
+      .mockReturnValueOnce(new Promise<LiveHaltState>(() => undefined))
+    openDialog()
+
+    writeReason('Spread is normal again')
+    fireEvent.click(confirmBox())
+    fireEvent.click(sendButton())
+    expect(await screen.findByTestId('release-live-error')).toBeInTheDocument()
+
+    fireEvent.click(sendButton())
+    expect(sendButton()).toHaveTextContent('Releasing the stop...')
+    expect(screen.queryByTestId('release-live-error')).not.toBeInTheDocument()
   })
 
   it('drops an old error when a newer reading says that no stop is set', async () => {
@@ -483,7 +690,7 @@ describe('ReleaseLiveStopControl', () => {
     [
       'unresolved_orders',
       refusal('live_halt_unresolved_orders'),
-      'Some orders of this stop are not settled yet.',
+      'They may be known only to the exchange, so check there.',
     ],
     [
       'loss_limit_reached',
@@ -493,12 +700,12 @@ describe('ReleaseLiveStopControl', () => {
     [
       'loss_sample_stale',
       refusal('live_loss_sample_stale'),
-      'The account has not been read for two minutes',
+      'Check that the process executor_kraken is running',
     ],
     [
       'budget_displaced',
       refusal('live_loss_budget_displaced'),
-      'The wallet now uses another Kraken account',
+      'This cannot be solved in this window.',
     ],
   ])('explains in words why the stop is still set: %s', async (kind, error, words) => {
     mutateAsync.mockRejectedValueOnce(error)

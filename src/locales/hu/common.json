@@ -147,12 +147,13 @@
       "setBy": "Beállította",
       "actorOperator": "{{name}} (parancssor)",
       "actorSystem": "Automatikus ({{name}})",
-      "positionsHeading": "Nyitott élő pozíciók",
-      "positionsNone": "Nincs nyitott élő pozíció.",
+      "positionsHeading": "A Snapper által ismert nyitott élő pozíciók",
+      "positionsNone": "A Snapper nem tud nyitott élő pozícióról.",
       "positionsUnknown": "A nyitott élő pozíciókat nem sikerült beolvasni. Ellenőrizd őket a tőzsdén.",
       "reasonLabel": "A feloldás oka",
       "reasonPlaceholder": "Mit ellenőriztél, és miért biztonságos a feloldás?",
       "confirmLabel": "Ellenőriztem ezt a leállítást, a megbízásait és a nyitott pozíciókat.",
+      "reviewChanged": "Ezek az adatok a megerősítés óta megváltoztak. Nézd át őket, és erősítsd meg újra.",
       "submitting": "Leállítás feloldása folyamatban...",
       "errors": {
         "offline": "Úgy tűnik, offline vagy, ezért semmi sem lett elküldve. Csatlakozz újra, és próbáld meg ismét.",
@@ -161,10 +162,10 @@
         "episode_mismatch": "Közben egy másik leállítás lett beállítva. Nézd át, és erősítsd meg újra.",
         "not_latched": "Már nincs beállított leállítás.",
         "mode_not_halted": "A leállítás csak akkor oldható fel, ha a kereskedési mód „{{halted}}”. Először módosítsd a módot a beállításokban.",
-        "unresolved_orders": "A leállítás néhány megbízása még nem rendeződött. Ellenőrizd őket a tőzsdén, és próbáld meg később.",
+        "unresolved_orders": "Néhány megbízás még nem rendeződött. Lehet, hogy csak a tőzsde ismeri őket, ezért ott ellenőrizd. Ha a szerver továbbra is elutasít, a következő lépést a docs/operations.md írja le.",
         "loss_limit_reached": "A veszteség elérte a limitet, vagy elérhette. A leállítás érvényben marad.",
-        "loss_sample_stale": "A számlát két perce nem sikerült beolvasni, ezért a veszteség ismeretlen. Várj egy kicsit, és próbáld újra.",
-        "budget_displaced": "A pénztárca most másik Kraken-számlát használ, mint amelyiken a veszteséglimit indult. Ezt az operátornak kell ellenőriznie.",
+        "loss_sample_stale": "A számlát két perce nem sikerült beolvasni, ezért a veszteség ismeretlen. Ellenőrizd, hogy fut-e az executor_kraken folyamat, majd próbáld újra.",
+        "budget_displaced": "A pénztárca most másik Kraken-számlát használ, mint amelyiken a veszteséglimit indult. Ezt ebben az ablakban nem lehet megoldani. A következő lépést a docs/operations.md írja le.",
         "refused": "A szerver elutasította. A leállítás érvényben marad."
       }
     }

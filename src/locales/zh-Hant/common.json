@@ -147,12 +147,13 @@
       "setBy": "設定者",
       "actorOperator": "{{name}}（命令列）",
       "actorSystem": "自動（{{name}}）",
-      "positionsHeading": "未平倉實盤部位",
-      "positionsNone": "沒有未平倉的實盤部位。",
+      "positionsHeading": "Snapper 已知的未平倉實盤部位",
+      "positionsNone": "Snapper 未發現任何未平倉的實盤部位。",
       "positionsUnknown": "無法讀取未平倉的實盤部位。請在交易所核對。",
       "reasonLabel": "解除原因",
       "reasonPlaceholder": "檢查了什麼？為什麼可以安全解除停止？",
       "confirmLabel": "我已檢查此次停止、相關委託單和未平倉部位。",
+      "reviewChanged": "您確認後，此資訊已變更。請檢視後再次確認。",
       "submitting": "正在解除停止...",
       "errors": {
         "offline": "您似乎處於離線狀態，因此未傳送任何內容。請重新連線後再試。",
@@ -161,10 +162,10 @@
         "episode_mismatch": "在此期間設定了另一個停止。請檢視後再次確認。",
         "not_latched": "目前已沒有設定任何停止。",
         "mode_not_halted": "只有交易模式為「{{halted}}」時才能解除停止。請先在設定中變更模式。",
-        "unresolved_orders": "此次停止的部分委託單尚未處理完畢。請在交易所核對，稍後再試。",
+        "unresolved_orders": "部分委託單尚未處理完畢。這些委託單可能只有交易所知道，請在交易所核對。如果伺服器繼續拒絕，下一步請參閱 docs/operations.md。",
         "loss_limit_reached": "已達到或可能已達到虧損上限。停止維持生效。",
-        "loss_sample_stale": "已有兩分鐘未讀取到帳戶資料，因此虧損未知。請稍候再試。",
-        "budget_displaced": "錢包現在使用的 Kraken 帳戶與虧損上限開始時的帳戶不同。需要由營運人員核查。",
+        "loss_sample_stale": "已有兩分鐘未讀取到帳戶資料，因此虧損未知。請確認處理程序 executor_kraken 正在執行，然後重試。",
+        "budget_displaced": "錢包現在使用的 Kraken 帳戶與虧損上限開始時的帳戶不同。此視窗無法解決這個問題。下一步請參閱 docs/operations.md。",
         "refused": "伺服器已拒絕。停止維持生效。"
       }
     }

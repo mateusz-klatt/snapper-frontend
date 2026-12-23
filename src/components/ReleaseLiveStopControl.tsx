@@ -1,13 +1,15 @@
-import React, { useId, useRef, useState } from 'react'
+import React, { useEffect, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { LockOpen, RefreshCw } from 'lucide-react'
 import { useReleaseLiveStop } from '../hooks/queries/live-safety'
 import { useUsers } from '../hooks/queries/users'
+import { useIsReadOnly } from '../hooks/useIsReadOnly'
 import { LIVE_HALT_STOP_REASON_MAX_LENGTH } from '../lib/api/live-safety'
-import { formatDateTime } from '../lib/dateFormat'
+import { formatDateTime, formatTime } from '../lib/dateFormat'
 import {
   canReleaseLiveStop,
   classifyReleaseLiveStopError,
+  deriveHaltProtectionWarning,
   type HaltLatchDisplayState,
   type ReleaseLiveStopErrorKind,
   type TradingModeDisplayState,
@@ -19,16 +21,38 @@ import type { LiveHaltState, LiveHaltSweepReport } from '../types/api'
 import { SweepReportDetails } from './SweepReportDetails'
 import { Modal } from './ui/Modal'
 
+type KnownLatch = Extract<HaltLatchDisplayState, { readonly report: LiveHaltSweepReport }>
+
+interface ReleaseFormProps {
+  readonly mode: TradingModeDisplayState
+  readonly latch: HaltLatchDisplayState
+  readonly onRefreshStatus: () => void
+  readonly sendingRef: React.RefObject<boolean>
+  readonly onClose: () => void
+}
+
 interface ReleaseLiveStopControlProps {
   readonly mode: TradingModeDisplayState
   readonly latch: HaltLatchDisplayState
   readonly onRefreshStatus: () => void
+  readonly onReviewOpen: () => void
+  readonly returnFocusRef: React.RefObject<HTMLElement | null>
 }
 
-interface ReleaseFormProps extends ReleaseLiveStopControlProps {
-  readonly sendingRef: React.RefObject<boolean>
-  readonly onClose: () => void
-}
+const byText = (left: string, right: string): number => left.localeCompare(right)
+
+/**
+ * What an administrator confirms, as one text: the stop, its orders and the open
+ * positions. The lists are sorted, because the server doesn't promise an order.
+ */
+const describeReview = (report: LiveHaltSweepReport): string =>
+  JSON.stringify([
+    report.state.episode_id,
+    Boolean(report.sweep_error),
+    deriveHaltProtectionWarning(report),
+    report.results.map(item => `${item.target_command_public_id}:${item.outcome}`).sort(byText),
+    report.protection.open_positions?.map(position => JSON.stringify(position)).sort(byText),
+  ])
 
 /**
  * Who set the stop. A person who used the browser is stored by ID and shown by name.
@@ -49,7 +73,7 @@ const StopActor: React.FC<{ readonly state: LiveHaltState }> = ({ state }) => {
 }
 
 /**
- * Open live positions of the account. A stop doesn't close them.
+ * Open live positions that Snapper knows. A stop doesn't close them.
  */
 const OpenPositions: React.FC<{ readonly report: LiveHaltSweepReport }> = ({ report }) => {
   const { t, i18n } = useTranslation('common')
@@ -100,9 +124,10 @@ const OpenPositions: React.FC<{ readonly report: LiveHaltSweepReport }> = ({ rep
 /**
  * Everything an administrator has to look at before releasing the stop.
  */
-const StopReview: React.FC<{ readonly report: LiveHaltSweepReport }> = ({ report }) => {
+const StopReview: React.FC<{ readonly latch: KnownLatch }> = ({ latch }) => {
   const { t } = useTranslation('common')
   const locale = useAppStore(s => s.locale)
+  const { report, fetchedAt } = latch
   const { state } = report
   const setAt = state.latched_at ?? state.changed_at
 
@@ -122,6 +147,11 @@ const StopReview: React.FC<{ readonly report: LiveHaltSweepReport }> = ({ report
       <div className='space-y-2 rounded-xl border border-dark-600 bg-dark-700 p-3 text-xs text-muted-700'>
         <OpenPositions report={report} />
       </div>
+      <p className='text-xs tabular-nums text-muted-600'>
+        {t('chrome.tradingSafety.freshness.checkedAt', {
+          time: formatTime(new Date(fetchedAt), locale),
+        })}
+      </p>
     </section>
   )
 }
@@ -198,11 +228,47 @@ const isErrorOutdated = (
   latch.status === 'released' || (errorKind === 'mode_not_halted' && mode.status === 'halted')
 
 /**
+ * The answer after a release. It takes the focus, because the form that had it is gone.
+ */
+const ReleaseResult: React.FC<{
+  readonly mode: TradingModeDisplayState
+  readonly onClose: () => void
+}> = ({ mode, onClose }) => {
+  const { t } = useTranslation('common')
+  const answerRef = useRef<HTMLParagraphElement>(null)
+
+  useEffect(() => {
+    answerRef.current?.focus()
+  }, [])
+
+  return (
+    <div className='space-y-4 text-sm' data-testid='release-live-result'>
+      <p
+        ref={answerRef}
+        tabIndex={-1}
+        className='font-semibold text-alpine-900 focus:outline-hidden'
+      >
+        {t('chrome.liveHaltStop.result.liveReleasedHeading')}
+      </p>
+      <ModeNote mode={mode} isRuleShown={false} />
+      <button
+        type='button'
+        onClick={onClose}
+        className='min-h-10 w-full rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-700'
+      >
+        {t('close')}
+      </button>
+    </div>
+  )
+}
+
+/**
  * Review, reason, confirmation and answer of one release.
  *
- * The confirmation remembers the episode that was on the screen. When another stop
- * replaces it, the box is empty again and the new stop has to be reviewed. The reviewed
- * stop stays on the screen until the server answers.
+ * The confirmation covers everything that was on the screen. When any of it changes, the
+ * box is empty again and the new state has to be reviewed. The reviewed stop stays on the
+ * screen until the server answers. A stop that is set after the release brings the form
+ * back, so the dialog never calls it released.
  */
 const ReleaseForm: React.FC<ReleaseFormProps> = ({
   mode,
@@ -214,20 +280,31 @@ const ReleaseForm: React.FC<ReleaseFormProps> = ({
   const { t } = useTranslation('common')
   const releaseMutation = useReleaseLiveStop()
   const reasonId = useId()
+  const reasonCountId = useId()
   const [reason, setReason] = useState('')
-  const [confirmedEpisode, setConfirmedEpisode] = useState<string | null>(null)
-  const [sentReport, setSentReport] = useState<LiveHaltSweepReport | null>(null)
+  const [confirmedReview, setConfirmedReview] = useState<string | null>(null)
+  const [sentLatch, setSentLatch] = useState<KnownLatch | null>(null)
   const [isReleased, setIsReleased] = useState(false)
   const [lastError, setLastError] = useState<ReleaseLiveStopErrorKind | null>(null)
 
-  const isSending = sentReport !== null
-  const report = sentReport ?? (latch.status === 'latched' ? latch.report : null)
-  const episodeId = report?.state.episode_id ?? null
-  const isConfirmed = episodeId !== null && confirmedEpisode === episodeId
+  if (isReleased && latch.status === 'latched') {
+    setIsReleased(false)
+  }
+
+  const isSending = sentLatch !== null
+  const shownLatch = sentLatch ?? (latch.status === 'latched' ? latch : null)
+  const episodeId = shownLatch?.report.state.episode_id ?? null
+  const review = shownLatch === null ? null : describeReview(shownLatch.report)
+  const isConfirmed = episodeId !== null && confirmedReview === review
   const trimmedReason = reason.trim()
   const canSend = isConfirmed && trimmedReason.length > 0 && !isSending
   const errorKind =
     lastError !== null && !isErrorOutdated(lastError, mode, latch) ? lastError : null
+  const isReviewChanged =
+    review !== null &&
+    confirmedReview !== null &&
+    confirmedReview !== review &&
+    errorKind !== 'episode_mismatch'
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -237,36 +314,23 @@ const ReleaseForm: React.FC<ReleaseFormProps> = ({
     }
 
     sendingRef.current = true
-    setSentReport(report)
+    setSentLatch(shownLatch)
     setLastError(null)
 
     try {
       await releaseMutation.mutateAsync({ episodeId, reason: trimmedReason })
       setIsReleased(true)
+      setReason('')
     } catch (error) {
       setLastError(classifyReleaseLiveStopError(error))
     } finally {
       sendingRef.current = false
-      setSentReport(null)
+      setSentLatch(null)
     }
   }
 
   if (isReleased) {
-    return (
-      <div className='space-y-4 text-sm' data-testid='release-live-result'>
-        <p role='status' className='font-semibold text-alpine-900'>
-          {t('chrome.liveHaltStop.result.liveReleasedHeading')}
-        </p>
-        <ModeNote mode={mode} isRuleShown={false} />
-        <button
-          type='button'
-          onClick={onClose}
-          className='min-h-10 w-full rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-700'
-        >
-          {t('close')}
-        </button>
-      </div>
-    )
+    return <ReleaseResult mode={mode} onClose={onClose} />
   }
 
   return (
@@ -278,17 +342,17 @@ const ReleaseForm: React.FC<ReleaseFormProps> = ({
       data-testid='release-live-form'
     >
       <ModeNote mode={mode} isRuleShown={errorKind !== 'mode_not_halted'} />
-      {report === null ? (
+      {shownLatch === null ? (
         <StopNotShown latch={latch} onRefreshStatus={onRefreshStatus} />
       ) : (
-        <StopReview report={report} />
+        <StopReview latch={shownLatch} />
       )}
       <div className='space-y-1.5'>
         <div className='flex items-center justify-between gap-2'>
           <label htmlFor={reasonId} className='text-xs font-semibold text-alpine-900'>
             {t('chrome.liveHaltRelease.reasonLabel')}
           </label>
-          <span className='text-xs tabular-nums text-muted-600'>
+          <span id={reasonCountId} className='text-xs tabular-nums text-muted-600'>
             {t('chrome.liveHaltStop.reasonCount', {
               count: trimmedReason.length,
               max: LIVE_HALT_STOP_REASON_MAX_LENGTH,
@@ -298,6 +362,7 @@ const ReleaseForm: React.FC<ReleaseFormProps> = ({
         <textarea
           id={reasonId}
           name='live-halt-release-reason'
+          aria-describedby={reasonCountId}
           rows={2}
           required
           maxLength={LIVE_HALT_STOP_REASON_MAX_LENGTH}
@@ -314,11 +379,20 @@ const ReleaseForm: React.FC<ReleaseFormProps> = ({
           name='live-halt-release-confirm'
           checked={isConfirmed}
           disabled={episodeId === null || isSending}
-          onChange={event => setConfirmedEpisode(event.target.checked ? episodeId : null)}
+          onChange={event => setConfirmedReview(event.target.checked ? review : null)}
           className='mt-0.5 h-4 w-4 shrink-0 accent-brand-500'
         />
         <span>{t('chrome.liveHaltRelease.confirmLabel')}</span>
       </label>
+      {isReviewChanged && (
+        <p
+          role='alert'
+          data-testid='release-live-changed'
+          className='rounded-xl border border-warning-200 bg-warning-50 p-3 text-xs font-medium text-warning-800'
+        >
+          {t('chrome.liveHaltRelease.reviewChanged')}
+        </p>
+      )}
       {errorKind !== null && (
         <p
           role='alert'
@@ -357,23 +431,48 @@ const ReleaseForm: React.FC<ReleaseFormProps> = ({
  * Release of the durable live halt latch, for active human administrators
  * (``reset:live_halt``), on phones and desktops.
  *
- * The button appears only while a stop is set. The dialog shows the stop, asks for a
+ * The button appears only while a stop is set, and not in time travel, where the web app
+ * sends no changes. The dialog reads the stop again when it opens, shows it, asks for a
  * reason and a confirmation, and sends the reviewed episode to
  * ``POST /api/live-halt/reset``. It never changes ``live_trading_mode``, never overrides
  * unresolved orders and never closes a loss budget.
+ *
+ * After a release the button is gone, so the focus goes to ``returnFocusRef``.
  */
 export const ReleaseLiveStopControl: React.FC<ReleaseLiveStopControlProps> = ({
   mode,
   latch,
   onRefreshStatus,
+  onReviewOpen,
+  returnFocusRef,
 }) => {
   const { t } = useTranslation('common')
   const { isAuthenticated, user } = useAuth()
+  const isTimeTraveling = useIsReadOnly()
   const sendingRef = useRef(false)
   const [open, setOpen] = useState(false)
 
-  if (!canReleaseLiveStop(isAuthenticated, user)) {
+  useEffect(() => {
+    if (!open) {
+      return
+    }
+
+    const returnFocus = returnFocusRef.current
+
+    return () => {
+      if (document.activeElement === document.body) {
+        returnFocus?.focus()
+      }
+    }
+  }, [open, returnFocusRef])
+
+  if (isTimeTraveling || !canReleaseLiveStop(isAuthenticated, user)) {
     return null
+  }
+
+  const handleOpen = () => {
+    setOpen(true)
+    onReviewOpen()
   }
 
   const handleClose = () => {
@@ -388,7 +487,7 @@ export const ReleaseLiveStopControl: React.FC<ReleaseLiveStopControlProps> = ({
         <button
           type='button'
           data-testid='release-live-stop-button'
-          onClick={() => setOpen(true)}
+          onClick={handleOpen}
           className='inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg border border-dark-600 bg-alpine-50 px-3 py-1.5 text-xs font-semibold text-alpine-900 transition-colors hover:bg-dark-700 focus:outline-hidden focus:ring-2 focus:ring-brand-500'
         >
           <LockOpen size={14} aria-hidden='true' className='shrink-0' />

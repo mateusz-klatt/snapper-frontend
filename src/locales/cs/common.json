@@ -147,12 +147,13 @@
       "setBy": "Nastavil(a)",
       "actorOperator": "{{name}} (příkazový řádek)",
       "actorSystem": "Automaticky ({{name}})",
-      "positionsHeading": "Otevřené živé pozice",
-      "positionsNone": "Žádné otevřené živé pozice.",
+      "positionsHeading": "Otevřené živé pozice, které Snapper zná",
+      "positionsNone": "Snapper nezná žádné otevřené živé pozice.",
       "positionsUnknown": "Otevřené živé pozice se nepodařilo načíst. Zkontrolujte je na burze.",
       "reasonLabel": "Důvod odvolání",
       "reasonPlaceholder": "Co bylo zkontrolováno a proč je odvolání bezpečné?",
-      "confirmLabel": "Potvrzuji, že toto zastavení, jeho příkazy a otevřené pozice byly zkontrolovány.",
+      "confirmLabel": "Potvrzuji, že toto zastavení, jeho příkazy a otevřené pozice znám.",
+      "reviewChanged": "Tyto údaje se od potvrzení změnily. Zkontrolujte je a potvrďte znovu.",
       "submitting": "Odvolávání zastavení...",
       "errors": {
         "offline": "Zdá se, že jste offline, takže nebylo nic odesláno. Znovu se připojte a zkuste to ještě jednou.",
@@ -161,10 +162,10 @@
         "episode_mismatch": "Mezitím bylo nastaveno jiné zastavení. Zkontrolujte ho a potvrďte znovu.",
         "not_latched": "Žádné zastavení už není nastaveno.",
         "mode_not_halted": "Zastavení lze odvolat pouze v režimu obchodování „{{halted}}“. Nejprve změňte režim v nastavení.",
-        "unresolved_orders": "Některé příkazy tohoto zastavení ještě nejsou vypořádány. Zkontrolujte je na burze a zkuste to později.",
+        "unresolved_orders": "Některé příkazy ještě nejsou vypořádány. Možná je zná jen burza, proto je zkontrolujte tam. Pokud server dál odmítá, další krok popisuje docs/operations.md.",
         "loss_limit_reached": "Limit ztráty byl dosažen, nebo dosažen být mohl. Zastavení zůstává nastaveno.",
-        "loss_sample_stale": "Účet nebyl dvě minuty načten, takže ztráta není známa. Chvíli počkejte a zkuste to znovu.",
-        "budget_displaced": "Peněženka nyní používá jiný účet Kraken než ten, na kterém byl limit ztráty zahájen. Musí to zkontrolovat operátor.",
+        "loss_sample_stale": "Účet nebyl dvě minuty načten, takže ztráta není známa. Zkontrolujte, zda běží proces executor_kraken, a zkuste to znovu.",
+        "budget_displaced": "Peněženka nyní používá jiný účet Kraken než ten, na kterém byl limit ztráty zahájen. V tomto okně to nelze vyřešit. Další krok popisuje docs/operations.md.",
         "refused": "Server požadavek odmítl. Zastavení zůstává nastaveno."
       }
     }

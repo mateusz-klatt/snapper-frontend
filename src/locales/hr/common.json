@@ -147,12 +147,13 @@
       "setBy": "Postavio/la",
       "actorOperator": "{{name}} (naredbeni redak)",
       "actorSystem": "Automatski ({{name}})",
-      "positionsHeading": "Otvorene pozicije uživo",
-      "positionsNone": "Nema otvorenih pozicija uživo.",
+      "positionsHeading": "Otvorene pozicije uživo poznate Snapperu",
+      "positionsNone": "Snapper ne zna ni za jednu otvorenu poziciju uživo.",
       "positionsUnknown": "Otvorene pozicije uživo nije bilo moguće pročitati. Provjerite ih na burzi.",
       "reasonLabel": "Razlog opoziva",
       "reasonPlaceholder": "Što je provjereno i zašto je opoziv siguran?",
-      "confirmLabel": "Potvrđujem da su ovo zaustavljanje, njegovi nalozi i otvorene pozicije provjereni.",
+      "confirmLabel": "Potvrđujem da su mi ovo zaustavljanje, njegovi nalozi i otvorene pozicije poznati.",
+      "reviewChanged": "Ovi su se podaci promijenili nakon potvrde. Pregledajte ih i potvrdite ponovno.",
       "submitting": "Opozivanje zaustavljanja...",
       "errors": {
         "offline": "Čini se da ste izvan mreže, pa ništa nije poslano. Ponovno se povežite i pokušajte opet.",
@@ -161,10 +162,10 @@
         "episode_mismatch": "U međuvremenu je postavljeno drugo zaustavljanje. Pregledajte ga i potvrdite ponovno.",
         "not_latched": "Više nema postavljenog zaustavljanja.",
         "mode_not_halted": "Zaustavljanje se može opozvati samo dok je način trgovanja „{{halted}}”. Najprije promijenite način u postavkama.",
-        "unresolved_orders": "Neki nalozi ovog zaustavljanja još nisu riješeni. Provjerite ih na burzi i pokušajte kasnije.",
+        "unresolved_orders": "Neki nalozi još nisu riješeni. Možda su poznati samo burzi, zato provjerite ondje. Ako poslužitelj i dalje odbija, sljedeći je korak opisan u docs/operations.md.",
         "loss_limit_reached": "Ograničenje gubitka je dosegnuto ili je možda bilo dosegnuto. Zaustavljanje ostaje postavljeno.",
-        "loss_sample_stale": "Račun nije pročitan već dvije minute, pa je gubitak nepoznat. Pričekajte malo i pokušajte ponovno.",
-        "budget_displaced": "Novčanik sada koristi drugi Kraken račun od onog na kojem je ograničenje gubitka pokrenuto. To mora provjeriti operater.",
+        "loss_sample_stale": "Račun nije pročitan već dvije minute, pa je gubitak nepoznat. Provjerite radi li proces executor_kraken i pokušajte ponovno.",
+        "budget_displaced": "Novčanik sada koristi drugi Kraken račun od onog na kojem je ograničenje gubitka pokrenuto. To se ne može riješiti u ovom prozoru. Sljedeći je korak opisan u docs/operations.md.",
         "refused": "Poslužitelj je odbio zahtjev. Zaustavljanje ostaje postavljeno."
       }
     }

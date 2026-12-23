@@ -147,12 +147,13 @@
       "setBy": "Sett af",
       "actorOperator": "{{name}} (skipanalína)",
       "actorSystem": "Sjálfvirkt ({{name}})",
-      "positionsHeading": "Opnar raunstöður",
-      "positionsNone": "Engar opnar raunstöður.",
+      "positionsHeading": "Opnar raunstöður sem Snapper þekkir",
+      "positionsNone": "Snapper þekkir engar opnar raunstöður.",
       "positionsUnknown": "Ekki tókst að lesa opnu raunstöðurnar. Athugaðu þær í kauphöllinni.",
       "reasonLabel": "Ástæða afléttingar",
       "reasonPlaceholder": "Hvað var athugað og hvers vegna er öruggt að aflétta stöðvuninni?",
       "confirmLabel": "Ég hef athugað þessa stöðvun, pantanir hennar og opnu stöðurnar.",
+      "reviewChanged": "Þessar upplýsingar hafa breyst síðan þú staðfestir þær. Farðu yfir þær og staðfestu aftur.",
       "submitting": "Aflétti stöðvuninni...",
       "errors": {
         "offline": "Þú virðist vera án nettengingar og því var ekkert sent. Tengstu aftur og reyndu á ný.",
@@ -161,10 +162,10 @@
         "episode_mismatch": "Önnur stöðvun hefur verið sett í millitíðinni. Farðu yfir hana og staðfestu aftur.",
         "not_latched": "Engin stöðvun er lengur í gildi.",
         "mode_not_halted": "Aðeins er hægt að aflétta stöðvuninni þegar viðskiptahamurinn er „{{halted}}“. Breyttu fyrst hamnum í stillingunum.",
-        "unresolved_orders": "Sumar pantanir þessarar stöðvunar eru enn óuppgerðar. Athugaðu þær í kauphöllinni og reyndu aftur síðar.",
+        "unresolved_orders": "Sumar pantanir eru enn óuppgerðar. Kannski þekkir aðeins kauphöllin þær, svo athugaðu þær þar. Ef þjónninn heldur áfram að hafna er næsta skrefi lýst í docs/operations.md.",
         "loss_limit_reached": "Tapmörkunum er náð eða þeim gæti hafa verið náð. Stöðvunin gildir áfram.",
-        "loss_sample_stale": "Reikningurinn hefur ekki verið lesinn í tvær mínútur og tapið er því óþekkt. Bíddu augnablik og reyndu aftur.",
-        "budget_displaced": "Veskið notar nú annan Kraken-reikning en þann sem tapmörkin hófust á. Rekstraraðilinn þarf að fara yfir það.",
+        "loss_sample_stale": "Reikningurinn hefur ekki verið lesinn í tvær mínútur og tapið er því óþekkt. Athugaðu hvort ferlið executor_kraken sé í gangi og reyndu aftur.",
+        "budget_displaced": "Veskið notar nú annan Kraken-reikning en þann sem tapmörkin hófust á. Ekki er hægt að leysa það í þessum glugga. Næsta skrefi er lýst í docs/operations.md.",
         "refused": "Þjónninn hafnaði beiðninni. Stöðvunin gildir áfram."
       }
     }

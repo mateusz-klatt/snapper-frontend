@@ -147,12 +147,13 @@
       "setBy": "Ditetapkan oleh",
       "actorOperator": "{{name}} (baris perintah)",
       "actorSystem": "Otomatis ({{name}})",
-      "positionsHeading": "Posisi live terbuka",
-      "positionsNone": "Tidak ada posisi live terbuka.",
+      "positionsHeading": "Posisi live terbuka yang diketahui Snapper",
+      "positionsNone": "Snapper tidak mengetahui adanya posisi live terbuka.",
       "positionsUnknown": "Posisi live terbuka tidak dapat dibaca. Periksa di bursa.",
       "reasonLabel": "Alasan pencabutan",
       "reasonPlaceholder": "Apa yang sudah diperiksa, dan mengapa aman untuk dicabut?",
       "confirmLabel": "Saya sudah memeriksa penghentian ini, ordernya, dan posisi yang terbuka.",
+      "reviewChanged": "Informasi ini berubah sejak Anda mengonfirmasinya. Tinjau lalu konfirmasi lagi.",
       "submitting": "Mencabut penghentian...",
       "errors": {
         "offline": "Anda tampak sedang offline, jadi tidak ada yang dikirim. Sambungkan kembali lalu coba lagi.",
@@ -161,10 +162,10 @@
         "episode_mismatch": "Sementara itu ada penghentian lain yang ditetapkan. Tinjau lalu konfirmasi lagi.",
         "not_latched": "Tidak ada lagi penghentian yang ditetapkan.",
         "mode_not_halted": "Penghentian hanya dapat dicabut saat mode perdagangan “{{halted}}”. Ubah dulu modenya di pengaturan.",
-        "unresolved_orders": "Beberapa order dari penghentian ini belum selesai. Periksa di bursa dan coba lagi nanti.",
+        "unresolved_orders": "Beberapa order belum selesai. Mungkin hanya bursa yang mengetahuinya, jadi periksa di sana. Jika server tetap menolak, langkah berikutnya dijelaskan di docs/operations.md.",
         "loss_limit_reached": "Batas kerugian sudah tercapai atau mungkin sudah tercapai. Penghentian tetap berlaku.",
-        "loss_sample_stale": "Akun belum terbaca selama dua menit, jadi kerugiannya tidak diketahui. Tunggu sebentar lalu coba lagi.",
-        "budget_displaced": "Dompet kini memakai akun Kraken yang berbeda dari akun tempat batas kerugian dimulai. Operator harus meninjaunya.",
+        "loss_sample_stale": "Akun belum terbaca selama dua menit, jadi kerugiannya tidak diketahui. Pastikan proses executor_kraken berjalan, lalu coba lagi.",
+        "budget_displaced": "Dompet kini memakai akun Kraken yang berbeda dari akun tempat batas kerugian dimulai. Hal ini tidak dapat diselesaikan di jendela ini. Langkah berikutnya dijelaskan di docs/operations.md.",
         "refused": "Server menolak. Penghentian tetap berlaku."
       }
     }

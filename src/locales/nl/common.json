@@ -147,12 +147,13 @@
       "setBy": "Ingesteld door",
       "actorOperator": "{{name}} (opdrachtregel)",
       "actorSystem": "Automatisch ({{name}})",
-      "positionsHeading": "Open live posities",
-      "positionsNone": "Geen open live posities.",
+      "positionsHeading": "Open live posities die Snapper kent",
+      "positionsNone": "Snapper kent geen open live posities.",
       "positionsUnknown": "De open live posities konden niet worden gelezen. Controleer ze op de beurs.",
       "reasonLabel": "Reden voor het opheffen",
       "reasonPlaceholder": "Wat is gecontroleerd en waarom is het veilig om de stop op te heffen?",
       "confirmLabel": "Ik heb deze stop, de bijbehorende orders en de open posities gecontroleerd.",
+      "reviewChanged": "Deze gegevens zijn sinds de bevestiging gewijzigd. Bekijk ze en bevestig opnieuw.",
       "submitting": "Stop wordt opgeheven...",
       "errors": {
         "offline": "U lijkt offline te zijn, dus er is niets verzonden. Maak opnieuw verbinding en probeer het nog eens.",
@@ -161,10 +162,10 @@
         "episode_mismatch": "Intussen is er een andere stop ingesteld. Bekijk die en bevestig opnieuw.",
         "not_latched": "Er is geen stop meer ingesteld.",
         "mode_not_halted": "De stop kan alleen worden opgeheven als de handelsmodus ‘{{halted}}’ is. Wijzig eerst de modus in de instellingen.",
-        "unresolved_orders": "Sommige orders van deze stop zijn nog niet afgehandeld. Controleer ze op de beurs en probeer het later opnieuw.",
+        "unresolved_orders": "Sommige orders zijn nog niet afgehandeld. Misschien kent alleen de beurs ze, controleer ze daarom daar. Blijft de server weigeren, dan beschrijft docs/operations.md de volgende stap.",
         "loss_limit_reached": "De verlieslimiet is bereikt of kan zijn bereikt. De stop blijft van kracht.",
-        "loss_sample_stale": "De rekening is al twee minuten niet gelezen, dus het verlies is onbekend. Wacht even en probeer het opnieuw.",
-        "budget_displaced": "De wallet gebruikt nu een andere Kraken-rekening dan die waarop de verlieslimiet is gestart. De operator moet dit controleren.",
+        "loss_sample_stale": "De rekening is al twee minuten niet gelezen, dus het verlies is onbekend. Controleer of het proces executor_kraken draait en probeer het opnieuw.",
+        "budget_displaced": "De wallet gebruikt nu een andere Kraken-rekening dan die waarop de verlieslimiet is gestart. Dat kan niet in dit venster worden opgelost. docs/operations.md beschrijft de volgende stap.",
         "refused": "De server heeft geweigerd. De stop blijft van kracht."
       }
     }

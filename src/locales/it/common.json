@@ -147,12 +147,13 @@
       "setBy": "Impostato da",
       "actorOperator": "{{name}} (riga di comando)",
       "actorSystem": "Automatico ({{name}})",
-      "positionsHeading": "Posizioni live aperte",
-      "positionsNone": "Nessuna posizione live aperta.",
+      "positionsHeading": "Posizioni live aperte note a Snapper",
+      "positionsNone": "A Snapper non risultano posizioni live aperte.",
       "positionsUnknown": "Non è stato possibile leggere le posizioni live aperte. Controllale sull’exchange.",
       "reasonLabel": "Motivo della revoca",
       "reasonPlaceholder": "Che cosa è stato controllato e perché è sicuro revocare l’arresto?",
       "confirmLabel": "Ho controllato questo arresto, i suoi ordini e le posizioni aperte.",
+      "reviewChanged": "Queste informazioni sono cambiate dopo la conferma. Controllale e conferma di nuovo.",
       "submitting": "Revoca dell’arresto in corso...",
       "errors": {
         "offline": "Sembri offline, quindi non è stato inviato nulla. Riconnettiti e riprova.",
@@ -161,10 +162,10 @@
         "episode_mismatch": "Nel frattempo è stato impostato un altro arresto. Controllalo e conferma di nuovo.",
         "not_latched": "Non è più impostato alcun arresto.",
         "mode_not_halted": "L’arresto si può revocare solo quando la modalità di trading è “{{halted}}”. Cambia prima la modalità nelle impostazioni.",
-        "unresolved_orders": "Alcuni ordini di questo arresto non sono ancora definiti. Controllali sull’exchange e riprova più tardi.",
+        "unresolved_orders": "Alcuni ordini non sono ancora definiti. Potrebbero essere noti solo all’exchange, quindi controllali lì. Se il server continua a rifiutare, docs/operations.md descrive il passo successivo.",
         "loss_limit_reached": "Il limite di perdita è stato raggiunto o potrebbe esserlo stato. L’arresto resta attivo.",
-        "loss_sample_stale": "Il conto non viene letto da due minuti, quindi la perdita è sconosciuta. Attendi un momento e riprova.",
-        "budget_displaced": "Il wallet usa ora un conto Kraken diverso da quello su cui è iniziato il limite di perdita. Deve verificarlo l’operatore.",
+        "loss_sample_stale": "Il conto non viene letto da due minuti, quindi la perdita è sconosciuta. Controlla che il processo executor_kraken sia in esecuzione e riprova.",
+        "budget_displaced": "Il wallet usa ora un conto Kraken diverso da quello su cui è iniziato il limite di perdita. Non si può risolvere in questa finestra. docs/operations.md descrive il passo successivo.",
         "refused": "Il server ha rifiutato. L’arresto resta attivo."
       }
     }

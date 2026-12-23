@@ -147,12 +147,13 @@
       "setBy": "Asettaja",
       "actorOperator": "{{name}} (komentorivi)",
       "actorSystem": "Automaattinen ({{name}})",
-      "positionsHeading": "Avoimet live-positiot",
-      "positionsNone": "Ei avoimia live-positioita.",
+      "positionsHeading": "Avoimet live-positiot, jotka Snapper tuntee",
+      "positionsNone": "Snapper ei tunne yhtään avointa live-positiota.",
       "positionsUnknown": "Avoimia live-positioita ei voitu lukea. Tarkista ne pörssistä.",
       "reasonLabel": "Kumoamisen syy",
       "reasonPlaceholder": "Mitä on tarkistettu, ja miksi kumoaminen on turvallista?",
       "confirmLabel": "Olen tarkistanut tämän pysäytyksen, sen toimeksiannot ja avoimet positiot.",
+      "reviewChanged": "Nämä tiedot ovat muuttuneet vahvistuksen jälkeen. Tarkista ne ja vahvista uudelleen.",
       "submitting": "Kumotaan pysäytystä...",
       "errors": {
         "offline": "Näytät olevan offline-tilassa, joten mitään ei lähetetty. Yhdistä uudelleen ja yritä uudestaan.",
@@ -161,10 +162,10 @@
         "episode_mismatch": "Tällä välin on asetettu toinen pysäytys. Tarkista se ja vahvista uudelleen.",
         "not_latched": "Pysäytystä ei ole enää asetettu.",
         "mode_not_halted": "Pysäytyksen voi kumota vain, kun kaupankäyntitila on ”{{halted}}”. Vaihda tila ensin asetuksissa.",
-        "unresolved_orders": "Osa tämän pysäytyksen toimeksiannoista on vielä selvittämättä. Tarkista ne pörssistä ja yritä myöhemmin uudelleen.",
+        "unresolved_orders": "Osa toimeksiannoista on vielä selvittämättä. Ehkä vain pörssi tuntee ne, joten tarkista ne sieltä. Jos palvelin kieltäytyy edelleen, seuraava vaihe on kuvattu tiedostossa docs/operations.md.",
         "loss_limit_reached": "Tappioraja on saavutettu tai se on voitu saavuttaa. Pysäytys pysyy voimassa.",
-        "loss_sample_stale": "Tiliä ei ole luettu kahteen minuuttiin, joten tappio on tuntematon. Odota hetki ja yritä uudelleen.",
-        "budget_displaced": "Lompakko käyttää nyt eri Kraken-tiliä kuin se, jolla tappioraja aloitettiin. Operaattorin on tarkistettava tämä.",
+        "loss_sample_stale": "Tiliä ei ole luettu kahteen minuuttiin, joten tappio on tuntematon. Tarkista, että prosessi executor_kraken on käynnissä, ja yritä uudelleen.",
+        "budget_displaced": "Lompakko käyttää nyt eri Kraken-tiliä kuin se, jolla tappioraja aloitettiin. Sitä ei voi ratkaista tässä ikkunassa. Seuraava vaihe on kuvattu tiedostossa docs/operations.md.",
         "refused": "Palvelin kieltäytyi. Pysäytys pysyy voimassa."
       }
     }

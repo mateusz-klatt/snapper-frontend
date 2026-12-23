@@ -147,12 +147,13 @@
       "setBy": "Nustatė",
       "actorOperator": "{{name}} (komandų eilutė)",
       "actorSystem": "Automatiškai ({{name}})",
-      "positionsHeading": "Atviros tiesioginės pozicijos",
-      "positionsNone": "Atvirų tiesioginių pozicijų nėra.",
+      "positionsHeading": "Snapper žinomos atviros tiesioginės pozicijos",
+      "positionsNone": "Snapper nežino jokių atvirų tiesioginių pozicijų.",
       "positionsUnknown": "Nepavyko nuskaityti atvirų tiesioginių pozicijų. Patikrinkite jas biržoje.",
       "reasonLabel": "Atšaukimo priežastis",
       "reasonPlaceholder": "Kas patikrinta ir kodėl saugu atšaukti sustabdymą?",
       "confirmLabel": "Šį sustabdymą, jo pavedimus ir atviras pozicijas patikrinau.",
+      "reviewChanged": "Ši informacija pasikeitė po patvirtinimo. Peržiūrėkite ją ir patvirtinkite iš naujo.",
       "submitting": "Atšaukiamas sustabdymas...",
       "errors": {
         "offline": "Atrodo, kad esate neprisijungę, todėl nieko nebuvo išsiųsta. Prisijunkite iš naujo ir bandykite dar kartą.",
@@ -161,10 +162,10 @@
         "episode_mismatch": "Tuo tarpu nustatytas kitas sustabdymas. Peržiūrėkite jį ir patvirtinkite iš naujo.",
         "not_latched": "Sustabdymas nebėra nustatytas.",
         "mode_not_halted": "Sustabdymą galima atšaukti tik kai prekybos režimas yra „{{halted}}“. Pirmiausia pakeiskite režimą nustatymuose.",
-        "unresolved_orders": "Kai kurie šio sustabdymo pavedimai dar neužbaigti. Patikrinkite juos biržoje ir bandykite vėliau.",
+        "unresolved_orders": "Kai kurie pavedimai dar neužbaigti. Galbūt juos žino tik birža, todėl patikrinkite ten. Jei serveris ir toliau atsisako, kitas žingsnis aprašytas docs/operations.md.",
         "loss_limit_reached": "Nuostolio riba pasiekta arba galėjo būti pasiekta. Sustabdymas lieka galioti.",
-        "loss_sample_stale": "Sąskaita nenuskaityta dvi minutes, todėl nuostolis nežinomas. Šiek tiek palaukite ir bandykite dar kartą.",
-        "budget_displaced": "Piniginė dabar naudoja kitą Kraken sąskaitą nei ta, kurioje pradėta skaičiuoti nuostolio riba. Tai turi patikrinti operatorius.",
+        "loss_sample_stale": "Sąskaita nenuskaityta dvi minutes, todėl nuostolis nežinomas. Patikrinkite, ar veikia procesas executor_kraken, ir bandykite dar kartą.",
+        "budget_displaced": "Piniginė dabar naudoja kitą Kraken sąskaitą nei ta, kurioje pradėta skaičiuoti nuostolio riba. Šiame lange to išspręsti negalima. Kitas žingsnis aprašytas docs/operations.md.",
         "refused": "Serveris atmetė užklausą. Sustabdymas lieka galioti."
       }
     }
