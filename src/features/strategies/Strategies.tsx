@@ -689,7 +689,7 @@ export const Strategies: React.FC = () => {
               <Gauge className='text-muted-500' size={24} />
             </div>
             <p className='text-muted-500 font-medium'>{t('page.emptyTitle')}</p>
-            <p className='text-sm text-muted-400 mt-1'>
+            <p className='text-sm text-muted-500 mt-1'>
               {canConfigure || canControl ? t('page.emptyCanManage') : t('page.emptyViewer')}
             </p>
             {canConfigure && (

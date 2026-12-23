@@ -86,7 +86,7 @@ const CredentialList: React.FC<Readonly<CredentialListProps>> = ({
       </div>
       {!selectedWallet && (
         <div className='text-center py-12'>
-          <KeyRound className='mx-auto h-12 w-12 text-muted-400' />
+          <KeyRound className='mx-auto h-12 w-12 text-muted-500' />
           <h3 className='mt-2 text-sm font-medium text-alpine-900'>{t('common.selectAWallet')}</h3>
           <p className='mt-1 text-sm text-muted-500'>{t('credentials.list.selectWalletPrompt')}</p>
         </div>
@@ -97,7 +97,7 @@ const CredentialList: React.FC<Readonly<CredentialListProps>> = ({
         </div>
       )}
       {selectedWallet && error && (
-        <div className='p-4 text-loss-600 bg-loss-50 rounded-lg'>
+        <div className='p-4 text-loss-700 bg-loss-50 rounded-lg'>
           {t('credentials.list.errorLoading', {
             message: error instanceof Error ? error.message : t('common.unknownError'),
           })}
@@ -105,7 +105,7 @@ const CredentialList: React.FC<Readonly<CredentialListProps>> = ({
       )}
       {selectedWallet && !isLoading && !error && credentials.length === 0 && (
         <div className='text-center py-12'>
-          <KeyRound className='mx-auto h-12 w-12 text-muted-400' />
+          <KeyRound className='mx-auto h-12 w-12 text-muted-500' />
           <h3 className='mt-2 text-sm font-medium text-alpine-900'>
             {t('credentials.list.empty.noCredentials')}
           </h3>
@@ -160,7 +160,7 @@ const CredentialList: React.FC<Readonly<CredentialListProps>> = ({
                         size='sm'
                         onClick={() => onRotate(cred)}
                         title={readOnly ? t('common.readOnly') : undefined}
-                        className='text-brand-600 hover:text-brand-900'
+                        className='text-brand-600 hover:text-brand-800'
                       >
                         <RotateCw className='w-4 h-4' />
                         <span className='ml-1'>{t('credentials.list.rotate')}</span>

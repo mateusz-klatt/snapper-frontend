@@ -49,8 +49,8 @@ const MONETARY_COLUMNS: readonly {
 ]
 
 const TONE_CLASS = {
-  up: 'text-rising-600',
-  down: 'text-falling-600',
+  up: 'text-rising-700',
+  down: 'text-falling-700',
   flat: 'text-muted-500',
 } as const
 

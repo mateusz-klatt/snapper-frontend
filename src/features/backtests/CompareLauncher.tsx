@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react'
+import clsx from 'clsx'
 import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 import {
@@ -8,6 +9,7 @@ import {
 import { useAllTerminalRuns } from './hooks/useAllTerminalRuns'
 import { currentHashQuery } from '../../lib/hash/currentHashQuery'
 import { navigateHash } from '../../lib/hash/navigation'
+import { LABEL_TONES } from '../../lib/labelTones'
 import { useIsReadOnly } from '../../hooks/useIsReadOnly'
 import { useAuth } from '../../stores/auth'
 import { Permission } from '../../types/permissions.generated'
@@ -125,7 +127,7 @@ export const CompareLauncher: React.FC<Props> = ({ currentRun }) => {
       <div className='flex items-center justify-between'>
         <h3 className='font-semibold text-alpine-900'>{t('compare.launcher.title')}</h3>
         <span
-          className='rounded bg-dark-600 px-2 py-0.5 text-xs text-muted-400'
+          className={clsx('rounded px-2 py-0.5 text-xs', LABEL_TONES.neutral)}
           data-testid='compare-source-chip'
         >
           {comboboxLabel}
@@ -135,7 +137,7 @@ export const CompareLauncher: React.FC<Props> = ({ currentRun }) => {
         <button
           type='button'
           onClick={() => submit('auto', autoPairCandidate)}
-          className='rounded-lg border border-brand-500 px-3 py-1 text-xs font-medium text-brand-500 transition-colors hover:bg-brand-900/20'
+          className='rounded-lg border border-brand-500 px-3 py-1 text-xs font-medium text-brand-700 transition-colors hover:bg-brand-900/20'
           data-testid='compare-auto-pair'
         >
           {t('compare.launcher.autoPair')}
@@ -170,7 +172,7 @@ export const CompareLauncher: React.FC<Props> = ({ currentRun }) => {
         <button
           type='button'
           onClick={handleManual}
-          className='rounded-lg border border-brand-500 px-3 py-1 text-xs font-medium text-brand-500 transition-colors hover:bg-brand-900/20'
+          className='rounded-lg border border-brand-500 px-3 py-1 text-xs font-medium text-brand-700 transition-colors hover:bg-brand-900/20'
           data-testid='compare-manual-submit'
         >
           {t('compare.launcher.submit')}
@@ -193,7 +195,7 @@ export const CompareLauncher: React.FC<Props> = ({ currentRun }) => {
         </label>
       )}
       {clientError && (
-        <div className='text-xs text-loss-400' data-testid='compare-client-error'>
+        <div className='text-xs text-loss-700' data-testid='compare-client-error'>
           {clientError}
         </div>
       )}

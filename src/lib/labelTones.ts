@@ -19,5 +19,3 @@ export const LABEL_TONES = {
   rising: 'border-rising-500/40 bg-rising-500/20 text-rising-700',
   falling: 'border-falling-500/40 bg-falling-500/20 text-falling-700',
 } as const
-
-export type LabelTone = keyof typeof LABEL_TONES

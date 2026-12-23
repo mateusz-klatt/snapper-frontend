@@ -1557,7 +1557,7 @@ describe('NewOrderModal', () => {
     expect((screen.getByLabelText('Wallet') as HTMLSelectElement).value).toBe('wallet-1')
     expect(screen.queryByRole('combobox', { name: 'Mode' })).not.toBeInTheDocument()
     expect(screen.getByTestId('new-order-mode-display')).toHaveTextContent('Live')
-    expect(screen.getByTestId('new-order-mode-display')).toHaveClass('text-warning-600')
+    expect(screen.getByTestId('new-order-mode-display')).toHaveClass('text-warning-700')
 
     fillLimitOrder()
     await userEvent.click(screen.getByRole('button', { name: 'Review Order' }))
@@ -1627,7 +1627,7 @@ describe('NewOrderModal', () => {
 
     fireEvent.change(screen.getByLabelText('Wallet'), { target: { value: 'wallet-1' } })
     expect(screen.getByTestId('new-order-mode-display')).toHaveTextContent('Live')
-    expect(screen.getByTestId('new-order-mode-display')).toHaveClass('text-warning-600')
+    expect(screen.getByTestId('new-order-mode-display')).toHaveClass('text-warning-700')
 
     fillLimitOrder()
     await userEvent.click(screen.getByRole('button', { name: 'Review Order' }))

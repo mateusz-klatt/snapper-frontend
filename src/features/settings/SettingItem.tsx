@@ -29,8 +29,8 @@ const SETTING_HELP_TEXT_KEYS: Record<string, SettingHelpTextKey> = {
 const JSON_TOKEN_COLORS: Record<JsonTokenType, string> = {
   key: 'text-brand-600',
   string: 'text-accent-600',
-  number: 'text-info-400',
-  boolean: 'text-warning-500',
+  number: 'text-info-700',
+  boolean: 'text-warning-700',
   null: 'text-muted-500',
   punctuation: 'text-muted-600',
   whitespace: '',

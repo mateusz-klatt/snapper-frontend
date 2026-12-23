@@ -152,7 +152,7 @@ const CredentialForm: React.FC<Readonly<CredentialFormProps>> = ({ open, onClose
               }))}
               placeholder={t('common.selectWalletPlaceholder')}
             />
-            {errors.wallet && <p className='mt-1 text-sm text-loss-600'>{errors.wallet}</p>}
+            {errors.wallet && <p className='mt-1 text-sm text-loss-700'>{errors.wallet}</p>}
           </div>
           <div>
             <label
@@ -175,7 +175,7 @@ const CredentialForm: React.FC<Readonly<CredentialFormProps>> = ({ open, onClose
               }`}
               placeholder={t('credentials.form.fields.exchangePlaceholder')}
             />
-            {errors.exchange && <p className='mt-1 text-sm text-loss-600'>{errors.exchange}</p>}
+            {errors.exchange && <p className='mt-1 text-sm text-loss-700'>{errors.exchange}</p>}
           </div>
           <div>
             <label htmlFor='cred-type' className='block text-sm font-medium text-alpine-900 mb-2'>
@@ -230,7 +230,7 @@ const CredentialForm: React.FC<Readonly<CredentialFormProps>> = ({ open, onClose
                   }`}
                 />
               )}
-              {errors[field] && <p className='mt-1 text-sm text-loss-600'>{errors[field]}</p>}
+              {errors[field] && <p className='mt-1 text-sm text-loss-700'>{errors[field]}</p>}
             </div>
           ))}
           <div>

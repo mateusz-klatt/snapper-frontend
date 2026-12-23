@@ -53,8 +53,8 @@ const formatTimestamp = (value: string, locale: AppLocale): string => {
 }
 
 const TONE_CLASS = {
-  up: 'text-rising-600',
-  down: 'text-falling-600',
+  up: 'text-rising-700',
+  down: 'text-falling-700',
   flat: 'text-muted-500',
 } as const
 
@@ -279,7 +279,7 @@ const AccountCard: React.FC<Readonly<AccountCardProps>> = ({
                 type='button'
                 onClick={() => setClassifyOpen(true)}
                 data-testid={`classify-action-${suffix}`}
-                className='rounded-full border border-warning-500/40 bg-warning-500/10 px-2 py-1 text-xs font-medium text-warning-600 transition-colors hover:bg-warning-500/20'
+                className='rounded-full border border-warning-500/40 bg-warning-500/10 px-2 py-1 text-xs font-medium text-warning-700 transition-colors hover:bg-warning-500/20'
               >
                 {t('reconciliation.classify.action')}
               </button>
@@ -345,7 +345,7 @@ const AccountCard: React.FC<Readonly<AccountCardProps>> = ({
         </div>
       )}
       {account.error != null && account.error !== '' && (
-        <div className='mt-3 text-xs text-loss-600' data-testid={`account-error-${suffix}`}>
+        <div className='mt-3 text-xs text-loss-700' data-testid={`account-error-${suffix}`}>
           {t('meta.error', { message: account.error })}
         </div>
       )}
@@ -410,7 +410,7 @@ export const Accounts: React.FC = () => {
         {!isLoading && isError && rows.length === 0 && (
           <output
             data-testid='accounts-unavailable'
-            className='flex items-start gap-2 rounded-lg border border-warning-500/40 bg-warning-500/10 px-4 py-3 text-warning-600'
+            className='flex items-start gap-2 rounded-lg border border-warning-500/40 bg-warning-500/10 px-4 py-3 text-warning-700'
           >
             <AlertTriangle className='mt-0.5 h-4 w-4 shrink-0' aria-hidden='true' />
             <span>

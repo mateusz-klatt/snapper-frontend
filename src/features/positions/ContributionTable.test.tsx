@@ -26,11 +26,11 @@ describe('ContributionTable', () => {
     expect(screen.queryByText('instrument-1')).not.toBeInTheDocument()
     expect(screen.getByTestId('contribution-instrument-1-realized')).toHaveTextContent('+10.00')
     expect(screen.getByTestId('contribution-instrument-1-realized').className).toContain(
-      'text-rising-600'
+      'text-rising-700'
     )
     expect(screen.getByTestId('contribution-instrument-1-fees')).toHaveTextContent('-2.00')
     expect(screen.getByTestId('contribution-instrument-1-fees').className).toContain(
-      'text-falling-600'
+      'text-falling-700'
     )
     expect(screen.getByTestId('contribution-instrument-1-accrual')).toHaveTextContent('0.00')
     expect(screen.getByTestId('contribution-instrument-1-accrual').className).toContain(

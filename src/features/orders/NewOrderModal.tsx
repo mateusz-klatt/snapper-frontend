@@ -430,7 +430,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
         </h3>
 
         {error && (
-          <div className='mb-4 rounded-lg bg-loss-900/20 border border-loss-600 px-4 py-2 text-sm text-loss-400'>
+          <div className='mb-4 rounded-lg bg-loss-900/20 border border-loss-600 px-4 py-2 text-sm text-loss-700'>
             {error}
           </div>
         )}
@@ -438,7 +438,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
         {instrumentNotice && (confirming || !selectedIsMarketDataOnly) && (
           <p
             role='alert'
-            className='mb-4 rounded-lg border border-warning-500/40 bg-warning-500/10 px-3 py-2 text-sm text-warning-600'
+            className='mb-4 rounded-lg border border-warning-500/40 bg-warning-500/10 px-3 py-2 text-sm text-warning-700'
           >
             {instrumentNotice}
           </p>
@@ -459,7 +459,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
                 <span className='text-muted-500'>{t('newOrderModal.fields.side')}</span>
                 <span
                   className={
-                    side === 'buy' ? 'text-rising-400 font-medium' : 'text-falling-400 font-medium'
+                    side === 'buy' ? 'text-rising-700 font-medium' : 'text-falling-700 font-medium'
                   }
                 >
                   {t(`newOrderModal.sideOptions.${side}`, { defaultValue: side.toUpperCase() })}
@@ -506,7 +506,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
               <div className='flex justify-between'>
                 <span className='text-muted-500'>{t('newOrderModal.fields.mode')}</span>
                 <span
-                  className={mode === 'live' ? 'font-medium text-warning-600' : 'text-alpine-900'}
+                  className={mode === 'live' ? 'font-medium text-warning-700' : 'text-alpine-900'}
                 >
                   {t(`newOrderModal.modeOptions.${mode}`)}
                 </span>
@@ -566,7 +566,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
             {selectedIsMarketDataOnly && (
               <p
                 role='alert'
-                className='rounded-lg border border-warning-500/40 bg-warning-500/10 px-3 py-2 text-xs text-warning-600'
+                className='rounded-lg border border-warning-500/40 bg-warning-500/10 px-3 py-2 text-xs text-warning-700'
               >
                 {instrumentNotice}
               </p>
@@ -664,7 +664,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
                   data-testid='new-order-mode-display'
                   className={
                     mode === 'live'
-                      ? 'flex w-full items-center rounded-xl border border-warning-500/40 bg-warning-500/10 px-3 py-2 text-sm font-medium text-warning-600'
+                      ? 'flex w-full items-center rounded-xl border border-warning-500/40 bg-warning-500/10 px-3 py-2 text-sm font-medium text-warning-700'
                       : 'flex w-full items-center rounded-xl border border-dark-600 bg-dark-700 px-3 py-2 text-sm text-alpine-900'
                   }
                 >

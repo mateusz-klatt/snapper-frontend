@@ -213,7 +213,7 @@ function FailurePanel({ kind }: Readonly<{ kind: TerminalKind }>): React.ReactEl
 
   return (
     <section role='alert' className='flex items-start gap-3' data-testid='oauth-consent-error'>
-      <ShieldAlert className='mt-0.5 h-5 w-5 shrink-0 text-warning-600' aria-hidden='true' />
+      <ShieldAlert className='mt-0.5 h-5 w-5 shrink-0 text-warning-700' aria-hidden='true' />
       <div>
         <h1 className='mb-1 text-lg font-semibold text-alpine-900'>
           {t(`consent.errors.${key}.title`)}
@@ -231,7 +231,7 @@ function LoadFailedPanel({ onRetry }: Readonly<{ onRetry: () => void }>): React.
   return (
     <section className='space-y-4' data-testid='oauth-consent-load-failed'>
       <div role='alert' className='flex items-start gap-3'>
-        <ShieldAlert className='mt-0.5 h-5 w-5 shrink-0 text-warning-600' aria-hidden='true' />
+        <ShieldAlert className='mt-0.5 h-5 w-5 shrink-0 text-warning-700' aria-hidden='true' />
         <div>
           <h1 className='mb-1 text-lg font-semibold text-alpine-900'>
             {t('consent.errors.unknown.title')}
@@ -342,7 +342,7 @@ function ConsentForm({
           ))}
         </ul>
         {!approvable && (
-          <p role='alert' className='text-sm text-warning-600'>
+          <p role='alert' className='text-sm text-warning-700'>
             {t('consent.notApprovable')}
           </p>
         )}
@@ -379,7 +379,7 @@ function ConsentForm({
         </dl>
       )}
       {submitFailed && (
-        <p role='alert' className='text-sm text-loss-600'>
+        <p role='alert' className='text-sm text-loss-700'>
           {t('consent.submitFailed')}
         </p>
       )}

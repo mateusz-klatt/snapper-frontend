@@ -14,11 +14,11 @@ interface Props {
 }
 
 const STATUS_COLOR: Record<string, string> = {
-  completed: 'text-gain-400',
-  failed: 'text-loss-400',
-  cancelled: 'text-muted-400',
-  running: 'text-brand-400',
-  pending: 'text-muted-400',
+  completed: 'text-gain-700',
+  failed: 'text-loss-700',
+  cancelled: 'text-muted-600',
+  running: 'text-brand-700',
+  pending: 'text-muted-600',
 }
 
 const formatRunDate = (iso: string, locale: AppLocale): string => formatDate(new Date(iso), locale)
@@ -38,7 +38,7 @@ export const BacktestDetailPage: React.FC<Props> = ({ runPublicId }) => {
 
   if (!validRun) {
     return (
-      <div className='p-4 text-sm text-red-600'>
+      <div className='p-4 text-sm text-loss-700'>
         {t('detail.errors.invalidRunId', { id: runPublicId })}
       </div>
     )
@@ -60,8 +60,8 @@ export const BacktestDetailPage: React.FC<Props> = ({ runPublicId }) => {
     return (
       <div className='space-y-3 p-4'>
         <h2 className='text-lg font-semibold'>{t('detail.title')}</h2>
-        <div className='text-sm text-red-600'>{t('detail.errors.loadFailed', { message })}</div>
-        <a href='#backtests' className='text-sm text-brand-400 hover:underline'>
+        <div className='text-sm text-loss-700'>{t('detail.errors.loadFailed', { message })}</div>
+        <a href='#backtests' className='text-sm text-brand-700 hover:underline'>
           {t('nav.backToList')}
         </a>
       </div>
@@ -75,7 +75,7 @@ export const BacktestDetailPage: React.FC<Props> = ({ runPublicId }) => {
     <div className='space-y-4 p-4'>
       <div className='flex items-center justify-between'>
         <h2 className='text-lg font-semibold'>{t('detail.title')}</h2>
-        <a href='#backtests' className='text-sm text-brand-400 hover:underline'>
+        <a href='#backtests' className='text-sm text-brand-700 hover:underline'>
           {t('nav.back')}
         </a>
       </div>
@@ -92,7 +92,7 @@ export const BacktestDetailPage: React.FC<Props> = ({ runPublicId }) => {
         </div>
         <div>
           <div className='text-muted-500'>{t('detail.fields.status')}</div>
-          <div className={clsx('font-medium', STATUS_COLOR[run.status] ?? 'text-muted-400')}>
+          <div className={clsx('font-medium', STATUS_COLOR[run.status] ?? 'text-muted-600')}>
             {statusLabel}
           </div>
         </div>
@@ -117,7 +117,7 @@ export const BacktestDetailPage: React.FC<Props> = ({ runPublicId }) => {
         {run.config_hash && (
           <div className='col-span-2 md:col-span-4'>
             <div className='text-muted-500'>{t('detail.fields.configHash')}</div>
-            <code className='font-mono text-xs text-muted-400'>{run.config_hash}</code>
+            <code className='font-mono text-xs text-muted-500'>{run.config_hash}</code>
           </div>
         )}
       </div>

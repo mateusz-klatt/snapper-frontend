@@ -234,7 +234,7 @@ export const PortfolioTimeline: React.FC = () => {
       </div>
       <button
         type='button'
-        className='rounded-lg border border-brand-500 px-3 py-1.5 text-xs font-medium text-brand-500 transition-colors hover:bg-brand-900/20'
+        className='rounded-lg border border-brand-500 px-3 py-1.5 text-xs font-medium text-brand-700 transition-colors hover:bg-brand-900/20'
         aria-pressed={showMarkers}
         onClick={() => setShowMarkers(current => !current)}
         data-testid='pnl-marker-toggle'
@@ -420,7 +420,7 @@ export const PortfolioTimeline: React.FC = () => {
       {markerLegend}
       {data?.markers_truncated === true && (
         <div
-          className='flex items-start gap-2 rounded-lg border border-warning-500/40 bg-warning-500/10 px-4 py-3 text-sm text-warning-600'
+          className='flex items-start gap-2 rounded-lg border border-warning-500/40 bg-warning-500/10 px-4 py-3 text-sm text-warning-700'
           role='alert'
           data-testid='pnl-marker-truncation-warning'
         >

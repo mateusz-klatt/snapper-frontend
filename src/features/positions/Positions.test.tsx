@@ -144,9 +144,9 @@ describe('Positions', () => {
     expect(stalePnl).toHaveTextContent(/^\+1[\s,]000[.,]00 USD$/)
     expect(stalePnl.textContent).toBe(freshPnl.textContent)
     expect(stalePnl).toHaveClass('text-muted-500')
-    expect(stalePnl).not.toHaveClass('text-rising-400')
+    expect(stalePnl).not.toHaveClass('text-rising-700')
     expect(within(freshMark).queryByText(label)).not.toBeInTheDocument()
-    expect(freshPnl).toHaveClass('text-rising-400')
+    expect(freshPnl).toHaveClass('text-rising-700')
   })
 
   it.each([null, new Date(Number.NaN)])(
@@ -281,7 +281,7 @@ describe('Positions', () => {
     const sideBadge = screen.getByTestId('position-side-ETH-USD-kraken-live')
 
     expect(sideBadge).toHaveTextContent('SHORT')
-    expect(sideBadge.className).toContain('text-falling-400')
+    expect(sideBadge.className).toContain('text-falling-700')
     expect(screen.getByText('3')).toBeInTheDocument()
     expect(screen.getByTestId('position-unrealized-ETH-USD-kraken-live')).toHaveTextContent(
       '-150.00 USD'
@@ -310,7 +310,7 @@ describe('Positions', () => {
     const sideBadge = screen.getByTestId('position-side-SOL-USD-kraken-live')
 
     expect(sideBadge).toHaveTextContent('FLAT')
-    expect(sideBadge.className).toContain('text-muted-400')
+    expect(sideBadge.className).toContain('text-muted-700')
     expect(screen.getByTestId('position-unrealized-SOL-USD-kraken-live')).toHaveTextContent(
       '0.00 USD'
     )
@@ -927,9 +927,9 @@ describe('Positions', () => {
 
       expect(pnl).toHaveTextContent('≈ 0,00')
       expect(pnl.textContent).not.toContain('-0,00000001')
-      expect(pnl.className).toContain('text-muted-400')
-      expect(pnl.className).not.toContain('text-falling-400')
-      expect(pnl.className).not.toContain('text-rising-400')
+      expect(pnl.className).toContain('text-muted-500')
+      expect(pnl.className).not.toContain('text-falling-700')
+      expect(pnl.className).not.toContain('text-rising-700')
     }
   })
 

@@ -360,7 +360,7 @@ export function MarketData() {
       {}
       {statsLoading && <p role='status'>{tCommon('loading')}</p>}
       {statsError !== null && (
-        <p role='alert' className='text-loss-600'>
+        <p role='alert' className='text-loss-700'>
           {tCommon('error')}: {statsError.message}
         </p>
       )}
@@ -394,7 +394,7 @@ export function MarketData() {
                 <div>
                   <p className='text-sm text-muted-500'>{t('stats.change24h')}</p>
                   <p
-                    className={`text-lg font-semibold ${stats.change === null ? '' : stats.change >= 0 ? 'text-rising-600' : 'text-falling-600'}`}
+                    className={`text-lg font-semibold ${stats.change === null ? '' : stats.change >= 0 ? 'text-rising-700' : 'text-falling-700'}`}
                   >
                     {stats.change === null ? (
                       '—'
@@ -414,7 +414,7 @@ export function MarketData() {
             <Card title={t('stats.high24h')} className='p-4'>
               <div>
                 <p className='text-sm text-muted-500'>{t('stats.high24h')}</p>
-                <p className='text-lg font-semibold text-rising-600'>
+                <p className='text-lg font-semibold text-rising-700'>
                   {stats.high24h === null ? '—' : formatAtPrecision(stats.high24h, pricePrecision)}
                 </p>
               </div>
@@ -422,7 +422,7 @@ export function MarketData() {
             <Card title={t('stats.low24h')} className='p-4'>
               <div>
                 <p className='text-sm text-muted-500'>{t('stats.low24h')}</p>
-                <p className='text-lg font-semibold text-falling-600'>
+                <p className='text-lg font-semibold text-falling-700'>
                   {stats.low24h === null ? '—' : formatAtPrecision(stats.low24h, pricePrecision)}
                 </p>
               </div>

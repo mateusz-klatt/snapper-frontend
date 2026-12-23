@@ -41,15 +41,15 @@ describe('MetricsDiffTable', () => {
 
     const cagrDelta = screen.getByText('0.0700')
 
-    expect(cagrDelta.className).toContain('text-rising-400')
+    expect(cagrDelta.className).toContain('text-rising-700')
 
     const mddDelta = screen.getByText('0.0000')
 
-    expect(mddDelta.className).toContain('text-muted-400')
+    expect(mddDelta.className).toContain('text-muted-500')
 
     const sortinoDelta = screen.getByText('-0.5500')
 
-    expect(sortinoDelta.className).toContain('text-falling-400')
+    expect(sortinoDelta.className).toContain('text-falling-700')
   })
 
   it('renders em-dash for null/undefined values (one-sided metric)', () => {

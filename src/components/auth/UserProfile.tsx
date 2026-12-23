@@ -167,7 +167,7 @@ const UserProfile: React.FC<Readonly<UserProfileProps>> = ({ className = '' }) =
               <div className='font-medium mb-1'>{t('profile.permissionsLabel')}</div>
               <div className='text-xs space-y-1'>
                 {hasFullAdministration && (
-                  <div className='text-loss-600'>• {t('profile.fullAdmin')}</div>
+                  <div className='text-loss-700'>• {t('profile.fullAdmin')}</div>
                 )}
                 {hasReadOnlyAdministration && (
                   <div className='text-accent-600'>• {t('profile.readOnlyAdministration')}</div>
@@ -209,7 +209,7 @@ const UserProfile: React.FC<Readonly<UserProfileProps>> = ({ className = '' }) =
                 type='button'
                 onClick={handleLogout}
                 disabled={isLoading}
-                className='w-full text-left px-4 py-2 text-sm text-loss-600 hover:bg-loss-50 disabled:opacity-50 disabled:cursor-not-allowed'
+                className='w-full text-left px-4 py-2 text-sm text-loss-700 hover:bg-loss-50 disabled:opacity-50 disabled:cursor-not-allowed'
               >
                 {isLoading ? (
                   <div className='flex items-center'>
@@ -330,7 +330,7 @@ const UserProfile: React.FC<Readonly<UserProfileProps>> = ({ className = '' }) =
             </h4>
             <div className='space-y-2 text-muted-600'>
               <div>
-                <span className='font-medium text-loss-600'>
+                <span className='font-medium text-loss-700'>
                   {t('profile.help.roleCapabilities.adminPrefix')}
                 </span>{' '}
                 {t('profile.help.roleCapabilities.adminDescription')}
@@ -376,7 +376,7 @@ const UserProfile: React.FC<Readonly<UserProfileProps>> = ({ className = '' }) =
                   href='/docs'
                   target='_blank'
                   rel='noreferrer'
-                  className='text-primary-500 hover:text-primary-400 underline'
+                  className='text-brand-600 hover:text-brand-700 underline'
                 >
                   {t('profile.help.apiDocs.swagger')}
                 </a>{' '}
@@ -387,7 +387,7 @@ const UserProfile: React.FC<Readonly<UserProfileProps>> = ({ className = '' }) =
                   href='/redoc'
                   target='_blank'
                   rel='noreferrer'
-                  className='text-primary-500 hover:text-primary-400 underline'
+                  className='text-brand-600 hover:text-brand-700 underline'
                 >
                   {t('profile.help.apiDocs.redoc')}
                 </a>{' '}

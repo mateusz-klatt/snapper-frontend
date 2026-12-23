@@ -67,6 +67,8 @@ export default defineConfig({
     hookTimeout: 10000,
     include: ['src/**/*.test.{ts,tsx}'],
     exclude: ['e2e/**', 'node_modules/**', 'dist/**'],
+    /** Vitest empties every stylesheet otherwise, also a raw import. */
+    css: { include: [/\/index\.css\?raw$/] },
     coverage: {
       provider: 'istanbul',
       processingConcurrency: 1,

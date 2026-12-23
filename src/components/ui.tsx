@@ -195,7 +195,7 @@ export const MetricCard: React.FC<Readonly<MetricCardProps>> = ({
 }) => {
   const changeColors = {
     positive: 'text-gain-600',
-    negative: 'text-loss-600',
+    negative: 'text-loss-700',
     neutral: 'text-muted-600',
   }
 

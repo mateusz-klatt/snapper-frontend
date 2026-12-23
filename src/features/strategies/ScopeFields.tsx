@@ -83,7 +83,7 @@ export const ScopeFields: React.FC<Readonly<ScopeFieldsProps>> = ({
   }
 
   if (scopeBlocked) {
-    return <p className='text-xs text-warning-400'>{t('launchModal.noOperatorsWarning')}</p>
+    return <p className='text-xs text-warning-700'>{t('launchModal.noOperatorsWarning')}</p>
   }
 
   return (
@@ -175,14 +175,14 @@ export const ScopeFields: React.FC<Readonly<ScopeFieldsProps>> = ({
               ))}
             </select>
             {isReviewer && (
-              <p id={helpId} className='mt-1 text-xs text-muted-400'>
+              <p id={helpId} className='mt-1 text-xs text-muted-500'>
                 {t('launchModal.refAiReviewerHelp')}
               </p>
             )}
           </div>
         )
       })}
-      <p className='text-xs text-muted-400'>{t('launchModal.scopeHelp')}</p>
+      <p className='text-xs text-muted-500'>{t('launchModal.scopeHelp')}</p>
     </div>
   )
 }

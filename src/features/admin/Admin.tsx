@@ -43,7 +43,7 @@ const roleCanAccessResource = (role: MatrixRole, resource: MatrixResource): bool
 }
 
 const ACCESS_MARKS = [
-  { className: 'text-muted-400', symbol: '—' },
+  { className: 'text-muted-500', symbol: '—' },
   { className: 'text-accent-600', symbol: '✓' },
 ] as const
 
@@ -138,7 +138,7 @@ export const Admin: React.FC = () => {
               </div>
               <div className='border border-dark-600 rounded-xl p-4'>
                 <div className='flex items-center gap-2 mb-2'>
-                  <Shield size={16} className='text-loss-600' />
+                  <Shield size={16} className='text-loss-700' />
                   <h3 className='font-medium text-alpine-900'>
                     {t('rolePermissions.admin.label')}
                   </h3>

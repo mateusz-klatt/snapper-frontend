@@ -35,7 +35,7 @@ const AdminFieldFrame: React.FC<Readonly<AdminFieldFrameProps>> = ({
       {label}
     </label>
     {children}
-    {error && <p className='mt-1 text-sm text-loss-600'>{error}</p>}
+    {error && <p className='mt-1 text-sm text-loss-700'>{error}</p>}
   </div>
 )
 
@@ -112,7 +112,7 @@ export const AdminPasswordField: React.FC<Readonly<AdminPasswordFieldProps>> = (
       <button
         type='button'
         onClick={onToggleVisible}
-        className='absolute inset-y-0 right-0 flex items-center pr-3 text-muted-400 hover:text-muted-600'
+        className='absolute inset-y-0 right-0 flex items-center pr-3 text-muted-500 hover:text-muted-600'
       >
         {visible ? <EyeOff className='w-4 h-4' /> : <Eye className='w-4 h-4' />}
       </button>

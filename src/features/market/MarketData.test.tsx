@@ -365,12 +365,12 @@ describe('MarketData', () => {
   it('displays positive change with green color', () => {
     mockStatsResult(completeStats)
     renderWithProviders(<MarketData />)
-    expect(screen.getByText(/\+0\.0050/)).toHaveClass('text-rising-600')
+    expect(screen.getByText(/\+0\.0050/)).toHaveClass('text-rising-700')
   })
   it('displays negative change with red color', () => {
     mockStatsResult({ ...completeStats, change: -0.005, changePercent: -0.46 })
     renderWithProviders(<MarketData />)
-    expect(screen.getByText(/-0\.0050/)).toHaveClass('text-falling-600')
+    expect(screen.getByText(/-0\.0050/)).toHaveClass('text-falling-700')
   })
   it('anchors statistics at the scrubber time without a future half-window', async () => {
     const user = userEvent.setup()

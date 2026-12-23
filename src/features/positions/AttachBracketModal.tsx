@@ -159,7 +159,7 @@ export const AttachBracketModal: React.FC<AttachBracketModalProps> = ({
           </div>
           {error ? (
             <div
-              className='rounded-lg bg-loss-900/20 p-3 text-sm text-loss-400'
+              className='rounded-lg bg-loss-900/20 p-3 text-sm text-loss-700'
               data-testid='bracket-error'
             >
               {error}
@@ -169,7 +169,7 @@ export const AttachBracketModal: React.FC<AttachBracketModalProps> = ({
             <button
               type='button'
               onClick={handleClose}
-              className='rounded-lg border border-dark-600 px-4 py-2 text-sm text-muted-500 transition-colors hover:bg-muted-200'
+              className='rounded-lg border border-dark-600 px-4 py-2 text-sm text-muted-600 transition-colors hover:bg-muted-200'
             >
               {t('bracketModal.buttons.cancel')}
             </button>
@@ -198,7 +198,7 @@ export const AttachBracketModal: React.FC<AttachBracketModalProps> = ({
               {slPrice && (
                 <div className='flex justify-between'>
                   <span className='text-muted-500'>{t('bracketModal.stopLoss')}</span>
-                  <span className='font-mono text-falling-400'>
+                  <span className='font-mono text-falling-700'>
                     {formatQuoted(Number.parseFloat(slPrice), quote)}
                   </span>
                 </div>
@@ -206,7 +206,7 @@ export const AttachBracketModal: React.FC<AttachBracketModalProps> = ({
               {tpPrice && (
                 <div className='flex justify-between'>
                   <span className='text-muted-500'>{t('bracketModal.takeProfit')}</span>
-                  <span className='font-mono text-rising-400'>
+                  <span className='font-mono text-rising-700'>
                     {formatQuoted(Number.parseFloat(tpPrice), quote)}
                   </span>
                 </div>
@@ -218,7 +218,7 @@ export const AttachBracketModal: React.FC<AttachBracketModalProps> = ({
               type='button'
               onClick={() => setConfirming(false)}
               disabled={createBracket.isPending}
-              className='rounded-lg border border-dark-600 px-4 py-2 text-sm text-muted-500 transition-colors hover:bg-muted-200 disabled:opacity-50'
+              className='rounded-lg border border-dark-600 px-4 py-2 text-sm text-muted-600 transition-colors hover:bg-muted-200 disabled:opacity-50'
             >
               {t('bracketModal.buttons.back')}
             </button>

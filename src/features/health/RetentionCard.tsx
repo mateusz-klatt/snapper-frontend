@@ -37,7 +37,7 @@ const PolicyRow: React.FC<PolicyRowProps> = ({ policy }) => {
         {policy.error === null ? (
           <span className='text-gain-600'>{t('retention.ok')}</span>
         ) : (
-          <span className='text-loss-600' title={policy.error}>
+          <span className='text-loss-700' title={policy.error}>
             {t('retention.error')}
           </span>
         )}
@@ -83,7 +83,7 @@ export const RetentionCard: React.FC = () => {
       </header>
       {isLoading && <p className='text-sm text-muted-600'>{t('retention.loading')}</p>}
       {errorMessage !== null && (
-        <p className='text-sm text-loss-600'>
+        <p className='text-sm text-loss-700'>
           {t('retention.unavailable', { message: errorMessage })}
         </p>
       )}

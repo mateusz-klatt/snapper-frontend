@@ -421,7 +421,7 @@ export function MarketChart({
         </div>
       )}
       {reconciliationError !== null && (
-        <div className='absolute right-2 top-2 text-loss-600' data-testid='reconciliation-error'>
+        <div className='absolute right-2 top-2 text-loss-700' data-testid='reconciliation-error'>
           {t('chart.errorPrefix')} {reconciliationError}
         </div>
       )}
@@ -460,7 +460,7 @@ export function MarketChart({
           className='absolute inset-0 flex items-center justify-center'
           data-testid='chart-error'
         >
-          <p className='text-loss-600'>
+          <p className='text-loss-700'>
             {t('chart.errorPrefix')} {initialError || t('chart.unknownError')}
           </p>
         </div>

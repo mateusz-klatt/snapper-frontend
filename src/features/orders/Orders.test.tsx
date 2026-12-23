@@ -522,7 +522,7 @@ describe('Orders', () => {
       renderWithProviders(<Orders />)
 
       for (const label of labels) {
-        expect(screen.getByText(label, { selector: 'span' })).toHaveClass('text-muted-400')
+        expect(screen.getByText(label, { selector: 'span' })).toHaveClass('text-muted-700')
       }
 
       for (const status of ['closed', 'expired']) {
