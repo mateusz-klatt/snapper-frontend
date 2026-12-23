@@ -139,6 +139,35 @@
         "unknown_outcome": "Wynik zatrzymania jest nieznany, ponieważ nie otrzymano potwierdzenia. Odśwież stan zatrzasku, zanim założysz, że handel live został zatrzymany.",
         "offline": "Wygląda na to, że jesteś offline — żądanie zatrzymania nie zostało wysłane. Połącz się ponownie i potwierdź jeszcze raz, aby zatrzymać handel live."
       }
+    },
+    "liveHaltRelease": {
+      "trigger": "Odwołaj zatrzymanie",
+      "modeNote": "Odwołanie zatrzymania nie włącza handlu live. Tryb handlu pozostaje bez zmian.",
+      "setAt": "Ustawiono",
+      "setBy": "Ustawione przez",
+      "actorOperator": "{{name}} (wiersz poleceń)",
+      "actorSystem": "Automatycznie ({{name}})",
+      "positionsHeading": "Otwarte pozycje live znane Snapperowi",
+      "positionsNone": "Snapper nie zna żadnych otwartych pozycji live.",
+      "positionsUnknown": "Nie udało się odczytać otwartych pozycji live. Sprawdź je na giełdzie.",
+      "reasonLabel": "Powód odwołania",
+      "reasonPlaceholder": "Co zostało sprawdzone i dlaczego można odwołać zatrzymanie?",
+      "confirmLabel": "Potwierdzam, że znam to zatrzymanie, jego zlecenia i otwarte pozycje.",
+      "reviewChanged": "Te informacje zmieniły się od potwierdzenia. Sprawdź je i potwierdź ponownie.",
+      "submitting": "Odwoływanie zatrzymania...",
+      "errors": {
+        "offline": "Wygląda na to, że jesteś offline, więc nic nie zostało wysłane. Połącz się ponownie i spróbuj jeszcze raz.",
+        "denied": "Tylko aktywny administrator może odwołać zatrzymanie.",
+        "unknown_outcome": "Nie otrzymano potwierdzenia, więc nie wiadomo, czy zatrzymanie zostało odwołane. Sprawdź jego stan, zanim spróbujesz ponownie.",
+        "episode_mismatch": "W międzyczasie ustawiono inne zatrzymanie. Sprawdź je i potwierdź ponownie.",
+        "not_latched": "Żadne zatrzymanie nie jest już ustawione.",
+        "mode_not_halted": "Zatrzymanie można odwołać tylko wtedy, gdy tryb handlu to „{{halted}}”. Najpierw zmień tryb w ustawieniach.",
+        "unresolved_orders": "Niektóre zlecenia nie są jeszcze rozliczone. Może zna je tylko giełda, więc sprawdź je tam. Jeśli serwer nadal odmawia, następny krok opisuje docs/operations.md.",
+        "loss_limit_reached": "Limit straty został osiągnięty lub mógł zostać osiągnięty. Zatrzymanie pozostaje ustawione.",
+        "loss_sample_stale": "Od dwóch minut nie odczytano stanu konta, więc strata jest nieznana. Sprawdź, czy działa proces executor_kraken, i spróbuj ponownie.",
+        "budget_displaced": "Portfel używa teraz innego konta Kraken niż to, na którym rozpoczęto limit straty. W tym oknie nie da się tego rozwiązać. Następny krok opisuje docs/operations.md.",
+        "refused": "Serwer odmówił. Zatrzymanie pozostaje ustawione."
+      }
     }
   },
   "errorBoundary": {

@@ -139,6 +139,35 @@
         "unknown_outcome": "Không rõ kết quả dừng vì không nhận được xác nhận. Hãy làm mới trạng thái chốt trước khi cho rằng giao dịch đã dừng.",
         "offline": "Bạn có vẻ đang ngoại tuyến — chưa gửi yêu cầu dừng. Hãy kết nối lại và xác nhận lần nữa để dừng giao dịch trực tiếp."
       }
+    },
+    "liveHaltRelease": {
+      "trigger": "Nhả chốt dừng",
+      "modeNote": "Nhả chốt dừng không khởi động giao dịch thực. Chế độ giao dịch vẫn giữ nguyên.",
+      "setAt": "Đặt lúc",
+      "setBy": "Đặt bởi",
+      "actorOperator": "{{name}} (dòng lệnh)",
+      "actorSystem": "Tự động ({{name}})",
+      "positionsHeading": "Các vị thế thực đang mở mà Snapper biết",
+      "positionsNone": "Snapper không biết vị thế thực nào đang mở.",
+      "positionsUnknown": "Không đọc được các vị thế thực đang mở. Hãy kiểm tra chúng trên sàn.",
+      "reasonLabel": "Lý do nhả chốt dừng",
+      "reasonPlaceholder": "Đã kiểm tra những gì và vì sao nhả chốt dừng là an toàn?",
+      "confirmLabel": "Tôi đã kiểm tra chốt dừng này, các lệnh giao dịch của nó và các vị thế đang mở.",
+      "reviewChanged": "Thông tin này đã thay đổi sau khi bạn xác nhận. Hãy xem lại và xác nhận lần nữa.",
+      "submitting": "Đang nhả chốt dừng...",
+      "errors": {
+        "offline": "Bạn có vẻ đang ngoại tuyến nên chưa gửi gì. Hãy kết nối lại và thử lần nữa.",
+        "denied": "Chỉ quản trị viên đang hoạt động mới có thể nhả chốt dừng.",
+        "unknown_outcome": "Không nhận được xác nhận nên chưa biết chốt dừng đã được nhả hay chưa. Hãy kiểm tra trạng thái trước khi thử lại.",
+        "episode_mismatch": "Trong lúc đó một chốt dừng khác đã được đặt. Hãy xem lại và xác nhận lần nữa.",
+        "not_latched": "Không còn chốt dừng nào được đặt.",
+        "mode_not_halted": "Chỉ có thể nhả chốt dừng khi chế độ giao dịch là “{{halted}}”. Trước tiên hãy đổi chế độ trong phần cài đặt.",
+        "unresolved_orders": "Một số lệnh giao dịch chưa được giải quyết xong. Có thể chỉ sàn mới biết các lệnh này, vì vậy hãy kiểm tra ở đó. Nếu máy chủ vẫn từ chối, bước tiếp theo được mô tả trong docs/operations.md.",
+        "loss_limit_reached": "Đã chạm hoặc có thể đã chạm giới hạn lỗ. Chốt dừng vẫn giữ nguyên.",
+        "loss_sample_stale": "Tài khoản đã không được đọc trong hai phút nên chưa biết mức lỗ. Hãy kiểm tra xem tiến trình executor_kraken có đang chạy không rồi thử lại.",
+        "budget_displaced": "Ví hiện dùng tài khoản Kraken khác với tài khoản mà giới hạn lỗ bắt đầu. Không thể giải quyết việc này trong cửa sổ này. Bước tiếp theo được mô tả trong docs/operations.md.",
+        "refused": "Máy chủ đã từ chối. Chốt dừng vẫn giữ nguyên."
+      }
     }
   },
   "errorBoundary": {

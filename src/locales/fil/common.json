@@ -139,6 +139,35 @@
         "unknown_outcome": "Hindi alam ang resulta dahil walang natanggap na kumpirmasyon. I-refresh ang halt status bago ipalagay na huminto na ang trading.",
         "offline": "Mukhang offline ka — walang ipinadalang kahilingan sa paghinto. Muling kumonekta at kumpirmahin ulit upang ihinto ang live trading."
       }
+    },
+    "liveHaltRelease": {
+      "trigger": "Alisin ang paghinto",
+      "modeNote": "Hindi sinisimulan ng pag-alis ng paghinto ang live trading. Mananatili ang trading mode.",
+      "setAt": "Itinakda noong",
+      "setBy": "Itinakda ni",
+      "actorOperator": "{{name}} (command line)",
+      "actorSystem": "Awtomatiko ({{name}})",
+      "positionsHeading": "Mga bukas na live na posisyong alam ng Snapper",
+      "positionsNone": "Walang alam ang Snapper na bukas na live na posisyon.",
+      "positionsUnknown": "Hindi mabasa ang mga bukas na live na posisyon. Suriin ang mga ito sa palitan.",
+      "reasonLabel": "Dahilan ng pag-alis",
+      "reasonPlaceholder": "Ano ang sinuri, at bakit ligtas na alisin ang paghinto?",
+      "confirmLabel": "Sinuri ko ang paghintong ito, ang mga order nito at ang mga bukas na posisyon.",
+      "reviewChanged": "Nagbago ang impormasyong ito mula nang kumpirmahin mo. Suriin ito at kumpirmahin ulit.",
+      "submitting": "Inaalis ang paghinto...",
+      "errors": {
+        "offline": "Mukhang offline ka, kaya walang naipadala. Muling kumonekta at subukan ulit.",
+        "denied": "Tanging aktibong administrator ang makakapag-alis ng paghinto.",
+        "unknown_outcome": "Walang dumating na kumpirmasyon, kaya hindi alam kung naalis ang paghinto. Suriin ang katayuan nito bago subukan ulit.",
+        "episode_mismatch": "May iba pang paghintong itinakda samantala. Suriin ito at kumpirmahin ulit.",
+        "not_latched": "Wala nang nakatakdang paghinto.",
+        "mode_not_halted": "Maaalis lang ang paghinto habang “{{halted}}” ang trading mode. Baguhin muna ang mode sa mga setting.",
+        "unresolved_orders": "May mga order na hindi pa naaayos. Maaaring ang palitan lang ang nakakaalam sa mga ito, kaya doon suriin. Kung patuloy na tumatanggi ang server, nasa docs/operations.md ang susunod na hakbang.",
+        "loss_limit_reached": "Naabot na o maaaring naabot na ang limitasyon sa pagkalugi. Mananatili ang paghinto.",
+        "loss_sample_stale": "Dalawang minuto nang hindi nababasa ang account, kaya hindi alam ang pagkalugi. Tiyaking tumatakbo ang prosesong executor_kraken, saka subukan ulit.",
+        "budget_displaced": "Ibang Kraken account na ang ginagamit ng pitaka kaysa sa account kung saan sinimulan ang limitasyon sa pagkalugi. Hindi ito malulutas sa window na ito. Nasa docs/operations.md ang susunod na hakbang.",
+        "refused": "Tumanggi ang server. Mananatili ang paghinto."
+      }
     }
   },
   "errorBoundary": {

@@ -139,6 +139,35 @@
         "unknown_outcome": "Keputusan tidak diketahui kerana tiada pengesahan diterima. Muat semula status selak sebelum menganggap dagangan telah berhenti.",
         "offline": "Anda kelihatan berada di luar talian — tiada permintaan henti dihantar. Sambung semula dan sahkan lagi untuk menghentikan dagangan langsung."
       }
+    },
+    "liveHaltRelease": {
+      "trigger": "Tarik balik henti",
+      "modeNote": "Menarik balik henti tidak memulakan dagangan langsung. Mod dagangan kekal seperti sedia ada.",
+      "setAt": "Ditetapkan pada",
+      "setBy": "Ditetapkan oleh",
+      "actorOperator": "{{name}} (baris perintah)",
+      "actorSystem": "Automatik ({{name}})",
+      "positionsHeading": "Posisi langsung terbuka yang diketahui Snapper",
+      "positionsNone": "Snapper tidak mengetahui sebarang posisi langsung terbuka.",
+      "positionsUnknown": "Posisi langsung terbuka tidak dapat dibaca. Semak di bursa.",
+      "reasonLabel": "Sebab tarik balik",
+      "reasonPlaceholder": "Apakah yang telah disemak, dan mengapa selamat untuk menarik balik henti?",
+      "confirmLabel": "Saya telah menyemak henti ini, pesanannya dan posisi yang terbuka.",
+      "reviewChanged": "Maklumat ini telah berubah sejak anda mengesahkannya. Semak dan sahkan sekali lagi.",
+      "submitting": "Menarik balik henti...",
+      "errors": {
+        "offline": "Anda kelihatan berada di luar talian, jadi tiada apa-apa dihantar. Sambung semula dan cuba lagi.",
+        "denied": "Hanya pentadbir aktif boleh menarik balik henti.",
+        "unknown_outcome": "Tiada pengesahan diterima, jadi tidak diketahui sama ada henti telah ditarik balik. Semak keadaannya sebelum mencuba lagi.",
+        "episode_mismatch": "Henti lain telah ditetapkan sementara itu. Semak dan sahkan sekali lagi.",
+        "not_latched": "Tiada lagi henti yang ditetapkan.",
+        "mode_not_halted": "Henti hanya boleh ditarik balik semasa mod dagangan ialah “{{halted}}”. Tukar mod dalam tetapan dahulu.",
+        "unresolved_orders": "Sesetengah pesanan belum selesai. Mungkin hanya bursa yang mengetahuinya, jadi semak di sana. Jika pelayan terus menolak, langkah seterusnya diterangkan dalam docs/operations.md.",
+        "loss_limit_reached": "Had kerugian telah dicapai atau mungkin telah dicapai. Henti kekal ditetapkan.",
+        "loss_sample_stale": "Akaun tidak dibaca selama dua minit, jadi kerugian tidak diketahui. Pastikan proses executor_kraken sedang berjalan, kemudian cuba lagi.",
+        "budget_displaced": "Dompet kini menggunakan akaun Kraken yang berlainan daripada akaun tempat had kerugian dimulakan. Perkara ini tidak boleh diselesaikan dalam tetingkap ini. Langkah seterusnya diterangkan dalam docs/operations.md.",
+        "refused": "Pelayan menolak. Henti kekal ditetapkan."
+      }
     }
   },
   "errorBoundary": {

@@ -1,4 +1,4 @@
-import React, { useId, useState } from 'react'
+import React, { useId, useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
@@ -29,6 +29,7 @@ import {
   type TradingModeDisplayState,
 } from '../lib/liveSafetyTruth'
 import { useAppStore } from '../stores/app'
+import { ReleaseLiveStopControl } from './ReleaseLiveStopControl'
 import { StopLiveTradingControl } from './StopLiveTradingControl'
 
 const MODE_BADGE_CLASSES: Readonly<Record<TradingModeDisplayState['status'], string>> = {
@@ -124,6 +125,7 @@ export const TradingSafetyBar: React.FC = () => {
   const haltFenceEpoch = useLiveHaltFenceStore(s => s.epoch)
   const [detailsOpen, setDetailsOpen] = useState(false)
   const detailsId = useId()
+  const latchIndicatorRef = useRef<HTMLSpanElement>(null)
 
   const modeQuery = useLiveTradingMode()
   const latchQuery = useLiveHaltStatus()
@@ -150,6 +152,10 @@ export const TradingSafetyBar: React.FC = () => {
     now,
     haltFenceEpoch
   )
+
+  const refreshLatch = () => {
+    fenceLiveHaltReads(queryClient, { refetch: true })
+  }
 
   const modeValueLabel = t(`chrome.tradingSafety.modeValues.${mode.status}`)
   const latchValueLabel = t(`chrome.tradingSafety.latchValues.${latch.status}`)
@@ -206,6 +212,8 @@ export const TradingSafetyBar: React.FC = () => {
             )}
           </span>
           <span
+            ref={latchIndicatorRef}
+            tabIndex={-1}
             data-testid='halt-latch-indicator'
             data-status={latch.status}
             title={latchFreshness}
@@ -236,11 +244,15 @@ export const TradingSafetyBar: React.FC = () => {
           )}
         </div>
         <div className='flex flex-wrap items-center gap-2'>
-          <StopLiveTradingControl
+          <StopLiveTradingControl latch={latch} onRefreshStatus={refreshLatch} />
+          <ReleaseLiveStopControl
+            mode={mode}
             latch={latch}
-            onRefreshStatus={() => {
-              fenceLiveHaltReads(queryClient, { refetch: true })
+            onRefreshStatus={refreshLatch}
+            onReviewOpen={() => {
+              void latchQuery.refetch()
             }}
+            returnFocusRef={latchIndicatorRef}
           />
           <button
             type='button'

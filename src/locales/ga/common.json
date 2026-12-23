@@ -139,6 +139,35 @@
         "unknown_outcome": "Tá toradh an staid anaithnid mar ní bhfuarthas deimhniú. Athnuaigh stádas an laiste sula nglacann tú leis go bhfuil trádáil stoptha.",
         "offline": "Dealraíonn sé go bhfuil tú as líne — níor seoladh aon iarratas staid. Athcheangail agus deimhnigh arís chun trádáil bheo a stopadh."
       }
+    },
+    "liveHaltRelease": {
+      "trigger": "Cuir an stad ar ceal",
+      "modeNote": "Ní chuireann cealú an stad tús le trádáil bheo. Fanann an mód trádála mar atá.",
+      "setAt": "Socraithe ar",
+      "setBy": "Socraithe ag",
+      "actorOperator": "{{name}} (líne na n-orduithe)",
+      "actorSystem": "Uathoibríoch ({{name}})",
+      "positionsHeading": "Suíomhanna beo oscailte ar eolas ag Snapper",
+      "positionsNone": "Níl aon suíomh beo oscailte ar eolas ag Snapper.",
+      "positionsUnknown": "Níorbh fhéidir na suíomhanna beo oscailte a léamh. Seiceáil iad ag an malartán.",
+      "reasonLabel": "Cúis leis an gcealú",
+      "reasonPlaceholder": "Cad a seiceáladh, agus cén fáth a bhfuil sé sábháilte an stad a chealú?",
+      "confirmLabel": "Sheiceáil mé an stad seo, a orduithe agus na suíomhanna oscailte.",
+      "reviewChanged": "Tá an fhaisnéis seo athraithe ó dheimhnigh tú í. Déan athbhreithniú uirthi agus deimhnigh arís.",
+      "submitting": "An stad á chealú...",
+      "errors": {
+        "offline": "Dealraíonn sé go bhfuil tú as líne, mar sin níor seoladh aon rud. Athcheangail agus bain triail eile as.",
+        "denied": "Ní féidir ach le riarthóir gníomhach an stad a chealú.",
+        "unknown_outcome": "Níor tháinig aon deimhniú, mar sin ní fios an bhfuil an stad curtha ar ceal. Seiceáil a stádas sula mbainfidh tú triail eile as.",
+        "episode_mismatch": "Socraíodh stad eile idir an dá linn. Déan athbhreithniú air agus deimhnigh arís.",
+        "not_latched": "Níl aon stad socraithe a thuilleadh.",
+        "mode_not_halted": "Ní féidir an stad a chealú ach amháin nuair is é “{{halted}}” an mód trádála. Athraigh an mód sna socruithe ar dtús.",
+        "unresolved_orders": "Níl roinnt orduithe socraithe fós. B’fhéidir nach bhfuil siad ar eolas ach ag an malartán, mar sin seiceáil ansin iad. Má leanann an freastalaí de bheith ag diúltú, tá an chéad chéim eile in docs/operations.md.",
+        "loss_limit_reached": "Sroicheadh an teorainn caillteanais nó d’fhéadfadh gur sroicheadh í. Fanann an stad i bhfeidhm.",
+        "loss_sample_stale": "Níor léadh an cuntas le dhá nóiméad, mar sin ní fios an caillteanas. Seiceáil go bhfuil an próiseas executor_kraken ag rith agus bain triail eile as.",
+        "budget_displaced": "Úsáideann an sparán cuntas Kraken eile anois seachas an ceann ar tosaíodh an teorainn caillteanais air. Ní féidir é sin a réiteach san fhuinneog seo. Tá an chéad chéim eile in docs/operations.md.",
+        "refused": "Dhiúltaigh an freastalaí. Fanann an stad i bhfeidhm."
+      }
     }
   },
   "errorBoundary": {

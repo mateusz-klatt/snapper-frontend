@@ -139,6 +139,35 @@
         "unknown_outcome": "Matokeo hayajulikani kwa sababu hakuna uthibitisho uliopokelewa. Sasisha hali ya lachi kabla ya kudhani biashara imesimama.",
         "offline": "Inaonekana uko nje ya mtandao — hakuna ombi la kusimamisha lililotumwa. Unganisha tena kisha uthibitishe upya ili kusimamisha biashara ya moja kwa moja."
       }
+    },
+    "liveHaltRelease": {
+      "trigger": "Ondoa usimamishaji",
+      "modeNote": "Kuondoa usimamishaji hakuanzishi biashara ya moja kwa moja. Hali ya biashara inabaki ilivyo.",
+      "setAt": "Umewekwa tarehe",
+      "setBy": "Umewekwa na",
+      "actorOperator": "{{name}} (mstari wa amri)",
+      "actorSystem": "Kiotomatiki ({{name}})",
+      "positionsHeading": "Nafasi za moja kwa moja zilizo wazi ambazo Snapper inazijua",
+      "positionsNone": "Snapper haijui nafasi yoyote ya moja kwa moja iliyo wazi.",
+      "positionsUnknown": "Nafasi za moja kwa moja zilizo wazi hazikuweza kusomwa. Zikague kwenye soko la ubadilishaji.",
+      "reasonLabel": "Sababu ya kuondoa",
+      "reasonPlaceholder": "Ni nini kimekaguliwa, na kwa nini ni salama kuondoa usimamishaji?",
+      "confirmLabel": "Nimekagua usimamishaji huu, maagizo yake na nafasi zilizo wazi.",
+      "reviewChanged": "Taarifa hizi zimebadilika tangu uthibitishe. Zikague kisha uthibitishe tena.",
+      "submitting": "Inaondoa usimamishaji...",
+      "errors": {
+        "offline": "Inaonekana uko nje ya mtandao, kwa hivyo hakuna kilichotumwa. Unganisha tena kisha ujaribu tena.",
+        "denied": "Ni msimamizi anayetumika pekee anayeweza kuondoa usimamishaji.",
+        "unknown_outcome": "Hakuna uthibitisho uliofika, kwa hivyo haijulikani kama usimamishaji umeondolewa. Kagua hali yake kabla ya kujaribu tena.",
+        "episode_mismatch": "Usimamishaji mwingine umewekwa wakati huo huo. Ukague kisha uthibitishe tena.",
+        "not_latched": "Hakuna tena usimamishaji uliowekwa.",
+        "mode_not_halted": "Usimamishaji unaweza kuondolewa tu wakati hali ya biashara ni “{{halted}}”. Badilisha kwanza hali hiyo kwenye mipangilio.",
+        "unresolved_orders": "Baadhi ya maagizo bado hayajakamilika. Huenda yanajulikana na soko la ubadilishaji pekee, kwa hivyo yakague huko. Seva ikiendelea kukataa, hatua inayofuata imeelezwa katika docs/operations.md.",
+        "loss_limit_reached": "Kikomo cha hasara kimefikiwa au huenda kimefikiwa. Usimamishaji unabaki.",
+        "loss_sample_stale": "Akaunti haijasomwa kwa dakika mbili, kwa hivyo hasara haijulikani. Hakikisha mchakato wa executor_kraken unaendeshwa, kisha ujaribu tena.",
+        "budget_displaced": "Pochi sasa inatumia akaunti tofauti ya Kraken na ile ambayo kikomo cha hasara kilianzia. Hili haliwezi kutatuliwa katika dirisha hili. Hatua inayofuata imeelezwa katika docs/operations.md.",
+        "refused": "Seva imekataa. Usimamishaji unabaki."
+      }
     }
   },
   "errorBoundary": {

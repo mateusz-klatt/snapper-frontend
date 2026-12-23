@@ -139,6 +139,35 @@
         "unknown_outcome": "Resultatet är okänt eftersom ingen bekräftelse mottogs. Uppdatera låsstatus innan du antar att handeln har stoppats.",
         "offline": "Du verkar vara offline — ingen stoppbegäran skickades. Återanslut och bekräfta igen för att stoppa livehandel."
       }
+    },
+    "liveHaltRelease": {
+      "trigger": "Häv stoppet",
+      "modeNote": "Att häva stoppet startar inte livehandeln. Handelsläget förblir som det är.",
+      "setAt": "Satt",
+      "setBy": "Satt av",
+      "actorOperator": "{{name}} (kommandorad)",
+      "actorSystem": "Automatiskt ({{name}})",
+      "positionsHeading": "Öppna livepositioner som Snapper känner till",
+      "positionsNone": "Snapper känner inte till några öppna livepositioner.",
+      "positionsUnknown": "De öppna livepositionerna kunde inte läsas. Kontrollera dem på börsen.",
+      "reasonLabel": "Skäl till hävningen",
+      "reasonPlaceholder": "Vad har kontrollerats, och varför är det säkert att häva stoppet?",
+      "confirmLabel": "Jag har kontrollerat detta stopp, dess ordrar och de öppna positionerna.",
+      "reviewChanged": "Uppgifterna har ändrats sedan du bekräftade dem. Granska dem och bekräfta igen.",
+      "submitting": "Häver stoppet...",
+      "errors": {
+        "offline": "Du verkar vara offline, så ingenting skickades. Återanslut och försök igen.",
+        "denied": "Endast en aktiv administratör kan häva stoppet.",
+        "unknown_outcome": "Ingen bekräftelse kom, så det är okänt om stoppet är hävt. Kontrollera dess status innan du försöker igen.",
+        "episode_mismatch": "Ett annat stopp har satts under tiden. Granska det och bekräfta igen.",
+        "not_latched": "Det finns inte längre något stopp.",
+        "mode_not_halted": "Stoppet kan bara hävas när handelsläget är ”{{halted}}”. Ändra först läget i inställningarna.",
+        "unresolved_orders": "Vissa ordrar är ännu inte utredda. Kanske känner bara börsen till dem, så kontrollera dem där. Om servern fortsätter att neka beskriver docs/operations.md nästa steg.",
+        "loss_limit_reached": "Förlustgränsen är nådd eller kan ha nåtts. Stoppet kvarstår.",
+        "loss_sample_stale": "Kontot har inte lästs på två minuter, så förlusten är okänd. Kontrollera att processen executor_kraken körs och försök igen.",
+        "budget_displaced": "Plånboken använder nu ett annat Kraken-konto än det som förlustgränsen startades på. Det går inte att lösa i det här fönstret. docs/operations.md beskriver nästa steg.",
+        "refused": "Servern nekade. Stoppet kvarstår."
+      }
     }
   },
   "errorBoundary": {

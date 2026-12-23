@@ -4,7 +4,9 @@ import { OfflineLiveStopError } from './api/live-safety'
 import {
   LIVE_SAFETY_CLOCK_SKEW_TOLERANCE_MS,
   LIVE_SAFETY_STALENESS_MS,
+  canReleaseLiveStop,
   canStopLiveTrading,
+  classifyReleaseLiveStopError,
   classifyStopLiveTradingError,
   deriveHaltLatchDisplay,
   deriveHaltProtectionWarning,
@@ -664,6 +666,72 @@ describe('liveSafetyTruth', () => {
         'unknown_outcome'
       )
       expect(classifyStopLiveTradingError(new TypeError('Failed to fetch'))).toBe('unknown_outcome')
+    })
+  })
+
+  describe('canReleaseLiveStop', () => {
+    const admin = makeUserProfile({
+      username: 'owner',
+      role: 'admin',
+      is_active: true,
+      delegate_public_id: null,
+      effective_permissions: [...ROLE_PERMISSIONS.admin],
+    })
+
+    it('permits an active human administrator', () => {
+      expect(canReleaseLiveStop(true, admin)).toBe(true)
+    })
+
+    it('denies everybody else, also somebody who may only set the stop', () => {
+      expect(canReleaseLiveStop(false, admin)).toBe(false)
+      expect(canReleaseLiveStop(true, null)).toBe(false)
+      expect(canReleaseLiveStop(true, { ...admin, is_active: false })).toBe(false)
+      expect(canReleaseLiveStop(true, { ...admin, delegate_public_id: 'del-1' })).toBe(false)
+      expect(canReleaseLiveStop(true, { ...admin, role: 'ai_delegate' })).toBe(false)
+      expect(
+        canReleaseLiveStop(true, {
+          ...admin,
+          effective_permissions: [Permission.STOP_LIVE_TRADING],
+        })
+      ).toBe(false)
+    })
+  })
+
+  describe('classifyReleaseLiveStopError', () => {
+    const conflict = (details: unknown) => new APIError('Conflict', 409, 'Conflict', details)
+
+    it.each([
+      ['live_halt_episode_mismatch', 'episode_mismatch'],
+      ['live_halt_not_latched', 'not_latched'],
+      ['live_halt_reset_requires_halted_mode', 'mode_not_halted'],
+      ['live_halt_unresolved_orders', 'unresolved_orders'],
+      ['live_loss_limit_reached', 'loss_limit_reached'],
+      ['live_loss_sample_stale', 'loss_sample_stale'],
+      ['live_loss_budget_displaced', 'budget_displaced'],
+      ['something_new', 'refused'],
+    ])('reads the refusal %s as %s', (code, kind) => {
+      expect(classifyReleaseLiveStopError(conflict({ error_code: code }))).toBe(kind)
+    })
+
+    it.each([undefined, null, 'plain text', {}])(
+      'keeps a refusal without a known reason a refusal: %j',
+      details => {
+        expect(classifyReleaseLiveStopError(conflict(details))).toBe('refused')
+      }
+    )
+
+    it('never calls an unclear answer a refusal', () => {
+      expect(classifyReleaseLiveStopError(new OfflineLiveStopError())).toBe('offline')
+      expect(classifyReleaseLiveStopError(new APIError('Forbidden', 403, 'Forbidden'))).toBe(
+        'denied'
+      )
+      expect(classifyReleaseLiveStopError(new APIError('Invalid', 422, 'Unprocessable'))).toBe(
+        'refused'
+      )
+      expect(classifyReleaseLiveStopError(new APIError('Unavailable', 503, 'Unavailable'))).toBe(
+        'unknown_outcome'
+      )
+      expect(classifyReleaseLiveStopError(new TypeError('Failed to fetch'))).toBe('unknown_outcome')
     })
   })
 })

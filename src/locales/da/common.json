@@ -139,6 +139,35 @@
         "unknown_outcome": "Stopresultatet er ukendt, fordi der ikke blev modtaget nogen bekræftelse. Opdater stoplåsstatus før du antager, at livehandel er stoppet.",
         "offline": "Du ser ud til at være offline — ingen stopanmodning blev sendt. Opret forbindelse igen og bekræft på ny for at stoppe livehandel."
       }
+    },
+    "liveHaltRelease": {
+      "trigger": "Ophæv stoppet",
+      "modeNote": "At ophæve stoppet starter ikke livehandel. Handelstilstanden forbliver uændret.",
+      "setAt": "Sat",
+      "setBy": "Sat af",
+      "actorOperator": "{{name}} (kommandolinje)",
+      "actorSystem": "Automatisk ({{name}})",
+      "positionsHeading": "Åbne livepositioner, som Snapper kender",
+      "positionsNone": "Snapper kender ingen åbne livepositioner.",
+      "positionsUnknown": "De åbne livepositioner kunne ikke læses. Kontrollér dem på børsen.",
+      "reasonLabel": "Årsag til ophævelsen",
+      "reasonPlaceholder": "Hvad er kontrolleret, og hvorfor er det sikkert at ophæve stoppet?",
+      "confirmLabel": "Jeg har kontrolleret dette stop, dets ordrer og de åbne positioner.",
+      "reviewChanged": "Disse oplysninger er ændret, siden du bekræftede dem. Gennemgå dem, og bekræft igen.",
+      "submitting": "Ophæver stoppet...",
+      "errors": {
+        "offline": "Du ser ud til at være offline, så intet blev sendt. Opret forbindelse igen, og prøv på ny.",
+        "denied": "Kun en aktiv administrator kan ophæve stoppet.",
+        "unknown_outcome": "Der kom ingen bekræftelse, så det vides ikke, om stoppet er ophævet. Kontrollér dets status, før du prøver igen.",
+        "episode_mismatch": "Et andet stop er sat i mellemtiden. Gennemgå det, og bekræft igen.",
+        "not_latched": "Der er ikke længere sat noget stop.",
+        "mode_not_halted": "Stoppet kan kun ophæves, mens handelstilstanden er “{{halted}}”. Skift først tilstanden i indstillingerne.",
+        "unresolved_orders": "Nogle ordrer er endnu ikke afklaret. Måske kender kun børsen dem, så kontrollér dem dér. Hvis serveren bliver ved med at afvise, beskriver docs/operations.md næste trin.",
+        "loss_limit_reached": "Tabsgrænsen er nået eller kan være nået. Stoppet forbliver sat.",
+        "loss_sample_stale": "Kontoen er ikke blevet læst i to minutter, så tabet er ukendt. Kontrollér, at processen executor_kraken kører, og prøv igen.",
+        "budget_displaced": "Walleten bruger nu en anden Kraken-konto end den, tabsgrænsen blev startet på. Det kan ikke løses i dette vindue. docs/operations.md beskriver næste trin.",
+        "refused": "Serveren afviste anmodningen. Stoppet forbliver sat."
+      }
     }
   },
   "errorBoundary": {

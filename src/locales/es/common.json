@@ -139,6 +139,35 @@
         "unknown_outcome": "El resultado es desconocido porque no se recibió confirmación. Actualice el estado del bloqueo antes de asumir que el trading se detuvo.",
         "offline": "Parece que está sin conexión: no se envió ninguna solicitud de detención. Vuelva a conectarse y confirme de nuevo para detener el trading en vivo."
       }
+    },
+    "liveHaltRelease": {
+      "trigger": "Levantar la detención",
+      "modeNote": "Levantar la detención no inicia el trading en vivo. El modo de trading no cambia.",
+      "setAt": "Fijada el",
+      "setBy": "Fijada por",
+      "actorOperator": "{{name}} (línea de comandos)",
+      "actorSystem": "Automática ({{name}})",
+      "positionsHeading": "Posiciones en vivo abiertas que conoce Snapper",
+      "positionsNone": "Snapper no conoce ninguna posición en vivo abierta.",
+      "positionsUnknown": "No se pudieron leer las posiciones en vivo abiertas. Compruébelas en la plataforma de intercambio.",
+      "reasonLabel": "Motivo para levantarla",
+      "reasonPlaceholder": "¿Qué se ha comprobado y por qué es seguro levantarla?",
+      "confirmLabel": "He comprobado esta detención, sus órdenes y las posiciones abiertas.",
+      "reviewChanged": "Esta información ha cambiado desde que la confirmó. Revísela y confirme de nuevo.",
+      "submitting": "Levantando la detención...",
+      "errors": {
+        "offline": "Parece que está sin conexión, así que no se envió nada. Vuelva a conectarse e inténtelo de nuevo.",
+        "denied": "Solo un administrador activo puede levantar la detención.",
+        "unknown_outcome": "No llegó ninguna confirmación, así que no se sabe si la detención se ha levantado. Compruebe su estado antes de volver a intentarlo.",
+        "episode_mismatch": "Entretanto se ha fijado otra detención. Revísela y confirme de nuevo.",
+        "not_latched": "Ya no hay ninguna detención fijada.",
+        "mode_not_halted": "La detención solo se puede levantar con el modo de trading en «{{halted}}». Cambie primero el modo en los ajustes.",
+        "unresolved_orders": "Algunas órdenes aún no están resueltas. Puede que solo las conozca la plataforma de intercambio, así que compruébelas allí. Si el servidor sigue rechazando la solicitud, docs/operations.md describe el siguiente paso.",
+        "loss_limit_reached": "El límite de pérdidas se ha alcanzado o puede haberse alcanzado. La detención se mantiene.",
+        "loss_sample_stale": "La cuenta lleva dos minutos sin leerse, así que la pérdida es desconocida. Compruebe que el proceso executor_kraken está en marcha e inténtelo de nuevo.",
+        "budget_displaced": "La cartera usa ahora una cuenta de Kraken distinta de aquella en la que empezó el límite de pérdidas. Eso no se puede resolver en esta ventana. docs/operations.md describe el siguiente paso.",
+        "refused": "El servidor lo ha rechazado. La detención se mantiene."
+      }
     }
   },
   "errorBoundary": {

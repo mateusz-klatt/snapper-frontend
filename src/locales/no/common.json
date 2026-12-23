@@ -139,6 +139,35 @@
         "unknown_outcome": "Resultatet er ukjent fordi bekreftelse ikke ble mottatt. Oppdater stopplåsstatus før du antar at live-handel er stoppet.",
         "offline": "Du ser ut til å være frakoblet — ingen stoppforespørsel ble sendt. Koble til på nytt og bekreft igjen for å stoppe livehandel."
       }
+    },
+    "liveHaltRelease": {
+      "trigger": "Opphev stoppen",
+      "modeNote": "Å oppheve stoppen starter ikke live-handel. Handelsmodusen forblir uendret.",
+      "setAt": "Satt",
+      "setBy": "Satt av",
+      "actorOperator": "{{name}} (kommandolinje)",
+      "actorSystem": "Automatisk ({{name}})",
+      "positionsHeading": "Åpne live-posisjoner som Snapper kjenner",
+      "positionsNone": "Snapper kjenner ingen åpne live-posisjoner.",
+      "positionsUnknown": "De åpne live-posisjonene kunne ikke leses. Kontroller dem på børsen.",
+      "reasonLabel": "Årsak til opphevingen",
+      "reasonPlaceholder": "Hva er kontrollert, og hvorfor er det trygt å oppheve stoppen?",
+      "confirmLabel": "Jeg har kontrollert denne stoppen, ordrene dens og de åpne posisjonene.",
+      "reviewChanged": "Disse opplysningene er endret siden du bekreftet dem. Gå gjennom dem og bekreft på nytt.",
+      "submitting": "Opphever stoppen...",
+      "errors": {
+        "offline": "Du ser ut til å være frakoblet, så ingenting ble sendt. Koble til på nytt og prøv igjen.",
+        "denied": "Bare en aktiv administrator kan oppheve stoppen.",
+        "unknown_outcome": "Det kom ingen bekreftelse, så det er ukjent om stoppen er opphevet. Kontroller statusen før du prøver igjen.",
+        "episode_mismatch": "En annen stopp er satt i mellomtiden. Gå gjennom den og bekreft på nytt.",
+        "not_latched": "Det er ikke lenger satt noen stopp.",
+        "mode_not_halted": "Stoppen kan bare oppheves mens handelsmodusen er «{{halted}}». Endre først modusen i innstillingene.",
+        "unresolved_orders": "Noen ordrer er ikke avklart ennå. Kanskje bare børsen kjenner dem, så kontroller dem der. Hvis serveren fortsetter å avvise, beskriver docs/operations.md neste trinn.",
+        "loss_limit_reached": "Tapsgrensen er nådd eller kan ha blitt nådd. Stoppen står fortsatt.",
+        "loss_sample_stale": "Kontoen er ikke lest på to minutter, så tapet er ukjent. Kontroller at prosessen executor_kraken kjører, og prøv igjen.",
+        "budget_displaced": "Lommeboken bruker nå en annen Kraken-konto enn den tapsgrensen ble startet på. Det kan ikke løses i dette vinduet. docs/operations.md beskriver neste trinn.",
+        "refused": "Serveren avslo. Stoppen står fortsatt."
+      }
     }
   },
   "errorBoundary": {

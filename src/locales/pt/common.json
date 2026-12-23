@@ -139,6 +139,35 @@
         "unknown_outcome": "O resultado é desconhecido porque não foi recebida confirmação. Atualize o estado da trava antes de assumir que a negociação parou.",
         "offline": "Você parece estar offline — nenhuma solicitação de parada foi enviada. Reconecte-se e confirme novamente para parar o trading ao vivo."
       }
+    },
+    "liveHaltRelease": {
+      "trigger": "Liberar a trava de parada",
+      "modeNote": "Liberar a trava de parada não inicia a negociação ao vivo. O modo de negociação permanece como está.",
+      "setAt": "Definida em",
+      "setBy": "Definida por",
+      "actorOperator": "{{name}} (linha de comando)",
+      "actorSystem": "Automática ({{name}})",
+      "positionsHeading": "Posições ao vivo abertas que o Snapper conhece",
+      "positionsNone": "O Snapper não conhece nenhuma posição ao vivo aberta.",
+      "positionsUnknown": "Não foi possível ler as posições ao vivo abertas. Verifique-as na exchange.",
+      "reasonLabel": "Motivo da liberação",
+      "reasonPlaceholder": "O que foi verificado e por que é seguro liberar a trava de parada?",
+      "confirmLabel": "Verifiquei esta trava de parada, suas ordens e as posições abertas.",
+      "reviewChanged": "Estas informações mudaram desde a confirmação. Revise-as e confirme novamente.",
+      "submitting": "Liberando a trava de parada...",
+      "errors": {
+        "offline": "Você parece estar offline, então nada foi enviado. Reconecte-se e tente novamente.",
+        "denied": "Somente um administrador ativo pode liberar a trava de parada.",
+        "unknown_outcome": "Nenhuma confirmação chegou, então não se sabe se a trava de parada foi liberada. Verifique o estado dela antes de tentar novamente.",
+        "episode_mismatch": "Outra parada foi definida nesse meio-tempo. Revise-a e confirme novamente.",
+        "not_latched": "Não há mais nenhuma parada definida.",
+        "mode_not_halted": "A trava de parada só pode ser liberada enquanto o modo de negociação for “{{halted}}”. Altere primeiro o modo nas configurações.",
+        "unresolved_orders": "Algumas ordens ainda não foram resolvidas. Talvez só a exchange as conheça, então verifique-as lá. Se o servidor continuar recusando, docs/operations.md descreve o próximo passo.",
+        "loss_limit_reached": "O limite de perda foi atingido ou pode ter sido atingido. A parada continua definida.",
+        "loss_sample_stale": "A conta não é lida há dois minutos, então a perda é desconhecida. Verifique se o processo executor_kraken está em execução e tente novamente.",
+        "budget_displaced": "A carteira agora usa uma conta Kraken diferente daquela em que o limite de perda começou. Não é possível resolver isso nesta janela. docs/operations.md descreve o próximo passo.",
+        "refused": "O servidor recusou. A parada continua definida."
+      }
     }
   },
   "errorBoundary": {

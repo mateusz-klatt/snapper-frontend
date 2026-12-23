@@ -139,6 +139,35 @@
         "unknown_outcome": "Ishod zaustavljanja je nepoznat jer potvrda nije primljena. Osvježite status brave prije pretpostavke da je trgovanje zaustavljeno.",
         "offline": "Čini se da ste van mreže — zahtjev za zaustavljanje nije poslan. Povežite se ponovo i potvrdite opet da zaustavite trgovanje uživo."
       }
+    },
+    "liveHaltRelease": {
+      "trigger": "Opozovi zaustavljanje",
+      "modeNote": "Opoziv zaustavljanja ne pokreće trgovanje uživo. Način trgovanja ostaje isti.",
+      "setAt": "Postavljeno",
+      "setBy": "Postavio/la",
+      "actorOperator": "{{name}} (komandna linija)",
+      "actorSystem": "Automatski ({{name}})",
+      "positionsHeading": "Otvorene pozicije uživo poznate Snapperu",
+      "positionsNone": "Snapper ne zna ni za jednu otvorenu poziciju uživo.",
+      "positionsUnknown": "Otvorene pozicije uživo nisu se mogle pročitati. Provjerite ih na berzi.",
+      "reasonLabel": "Razlog opoziva",
+      "reasonPlaceholder": "Šta je provjereno i zašto je opoziv siguran?",
+      "confirmLabel": "Potvrđujem da su mi ovo zaustavljanje, njegovi nalozi i otvorene pozicije poznati.",
+      "reviewChanged": "Ovi podaci su se promijenili nakon potvrde. Pregledajte ih i potvrdite ponovo.",
+      "submitting": "Opozivanje zaustavljanja...",
+      "errors": {
+        "offline": "Čini se da ste van mreže, pa ništa nije poslano. Povežite se ponovo i pokušajte opet.",
+        "denied": "Samo aktivni administrator može opozvati zaustavljanje.",
+        "unknown_outcome": "Potvrda nije stigla, pa se ne zna da li je zaustavljanje opozvano. Provjerite njegovo stanje prije novog pokušaja.",
+        "episode_mismatch": "U međuvremenu je postavljeno drugo zaustavljanje. Pregledajte ga i potvrdite ponovo.",
+        "not_latched": "Više nema postavljenog zaustavljanja.",
+        "mode_not_halted": "Zaustavljanje se može opozvati samo dok je način trgovanja „{{halted}}“. Prvo promijenite način u postavkama.",
+        "unresolved_orders": "Neki nalozi još nisu riješeni. Možda su poznati samo berzi, zato provjerite tamo. Ako server i dalje odbija, sljedeći korak je opisan u docs/operations.md.",
+        "loss_limit_reached": "Ograničenje gubitka je dostignuto ili je možda bilo dostignuto. Zaustavljanje ostaje postavljeno.",
+        "loss_sample_stale": "Račun nije pročitan već dvije minute, pa je gubitak nepoznat. Provjerite da li proces executor_kraken radi, pa pokušajte ponovo.",
+        "budget_displaced": "Novčanik sada koristi drugi Kraken račun od onog na kojem je ograničenje gubitka pokrenuto. To se ne može riješiti u ovom prozoru. Sljedeći korak je opisan u docs/operations.md.",
+        "refused": "Server je odbio zahtjev. Zaustavljanje ostaje postavljeno."
+      }
     }
   },
   "errorBoundary": {

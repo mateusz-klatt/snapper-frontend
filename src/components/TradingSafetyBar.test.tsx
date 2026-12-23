@@ -1,12 +1,14 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { TradingSafetyBar } from './TradingSafetyBar'
 import {
   useLiveHaltStatus,
   useLiveTradingMode,
+  useReleaseLiveStop,
   useStopLiveTrading,
 } from '../hooks/queries/live-safety'
+import { useUsers } from '../hooks/queries/users'
 import { useNow } from '../hooks/useNow'
 import { APIError } from '../lib/api/error'
 import { useLiveHaltFenceStore, useLiveTradingModeFenceStore } from '../lib/liveSafetyFence'
@@ -20,7 +22,12 @@ import type { LiveHaltStatusReadResult, LiveTradingModeReadResult } from '../lib
 vi.mock('../hooks/queries/live-safety', () => ({
   useLiveTradingMode: vi.fn(),
   useLiveHaltStatus: vi.fn(),
+  useReleaseLiveStop: vi.fn(),
   useStopLiveTrading: vi.fn(),
+}))
+
+vi.mock('../hooks/queries/users', () => ({
+  useUsers: vi.fn(),
 }))
 
 vi.mock('../stores/auth', () => ({
@@ -116,6 +123,7 @@ const mockLatchQuery = (overrides: {
   isFetching?: boolean
   data?: LiveHaltStatusReadResult | undefined
   error?: unknown
+  refetch?: () => void
 }) => {
   vi.mocked(useLiveHaltStatus).mockReturnValue({
     authorized: overrides.authorized ?? true,
@@ -123,6 +131,7 @@ const mockLatchQuery = (overrides: {
     isFetching: overrides.isFetching ?? false,
     data: overrides.data,
     error: overrides.error ?? null,
+    refetch: overrides.refetch,
   } as unknown as ReturnType<typeof useLiveHaltStatus>)
 }
 
@@ -469,5 +478,78 @@ describe('TradingSafetyBar', () => {
     fireEvent.click(refreshBtn)
     expect(useLiveHaltFenceStore.getState().epoch).toBe(1)
     expect(useLiveHaltFenceStore.getState().queryEpoch).toBe(1)
+  })
+
+  describe('with an administrator while a stop is set', () => {
+    const refetch = vi.fn()
+
+    const mockLatched = () => {
+      mockLatchQuery({
+        data: { report: makeSweepReport({ latched: true }), readStartedAt: NOW, epoch: 0 },
+        refetch,
+      })
+    }
+
+    beforeEach(() => {
+      vi.mocked(useReleaseLiveStop).mockReturnValue({
+        mutateAsync: vi.fn().mockResolvedValue(makeSweepReport({ latched: false }).state),
+      } as unknown as ReturnType<typeof useReleaseLiveStop>)
+      vi.mocked(useUsers).mockReturnValue({ data: undefined } as unknown as ReturnType<
+        typeof useUsers
+      >)
+      vi.mocked(useAuth).mockReturnValue({
+        isAuthenticated: true,
+        user: makeUserProfile({
+          username: 'owner',
+          role: 'admin',
+          is_active: true,
+          delegate_public_id: null,
+          effective_permissions: [...ROLE_PERMISSIONS.admin],
+        }),
+      } as unknown as ReturnType<typeof useAuth>)
+      mockModeQuery({
+        data: { mode: 'halted', updatedAt: '2026-12-20T14:00:00Z', readStartedAt: NOW, epoch: 0 },
+      })
+      mockLatched()
+    })
+
+    it('offers the release next to the stop button and reads the stop again for it', () => {
+      const { rerenderBar } = renderBar()
+
+      expect(screen.getByTestId('stop-live-trading-button')).toBeInTheDocument()
+      expect(refetch).not.toHaveBeenCalled()
+
+      fireEvent.click(screen.getByTestId('release-live-stop-button'))
+      expect(refetch).toHaveBeenCalledTimes(1)
+      expect(useLiveHaltFenceStore.getState().epoch).toBe(0)
+      expect(screen.getByTestId('release-live-review')).toHaveTextContent('operator stop')
+      expect(screen.getByTestId('release-live-mode')).toHaveTextContent('Halted')
+
+      mockLatchQuery({ error: new Error('read failed') })
+      rerenderBar()
+      expect(screen.getByTestId('release-live-not-shown')).toHaveTextContent('Read failed')
+      fireEvent.click(screen.getByRole('button', { name: 'Refresh halt status' }))
+      expect(useLiveHaltFenceStore.getState().queryEpoch).toBe(1)
+    })
+
+    it('gives the focus to the state of the stop after a release', async () => {
+      const { rerenderBar } = renderBar()
+
+      fireEvent.click(screen.getByTestId('release-live-stop-button'))
+      fireEvent.change(screen.getByLabelText('Reason for the release'), {
+        target: { value: 'Spread is normal again' },
+      })
+      fireEvent.click(screen.getByRole('checkbox'))
+      fireEvent.click(screen.getByTestId('confirm-release-live-stop'))
+      mockLatchQuery({
+        data: { report: makeSweepReport({ latched: false }), readStartedAt: NOW, epoch: 0 },
+      })
+      rerenderBar()
+
+      const result = await screen.findByTestId('release-live-result')
+
+      fireEvent.click(within(result).getByRole('button', { name: 'Close' }))
+      expect(screen.getByTestId('halt-latch-indicator')).toHaveFocus()
+    })
   })
 })

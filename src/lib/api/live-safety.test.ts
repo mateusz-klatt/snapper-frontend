@@ -9,6 +9,7 @@ import {
   getLiveHaltStatus,
   getLiveTradingMode,
   isBrowserOffline,
+  releaseLiveStop,
   stopLiveTrading,
 } from './live-safety'
 import type { LiveHaltSweepReport, SettingListResponse } from '../../types/api'
@@ -247,6 +248,7 @@ describe('live-safety API client', () => {
       name: 'APIError',
       status: 503,
       message: 'HTTP 503: Service Unavailable',
+      details: { error_code: 'unavailable' },
     })
     await expect(getLiveHaltStatus()).rejects.toBeInstanceOf(APIError)
     await expect(getLiveHaltStatus()).rejects.toThrow('Failed to fetch')
@@ -349,5 +351,102 @@ describe('live-safety API client', () => {
       stopLiveTrading('x'.repeat(LIVE_HALT_STOP_REASON_MAX_LENGTH + 1))
     ).rejects.toThrow()
     expect(spy).not.toHaveBeenCalled()
+  })
+
+  it('sends one release of the reviewed stop and never overrides unresolved orders', async () => {
+    const { state } = makeSweepReport(false)
+    const spy = vi.spyOn(apiClient, 'request').mockResolvedValueOnce(okResponse(state))
+
+    await expect(
+      releaseLiveStop({ episodeId: 'ep-1', reason: '  Spread is normal again  ' })
+    ).resolves.toEqual(state)
+
+    expect(spy).toHaveBeenCalledTimes(1)
+    const [url, init] = spy.mock.calls[0] ?? []
+
+    expect(url).toBe('/api/live-halt/reset')
+    expect(init).toMatchObject({ method: 'POST' })
+    expect(init?.signal).toBeInstanceOf(AbortSignal)
+    expect(JSON.parse(String(init?.body))).toEqual({
+      reason: 'Spread is normal again',
+      episode_id: 'ep-1',
+      override_unresolved: false,
+    })
+  })
+
+  it.each([
+    [
+      'an expired session',
+      { status: 401, detail: 'Session expired' },
+      ['/api/live-halt/reset', '/api/auth/refresh', '/api/live-halt/reset'],
+    ],
+    [
+      'an old CSRF token',
+      { status: 403, detail: 'CSRF token mismatch' },
+      ['/api/live-halt/reset', '/api/live-halt/reset'],
+    ],
+  ])('sends the release again after %s', async (_reason, { status, detail }, urls) => {
+    const { state } = makeSweepReport(false)
+    const mockFetch = vi.fn((url: string) => {
+      const isRefused = mockFetch.mock.calls.length === 1
+
+      if (isRefused) {
+        return Promise.resolve(Response.json({ detail }, { status }))
+      }
+
+      return Promise.resolve(Response.json(url === '/api/live-halt/reset' ? state : {}))
+    })
+
+    apiClient.setTimeTravelAsOf(null)
+    vi.stubGlobal('fetch', mockFetch)
+
+    await expect(
+      releaseLiveStop({ episodeId: 'ep-1', reason: 'Spread is normal again' })
+    ).resolves.toEqual(state)
+    expect(mockFetch.mock.calls.map(([url]) => url)).toEqual(urls)
+  })
+
+  it('takes no answer for a release that still shows a stop', async () => {
+    vi.spyOn(apiClient, 'request').mockResolvedValueOnce(okResponse(makeSweepReport(true).state))
+
+    await expect(
+      releaseLiveStop({ episodeId: 'ep-1', reason: 'Spread is normal again' })
+    ).rejects.toThrow('The answer to the release still shows a stop')
+  })
+
+  it('sends no release while offline, without a reason, or with a reason that is too long', async () => {
+    const spy = vi.spyOn(apiClient, 'request')
+
+    await expect(releaseLiveStop({ episodeId: 'ep-1', reason: '   ' })).rejects.toThrow()
+    await expect(
+      releaseLiveStop({
+        episodeId: 'ep-1',
+        reason: 'x'.repeat(LIVE_HALT_STOP_REASON_MAX_LENGTH + 1),
+      })
+    ).rejects.toThrow()
+
+    setNavigatorOnline(false)
+    await expect(
+      releaseLiveStop({ episodeId: 'ep-1', reason: 'Spread is normal again' })
+    ).rejects.toBeInstanceOf(OfflineLiveStopError)
+    expect(spy).not.toHaveBeenCalled()
+  })
+
+  it('keeps the reason why the server refused a release', async () => {
+    const detail = {
+      error_code: 'live_halt_unresolved_orders',
+      message: 'Two orders are not settled',
+    }
+
+    vi.spyOn(apiClient, 'request').mockResolvedValueOnce({
+      ok: false,
+      status: 409,
+      statusText: 'Conflict',
+      json: async () => ({ detail }),
+    } as unknown as Response)
+
+    await expect(
+      releaseLiveStop({ episodeId: 'ep-1', reason: 'Spread is normal again' })
+    ).rejects.toMatchObject({ name: 'APIError', status: 409, details: detail })
   })
 })

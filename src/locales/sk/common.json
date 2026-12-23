@@ -139,6 +139,35 @@
         "unknown_outcome": "Výsledok zastavenia je neznámy, pretože nedorazilo potvrdenie. Predpokladajte zastavenie až po obnovení stavu západky.",
         "offline": "Zdá sa, že ste offline — požiadavka na zastavenie nebola odoslaná. Znova sa pripojte a potvrďte zastavenie živého obchodovania."
       }
+    },
+    "liveHaltRelease": {
+      "trigger": "Odvolať zastavenie",
+      "modeNote": "Odvolaním zastavenia sa živé obchodovanie nespustí. Režim obchodovania zostáva bez zmeny.",
+      "setAt": "Nastavené",
+      "setBy": "Nastavil(a)",
+      "actorOperator": "{{name}} (príkazový riadok)",
+      "actorSystem": "Automaticky ({{name}})",
+      "positionsHeading": "Otvorené živé pozície, ktoré Snapper pozná",
+      "positionsNone": "Snapper nepozná žiadne otvorené živé pozície.",
+      "positionsUnknown": "Otvorené živé pozície sa nepodarilo načítať. Skontrolujte ich na burze.",
+      "reasonLabel": "Dôvod odvolania",
+      "reasonPlaceholder": "Čo bolo skontrolované a prečo je odvolanie bezpečné?",
+      "confirmLabel": "Potvrdzujem, že toto zastavenie, jeho príkazy a otvorené pozície poznám.",
+      "reviewChanged": "Tieto údaje sa od potvrdenia zmenili. Skontrolujte ich a potvrďte znova.",
+      "submitting": "Odvoláva sa zastavenie...",
+      "errors": {
+        "offline": "Zdá sa, že ste offline, takže nebolo nič odoslané. Znova sa pripojte a skúste to ešte raz.",
+        "denied": "Zastavenie môže odvolať iba aktívny administrátor.",
+        "unknown_outcome": "Neprišlo žiadne potvrdenie, takže nie je známe, či bolo zastavenie odvolané. Skôr než to skúsite znova, skontrolujte jeho stav.",
+        "episode_mismatch": "Medzitým bolo nastavené iné zastavenie. Skontrolujte ho a potvrďte znova.",
+        "not_latched": "Žiadne zastavenie už nie je nastavené.",
+        "mode_not_halted": "Zastavenie možno odvolať iba v režime obchodovania „{{halted}}“. Najprv zmeňte režim v nastaveniach.",
+        "unresolved_orders": "Niektoré príkazy ešte nie sú vysporiadané. Možno ich pozná len burza, preto ich skontrolujte tam. Ak server naďalej odmieta, ďalší krok opisuje docs/operations.md.",
+        "loss_limit_reached": "Limit straty bol dosiahnutý alebo dosiahnutý byť mohol. Zastavenie zostáva nastavené.",
+        "loss_sample_stale": "Účet nebol dve minúty načítaný, takže strata nie je známa. Skontrolujte, či beží proces executor_kraken, a skúste to znova.",
+        "budget_displaced": "Peňaženka teraz používa iný účet Kraken než ten, na ktorom sa limit straty začal. V tomto okne sa to nedá vyriešiť. Ďalší krok opisuje docs/operations.md.",
+        "refused": "Server požiadavku odmietol. Zastavenie zostáva nastavené."
+      }
     }
   },
   "errorBoundary": {

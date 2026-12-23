@@ -139,6 +139,35 @@
         "unknown_outcome": "Onay alınamadığı için durdurma sonucu bilinmiyor. İşlemin durduğunu varsaymadan önce mandal durumunu yenileyin.",
         "offline": "Çevrimdışı görünüyorsunuz — durdurma isteği gönderilmedi. Canlı ticareti durdurmak için yeniden bağlanıp tekrar onaylayın."
       }
+    },
+    "liveHaltRelease": {
+      "trigger": "Durdurmayı kaldır",
+      "modeNote": "Durdurmayı kaldırmak canlı işlemi başlatmaz. İşlem modu olduğu gibi kalır.",
+      "setAt": "Ayarlandığı zaman",
+      "setBy": "Ayarlayan",
+      "actorOperator": "{{name}} (komut satırı)",
+      "actorSystem": "Otomatik ({{name}})",
+      "positionsHeading": "Snapper’ın bildiği açık canlı pozisyonlar",
+      "positionsNone": "Snapper’ın bildiği açık canlı pozisyon yok.",
+      "positionsUnknown": "Açık canlı pozisyonlar okunamadı. Onları borsada kontrol edin.",
+      "reasonLabel": "Kaldırma nedeni",
+      "reasonPlaceholder": "Neler kontrol edildi ve durdurmayı kaldırmak neden güvenli?",
+      "confirmLabel": "Bu durdurmayı, emirlerini ve açık pozisyonları kontrol ettim.",
+      "reviewChanged": "Bu bilgiler onayınızdan sonra değişti. Onları inceleyip yeniden onaylayın.",
+      "submitting": "Durdurma kaldırılıyor...",
+      "errors": {
+        "offline": "Çevrimdışı görünüyorsunuz, bu yüzden hiçbir şey gönderilmedi. Yeniden bağlanıp tekrar deneyin.",
+        "denied": "Durdurmayı yalnızca etkin bir yönetici kaldırabilir.",
+        "unknown_outcome": "Onay gelmedi, bu yüzden durdurmanın kaldırılıp kaldırılmadığı bilinmiyor. Tekrar denemeden önce durumunu kontrol edin.",
+        "episode_mismatch": "Bu arada başka bir durdurma ayarlandı. Onu inceleyip yeniden onaylayın.",
+        "not_latched": "Artık ayarlı bir durdurma yok.",
+        "mode_not_halted": "Durdurma yalnızca işlem modu “{{halted}}” iken kaldırılabilir. Önce ayarlardan modu değiştirin.",
+        "unresolved_orders": "Bazı emirler henüz sonuçlanmadı. Bunları yalnızca borsa biliyor olabilir, bu yüzden orada kontrol edin. Sunucu reddetmeye devam ederse sonraki adım docs/operations.md içinde açıklanır.",
+        "loss_limit_reached": "Zarar sınırına ulaşıldı veya ulaşılmış olabilir. Durdurma yürürlükte kalıyor.",
+        "loss_sample_stale": "Hesap iki dakikadır okunmadı, bu yüzden zarar bilinmiyor. executor_kraken sürecinin çalıştığını kontrol edip tekrar deneyin.",
+        "budget_displaced": "Cüzdan artık zarar sınırının başlatıldığı hesaptan farklı bir Kraken hesabı kullanıyor. Bu, bu pencerede çözülemez. Sonraki adım docs/operations.md içinde açıklanır.",
+        "refused": "Sunucu reddetti. Durdurma yürürlükte kalıyor."
+      }
     }
   },
   "errorBoundary": {
