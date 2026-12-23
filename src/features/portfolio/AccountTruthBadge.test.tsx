@@ -24,7 +24,7 @@ describe('AccountTruthBadge', () => {
   it('paints the authoritative tone only for observed', () => {
     const { rerender } = render(<AccountTruthBadge status='observed' />)
 
-    expect(screen.getByTestId('account-truth-badge-observed').className).toContain('rising')
+    expect(screen.getByTestId('account-truth-badge-observed').className).toContain('gain')
 
     rerender(<AccountTruthBadge status='stale' />)
 

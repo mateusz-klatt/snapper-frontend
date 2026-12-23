@@ -58,7 +58,7 @@ const badgeCases: ReadonlyArray<BadgeCase> = [
     displayStatus: 'reconciled',
     label: 'Reconciled',
     tooltip: 'Method: Spot execution replay. Authoritative reconciliation evidence matched.',
-    toneClass: 'rising',
+    toneClass: 'gain',
   },
   {
     overrides: { effective_status: 'mismatched', is_authoritative: true },
@@ -192,7 +192,7 @@ describe('ReconciliationBadge', () => {
     expect(badge).toHaveTextContent('Unverified')
     expect(badge).not.toHaveTextContent('Reconciled')
     expect(badge.className).toContain('muted')
-    expect(badge.className).not.toContain('rising')
+    expect(badge.className).not.toContain('gain')
   })
 
   it('renders a cached server-authoritative match as stale when client authority has expired', () => {
@@ -210,6 +210,6 @@ describe('ReconciliationBadge', () => {
     expect(badge).toHaveTextContent('Stale')
     expect(badge).not.toHaveTextContent('Reconciled')
     expect(badge.className).toContain('muted')
-    expect(badge.className).not.toContain('rising')
+    expect(badge.className).not.toContain('gain')
   })
 })
