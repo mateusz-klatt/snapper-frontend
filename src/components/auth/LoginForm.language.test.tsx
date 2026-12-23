@@ -1,0 +1,145 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { cleanup, render, screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import arAuth from '../../locales/ar/auth.json'
+import enAuth from '../../locales/en/auth.json'
+import plAuth from '../../locales/pl/auth.json'
+import type { AppLocale } from '../../i18n/types'
+
+type LoadCatalog = (language: string, namespace: string) => Promise<unknown>
+
+const late = new Promise<never>(() => undefined)
+
+/**
+ * Open the login screen like a page load does: with new modules, the real i18n config and only the
+ * bundled catalogs. `replace` can put another result in the place of a single catalog.
+ *
+ * Returns the catalogs that i18next asks for, as `language/namespace`.
+ */
+const openLoginScreen = async (
+  replace: (catalog: string) => Promise<unknown> | undefined = () => undefined
+): Promise<string[]> => {
+  const requested: string[] = []
+
+  document.documentElement.lang = 'en'
+  document.documentElement.dir = ''
+  vi.resetModules()
+  vi.doMock('i18next', async importOriginal => {
+    const original = await importOriginal<typeof import('i18next')>()
+
+    return { ...original, default: original.createInstance() }
+  })
+  vi.doMock('i18next-resources-to-backend', async importOriginal => {
+    const original = await importOriginal<typeof import('i18next-resources-to-backend')>()
+
+    return {
+      default: (load: LoadCatalog) =>
+        original.default((language: string, namespace: string) => {
+          const catalog = `${language}/${namespace}`
+
+          requested.push(catalog)
+
+          return replace(catalog) ?? load(language, namespace)
+        }),
+    }
+  })
+  const { default: LoginForm } = await import('./LoginForm')
+
+  render(<LoginForm />)
+
+  return requested
+}
+
+const openMenu = async (): Promise<void> => {
+  const user = userEvent.setup()
+  const trigger = screen.getByTestId('locale-switcher-trigger')
+
+  await user.hover(trigger)
+  await user.click(trigger)
+  expect(trigger).toHaveAttribute('aria-expanded', 'true')
+}
+
+const flag = (locale: AppLocale): HTMLElement =>
+  document.querySelector(`[data-locale="${locale}"]`) as HTMLElement
+
+const choose = async (locale: AppLocale): Promise<void> => {
+  await openMenu()
+  await userEvent.click(flag(locale))
+}
+
+const expectForm = async (auth: typeof enAuth, lang: string, dir: string): Promise<void> => {
+  expect(await screen.findByLabelText(auth.login.usernameLabel)).toBeVisible()
+  expect(screen.getByRole('button', { name: auth.login.submit })).toBeVisible()
+  expect(document.documentElement).toHaveAttribute('lang', lang)
+  expect(document.documentElement).toHaveAttribute('dir', dir)
+}
+
+describe('choosing a language on the login screen', () => {
+  beforeEach(() => {
+    localStorage.clear()
+  })
+
+  afterEach(() => {
+    vi.doUnmock('i18next')
+    vi.doUnmock('i18next-resources-to-backend')
+    vi.resetModules()
+  })
+
+  it.each([
+    ['a French catalog', (c: string) => c === 'fr/orders'],
+    ['an English catalog', (c: string) => c === 'en/orders'],
+    ['every other catalog', (c: string) => !c.startsWith('pl/') && !c.startsWith('ar/')],
+  ])('changes the visible form while %s is still on its way', async (_name, isLate) => {
+    await openLoginScreen(catalog => (isLate(catalog) ? late : undefined))
+    await expectForm(enAuth, 'en', 'ltr')
+
+    await choose('pl')
+    await expectForm(plAuth, 'pl', 'ltr')
+
+    await choose('ae')
+    await expectForm(arAuth, 'ar', 'rtl')
+  })
+
+  it('goes on to the next choice while the first one is still on its way', async () => {
+    await openLoginScreen(catalog => (catalog.startsWith('fr/') ? late : undefined))
+
+    await choose('fr')
+    await choose('ae')
+    await expectForm(arAuth, 'ar', 'rtl')
+  })
+
+  it('loads no language ahead, only the start language and the chosen one', async () => {
+    const requested = await openLoginScreen()
+    const languages = () => [...new Set(requested.map(catalog => catalog.split('/')[0]))]
+
+    await openMenu()
+    expect(languages()).toEqual(['en'])
+
+    await userEvent.click(flag('ae'))
+    await expectForm(arAuth, 'ar', 'rtl')
+    expect(languages()).toEqual(['en', 'ar'])
+  })
+
+  it('keeps the choice after a reload', async () => {
+    await openLoginScreen()
+    await choose('ae')
+    await expectForm(arAuth, 'ar', 'rtl')
+
+    cleanup()
+    await openLoginScreen()
+    await expectForm(arAuth, 'ar', 'rtl')
+  })
+
+  it('stays usable in English when the chosen language does not load', async () => {
+    await openLoginScreen(catalog =>
+      catalog.startsWith('fr/') ? Promise.reject(new Error('offline')) : undefined
+    )
+
+    await choose('fr')
+    await waitFor(() => expect(document.documentElement).toHaveAttribute('lang', 'fr'))
+    await expectForm(enAuth, 'fr', 'ltr')
+
+    await choose('pl')
+    await expectForm(plAuth, 'pl', 'ltr')
+  })
+})
