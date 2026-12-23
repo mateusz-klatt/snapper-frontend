@@ -5,6 +5,7 @@ import type { HeartbeatData } from '../../hooks/useHeartbeats'
 import { LoadingSpinner } from '../../components/ui'
 import { formatDurationMs } from '../../lib/duration'
 import { formatTime } from '../../lib/dateFormat'
+import { useContainerName } from '../../hooks/useContainerName'
 import { LABEL_TONES } from '../../lib/labelTones'
 import type { AppLocale } from '../../i18n/types'
 
@@ -91,6 +92,7 @@ export const ProcessControlCard: React.FC<Readonly<ProcessControlCardProps>> = (
   heartbeat,
 }) => {
   const { t } = useTranslation('processes')
+  const containerName = useContainerName()
   const isRunning = status === 'running'
   const controlsBusy = isStarting || isStopping || isRestarting
   const statusColor = {
@@ -145,7 +147,9 @@ export const ProcessControlCard: React.FC<Readonly<ProcessControlCardProps>> = (
           >
             <span className='w-1.5 h-1.5 rounded-full bg-info-400 shrink-0' />
             {t('card.managedRemotely', {
-              coordinator: coordinatorLabel ?? coordinator ?? t('card.remoteCoordinatorUnknown'),
+              coordinator: containerName(
+                coordinatorLabel ?? coordinator ?? t('card.remoteCoordinatorUnknown')
+              ),
             })}
           </p>
         )}

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { LoadingSpinner } from '../../components/ui'
 import { HEARTBEAT_STALE_THRESHOLD_MS } from '../../lib/constants'
 import { formatTime } from '../../lib/dateFormat'
+import { useContainerName } from '../../hooks/useContainerName'
 import { LABEL_TONES } from '../../lib/labelTones'
 import type { AppLocale } from '../../i18n/types'
 
@@ -270,6 +271,7 @@ export const StrategyCard: React.FC<Readonly<StrategyCardProps>> = React.memo(
     readOnly = false,
   }) => {
     const { t, i18n } = useTranslation('strategies')
+    const containerName = useContainerName()
     const [expanded, setExpanded] = useState(false)
     const healthFresh = useHealthFreshness(health)
     const isRunning = running || isStarting
@@ -489,7 +491,9 @@ export const StrategyCard: React.FC<Readonly<StrategyCardProps>> = React.memo(
           >
             <span className='w-1.5 h-1.5 rounded-full bg-info-400 shrink-0' />
             {t('card.managedRemotely', {
-              coordinator: coordinatorLabel ?? coordinator ?? t('card.remoteCoordinatorUnknown'),
+              coordinator: containerName(
+                coordinatorLabel ?? coordinator ?? t('card.remoteCoordinatorUnknown')
+              ),
             })}
           </p>
         )}
