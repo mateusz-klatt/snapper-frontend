@@ -85,19 +85,28 @@ describe('choosing a language on the login screen', () => {
     vi.resetModules()
   })
 
-  it.each([['a French catalog', (c: string) => c === 'fr/orders']])(
-    'changes the visible form while %s is still on its way',
-    async (_name, isLate) => {
-      await openLoginScreen(catalog => (isLate(catalog) ? late : undefined))
-      await expectForm(enAuth, 'en', 'ltr')
+  it.each([
+    ['a French catalog', (c: string) => c === 'fr/orders'],
+    ['an English catalog', (c: string) => c === 'en/orders'],
+    ['every other catalog', (c: string) => !c.startsWith('pl/') && !c.startsWith('ar/')],
+  ])('changes the visible form while %s is still on its way', async (_name, isLate) => {
+    await openLoginScreen(catalog => (isLate(catalog) ? late : undefined))
+    await expectForm(enAuth, 'en', 'ltr')
 
-      await choose('pl')
-      await expectForm(plAuth, 'pl', 'ltr')
+    await choose('pl')
+    await expectForm(plAuth, 'pl', 'ltr')
 
-      await choose('ae')
-      await expectForm(arAuth, 'ar', 'rtl')
-    }
-  )
+    await choose('ae')
+    await expectForm(arAuth, 'ar', 'rtl')
+  })
+
+  it('goes on to the next choice while the first one is still on its way', async () => {
+    await openLoginScreen(catalog => (catalog.startsWith('fr/') ? late : undefined))
+
+    await choose('fr')
+    await choose('ae')
+    await expectForm(arAuth, 'ar', 'rtl')
+  })
 
   it('loads no language ahead, only the start language and the chosen one', async () => {
     const requested = await openLoginScreen()
