@@ -40,13 +40,43 @@ interface OlderSearch {
   read: (range: OlderRange) => Promise<WindowCandle[]>
 }
 
+type ReadRange = (startMs: number, endMs: number, limit: number) => Promise<WindowCandle[]>
+
+/**
+ * Move `endMs` back over empty time until a candle lies at most `pageMs` before it.
+ *
+ * A candle is known to open at `knownMs`. One row from the newer half of the stretch between both
+ * tells which half to keep.
+ */
+async function skipLongGap(
+  readRange: ReadRange,
+  knownMs: number,
+  endMs: number,
+  pageMs: number
+): Promise<number> {
+  let olderMs = knownMs
+  let newerMs = endMs
+
+  while (newerMs - olderMs > pageMs) {
+    const middleMs = Math.floor((olderMs + newerMs) / 2)
+    const [candle] = await readRange(middleMs, newerMs, 1)
+
+    if (candle === undefined) {
+      newerMs = middleMs
+    } else {
+      olderMs = candle.openAtMs
+    }
+  }
+
+  return newerMs
+}
+
 /**
  * Return the next older page, or null when the history starts with the chart.
  *
  * Pages follow each other without an overlap until one has candles. Empty pages never prove that
  * the history ends. After a long gap, one row is requested from all the time that is left: without
- * a row nothing older exists. With a row the search halves the stretch up to that candle, again one
- * row at a time, until the rest fits into a page.
+ * a row nothing older exists. With a row the search skips the rest of the gap by halving it.
  */
 export async function findOlderPage({
   beforeMs,
@@ -54,7 +84,7 @@ export async function findOlderPage({
   barMs,
   read,
 }: OlderSearch): Promise<OlderPage | null> {
-  const readRange = (startMs: number, endMs: number, limit: number): Promise<WindowCandle[]> =>
+  const readRange: ReadRange = (startMs, endMs, limit) =>
     read({
       start: new Date(startMs).toISOString(),
       end: new Date(endMs - 1).toISOString(),
@@ -63,18 +93,18 @@ export async function findOlderPage({
   const wideMs = WIDE_PAGE_BARS * barMs
   let widthMs = FETCH_PAGE_BARS * barMs
   let endMs = beforeMs
-  /** Open time of a candle that is known to lie before `endMs`. */
-  let knownMs: number | null = null
+  /** Open time of the first candle of the history, once a long gap made the search ask for it. */
+  let firstMs: number | null = null
 
-  while (knownMs === null || endMs > knownMs) {
-    if (knownMs === null && Math.max(emptyMs, beforeMs - endMs) >= LONG_GAP_MS) {
+  while (firstMs === null || endMs > firstMs) {
+    if (firstMs === null && Math.max(emptyMs, beforeMs - endMs) >= LONG_GAP_MS) {
       const [first] = await readRange(EARLIEST_OPEN_MS, endMs, 1)
 
       if (first === undefined) {
         return null
       }
 
-      knownMs = first.openAtMs
+      firstMs = first.openAtMs
     }
 
     const fromMs = endMs - widthMs
@@ -84,19 +114,8 @@ export async function findOlderPage({
       return { candles, fromMs }
     }
 
-    endMs = fromMs
+    endMs = firstMs === null ? fromMs : await skipLongGap(readRange, firstMs, fromMs, wideMs)
     widthMs = wideMs
-
-    while (knownMs !== null && endMs - knownMs > wideMs) {
-      const middleMs = Math.floor((knownMs + endMs) / 2)
-      const [newer] = await readRange(middleMs, endMs, 1)
-
-      if (newer === undefined) {
-        endMs = middleMs
-      } else {
-        knownMs = newer.openAtMs
-      }
-    }
   }
 
   return null
