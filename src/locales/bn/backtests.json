@@ -167,6 +167,7 @@
       "initialCashLabel": "প্রাথমিক নগদ",
       "slippageBpsLabel": "স্লিপেজ (bps)",
       "commissionBpsLabel": "কমিশন (bps)",
+      "commissionBpsHelp": "এক্সচেঞ্জের ফি ব্যবহার করতে খালি রাখুন",
       "executionModeLabel": "নির্বাহ মোড",
       "executionModeDirectDb": "সরাসরি DB",
       "executionModeZmqReplay": "ZMQ রিপ্লে",

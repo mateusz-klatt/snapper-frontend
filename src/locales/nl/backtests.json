@@ -167,6 +167,7 @@
       "initialCashLabel": "Beginkapitaal",
       "slippageBpsLabel": "Koersafwijking (basispunten)",
       "commissionBpsLabel": "Commissie (bps)",
+      "commissionBpsHelp": "Laat leeg om de kosten van de beurs te gebruiken",
       "executionModeLabel": "Uitvoeringsmodus",
       "executionModeDirectDb": "Directe DB",
       "executionModeZmqReplay": "ZMQ-replay",

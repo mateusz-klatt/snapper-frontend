@@ -167,6 +167,7 @@
       "initialCashLabel": "Panimulang cash",
       "slippageBpsLabel": "Slippage ng presyo (bps)",
       "commissionBpsLabel": "Komisyon (bps)",
+      "commissionBpsHelp": "Iwanang walang laman para gamitin ang bayad ng palitan",
       "executionModeLabel": "Paraan ng pagpapatupad",
       "executionModeDirectDb": "Direktang DB",
       "executionModeZmqReplay": "Replay ng ZMQ",

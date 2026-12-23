@@ -6015,7 +6015,7 @@ const _BacktestCreateBodyRawSchema = z
     execution_mode: z.string().optional(),
     fill_model: z.string().optional(),
     slippage_bps: z.number().optional(),
-    commission_bps: z.number().optional(),
+    commission_bps: z.number().nullable().optional(),
     target_execution_exchange: z
       .enum(['paper', 'kraken', 'kraken_futures', 'walutomat'])
       .nullable()

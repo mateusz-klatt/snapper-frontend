@@ -167,6 +167,7 @@
       "initialCashLabel": "Pradinis kapitalas",
       "slippageBpsLabel": "Praslydimas (bps)",
       "commissionBpsLabel": "Komisinis (bps)",
+      "commissionBpsHelp": "Palikite tuščią, kad būtų taikomas biržos mokestis",
       "executionModeLabel": "Vykdymo režimas",
       "executionModeDirectDb": "Tiesioginė DB",
       "executionModeZmqReplay": "ZMQ pakartojimas",

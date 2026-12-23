@@ -167,6 +167,7 @@
       "initialCashLabel": "初期資金",
       "slippageBpsLabel": "スリッページ（bps）",
       "commissionBpsLabel": "手数料（bps）",
+      "commissionBpsHelp": "空欄の場合は取引所の手数料を使います",
       "executionModeLabel": "約定モード",
       "executionModeDirectDb": "ダイレクトDB",
       "executionModeZmqReplay": "ZMQリプレイ",

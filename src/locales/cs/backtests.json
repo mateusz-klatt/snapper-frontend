@@ -167,6 +167,7 @@
       "initialCashLabel": "Počáteční kapitál",
       "slippageBpsLabel": "Skluz (bps)",
       "commissionBpsLabel": "Provize (bps)",
+      "commissionBpsHelp": "Ponechte prázdné pro poplatek burzy",
       "executionModeLabel": "Režim provedení",
       "executionModeDirectDb": "Přímo DB",
       "executionModeZmqReplay": "Přehrání ZMQ",

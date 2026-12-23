@@ -167,6 +167,7 @@
       "initialCashLabel": "Початковий капітал",
       "slippageBpsLabel": "Проковзування (bps)",
       "commissionBpsLabel": "Комісія (bps)",
+      "commissionBpsHelp": "Залиште порожнім, щоб використати комісію біржі",
       "executionModeLabel": "Режим виконання",
       "executionModeDirectDb": "Пряма DB",
       "executionModeZmqReplay": "Відтворення ZMQ",

@@ -167,6 +167,7 @@
       "initialCashLabel": "Capital inicial",
       "slippageBpsLabel": "Derrapagem (bps)",
       "commissionBpsLabel": "Comissão (bps)",
+      "commissionBpsHelp": "Deixe vazio para usar a taxa da exchange",
       "executionModeLabel": "Modo de execução",
       "executionModeDirectDb": "DB direto",
       "executionModeZmqReplay": "Replay ZMQ",

@@ -167,6 +167,7 @@
       "initialCashLabel": "Efectivo inicial",
       "slippageBpsLabel": "Deslizamiento (bps)",
       "commissionBpsLabel": "Comisión (bps)",
+      "commissionBpsHelp": "Déjelo vacío para usar la comisión de la plataforma",
       "executionModeLabel": "Modo de ejecución",
       "executionModeDirectDb": "DB directa",
       "executionModeZmqReplay": "Repetición ZMQ",

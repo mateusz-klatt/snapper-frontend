@@ -167,6 +167,7 @@
       "initialCashLabel": "Početni kapital",
       "slippageBpsLabel": "Klizanje (bps)",
       "commissionBpsLabel": "Provizija (bps)",
+      "commissionBpsHelp": "Ostavite prazno za naknadu berze",
       "executionModeLabel": "Režim izvršenja",
       "executionModeDirectDb": "Direktna DB",
       "executionModeZmqReplay": "ZMQ reprodukcija",

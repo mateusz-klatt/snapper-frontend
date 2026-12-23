@@ -167,6 +167,7 @@
       "initialCashLabel": "เงินสดตั้งต้น",
       "slippageBpsLabel": "ความคลาดเคลื่อนของราคา (bps)",
       "commissionBpsLabel": "ค่าคอมมิชชัน (bps)",
+      "commissionBpsHelp": "เว้นว่างไว้เพื่อใช้ค่าธรรมเนียมของ exchange",
       "executionModeLabel": "โหมดการดำเนินการ",
       "executionModeDirectDb": "DB โดยตรง",
       "executionModeZmqReplay": "เล่นซ้ำผ่าน ZMQ",
