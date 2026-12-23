@@ -96,6 +96,7 @@
       "quantity": "数量",
       "price": "価格",
       "stopPrice": "逆指値価格",
+      "value": "注文金額",
       "mode": "モード",
       "wallet": "ウォレット",
       "type": "種類",
@@ -119,6 +120,8 @@
     "instrumentMarketDataOnlySuffix": "{{symbol}} — マーケットデータ専用",
     "walletPaperSuffix": "{{label}} (ペーパー)",
     "walletWithMode": "{{label}} ({{mode}})",
+    "valueAtMarket": "市場価格によって決まります",
+    "liveHalted": "本番取引は停止中です。この注文は拒否される可能性があります。",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

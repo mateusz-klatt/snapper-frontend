@@ -96,6 +96,7 @@
       "quantity": "Số lượng",
       "price": "Giá",
       "stopPrice": "Giá dừng",
+      "value": "Giá trị lệnh",
       "mode": "Chế độ",
       "wallet": "Ví",
       "type": "Loại",
@@ -119,6 +120,8 @@
     "instrumentMarketDataOnlySuffix": "{{symbol}} — chỉ dữ liệu thị trường",
     "walletPaperSuffix": "{{label}} (mô phỏng)",
     "walletWithMode": "{{label}} ({{mode}})",
+    "valueAtMarket": "Tùy thuộc vào giá thị trường",
+    "liveHalted": "Giao dịch thực đã tạm dừng. Lệnh này có thể bị từ chối.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

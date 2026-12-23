@@ -96,6 +96,7 @@
       "quantity": "مقدار",
       "price": "قیمت",
       "stopPrice": "قیمت Stop",
+      "value": "ارزش سفارش",
       "mode": "حالت",
       "wallet": "کیف پول",
       "type": "نوع",
@@ -119,6 +120,8 @@
     "instrumentMarketDataOnlySuffix": "{{symbol}} — فقط داده‌های بازار",
     "walletPaperSuffix": "{{label}} (آزمایشی)",
     "walletWithMode": "{{label}} ({{mode}})",
+    "valueAtMarket": "به قیمت بازار بستگی دارد",
+    "liveHalted": "معاملات زنده متوقف است. ممکن است این سفارش رد شود.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

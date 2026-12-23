@@ -96,6 +96,7 @@
       "quantity": "Cainníocht",
       "price": "Praghas",
       "stopPrice": "Praghas Stop",
+      "value": "Luach an ordaithe",
       "mode": "Mód",
       "wallet": "Sparán",
       "type": "Cineál",
@@ -119,6 +120,8 @@
     "instrumentMarketDataOnlySuffix": "{{symbol}} — sonraí margaidh amháin",
     "walletPaperSuffix": "{{label}} (ionsamhlaithe)",
     "walletWithMode": "{{label}} ({{mode}})",
+    "valueAtMarket": "Braitheann sé ar phraghas an mhargaidh",
+    "liveHalted": "Tá trádáil bheo stoptha. D'fhéadfaí diúltú don ordú seo.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

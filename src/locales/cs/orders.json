@@ -96,6 +96,7 @@
       "quantity": "Množství",
       "price": "Cena",
       "stopPrice": "Stop cena",
+      "value": "Hodnota pokynu",
       "mode": "Režim",
       "wallet": "Peněženka",
       "type": "Typ",
@@ -119,6 +120,8 @@
     "instrumentMarketDataOnlySuffix": "{{symbol}} — pouze tržní data",
     "walletPaperSuffix": "{{label}} (demo)",
     "walletWithMode": "{{label}} ({{mode}})",
+    "valueAtMarket": "Závisí na tržní ceně",
+    "liveHalted": "Živé obchodování je pozastaveno. Tento pokyn může být odmítnut.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

@@ -1,9 +1,10 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { afterEach, describe, it, expect, vi, beforeEach } from 'vitest'
 import { act, render, screen, waitFor, fireEvent } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { useMemo, type ReactNode } from 'react'
 import { NewOrderModal } from './NewOrderModal'
+import i18n from '../../i18n/config'
 import { useAppStore } from '../../stores/app'
 
 const mockHasPermission = vi.fn(() => true)
@@ -40,6 +41,15 @@ vi.mock('../../components/ThemeSelect', () => ({
   ),
 }))
 
+const mockLiveSafety = { mode: 'enabled', latch: 'released' }
+
+vi.mock('../../hooks/useLiveSafety', () => ({
+  useLiveSafety: () => ({
+    mode: { status: mockLiveSafety.mode },
+    latch: { status: mockLiveSafety.latch },
+  }),
+}))
+
 const mockMutateAsync = vi.fn()
 const mockCreateOrderState = { isPending: false }
 
@@ -49,6 +59,7 @@ type MockInstrumentRow = {
   exchange?: string
   instrument_public_id?: string
   instrument_resolved?: boolean
+  instrument_kind?: string
 }
 
 type MockInstrumentCatalog = { payload: MockInstrumentRow[]; isError?: boolean }
@@ -148,6 +159,7 @@ describe('NewOrderModal', () => {
     vi.clearAllMocks()
     mockHasPermission.mockReturnValue(true)
     mockCreateOrderState.isPending = false
+    Object.assign(mockLiveSafety, { mode: 'enabled', latch: 'released' })
     useAppStore.setState({ currentWalletPublicId: null })
   })
 
@@ -1733,5 +1745,85 @@ describe('NewOrderModal', () => {
     } finally {
       mockHookState.wallets = previous
     }
+  })
+
+  describe('summary of the order', () => {
+    const HALTED = 'Live trading is halted. This order may be refused.'
+    const previous = mockHookState.instruments
+
+    const review = async (kind: string, type: string, terms: Record<string, string>) => {
+      mockHookState.instruments = {
+        payload: [{ symbol: 'BTC-USD', can_trade: true, instrument_kind: kind }],
+      }
+      render(<NewOrderModal open={true} onClose={vi.fn()} />, { wrapper: createWrapper() })
+      fireEvent.change(screen.getByLabelText('Order Type'), { target: { value: type } })
+
+      for (const [label, value] of Object.entries(terms)) {
+        fireEvent.change(screen.getByLabelText(label), { target: { value } })
+      }
+
+      await userEvent.click(screen.getByRole('button', { name: 'Review Order' }))
+      await screen.findByRole('button', { name: 'Confirm Order' })
+    }
+
+    const valueOf = (label: string) => screen.getByText(label).nextElementSibling
+
+    afterEach(async () => {
+      mockHookState.instruments = previous
+      await i18n.changeLanguage('en')
+    })
+
+    it.each([
+      ['spot', 'limit', { Quantity: '0.5', Price: '50000.1' }, '25000.05 USD'],
+      ['spot', 'stop', { Quantity: '3', 'Stop Price': '64000.1' }, '192000.30 USD'],
+      ['etf', 'stop_limit', { Quantity: '2', Price: '10', 'Stop Price': '11' }, '20.00 USD'],
+      ['spot', 'market', { Quantity: '0.5' }, 'Depends on the market price'],
+    ])('shows the value of a %s %s order', async (kind, type, terms, value) => {
+      await review(kind, type, terms)
+
+      expect(valueOf('Order value')?.textContent).toBe(value)
+    })
+
+    it('shows no value for a contract, because its multiplier is unknown', async () => {
+      await review('future', 'limit', { Quantity: '1', Price: '50000' })
+
+      expect(valueOf('Price')?.textContent).toBe('50000.00 USD')
+      expect(screen.queryByText('Order value')).not.toBeInTheDocument()
+    })
+
+    it('writes quantity, price and value with the decimal mark of the language', async () => {
+      await review('spot', 'limit', { Quantity: '0.5', Price: '50000.1' })
+      await act(async () => {
+        await i18n.changeLanguage('pl')
+      })
+
+      expect(valueOf('Ilość')?.textContent).toBe('0,5')
+      expect(valueOf('Cena')?.textContent).toBe('50000,10 USD')
+      expect(valueOf('Wartość zlecenia')?.textContent).toBe('25000,05 USD')
+    })
+
+    it.each([
+      ['halted', 'released'],
+      ['enabled', 'latched'],
+    ])('says that live trading is halted for mode %s and latch %s', async (mode, latch) => {
+      Object.assign(mockLiveSafety, { mode, latch })
+      useAppStore.setState({ currentWalletPublicId: 'wallet-1' })
+      await review('spot', 'limit', { Quantity: '0.5', Price: '50000' })
+
+      expect(screen.getByRole('status')).toHaveTextContent(HALTED)
+      expect(screen.getByRole('button', { name: 'Confirm Order' })).toBeEnabled()
+    })
+
+    it.each([
+      ['wallet-1', 'enabled', 'released'],
+      ['wallet-1', 'unknown', 'unknown'],
+      ['wallet-2', 'halted', 'latched'],
+    ])('says nothing for %s with mode %s and latch %s', async (wallet, mode, latch) => {
+      Object.assign(mockLiveSafety, { mode, latch })
+      useAppStore.setState({ currentWalletPublicId: wallet })
+      await review('spot', 'limit', { Quantity: '0.5', Price: '50000' })
+
+      expect(screen.queryByText(HALTED)).not.toBeInTheDocument()
+    })
   })
 })

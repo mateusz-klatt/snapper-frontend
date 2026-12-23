@@ -96,6 +96,7 @@
       "quantity": "मात्रा",
       "price": "कीमत",
       "stopPrice": "Stop कीमत",
+      "value": "ऑर्डर का मूल्य",
       "mode": "मोड",
       "wallet": "वॉलेट",
       "type": "प्रकार",
@@ -119,6 +120,8 @@
     "instrumentMarketDataOnlySuffix": "{{symbol}} — केवल बाजार डेटा",
     "walletPaperSuffix": "{{label}} (पेपर)",
     "walletWithMode": "{{label}} ({{mode}})",
+    "valueAtMarket": "बाज़ार कीमत पर निर्भर",
+    "liveHalted": "लाइव ट्रेडिंग रोकी गई है। यह ऑर्डर अस्वीकार हो सकता है।",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

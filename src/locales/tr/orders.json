@@ -96,6 +96,7 @@
       "quantity": "Miktar",
       "price": "Fiyat",
       "stopPrice": "Stop Fiyatı",
+      "value": "Emir değeri",
       "mode": "Mod",
       "wallet": "Cüzdan",
       "type": "Tür",
@@ -119,6 +120,8 @@
     "instrumentMarketDataOnlySuffix": "{{symbol}} — yalnızca piyasa verisi",
     "walletPaperSuffix": "{{label}} (demo)",
     "walletWithMode": "{{label}} ({{mode}})",
+    "valueAtMarket": "Piyasa fiyatına bağlı",
+    "liveHalted": "Canlı işlem durduruldu. Bu emir reddedilebilir.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

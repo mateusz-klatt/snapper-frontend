@@ -96,6 +96,7 @@
       "quantity": "Aantal",
       "price": "Prijs",
       "stopPrice": "Stopprijs",
+      "value": "Orderwaarde",
       "mode": "Modus",
       "wallet": "Wallet",
       "type": "Type",
@@ -119,6 +120,8 @@
     "instrumentMarketDataOnlySuffix": "{{symbol}} — alleen marktdata",
     "walletPaperSuffix": "{{label}} (simulatie)",
     "walletWithMode": "{{label}} ({{mode}})",
+    "valueAtMarket": "Hangt af van de marktprijs",
+    "liveHalted": "Live handel is gepauzeerd. Deze order kan worden geweigerd.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

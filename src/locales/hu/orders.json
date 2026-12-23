@@ -96,6 +96,7 @@
       "quantity": "Mennyiség",
       "price": "Ár",
       "stopPrice": "Stop ár",
+      "value": "Megbízás értéke",
       "mode": "Mód",
       "wallet": "Pénztárca",
       "type": "Típus",
@@ -119,6 +120,8 @@
     "instrumentMarketDataOnlySuffix": "{{symbol}} — csak piaci adatos",
     "walletPaperSuffix": "{{label}} (demó)",
     "walletWithMode": "{{label}} ({{mode}})",
+    "valueAtMarket": "A piaci ártól függ",
+    "liveHalted": "Az élő kereskedés le van állítva. Ezt a megbízást a rendszer elutasíthatja.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

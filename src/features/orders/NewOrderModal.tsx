@@ -9,7 +9,10 @@ import { useExchanges, useExchangeInstrumentsDetail } from '../../hooks/queries/
 import { useCreateOrder } from '../../hooks/queries/orders'
 import { useWallets } from '../../hooks/queries/wallets'
 import { APIError } from '../../lib/apiClient'
+import { formatNumber } from '../../lib/utils'
 import { lookupOrderErrorMessageKey } from './errorMessages'
+import { LiveHaltNotice } from './LiveHaltNotice'
+import { OrderValueRow } from './OrderValueRow'
 import { useAppStore } from '../../stores/app'
 import { useAuth } from '../../stores/auth'
 import { useIsReadOnly } from '../../hooks/useIsReadOnly'
@@ -216,6 +219,8 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
 
   const needsPrice = orderType === 'limit' || orderType === 'stop_limit'
   const needsStopPrice = orderType === 'stop' || orderType === 'stop_limit'
+  const pricedBy = needsPrice ? price : stopPrice
+  const orderPrice = orderType === 'market' ? null : Number.parseFloat(pricedBy)
   const supportsPostOnly =
     mode === 'live' &&
     ((exchange === 'kraken' && needsPrice) ||
@@ -475,7 +480,12 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
               </div>
               <div className='flex justify-between'>
                 <span className='text-muted-500'>{t('newOrderModal.fields.quantity')}</span>
-                <span className='text-alpine-900 font-medium'>{quantity}</span>
+                <span className='text-alpine-900 font-medium'>
+                  {formatNumber(Number.parseFloat(quantity), {
+                    maximumFractionDigits: 20,
+                    useGrouping: false,
+                  })}
+                </span>
               </div>
               {needsPrice && (
                 <div className='flex justify-between'>
@@ -493,6 +503,12 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
                   </span>
                 </div>
               )}
+              <OrderValueRow
+                quantity={Number.parseFloat(quantity)}
+                price={orderPrice}
+                quote={quote}
+                instrumentKind={instrument?.instrument_kind}
+              />
               {effectivePostOnly && (
                 <div className='text-alpine-900'>{t('newOrderModal.fields.postOnly')}</div>
               )}
@@ -512,6 +528,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
                 </span>
               </div>
             </div>
+            {mode === 'live' && <LiveHaltNotice />}
             <div className='flex justify-end gap-3 pt-2'>
               <button
                 type='button'
