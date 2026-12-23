@@ -149,7 +149,7 @@
       "actorSystem": "Automática ({{name}})",
       "positionsHeading": "Posiciones en vivo abiertas",
       "positionsNone": "No hay posiciones en vivo abiertas.",
-      "positionsUnknown": "No se pudieron leer las posiciones en vivo abiertas. Compruébelas en el exchange.",
+      "positionsUnknown": "No se pudieron leer las posiciones en vivo abiertas. Compruébelas en la plataforma de intercambio.",
       "reasonLabel": "Motivo para levantarla",
       "reasonPlaceholder": "¿Qué se ha comprobado y por qué es seguro levantarla?",
       "confirmLabel": "He comprobado esta detención, sus órdenes y las posiciones abiertas.",
@@ -161,10 +161,10 @@
         "episode_mismatch": "Entretanto se ha fijado otra detención. Revísela y confirme de nuevo.",
         "not_latched": "Ya no hay ninguna detención fijada.",
         "mode_not_halted": "La detención solo se puede levantar con el modo de trading en «{{halted}}». Cambie primero el modo en los ajustes.",
-        "unresolved_orders": "Algunas órdenes de esta detención aún no están resueltas. Compruébelas en el exchange e inténtelo más tarde.",
+        "unresolved_orders": "Algunas órdenes de esta detención aún no están resueltas. Compruébelas en la plataforma de intercambio e inténtelo más tarde.",
         "loss_limit_reached": "El límite de pérdidas se ha alcanzado o puede haberse alcanzado. La detención se mantiene.",
         "loss_sample_stale": "La cuenta lleva dos minutos sin leerse, así que la pérdida es desconocida. Espere un momento e inténtelo de nuevo.",
-        "budget_displaced": "El monedero usa ahora una cuenta de Kraken distinta de aquella en la que empezó el límite de pérdidas. Debe revisarlo el operador.",
+        "budget_displaced": "La cartera usa ahora una cuenta de Kraken distinta de aquella en la que empezó el límite de pérdidas. Debe revisarlo el operador.",
         "refused": "El servidor lo ha rechazado. La detención se mantiene."
       }
     }

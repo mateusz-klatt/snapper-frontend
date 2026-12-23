@@ -160,11 +160,49 @@ const StopNotShown: React.FC<{
 }
 
 /**
+ * What a release does not do, the current trading mode, and the server's rule about it
+ * while the mode breaks that rule.
+ */
+const ModeNote: React.FC<{
+  readonly mode: TradingModeDisplayState
+  readonly isRuleShown: boolean
+}> = ({ mode, isRuleShown }) => {
+  const { t } = useTranslation('common')
+
+  return (
+    <div className='space-y-1.5 rounded-xl border border-warning-200 bg-warning-50 p-3 text-xs leading-relaxed text-warning-800'>
+      <p className='font-semibold'>{t('chrome.liveHaltRelease.modeNote')}</p>
+      <p data-testid='release-live-mode'>
+        {t('chrome.tradingSafety.modeDetailHeading')}:{' '}
+        {t(`chrome.tradingSafety.modeValues.${mode.status}`)}
+      </p>
+      {isRuleShown && (mode.status === 'enabled' || mode.status === 'reduce_only') && (
+        <p role='alert'>
+          {t('chrome.liveHaltRelease.errors.mode_not_halted', {
+            halted: t('chrome.tradingSafety.modeValues.halted'),
+          })}
+        </p>
+      )}
+    </div>
+  )
+}
+
+/**
+ * Whether a newer reading has overtaken the last answer of the server.
+ */
+const isErrorOutdated = (
+  errorKind: ReleaseLiveStopErrorKind,
+  mode: TradingModeDisplayState,
+  latch: HaltLatchDisplayState
+): boolean =>
+  latch.status === 'released' || (errorKind === 'mode_not_halted' && mode.status === 'halted')
+
+/**
  * Review, reason, confirmation and answer of one release.
  *
  * The confirmation remembers the episode that was on the screen. When another stop
- * replaces it, the box is empty again and the new stop has to be reviewed. An error
- * disappears once a newer reading says that no stop is set any more.
+ * replaces it, the box is empty again and the new stop has to be reviewed. The reviewed
+ * stop stays on the screen until the server answers.
  */
 const ReleaseForm: React.FC<ReleaseFormProps> = ({
   mode,
@@ -178,17 +216,18 @@ const ReleaseForm: React.FC<ReleaseFormProps> = ({
   const reasonId = useId()
   const [reason, setReason] = useState('')
   const [confirmedEpisode, setConfirmedEpisode] = useState<string | null>(null)
-  const [isSending, setIsSending] = useState(false)
+  const [sentReport, setSentReport] = useState<LiveHaltSweepReport | null>(null)
   const [isReleased, setIsReleased] = useState(false)
-  const [errorKind, setErrorKind] = useState<ReleaseLiveStopErrorKind | null>(null)
+  const [lastError, setLastError] = useState<ReleaseLiveStopErrorKind | null>(null)
 
-  const report = latch.status === 'latched' ? latch.report : null
+  const isSending = sentReport !== null
+  const report = sentReport ?? (latch.status === 'latched' ? latch.report : null)
   const episodeId = report?.state.episode_id ?? null
   const isConfirmed = episodeId !== null && confirmedEpisode === episodeId
   const trimmedReason = reason.trim()
-  const halted = t('chrome.tradingSafety.modeValues.halted')
-  const modeLabel = t(`chrome.tradingSafety.modeValues.${mode.status}`)
   const canSend = isConfirmed && trimmedReason.length > 0 && !isSending
+  const errorKind =
+    lastError !== null && !isErrorOutdated(lastError, mode, latch) ? lastError : null
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -198,31 +237,19 @@ const ReleaseForm: React.FC<ReleaseFormProps> = ({
     }
 
     sendingRef.current = true
-    setIsSending(true)
-    setErrorKind(null)
+    setSentReport(report)
+    setLastError(null)
 
     try {
       await releaseMutation.mutateAsync({ episodeId, reason: trimmedReason })
       setIsReleased(true)
     } catch (error) {
-      setErrorKind(classifyReleaseLiveStopError(error))
+      setLastError(classifyReleaseLiveStopError(error))
     } finally {
       sendingRef.current = false
-      setIsSending(false)
+      setSentReport(null)
     }
   }
-
-  const modeNote = (
-    <div className='space-y-1.5 rounded-xl border border-warning-200 bg-warning-50 p-3 text-xs leading-relaxed text-warning-800'>
-      <p className='font-semibold'>{t('chrome.liveHaltRelease.modeNote')}</p>
-      <p data-testid='release-live-mode'>
-        {t('chrome.tradingSafety.modeDetailHeading')}: {modeLabel}
-      </p>
-      {(mode.status === 'enabled' || mode.status === 'reduce_only') && (
-        <p role='alert'>{t('chrome.liveHaltRelease.errors.mode_not_halted', { halted })}</p>
-      )}
-    </div>
-  )
 
   if (isReleased) {
     return (
@@ -230,7 +257,7 @@ const ReleaseForm: React.FC<ReleaseFormProps> = ({
         <p role='status' className='font-semibold text-alpine-900'>
           {t('chrome.liveHaltStop.result.liveReleasedHeading')}
         </p>
-        {modeNote}
+        <ModeNote mode={mode} isRuleShown={false} />
         <button
           type='button'
           onClick={onClose}
@@ -250,7 +277,7 @@ const ReleaseForm: React.FC<ReleaseFormProps> = ({
       className='space-y-4 text-sm'
       data-testid='release-live-form'
     >
-      {modeNote}
+      <ModeNote mode={mode} isRuleShown={errorKind !== 'mode_not_halted'} />
       {report === null ? (
         <StopNotShown latch={latch} onRefreshStatus={onRefreshStatus} />
       ) : (
@@ -292,14 +319,16 @@ const ReleaseForm: React.FC<ReleaseFormProps> = ({
         />
         <span>{t('chrome.liveHaltRelease.confirmLabel')}</span>
       </label>
-      {errorKind !== null && latch.status !== 'released' && (
+      {errorKind !== null && (
         <p
           role='alert'
           data-testid='release-live-error'
           data-error-kind={errorKind}
           className='rounded-xl border border-loss-200 bg-loss-50 p-3 text-xs font-medium text-loss-800'
         >
-          {t(`chrome.liveHaltRelease.errors.${errorKind}`, { halted })}
+          {t(`chrome.liveHaltRelease.errors.${errorKind}`, {
+            halted: t('chrome.tradingSafety.modeValues.halted'),
+          })}
         </p>
       )}
       <div className='flex flex-col-reverse gap-2 border-t border-dark-600 pt-4 sm:flex-row'>

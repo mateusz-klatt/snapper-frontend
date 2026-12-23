@@ -164,7 +164,7 @@
         "unresolved_orders": "Alcuni ordini di questo arresto non sono ancora definiti. Controllali sull’exchange e riprova più tardi.",
         "loss_limit_reached": "Il limite di perdita è stato raggiunto o potrebbe esserlo stato. L’arresto resta attivo.",
         "loss_sample_stale": "Il conto non viene letto da due minuti, quindi la perdita è sconosciuta. Attendi un momento e riprova.",
-        "budget_displaced": "Il portafoglio usa ora un conto Kraken diverso da quello su cui è iniziato il limite di perdita. Deve verificarlo l’operatore.",
+        "budget_displaced": "Il wallet usa ora un conto Kraken diverso da quello su cui è iniziato il limite di perdita. Deve verificarlo l’operatore.",
         "refused": "Il server ha rifiutato. L’arresto resta attivo."
       }
     }

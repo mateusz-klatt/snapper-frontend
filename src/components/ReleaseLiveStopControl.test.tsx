@@ -71,6 +71,13 @@ const makeMode = (status: 'enabled' | 'reduce_only' | 'halted'): TradingModeDisp
 
 const HALTED = makeMode('halted')
 
+const UNKNOWN_MODE: TradingModeDisplayState = {
+  status: 'unknown',
+  unknownReason: 'loading',
+  fetchedAt: null,
+  updatedAt: null,
+}
+
 const latched = (report: LiveHaltSweepReport = makeReport()): HaltLatchDisplayState => ({
   status: 'latched',
   unknownReason: null,
@@ -91,6 +98,9 @@ const UNKNOWN: HaltLatchDisplayState = {
   fetchedAt: null,
   report: null,
 }
+
+const refusal = (code: string) =>
+  new APIError('Conflict', 409, 'Conflict', { error_code: code, message: 'internal text' })
 
 describe('ReleaseLiveStopControl', () => {
   const mutateAsync = vi.fn<(release: LiveStopRelease) => Promise<LiveHaltState>>()
@@ -337,6 +347,10 @@ describe('ReleaseLiveStopControl', () => {
       episodeId: 'ep-1',
       reason: 'Spread is normal again',
     })
+    rerender(element(UNKNOWN))
+    expect(screen.getByTestId('release-live-review')).toHaveTextContent('Spread looked wrong')
+    expect(confirmBox()).toBeChecked()
+    expect(confirmBox()).toBeDisabled()
     expect(sendButton()).toBeDisabled()
     expect(sendButton()).toHaveTextContent('Releasing the stop...')
     expect(screen.getByRole('button', { name: 'Cancel' })).toBeDisabled()
@@ -428,8 +442,27 @@ describe('ReleaseLiveStopControl', () => {
     expect(screen.queryByTestId('release-live-error')).not.toBeInTheDocument()
   })
 
-  const refusal = (code: string) =>
-    new APIError('Conflict', 409, 'Conflict', { error_code: code, message: 'internal text' })
+  it('explains the rule about the trading mode once, until the mode is halted again', async () => {
+    const rule = /The stop can only be released while the trading mode is/
+
+    mutateAsync.mockRejectedValueOnce(refusal('live_halt_reset_requires_halted_mode'))
+    const { rerender } = openDialog()
+
+    writeReason('Spread is normal again')
+    fireEvent.click(confirmBox())
+    fireEvent.click(sendButton())
+    await waitFor(() => expect(sendButton()).toHaveTextContent('Release the stop'))
+
+    rerender(element(latched(), makeMode('reduce_only')))
+    expect(screen.getByTestId('release-live-error')).toHaveTextContent(rule)
+    expect(screen.getAllByText(rule)).toHaveLength(1)
+
+    rerender(element(latched(), HALTED))
+    expect(screen.queryByText(rule)).not.toBeInTheDocument()
+
+    rerender(element(latched(), makeMode('enabled')))
+    expect(screen.getAllByText(rule)).toHaveLength(1)
+  })
 
   it.each([
     ['offline', new OfflineLiveStopError(), 'nothing was sent'],
@@ -469,7 +502,7 @@ describe('ReleaseLiveStopControl', () => {
     ],
   ])('explains in words why the stop is still set: %s', async (kind, error, words) => {
     mutateAsync.mockRejectedValueOnce(error)
-    openDialog()
+    openDialog(latched(), UNKNOWN_MODE)
 
     writeReason('Spread is normal again')
     fireEvent.click(confirmBox())

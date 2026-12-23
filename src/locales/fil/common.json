@@ -149,7 +149,7 @@
       "actorSystem": "Awtomatiko ({{name}})",
       "positionsHeading": "Mga bukas na live na posisyon",
       "positionsNone": "Walang bukas na live na posisyon.",
-      "positionsUnknown": "Hindi mabasa ang mga bukas na live na posisyon. Suriin ang mga ito sa exchange.",
+      "positionsUnknown": "Hindi mabasa ang mga bukas na live na posisyon. Suriin ang mga ito sa palitan.",
       "reasonLabel": "Dahilan ng pag-alis",
       "reasonPlaceholder": "Ano ang sinuri, at bakit ligtas na alisin ang paghinto?",
       "confirmLabel": "Sinuri ko ang paghintong ito, ang mga order nito at ang mga bukas na posisyon.",
@@ -161,10 +161,10 @@
         "episode_mismatch": "May iba pang paghintong itinakda samantala. Suriin ito at kumpirmahin ulit.",
         "not_latched": "Wala nang nakatakdang paghinto.",
         "mode_not_halted": "Maaalis lang ang paghinto habang “{{halted}}” ang trading mode. Baguhin muna ang mode sa mga setting.",
-        "unresolved_orders": "May mga order ng paghintong ito na hindi pa naaayos. Suriin ang mga ito sa exchange at subukan ulit mamaya.",
+        "unresolved_orders": "May mga order ng paghintong ito na hindi pa naaayos. Suriin ang mga ito sa palitan at subukan ulit mamaya.",
         "loss_limit_reached": "Naabot na o maaaring naabot na ang limitasyon sa pagkalugi. Mananatili ang paghinto.",
         "loss_sample_stale": "Dalawang minuto nang hindi nababasa ang account, kaya hindi alam ang pagkalugi. Maghintay sandali at subukan ulit.",
-        "budget_displaced": "Ibang Kraken account na ang ginagamit ng wallet kaysa sa account kung saan sinimulan ang limitasyon sa pagkalugi. Kailangang suriin ito ng operator.",
+        "budget_displaced": "Ibang Kraken account na ang ginagamit ng pitaka kaysa sa account kung saan sinimulan ang limitasyon sa pagkalugi. Kailangang suriin ito ng operator.",
         "refused": "Tumanggi ang server. Mananatili ang paghinto."
       }
     }

@@ -10,6 +10,7 @@ import {
 } from '../../lib/api/live-safety'
 import {
   fenceLiveHaltReads,
+  fenceLiveTradingModeReads,
   useLiveHaltFenceStore,
   useLiveTradingModeFenceStore,
 } from '../../lib/liveSafetyFence'
@@ -121,6 +122,9 @@ export const useStopLiveTrading = () => {
 
 /**
  * Trigger ``POST /api/live-halt/reset`` for one reviewed stop, fenced like the stop.
+ *
+ * The server also checks ``live_trading_mode``, so every answer makes the screen read
+ * the mode again.
  */
 export const useReleaseLiveStop = () => {
   const queryClient = useQueryClient()
@@ -128,6 +132,13 @@ export const useReleaseLiveStop = () => {
   return useMutation<LiveHaltState, unknown, LiveStopRelease>({
     networkMode: 'always',
     retry: false,
-    mutationFn: release => sendFenced(queryClient, () => releaseLiveStop(release)),
+    mutationFn: release =>
+      sendFenced(queryClient, async () => {
+        try {
+          return await releaseLiveStop(release)
+        } finally {
+          fenceLiveTradingModeReads(queryClient, { refetch: true })
+        }
+      }),
   })
 }

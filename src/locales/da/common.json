@@ -164,7 +164,7 @@
         "unresolved_orders": "Nogle af dette stops ordrer er endnu ikke afklaret. Kontrollér dem på børsen, og prøv igen senere.",
         "loss_limit_reached": "Tabsgrænsen er nået eller kan være nået. Stoppet forbliver sat.",
         "loss_sample_stale": "Kontoen er ikke blevet læst i to minutter, så tabet er ukendt. Vent et øjeblik, og prøv igen.",
-        "budget_displaced": "Tegnebogen bruger nu en anden Kraken-konto end den, tabsgrænsen blev startet på. Det skal operatøren gennemgå.",
+        "budget_displaced": "Walleten bruger nu en anden Kraken-konto end den, tabsgrænsen blev startet på. Det skal operatøren gennemgå.",
         "refused": "Serveren afviste anmodningen. Stoppet forbliver sat."
       }
     }

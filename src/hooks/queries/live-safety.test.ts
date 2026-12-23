@@ -208,6 +208,7 @@ describe('live-safety query hooks', () => {
     ).rejects.toBeInstanceOf(OfflineLiveStopError)
     expect(releaseLiveStop).not.toHaveBeenCalled()
     expect(useLiveHaltFenceStore.getState().epoch).toBe(0)
+    expect(useLiveTradingModeFenceStore.getState().epoch).toBe(0)
   })
 
   it.each(['released', 'refused'] as const)(
@@ -245,6 +246,7 @@ describe('live-safety query hooks', () => {
       expect(releaseLiveStop).toHaveBeenCalledWith(release)
       expect(epochsWhileSending).toEqual([1])
       expect(useLiveHaltFenceStore.getState().epoch).toBe(2)
+      expect(useLiveTradingModeFenceStore.getState()).toMatchObject({ epoch: 1, queryEpoch: 1 })
       await waitFor(() => expect(getLiveHaltStatus).toHaveBeenCalledTimes(2))
     }
   )
