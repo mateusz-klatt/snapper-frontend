@@ -96,6 +96,7 @@
       "quantity": "الكمية",
       "price": "السعر",
       "stopPrice": "سعر الإيقاف",
+      "value": "قيمة الأمر",
       "mode": "الوضع",
       "wallet": "محفظة",
       "type": "النوع",
@@ -119,6 +120,8 @@
     "instrumentMarketDataOnlySuffix": "{{symbol}} — بيانات السوق فقط",
     "walletPaperSuffix": "{{label}} (تجريبية)",
     "walletWithMode": "{{label}} ({{mode}})",
+    "valueAtMarket": "تعتمد على سعر السوق",
+    "liveHalted": "التداول المباشر متوقف. قد يُرفض هذا الأمر.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

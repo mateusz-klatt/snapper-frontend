@@ -29,7 +29,7 @@ const ScopeGrantManagement: React.FC<Readonly<ScopeGrantManagementProps>> = ({
   if (!canRead) {
     return (
       <div className='flex flex-col items-center justify-center min-h-[40vh] text-center'>
-        <Link2 className='w-16 h-16 text-muted-400 mb-4' />
+        <Link2 className='w-16 h-16 text-muted-500 mb-4' />
         <h2 className='text-xl font-semibold text-alpine-900 mb-2'>
           {t('scopeGrants.accessDenied.title')}
         </h2>

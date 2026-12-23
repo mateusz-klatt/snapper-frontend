@@ -96,6 +96,7 @@
       "quantity": "Cantitate",
       "price": "Preț",
       "stopPrice": "Preț stop",
+      "value": "Valoarea ordinului",
       "mode": "Mod",
       "wallet": "Portofel",
       "type": "Tip",
@@ -119,6 +120,8 @@
     "instrumentMarketDataOnlySuffix": "{{symbol}} — doar date de piață",
     "walletPaperSuffix": "{{label}} (demo)",
     "walletWithMode": "{{label}} ({{mode}})",
+    "valueAtMarket": "Depinde de prețul pieței",
+    "liveHalted": "Tranzacționarea live este oprită. Acest ordin poate fi refuzat.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

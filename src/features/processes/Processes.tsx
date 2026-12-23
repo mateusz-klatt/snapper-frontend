@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import clsx from 'clsx'
 import toast from 'react-hot-toast'
 import { v7 as uuid7 } from 'uuid'
 import { useTranslation } from 'react-i18next'
@@ -16,6 +17,7 @@ import { useConfirmDialog } from '../../hooks/useConfirmDialog'
 import { useIsReadOnly } from '../../hooks/useIsReadOnly'
 import { useAuth } from '../../stores/auth'
 import { formatDateTime } from '../../lib/dateFormat'
+import { LABEL_TONES } from '../../lib/labelTones'
 import type { AppLocale } from '../../i18n/types'
 import { ProcessControlCard } from './ProcessControlCard'
 import { ExecutionModeModal } from './ExecutionModeModal'
@@ -382,7 +384,7 @@ export const Processes: React.FC = () => {
       </div>
       {}
       <div className='space-y-4'>
-        <h2 className='text-lg font-semibold text-primary-600'>{t('sections.longRunning')}</h2>
+        <h2 className='text-lg font-semibold text-brand-600'>{t('sections.longRunning')}</h2>
         <div className='grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4'>
           {longRunningProcesses.map(process => {
             const description = getDescription(process)
@@ -445,7 +447,7 @@ export const Processes: React.FC = () => {
       {executorTemplates.length > 0 && (
         <div className='space-y-4'>
           <div>
-            <h2 className='text-lg font-semibold text-primary-600'>
+            <h2 className='text-lg font-semibold text-brand-600'>
               {t('sections.executorTemplates')}
             </h2>
             <p className='text-sm text-muted-600 mt-1'>{t('sections.executorTemplatesHint')}</p>
@@ -468,21 +470,26 @@ export const Processes: React.FC = () => {
                       <h3 className='text-lg font-semibold text-alpine-900 leading-snug'>
                         {description || template.name}
                       </h3>
-                      <p className='text-xs text-muted-400 mt-1 font-mono'>{template.name}</p>
+                      <p className='text-xs text-muted-500 mt-1 font-mono'>{template.name}</p>
                     </div>
-                    <span className='px-2 py-1 rounded-md text-xs font-medium text-info-400 bg-info-400/10 shrink-0'>
+                    <span
+                      className={clsx(
+                        'px-2 py-1 rounded-md text-xs font-medium shrink-0',
+                        LABEL_TONES.info
+                      )}
+                    >
                       {t('template.badge')}
                     </span>
                   </div>
                   <div className='space-y-1 text-xs'>
                     <div className='flex gap-2'>
-                      <span className='text-muted-400 font-medium shrink-0'>
+                      <span className='text-muted-500 font-medium shrink-0'>
                         {t('template.mode')}
                       </span>
                       <span className='text-muted-600'>{template.mode}</span>
                     </div>
                     <div className='flex gap-2'>
-                      <span className='text-muted-400 font-medium shrink-0'>
+                      <span className='text-muted-500 font-medium shrink-0'>
                         {t('template.parameters')}
                       </span>
                       <span className='text-muted-600'>{paramSummary}</span>
@@ -496,9 +503,7 @@ export const Processes: React.FC = () => {
       )}
       {walletInstances.length > 0 && (
         <div className='space-y-4'>
-          <h2 className='text-lg font-semibold text-primary-600'>
-            {t('sections.walletInstances')}
-          </h2>
+          <h2 className='text-lg font-semibold text-brand-600'>{t('sections.walletInstances')}</h2>
           <div className='grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4'>
             {walletInstances.map(instance => {
               const description = getDescription(instance)
@@ -546,7 +551,7 @@ export const Processes: React.FC = () => {
       {}
       {taskProcesses.length > 0 && (
         <div className='space-y-4'>
-          <h2 className='text-lg font-semibold text-primary-600'>{t('sections.taskProcesses')}</h2>
+          <h2 className='text-lg font-semibold text-brand-600'>{t('sections.taskProcesses')}</h2>
           <div className='grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4'>
             {taskProcesses.map(process => {
               const status: 'running' | 'stopped' | 'error' = process.running

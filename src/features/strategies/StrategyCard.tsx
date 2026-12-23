@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next'
 import { LoadingSpinner } from '../../components/ui'
 import { HEARTBEAT_STALE_THRESHOLD_MS } from '../../lib/constants'
 import { formatTime } from '../../lib/dateFormat'
+import { useContainerName } from '../../hooks/useContainerName'
+import { LABEL_TONES } from '../../lib/labelTones'
 import type { AppLocale } from '../../i18n/types'
 
 export interface FeedHealth {
@@ -57,9 +59,9 @@ const FeedPublisherEntry: React.FC<Readonly<{ feedKey: string; feed: FeedHealth 
         </div>
         <span
           className={clsx('text-xs', {
-            'text-accent-400': feed.status === 'healthy',
-            'text-warning-400': feed.status === 'warning',
-            'text-loss-400': feed.status === 'error',
+            'text-accent-700': feed.status === 'healthy',
+            'text-warning-700': feed.status === 'warning',
+            'text-loss-700': feed.status === 'error',
           })}
         >
           {t(`card.healthShort.${feed.status}`, { defaultValue: feed.status })}
@@ -207,7 +209,7 @@ const StrategyActionControls: React.FC<Readonly<StrategyActionControlsProps>> = 
         className={clsx(
           'flex-1 px-4 py-2 rounded-md text-sm font-medium transition-colors',
           controlsDisabled
-            ? 'bg-loss-400/20 text-loss-600 cursor-not-allowed'
+            ? 'bg-loss-400/20 text-loss-700 cursor-not-allowed'
             : 'bg-loss-600 text-white hover:bg-loss-700 focus:outline-none focus:ring-2 focus:ring-loss-500'
         )}
       >
@@ -232,7 +234,7 @@ const StrategyActionControls: React.FC<Readonly<StrategyActionControlsProps>> = 
       className={clsx(
         'flex-1 px-4 py-2 rounded-md text-sm font-medium transition-colors',
         controlsDisabled
-          ? 'bg-accent-400/20 text-accent-300 cursor-not-allowed'
+          ? 'bg-accent-400/20 text-accent-700 cursor-not-allowed'
           : 'bg-accent-600 text-white hover:bg-accent-700 focus:outline-none focus:ring-2 focus:ring-accent-500'
       )}
     >
@@ -269,6 +271,7 @@ export const StrategyCard: React.FC<Readonly<StrategyCardProps>> = React.memo(
     readOnly = false,
   }) => {
     const { t, i18n } = useTranslation('strategies')
+    const containerName = useContainerName()
     const [expanded, setExpanded] = useState(false)
     const healthFresh = useHealthFreshness(health)
     const isRunning = running || isStarting
@@ -278,9 +281,9 @@ export const StrategyCard: React.FC<Readonly<StrategyCardProps>> = React.memo(
     const healthLabel =
       healthFresh && health ? t(`card.health.${health.status}` as const) : t('card.health.unknown')
     const statusColor = {
-      running: 'text-accent-400 bg-accent-400/10',
-      stopped: 'text-muted-400 bg-muted-400/10',
-      starting: 'text-info-400 bg-info-400/10',
+      running: LABEL_TONES.success,
+      stopped: LABEL_TONES.neutral,
+      starting: LABEL_TONES.info,
     }[resolveStatusKey(isStarting, isRunning)]
 
     const resolveStatusText = (): string => {
@@ -330,7 +333,7 @@ export const StrategyCard: React.FC<Readonly<StrategyCardProps>> = React.memo(
             </output>
             {showLagBadge && (
               <output
-                className='px-2 py-1 rounded-md text-xs font-medium text-warning-400 bg-warning-400/10'
+                className={clsx('px-2 py-1 rounded-md text-xs font-medium', LABEL_TONES.warning)}
                 aria-label={t('card.dataLagAriaLabel', {
                   seconds: Math.round(health.lag_ms / 1000),
                 })}
@@ -349,9 +352,9 @@ export const StrategyCard: React.FC<Readonly<StrategyCardProps>> = React.memo(
                 <div className='text-muted-500 mb-1'>{t('card.metrics.status')}</div>
                 <div
                   className={clsx('font-medium', {
-                    'text-accent-400': health.status === 'healthy',
-                    'text-warning-400': health.status === 'warning',
-                    'text-loss-400': health.status === 'error',
+                    'text-accent-700': health.status === 'healthy',
+                    'text-warning-700': health.status === 'warning',
+                    'text-loss-700': health.status === 'error',
                   })}
                 >
                   {healthStatusShort(health.status)}
@@ -438,7 +441,7 @@ export const StrategyCard: React.FC<Readonly<StrategyCardProps>> = React.memo(
                           {health.outputs.map(output => (
                             <span
                               key={output}
-                              className='text-xs text-info-400 bg-info-400/10 rounded px-2 py-1'
+                              className={clsx('text-xs rounded px-2 py-1', LABEL_TONES.info)}
                             >
                               {output}
                             </span>
@@ -462,13 +465,13 @@ export const StrategyCard: React.FC<Readonly<StrategyCardProps>> = React.memo(
                     heading={t('card.unexpectedFeedPublishers', {
                       count: unexpectedFeedKeys.length,
                     })}
-                    headingClassName='text-warning-400'
+                    headingClassName='text-warning-700'
                     feedKeys={unexpectedFeedKeys}
                     feedHealth={feedHealth}
                   />
                 )}
                 {}
-                <div className='text-xs text-muted-400 text-center pt-2 border-t border-dark-600'>
+                <div className='text-xs text-muted-500 text-center pt-2 border-t border-dark-600'>
                   {t('card.lastUpdate', {
                     time: formatTime(new Date(health.timestamp), i18n.language as AppLocale),
                   })}
@@ -478,7 +481,7 @@ export const StrategyCard: React.FC<Readonly<StrategyCardProps>> = React.memo(
           </div>
         )}
         {!health && isRunning && (
-          <div className='text-xs text-muted-400 text-center py-2'>{t('card.waiting')}</div>
+          <div className='text-xs text-muted-500 text-center py-2'>{t('card.waiting')}</div>
         )}
         {}
         {managedRemotely && (
@@ -488,7 +491,9 @@ export const StrategyCard: React.FC<Readonly<StrategyCardProps>> = React.memo(
           >
             <span className='w-1.5 h-1.5 rounded-full bg-info-400 shrink-0' />
             {t('card.managedRemotely', {
-              coordinator: coordinatorLabel ?? coordinator ?? t('card.remoteCoordinatorUnknown'),
+              coordinator: containerName(
+                coordinatorLabel ?? coordinator ?? t('card.remoteCoordinatorUnknown')
+              ),
             })}
           </p>
         )}

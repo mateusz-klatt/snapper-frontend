@@ -166,7 +166,7 @@ const RotateDialog: React.FC<Readonly<RotateDialogProps>> = ({
                 }`}
               />
             )}
-            {errors[field] && <p className='mt-1 text-sm text-loss-600'>{errors[field]}</p>}
+            {errors[field] && <p className='mt-1 text-sm text-loss-700'>{errors[field]}</p>}
           </div>
         ))}
         <div>

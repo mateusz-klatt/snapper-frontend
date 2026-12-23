@@ -17,18 +17,18 @@ import type { BacktestRunData } from '../../types/api'
 
 const BACKTEST_STATUS_KEYS = ['pending', 'running', 'completed', 'failed', 'cancelled'] as const
 
-type StatusColor = 'text-gain-400' | 'text-loss-400' | 'text-brand-400' | 'text-muted-400'
+type StatusColor = 'text-gain-700' | 'text-loss-700' | 'text-brand-700' | 'text-muted-600'
 
 const getStatusColor = (status: string): StatusColor => {
   switch (status) {
     case 'completed':
-      return 'text-gain-400'
+      return 'text-gain-700'
     case 'failed':
-      return 'text-loss-400'
+      return 'text-loss-700'
     case 'running':
-      return 'text-brand-400'
+      return 'text-brand-700'
     default:
-      return 'text-muted-400'
+      return 'text-muted-600'
   }
 }
 
@@ -65,7 +65,7 @@ const BacktestRow: React.FC<BacktestRowProps> = ({ run, onCancel, onRerun, canMa
           <span className='text-sm text-muted-500'>
             {run.exchange}
             {run.target_execution_exchange && (
-              <span className='ml-1 text-brand-500'>→ {run.target_execution_exchange}</span>
+              <span className='ml-1 text-brand-700'>→ {run.target_execution_exchange}</span>
             )}
           </span>
           <span className={clsx('text-sm font-medium', getStatusColor(run.status))}>
@@ -77,7 +77,7 @@ const BacktestRow: React.FC<BacktestRowProps> = ({ run, onCancel, onRerun, canMa
             <button
               type='button'
               onClick={() => onCancel(run.public_id)}
-              className='flex items-center gap-1 rounded-lg border border-loss-500 px-2 py-1 text-xs font-medium text-loss-500 transition-colors hover:bg-loss-900/20'
+              className='flex items-center gap-1 rounded-lg border border-loss-500 px-2 py-1 text-xs font-medium text-loss-700 transition-colors hover:bg-loss-900/20'
               data-testid={`cancel-${run.public_id}`}
             >
               <XCircle size={12} />
@@ -88,7 +88,7 @@ const BacktestRow: React.FC<BacktestRowProps> = ({ run, onCancel, onRerun, canMa
             <button
               type='button'
               onClick={() => onRerun(run.public_id)}
-              className='flex items-center gap-1 rounded-lg border border-brand-500 px-2 py-1 text-xs font-medium text-brand-500 transition-colors hover:bg-brand-900/20'
+              className='flex items-center gap-1 rounded-lg border border-brand-500 px-2 py-1 text-xs font-medium text-brand-700 transition-colors hover:bg-brand-900/20'
               data-testid={`rerun-${run.public_id}`}
             >
               <RotateCcw size={12} />
@@ -115,11 +115,11 @@ const BacktestRow: React.FC<BacktestRowProps> = ({ run, onCancel, onRerun, canMa
         </div>
         <div>
           <div className='text-muted-500'>{t('list.fields.id')}</div>
-          <div className='font-mono text-xs text-muted-400'>{run.public_id.slice(0, 12)}</div>
+          <div className='font-mono text-xs text-muted-500'>{run.public_id.slice(0, 12)}</div>
         </div>
       </div>
       {run.error && (
-        <div className='mt-3 text-xs text-loss-400'>
+        <div className='mt-3 text-xs text-loss-700'>
           {t('list.errorPrefix', { message: run.error })}
         </div>
       )}
@@ -196,7 +196,7 @@ export const Backtests: React.FC = () => {
         {isError && (
           <div
             role='alert'
-            className='flex items-center justify-between gap-3 rounded-lg border border-loss-500 p-4 text-sm text-loss-500'
+            className='flex items-center justify-between gap-3 rounded-lg border border-loss-500 p-4 text-sm text-loss-700'
           >
             <span>
               {tCommon('errorBoundary.titleWithComponent', { componentName: t('list.title') })}

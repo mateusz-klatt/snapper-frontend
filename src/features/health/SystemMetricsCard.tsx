@@ -190,7 +190,7 @@ export const SystemMetricsCard: React.FC = () => {
       </header>
       {isLoading && <p className='text-sm text-muted-600'>{t('systemMetrics.loading')}</p>}
       {errorMessage !== null && (
-        <p className='text-sm text-loss-600'>
+        <p className='text-sm text-loss-700'>
           {t('systemMetrics.unavailable', { message: errorMessage })}
         </p>
       )}

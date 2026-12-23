@@ -96,6 +96,7 @@
       "quantity": "Kuantitas",
       "price": "Harga",
       "stopPrice": "Harga Stop",
+      "value": "Nilai pesanan",
       "mode": "Mode",
       "wallet": "Dompet",
       "type": "Tipe",
@@ -119,6 +120,8 @@
     "instrumentMarketDataOnlySuffix": "{{symbol}} — khusus data pasar",
     "walletPaperSuffix": "{{label}} (simulasi)",
     "walletWithMode": "{{label}} ({{mode}})",
+    "valueAtMarket": "Bergantung pada harga pasar",
+    "liveHalted": "Perdagangan live dihentikan. Pesanan ini mungkin ditolak.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

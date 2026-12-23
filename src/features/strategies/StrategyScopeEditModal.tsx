@@ -212,7 +212,7 @@ const StrategyScopeEditor: React.FC<Readonly<StrategyScopeEditorProps>> = ({
                 </p>
               )
             )}
-            <p className='text-xs text-muted-400'>{t('editScopeModal.help')}</p>
+            <p className='text-xs text-muted-500'>{t('editScopeModal.help')}</p>
             {update.isError && (
               <p role='alert' className='text-xs text-loss-700'>
                 {t('editScopeModal.saveError', { message: update.error.message })}

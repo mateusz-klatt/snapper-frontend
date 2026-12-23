@@ -144,7 +144,7 @@ const ScopeGrantList: React.FC<Readonly<ScopeGrantListProps>> = ({
       </div>
       {!selectedWallet && (
         <div className='text-center py-12'>
-          <Link2 className='mx-auto h-12 w-12 text-muted-400' />
+          <Link2 className='mx-auto h-12 w-12 text-muted-500' />
           <h3 className='mt-2 text-sm font-medium text-alpine-900'>{t('common.selectAWallet')}</h3>
           <p className='mt-1 text-sm text-muted-500'>{t('scopeGrants.list.selectWalletPrompt')}</p>
         </div>
@@ -155,7 +155,7 @@ const ScopeGrantList: React.FC<Readonly<ScopeGrantListProps>> = ({
         </div>
       )}
       {selectedWallet && error && (
-        <div className='p-4 text-loss-600 bg-loss-50 rounded-lg'>
+        <div className='p-4 text-loss-700 bg-loss-50 rounded-lg'>
           {t('scopeGrants.list.errorLoading', {
             message: error instanceof Error ? error.message : t('common.unknownError'),
           })}
@@ -163,7 +163,7 @@ const ScopeGrantList: React.FC<Readonly<ScopeGrantListProps>> = ({
       )}
       {selectedWallet && !isLoading && !error && grants.length === 0 && (
         <div className='text-center py-12'>
-          <Link2 className='mx-auto h-12 w-12 text-muted-400' />
+          <Link2 className='mx-auto h-12 w-12 text-muted-500' />
           <h3 className='mt-2 text-sm font-medium text-alpine-900'>
             {t('scopeGrants.list.empty.noGrants')}
           </h3>
@@ -240,7 +240,7 @@ const ScopeGrantList: React.FC<Readonly<ScopeGrantListProps>> = ({
                         size='sm'
                         onClick={() => onHandover(grant)}
                         title={readOnly ? t('common.readOnly') : undefined}
-                        className='text-brand-600 hover:text-brand-900'
+                        className='text-brand-600 hover:text-brand-800'
                       >
                         <ArrowRightLeft className='w-4 h-4' />
                         <span className='ml-1'>{t('scopeGrants.list.handover')}</span>

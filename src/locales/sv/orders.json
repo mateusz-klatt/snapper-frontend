@@ -96,6 +96,7 @@
       "quantity": "Kvantitet",
       "price": "Pris",
       "stopPrice": "Stoppris",
+      "value": "Ordervärde",
       "mode": "Läge",
       "wallet": "Plånbok",
       "type": "Typ",
@@ -119,6 +120,8 @@
     "instrumentMarketDataOnlySuffix": "{{symbol}} — endast marknadsdata",
     "walletPaperSuffix": "{{label}} (simulerat)",
     "walletWithMode": "{{label}} ({{mode}})",
+    "valueAtMarket": "Beror på marknadspriset",
+    "liveHalted": "Livehandeln är stoppad. Den här ordern kan avvisas.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

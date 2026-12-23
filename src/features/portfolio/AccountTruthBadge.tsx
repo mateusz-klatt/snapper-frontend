@@ -1,6 +1,7 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { statusTone, type StatusTone } from '../../lib/accountTruth'
+import { LABEL_TONES } from '../../lib/labelTones'
 
 interface AccountTruthBadgeProps {
   /** The client-effective status (already demoted for expiry/polling). */
@@ -8,12 +9,12 @@ interface AccountTruthBadgeProps {
 }
 
 const TONE_CLASSES: Readonly<Record<StatusTone, string>> = {
-  authoritative: 'bg-rising-500/20 text-rising-600 border-rising-500/40',
-  simulated: 'bg-info-500/20 text-info-600 border-info-500/40',
-  stale: 'bg-warning-500/20 text-warning-600 border-warning-500/40',
-  corrupt: 'bg-loss-500/20 text-loss-600 border-loss-500/40',
-  unsupported: 'bg-muted-500/20 text-muted-600 border-muted-500/40',
-  unknown: 'bg-muted-500/20 text-muted-600 border-muted-500/40',
+  authoritative: LABEL_TONES.success,
+  simulated: LABEL_TONES.info,
+  stale: LABEL_TONES.warning,
+  corrupt: LABEL_TONES.danger,
+  unsupported: LABEL_TONES.neutral,
+  unknown: LABEL_TONES.neutral,
 }
 
 type StatusKeySuffix =

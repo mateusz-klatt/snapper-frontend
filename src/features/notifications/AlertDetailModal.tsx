@@ -54,7 +54,7 @@ export const AlertDetailModal: React.FC<Readonly<AlertDetailModalProps>> = ({
         </div>
       )}
       {isError && (
-        <div className='py-8 text-center text-sm text-loss-500' role='alert'>
+        <div className='py-8 text-center text-sm text-loss-700' role='alert'>
           {t('detail.error', { defaultValue: 'Could not load this alert.' })}
           {error instanceof Error && (
             <div className='mt-2 text-xs text-muted-500'>{error.message}</div>

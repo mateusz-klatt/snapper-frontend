@@ -96,6 +96,7 @@
       "quantity": "Količina",
       "price": "Cena",
       "stopPrice": "Stop cena",
+      "value": "Vrednost naloga",
       "mode": "Režim",
       "wallet": "Novčanik",
       "type": "Tip",
@@ -119,6 +120,8 @@
     "instrumentMarketDataOnlySuffix": "{{symbol}} — samo tržišni podaci",
     "walletPaperSuffix": "{{label}} (demo)",
     "walletWithMode": "{{label}} ({{mode}})",
+    "valueAtMarket": "Zavisi od tržišne cene",
+    "liveHalted": "Trgovanje uživo je zaustavljeno. Ovaj nalog može biti odbijen.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

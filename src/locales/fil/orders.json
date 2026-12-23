@@ -96,6 +96,7 @@
       "quantity": "Dami",
       "price": "Presyo",
       "stopPrice": "Presyo ng stop",
+      "value": "Halaga ng order",
       "mode": "Paraan",
       "wallet": "Pitaka",
       "type": "Uri",
@@ -119,6 +120,8 @@
     "instrumentMarketDataOnlySuffix": "{{symbol}} — para sa data ng merkado lamang",
     "walletPaperSuffix": "{{label}} (demo)",
     "walletWithMode": "{{label}} ({{mode}})",
+    "valueAtMarket": "Nakadepende sa presyo sa merkado",
+    "liveHalted": "Nakahinto ang live trading. Maaaring tanggihan ang order na ito.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

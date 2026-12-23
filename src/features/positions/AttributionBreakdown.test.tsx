@@ -89,9 +89,9 @@ describe('AttributionBreakdown', () => {
     const zero = screen.getByTestId('attribution-manual-0-accrual_pnl')
 
     expect(positive).toHaveTextContent('+10.00')
-    expect(positive.className).toContain('text-rising-600')
+    expect(positive.className).toContain('text-rising-700')
     expect(negative).toHaveTextContent('-2.00')
-    expect(negative.className).toContain('text-falling-600')
+    expect(negative.className).toContain('text-falling-700')
     expect(zero).toHaveTextContent('0.00')
     expect(zero.className).toContain('text-muted-500')
   })

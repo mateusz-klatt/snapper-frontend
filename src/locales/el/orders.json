@@ -96,6 +96,7 @@
       "quantity": "Ποσότητα",
       "price": "Τιμή",
       "stopPrice": "Τιμή stop",
+      "value": "Αξία εντολής",
       "mode": "Λειτουργία",
       "wallet": "Πορτοφόλι",
       "type": "Τύπος",
@@ -119,6 +120,8 @@
     "instrumentMarketDataOnlySuffix": "{{symbol}} — μόνο δεδομένα αγοράς",
     "walletPaperSuffix": "{{label}} (εικονικό)",
     "walletWithMode": "{{label}} ({{mode}})",
+    "valueAtMarket": "Εξαρτάται από την τιμή της αγοράς",
+    "liveHalted": "Οι ζωντανές συναλλαγές είναι σε παύση. Αυτή η εντολή μπορεί να απορριφθεί.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

@@ -25,7 +25,7 @@ export const PortfolioTruthBanner: React.FC<Readonly<PortfolioTruthBannerProps>>
   return (
     <output
       data-testid='portfolio-truth-banner'
-      className='flex items-start gap-2 rounded-lg border border-warning-500/40 bg-warning-500/10 px-4 py-3 text-warning-600'
+      className='flex items-start gap-2 rounded-lg border border-warning-500/40 bg-warning-500/10 px-4 py-3 text-warning-700'
     >
       <AlertTriangle className='mt-0.5 h-4 w-4 shrink-0' aria-hidden='true' />
       <span>

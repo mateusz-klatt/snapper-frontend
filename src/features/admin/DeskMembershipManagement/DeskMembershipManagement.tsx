@@ -191,7 +191,7 @@ const DeskMembershipManagement: React.FC<Readonly<DeskMembershipManagementProps>
                 <p
                   id='desk-membership-username-help'
                   className={
-                    usernameError ? 'mt-1 text-sm text-loss-600' : 'mt-1 text-xs text-muted-500'
+                    usernameError ? 'mt-1 text-sm text-loss-700' : 'mt-1 text-xs text-muted-500'
                   }
                 >
                   {usernameError || t('deskMemberships.add.usernameHint')}

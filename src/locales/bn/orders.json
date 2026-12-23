@@ -96,6 +96,7 @@
       "quantity": "পরিমাণ",
       "price": "মূল্য",
       "stopPrice": "স্টপ মূল্য",
+      "value": "অর্ডারের মূল্যমান",
       "mode": "মোড",
       "wallet": "ওয়ালেট",
       "type": "ধরন",
@@ -119,6 +120,8 @@
     "instrumentMarketDataOnlySuffix": "{{symbol}} — শুধু মার্কেট ডেটা",
     "walletPaperSuffix": "{{label}} (পেপার)",
     "walletWithMode": "{{label}} ({{mode}})",
+    "valueAtMarket": "বাজার মূল্যের ওপর নির্ভর করে",
+    "liveHalted": "লাইভ ট্রেডিং স্থগিত আছে। এই অর্ডার প্রত্যাখ্যাত হতে পারে।",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

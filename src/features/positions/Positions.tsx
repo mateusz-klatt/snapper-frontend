@@ -9,6 +9,7 @@ import { InstrumentIcon } from '../../components/InstrumentIcon'
 import { OrderCardSkeleton } from '../../components/Skeleton'
 import { EmptyState } from '../../components/ui'
 import { formatDateTime } from '../../lib/dateFormat'
+import { LABEL_TONES } from '../../lib/labelTones'
 import { AttachBracketModal } from './AttachBracketModal'
 import { AttachTrailingStopModal } from './AttachTrailingStopModal'
 import { PortfolioTimeline } from './PortfolioTimeline'
@@ -44,19 +45,19 @@ const getPositionSide = (quantity: number): PositionSide => {
 const getSideBadgeClass = (side: PositionSide): string => {
   switch (side) {
     case 'LONG':
-      return 'text-rising-400 bg-rising-900/20'
+      return LABEL_TONES.rising
     case 'SHORT':
-      return 'text-falling-400 bg-falling-900/20'
+      return LABEL_TONES.falling
     case 'FLAT':
     default:
-      return 'text-muted-400 bg-muted-900/20'
+      return LABEL_TONES.neutral
   }
 }
 
 const POSITION_TONE = {
-  up: 'text-rising-400',
-  down: 'text-falling-400',
-  flat: 'text-muted-400',
+  up: 'text-rising-700',
+  down: 'text-falling-700',
+  flat: 'text-muted-500',
 } as const
 
 const toneClass = (formatted: FormattedNumber | null): string =>
@@ -122,7 +123,7 @@ const TrailingStopBadge: React.FC<{
 
   return (
     <span
-      className='rounded-full bg-brand-900/20 px-2 py-1 text-xs font-medium tabular-nums text-brand-400'
+      className={clsx('rounded-full px-2 py-1 text-xs font-medium tabular-nums', LABEL_TONES.brand)}
       data-testid='trailing-stop-badge'
     >
       {currentStop > 0
@@ -222,7 +223,7 @@ const PositionRow: React.FC<PositionRowProps> = ({
               onClick={() => onAttachBracket(position)}
               aria-disabled={!attachable}
               className={clsx(
-                'flex items-center gap-1 rounded-lg border border-brand-500 px-2 py-1 text-xs font-medium text-brand-500 transition-colors hover:bg-brand-900/20',
+                'flex items-center gap-1 rounded-lg border border-brand-500 px-2 py-1 text-xs font-medium text-brand-700 transition-colors hover:bg-brand-900/20',
                 !attachable && 'cursor-not-allowed opacity-40'
               )}
               data-testid={`attach-bracket-${suffix}`}
@@ -237,7 +238,7 @@ const PositionRow: React.FC<PositionRowProps> = ({
               onClick={() => onAttachTrailingStop(position)}
               aria-disabled={!attachable}
               className={clsx(
-                'flex items-center gap-1 rounded-lg border border-brand-500 px-2 py-1 text-xs font-medium text-brand-500 transition-colors hover:bg-brand-900/20',
+                'flex items-center gap-1 rounded-lg border border-brand-500 px-2 py-1 text-xs font-medium text-brand-700 transition-colors hover:bg-brand-900/20',
                 !attachable && 'cursor-not-allowed opacity-40'
               )}
               data-testid={`attach-trailing-stop-${suffix}`}

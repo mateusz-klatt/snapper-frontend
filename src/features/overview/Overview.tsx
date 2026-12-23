@@ -86,7 +86,7 @@ const PortfolioContent: React.FC<PortfolioContentProps> = ({ count, incompleteVa
         {tCommon('nav.positions')}
       </a>
       {incompleteValuation && (
-        <div className='text-xs text-warning-600' data-testid='overview-incomplete-valuation'>
+        <div className='text-xs text-warning-700' data-testid='overview-incomplete-valuation'>
           {t('portfolio.incompleteValuation')}
         </div>
       )}

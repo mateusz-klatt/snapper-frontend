@@ -649,7 +649,7 @@ describe('UserList', () => {
     const cards = document.querySelector('.md\\:hidden')
     const deleteButton = within(cards as HTMLElement)
       .getAllByRole('button')
-      .find(btn => btn.classList.contains('text-loss-600'))
+      .find(btn => btn.classList.contains('text-loss-700'))
 
     if (deleteButton) {
       await userEvent.click(deleteButton)

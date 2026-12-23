@@ -96,6 +96,7 @@
       "quantity": "Kiasi",
       "price": "Bei",
       "stopPrice": "Bei ya Stop",
+      "value": "Thamani ya oda",
       "mode": "Hali",
       "wallet": "Pochi",
       "type": "Aina",
@@ -119,6 +120,8 @@
     "instrumentMarketDataOnlySuffix": "{{symbol}} — data ya soko pekee",
     "walletPaperSuffix": "{{label}} (majaribio)",
     "walletWithMode": "{{label}} ({{mode}})",
+    "valueAtMarket": "Inategemea bei ya soko",
+    "liveHalted": "Biashara ya moja kwa moja imesimamishwa. Oda hii inaweza kukataliwa.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

@@ -76,7 +76,7 @@ describe('AddOperatorForm', () => {
     fireEvent.submit(form)
 
     await waitFor(() => {
-      expect(container.querySelector('.text-loss-600')).toBeTruthy()
+      expect(container.querySelector('.text-loss-700')).toBeTruthy()
     })
     expect(mockCreateMutation.mutate).not.toHaveBeenCalled()
   })
@@ -86,13 +86,13 @@ describe('AddOperatorForm', () => {
     const form = container.querySelector('form') as HTMLFormElement
 
     fireEvent.submit(form)
-    await waitFor(() => expect(container.querySelector('.text-loss-600')).toBeTruthy())
+    await waitFor(() => expect(container.querySelector('.text-loss-700')).toBeTruthy())
 
     fireEvent.change(container.querySelector('#op-label') as HTMLInputElement, {
       target: { value: 'desk-alpha' },
     })
 
-    expect(container.querySelector('.text-loss-600')).toBeNull()
+    expect(container.querySelector('.text-loss-700')).toBeNull()
   })
 
   it('submits label only (no description) and toasts + closes on success', async () => {

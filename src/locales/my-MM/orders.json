@@ -96,6 +96,7 @@
       "quantity": "အရေအတွက်",
       "price": "စျေးနှုန်း",
       "stopPrice": "Stop စျေးနှုန်း",
+      "value": "အော်ဒါတန်ဖိုး",
       "mode": "မုဒ်",
       "wallet": "ဝေါလက်",
       "type": "အမျိုးအစား",
@@ -119,6 +120,8 @@
     "instrumentMarketDataOnlySuffix": "{{symbol}} — စျေးကွက်ဒေတာသာ",
     "walletPaperSuffix": "{{label}} (စမ်းသပ်)",
     "walletWithMode": "{{label}} ({{mode}})",
+    "valueAtMarket": "စျေးကွက်စျေးနှုန်းအပေါ် မူတည်သည်",
+    "liveHalted": "တိုက်ရိုက်ရောင်းဝယ်မှုကို ရပ်ဆိုင်းထားသည်။ ဤအော်ဒါကို ငြင်းပယ်နိုင်သည်။",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

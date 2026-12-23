@@ -96,6 +96,7 @@
       "quantity": "Ilość",
       "price": "Cena",
       "stopPrice": "Cena stop",
+      "value": "Wartość zlecenia",
       "mode": "Tryb",
       "wallet": "Portfel",
       "type": "Typ",
@@ -119,6 +120,8 @@
     "instrumentMarketDataOnlySuffix": "{{symbol}} — tylko dane rynkowe",
     "walletPaperSuffix": "{{label}} (demo)",
     "walletWithMode": "{{label}} ({{mode}})",
+    "valueAtMarket": "Zależy od ceny rynkowej",
+    "liveHalted": "Handel live jest wstrzymany. To zlecenie może zostać odrzucone.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

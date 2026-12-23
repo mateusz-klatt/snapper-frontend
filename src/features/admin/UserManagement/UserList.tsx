@@ -85,7 +85,7 @@ const UserList: React.FC<Readonly<UserListProps>> = ({ onCreateUser, onEditUser,
     const errorMessage = error instanceof Error ? error.message : t('common.unknownError')
 
     return (
-      <div className='p-4 text-loss-600 bg-loss-50 rounded-lg'>
+      <div className='p-4 text-loss-700 bg-loss-50 rounded-lg'>
         {t('users.list.errorLoading', { message: errorMessage })}
       </div>
     )
@@ -162,7 +162,7 @@ const UserList: React.FC<Readonly<UserListProps>> = ({ onCreateUser, onEditUser,
                   size='sm'
                   onClick={() => onEditUser(user)}
                   title={readOnly ? t('common.readOnly') : undefined}
-                  className='text-brand-600 hover:text-brand-900'
+                  className='text-brand-600 hover:text-brand-800'
                 >
                   <Edit className='w-4 h-4' />
                 </Button>
@@ -171,7 +171,7 @@ const UserList: React.FC<Readonly<UserListProps>> = ({ onCreateUser, onEditUser,
                   size='sm'
                   onClick={() => handleDeleteUser(user)}
                   disabled={deleteUserMutation.isPending || readOnly}
-                  className='text-loss-600 hover:text-loss-900'
+                  className='text-loss-700 hover:text-loss-800'
                 >
                   <Trash2 className='w-4 h-4' />
                 </Button>
@@ -263,7 +263,7 @@ const UserList: React.FC<Readonly<UserListProps>> = ({ onCreateUser, onEditUser,
                       size='sm'
                       onClick={() => onEditUser(user)}
                       title={readOnly ? t('common.readOnly') : undefined}
-                      className='text-brand-600 hover:text-brand-900'
+                      className='text-brand-600 hover:text-brand-800'
                     >
                       <Edit className='w-4 h-4' />
                     </Button>
@@ -272,7 +272,7 @@ const UserList: React.FC<Readonly<UserListProps>> = ({ onCreateUser, onEditUser,
                       size='sm'
                       onClick={() => handleDeleteUser(user)}
                       disabled={deleteUserMutation.isPending || readOnly}
-                      className='text-loss-600 hover:text-loss-900'
+                      className='text-loss-700 hover:text-loss-800'
                     >
                       <Trash2 className='w-4 h-4' />
                     </Button>
@@ -285,7 +285,7 @@ const UserList: React.FC<Readonly<UserListProps>> = ({ onCreateUser, onEditUser,
       </div>
       {users.length === 0 && (
         <div className='text-center py-12'>
-          <Users className='mx-auto h-12 w-12 text-muted-400' />
+          <Users className='mx-auto h-12 w-12 text-muted-500' />
           <h3 className='mt-2 text-sm font-medium text-alpine-900'>
             {t('users.list.empty.title')}
           </h3>

@@ -96,6 +96,7 @@
       "quantity": "數量",
       "price": "價格",
       "stopPrice": "止損價",
+      "value": "訂單金額",
       "mode": "模式",
       "wallet": "錢包",
       "type": "類型",
@@ -119,6 +120,8 @@
     "instrumentMarketDataOnlySuffix": "{{symbol}} — 僅市場數據",
     "walletPaperSuffix": "{{label}} (模擬)",
     "walletWithMode": "{{label}} ({{mode}})",
+    "valueAtMarket": "取決於市場價格",
+    "liveHalted": "實盤交易已暫停。此訂單可能會被拒絕。",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

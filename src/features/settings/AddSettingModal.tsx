@@ -100,7 +100,7 @@ export const AddSettingModal = ({
         )}
         <div>
           <label htmlFor='setting-key' className='block text-sm font-medium text-muted-700 mb-1'>
-            {t('addModal.keyLabel')} <span className='text-loss-400'>*</span>
+            {t('addModal.keyLabel')} <span className='text-loss-700'>*</span>
           </label>
           <input
             id='setting-key'
@@ -115,7 +115,7 @@ export const AddSettingModal = ({
         </div>
         <div>
           <label htmlFor='setting-value' className='block text-sm font-medium text-muted-700 mb-1'>
-            {t('addModal.valueLabel')} <span className='text-loss-400'>*</span>
+            {t('addModal.valueLabel')} <span className='text-loss-700'>*</span>
           </label>
           <textarea
             id='setting-value'
@@ -132,7 +132,7 @@ export const AddSettingModal = ({
             htmlFor='setting-category'
             className='block text-sm font-medium text-muted-700 mb-1'
           >
-            {t('addModal.categoryLabel')} <span className='text-loss-400'>*</span>
+            {t('addModal.categoryLabel')} <span className='text-loss-700'>*</span>
           </label>
           <div className='flex gap-2'>
             <ThemeSelect

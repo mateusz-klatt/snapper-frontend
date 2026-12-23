@@ -96,6 +96,7 @@
       "quantity": "Количество",
       "price": "Цена",
       "stopPrice": "Стоп-цена",
+      "value": "Стоимость заявки",
       "mode": "Режим",
       "wallet": "Кошелёк",
       "type": "Тип",
@@ -119,6 +120,8 @@
     "instrumentMarketDataOnlySuffix": "{{symbol}} — только рыночные данные",
     "walletPaperSuffix": "{{label}} (демо)",
     "walletWithMode": "{{label}} ({{mode}})",
+    "valueAtMarket": "Зависит от рыночной цены",
+    "liveHalted": "Реальная торговля остановлена. Эта заявка может быть отклонена.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

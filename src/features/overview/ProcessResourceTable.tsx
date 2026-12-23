@@ -8,6 +8,7 @@ import {
   useMetricContainerRssTotal,
   useCoordinatorLabel,
 } from '../../stores/processMetrics'
+import { useContainerName } from '../../hooks/useContainerName'
 import type { ProcessSummaryItem } from '../../types/ws.generated'
 
 const BYTES_PER_MB = 1024 * 1024
@@ -144,11 +145,14 @@ const ContainerGroup: React.FC<ContainerGroupProps> = ({
   const rssTotal = useMetricContainerRssTotal(coordinator)
   const totalLabel = rssTotal === null ? EM_DASH : formatBytes(rssTotal)
   const label = useCoordinatorLabel(coordinator)
+  const containerName = useContainerName()
 
   return (
     <section className='space-y-2'>
       <header className='flex items-center justify-between'>
-        <h4 className='text-sm font-semibold text-alpine-900'>{label ?? coordinator}</h4>
+        <h4 className='text-sm font-semibold text-alpine-900'>
+          {containerName(label ?? coordinator)}
+        </h4>
         <span className='font-mono text-xs text-muted-600'>
           {t('processResources.containerTotal', { value: totalLabel })}
         </span>

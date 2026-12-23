@@ -96,6 +96,7 @@
       "quantity": "Sasi",
       "price": "Çmim",
       "stopPrice": "Çmim ndalimi",
+      "value": "Vlera e urdhrit",
       "mode": "Modalitet",
       "wallet": "Portofol",
       "type": "Lloj",
@@ -119,6 +120,8 @@
     "instrumentMarketDataOnlySuffix": "{{symbol}} — vetëm të dhëna tregu",
     "walletPaperSuffix": "{{label}} (demo)",
     "walletWithMode": "{{label}} ({{mode}})",
+    "valueAtMarket": "Varet nga çmimi i tregut",
+    "liveHalted": "Tregtimi live është ndaluar. Ky urdhër mund të refuzohet.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

@@ -21,9 +21,9 @@ const formatPct = (t: TFunction<'backtests'>, v: number | null | undefined): str
 }
 
 const deltaColor = (v: number | null | undefined): string => {
-  if (v === null || v === undefined || v === 0) return 'text-muted-400'
+  if (v === null || v === undefined || v === 0) return 'text-muted-500'
 
-  return v > 0 ? 'text-rising-400' : 'text-falling-400'
+  return v > 0 ? 'text-rising-700' : 'text-falling-700'
 }
 
 /**

@@ -38,7 +38,7 @@ export const AlertToastBody: React.FC<AlertToastBodyProps> = ({ message, cta, on
       <button
         type='button'
         onClick={onClick}
-        className='self-start text-xs font-medium text-brand-700 hover:text-brand-900 hover:underline'
+        className='self-start text-xs font-medium text-brand-700 hover:text-brand-800 hover:underline'
       >
         {cta}
       </button>

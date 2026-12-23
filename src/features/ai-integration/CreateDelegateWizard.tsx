@@ -284,7 +284,7 @@ function StepIndicator({ step }: Readonly<{ step: WizardStep }>): React.ReactEle
   const currentIndex = steps.findIndex(s => s.id === step)
 
   const stepClass = (idx: number): string => {
-    if (step === 'done') return 'text-muted-400'
+    if (step === 'done') return 'text-muted-500'
     if (idx <= currentIndex) return 'font-semibold text-brand-600'
 
     return 'text-muted-500'
@@ -297,7 +297,7 @@ function StepIndicator({ step }: Readonly<{ step: WizardStep }>): React.ReactEle
           {s.label}
         </li>
       ))}
-      <li className={step === 'done' ? 'font-semibold text-gain-600' : 'text-muted-400'}>
+      <li className={step === 'done' ? 'font-semibold text-gain-600' : 'text-muted-500'}>
         {t('wizard.stepDone')}
       </li>
     </ol>

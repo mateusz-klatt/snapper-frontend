@@ -203,7 +203,7 @@ describe('MetricCard', () => {
   it('shows negative change', () => {
     render(<MetricCard label='Equity' value={9500} change={-3.2} changeType='negative' />)
     expect(screen.getByText('-3.20%')).toBeInTheDocument()
-    expect(screen.getByText('-3.20%')).toHaveClass('text-loss-600')
+    expect(screen.getByText('-3.20%')).toHaveClass('text-loss-700')
   })
   it('shows neutral change', () => {
     render(<MetricCard label='Equity' value={10000} change={0} changeType='neutral' />)

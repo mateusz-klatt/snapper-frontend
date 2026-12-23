@@ -37,7 +37,7 @@ export function CacheWarmingBanner({
       className={`flex items-center justify-between gap-2 px-3 py-1 text-xs border-b ${colors}`}
     >
       <span>{message}</span>{' '}
-      <span className='font-mono text-[10px] opacity-70'>{isDerived ? sampleCount : source}</span>
+      <span className='font-mono text-[10px]'>{isDerived ? sampleCount : source}</span>
     </div>
   )
 }
