@@ -2,11 +2,13 @@ import { apiClient, APIError } from '../apiClient'
 import { getLiveHaltFenceEpoch, getLiveTradingModeFenceEpoch } from '../liveSafetyFence'
 import { validateResponse } from '../schemas/api'
 import {
+  LiveHaltResetRequestSchema,
+  LiveHaltStateSchema,
   LiveHaltStopRequestSchema,
   LiveHaltSweepReportSchema,
   SettingListResponseSchema,
 } from '../schemas/api.generated.zod'
-import type { LiveHaltSweepReport } from '../../types/api'
+import type { LiveHaltState, LiveHaltSweepReport } from '../../types/api'
 
 export const LIVE_HALT_STOP_REASON_MAX_LENGTH = 256
 
@@ -33,12 +35,20 @@ export interface LiveHaltStatusReadResult {
 export const LIVE_SAFETY_REQUEST_TIMEOUT_MS = 15_000
 
 /**
+ * One reviewed stop that an administrator releases, and why.
+ */
+export interface LiveStopRelease {
+  readonly episodeId: string
+  readonly reason: string
+}
+
+/**
  * Explicit fail-closed error thrown before sending ``POST /api/live-halt/stop``
- * when the browser reports it is offline so emergency stop actions are never
- * queued and replayed later without fresh confirmation.
+ * or ``POST /api/live-halt/reset`` when the browser reports it is offline so
+ * neither action is queued and replayed later without fresh confirmation.
  */
 export class OfflineLiveStopError extends Error {
-  public constructor(message = 'Cannot stop live trading while offline') {
+  public constructor(message = 'Cannot change the live trading stop while offline') {
     super(message)
     this.name = 'OfflineLiveStopError'
   }
@@ -90,22 +100,29 @@ const raceWithAbortSignal = <T>(promise: Promise<T>, signal: AbortSignal): Promi
   })
 }
 
-const extractFailureMessage = async (response: Response, signal: AbortSignal): Promise<string> => {
+interface SafetyRequestFailure {
+  readonly message: string
+  readonly details: unknown
+}
+
+const extractFailure = async (
+  response: Response,
+  signal: AbortSignal
+): Promise<SafetyRequestFailure> => {
   const fallback = `HTTP ${response.status}: ${response.statusText}`
 
   try {
-    const body = (await raceWithAbortSignal(response.json(), signal)) as {
+    const { detail } = (await raceWithAbortSignal(response.json(), signal)) as {
       detail?: unknown
     }
 
-    if (typeof body.detail === 'string' && body.detail.length > 0) {
-      return body.detail
+    return {
+      message: typeof detail === 'string' && detail.length > 0 ? detail : fallback,
+      details: detail,
     }
   } catch {
-    return fallback
+    return { message: fallback, details: undefined }
   }
-
-  return fallback
 }
 
 interface BoundedSafetyRequestOptions {
@@ -170,9 +187,9 @@ async function requestBoundedSafetyJSON(
     )
 
     if (!response.ok) {
-      const message = await extractFailureMessage(response, controller.signal)
+      const { message, details } = await extractFailure(response, controller.signal)
 
-      throw new APIError(message, response.status, response.statusText)
+      throw new APIError(message, response.status, response.statusText, details)
     }
 
     const data = await raceWithAbortSignal(response.json(), controller.signal)
@@ -250,4 +267,31 @@ export async function stopLiveTrading(reason: string): Promise<LiveHaltSweepRepo
   })
 
   return validateResponse(data, LiveHaltSweepReportSchema, '/live-halt/stop')
+}
+
+/**
+ * Release one reviewed stop while ``live_trading_mode`` stays ``halted``.
+ *
+ * Sends the reviewed ``episode_id``, so the server refuses when another stop
+ * has happened since. Never overrides unresolved orders and never closes a loss
+ * budget, because both stay with the operator. Bounded, offline-refusing and
+ * without retries, like the stop.
+ */
+export async function releaseLiveStop(release: LiveStopRelease): Promise<LiveHaltState> {
+  if (isBrowserOffline()) {
+    throw new OfflineLiveStopError()
+  }
+
+  const payload = LiveHaltResetRequestSchema.parse({
+    reason: release.reason.trim(),
+    episode_id: release.episodeId,
+    override_unresolved: false,
+  })
+  const { data } = await requestBoundedSafetyJSON('/api/live-halt/reset', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+    skipRetry: true,
+  })
+
+  return validateResponse(data, LiveHaltStateSchema, '/live-halt/reset')
 }

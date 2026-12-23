@@ -1,10 +1,12 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query'
 import {
   OfflineLiveStopError,
   getLiveHaltStatus,
   getLiveTradingMode,
   isBrowserOffline,
+  releaseLiveStop,
   stopLiveTrading,
+  type LiveStopRelease,
 } from '../../lib/api/live-safety'
 import {
   fenceLiveHaltReads,
@@ -13,7 +15,7 @@ import {
 } from '../../lib/liveSafetyFence'
 import { LIVE_SAFETY_POLL_INTERVAL_MS } from '../../lib/liveSafetyTruth'
 import { useAuth } from '../../stores/auth'
-import type { LiveHaltSweepReport } from '../../types/api'
+import type { LiveHaltState, LiveHaltSweepReport } from '../../types/api'
 import { Permission } from '../../types/permissions.generated'
 import { queryKeys } from './keys'
 
@@ -79,14 +81,33 @@ export const useLiveHaltStatus = () => {
 }
 
 /**
+ * Send one change of the stop and fence every older read of it.
+ *
+ * Refuses while offline, before the fence moves. Advances the live-halt epoch
+ * fence before sending (demoting any pre-attempt snapshot to ``unknown`` and
+ * cancelling in-flight reads) and advances+refetches after settlement so a
+ * fresh post-event ``GET /api/live-halt/status`` confirms durable state on both
+ * success and failure.
+ */
+const sendFenced = async <T>(queryClient: QueryClient, send: () => Promise<T>): Promise<T> => {
+  if (isBrowserOffline()) {
+    throw new OfflineLiveStopError()
+  }
+
+  fenceLiveHaltReads(queryClient, { refetch: false })
+
+  try {
+    return await send()
+  } finally {
+    fenceLiveHaltReads(queryClient, { refetch: true })
+  }
+}
+
+/**
  * Trigger ``POST /api/live-halt/stop`` with strict fail-closed fencing.
  *
  * Uses ``networkMode: 'always'`` and ``retry: false`` so offline clicks fail
- * immediately without queueing a deferred replay on reconnect. Advances the
- * live-halt epoch fence before sending (demoting any pre-attempt snapshot to
- * ``unknown`` and cancelling in-flight reads) and advances+refetches after
- * settlement so a fresh post-event ``GET /api/live-halt/status`` confirms
- * durable state on both success and failure.
+ * immediately without queueing a deferred replay on reconnect.
  */
 export const useStopLiveTrading = () => {
   const queryClient = useQueryClient()
@@ -94,18 +115,19 @@ export const useStopLiveTrading = () => {
   return useMutation<LiveHaltSweepReport, unknown, string>({
     networkMode: 'always',
     retry: false,
-    mutationFn: async reason => {
-      if (isBrowserOffline()) {
-        throw new OfflineLiveStopError()
-      }
+    mutationFn: reason => sendFenced(queryClient, () => stopLiveTrading(reason)),
+  })
+}
 
-      fenceLiveHaltReads(queryClient, { refetch: false })
+/**
+ * Trigger ``POST /api/live-halt/reset`` for one reviewed stop, fenced like the stop.
+ */
+export const useReleaseLiveStop = () => {
+  const queryClient = useQueryClient()
 
-      try {
-        return await stopLiveTrading(reason)
-      } finally {
-        fenceLiveHaltReads(queryClient, { refetch: true })
-      }
-    },
+  return useMutation<LiveHaltState, unknown, LiveStopRelease>({
+    networkMode: 'always',
+    retry: false,
+    mutationFn: release => sendFenced(queryClient, () => releaseLiveStop(release)),
   })
 }

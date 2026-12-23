@@ -267,11 +267,8 @@ const AI_PRINCIPAL_ROLES: ReadonlySet<UserProfile['role']> = new Set([
   'ai_delegate',
 ])
 
-/**
- * Determine whether the active authenticated principal is an active human
- * holding the backend ``stop:live_trading`` permission.
- */
-export const canStopLiveTrading = (
+const isActiveHumanWith = (
+  permission: Permission,
   isAuthenticated: boolean,
   user: Readonly<UserProfile> | null
 ): boolean =>
@@ -280,7 +277,26 @@ export const canStopLiveTrading = (
   user.is_active &&
   (user.delegate_public_id === undefined || user.delegate_public_id === null) &&
   !AI_PRINCIPAL_ROLES.has(user.role) &&
-  user.effective_permissions.includes(Permission.STOP_LIVE_TRADING)
+  user.effective_permissions.includes(permission)
+
+/**
+ * Determine whether the active authenticated principal is an active human
+ * holding the backend ``stop:live_trading`` permission.
+ */
+export const canStopLiveTrading = (
+  isAuthenticated: boolean,
+  user: Readonly<UserProfile> | null
+): boolean => isActiveHumanWith(Permission.STOP_LIVE_TRADING, isAuthenticated, user)
+
+/**
+ * Determine whether the active authenticated principal is an active human
+ * holding the backend ``reset:live_halt`` permission, which only an
+ * administrator has. A delegate acting for an administrator never qualifies.
+ */
+export const canReleaseLiveStop = (
+  isAuthenticated: boolean,
+  user: Readonly<UserProfile> | null
+): boolean => isActiveHumanWith(Permission.RESET_LIVE_HALT, isAuthenticated, user)
 
 export type StopLiveTradingErrorKind = 'offline' | 'denied' | 'invalid_reason' | 'unknown_outcome'
 
@@ -308,4 +324,48 @@ export const classifyStopLiveTradingError = (error: unknown): StopLiveTradingErr
   }
 
   return 'unknown_outcome'
+}
+
+/**
+ * Every reason why a stop wasn't released, or may not have been.
+ */
+export type ReleaseLiveStopErrorKind =
+  | StopLiveTradingErrorKind
+  | 'episode_mismatch'
+  | 'not_latched'
+  | 'mode_not_halted'
+  | 'unresolved_orders'
+  | 'loss_limit_reached'
+  | 'loss_sample_stale'
+  | 'budget_displaced'
+  | 'refused'
+
+const RELEASE_REFUSALS: ReadonlyMap<unknown, ReleaseLiveStopErrorKind> = new Map([
+  ['live_halt_episode_mismatch', 'episode_mismatch'],
+  ['live_halt_not_latched', 'not_latched'],
+  ['live_halt_reset_requires_halted_mode', 'mode_not_halted'],
+  ['live_halt_unresolved_orders', 'unresolved_orders'],
+  ['live_loss_limit_reached', 'loss_limit_reached'],
+  ['live_loss_sample_stale', 'loss_sample_stale'],
+  ['live_loss_budget_displaced', 'budget_displaced'],
+])
+
+const readErrorCode = (details: unknown): unknown =>
+  typeof details === 'object' && details !== null && 'error_code' in details
+    ? details.error_code
+    : null
+
+/**
+ * Classify a failed ``POST /api/live-halt/reset`` attempt fail-closed.
+ *
+ * A 409 confirms that the stop is still set, and its ``error_code`` says why.
+ * Everything that isn't a confirmed refusal stays an unknown outcome until
+ * ``GET /api/live-halt/status`` confirms the latch, like for the stop.
+ */
+export const classifyReleaseLiveStopError = (error: unknown): ReleaseLiveStopErrorKind => {
+  if (error instanceof APIError && error.status === 409) {
+    return RELEASE_REFUSALS.get(readErrorCode(error.details)) ?? 'refused'
+  }
+
+  return classifyStopLiveTradingError(error)
 }
