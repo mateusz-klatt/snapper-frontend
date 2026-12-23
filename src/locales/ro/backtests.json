@@ -167,6 +167,7 @@
       "initialCashLabel": "Capital inițial",
       "slippageBpsLabel": "Deviație de preț (bps)",
       "commissionBpsLabel": "Comision (bps)",
+      "commissionBpsHelp": "Lăsați gol pentru a folosi comisionul bursei",
       "executionModeLabel": "Mod de execuție",
       "executionModeDirectDb": "DB direct",
       "executionModeZmqReplay": "Reluare ZMQ",

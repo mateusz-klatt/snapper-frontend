@@ -167,6 +167,7 @@
       "initialCashLabel": "Initial cash",
       "slippageBpsLabel": "Slippage (bps)",
       "commissionBpsLabel": "Commission (bps)",
+      "commissionBpsHelp": "Leave empty to use the exchange's fee",
       "executionModeLabel": "Execution mode",
       "executionModeDirectDb": "Direct DB",
       "executionModeZmqReplay": "ZMQ replay",

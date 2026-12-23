@@ -167,6 +167,7 @@
       "initialCashLabel": "Başlangıç nakit",
       "slippageBpsLabel": "Kayma (bps)",
       "commissionBpsLabel": "Komisyon (bps)",
+      "commissionBpsHelp": "Borsanın ücretini kullanmak için boş bırakın",
       "executionModeLabel": "Gerçekleşme modu",
       "executionModeDirectDb": "Doğrudan DB",
       "executionModeZmqReplay": "ZMQ yeniden oynatma",

@@ -167,6 +167,7 @@
       "initialCashLabel": "Kapitał początkowy",
       "slippageBpsLabel": "Poślizg (bps)",
       "commissionBpsLabel": "Prowizja (bps)",
+      "commissionBpsHelp": "Puste pole oznacza prowizję giełdy",
       "executionModeLabel": "Tryb realizacji",
       "executionModeDirectDb": "Bezpośrednio z DB",
       "executionModeZmqReplay": "Odtwarzanie ZMQ",

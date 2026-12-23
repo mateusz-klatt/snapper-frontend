@@ -167,6 +167,7 @@
       "initialCashLabel": "Kas awal",
       "slippageBpsLabel": "Selisih harga eksekusi (bps)",
       "commissionBpsLabel": "Komisi (bps)",
+      "commissionBpsHelp": "Biarkan kosong untuk memakai biaya bursa",
       "executionModeLabel": "Mode eksekusi",
       "executionModeDirectDb": "DB langsung",
       "executionModeZmqReplay": "Replay ZMQ",

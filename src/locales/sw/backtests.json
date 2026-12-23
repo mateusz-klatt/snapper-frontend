@@ -167,6 +167,7 @@
       "initialCashLabel": "Mtaji wa awali",
       "slippageBpsLabel": "Mkengeuko wa bei (bps)",
       "commissionBpsLabel": "Komisheni (bps)",
+      "commissionBpsHelp": "Acha wazi ili kutumia ada ya exchange",
       "executionModeLabel": "Hali ya utekelezaji",
       "executionModeDirectDb": "DB ya moja kwa moja",
       "executionModeZmqReplay": "Marudio ya ZMQ",

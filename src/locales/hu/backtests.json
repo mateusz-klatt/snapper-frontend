@@ -167,6 +167,7 @@
       "initialCashLabel": "Kezdő készpénz",
       "slippageBpsLabel": "Csúszás (bps)",
       "commissionBpsLabel": "Jutalék (bps)",
+      "commissionBpsHelp": "Hagyja üresen a tőzsde díjának használatához",
       "executionModeLabel": "Végrehajtási mód",
       "executionModeDirectDb": "Közvetlen DB",
       "executionModeZmqReplay": "ZMQ visszajátszás",

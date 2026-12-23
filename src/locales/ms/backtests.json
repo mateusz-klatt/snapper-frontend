@@ -167,6 +167,7 @@
       "initialCashLabel": "Tunai awal",
       "slippageBpsLabel": "Gelinciran (bps)",
       "commissionBpsLabel": "Komisen (bps)",
+      "commissionBpsHelp": "Biarkan kosong untuk menggunakan yuran bursa",
       "executionModeLabel": "Mod pelaksanaan",
       "executionModeDirectDb": "DB Terus",
       "executionModeZmqReplay": "Main semula ZMQ",

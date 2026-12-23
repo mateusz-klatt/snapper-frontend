@@ -167,6 +167,7 @@
       "initialCashLabel": "النقد الأولي",
       "slippageBpsLabel": "الانزلاق (bps)",
       "commissionBpsLabel": "العمولة (bps)",
+      "commissionBpsHelp": "اتركه فارغًا لاستخدام رسوم البورصة",
       "executionModeLabel": "وضع التنفيذ",
       "executionModeDirectDb": "DB مباشر",
       "executionModeZmqReplay": "إعادة تشغيل ZMQ",

@@ -4330,7 +4330,7 @@ export type Components = {
             execution_mode?: string;
             fill_model?: string;
             slippage_bps?: number;
-            commission_bps?: number;
+            commission_bps?: number | null;
             target_execution_exchange?: ("paper" | "kraken" | "kraken_futures" | "walutomat") | null;
         };
         BacktestCompareRequest: {

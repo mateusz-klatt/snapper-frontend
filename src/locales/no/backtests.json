@@ -167,6 +167,7 @@
       "initialCashLabel": "Startkapital",
       "slippageBpsLabel": "Kursavvik (basispunkter)",
       "commissionBpsLabel": "Kurtasje (bps)",
+      "commissionBpsHelp": "La stå tomt for å bruke børsens gebyr",
       "executionModeLabel": "Utførelsesmodus",
       "executionModeDirectDb": "Direkte DB",
       "executionModeZmqReplay": "ZMQ-avspilling",

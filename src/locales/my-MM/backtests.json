@@ -167,6 +167,7 @@
       "initialCashLabel": "စတင် Cash",
       "slippageBpsLabel": "စျေးချော်မှု (bps)",
       "commissionBpsLabel": "ကော်မရှင် (bps)",
+      "commissionBpsHelp": "အိတ်ချိန်း၏ အခကြေးငွေကို သုံးရန် ကွက်လပ်ထားပါ",
       "executionModeLabel": "လုပ်ဆောင်မှု မုဒ်",
       "executionModeDirectDb": "DB တိုက်ရိုက်",
       "executionModeZmqReplay": "ZMQ ပြန်ဖွင့်မှု",

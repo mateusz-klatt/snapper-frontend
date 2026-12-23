@@ -163,8 +163,29 @@ describe('BacktestCreateForm', () => {
     fireEvent.click(screen.getByText('Start backtest'))
     await vi.waitFor(() => expect(mutateAsync).toHaveBeenCalledTimes(1))
     expect(mutateAsync).toHaveBeenCalledWith(
-      expect.objectContaining({ initial_cash: 10000, slippage_bps: 0, commission_bps: 0 })
+      expect.objectContaining({ initial_cash: 10000, slippage_bps: 0, commission_bps: null })
     )
+  })
+
+  it.each([
+    { typed: undefined, sent: null },
+    { typed: '0', sent: 0 },
+  ])('sends the commission $sent when the user types $typed', async ({ typed, sent }) => {
+    const mutateAsync = vi.fn().mockResolvedValue({ payload: { public_id: 'run-4' } })
+
+    mockedCreate.mockReturnValue(createResult(mutateAsync))
+    render(<BacktestCreateForm open={true} onClose={vi.fn()} />)
+    fillRequired()
+
+    const commission = screen.getByLabelText('Commission (bps)')
+
+    expect(commission).toHaveAccessibleDescription("Leave empty to use the exchange's fee")
+
+    if (typed !== undefined) fireEvent.change(commission, { target: { value: typed } })
+
+    fireEvent.click(screen.getByText('Start backtest'))
+    await vi.waitFor(() => expect(mutateAsync).toHaveBeenCalledTimes(1))
+    expect(mutateAsync).toHaveBeenCalledWith(expect.objectContaining({ commission_bps: sent }))
   })
 
   it('defaults target_execution_exchange to null and changes execution mode', async () => {

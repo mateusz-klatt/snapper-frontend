@@ -167,6 +167,7 @@
       "initialCashLabel": "وجه نقد اولیه",
       "slippageBpsLabel": "لغزش (bps)",
       "commissionBpsLabel": "کارمزد (bps)",
+      "commissionBpsHelp": "برای استفاده از کارمزد صرافی خالی بگذارید",
       "executionModeLabel": "حالت اجرا",
       "executionModeDirectDb": "DB مستقیم",
       "executionModeZmqReplay": "بازپخش ZMQ",
