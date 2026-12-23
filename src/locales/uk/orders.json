@@ -96,6 +96,7 @@
       "quantity": "Кількість",
       "price": "Ціна",
       "stopPrice": "Стоп-ціна",
+      "value": "Вартість ордера",
       "mode": "Режим",
       "wallet": "Гаманець",
       "type": "Тип",
@@ -119,6 +120,8 @@
     "instrumentMarketDataOnlySuffix": "{{symbol}} — лише ринкові дані",
     "walletPaperSuffix": "{{label}} (демо)",
     "walletWithMode": "{{label}} ({{mode}})",
+    "valueAtMarket": "Залежить від ринкової ціни",
+    "liveHalted": "Реальну торгівлю зупинено. Цей ордер може бути відхилено.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

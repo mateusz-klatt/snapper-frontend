@@ -96,6 +96,7 @@
       "quantity": "ปริมาณ",
       "price": "ราคา",
       "stopPrice": "ราคา stop",
+      "value": "มูลค่าคำสั่ง",
       "mode": "โหมด",
       "wallet": "กระเป๋าเงิน",
       "type": "ประเภท",
@@ -119,6 +120,8 @@
     "instrumentMarketDataOnlySuffix": "{{symbol}} — เฉพาะข้อมูลตลาด",
     "walletPaperSuffix": "{{label}} (จำลอง)",
     "walletWithMode": "{{label}} ({{mode}})",
+    "valueAtMarket": "ขึ้นอยู่กับราคาตลาด",
+    "liveHalted": "การซื้อขายจริงหยุดชั่วคราว คำสั่งนี้อาจถูกปฏิเสธ",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

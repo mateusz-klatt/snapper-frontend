@@ -1,22 +1,12 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
-import {
-  deriveReconciliation,
-  reconciliationTone,
-  type ReconciliationTone,
-} from '../../lib/reconciliation'
+import { LABEL_TONES } from '../../lib/labelTones'
+import { deriveReconciliation, reconciliationTone } from '../../lib/reconciliation'
 import type { PortfolioAccountState } from '../../types/api'
 
 interface ReconciliationBadgeProps {
   reconciliation: PortfolioAccountState['reconciliation']
   isClientAuthoritative: boolean
-}
-
-const TONE_CLASSES: Readonly<Record<ReconciliationTone, string>> = {
-  success: 'bg-rising-500/20 text-rising-600 border-rising-500/40',
-  danger: 'bg-loss-500/20 text-loss-600 border-loss-500/40',
-  warning: 'bg-warning-500/20 text-warning-600 border-warning-500/40',
-  neutral: 'bg-muted-500/20 text-muted-600 border-muted-500/40',
 }
 
 /** Compact, fail-closed reconciliation status for a venue-account row. */
@@ -40,7 +30,7 @@ export const ReconciliationBadge: React.FC<Readonly<ReconciliationBadgeProps>> =
       title={tooltip}
       aria-label={tooltip}
       data-testid={`reconciliation-badge-${presentation.displayStatus}`}
-      className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-1 text-xs font-medium ${TONE_CLASSES[tone]}`}
+      className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-1 text-xs font-medium ${LABEL_TONES[tone]}`}
     >
       {label}
     </span>

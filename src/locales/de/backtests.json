@@ -167,6 +167,7 @@
       "initialCashLabel": "Anfangskapital",
       "slippageBpsLabel": "Kursabweichung (Basispunkte)",
       "commissionBpsLabel": "Gebühren (bps)",
+      "commissionBpsHelp": "Leer lassen für die Gebühr der Börse",
       "executionModeLabel": "Ausführungsmodus",
       "executionModeDirectDb": "Direkte DB",
       "executionModeZmqReplay": "ZMQ-Wiedergabe",

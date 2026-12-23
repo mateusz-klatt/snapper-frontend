@@ -96,6 +96,7 @@
       "quantity": "Քանակ",
       "price": "Գին",
       "stopPrice": "Stop գին",
+      "value": "Հանձնարարականի արժեքը",
       "mode": "Ռեժիմ",
       "wallet": "Դրամապանակ",
       "type": "Տեսակ",
@@ -119,6 +120,8 @@
     "instrumentMarketDataOnlySuffix": "{{symbol}} — միայն շուկայի տվյալներ",
     "walletPaperSuffix": "{{label}} (փորձնական)",
     "walletWithMode": "{{label}} ({{mode}})",
+    "valueAtMarket": "Կախված է շուկայական գնից",
+    "liveHalted": "Իրական առևտուրը դադարեցված է։ Այս հանձնարարականը կարող է մերժվել։",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

@@ -36,7 +36,7 @@ const TableRow: React.FC<TableRowProps> = ({ row }) => {
         {formatCount(row.archivable)}
       </td>
       <td className='px-3 py-2 text-center text-xs'>
-        {row.is_stale ? <span className='text-loss-600'>{t('dbStats.stale')}</span> : '—'}
+        {row.is_stale ? <span className='text-loss-700'>{t('dbStats.stale')}</span> : '—'}
       </td>
     </tr>
   )
@@ -78,7 +78,7 @@ export const DbStatsCard: React.FC = () => {
       </header>
       {isLoading && <p className='text-sm text-muted-600'>{t('dbStats.loading')}</p>}
       {errorMessage !== null && (
-        <p className='text-sm text-loss-600'>
+        <p className='text-sm text-loss-700'>
           {t('dbStats.unavailable', { message: errorMessage })}
         </p>
       )}

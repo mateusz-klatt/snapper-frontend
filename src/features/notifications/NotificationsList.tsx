@@ -45,7 +45,7 @@ export const NotificationsList: React.FC<Readonly<NotificationsListProps>> = ({ 
 
   if (isError) {
     return (
-      <div className='py-8 text-center text-sm text-loss-500' role='alert'>
+      <div className='py-8 text-center text-sm text-loss-700' role='alert'>
         {t('error.loadFailed')}
         {error instanceof Error && (
           <div className='mt-2 text-xs text-muted-500'>{error.message}</div>

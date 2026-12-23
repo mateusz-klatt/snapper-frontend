@@ -167,6 +167,7 @@
       "initialCashLabel": "Alkukassa",
       "slippageBpsLabel": "Liukuma (bps)",
       "commissionBpsLabel": "Palkkio (bps)",
+      "commissionBpsHelp": "Jätä tyhjäksi, jos haluat käyttää pörssin palkkiota",
       "executionModeLabel": "Toteutustila",
       "executionModeDirectDb": "Suora DB",
       "executionModeZmqReplay": "ZMQ-toisto",

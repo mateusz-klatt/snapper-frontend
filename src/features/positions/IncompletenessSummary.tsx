@@ -1,5 +1,6 @@
 import React, { useId } from 'react'
 import { useTranslation } from 'react-i18next'
+import { LABEL_TONES } from '../../lib/labelTones'
 import type { PnlInstrumentContributionData, PnlTimelinePointData } from '../../types/api'
 import { formatPnlInstrumentIdentity } from './pnlInstrumentIdentity'
 
@@ -56,8 +57,8 @@ const TIER_LABEL_KEYS = {
 } as const satisfies Record<WithholdingTier, string>
 
 const TIER_CLASSES = {
-  mark_incomplete: 'border-warning-500/40 bg-warning-500/10 text-warning-600',
-  untrusted: 'border-loss-500/40 bg-loss-500/10 text-loss-600',
+  mark_incomplete: LABEL_TONES.warning,
+  untrusted: LABEL_TONES.danger,
 } as const satisfies Record<WithholdingTier, string>
 
 const SCOPE_SORT_KEYS = {
@@ -197,7 +198,7 @@ export const IncompletenessSummary: React.FC<Readonly<Props>> = ({ points }) => 
           </p>
         </div>
         <span
-          className='rounded-full border border-warning-500/40 bg-alpine-50 px-2 py-1 text-xs font-medium text-warning-600'
+          className='rounded-full border border-warning-500/40 bg-alpine-50 px-2 py-1 text-xs font-medium text-warning-700'
           data-testid='pnl-incomplete-badge'
         >
           {t('timeline.incompleteBadge', { count: incompletePointCount })}

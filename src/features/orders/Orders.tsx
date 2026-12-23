@@ -11,6 +11,7 @@ import { NumericValue } from '../../components/NumericValue'
 import { exportToCSV } from '../../lib/csvExport'
 import { readDisplayFields } from '../../lib/displayFields'
 import { formatDateTime } from '../../lib/dateFormat'
+import { LABEL_TONES } from '../../lib/labelTones'
 import {
   formatMoney,
   formatPrice,
@@ -67,26 +68,26 @@ const OrderCard: React.FC<{
   const getStatusColor = (status: string) => {
     /**
      * Order status colors are SEVERITY semantics (success/error/info),
-     * NOT financial direction — they stay on gain-* / loss-* tokens
+     * NOT financial direction — they never use the rising/falling tones,
      * so a CN user who picks the inverted convention doesn't see
      * "filled" rendered in red on a successful trade.
      */
     switch (canonicalOrderStatus(status)) {
       case 'filled':
-        return 'text-gain-400 bg-gain-900/20'
+        return LABEL_TONES.success
       case 'new':
       case 'open':
-        return 'text-info-400 bg-info-900/20'
+        return LABEL_TONES.info
       case 'cancelled':
       case 'closed':
-        return 'text-muted-400 bg-muted-900/20'
+        return LABEL_TONES.neutral
       case 'rejected':
       case 'error':
-        return 'text-loss-400 bg-loss-900/20'
+        return LABEL_TONES.danger
       case 'partially_filled':
-        return 'text-warning-400 bg-warning-900/20'
+        return LABEL_TONES.warning
       default:
-        return 'text-muted-400 bg-muted-900/20'
+        return LABEL_TONES.neutral
     }
   }
 
@@ -96,7 +97,7 @@ const OrderCard: React.FC<{
      * user's color convention (cn/hk/jp/kr default to red-up, others
      * green-up; explicit Settings override always wins).
      */
-    return side === 'buy' ? 'text-rising-400' : 'text-falling-400'
+    return side === 'buy' ? 'text-rising-700' : 'text-falling-700'
   }
 
   const locale = intlLocaleFromLanguage(i18n.language)
@@ -149,7 +150,7 @@ const OrderCard: React.FC<{
               disabled={cancelOrder.isPending}
               aria-label={t('orderCard.cancelAriaLabel', { orderId: order.clientOrderId })}
               data-testid={`cancel-order-${order.clientOrderId}`}
-              className='flex items-center gap-1 rounded-lg border border-loss-500 px-2 py-1 text-xs font-medium text-loss-500 transition-colors hover:bg-loss-900/20 disabled:opacity-50 disabled:cursor-not-allowed'
+              className='flex items-center gap-1 rounded-lg border border-loss-500 px-2 py-1 text-xs font-medium text-loss-700 transition-colors hover:bg-loss-900/20 disabled:opacity-50 disabled:cursor-not-allowed'
             >
               <X size={12} />
               {cancelOrder.isPending ? t('orderCard.cancelling') : t('orderCard.cancel')}
@@ -206,7 +207,7 @@ const OrderCard: React.FC<{
             <span
               className={clsx(
                 'inline-block rounded-full px-2 py-1 text-xs font-medium',
-                ignored.has('reduce_only') ? 'text-muted-500' : 'bg-info-900/20 text-info-400'
+                ignored.has('reduce_only') ? 'text-muted-500' : LABEL_TONES.info
               )}
               data-testid={`order-reduce-only-${order.clientOrderId}`}
             >
@@ -291,7 +292,7 @@ const ExecutionCard: React.FC<{ execution: Execution }> = ({ execution }) => {
         {fees > 0 && (
           <div>
             <div className='text-muted-500'>{t('executionCard.fees')}</div>
-            <div className='text-loss-400 text-xs font-mono'>
+            <div className='text-loss-700 text-xs font-mono'>
               <NumericValue formatted={fee} />
               {execution.feeAsset ? ` ${execution.feeAsset}` : null}
             </div>

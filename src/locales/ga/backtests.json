@@ -167,6 +167,7 @@
       "initialCashLabel": "Airgead tosaigh",
       "slippageBpsLabel": "Sleamhnú (bps)",
       "commissionBpsLabel": "Coimisiún (bps)",
+      "commissionBpsHelp": "Fág folamh é chun táille an mhalartáin a úsáid",
       "executionModeLabel": "Mód forghníomhaithe",
       "executionModeDirectDb": "DB díreach",
       "executionModeZmqReplay": "Athsheinm ZMQ",

@@ -95,8 +95,8 @@
       "unknown": "Nieznana metoda"
     },
     "statusTooltip": {
-      "reconciled": "Metoda: {{method}}. Miarydowne dowody uzgadniania są zgodne.",
-      "driftDetected": "Metode: {{method}}. Miarydowne dowody uzgadniania wykazały niezgodność.",
+      "reconciled": "Metoda: {{method}}. Miarodajne dowody uzgadniania są zgodne.",
+      "driftDetected": "Metoda: {{method}}. Miarodajne dowody uzgadniania wykazały niezgodność.",
       "openDrift": "Metoda: {{method}}. Otwarty epizod odchylenia nadal trwa. Liczba kolejnych pełnych niezgodności: {{count}}.",
       "unclassified": "Metoda: {{method}}. Klasyfikacja operatora jest wymagana przed uruchomieniem uzgadniania.",
       "notReconciled": "Metoda: {{method}}. Dowody uzgadniania nie są jeszcze kompletne.",

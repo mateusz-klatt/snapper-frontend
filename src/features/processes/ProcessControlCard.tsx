@@ -5,6 +5,8 @@ import type { HeartbeatData } from '../../hooks/useHeartbeats'
 import { LoadingSpinner } from '../../components/ui'
 import { formatDurationMs } from '../../lib/duration'
 import { formatTime } from '../../lib/dateFormat'
+import { useContainerName } from '../../hooks/useContainerName'
+import { LABEL_TONES } from '../../lib/labelTones'
 import type { AppLocale } from '../../i18n/types'
 
 interface ProcessControlCardProps {
@@ -42,7 +44,7 @@ const formatDetailValue = (value: unknown): string => {
 
 const HeartbeatIndicator: React.FC<{ heartbeat: HeartbeatData }> = ({ heartbeat }) => {
   const { t, i18n } = useTranslation('processes')
-  const color = heartbeat.healthy ? 'text-accent-400' : 'text-loss-400'
+  const color = heartbeat.healthy ? 'text-accent-700' : 'text-loss-700'
   const dot = heartbeat.healthy ? 'bg-accent-400' : 'bg-loss-400'
   const reopensAt =
     heartbeat.market_closed && heartbeat.next_open
@@ -56,12 +58,12 @@ const HeartbeatIndicator: React.FC<{ heartbeat: HeartbeatData }> = ({ heartbeat 
         <span>
           {t(`card.status.${heartbeat.status}`, { defaultValue: heartbeat.status })}
           {!heartbeat.market_closed && heartbeat.lag_ms !== undefined && (
-            <span className='opacity-70 ml-1'>({formatDurationMs(heartbeat.lag_ms)})</span>
+            <span className='ml-1'>({formatDurationMs(heartbeat.lag_ms)})</span>
           )}
         </span>
       </div>
       {heartbeat.market_closed && (
-        <span className='px-2 py-1 rounded-md text-xs font-medium text-warning-400 bg-warning-400/10'>
+        <span className={clsx('px-2 py-1 rounded-md text-xs font-medium', LABEL_TONES.warning)}>
           {t('card.marketClosed')}
           {reopensAt && <span className='ml-1'>{t('card.reopensAt', { time: reopensAt })}</span>}
         </span>
@@ -90,12 +92,13 @@ export const ProcessControlCard: React.FC<Readonly<ProcessControlCardProps>> = (
   heartbeat,
 }) => {
   const { t } = useTranslation('processes')
+  const containerName = useContainerName()
   const isRunning = status === 'running'
   const controlsBusy = isStarting || isStopping || isRestarting
   const statusColor = {
-    running: 'text-accent-400 bg-accent-400/10',
-    stopped: 'text-muted-400 bg-muted-400/10',
-    error: 'text-loss-400 bg-loss-400/10',
+    running: LABEL_TONES.success,
+    stopped: LABEL_TONES.neutral,
+    error: LABEL_TONES.danger,
   }[status]
 
   return (
@@ -114,7 +117,7 @@ export const ProcessControlCard: React.FC<Readonly<ProcessControlCardProps>> = (
               {t(`card.status.${status}`, { defaultValue: status })}
             </span>
             {statusBadge && (
-              <span className='px-2 py-1 rounded-md text-xs font-medium text-info-400 bg-info-400/10'>
+              <span className={clsx('px-2 py-1 rounded-md text-xs font-medium', LABEL_TONES.info)}>
                 {statusBadge}
               </span>
             )}
@@ -127,7 +130,7 @@ export const ProcessControlCard: React.FC<Readonly<ProcessControlCardProps>> = (
         <div className='space-y-1'>
           {Object.entries(details).map(([key, value]) => (
             <div key={key} className='flex gap-2 text-xs'>
-              <span className='text-muted-400 font-medium shrink-0'>
+              <span className='text-muted-500 font-medium shrink-0'>
                 {t(`card.detail.${key}`, { defaultValue: formatDetailKey(key) })}:
               </span>
               <span className='text-muted-600 break-all'>{formatDetailValue(value)}</span>
@@ -144,7 +147,9 @@ export const ProcessControlCard: React.FC<Readonly<ProcessControlCardProps>> = (
           >
             <span className='w-1.5 h-1.5 rounded-full bg-info-400 shrink-0' />
             {t('card.managedRemotely', {
-              coordinator: coordinatorLabel ?? coordinator ?? t('card.remoteCoordinatorUnknown'),
+              coordinator: containerName(
+                coordinatorLabel ?? coordinator ?? t('card.remoteCoordinatorUnknown')
+              ),
             })}
           </p>
         )}
@@ -157,7 +162,7 @@ export const ProcessControlCard: React.FC<Readonly<ProcessControlCardProps>> = (
               className={clsx(
                 'flex-1 px-4 py-2 rounded-md text-sm font-medium transition-colors',
                 controlsBusy || readOnly
-                  ? 'bg-loss-400/20 text-loss-600 cursor-not-allowed'
+                  ? 'bg-loss-400/20 text-loss-700 cursor-not-allowed'
                   : 'bg-loss-600 text-white hover:bg-loss-700'
               )}
             >
@@ -178,7 +183,7 @@ export const ProcessControlCard: React.FC<Readonly<ProcessControlCardProps>> = (
               className={clsx(
                 'flex-1 px-4 py-2 rounded-md text-sm font-medium transition-colors',
                 controlsBusy || readOnly
-                  ? 'bg-accent-400/20 text-accent-300 cursor-not-allowed'
+                  ? 'bg-accent-400/20 text-accent-700 cursor-not-allowed'
                   : 'bg-accent-600 text-white hover:bg-accent-700'
               )}
             >

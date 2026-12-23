@@ -167,6 +167,7 @@
       "initialCashLabel": "Startkapital",
       "slippageBpsLabel": "Prisglidning (bps)",
       "commissionBpsLabel": "Courtage (bps)",
+      "commissionBpsHelp": "Lämna tomt för att använda börsens avgift",
       "executionModeLabel": "Utförandeläge",
       "executionModeDirectDb": "Direkt DB",
       "executionModeZmqReplay": "ZMQ-uppspelning",

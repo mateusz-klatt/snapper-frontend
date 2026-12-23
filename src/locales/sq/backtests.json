@@ -167,6 +167,7 @@
       "initialCashLabel": "Kapitali fillestar",
       "slippageBpsLabel": "Rrëshqitja (bps)",
       "commissionBpsLabel": "Komisioni (bps)",
+      "commissionBpsHelp": "Lëreni bosh për të përdorur tarifën e bursës",
       "executionModeLabel": "Modaliteti i ekzekutimit",
       "executionModeDirectDb": "DB e drejtpërdrejtë",
       "executionModeZmqReplay": "Riluajtje ZMQ",

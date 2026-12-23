@@ -23,7 +23,7 @@ const TARGET_EXCHANGE_OPTIONS: TargetExchange[] = ['paper', 'kraken', 'kraken_fu
 const INPUT_CLASS =
   'w-full px-3 py-2 bg-alpine-50 border border-dark-600 rounded-md text-alpine-900 focus:outline-hidden focus:ring-2 focus:ring-brand-500'
 const LABEL_CLASS = 'block text-sm font-medium text-muted-700 mb-2'
-const HELP_CLASS = 'mt-1 text-xs text-muted-400'
+const HELP_CLASS = 'mt-1 text-xs text-muted-500'
 
 export const BacktestCreateForm: React.FC<Readonly<BacktestCreateFormProps>> = ({
   open,
@@ -48,7 +48,7 @@ export const BacktestCreateForm: React.FC<Readonly<BacktestCreateFormProps>> = (
   const [initialCash, setInitialCash] = useState<string>('10000')
   const [executionMode, setExecutionMode] = useState<string>('direct_db')
   const [slippageBps, setSlippageBps] = useState<string>('0')
-  const [commissionBps, setCommissionBps] = useState<string>('0')
+  const [commissionBps, setCommissionBps] = useState<string>('')
   const [targetExchange, setTargetExchange] = useState<string>('')
   const [clientError, setClientError] = useState<string | null>(null)
 
@@ -68,7 +68,7 @@ export const BacktestCreateForm: React.FC<Readonly<BacktestCreateFormProps>> = (
       setInitialCash('10000')
       setExecutionMode('direct_db')
       setSlippageBps('0')
-      setCommissionBps('0')
+      setCommissionBps('')
       setTargetExchange('')
       setClientError(null)
 
@@ -112,7 +112,7 @@ export const BacktestCreateForm: React.FC<Readonly<BacktestCreateFormProps>> = (
       execution_mode: executionMode,
       fill_model: 'market',
       slippage_bps: slippageBps.trim() === '' ? 0 : Number.parseFloat(slippageBps),
-      commission_bps: commissionBps.trim() === '' ? 0 : Number.parseFloat(commissionBps),
+      commission_bps: commissionBps.trim() === '' ? null : Number.parseFloat(commissionBps),
       target_execution_exchange: targetExchange === '' ? null : (targetExchange as TargetExchange),
     }
 
@@ -152,7 +152,7 @@ export const BacktestCreateForm: React.FC<Readonly<BacktestCreateFormProps>> = (
               <p className={HELP_CLASS}>{t('create.form.strategyLoading')}</p>
             )}
             {strategyClasses.error && (
-              <p className='mt-1 text-xs text-warning-400'>{t('create.form.strategyError')}</p>
+              <p className='mt-1 text-xs text-warning-700'>{t('create.form.strategyError')}</p>
             )}
           </div>
           <div>
@@ -280,7 +280,11 @@ export const BacktestCreateForm: React.FC<Readonly<BacktestCreateFormProps>> = (
               value={commissionBps}
               onChange={e => setCommissionBps(e.target.value)}
               className={INPUT_CLASS}
+              aria-describedby='backtest-commission-help'
             />
+            <p id='backtest-commission-help' className={HELP_CLASS}>
+              {t('create.form.commissionBpsHelp')}
+            </p>
           </div>
         </div>
         <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
@@ -318,7 +322,7 @@ export const BacktestCreateForm: React.FC<Readonly<BacktestCreateFormProps>> = (
             <p className={HELP_CLASS}>{t('create.form.targetExchangeHelp')}</p>
           </div>
         </div>
-        {clientError && <p className='text-sm text-loss-400'>{clientError}</p>}
+        {clientError && <p className='text-sm text-loss-700'>{clientError}</p>}
         <div className='flex justify-end space-x-3 pt-4'>
           <button
             type='button'

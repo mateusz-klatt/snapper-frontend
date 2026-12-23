@@ -54,7 +54,7 @@ export const NotificationMetricsCard: React.FC = () => {
       </header>
       {isLoading && <p className='text-sm text-muted-600'>{t('notification.loading')}</p>}
       {errorMessage !== null && (
-        <p className='text-sm text-loss-600'>
+        <p className='text-sm text-loss-700'>
           {t('notification.unavailable', { message: errorMessage })}
         </p>
       )}

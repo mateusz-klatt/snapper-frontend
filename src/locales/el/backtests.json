@@ -167,6 +167,7 @@
       "initialCashLabel": "Αρχικό κεφάλαιο",
       "slippageBpsLabel": "Ολίσθηση (bps)",
       "commissionBpsLabel": "Προμήθεια (bps)",
+      "commissionBpsHelp": "Αφήστε κενό για την προμήθεια του ανταλλακτηρίου",
       "executionModeLabel": "Λειτουργία εκτέλεσης",
       "executionModeDirectDb": "Άμεση DB",
       "executionModeZmqReplay": "Επανάληψη ZMQ",

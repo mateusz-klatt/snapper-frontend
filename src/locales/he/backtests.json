@@ -167,6 +167,7 @@
       "initialCashLabel": "מזומן התחלתי",
       "slippageBpsLabel": "החלקה (bps)",
       "commissionBpsLabel": "עמלה (bps)",
+      "commissionBpsHelp": "השאר ריק כדי להשתמש בעמלת הבורסה",
       "executionModeLabel": "מצב ביצוע",
       "executionModeDirectDb": "DB ישיר",
       "executionModeZmqReplay": "שחזור ZMQ",

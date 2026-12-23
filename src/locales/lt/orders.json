@@ -96,6 +96,7 @@
       "quantity": "Kiekis",
       "price": "Kaina",
       "stopPrice": "Stop kaina",
+      "value": "Pavedimo vertė",
       "mode": "Režimas",
       "wallet": "Piniginė",
       "type": "Tipas",
@@ -119,6 +120,8 @@
     "instrumentMarketDataOnlySuffix": "{{symbol}} — tik rinkos duomenys",
     "walletPaperSuffix": "{{label}} (demonstracinė)",
     "walletWithMode": "{{label}} ({{mode}})",
+    "valueAtMarket": "Priklauso nuo rinkos kainos",
+    "liveHalted": "Tiesioginė prekyba sustabdyta. Šis pavedimas gali būti atmestas.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

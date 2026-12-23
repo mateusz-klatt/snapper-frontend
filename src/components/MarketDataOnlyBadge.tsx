@@ -1,5 +1,6 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
+import { LABEL_TONES } from '../lib/labelTones'
 
 interface MarketDataOnlyBadgeProps {
   /**
@@ -40,7 +41,7 @@ export const MarketDataOnlyBadge: React.FC<Readonly<MarketDataOnlyBadgeProps>> =
       title={tooltip}
       aria-label={t('chrome.marketDataOnly.ariaLabel')}
       data-testid='market-data-only-badge'
-      className={`inline-flex items-center whitespace-nowrap bg-warning-500/20 text-warning-600 border border-warning-500/40 font-medium ${SIZE_CLASSES[size]} ${className}`}
+      className={`inline-flex items-center whitespace-nowrap border font-medium ${LABEL_TONES.warning} ${SIZE_CLASSES[size]} ${className}`}
     >
       {t('chrome.marketDataOnly.badge')}
     </span>

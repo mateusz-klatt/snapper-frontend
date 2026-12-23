@@ -167,6 +167,7 @@
       "initialCashLabel": "초기 현금",
       "slippageBpsLabel": "슬리피지 (bps)",
       "commissionBpsLabel": "수수료 (bps)",
+      "commissionBpsHelp": "비워 두면 거래소 수수료를 사용합니다",
       "executionModeLabel": "실행 모드",
       "executionModeDirectDb": "직접 DB",
       "executionModeZmqReplay": "ZMQ 리플레이",

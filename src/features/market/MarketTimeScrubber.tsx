@@ -112,13 +112,13 @@ export function MarketTimeScrubber({
     <div className='flex flex-col gap-2 rounded-md border border-dark-600 bg-alpine-50 p-3'>
       <div className='flex items-center gap-2 text-sm'>
         {isReplay ? (
-          <History size={16} className='text-brand-500' />
+          <History size={16} className='text-brand-700' />
         ) : (
-          <Radio size={16} className='text-rising-600' />
+          <Radio size={16} className='text-rising-700' />
         )}
         <span className='font-medium text-muted-600'>{t('scrubber.label')}</span>
         <span
-          className={`font-semibold ${isReplay ? 'text-brand-600' : 'text-rising-600'}`}
+          className={`font-semibold ${isReplay ? 'text-brand-600' : 'text-rising-700'}`}
           aria-live='polite'
         >
           {preview === null && asOf === null

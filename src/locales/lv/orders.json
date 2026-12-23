@@ -96,6 +96,7 @@
       "quantity": "Daudzums",
       "price": "Cena",
       "stopPrice": "Stop cena",
+      "value": "Rīkojuma vērtība",
       "mode": "Režīms",
       "wallet": "Maks",
       "type": "Tips",
@@ -119,6 +120,8 @@
     "instrumentMarketDataOnlySuffix": "{{symbol}} — tikai tirgus dati",
     "walletPaperSuffix": "{{label}} (demo)",
     "walletWithMode": "{{label}} ({{mode}})",
+    "valueAtMarket": "Atkarīga no tirgus cenas",
+    "liveHalted": "Tiešā tirdzniecība ir apturēta. Šis rīkojums var tikt noraidīts.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

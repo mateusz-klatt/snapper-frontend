@@ -38,7 +38,7 @@ export const TimeTravelPicker: React.FC = () => {
 
   return (
     <div className='flex items-center gap-2'>
-      <Clock size={14} className={isTimeTraveling ? 'text-brand-500' : 'text-muted-600'} />
+      <Clock size={14} className={isTimeTraveling ? 'text-brand-700' : 'text-muted-600'} />
       <input
         id='time-travel-picker'
         name='time-travel-picker'
@@ -53,7 +53,7 @@ export const TimeTravelPicker: React.FC = () => {
         <button
           type='button'
           onClick={handleClear}
-          className='rounded-md p-1 text-loss-600 hover:bg-dark-700'
+          className='rounded-md p-1 text-loss-700 hover:bg-dark-700'
           aria-label={t('chrome.timeTravel.exitAriaLabel')}
           title={t('chrome.timeTravel.exitTitle')}
         >

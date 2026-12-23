@@ -167,6 +167,7 @@
       "initialCashLabel": "प्रारंभिक नकद",
       "slippageBpsLabel": "स्लिपेज (bps)",
       "commissionBpsLabel": "कमीशन (bps)",
+      "commissionBpsHelp": "एक्सचेंज का शुल्क इस्तेमाल करने के लिए खाली छोड़ें",
       "executionModeLabel": "निष्पादन मोड",
       "executionModeDirectDb": "डायरेक्ट DB",
       "executionModeZmqReplay": "ZMQ रीप्ले",

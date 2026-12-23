@@ -1,8 +1,10 @@
 import React, { useState } from 'react'
+import clsx from 'clsx'
 import { useTranslation } from 'react-i18next'
 import { Modal } from '../../components/ui/Modal'
 import { useCreateTrailingStop } from '../../hooks/queries/positions'
 import { useIsReadOnly } from '../../hooks/useIsReadOnly'
+import { LABEL_TONES } from '../../lib/labelTones'
 import { useAuth } from '../../stores/auth'
 import { Permission } from '../../types/permissions.generated'
 import { validateTrailingStopParams } from './validation'
@@ -148,7 +150,7 @@ export const AttachTrailingStopModal: React.FC<AttachTrailingStopModalProps> = (
           </div>
           {error ? (
             <div
-              className='rounded-lg bg-loss-900/20 p-3 text-sm text-loss-400'
+              className='rounded-lg bg-loss-900/20 p-3 text-sm text-loss-700'
               data-testid='trailing-stop-error'
             >
               {error}
@@ -158,7 +160,7 @@ export const AttachTrailingStopModal: React.FC<AttachTrailingStopModalProps> = (
             <button
               type='button'
               onClick={handleClose}
-              className='rounded-lg border border-dark-600 px-4 py-2 text-sm text-muted-500 transition-colors hover:bg-muted-200'
+              className='rounded-lg border border-dark-600 px-4 py-2 text-sm text-muted-600 transition-colors hover:bg-muted-200'
             >
               {t('trailingStopModal.buttons.cancel')}
             </button>
@@ -186,14 +188,14 @@ export const AttachTrailingStopModal: React.FC<AttachTrailingStopModalProps> = (
               </div>
               <div className='flex justify-between'>
                 <span className='text-muted-500'>{t('trailingStopModal.trailingDistance')}</span>
-                <span className='font-mono text-brand-400'>
+                <span className='font-mono text-brand-700'>
                   {Number.parseFloat(trailingPct).toFixed(1)}%
                 </span>
               </div>
               {minLockPct && Number.parseFloat(minLockPct) > 0 ? (
                 <div className='flex justify-between'>
                   <span className='text-muted-500'>{t('trailingStopModal.minLockProfit')}</span>
-                  <span className='font-mono text-rising-400'>
+                  <span className='font-mono text-rising-700'>
                     {Number.parseFloat(minLockPct).toFixed(1)}%
                   </span>
                 </div>
@@ -201,7 +203,7 @@ export const AttachTrailingStopModal: React.FC<AttachTrailingStopModalProps> = (
             </div>
           </div>
           {minLockPct && Number.parseFloat(minLockPct) > 0 ? (
-            <div className='rounded-lg bg-yellow-900/20 p-3 text-sm text-yellow-400'>
+            <div className={clsx('rounded-lg p-3 text-sm', LABEL_TONES.warning)}>
               {t('trailingStopModal.minLockWarning', { minLockPct })}
             </div>
           ) : null}
@@ -210,7 +212,7 @@ export const AttachTrailingStopModal: React.FC<AttachTrailingStopModalProps> = (
               type='button'
               onClick={() => setConfirming(false)}
               disabled={createTrailingStop.isPending}
-              className='rounded-lg border border-dark-600 px-4 py-2 text-sm text-muted-500 transition-colors hover:bg-muted-200 disabled:opacity-50'
+              className='rounded-lg border border-dark-600 px-4 py-2 text-sm text-muted-600 transition-colors hover:bg-muted-200 disabled:opacity-50'
             >
               {t('trailingStopModal.buttons.back')}
             </button>

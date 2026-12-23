@@ -259,10 +259,10 @@ export const StrategyLaunchModal: React.FC<Readonly<StrategyLaunchModalProps>> =
               </p>
             )}
             {processSchema.isLoading && (
-              <p className='mt-2 text-xs text-muted-400'>{t('launchModal.loadingDefaults')}</p>
+              <p className='mt-2 text-xs text-muted-500'>{t('launchModal.loadingDefaults')}</p>
             )}
             {processSchema.error && (
-              <p className='mt-2 text-xs text-warning-400'>{t('launchModal.loadDefaultsError')}</p>
+              <p className='mt-2 text-xs text-warning-700'>{t('launchModal.loadDefaultsError')}</p>
             )}
           </div>
           {isScoped && (
@@ -304,7 +304,7 @@ export const StrategyLaunchModal: React.FC<Readonly<StrategyLaunchModalProps>> =
                 className='w-full px-3 py-2 bg-alpine-50 border border-dark-600 rounded-md text-alpine-900 focus:outline-hidden focus:ring-2 focus:ring-brand-500'
                 required
               />
-              <p className='mt-1 text-xs text-muted-400'>{t('launchModal.processNameHelp')}</p>
+              <p className='mt-1 text-xs text-muted-500'>{t('launchModal.processNameHelp')}</p>
             </div>
             <div>
               <label
@@ -322,7 +322,7 @@ export const StrategyLaunchModal: React.FC<Readonly<StrategyLaunchModalProps>> =
                 className='w-full px-3 py-2 bg-alpine-50 border border-dark-600 rounded-md text-alpine-900 focus:outline-hidden focus:ring-2 focus:ring-brand-500'
                 required
               />
-              <p className='mt-1 text-xs text-muted-400'>{t('launchModal.instanceNameHelp')}</p>
+              <p className='mt-1 text-xs text-muted-500'>{t('launchModal.instanceNameHelp')}</p>
             </div>
           </div>
           <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
@@ -342,7 +342,7 @@ export const StrategyLaunchModal: React.FC<Readonly<StrategyLaunchModalProps>> =
                 <option value='thread'>{t('launchModal.executionModeThread')}</option>
                 <option value='process'>{t('launchModal.executionModeProcess')}</option>
               </select>
-              <p className='mt-1 text-xs text-muted-400'>{t('launchModal.executionModeHelp')}</p>
+              <p className='mt-1 text-xs text-muted-500'>{t('launchModal.executionModeHelp')}</p>
             </div>
             <div className='space-y-2'>
               <span className='block text-sm font-medium text-muted-700 mb-2'>
@@ -353,7 +353,7 @@ export const StrategyLaunchModal: React.FC<Readonly<StrategyLaunchModalProps>> =
                   id='strategy-launch-autostart'
                   name='autostart'
                   type='checkbox'
-                  className='mr-2 text-info-500 focus:ring-brand-500'
+                  className='mr-2 text-info-600 focus:ring-brand-500'
                   checked={canStart && autostart}
                   onChange={e => setAutostart(e.target.checked)}
                   disabled={!canStart}
@@ -365,7 +365,7 @@ export const StrategyLaunchModal: React.FC<Readonly<StrategyLaunchModalProps>> =
                   id='strategy-launch-start-immediately'
                   name='start_immediately'
                   type='checkbox'
-                  className='mr-2 text-info-500 focus:ring-brand-500'
+                  className='mr-2 text-info-600 focus:ring-brand-500'
                   checked={canStart && startImmediately}
                   onChange={e => setStartImmediately(e.target.checked)}
                   disabled={!canStart}
@@ -390,7 +390,7 @@ export const StrategyLaunchModal: React.FC<Readonly<StrategyLaunchModalProps>> =
               className='w-full px-3 py-2 bg-alpine-50 border border-dark-600 rounded-md text-alpine-900 focus:outline-hidden focus:ring-2 focus:ring-brand-500'
               placeholder={t('launchModal.notePlaceholder')}
             />
-            <p className='mt-1 text-xs text-muted-400'>{t('launchModal.noteHelp')}</p>
+            <p className='mt-1 text-xs text-muted-500'>{t('launchModal.noteHelp')}</p>
           </div>
           <div className='flex justify-end space-x-3 pt-4'>
             <button

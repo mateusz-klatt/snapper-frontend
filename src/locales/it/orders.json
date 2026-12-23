@@ -96,6 +96,7 @@
       "quantity": "Quantità",
       "price": "Prezzo",
       "stopPrice": "Prezzo stop",
+      "value": "Valore dell'ordine",
       "mode": "Modalità",
       "wallet": "Wallet",
       "type": "Tipo",
@@ -119,6 +120,8 @@
     "instrumentMarketDataOnlySuffix": "{{symbol}} — solo dati di mercato",
     "walletPaperSuffix": "{{label}} (demo)",
     "walletWithMode": "{{label}} ({{mode}})",
+    "valueAtMarket": "Dipende dal prezzo di mercato",
+    "liveHalted": "Il trading live è sospeso. Questo ordine potrebbe essere rifiutato.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

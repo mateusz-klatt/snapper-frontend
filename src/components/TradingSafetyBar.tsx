@@ -11,19 +11,11 @@ import {
   ShieldCheck,
   ShieldOff,
 } from 'lucide-react'
-import { useLiveHaltStatus, useLiveTradingMode } from '../hooks/queries/live-safety'
-import { useNow } from '../hooks/useNow'
+import { useLiveSafety } from '../hooks/useLiveSafety'
 import { formatDateTime, formatTime } from '../lib/dateFormat'
+import { fenceLiveHaltReads } from '../lib/liveSafetyFence'
 import {
-  fenceLiveHaltReads,
-  useLiveHaltFenceStore,
-  useLiveTradingModeFenceStore,
-} from '../lib/liveSafetyFence'
-import {
-  LIVE_SAFETY_CLOCK_TICK_MS,
-  deriveHaltLatchDisplay,
   deriveHaltProtectionWarning,
-  deriveTradingModeDisplay,
   summarizeHaltCancels,
   type HaltLatchDisplayState,
   type TradingModeDisplayState,
@@ -120,38 +112,11 @@ export const TradingSafetyBar: React.FC = () => {
   const { t } = useTranslation('common')
   const queryClient = useQueryClient()
   const locale = useAppStore(s => s.locale)
-  const now = useNow(LIVE_SAFETY_CLOCK_TICK_MS)
-  const modeFenceEpoch = useLiveTradingModeFenceStore(s => s.epoch)
-  const haltFenceEpoch = useLiveHaltFenceStore(s => s.epoch)
   const [detailsOpen, setDetailsOpen] = useState(false)
   const detailsId = useId()
   const latchIndicatorRef = useRef<HTMLSpanElement>(null)
 
-  const modeQuery = useLiveTradingMode()
-  const latchQuery = useLiveHaltStatus()
-
-  const mode = deriveTradingModeDisplay(
-    {
-      authorized: modeQuery.authorized,
-      isPending: modeQuery.isPending,
-      isFetching: modeQuery.isFetching,
-      data: modeQuery.data,
-      error: modeQuery.error,
-    },
-    now,
-    modeFenceEpoch
-  )
-  const latch = deriveHaltLatchDisplay(
-    {
-      authorized: latchQuery.authorized,
-      isPending: latchQuery.isPending,
-      isFetching: latchQuery.isFetching,
-      data: latchQuery.data,
-      error: latchQuery.error,
-    },
-    now,
-    haltFenceEpoch
-  )
+  const { mode, latch, refetchLatch } = useLiveSafety()
 
   const refreshLatch = () => {
     fenceLiveHaltReads(queryClient, { refetch: true })
@@ -250,7 +215,7 @@ export const TradingSafetyBar: React.FC = () => {
             latch={latch}
             onRefreshStatus={refreshLatch}
             onReviewOpen={() => {
-              void latchQuery.refetch()
+              void refetchLatch()
             }}
             returnFocusRef={latchIndicatorRef}
           />

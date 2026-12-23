@@ -167,6 +167,7 @@
       "initialCashLabel": "Sākuma kapitāls",
       "slippageBpsLabel": "Slīde (bps)",
       "commissionBpsLabel": "Komisija (bps)",
+      "commissionBpsHelp": "Atstājiet tukšu, lai izmantotu biržas komisiju",
       "executionModeLabel": "Izpildes režīms",
       "executionModeDirectDb": "Tiešais DB",
       "executionModeZmqReplay": "ZMQ atkārtojums",

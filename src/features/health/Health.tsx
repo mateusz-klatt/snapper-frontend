@@ -36,12 +36,12 @@ const StatusIndicator: React.FC<{ status: string; showLabel: boolean }> = ({
         return { color: 'bg-muted-400', label: t('status.stopped'), textColor: 'text-muted-600' }
       case 'error':
       case 'failed':
-        return { color: 'bg-loss-500', label: t('status.error'), textColor: 'text-loss-600' }
+        return { color: 'bg-loss-500', label: t('status.error'), textColor: 'text-loss-700' }
       case 'warning':
         return {
           color: 'bg-warning-500',
           label: t('status.warning'),
-          textColor: 'text-warning-600',
+          textColor: 'text-warning-700',
         }
       default:
         return { color: 'bg-info-500', label: t('status.completed'), textColor: 'text-info-600' }
@@ -162,7 +162,7 @@ const MetricCard: React.FC<{ metric: HealthMetric }> = ({ metric }) => {
         </div>
         <div className='text-lg font-bold shrink-0'>{metric.value}</div>
       </div>
-      <p className='text-xs opacity-80'>{metric.description}</p>
+      <p className='text-xs'>{metric.description}</p>
     </div>
   )
 }

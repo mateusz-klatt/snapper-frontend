@@ -22,7 +22,7 @@ const UserManagement: React.FC<UserManagementProps> = ({ readOnly: inheritedRead
   if (!hasPermission(Permission.READ_USERS) && !canManage) {
     return (
       <div className='flex flex-col items-center justify-center min-h-[60vh] text-center'>
-        <Users className='w-16 h-16 text-muted-400 mb-4' />
+        <Users className='w-16 h-16 text-muted-500 mb-4' />
         <h2 className='text-xl font-semibold text-alpine-900 mb-2'>
           {t('users.accessDenied.title')}
         </h2>

@@ -68,7 +68,7 @@ export function ConfigSnippetGenerator({
           readOnly
           rows={14}
           value={snippet}
-          className='w-full font-mono text-xs p-3 rounded-lg border border-dark-600 bg-dark-700 text-muted-100'
+          className='w-full font-mono text-xs p-3 rounded-lg border border-dark-600 bg-dark-700 text-alpine-900'
         />
         <p className='mt-2 text-xs text-muted-600'>
           {researcher ? t('researchers.snippetHelp') : t('snippet.snippetHelp')}

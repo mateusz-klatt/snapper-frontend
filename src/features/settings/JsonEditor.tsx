@@ -85,7 +85,7 @@ export const JsonEditor: React.FC<Readonly<JsonEditorProps>> = ({
           </div>
         </div>
         {parseError && (
-          <div className='mb-3 p-2 rounded bg-loss-500/10 border border-loss-500/30 text-loss-400 text-xs'>
+          <div className='mb-3 p-2 rounded bg-loss-500/10 border border-loss-500/30 text-loss-700 text-xs'>
             <div className='flex items-center gap-2'>
               <XCircle className='w-4 h-4' />
               <span>{t('jsonEditor.parseError', { message: parseError })}</span>
@@ -211,7 +211,7 @@ const ArrayEditor: React.FC<Readonly<JsonValueEditorProps>> = ({
               <button
                 type='button'
                 onClick={() => handleRemoveItem(index)}
-                className='mt-6 text-xs px-2 py-1 rounded bg-loss-500/10 text-loss-400 hover:bg-loss-500/20 flex items-center gap-1'
+                className='mt-6 text-xs px-2 py-1 rounded bg-loss-500/10 text-loss-700 hover:bg-loss-500/20 flex items-center gap-1'
               >
                 <Trash2 className='w-3 h-3' />
                 {t('jsonEditor.remove')}
@@ -307,7 +307,7 @@ const PrimitiveEditor: React.FC<Readonly<JsonValueEditorProps>> = ({
           checked={value}
           onChange={e => onChange(e.target.checked)}
           disabled={readOnly}
-          className='w-4 h-4 text-primary-500 bg-alpine-50 border-dark-600 rounded focus:ring-primary-500'
+          className='w-4 h-4 text-brand-600 bg-alpine-50 border-dark-600 rounded focus:ring-primary-500'
         />
         <span className='text-sm text-muted-600'>
           {value ? t('booleanValue.true') : t('booleanValue.false')}

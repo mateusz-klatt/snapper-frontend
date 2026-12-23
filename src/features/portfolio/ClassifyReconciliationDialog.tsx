@@ -107,7 +107,7 @@ export const ClassifyReconciliationDialog: React.FC<
         )}
         {!resolving && error !== null && (
           <div
-            className='flex items-start gap-2 rounded-lg border border-warning-500/40 bg-warning-500/10 px-4 py-3 text-sm text-warning-600'
+            className='flex items-start gap-2 rounded-lg border border-warning-500/40 bg-warning-500/10 px-4 py-3 text-sm text-warning-700'
             data-testid='classify-load-error'
           >
             <AlertTriangle className='mt-0.5 h-4 w-4 shrink-0' />
@@ -116,7 +116,7 @@ export const ClassifyReconciliationDialog: React.FC<
         )}
         {payload !== null && matches.length === 0 && (
           <div
-            className='flex items-start gap-2 rounded-lg border border-warning-500/40 bg-warning-500/10 px-4 py-3 text-sm text-warning-600'
+            className='flex items-start gap-2 rounded-lg border border-warning-500/40 bg-warning-500/10 px-4 py-3 text-sm text-warning-700'
             data-testid='classify-no-credential'
           >
             <AlertTriangle className='mt-0.5 h-4 w-4 shrink-0' />
@@ -125,7 +125,7 @@ export const ClassifyReconciliationDialog: React.FC<
         )}
         {payload !== null && matches.length > 1 && (
           <div
-            className='flex items-start gap-2 rounded-lg border border-warning-500/40 bg-warning-500/10 px-4 py-3 text-sm text-warning-600'
+            className='flex items-start gap-2 rounded-lg border border-warning-500/40 bg-warning-500/10 px-4 py-3 text-sm text-warning-700'
             data-testid='classify-ambiguous-credential'
           >
             <AlertTriangle className='mt-0.5 h-4 w-4 shrink-0' />
@@ -163,7 +163,7 @@ export const ClassifyReconciliationDialog: React.FC<
           ))}
         </div>
 
-        <div className='flex items-start gap-2 rounded-lg border border-warning-500/40 bg-warning-500/10 px-4 py-3 text-sm text-warning-600'>
+        <div className='flex items-start gap-2 rounded-lg border border-warning-500/40 bg-warning-500/10 px-4 py-3 text-sm text-warning-700'>
           <AlertTriangle className='mt-0.5 h-4 w-4 shrink-0' />
           <span>{t('reconciliation.classify.immutabilityWarning')}</span>
         </div>

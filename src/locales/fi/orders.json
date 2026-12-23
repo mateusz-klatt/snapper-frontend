@@ -96,6 +96,7 @@
       "quantity": "Määrä",
       "price": "Hinta",
       "stopPrice": "Stop-hinta",
+      "value": "Toimeksiannon arvo",
       "mode": "Tila",
       "wallet": "Lompakko",
       "type": "Tyyppi",
@@ -119,6 +120,8 @@
     "instrumentMarketDataOnlySuffix": "{{symbol}} — vain markkinatiedot",
     "walletPaperSuffix": "{{label}} (demo)",
     "walletWithMode": "{{label}} ({{mode}})",
+    "valueAtMarket": "Riippuu markkinahinnasta",
+    "liveHalted": "Live-kaupankäynti on pysäytetty. Tämä toimeksianto voidaan hylätä.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

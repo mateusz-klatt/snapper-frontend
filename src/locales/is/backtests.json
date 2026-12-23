@@ -167,6 +167,7 @@
       "initialCashLabel": "Upphafsfé",
       "slippageBpsLabel": "Skrik (bps)",
       "commissionBpsLabel": "Þóknun (bps)",
+      "commissionBpsHelp": "Skildu eftir autt til að nota þóknun kauphallarinnar",
       "executionModeLabel": "Framkvæmdarhamur",
       "executionModeDirectDb": "Beint DB",
       "executionModeZmqReplay": "ZMQ endurspilun",

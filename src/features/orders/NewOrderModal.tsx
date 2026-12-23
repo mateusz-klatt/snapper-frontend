@@ -9,7 +9,10 @@ import { useExchanges, useExchangeInstrumentsDetail } from '../../hooks/queries/
 import { useCreateOrder } from '../../hooks/queries/orders'
 import { useWallets } from '../../hooks/queries/wallets'
 import { APIError } from '../../lib/apiClient'
+import { formatNumber } from '../../lib/utils'
 import { lookupOrderErrorMessageKey } from './errorMessages'
+import { LiveHaltNotice } from './LiveHaltNotice'
+import { OrderValueRow } from './OrderValueRow'
 import { useAppStore } from '../../stores/app'
 import { useAuth } from '../../stores/auth'
 import { useIsReadOnly } from '../../hooks/useIsReadOnly'
@@ -216,6 +219,8 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
 
   const needsPrice = orderType === 'limit' || orderType === 'stop_limit'
   const needsStopPrice = orderType === 'stop' || orderType === 'stop_limit'
+  const pricedBy = needsPrice ? price : stopPrice
+  const orderPrice = orderType === 'market' ? null : Number.parseFloat(pricedBy)
   const supportsPostOnly =
     mode === 'live' &&
     ((exchange === 'kraken' && needsPrice) ||
@@ -430,7 +435,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
         </h3>
 
         {error && (
-          <div className='mb-4 rounded-lg bg-loss-900/20 border border-loss-600 px-4 py-2 text-sm text-loss-400'>
+          <div className='mb-4 rounded-lg bg-loss-900/20 border border-loss-600 px-4 py-2 text-sm text-loss-700'>
             {error}
           </div>
         )}
@@ -438,7 +443,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
         {instrumentNotice && (confirming || !selectedIsMarketDataOnly) && (
           <p
             role='alert'
-            className='mb-4 rounded-lg border border-warning-500/40 bg-warning-500/10 px-3 py-2 text-sm text-warning-600'
+            className='mb-4 rounded-lg border border-warning-500/40 bg-warning-500/10 px-3 py-2 text-sm text-warning-700'
           >
             {instrumentNotice}
           </p>
@@ -459,7 +464,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
                 <span className='text-muted-500'>{t('newOrderModal.fields.side')}</span>
                 <span
                   className={
-                    side === 'buy' ? 'text-rising-400 font-medium' : 'text-falling-400 font-medium'
+                    side === 'buy' ? 'text-rising-700 font-medium' : 'text-falling-700 font-medium'
                   }
                 >
                   {t(`newOrderModal.sideOptions.${side}`, { defaultValue: side.toUpperCase() })}
@@ -475,7 +480,12 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
               </div>
               <div className='flex justify-between'>
                 <span className='text-muted-500'>{t('newOrderModal.fields.quantity')}</span>
-                <span className='text-alpine-900 font-medium'>{quantity}</span>
+                <span className='text-alpine-900 font-medium'>
+                  {formatNumber(Number.parseFloat(quantity), {
+                    maximumFractionDigits: 20,
+                    useGrouping: false,
+                  })}
+                </span>
               </div>
               {needsPrice && (
                 <div className='flex justify-between'>
@@ -493,6 +503,12 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
                   </span>
                 </div>
               )}
+              <OrderValueRow
+                quantity={Number.parseFloat(quantity)}
+                price={orderPrice}
+                quote={quote}
+                instrumentKind={instrument?.instrument_kind}
+              />
               {effectivePostOnly && (
                 <div className='text-alpine-900'>{t('newOrderModal.fields.postOnly')}</div>
               )}
@@ -506,12 +522,13 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
               <div className='flex justify-between'>
                 <span className='text-muted-500'>{t('newOrderModal.fields.mode')}</span>
                 <span
-                  className={mode === 'live' ? 'font-medium text-warning-600' : 'text-alpine-900'}
+                  className={mode === 'live' ? 'font-medium text-warning-700' : 'text-alpine-900'}
                 >
                   {t(`newOrderModal.modeOptions.${mode}`)}
                 </span>
               </div>
             </div>
+            {mode === 'live' && <LiveHaltNotice />}
             <div className='flex justify-end gap-3 pt-2'>
               <button
                 type='button'
@@ -566,7 +583,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
             {selectedIsMarketDataOnly && (
               <p
                 role='alert'
-                className='rounded-lg border border-warning-500/40 bg-warning-500/10 px-3 py-2 text-xs text-warning-600'
+                className='rounded-lg border border-warning-500/40 bg-warning-500/10 px-3 py-2 text-xs text-warning-700'
               >
                 {instrumentNotice}
               </p>
@@ -664,7 +681,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
                   data-testid='new-order-mode-display'
                   className={
                     mode === 'live'
-                      ? 'flex w-full items-center rounded-xl border border-warning-500/40 bg-warning-500/10 px-3 py-2 text-sm font-medium text-warning-600'
+                      ? 'flex w-full items-center rounded-xl border border-warning-500/40 bg-warning-500/10 px-3 py-2 text-sm font-medium text-warning-700'
                       : 'flex w-full items-center rounded-xl border border-dark-600 bg-dark-700 px-3 py-2 text-sm text-alpine-900'
                   }
                 >

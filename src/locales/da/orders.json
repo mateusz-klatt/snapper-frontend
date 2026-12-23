@@ -96,6 +96,7 @@
       "quantity": "Mængde",
       "price": "Pris",
       "stopPrice": "Stoppris",
+      "value": "Ordreværdi",
       "mode": "Tilstand",
       "wallet": "Wallet",
       "type": "Type",
@@ -119,6 +120,8 @@
     "instrumentMarketDataOnlySuffix": "{{symbol}} — kun markedsdata",
     "walletPaperSuffix": "{{label}} (demo)",
     "walletWithMode": "{{label}} ({{mode}})",
+    "valueAtMarket": "Afhænger af markedsprisen",
+    "liveHalted": "Livehandel er standset. Denne ordre kan blive afvist.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",
