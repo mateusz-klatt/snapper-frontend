@@ -167,6 +167,7 @@
       "initialCashLabel": "Capital initial",
       "slippageBpsLabel": "Glissement (bps)",
       "commissionBpsLabel": "Commission (points de base)",
+      "commissionBpsHelp": "Laisser vide pour appliquer les frais de la plateforme",
       "executionModeLabel": "Mode d'exécution",
       "executionModeDirectDb": "DB directe",
       "executionModeZmqReplay": "Relecture ZMQ",

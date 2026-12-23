@@ -48,7 +48,7 @@ export const BacktestCreateForm: React.FC<Readonly<BacktestCreateFormProps>> = (
   const [initialCash, setInitialCash] = useState<string>('10000')
   const [executionMode, setExecutionMode] = useState<string>('direct_db')
   const [slippageBps, setSlippageBps] = useState<string>('0')
-  const [commissionBps, setCommissionBps] = useState<string>('0')
+  const [commissionBps, setCommissionBps] = useState<string>('')
   const [targetExchange, setTargetExchange] = useState<string>('')
   const [clientError, setClientError] = useState<string | null>(null)
 
@@ -68,7 +68,7 @@ export const BacktestCreateForm: React.FC<Readonly<BacktestCreateFormProps>> = (
       setInitialCash('10000')
       setExecutionMode('direct_db')
       setSlippageBps('0')
-      setCommissionBps('0')
+      setCommissionBps('')
       setTargetExchange('')
       setClientError(null)
 
@@ -112,7 +112,7 @@ export const BacktestCreateForm: React.FC<Readonly<BacktestCreateFormProps>> = (
       execution_mode: executionMode,
       fill_model: 'market',
       slippage_bps: slippageBps.trim() === '' ? 0 : Number.parseFloat(slippageBps),
-      commission_bps: commissionBps.trim() === '' ? 0 : Number.parseFloat(commissionBps),
+      commission_bps: commissionBps.trim() === '' ? null : Number.parseFloat(commissionBps),
       target_execution_exchange: targetExchange === '' ? null : (targetExchange as TargetExchange),
     }
 
@@ -280,7 +280,11 @@ export const BacktestCreateForm: React.FC<Readonly<BacktestCreateFormProps>> = (
               value={commissionBps}
               onChange={e => setCommissionBps(e.target.value)}
               className={INPUT_CLASS}
+              aria-describedby='backtest-commission-help'
             />
+            <p id='backtest-commission-help' className={HELP_CLASS}>
+              {t('create.form.commissionBpsHelp')}
+            </p>
           </div>
         </div>
         <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>

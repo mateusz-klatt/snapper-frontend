@@ -167,6 +167,7 @@
       "initialCashLabel": "Սկզբնական կանխիկ",
       "slippageBpsLabel": "Սահք (bps)",
       "commissionBpsLabel": "Միջնորդավճար (bps)",
+      "commissionBpsHelp": "Թողեք դատարկ՝ բորսայի միջնորդավճարն օգտագործելու համար",
       "executionModeLabel": "Կատարման ռեժիմ",
       "executionModeDirectDb": "Ուղիղ DB",
       "executionModeZmqReplay": "ZMQ վերարտադրում",

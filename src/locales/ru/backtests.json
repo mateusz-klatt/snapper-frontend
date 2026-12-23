@@ -167,6 +167,7 @@
       "initialCashLabel": "Начальный капитал",
       "slippageBpsLabel": "Проскальзывание (bps)",
       "commissionBpsLabel": "Комиссия (bps)",
+      "commissionBpsHelp": "Оставьте пустым, чтобы использовать комиссию биржи",
       "executionModeLabel": "Режим исполнения",
       "executionModeDirectDb": "Прямой доступ к DB",
       "executionModeZmqReplay": "Воспроизведение ZMQ",

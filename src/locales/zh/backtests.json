@@ -167,6 +167,7 @@
       "initialCashLabel": "初始资金",
       "slippageBpsLabel": "滑点（bps）",
       "commissionBpsLabel": "手续费（bps）",
+      "commissionBpsHelp": "留空则使用交易所的手续费",
       "executionModeLabel": "执行模式",
       "executionModeDirectDb": "直连 DB",
       "executionModeZmqReplay": "ZMQ 回放",
