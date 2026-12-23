@@ -58,9 +58,6 @@ export const MAX_CHART_BARS = 5000
 /** How many of the most-recent bars to show on first render (keeps the user off the left edge). */
 export const DEFAULT_VISIBLE_BARS = 120
 
-/** Maximum widening multiplier when scanning back across gaps (weekends / illiquidity). */
-export const MAX_BACKSCAN_WINDOWS = 8
-
 /** Lockout (ms) after a programmatic timeframe switch before auto-LOD may fire again. */
 export const LOD_DWELL_MS = 750
 
@@ -229,31 +226,6 @@ export function shouldFetchOlder({
   }
 
   return barsBefore < threshold
-}
-
-export interface IsoRange {
-  start: string
-  end: string
-}
-
-/**
- * Compute the `[start, end]` window (ISO-8601 UTC) for the next older page,
- * ending just before the oldest known bar. `scanWindows` widens the lookback
- * to skip gaps (weekends / illiquid instruments).
- */
-export function olderRange(
-  oldestOpenMs: number,
-  tfSeconds: number,
-  pageBars: number,
-  scanWindows = 1
-): IsoRange {
-  const endMs = oldestOpenMs - 1000
-  const startMs = endMs - pageBars * tfSeconds * 1000 * scanWindows
-
-  return {
-    start: new Date(startMs).toISOString(),
-    end: new Date(endMs).toISOString(),
-  }
 }
 
 export interface PrependResult {

@@ -16,7 +16,6 @@ import {
   mergeOlder,
   mergeAuthoritative,
   sameCandleValues,
-  olderRange,
   shiftLogicalSpan,
   shouldFetchOlder,
   toChartData,
@@ -300,25 +299,6 @@ describe('shouldFetchOlder', () => {
         threshold: 10,
       })
     ).toBe(true)
-  })
-})
-
-describe('olderRange', () => {
-  it('ends one second before the oldest bar and spans pageBars * tf', () => {
-    const oldest = Date.parse('2026-06-20T00:00:00Z')
-    const { start, end } = olderRange(oldest, TIMEFRAME_SECONDS['1m'], 600)
-
-    expect(Date.parse(end)).toBe(oldest - 1000)
-    expect(Date.parse(start)).toBe(oldest - 1000 - 600 * 60 * 1000)
-  })
-
-  it('widens the lookback by scanWindows', () => {
-    const oldest = Date.parse('2026-06-20T00:00:00Z')
-    const single = olderRange(oldest, 60, 600, 1)
-    const wide = olderRange(oldest, 60, 600, 3)
-
-    expect(Date.parse(single.end)).toBe(Date.parse(wide.end))
-    expect(Date.parse(single.start) - Date.parse(wide.start)).toBe(2 * 600 * 60 * 1000)
   })
 })
 

@@ -757,6 +757,11 @@ describe('MarketChart', () => {
         anchorMs: Date.parse(pin),
       },
       { context: 'future knowledge time', asOf: '2099-06-10T12:00:00Z', anchorMs: null },
+      {
+        context: 'knowledge time so young that its candles can still arrive',
+        asOf: new Date(Date.now() - 60_000).toISOString(),
+        anchorMs: null,
+      },
     ])('loads again for a $context', async ({ asOf, anchorMs }) => {
       useAppStore.setState({ asOf, isTimeTraveling: asOf !== null })
       const { rerender } = render(<MarketChart {...baseProps} anchorMs={anchorMs} />)
@@ -984,6 +989,43 @@ describe('MarketChart', () => {
       expect(mocks.series.setData).toHaveBeenCalledTimes(2)
     })
     expect(mocks.timeScale.setVisibleLogicalRange).toHaveBeenCalled()
+  })
+
+  it.each([
+    { change: 'the slider moves', next: { anchorMs: Date.parse('2026-06-19T00:00:00Z') } },
+    { change: 'the timeframe changes', next: { timeframe: '1h' as const } },
+    { change: 'the instrument changes', next: { instrument: 'BTC-USD' } },
+  ])('cancels an older page and drops its late answer when $change', async ({ next }) => {
+    mocks.getCandlesRange.mockResolvedValueOnce([candleRow('2026-06-20T00:05:00Z')])
+    const { rerender } = render(<MarketChart {...baseProps} />)
+
+    await waitFor(() => {
+      expect(mocks.series.setData).toHaveBeenCalledTimes(1)
+    })
+
+    const pending = deferred<CandleData[]>()
+
+    mocks.timeScale.getVisibleLogicalRange.mockReturnValue({ from: 0, to: 10 })
+    mocks.series.barsInLogicalRange.mockReturnValue({ barsBefore: 0, barsAfter: 0 })
+    mocks.getCandlesRange.mockReturnValueOnce(pending.promise)
+    act(() => {
+      mocks.handlerRef.current?.()
+    })
+
+    const signal = mocks.getCandlesRange.mock.lastCall?.[7] as AbortSignal
+
+    expect(signal.aborted).toBe(false)
+    mocks.getCandlesRange.mockResolvedValueOnce([candleRow('2026-06-18T23:59:00Z', 77)])
+    rerender(<MarketChart {...baseProps} {...next} />)
+    expect(signal.aborted).toBe(true)
+
+    await act(async () => {
+      pending.resolve([candleRow('2026-06-20T00:00:00Z', 99)])
+      await pending.promise
+    })
+
+    expect(mocks.series.setData).toHaveBeenCalledTimes(2)
+    expect(mocks.series.setData).toHaveBeenLastCalledWith([expect.objectContaining({ close: 77 })])
   })
 
   it('shows the older-loading indicator while paging history', async () => {
