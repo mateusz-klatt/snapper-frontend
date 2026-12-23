@@ -10,10 +10,8 @@
  */
 import {
   DEFAULT_VISIBLE_BARS,
-  FETCH_PAGE_BARS,
   LEFT_PREFETCH_BARS,
   LOD_DWELL_MS,
-  MAX_BACKSCAN_WINDOWS,
   MAX_CHART_BARS,
   TIMEFRAME_SECONDS,
   appendLive,
@@ -23,16 +21,15 @@ import {
   mergeOlder,
   mergeAuthoritative,
   sameCandleValues,
-  olderRange,
   shiftLogicalSpan,
   shouldFetchOlder,
   toChartData,
   toChartDatum,
-  type IsoRange,
   type LogicalSpan,
   type TimeframeValue,
   type WindowCandle,
 } from './chartNavigation'
+import { findOlderPage, type OlderPage, type OlderRange } from './olderHistory'
 
 /** Minimal chart surface the controller drives (wraps a lightweight-charts series + time scale). */
 export interface ChartNavAdapter {
@@ -54,9 +51,12 @@ export interface ControllerState {
   error: string | null
 }
 
+/** Read older candles. The signal is aborted once the chart no longer wants the answer. */
+export type FetchOlder = (range: OlderRange, signal: AbortSignal) => Promise<WindowCandle[]>
+
 export interface MarketChartControllerOptions {
   timeframe: TimeframeValue
-  fetchOlder: (range: IsoRange) => Promise<WindowCandle[]>
+  fetchOlder: FetchOlder
   onStateChange?: (state: ControllerState) => void
   maxBars?: number
   /** Injectable clock for the LOD dwell lockout (defaults to Date.now). */
@@ -79,14 +79,16 @@ export class MarketChartController {
   private tfSeconds: number
   private timeframe: TimeframeValue
   private destroyed = false
-  /** Bumped whenever the window's identity changes, so in-flight older fetches can be discarded. */
-  private generation = 0
+  /** Aborted once the window no longer matches the selection. Only `reset` starts a new one. */
+  private windowRequests = new AbortController()
+  /** The window was read from this instant on, so nothing lies between it and the oldest bar. */
+  private readFromMs = Number.POSITIVE_INFINITY
   private autoLod = false
   private lodLockedUntilMs = 0
   private onLodTimeframe: ((timeframe: TimeframeValue) => void) | undefined
   private readonly maxBars: number
   private readonly now: () => number
-  private fetchOlder: (range: IsoRange) => Promise<WindowCandle[]>
+  private fetchOlder: FetchOlder
   private readonly onStateChange: ((state: ControllerState) => void) | undefined
 
   constructor(options: MarketChartControllerOptions) {
@@ -99,9 +101,9 @@ export class MarketChartController {
   }
 
   /** Swap the older-history fetcher (e.g. when the instrument/exchange/timeframe change). */
-  setFetchOlder(fetchOlder: (range: IsoRange) => Promise<WindowCandle[]>): void {
+  setFetchOlder(fetchOlder: FetchOlder): void {
     this.fetchOlder = fetchOlder
-    this.generation += 1
+    this.windowRequests.abort()
   }
 
   /** Enable/disable auto level-of-detail (zoom-driven timeframe switching). */
@@ -135,7 +137,7 @@ export class MarketChartController {
 
     this.timeframe = timeframe
     this.tfSeconds = TIMEFRAME_SECONDS[timeframe]
-    this.generation += 1
+    this.windowRequests.abort()
 
     if (changed) {
       /** Dwell after a real switch so the post-switch refit doesn't immediately re-trigger LOD. */
@@ -143,16 +145,21 @@ export class MarketChartController {
     }
   }
 
-  /** Replace the window with a fresh page (new instrument/timeframe) and show the latest bars. */
-  reset(candles: readonly WindowCandle[]): void {
+  /**
+   * Replace the window with a fresh page (new instrument/timeframe) and show the latest bars.
+   * `readFromMs` is the start of the range that was read for this page.
+   */
+  reset(candles: readonly WindowCandle[], readFromMs = Number.POSITIVE_INFINITY): void {
     this.window = [...candles].sort((a, b) => a.openAtMs - b.openAtMs)
+    this.readFromMs = readFromMs
     this.historyExhausted = false
     this.olderInFlight = false
     this.error = null
     this.lastViewport = null
     this.repairViewport = null
     this.deferredAuthoritative = []
-    this.generation += 1
+    this.windowRequests.abort()
+    this.windowRequests = new AbortController()
     this.renderInitialView()
     this.emit()
   }
@@ -224,6 +231,7 @@ export class MarketChartController {
   /** Permanently release the controller. */
   destroy(): void {
     this.destroyed = true
+    this.windowRequests.abort()
     this.detach()
   }
 
@@ -444,9 +452,8 @@ export class MarketChartController {
 
     /**
      * Clear a prior exhaustion verdict once the user scrolls well clear of the
-     * left edge. A single empty backscan (e.g. a gap wider than the scan span,
-     * or a transient empty response) should not permanently block history — the
-     * next approach to the edge re-probes instead of staying stuck forever.
+     * left edge. Older candles can be backfilled while the chart is open, so the
+     * next approach to the edge asks once more instead of staying stuck forever.
      */
     if (this.historyExhausted && barsBefore !== null && barsBefore > LEFT_PREFETCH_BARS * 2) {
       this.historyExhausted = false
@@ -492,57 +499,57 @@ export class MarketChartController {
 
   private async loadOlder(capturedRange: LogicalSpan): Promise<void> {
     const oldest = this.window.at(0)
+    const { signal } = this.windowRequests
 
-    if (!oldest) {
+    /** A window that is about to be replaced must not grow with candles of the new selection. */
+    if (!oldest || signal.aborted) {
       return
     }
-
-    const generation = this.generation
 
     this.olderInFlight = true
     this.emit()
 
-    /**
-     * A request is "stale" once it is torn down or the window's identity changed
-     * mid-flight (instrument/timeframe/anchor switch). A stale request must not
-     * touch ANY shared state — not just skip applying the page, but also not set
-     * `error` from a late rejection nor clear `olderInFlight` (which a newer
-     * request may now own). So every state mutation below is gated on currency.
-     */
-    let fresh: WindowCandle[] = []
+    let page: OlderPage | null = null
     let failure: string | null = null
 
     try {
-      for (let scan = 1; scan <= MAX_BACKSCAN_WINDOWS; scan += 1) {
-        const range = olderRange(oldest.openAtMs, this.tfSeconds, FETCH_PAGE_BARS, scan)
-        const page = await this.fetchOlder(range)
+      page = await findOlderPage({
+        beforeMs: oldest.openAtMs,
+        emptyMs: oldest.openAtMs - this.readFromMs,
+        barMs: this.tfSeconds * 1000,
+        read: async range => {
+          const candles = await this.fetchOlder(range, signal)
 
-        if (this.destroyed || generation !== this.generation) {
-          return
-        }
+          signal.throwIfAborted()
 
-        fresh = page.filter(candle => candle.openAtMs < oldest.openAtMs)
-
-        if (fresh.length > 0) {
-          break
-        }
-      }
+          return candles
+        },
+      })
     } catch (error_) {
-      if (this.destroyed || generation !== this.generation) {
-        return
-      }
-
       failure = error_ instanceof Error ? error_.message : String(error_)
     }
 
-    if (failure !== null) {
-      this.error = failure
-    } else if (fresh.length === 0) {
+    /**
+     * The chart was torn down or the window's identity changed mid-flight
+     * (instrument/timeframe/anchor switch). This request must then not touch ANY
+     * shared state: not apply the page, not set `error` from a late rejection,
+     * and not clear `olderInFlight`, which a newer request may own by now.
+     */
+    if (signal.aborted) {
+      return
+    }
+
+    this.error = failure
+
+    if (failure === null && page === null) {
       this.historyExhausted = true
-      this.error = null
-    } else {
-      this.applyOlder(fresh, capturedRange)
-      this.error = null
+      this.readFromMs = Number.NEGATIVE_INFINITY
+    }
+
+    /** New bars can evict the oldest one meanwhile. The page would then leave a hole. */
+    if (page !== null && this.window.at(0)?.openAtMs === oldest.openAtMs) {
+      this.applyOlder(page.candles, capturedRange)
+      this.readFromMs = page.fromMs
     }
 
     this.olderInFlight = false

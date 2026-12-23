@@ -1,12 +1,14 @@
 import { describe, it, expect, vi, beforeEach, type Mock } from 'vitest'
-import { MarketChartController, type ChartNavAdapter } from './marketChartController'
+import {
+  MarketChartController,
+  type ChartNavAdapter,
+  type FetchOlder,
+} from './marketChartController'
 import {
   DEFAULT_VISIBLE_BARS,
   LEFT_PREFETCH_BARS,
   LOD_DWELL_MS,
-  MAX_BACKSCAN_WINDOWS,
   TIMEFRAME_SECONDS,
-  type IsoRange,
   type LogicalSpan,
   type WindowCandle,
 } from './chartNavigation'
@@ -88,7 +90,7 @@ class FakeAdapter implements ChartNavAdapter {
 const flush = (): Promise<void> => new Promise<void>(resolve => setTimeout(resolve, 0))
 
 const makeController = (
-  fetchOlder: (range: IsoRange) => Promise<WindowCandle[]>,
+  fetchOlder: FetchOlder,
   onStateChange?: (state: ReturnType<MarketChartController['getState']>) => void
 ): MarketChartController =>
   new MarketChartController({
@@ -98,10 +100,10 @@ const makeController = (
   })
 
 describe('MarketChartController', () => {
-  let fetchOlder: Mock<(range: IsoRange) => Promise<WindowCandle[]>>
+  let fetchOlder: Mock<FetchOlder>
 
   beforeEach(() => {
-    fetchOlder = vi.fn<(range: IsoRange) => Promise<WindowCandle[]>>().mockResolvedValue([])
+    fetchOlder = vi.fn<FetchOlder>().mockResolvedValue([])
   })
 
   it('starts empty', () => {
@@ -386,15 +388,14 @@ describe('MarketChartController', () => {
   })
 
   it('setFetchOlder swaps the older-history fetcher', async () => {
-    const replacement = vi
-      .fn<(range: IsoRange) => Promise<WindowCandle[]>>()
-      .mockResolvedValue([wc(30_000)])
+    const replacement = vi.fn<FetchOlder>().mockResolvedValue([wc(30_000)])
     const adapter = new FakeAdapter()
     const controller = makeController(fetchOlder)
 
     controller.reset([wc(60_000)])
     controller.attach(adapter)
     controller.setFetchOlder(replacement)
+    controller.reset([wc(60_000)])
     adapter.visibleRange = { from: 0, to: 10 }
     adapter.barsBeforeValue = 0
     controller.handleRangeChange()
@@ -411,15 +412,19 @@ describe('MarketChartController', () => {
     controller.reset([wc(600_000)])
     controller.attach(adapter)
     controller.setTimeframe('1h')
+    controller.reset([wc(600_000)])
     adapter.visibleRange = { from: 0, to: 10 }
     adapter.barsBeforeValue = 0
     controller.handleRangeChange()
     await flush()
 
-    const firstCall = fetchOlder.mock.calls[0]?.[0] as IsoRange
-    const spanMs = Date.parse(firstCall.end) - Date.parse(firstCall.start)
+    const firstRange = fetchOlder.mock.calls[0]?.[0]
 
-    expect(spanMs).toBe(600 * TIMEFRAME_SECONDS['1h'] * 1000)
+    expect(firstRange).toEqual({
+      start: new Date(600_000 - 600 * TIMEFRAME_SECONDS['1h'] * 1000).toISOString(),
+      end: new Date(600_000 - 1).toISOString(),
+      limit: 1000,
+    })
   })
 
   describe('applyLive', () => {
@@ -648,7 +653,7 @@ describe('MarketChartController', () => {
       expect(controller.getState().barCount).toBe(2)
     })
 
-    it('marks history exhausted when every scan window is empty', async () => {
+    it('marks history exhausted when nothing older exists', async () => {
       const adapter = new FakeAdapter()
       const controller = makeController(fetchOlder)
 
@@ -658,8 +663,128 @@ describe('MarketChartController', () => {
       controller.handleRangeChange()
       await flush()
 
-      expect(fetchOlder).toHaveBeenCalledTimes(MAX_BACKSCAN_WINDOWS)
+      expect(fetchOlder).toHaveBeenCalledTimes(6)
+      expect(fetchOlder.mock.lastCall?.[0].limit).toBe(1)
       expect(controller.getState().historyExhausted).toBe(true)
+    })
+
+    it('needs one request when the window already starts after a long empty stretch', async () => {
+      const adapter = new FakeAdapter()
+      const controller = makeController(fetchOlder)
+      const openAtMs = Date.parse('2026-06-15T00:00:00Z')
+
+      controller.reset([wc(openAtMs)], openAtMs - 10 * 86_400_000)
+      controller.attach(adapter)
+      setupNearEdge(adapter)
+      controller.handleRangeChange()
+      await flush()
+
+      expect(fetchOlder).toHaveBeenCalledTimes(1)
+      expect(controller.getState().historyExhausted).toBe(true)
+    })
+
+    it('needs one request to check a known end again, and shows candles added meanwhile', async () => {
+      const adapter = new FakeAdapter()
+      const controller = makeController(fetchOlder)
+
+      const approachEdge = async (): Promise<void> => {
+        adapter.barsBeforeValue = LEFT_PREFETCH_BARS * 2 + 1
+        controller.handleRangeChange()
+        fetchOlder.mockClear()
+        adapter.barsBeforeValue = 0
+        controller.handleRangeChange()
+        await flush()
+      }
+
+      controller.reset([wc(60_000)])
+      controller.attach(adapter)
+      setupNearEdge(adapter)
+      controller.handleRangeChange()
+      await flush()
+      await approachEdge()
+
+      expect(fetchOlder).toHaveBeenCalledTimes(1)
+      expect(controller.getState().historyExhausted).toBe(true)
+
+      fetchOlder.mockResolvedValue([wc(30_000)])
+      await approachEdge()
+
+      expect(controller.getState().barCount).toBe(2)
+    })
+
+    it.each([
+      { change: 'a new window', act: (c: MarketChartController) => c.reset([wc(500_000)]) },
+      { change: 'a new timeframe', act: (c: MarketChartController) => c.setTimeframe('1m') },
+      { change: 'a new source', act: (c: MarketChartController) => c.setFetchOlder(fetchOlder) },
+      { change: 'the end of the chart', act: (c: MarketChartController) => c.destroy() },
+    ])('cancels an older page on $change and ignores its late answer', async ({ act }) => {
+      const pending = deferred<WindowCandle[]>()
+
+      fetchOlder.mockReturnValueOnce(pending.promise)
+      const adapter = new FakeAdapter()
+      const controller = makeController(fetchOlder)
+
+      controller.reset([wc(60_000)])
+      controller.attach(adapter)
+      setupNearEdge(adapter)
+      controller.handleRangeChange()
+
+      const signal = fetchOlder.mock.lastCall?.[1]
+
+      expect(signal?.aborted).toBe(false)
+      act(controller)
+      expect(signal?.aborted).toBe(true)
+      adapter.setDataCalls = []
+      pending.resolve([])
+      await flush()
+
+      expect(fetchOlder).toHaveBeenCalledTimes(1)
+      expect(adapter.setDataCalls).toHaveLength(0)
+      expect(controller.getState().historyExhausted).toBe(false)
+    })
+
+    it('loads no older page between a change of the timeframe and the new window', async () => {
+      const adapter = new FakeAdapter()
+      const controller = makeController(fetchOlder)
+
+      controller.reset([wc(60_000)])
+      controller.attach(adapter)
+      setupNearEdge(adapter)
+      controller.setTimeframe('1h')
+      controller.handleRangeChange()
+      await flush()
+      expect(fetchOlder).not.toHaveBeenCalled()
+
+      controller.reset([wc(7_200_000)])
+      controller.handleRangeChange()
+      await flush()
+      expect(fetchOlder).toHaveBeenCalled()
+    })
+
+    it('drops a page that a live candle has separated from the window', async () => {
+      const pending = deferred<WindowCandle[]>()
+
+      fetchOlder.mockReturnValueOnce(pending.promise)
+      const adapter = new FakeAdapter()
+      const controller = new MarketChartController({ timeframe: '1m', fetchOlder, maxBars: 2 })
+
+      controller.reset([wc(60_000), wc(120_000)])
+      controller.attach(adapter)
+      adapter.visibleRange = { from: 1, to: 2 }
+      adapter.barsBeforeValue = 1
+      controller.handleRangeChange()
+      controller.applyLive(wc(180_000))
+      expect(adapter.setDataCalls.at(-1)).toHaveLength(2)
+      adapter.setDataCalls = []
+      pending.resolve([wc(0)])
+      await flush()
+
+      expect(adapter.setDataCalls).toHaveLength(0)
+      expect(controller.getState()).toMatchObject({
+        olderInFlight: false,
+        historyExhausted: false,
+        error: null,
+      })
     })
 
     it('does not fetch when the window is empty', async () => {

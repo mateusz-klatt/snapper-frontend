@@ -18,7 +18,11 @@ import {
   type TimeframeValue,
   type WindowCandle,
 } from './chartNavigation'
-import { MarketChartController, type ControllerState } from './marketChartController'
+import {
+  MarketChartController,
+  type ControllerState,
+  type FetchOlder,
+} from './marketChartController'
 import { LateCandleReconciler } from './lateCandleReconciler'
 
 interface MarketChartProps {
@@ -48,6 +52,12 @@ const readScope = () =>
 
 const PINNED_WINDOW_LIMIT = 8
 const PINNED_WINDOW_TTL_MS = 60_000
+
+/**
+ * A row is stored some time after its own timestamp. Until then, the answer for a knowledge time
+ * can still change, so a window for a younger one is never reused.
+ */
+const PINNED_WINDOW_SETTLED_MS = 5 * 60_000
 
 interface PinnedWindow {
   rows: CandleData[]
@@ -135,8 +145,8 @@ export function MarketChart({
     pinnedWindows.current.clear()
   }, [scopeKey])
 
-  const fetchOlder = useCallback(
-    async (range: { start: string; end: string }) => {
+  const fetchOlder = useCallback<FetchOlder>(
+    async (range, signal) => {
       if (!exchange || !instrument) {
         return []
       }
@@ -147,8 +157,9 @@ export function MarketChart({
         timeframe,
         range.start,
         range.end,
-        FETCH_PAGE_BARS,
-        asOf
+        range.limit,
+        asOf,
+        signal
       )
 
       return rows.map(toWindowCandle)
@@ -208,7 +219,7 @@ export function MarketChart({
     const end = Math.min(anchorMs ?? horizon, horizon)
     const start = end - FETCH_PAGE_BARS * TIMEFRAME_SECONDS[timeframe] * 1000
     const cacheKey =
-      userId !== undefined && asOf !== null && horizon <= now
+      userId !== undefined && asOf !== null && horizon <= now - PINNED_WINDOW_SETTLED_MS
         ? JSON.stringify([
             scopeKey,
             exchange,
@@ -254,7 +265,7 @@ export function MarketChart({
           }
         }
 
-        controller.reset(rows.map(toWindowCandle))
+        controller.reset(rows.map(toWindowCandle), start)
 
         if (liveHorizon !== null) {
           setUnresolved(previous =>
