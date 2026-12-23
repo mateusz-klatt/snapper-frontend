@@ -139,6 +139,34 @@
         "unknown_outcome": "Apturēšanas iznākums nav zināms, jo netika saņemts apstiprinājums. Pirms pieņemt, ka tirdzniecība apturēta, atsvaidziniet statusu.",
         "offline": "Šķiet, ka esat bezsaistē — apturēšanas pieprasījums netika nosūtīts. Pievienojieties vēlreiz un apstipriniet atkārtoti, lai apturētu tiešo tirdzniecību."
       }
+    },
+    "liveHaltRelease": {
+      "trigger": "Atcelt apturēšanu",
+      "modeNote": "Apturēšanas atcelšana nesāk tiešo tirdzniecību. Tirdzniecības režīms paliek nemainīgs.",
+      "setAt": "Iestatīts",
+      "setBy": "Iestatīja",
+      "actorOperator": "{{name}} (komandrinda)",
+      "actorSystem": "Automātiski ({{name}})",
+      "positionsHeading": "Atvērtās tiešās pozīcijas",
+      "positionsNone": "Nav atvērtu tiešo pozīciju.",
+      "positionsUnknown": "Atvērtās tiešās pozīcijas neizdevās nolasīt. Pārbaudiet tās biržā.",
+      "reasonLabel": "Atcelšanas iemesls",
+      "reasonPlaceholder": "Kas ir pārbaudīts, un kāpēc ir droši atcelt apturēšanu?",
+      "confirmLabel": "Šī apturēšana, tās rīkojumi un atvērtās pozīcijas ir pārbaudītas.",
+      "submitting": "Atceļ apturēšanu...",
+      "errors": {
+        "offline": "Šķiet, ka esat bezsaistē, tāpēc nekas netika nosūtīts. Pievienojieties vēlreiz un mēģiniet atkārtoti.",
+        "denied": "Apturēšanu var atcelt tikai aktīvs administrators.",
+        "unknown_outcome": "Apstiprinājums netika saņemts, tāpēc nav zināms, vai apturēšana ir atcelta. Pirms mēģināt vēlreiz, pārbaudiet tās stāvokli.",
+        "episode_mismatch": "Pa šo laiku ir iestatīta cita apturēšana. Pārskatiet to un apstipriniet vēlreiz.",
+        "not_latched": "Apturēšana vairs nav iestatīta.",
+        "mode_not_halted": "Apturēšanu var atcelt tikai tad, kad tirdzniecības režīms ir “{{halted}}”. Vispirms mainiet režīmu iestatījumos.",
+        "unresolved_orders": "Daži šīs apturēšanas rīkojumi vēl nav nokārtoti. Pārbaudiet tos biržā un mēģiniet vēlāk.",
+        "loss_limit_reached": "Zaudējumu limits ir sasniegts vai varētu būt sasniegts. Apturēšana paliek spēkā.",
+        "loss_sample_stale": "Konts nav nolasīts divas minūtes, tāpēc zaudējumi nav zināmi. Mirkli uzgaidiet un mēģiniet vēlreiz.",
+        "budget_displaced": "Maks tagad izmanto citu Kraken kontu nekā to, kurā tika sākts zaudējumu limits. Tas jāpārbauda operatoram.",
+        "refused": "Serveris noraidīja pieprasījumu. Apturēšana paliek spēkā."
+      }
     }
   },
   "errorBoundary": {

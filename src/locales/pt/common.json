@@ -139,6 +139,34 @@
         "unknown_outcome": "O resultado é desconhecido porque não foi recebida confirmação. Atualize o estado da trava antes de assumir que a negociação parou.",
         "offline": "Você parece estar offline — nenhuma solicitação de parada foi enviada. Reconecte-se e confirme novamente para parar o trading ao vivo."
       }
+    },
+    "liveHaltRelease": {
+      "trigger": "Suspender a parada",
+      "modeNote": "Suspender a parada não inicia a negociação ao vivo. O modo de negociação permanece como está.",
+      "setAt": "Definida em",
+      "setBy": "Definida por",
+      "actorOperator": "{{name}} (linha de comando)",
+      "actorSystem": "Automática ({{name}})",
+      "positionsHeading": "Posições ao vivo abertas",
+      "positionsNone": "Nenhuma posição ao vivo aberta.",
+      "positionsUnknown": "Não foi possível ler as posições ao vivo abertas. Verifique-as na corretora.",
+      "reasonLabel": "Motivo da suspensão",
+      "reasonPlaceholder": "O que foi verificado e por que é seguro suspender a parada?",
+      "confirmLabel": "Verifiquei esta parada, suas ordens e as posições abertas.",
+      "submitting": "Suspendendo a parada...",
+      "errors": {
+        "offline": "Você parece estar offline, então nada foi enviado. Reconecte-se e tente novamente.",
+        "denied": "Somente um administrador ativo pode suspender a parada.",
+        "unknown_outcome": "Nenhuma confirmação chegou, então não se sabe se a parada foi suspensa. Verifique o estado dela antes de tentar novamente.",
+        "episode_mismatch": "Outra parada foi definida nesse meio-tempo. Revise-a e confirme novamente.",
+        "not_latched": "Não há mais nenhuma parada definida.",
+        "mode_not_halted": "A parada só pode ser suspensa enquanto o modo de negociação for “{{halted}}”. Altere primeiro o modo nas configurações.",
+        "unresolved_orders": "Algumas ordens desta parada ainda não foram resolvidas. Verifique-as na corretora e tente mais tarde.",
+        "loss_limit_reached": "O limite de perda foi atingido ou pode ter sido atingido. A parada continua definida.",
+        "loss_sample_stale": "A conta não é lida há dois minutos, então a perda é desconhecida. Aguarde um momento e tente novamente.",
+        "budget_displaced": "A carteira agora usa uma conta Kraken diferente daquela em que o limite de perda começou. O operador precisa verificar isso.",
+        "refused": "O servidor recusou. A parada continua definida."
+      }
     }
   },
   "errorBoundary": {

@@ -29,6 +29,7 @@ import {
   type TradingModeDisplayState,
 } from '../lib/liveSafetyTruth'
 import { useAppStore } from '../stores/app'
+import { ReleaseLiveStopControl } from './ReleaseLiveStopControl'
 import { StopLiveTradingControl } from './StopLiveTradingControl'
 
 const MODE_BADGE_CLASSES: Readonly<Record<TradingModeDisplayState['status'], string>> = {
@@ -151,6 +152,10 @@ export const TradingSafetyBar: React.FC = () => {
     haltFenceEpoch
   )
 
+  const refreshLatch = () => {
+    fenceLiveHaltReads(queryClient, { refetch: true })
+  }
+
   const modeValueLabel = t(`chrome.tradingSafety.modeValues.${mode.status}`)
   const latchValueLabel = t(`chrome.tradingSafety.latchValues.${latch.status}`)
   const modeFreshness = formatFreshnessDetail(mode, locale, t)
@@ -236,12 +241,8 @@ export const TradingSafetyBar: React.FC = () => {
           )}
         </div>
         <div className='flex flex-wrap items-center gap-2'>
-          <StopLiveTradingControl
-            latch={latch}
-            onRefreshStatus={() => {
-              fenceLiveHaltReads(queryClient, { refetch: true })
-            }}
-          />
+          <StopLiveTradingControl latch={latch} onRefreshStatus={refreshLatch} />
+          <ReleaseLiveStopControl mode={mode} latch={latch} onRefreshStatus={refreshLatch} />
           <button
             type='button'
             aria-expanded={detailsOpen}

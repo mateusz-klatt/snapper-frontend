@@ -139,6 +139,34 @@
         "unknown_outcome": "Rezultatul opririi este necunoscut deoarece nu s-a primit confirmare. Actualizați starea blocajului înainte de a presupune că tranzacționarea s-a oprit.",
         "offline": "Se pare că ești offline — nu a fost trimisă nicio cerere de oprire. Reconectează-te și confirmă din nou pentru a opri tranzacționarea live."
       }
+    },
+    "liveHaltRelease": {
+      "trigger": "Anulează oprirea",
+      "modeNote": "Anularea opririi nu pornește tranzacționarea live. Modul de tranzacționare rămâne neschimbat.",
+      "setAt": "Setată la",
+      "setBy": "Setată de",
+      "actorOperator": "{{name}} (linia de comandă)",
+      "actorSystem": "Automat ({{name}})",
+      "positionsHeading": "Poziții live deschise",
+      "positionsNone": "Nicio poziție live deschisă.",
+      "positionsUnknown": "Pozițiile live deschise nu au putut fi citite. Verifică-le la bursă.",
+      "reasonLabel": "Motivul anulării",
+      "reasonPlaceholder": "Ce a fost verificat și de ce este sigur să anulezi oprirea?",
+      "confirmLabel": "Am verificat această oprire, ordinele ei și pozițiile deschise.",
+      "submitting": "Se anulează oprirea...",
+      "errors": {
+        "offline": "Se pare că ești offline, așa că nu a fost trimis nimic. Reconectează-te și încearcă din nou.",
+        "denied": "Doar un administrator activ poate anula oprirea.",
+        "unknown_outcome": "Nu a sosit nicio confirmare, așa că nu se știe dacă oprirea a fost anulată. Verifică starea ei înainte să încerci din nou.",
+        "episode_mismatch": "Între timp a fost setată o altă oprire. Verific-o și confirmă din nou.",
+        "not_latched": "Nu mai este setată nicio oprire.",
+        "mode_not_halted": "Oprirea poate fi anulată doar cât timp modul de tranzacționare este „{{halted}}”. Schimbă mai întâi modul în setări.",
+        "unresolved_orders": "Unele ordine ale acestei opriri nu sunt încă soluționate. Verifică-le la bursă și încearcă mai târziu.",
+        "loss_limit_reached": "Limita de pierdere a fost atinsă sau este posibil să fi fost atinsă. Oprirea rămâne setată.",
+        "loss_sample_stale": "Contul nu a fost citit de două minute, așa că pierderea este necunoscută. Așteaptă puțin și încearcă din nou.",
+        "budget_displaced": "Portofelul folosește acum alt cont Kraken decât cel pe care a început limita de pierdere. Operatorul trebuie să verifice acest lucru.",
+        "refused": "Serverul a refuzat. Oprirea rămâne setată."
+      }
     }
   },
   "errorBoundary": {

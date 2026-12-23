@@ -139,6 +139,34 @@
         "unknown_outcome": "Das Ergebnis ist unbekannt, da keine Bestätigung empfangen wurde. Aktualisieren Sie den Verriegelungsstatus, bevor Sie von einem Stopp ausgehen.",
         "offline": "Sie scheinen offline zu sein — es wurde keine Stopp-Anfrage gesendet. Stellen Sie die Verbindung wieder her und bestätigen Sie erneut, um den Live-Handel zu stoppen."
       }
+    },
+    "liveHaltRelease": {
+      "trigger": "Stopp aufheben",
+      "modeNote": "Das Aufheben des Stopps startet den Live-Handel nicht. Der Handelsmodus bleibt unverändert.",
+      "setAt": "Gesetzt am",
+      "setBy": "Gesetzt von",
+      "actorOperator": "{{name}} (Kommandozeile)",
+      "actorSystem": "Automatisch ({{name}})",
+      "positionsHeading": "Offene Live-Positionen",
+      "positionsNone": "Keine offenen Live-Positionen.",
+      "positionsUnknown": "Die offenen Live-Positionen konnten nicht gelesen werden. Prüfen Sie sie an der Börse.",
+      "reasonLabel": "Grund für das Aufheben",
+      "reasonPlaceholder": "Was wurde geprüft, und warum kann der Stopp aufgehoben werden?",
+      "confirmLabel": "Ich habe diesen Stopp, seine Aufträge und die offenen Positionen geprüft.",
+      "submitting": "Stopp wird aufgehoben...",
+      "errors": {
+        "offline": "Sie scheinen offline zu sein, daher wurde nichts gesendet. Stellen Sie die Verbindung wieder her und versuchen Sie es erneut.",
+        "denied": "Nur ein aktiver Administrator kann den Stopp aufheben.",
+        "unknown_outcome": "Es kam keine Bestätigung, daher ist unbekannt, ob der Stopp aufgehoben ist. Prüfen Sie seinen Status, bevor Sie es erneut versuchen.",
+        "episode_mismatch": "Inzwischen wurde ein anderer Stopp gesetzt. Prüfen Sie ihn und bestätigen Sie erneut.",
+        "not_latched": "Es ist kein Stopp mehr gesetzt.",
+        "mode_not_halted": "Der Stopp kann nur im Handelsmodus „{{halted}}“ aufgehoben werden. Ändern Sie zuerst den Modus in den Einstellungen.",
+        "unresolved_orders": "Einige Aufträge dieses Stopps sind noch nicht geklärt. Prüfen Sie sie an der Börse und versuchen Sie es später erneut.",
+        "loss_limit_reached": "Die Verlustgrenze ist erreicht oder könnte erreicht worden sein. Der Stopp bleibt gesetzt.",
+        "loss_sample_stale": "Das Konto wurde seit zwei Minuten nicht gelesen, daher ist der Verlust unbekannt. Warten Sie einen Moment und versuchen Sie es erneut.",
+        "budget_displaced": "Das Wallet nutzt jetzt ein anderes Kraken-Konto als das, auf dem die Verlustgrenze begonnen hat. Das muss der Betreiber prüfen.",
+        "refused": "Der Server hat abgelehnt. Der Stopp bleibt gesetzt."
+      }
     }
   },
   "errorBoundary": {

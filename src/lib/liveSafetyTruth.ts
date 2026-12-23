@@ -330,7 +330,7 @@ export const classifyStopLiveTradingError = (error: unknown): StopLiveTradingErr
  * Every reason why a stop wasn't released, or may not have been.
  */
 export type ReleaseLiveStopErrorKind =
-  | StopLiveTradingErrorKind
+  | Exclude<StopLiveTradingErrorKind, 'invalid_reason'>
   | 'episode_mismatch'
   | 'not_latched'
   | 'mode_not_halted'
@@ -358,8 +358,8 @@ const readErrorCode = (details: unknown): unknown =>
 /**
  * Classify a failed ``POST /api/live-halt/reset`` attempt fail-closed.
  *
- * A 409 confirms that the stop is still set, and its ``error_code`` says why.
- * Everything that isn't a confirmed refusal stays an unknown outcome until
+ * A 409 confirms that this request released nothing, and its ``error_code`` says
+ * why. Everything that isn't a confirmed refusal stays an unknown outcome until
  * ``GET /api/live-halt/status`` confirms the latch, like for the stop.
  */
 export const classifyReleaseLiveStopError = (error: unknown): ReleaseLiveStopErrorKind => {
@@ -367,5 +367,7 @@ export const classifyReleaseLiveStopError = (error: unknown): ReleaseLiveStopErr
     return RELEASE_REFUSALS.get(readErrorCode(error.details)) ?? 'refused'
   }
 
-  return classifyStopLiveTradingError(error)
+  const kind = classifyStopLiveTradingError(error)
+
+  return kind === 'invalid_reason' ? 'refused' : kind
 }

@@ -139,6 +139,34 @@
         "unknown_outcome": "A leállítás eredménye ismeretlen, mert nem érkezett visszaigazolás. Frissítse a retesz állapotát, mielőtt megállítottnak tekinti a kereskedést.",
         "offline": "Úgy tűnik, offline vagy — nem került elküldésre leállítási kérés. Csatlakozz újra, majd erősítsd meg ismét az élő kereskedés leállítását."
       }
+    },
+    "liveHaltRelease": {
+      "trigger": "Leállítás feloldása",
+      "modeNote": "A leállítás feloldása nem indítja el az élő kereskedést. A kereskedési mód változatlan marad.",
+      "setAt": "Beállítva",
+      "setBy": "Beállította",
+      "actorOperator": "{{name}} (parancssor)",
+      "actorSystem": "Automatikus ({{name}})",
+      "positionsHeading": "Nyitott élő pozíciók",
+      "positionsNone": "Nincs nyitott élő pozíció.",
+      "positionsUnknown": "A nyitott élő pozíciókat nem sikerült beolvasni. Ellenőrizd őket a tőzsdén.",
+      "reasonLabel": "A feloldás oka",
+      "reasonPlaceholder": "Mit ellenőriztél, és miért biztonságos a feloldás?",
+      "confirmLabel": "Ellenőriztem ezt a leállítást, a megbízásait és a nyitott pozíciókat.",
+      "submitting": "Leállítás feloldása folyamatban...",
+      "errors": {
+        "offline": "Úgy tűnik, offline vagy, ezért semmi sem lett elküldve. Csatlakozz újra, és próbáld meg ismét.",
+        "denied": "Csak aktív rendszergazda oldhatja fel a leállítást.",
+        "unknown_outcome": "Nem érkezett visszaigazolás, ezért nem tudni, hogy a leállítás fel van-e oldva. Ellenőrizd az állapotát, mielőtt újra próbálkozol.",
+        "episode_mismatch": "Közben egy másik leállítás lett beállítva. Nézd át, és erősítsd meg újra.",
+        "not_latched": "Már nincs beállított leállítás.",
+        "mode_not_halted": "A leállítás csak akkor oldható fel, ha a kereskedési mód „{{halted}}”. Először módosítsd a módot a beállításokban.",
+        "unresolved_orders": "A leállítás néhány megbízása még nem rendeződött. Ellenőrizd őket a tőzsdén, és próbáld meg később.",
+        "loss_limit_reached": "A veszteség elérte a limitet, vagy elérhette. A leállítás érvényben marad.",
+        "loss_sample_stale": "A számlát két perce nem sikerült beolvasni, ezért a veszteség ismeretlen. Várj egy kicsit, és próbáld újra.",
+        "budget_displaced": "A tárca most másik Kraken-számlát használ, mint amelyiken a veszteséglimit indult. Ezt az operátornak kell ellenőriznie.",
+        "refused": "A szerver elutasította. A leállítás érvényben marad."
+      }
     }
   },
   "errorBoundary": {

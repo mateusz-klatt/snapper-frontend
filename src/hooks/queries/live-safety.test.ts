@@ -2,12 +2,18 @@ import { createElement, type ReactNode } from 'react'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { act, renderHook, waitFor } from '@testing-library/react'
 import { QueryClient, QueryClientProvider, onlineManager } from '@tanstack/react-query'
-import { useLiveHaltStatus, useLiveTradingMode, useStopLiveTrading } from './live-safety'
+import {
+  useLiveHaltStatus,
+  useLiveTradingMode,
+  useReleaseLiveStop,
+  useStopLiveTrading,
+} from './live-safety'
 import {
   OfflineLiveStopError,
   getLiveHaltStatus,
   getLiveTradingMode,
   isBrowserOffline,
+  releaseLiveStop,
   stopLiveTrading,
   type LiveHaltStatusReadResult,
 } from '../../lib/api/live-safety'
@@ -29,6 +35,7 @@ vi.mock('../../lib/api/live-safety', async importOriginal => {
     getLiveTradingMode: vi.fn(),
     getLiveHaltStatus: vi.fn(),
     isBrowserOffline: vi.fn(() => false),
+    releaseLiveStop: vi.fn(),
     stopLiveTrading: vi.fn(),
   }
 })
@@ -189,6 +196,58 @@ describe('live-safety query hooks', () => {
     expect(stopLiveTrading).toHaveBeenCalledTimes(1)
     expect(stopLiveTrading).toHaveBeenCalledWith('fresh online stop')
   })
+
+  it('sends no release while offline and leaves the last reading of the stop alone', async () => {
+    vi.mocked(isBrowserOffline).mockReturnValue(true)
+
+    const { wrapper } = createHarness()
+    const { result } = renderHook(() => useReleaseLiveStop(), { wrapper })
+
+    await expect(
+      result.current.mutateAsync({ episodeId: 'ep-1', reason: 'Spread is normal again' })
+    ).rejects.toBeInstanceOf(OfflineLiveStopError)
+    expect(releaseLiveStop).not.toHaveBeenCalled()
+    expect(useLiveHaltFenceStore.getState().epoch).toBe(0)
+  })
+
+  it.each(['released', 'refused'] as const)(
+    'reads the state of the stop again after a release was %s',
+    async outcome => {
+      vi.mocked(useAuth).mockReturnValue({
+        isAuthenticated: true,
+        user: { effective_permissions: [Permission.STOP_LIVE_TRADING] },
+      } as unknown as ReturnType<typeof useAuth>)
+      const release = { episodeId: 'ep-1', reason: 'Spread is normal again' }
+      const epochsWhileSending: number[] = []
+
+      vi.mocked(releaseLiveStop).mockImplementationOnce(async () => {
+        epochsWhileSending.push(useLiveHaltFenceStore.getState().epoch)
+
+        if (outcome === 'refused') {
+          throw new Error('refused')
+        }
+
+        return makeSweepReport(false).state
+      })
+
+      const { wrapper } = createHarness()
+      const { result } = renderHook(
+        () => ({ status: useLiveHaltStatus(), release: useReleaseLiveStop() }),
+        { wrapper }
+      )
+
+      await waitFor(() => expect(getLiveHaltStatus).toHaveBeenCalledTimes(1))
+      await act(async () => {
+        await result.current.release.mutateAsync(release).catch(() => undefined)
+      })
+
+      expect(releaseLiveStop).toHaveBeenCalledTimes(1)
+      expect(releaseLiveStop).toHaveBeenCalledWith(release)
+      expect(epochsWhileSending).toEqual([1])
+      expect(useLiveHaltFenceStore.getState().epoch).toBe(2)
+      await waitFor(() => expect(getLiveHaltStatus).toHaveBeenCalledTimes(2))
+    }
+  )
 
   it('fences delayed bootstrap released GET across stop POST so old GET cannot overwrite post-stop truth', async () => {
     vi.mocked(useAuth).mockReturnValue({

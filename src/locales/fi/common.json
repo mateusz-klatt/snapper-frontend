@@ -139,6 +139,34 @@
         "unknown_outcome": "Pysäytyksen tulos on tuntematon, koska vahvistusta ei saatu. Päivitä lukon tila ennen kuin oletat kaupankäynnin pysähtyneen.",
         "offline": "Näytät olevan offline-tilassa — pysäytyspyyntöä ei lähetetty. Yhdistä uudelleen ja vahvista uudestaan pysäyttääksesi live-kaupankäynnin."
       }
+    },
+    "liveHaltRelease": {
+      "trigger": "Kumoa pysäytys",
+      "modeNote": "Pysäytyksen kumoaminen ei käynnistä live-kaupankäyntiä. Kaupankäyntitila pysyy ennallaan.",
+      "setAt": "Asetettu",
+      "setBy": "Asettaja",
+      "actorOperator": "{{name}} (komentorivi)",
+      "actorSystem": "Automaattinen ({{name}})",
+      "positionsHeading": "Avoimet live-positiot",
+      "positionsNone": "Ei avoimia live-positioita.",
+      "positionsUnknown": "Avoimia live-positioita ei voitu lukea. Tarkista ne pörssistä.",
+      "reasonLabel": "Kumoamisen syy",
+      "reasonPlaceholder": "Mitä on tarkistettu, ja miksi kumoaminen on turvallista?",
+      "confirmLabel": "Olen tarkistanut tämän pysäytyksen, sen toimeksiannot ja avoimet positiot.",
+      "submitting": "Kumotaan pysäytystä...",
+      "errors": {
+        "offline": "Näytät olevan offline-tilassa, joten mitään ei lähetetty. Yhdistä uudelleen ja yritä uudestaan.",
+        "denied": "Vain aktiivinen ylläpitäjä voi kumota pysäytyksen.",
+        "unknown_outcome": "Vahvistusta ei saatu, joten ei tiedetä, onko pysäytys kumottu. Tarkista sen tila ennen kuin yrität uudelleen.",
+        "episode_mismatch": "Tällä välin on asetettu toinen pysäytys. Tarkista se ja vahvista uudelleen.",
+        "not_latched": "Pysäytystä ei ole enää asetettu.",
+        "mode_not_halted": "Pysäytyksen voi kumota vain, kun kaupankäyntitila on ”{{halted}}”. Vaihda tila ensin asetuksissa.",
+        "unresolved_orders": "Osa tämän pysäytyksen toimeksiannoista on vielä selvittämättä. Tarkista ne pörssistä ja yritä myöhemmin uudelleen.",
+        "loss_limit_reached": "Tappioraja on saavutettu tai se on voitu saavuttaa. Pysäytys pysyy voimassa.",
+        "loss_sample_stale": "Tiliä ei ole luettu kahteen minuuttiin, joten tappio on tuntematon. Odota hetki ja yritä uudelleen.",
+        "budget_displaced": "Lompakko käyttää nyt eri Kraken-tiliä kuin se, jolla tappioraja aloitettiin. Operaattorin on tarkistettava tämä.",
+        "refused": "Palvelin kieltäytyi. Pysäytys pysyy voimassa."
+      }
     }
   },
   "errorBoundary": {

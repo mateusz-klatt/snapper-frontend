@@ -139,6 +139,34 @@
         "unknown_outcome": "未收到確認回應，停止結果未知。在確認實盤交易已停止前，請先重新整理停止鎖存狀態。",
         "offline": "您似乎處於離線狀態 — 未發送停止請求。請重新連線後再次確認以停止實盤交易。"
       }
+    },
+    "liveHaltRelease": {
+      "trigger": "解除停止",
+      "modeNote": "解除停止不會啟動實盤交易。交易模式維持不變。",
+      "setAt": "設定時間",
+      "setBy": "設定者",
+      "actorOperator": "{{name}}（命令列）",
+      "actorSystem": "自動（{{name}}）",
+      "positionsHeading": "未平倉實盤部位",
+      "positionsNone": "沒有未平倉的實盤部位。",
+      "positionsUnknown": "無法讀取未平倉的實盤部位。請在交易所核對。",
+      "reasonLabel": "解除原因",
+      "reasonPlaceholder": "檢查了什麼？為什麼可以安全解除停止？",
+      "confirmLabel": "我已檢查此次停止、相關委託單和未平倉部位。",
+      "submitting": "正在解除停止...",
+      "errors": {
+        "offline": "您似乎處於離線狀態，因此未傳送任何內容。請重新連線後再試。",
+        "denied": "只有處於啟用狀態的管理員才能解除停止。",
+        "unknown_outcome": "未收到確認，因此不清楚停止是否已解除。請先檢查其狀態，再重試。",
+        "episode_mismatch": "在此期間設定了另一個停止。請檢視後再次確認。",
+        "not_latched": "目前已沒有設定任何停止。",
+        "mode_not_halted": "只有交易模式為「{{halted}}」時才能解除停止。請先在設定中變更模式。",
+        "unresolved_orders": "此次停止的部分委託單尚未處理完畢。請在交易所核對，稍後再試。",
+        "loss_limit_reached": "已達到或可能已達到虧損上限。停止維持生效。",
+        "loss_sample_stale": "已有兩分鐘未讀取到帳戶資料，因此虧損未知。請稍候再試。",
+        "budget_displaced": "錢包現在使用的 Kraken 帳戶與虧損上限開始時的帳戶不同。需要由營運人員核查。",
+        "refused": "伺服器已拒絕。停止維持生效。"
+      }
     }
   },
   "errorBoundary": {

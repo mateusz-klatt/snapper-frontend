@@ -139,6 +139,34 @@
         "unknown_outcome": "Niðurstaða er óþekkt þar sem engin staðfesting barst. Endurhladdu stöðu læsingar áður en þú gerir ráð fyrir að viðskipti séu stöðvuð.",
         "offline": "Þú virðist vera án nettengingar — engin stöðvunarbeiðni var send. Tengstu aftur og staðfestu á ný til að stöðva lifandi viðskipti."
       }
+    },
+    "liveHaltRelease": {
+      "trigger": "Aflétta stöðvuninni",
+      "modeNote": "Þótt stöðvuninni sé aflétt hefjast raunviðskipti ekki. Viðskiptahamurinn helst óbreyttur.",
+      "setAt": "Sett",
+      "setBy": "Sett af",
+      "actorOperator": "{{name}} (skipanalína)",
+      "actorSystem": "Sjálfvirkt ({{name}})",
+      "positionsHeading": "Opnar raunstöður",
+      "positionsNone": "Engar opnar raunstöður.",
+      "positionsUnknown": "Ekki tókst að lesa opnu raunstöðurnar. Athugaðu þær í kauphöllinni.",
+      "reasonLabel": "Ástæða afléttingar",
+      "reasonPlaceholder": "Hvað var athugað og hvers vegna er öruggt að aflétta stöðvuninni?",
+      "confirmLabel": "Ég hef athugað þessa stöðvun, pantanir hennar og opnu stöðurnar.",
+      "submitting": "Aflétti stöðvuninni...",
+      "errors": {
+        "offline": "Þú virðist vera án nettengingar og því var ekkert sent. Tengstu aftur og reyndu á ný.",
+        "denied": "Aðeins virkur stjórnandi getur aflétt stöðvuninni.",
+        "unknown_outcome": "Engin staðfesting barst og því er óvíst hvort stöðvuninni hafi verið aflétt. Athugaðu stöðu hennar áður en þú reynir aftur.",
+        "episode_mismatch": "Önnur stöðvun hefur verið sett í millitíðinni. Farðu yfir hana og staðfestu aftur.",
+        "not_latched": "Engin stöðvun er lengur í gildi.",
+        "mode_not_halted": "Aðeins er hægt að aflétta stöðvuninni þegar viðskiptahamurinn er „{{halted}}“. Breyttu fyrst hamnum í stillingunum.",
+        "unresolved_orders": "Sumar pantanir þessarar stöðvunar eru enn óuppgerðar. Athugaðu þær í kauphöllinni og reyndu aftur síðar.",
+        "loss_limit_reached": "Tapmörkunum er náð eða þeim gæti hafa verið náð. Stöðvunin gildir áfram.",
+        "loss_sample_stale": "Reikningurinn hefur ekki verið lesinn í tvær mínútur og tapið er því óþekkt. Bíddu augnablik og reyndu aftur.",
+        "budget_displaced": "Veskið notar nú annan Kraken-reikning en þann sem tapmörkin hófust á. Rekstraraðilinn þarf að fara yfir það.",
+        "refused": "Þjónninn hafnaði beiðninni. Stöðvunin gildir áfram."
+      }
     }
   },
   "errorBoundary": {

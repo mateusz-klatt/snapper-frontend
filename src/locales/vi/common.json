@@ -139,6 +139,34 @@
         "unknown_outcome": "Không rõ kết quả dừng vì không nhận được xác nhận. Hãy làm mới trạng thái chốt trước khi cho rằng giao dịch đã dừng.",
         "offline": "Bạn có vẻ đang ngoại tuyến — chưa gửi yêu cầu dừng. Hãy kết nối lại và xác nhận lần nữa để dừng giao dịch trực tiếp."
       }
+    },
+    "liveHaltRelease": {
+      "trigger": "Gỡ lệnh dừng",
+      "modeNote": "Gỡ lệnh dừng không khởi động giao dịch thực. Chế độ giao dịch vẫn giữ nguyên.",
+      "setAt": "Đặt lúc",
+      "setBy": "Đặt bởi",
+      "actorOperator": "{{name}} (dòng lệnh)",
+      "actorSystem": "Tự động ({{name}})",
+      "positionsHeading": "Vị thế thực đang mở",
+      "positionsNone": "Không có vị thế thực nào đang mở.",
+      "positionsUnknown": "Không đọc được các vị thế thực đang mở. Hãy kiểm tra chúng trên sàn.",
+      "reasonLabel": "Lý do gỡ lệnh dừng",
+      "reasonPlaceholder": "Đã kiểm tra những gì và vì sao gỡ lệnh dừng là an toàn?",
+      "confirmLabel": "Tôi đã kiểm tra lệnh dừng này, các lệnh giao dịch của nó và các vị thế đang mở.",
+      "submitting": "Đang gỡ lệnh dừng...",
+      "errors": {
+        "offline": "Bạn có vẻ đang ngoại tuyến nên chưa gửi gì. Hãy kết nối lại và thử lần nữa.",
+        "denied": "Chỉ quản trị viên đang hoạt động mới có thể gỡ lệnh dừng.",
+        "unknown_outcome": "Không nhận được xác nhận nên chưa biết lệnh dừng đã được gỡ hay chưa. Hãy kiểm tra trạng thái trước khi thử lại.",
+        "episode_mismatch": "Trong lúc đó một lệnh dừng khác đã được đặt. Hãy xem lại và xác nhận lần nữa.",
+        "not_latched": "Không còn lệnh dừng nào được đặt.",
+        "mode_not_halted": "Chỉ có thể gỡ lệnh dừng khi chế độ giao dịch là “{{halted}}”. Trước tiên hãy đổi chế độ trong phần cài đặt.",
+        "unresolved_orders": "Một số lệnh giao dịch của lần dừng này chưa được giải quyết xong. Hãy kiểm tra chúng trên sàn và thử lại sau.",
+        "loss_limit_reached": "Đã chạm hoặc có thể đã chạm giới hạn lỗ. Lệnh dừng vẫn giữ nguyên.",
+        "loss_sample_stale": "Tài khoản đã không được đọc trong hai phút nên chưa biết mức lỗ. Hãy chờ một lát rồi thử lại.",
+        "budget_displaced": "Ví hiện dùng tài khoản Kraken khác với tài khoản mà giới hạn lỗ bắt đầu. Người vận hành phải kiểm tra việc này.",
+        "refused": "Máy chủ đã từ chối. Lệnh dừng vẫn giữ nguyên."
+      }
     }
   },
   "errorBoundary": {

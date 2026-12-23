@@ -139,6 +139,34 @@
         "unknown_outcome": "Sustabdymo rezultatas nežinomas, nes negauta patvirtinimo. Prieš laikydami prekybą sustabdyta, atnaujinkite būseną.",
         "offline": "Atrodo, kad esate neprisijungę — sustabdymo užklausa nebuvo išsiųsta. Prisijunkite iš naujo ir dar kartą patvirtinkite tiesioginės prekybos sustabdymą."
       }
+    },
+    "liveHaltRelease": {
+      "trigger": "Atšaukti sustabdymą",
+      "modeNote": "Atšaukus sustabdymą tiesioginė prekyba nepradedama. Prekybos režimas lieka toks pat.",
+      "setAt": "Nustatyta",
+      "setBy": "Nustatė",
+      "actorOperator": "{{name}} (komandų eilutė)",
+      "actorSystem": "Automatiškai ({{name}})",
+      "positionsHeading": "Atviros tiesioginės pozicijos",
+      "positionsNone": "Atvirų tiesioginių pozicijų nėra.",
+      "positionsUnknown": "Nepavyko nuskaityti atvirų tiesioginių pozicijų. Patikrinkite jas biržoje.",
+      "reasonLabel": "Atšaukimo priežastis",
+      "reasonPlaceholder": "Kas patikrinta ir kodėl saugu atšaukti sustabdymą?",
+      "confirmLabel": "Šį sustabdymą, jo pavedimus ir atviras pozicijas patikrinau.",
+      "submitting": "Atšaukiamas sustabdymas...",
+      "errors": {
+        "offline": "Atrodo, kad esate neprisijungę, todėl nieko nebuvo išsiųsta. Prisijunkite iš naujo ir bandykite dar kartą.",
+        "denied": "Sustabdymą gali atšaukti tik aktyvus administratorius.",
+        "unknown_outcome": "Patvirtinimo negauta, todėl nežinoma, ar sustabdymas atšauktas. Prieš bandydami dar kartą patikrinkite jo būseną.",
+        "episode_mismatch": "Tuo tarpu nustatytas kitas sustabdymas. Peržiūrėkite jį ir patvirtinkite iš naujo.",
+        "not_latched": "Sustabdymas nebėra nustatytas.",
+        "mode_not_halted": "Sustabdymą galima atšaukti tik kai prekybos režimas yra „{{halted}}“. Pirmiausia pakeiskite režimą nustatymuose.",
+        "unresolved_orders": "Kai kurie šio sustabdymo pavedimai dar neužbaigti. Patikrinkite juos biržoje ir bandykite vėliau.",
+        "loss_limit_reached": "Nuostolio riba pasiekta arba galėjo būti pasiekta. Sustabdymas lieka galioti.",
+        "loss_sample_stale": "Sąskaita nenuskaityta dvi minutes, todėl nuostolis nežinomas. Šiek tiek palaukite ir bandykite dar kartą.",
+        "budget_displaced": "Piniginė dabar naudoja kitą Kraken sąskaitą nei ta, kurioje pradėta skaičiuoti nuostolio riba. Tai turi patikrinti operatorius.",
+        "refused": "Serveris atmetė užklausą. Sustabdymas lieka galioti."
+      }
     }
   },
   "errorBoundary": {

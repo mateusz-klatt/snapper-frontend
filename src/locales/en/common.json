@@ -139,6 +139,34 @@
         "unknown_outcome": "Stop outcome is unknown because no confirmation was received. Refresh the durable halt status before assuming live trading is stopped.",
         "offline": "You appear to be offline — no stop request was sent. Reconnect and confirm again to stop live trading."
       }
+    },
+    "liveHaltRelease": {
+      "trigger": "Release the stop",
+      "modeNote": "Releasing the stop does not start live trading. The trading mode stays as it is.",
+      "setAt": "Set at",
+      "setBy": "Set by",
+      "actorOperator": "{{name}} (command line)",
+      "actorSystem": "Automatic ({{name}})",
+      "positionsHeading": "Open live positions",
+      "positionsNone": "No open live positions.",
+      "positionsUnknown": "The open live positions could not be read. Check them at the exchange.",
+      "reasonLabel": "Reason for the release",
+      "reasonPlaceholder": "What was checked, and why is it safe to release?",
+      "confirmLabel": "I have checked this stop, its orders and the open positions.",
+      "submitting": "Releasing the stop...",
+      "errors": {
+        "offline": "You appear to be offline, so nothing was sent. Reconnect and try again.",
+        "denied": "Only an active administrator can release the stop.",
+        "unknown_outcome": "No confirmation arrived, so it is unknown whether the stop is released. Check its state before you try again.",
+        "episode_mismatch": "Another stop has been set in the meantime. Review it and confirm again.",
+        "not_latched": "No stop is set any more.",
+        "mode_not_halted": "The stop can only be released while the trading mode is “{{halted}}”. Change the mode in the settings first.",
+        "unresolved_orders": "Some orders of this stop are not settled yet. Check them at the exchange and try again later.",
+        "loss_limit_reached": "The loss limit is reached or may have been reached. The stop stays set.",
+        "loss_sample_stale": "The account has not been read for two minutes, so the loss is unknown. Wait a moment and try again.",
+        "budget_displaced": "The wallet now uses another Kraken account than the one its loss limit was started on. The operator has to review this.",
+        "refused": "The server refused. The stop stays set."
+      }
     }
   },
   "errorBoundary": {

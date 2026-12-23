@@ -5,8 +5,10 @@ import { TradingSafetyBar } from './TradingSafetyBar'
 import {
   useLiveHaltStatus,
   useLiveTradingMode,
+  useReleaseLiveStop,
   useStopLiveTrading,
 } from '../hooks/queries/live-safety'
+import { useUsers } from '../hooks/queries/users'
 import { useNow } from '../hooks/useNow'
 import { APIError } from '../lib/api/error'
 import { useLiveHaltFenceStore, useLiveTradingModeFenceStore } from '../lib/liveSafetyFence'
@@ -20,7 +22,12 @@ import type { LiveHaltStatusReadResult, LiveTradingModeReadResult } from '../lib
 vi.mock('../hooks/queries/live-safety', () => ({
   useLiveTradingMode: vi.fn(),
   useLiveHaltStatus: vi.fn(),
+  useReleaseLiveStop: vi.fn(),
   useStopLiveTrading: vi.fn(),
+}))
+
+vi.mock('../hooks/queries/users', () => ({
+  useUsers: vi.fn(),
 }))
 
 vi.mock('../stores/auth', () => ({
@@ -468,6 +475,43 @@ describe('TradingSafetyBar', () => {
     expect(useLiveHaltFenceStore.getState().epoch).toBe(0)
     fireEvent.click(refreshBtn)
     expect(useLiveHaltFenceStore.getState().epoch).toBe(1)
+    expect(useLiveHaltFenceStore.getState().queryEpoch).toBe(1)
+  })
+
+  it('offers an administrator the release of a stop next to the stop button', () => {
+    vi.mocked(useReleaseLiveStop).mockReturnValue({
+      mutateAsync: vi.fn(),
+    } as unknown as ReturnType<typeof useReleaseLiveStop>)
+    vi.mocked(useUsers).mockReturnValue({ data: undefined } as unknown as ReturnType<
+      typeof useUsers
+    >)
+    vi.mocked(useAuth).mockReturnValue({
+      isAuthenticated: true,
+      user: makeUserProfile({
+        username: 'owner',
+        role: 'admin',
+        is_active: true,
+        delegate_public_id: null,
+        effective_permissions: [...ROLE_PERMISSIONS.admin],
+      }),
+    } as unknown as ReturnType<typeof useAuth>)
+    mockModeQuery({
+      data: { mode: 'halted', updatedAt: '2026-12-20T14:00:00Z', readStartedAt: NOW, epoch: 0 },
+    })
+    mockLatchQuery({
+      data: { report: makeSweepReport({ latched: true }), readStartedAt: NOW, epoch: 0 },
+    })
+    const { rerenderBar } = renderBar()
+
+    expect(screen.getByTestId('stop-live-trading-button')).toBeInTheDocument()
+    fireEvent.click(screen.getByTestId('release-live-stop-button'))
+    expect(screen.getByTestId('release-live-review')).toHaveTextContent('operator stop')
+    expect(screen.getByTestId('release-live-mode')).toHaveTextContent('Halted')
+
+    mockLatchQuery({ error: new Error('read failed') })
+    rerenderBar()
+    expect(screen.getByTestId('release-live-not-shown')).toHaveTextContent('Read failed')
+    fireEvent.click(screen.getByRole('button', { name: 'Refresh halt status' }))
     expect(useLiveHaltFenceStore.getState().queryEpoch).toBe(1)
   })
 })
