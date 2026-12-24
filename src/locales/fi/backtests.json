@@ -38,6 +38,9 @@
     "empty": {
       "title": "Ei backtestejä",
       "message": "Aja backtest CLI:llä tai API:n kautta nähdäksesi tulokset täällä."
+    },
+    "noWallet": {
+      "title": "Valitse lompakko"
     }
   },
   "detail": {

@@ -38,6 +38,9 @@
     "empty": {
       "title": "Inga backtester",
       "message": "Kör en backtest via CLI eller API för att se resultat här."
+    },
+    "noWallet": {
+      "title": "Välj en plånbok"
     }
   },
   "detail": {

@@ -31,10 +31,14 @@ vi.mock('./BacktestCreateForm', () => ({
 
 const mockedUseAuth = vi.mocked(useAuth)
 
+const appState = vi.hoisted(() => ({
+  asOf: null,
+  isTimeTraveling: false,
+  currentWalletPublicId: 'w-1' as string | null,
+}))
+
 vi.mock('../../stores/app', () => ({
-  useAppStore: vi.fn((selector: (s: Record<string, unknown>) => unknown) =>
-    selector({ asOf: null, isTimeTraveling: false })
-  ),
+  useAppStore: vi.fn((selector: (s: typeof appState) => unknown) => selector(appState)),
 }))
 
 const mockGetBacktests = vi.fn()
@@ -88,6 +92,7 @@ function renderWithQuery(ui: React.ReactElement) {
 describe('Backtests', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    appState.currentWalletPublicId = 'w-1'
     mockHasPermission.mockReturnValue(true)
     mockedUseAuth.mockReturnValue({
       isAuthenticated: true,
@@ -108,6 +113,17 @@ describe('Backtests', () => {
 
     renderWithQuery(<Backtests />)
     expect(await screen.findByText('No backtests')).toBeInTheDocument()
+  })
+
+  it('asks for a wallet and sends no request while all wallets are selected', () => {
+    appState.currentWalletPublicId = null
+
+    renderWithQuery(<Backtests />)
+
+    expect(screen.getByText('Select a wallet')).toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('new-backtest')).not.toBeInTheDocument()
+    expect(mockGetBacktests).not.toHaveBeenCalled()
   })
 
   it('renders backtest runs', async () => {

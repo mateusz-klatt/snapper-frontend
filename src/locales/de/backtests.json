@@ -38,6 +38,9 @@
     "empty": {
       "title": "Keine Backtestläufe",
       "message": "Führen Sie einen Backtestlauf über die CLI oder API aus, um hier Ergebnisse zu sehen."
+    },
+    "noWallet": {
+      "title": "Wallet auswählen"
     }
   },
   "detail": {

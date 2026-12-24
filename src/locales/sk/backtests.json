@@ -38,6 +38,9 @@
     "empty": {
       "title": "Žiadne backtesty",
       "message": "Spustite backtest cez CLI alebo API a výsledky sa zobrazia tu."
+    },
+    "noWallet": {
+      "title": "Vyberte peňaženku"
     }
   },
   "detail": {

@@ -38,6 +38,9 @@
     "empty": {
       "title": "Tiada backtest",
       "message": "Jalankan backtest melalui CLI atau API untuk melihat keputusan di sini."
+    },
+    "noWallet": {
+      "title": "Pilih dompet"
     }
   },
   "detail": {

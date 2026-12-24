@@ -38,6 +38,9 @@
     "empty": {
       "title": "Geriye dönük test yok",
       "message": "Sonuçları burada görmek için CLI veya API üzerinden bir geriye dönük test çalıştırın."
+    },
+    "noWallet": {
+      "title": "Bir cüzdan seçin"
     }
   },
   "detail": {

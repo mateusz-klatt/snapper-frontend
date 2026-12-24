@@ -38,6 +38,9 @@
     "empty": {
       "title": "Không có Backtest",
       "message": "Chạy Backtest qua CLI hoặc API để xem kết quả tại đây."
+    },
+    "noWallet": {
+      "title": "Chọn ví"
     }
   },
   "detail": {

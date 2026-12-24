@@ -38,6 +38,9 @@
     "empty": {
       "title": "没有回测",
       "message": "通过 CLI 或 API 运行回测后，可在这里查看结果。"
+    },
+    "noWallet": {
+      "title": "选择钱包"
     }
   },
   "detail": {

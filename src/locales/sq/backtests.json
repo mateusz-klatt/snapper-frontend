@@ -38,6 +38,9 @@
     "empty": {
       "title": "Nuk ka teste historike",
       "message": "Ekzekutoni një test historik përmes CLI ose API për të parë rezultatet këtu."
+    },
+    "noWallet": {
+      "title": "Zgjidhni një portofol"
     }
   },
   "detail": {

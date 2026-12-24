@@ -38,6 +38,9 @@
     "empty": {
       "title": "Engar bakprófanir",
       "message": "Keyrðu bakprófun í gegnum CLI eða API til að sjá niðurstöður hér."
+    },
+    "noWallet": {
+      "title": "Veldu veski"
     }
   },
   "detail": {
