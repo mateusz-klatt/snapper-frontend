@@ -23,6 +23,10 @@ vi.mock('../../lib/csvExport', () => ({
   exportToCSV: vi.fn(),
 }))
 
+vi.mock('./UnplacedOrders', () => ({
+  UnplacedOrders: () => <div data-testid='unplaced-orders' />,
+}))
+
 vi.mock('./NewOrderModal', () => ({
   NewOrderModal: ({ open, onClose }: { open: boolean; onClose: () => void }) =>
     open ? (
@@ -104,6 +108,12 @@ describe('Orders', () => {
   it('renders orders page', () => {
     renderWithProviders(<Orders />)
     expect(screen.getByText(/Orders & Executions/i)).toBeInTheDocument()
+  })
+  it('shows the orders that were not placed only on the orders tab', async () => {
+    renderWithProviders(<Orders />)
+    expect(screen.getByTestId('unplaced-orders')).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: /^Executions/ }))
+    expect(screen.queryByTestId('unplaced-orders')).not.toBeInTheDocument()
   })
   it('displays orders tab', async () => {
     renderWithProviders(<Orders />)

@@ -44,6 +44,9 @@
     "cancelling": "Annullerer…",
     "cancelAriaLabel": "Annuller ordre {{orderId}}"
   },
+  "unplaced": {
+    "title": "Ikke afgivet i de seneste 24 timer"
+  },
   "executionCard": {
     "orderNumber": "Ordre #{{orderId}}",
     "filled": "UDFØRT",

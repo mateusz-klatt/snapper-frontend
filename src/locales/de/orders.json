@@ -44,6 +44,9 @@
     "cancelling": "Storniere…",
     "cancelAriaLabel": "Order {{orderId}} stornieren"
   },
+  "unplaced": {
+    "title": "In den letzten 24 Stunden nicht platziert"
+  },
   "executionCard": {
     "orderNumber": "Order #{{orderId}}",
     "filled": "AUSGEFÜHRT",

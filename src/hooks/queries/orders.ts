@@ -1,6 +1,12 @@
 import React, { useCallback } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { getOrders, getExecutions, createOrder, cancelOrder } from '../../lib/api/orders'
+import {
+  getOrders,
+  getExecutions,
+  getUnplacedOrders,
+  createOrder,
+  cancelOrder,
+} from '../../lib/api/orders'
 import { useAppStore } from '../../stores/app'
 import { useAuth } from '../../stores/auth'
 import { safeOrderFromAPI, safeExecutionFromAPI } from '../../lib/transforms'
@@ -53,6 +59,26 @@ export const useOrders = (filters?: { symbol?: string; limit?: number; offset?: 
     queryFn: () => getOrders(filters?.symbol, filters?.limit, filters?.offset),
     select: selectOrders,
     enabled: isAuthenticated,
+    throwOnError: false,
+  })
+}
+
+/**
+ * Orders that ended before a venue took them. The list shows the state of this
+ * moment only, so it stays off while the user looks at an earlier time.
+ */
+export const useUnplacedOrders = () => {
+  const { isAuthenticated } = useAuth()
+  const asOf = useAppStore(s => s.asOf)
+  const opId = useAppStore(s => s.currentOperatorPublicId)
+  const walletId = useAppStore(s => s.currentWalletPublicId)
+
+  return useQuery({
+    queryKey: queryKeys.unplacedOrders(opId, walletId),
+    queryFn: getUnplacedOrders,
+    select: data => data.payload,
+    enabled: isAuthenticated && !asOf,
+    refetchInterval: 30_000,
     throwOnError: false,
   })
 }

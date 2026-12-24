@@ -44,6 +44,9 @@
     "cancelling": "Inaghairi…",
     "cancelAriaLabel": "Ghairi oda {{orderId}}"
   },
+  "unplaced": {
+    "title": "Hazikuwekwa katika saa 24 zilizopita"
+  },
   "executionCard": {
     "orderNumber": "Oda #{{orderId}}",
     "filled": "IMETEKELEZWA",

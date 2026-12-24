@@ -44,6 +44,9 @@
     "cancelling": "جارٍ الإلغاء…",
     "cancelAriaLabel": "إلغاء الأمر {{orderId}}"
   },
+  "unplaced": {
+    "title": "أوامر لم تُقدَّم خلال آخر 24 ساعة"
+  },
   "executionCard": {
     "orderNumber": "الأمر #{{orderId}}",
     "filled": "منفذ",

@@ -44,6 +44,9 @@
     "cancelling": "Membatalkan…",
     "cancelAriaLabel": "Batalkan pesanan {{orderId}}"
   },
+  "unplaced": {
+    "title": "Tidak dibuat dalam 24 jam yang lalu"
+  },
   "executionCard": {
     "orderNumber": "Pesanan #{{orderId}}",
     "filled": "DILAKSANAKAN",

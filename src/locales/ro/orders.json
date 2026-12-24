@@ -44,6 +44,9 @@
     "cancelling": "Se anulează…",
     "cancelAriaLabel": "Anulați ordinul {{orderId}}"
   },
+  "unplaced": {
+    "title": "Neplasate în ultimele 24 de ore"
+  },
   "executionCard": {
     "orderNumber": "Ordin #{{orderId}}",
     "filled": "EXECUTAT",

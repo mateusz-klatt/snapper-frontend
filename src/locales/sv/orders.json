@@ -44,6 +44,9 @@
     "cancelling": "Makulerar…",
     "cancelAriaLabel": "Makulera order {{orderId}}"
   },
+  "unplaced": {
+    "title": "Inte lagda under de senaste 24 timmarna"
+  },
   "executionCard": {
     "orderNumber": "Order nr {{orderId}}",
     "filled": "UTFÖRD",

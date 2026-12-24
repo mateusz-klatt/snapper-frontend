@@ -44,6 +44,9 @@
     "cancelling": "Otkazivanje…",
     "cancelAriaLabel": "Otkaži nalog {{orderId}}"
   },
+  "unplaced": {
+    "title": "Није постављено у последња 24 сата"
+  },
   "executionCard": {
     "orderNumber": "Nalog #{{orderId}}",
     "filled": "IZVRŠENO",

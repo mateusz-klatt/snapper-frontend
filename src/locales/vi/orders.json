@@ -44,6 +44,9 @@
     "cancelling": "Đang hủy…",
     "cancelAriaLabel": "Hủy lệnh {{orderId}}"
   },
+  "unplaced": {
+    "title": "Không được đặt trong 24 giờ qua"
+  },
   "executionCard": {
     "orderNumber": "Lệnh #{{orderId}}",
     "filled": "ĐÃ KHỚP",

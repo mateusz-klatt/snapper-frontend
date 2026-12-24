@@ -44,6 +44,9 @@
     "cancelling": "Afturkalla…",
     "cancelAriaLabel": "Afturkalla fyrirmæli {{orderId}}"
   },
+  "unplaced": {
+    "title": "Ekki lagðar inn síðustu 24 klukkustundir"
+  },
   "executionCard": {
     "orderNumber": "Fyrirmæli #{{orderId}}",
     "filled": "FRAMKVÆMD",

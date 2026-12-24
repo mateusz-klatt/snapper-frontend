@@ -44,6 +44,9 @@
     "cancelling": "در حال لغو…",
     "cancelAriaLabel": "لغو سفارش {{orderId}}"
   },
+  "unplaced": {
+    "title": "ثبت‌نشده در ۲۴ ساعت گذشته"
+  },
   "executionCard": {
     "orderNumber": "سفارش #{{orderId}}",
     "filled": "اجرا شد",

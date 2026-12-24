@@ -44,6 +44,9 @@
     "cancelling": "กำลังยกเลิก…",
     "cancelAriaLabel": "ยกเลิกคำสั่ง {{orderId}}"
   },
+  "unplaced": {
+    "title": "ไม่ได้ส่งในช่วง 24 ชั่วโมงที่ผ่านมา"
+  },
   "executionCard": {
     "orderNumber": "คำสั่ง #{{orderId}}",
     "filled": "จับคู่แล้ว",

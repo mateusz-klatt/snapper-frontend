@@ -44,6 +44,9 @@
     "cancelling": "Ruší se…",
     "cancelAriaLabel": "Zrušit pokyn {{orderId}}"
   },
+  "unplaced": {
+    "title": "Nezadané za posledních 24 hodin"
+  },
   "executionCard": {
     "orderNumber": "Pokyn #{{orderId}}",
     "filled": "PROVEDENO",

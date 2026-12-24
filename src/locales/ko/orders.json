@@ -44,6 +44,9 @@
     "cancelling": "취소 중…",
     "cancelAriaLabel": "주문 {{orderId}} 취소"
   },
+  "unplaced": {
+    "title": "지난 24시간 동안 접수되지 않은 주문"
+  },
   "executionCard": {
     "orderNumber": "주문 #{{orderId}}",
     "filled": "체결 완료",

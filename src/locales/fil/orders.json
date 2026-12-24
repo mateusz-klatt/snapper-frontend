@@ -44,6 +44,9 @@
     "cancelling": "Kinakansela…",
     "cancelAriaLabel": "Kanselahin ang order {{orderId}}"
   },
+  "unplaced": {
+    "title": "Hindi nailagay sa nakalipas na 24 na oras"
+  },
   "executionCard": {
     "orderNumber": "Order blg. {{orderId}}",
     "filled": "NAISAGAWA",

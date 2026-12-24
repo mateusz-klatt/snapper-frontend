@@ -104,6 +104,7 @@ type OpenApiOperationGetTrailingStopApiTrailingStopsPlanPublicIdGet = Operations
 type OpenApiOperationGetTrailingStopByCycleApiTrailingStopsByCycleCyclePublicIdGet = Operations["get_trailing_stop_by_cycle_api_trailing_stops_by_cycle__cycle_public_id__get"];
 type OpenApiOperationGetUnderlyingInstrumentsApiUnderlyingsTickerInstrumentsGet = Operations["_get_underlying_instruments_api_underlyings__ticker__instruments_get"];
 type OpenApiOperationGetUnderlyingsApiUnderlyingsGet = Operations["_get_underlyings_api_underlyings_get"];
+type OpenApiOperationGetUnplacedOrdersApiOrdersNotPlacedGet = Operations["get_unplaced_orders_api_orders_not_placed_get"];
 type OpenApiOperationGetUsersApiAuthUsersGet = Operations["get_users_api_auth_users_get"];
 type OpenApiOperationGetVenueFeeSchedulesApiVenueFeeSchedulesGet = Operations["get_venue_fee_schedules_api_venue_fee_schedules_get"];
 type OpenApiOperationHandoverScopeGrantApiScopeGrantsHandoverPost = Operations["handover_scope_grant_api_scope_grants_handover_post"];
@@ -383,6 +384,9 @@ export type Paths = {
     }>;
     "/api/wallets/{wallet_public_id}/credentials/{credential_public_id}/rotate": OpenApiPathItem<{
         post: OpenApiOperationRotateCredentialApiWalletsWalletPublicIdCredentialsCredentialPublicIdRotatePost;
+    }>;
+    "/api/orders/not-placed": OpenApiPathItem<{
+        get: OpenApiOperationGetUnplacedOrdersApiOrdersNotPlacedGet;
     }>;
     "/api/orders": OpenApiPathItem<{
         get: OpenApiOperationGetOrdersApiOrdersGet;
@@ -3833,6 +3837,33 @@ export type Components = {
             payload: Components["schemas"]["UnderlyingInstrumentData"][];
             count: number;
         };
+        UnplacedOrder: {
+            command_public_id: string;
+            client_order_id: string;
+            wallet_public_id: string;
+            exchange: string;
+            mode: string;
+            instrument: string;
+            side: string;
+            order_type: string;
+            quantity: number;
+            price: number | null;
+            reduce_only: boolean;
+            status: string;
+            reason: string | null;
+            created_at: string;
+            ended_at: string | null;
+        };
+        UnplacedOrderListResponse: {
+            type: "unplaced_order_list";
+            sequence_id: number;
+            public_id: string;
+            timestamp: string;
+            session_id: string;
+            topic?: string | null | undefined;
+            payload: Components["schemas"]["UnplacedOrder"][];
+            count: number;
+        };
         UserAlertDefaultInfo: {
             type: "user_alert_default_info";
             sequence_id: number;
@@ -6707,6 +6738,38 @@ export interface Operations {
                 };
                 content: {
                     "application/json": Components["schemas"]["CredentialResponse"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_unplaced_orders_api_orders_not_placed_get: {
+        parameters: {
+            query?: {
+                hours?: number;
+                limit?: number;
+                operator_public_id?: string | null | undefined;
+                wallet_public_id?: string | null | undefined;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["UnplacedOrderListResponse"];
                 };
             };
             422: {

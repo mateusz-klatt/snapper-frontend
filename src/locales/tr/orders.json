@@ -44,6 +44,9 @@
     "cancelling": "İptal ediliyor…",
     "cancelAriaLabel": "{{orderId}} emrini iptal et"
   },
+  "unplaced": {
+    "title": "Son 24 saatte verilemeyen emirler"
+  },
   "executionCard": {
     "orderNumber": "Emir #{{orderId}}",
     "filled": "GERÇEKLEŞTİ",

@@ -44,6 +44,9 @@
     "cancelling": "Notiek atcelšana…",
     "cancelAriaLabel": "Atcelt rīkojumu {{orderId}}"
   },
+  "unplaced": {
+    "title": "Nav iesniegti pēdējo 24 stundu laikā"
+  },
   "executionCard": {
     "orderNumber": "Rīkojums #{{orderId}}",
     "filled": "IZPILDĪTS",

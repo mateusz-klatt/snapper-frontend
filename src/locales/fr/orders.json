@@ -44,6 +44,9 @@
     "cancelling": "Annulation…",
     "cancelAriaLabel": "Annuler l'ordre {{orderId}}"
   },
+  "unplaced": {
+    "title": "Non passés au cours des dernières 24 heures"
+  },
   "executionCard": {
     "orderNumber": "Ordre #{{orderId}}",
     "filled": "EXÉCUTÉ",

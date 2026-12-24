@@ -93,6 +93,8 @@ export const queryKeys = {
     opId?: string | null,
     walletId?: string | null
   ) => ['orders', filters, asOf, opId, walletId] as const,
+  unplacedOrders: (opId?: string | null, walletId?: string | null) =>
+    ['unplaced-orders', opId, walletId] as const,
   executions: (
     filters?: { limit?: number },
     asOf?: string | null,

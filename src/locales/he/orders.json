@@ -44,6 +44,9 @@
     "cancelling": "מבטל…",
     "cancelAriaLabel": "בטל פקודה {{orderId}}"
   },
+  "unplaced": {
+    "title": "לא הוגשו ב-24 השעות האחרונות"
+  },
   "executionCard": {
     "orderNumber": "פקודה #{{orderId}}",
     "filled": "בוצע",

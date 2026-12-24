@@ -44,6 +44,9 @@
     "cancelling": "Á chealú…",
     "cancelAriaLabel": "Cealaigh ordú {{orderId}}"
   },
+  "unplaced": {
+    "title": "Nár cuireadh isteach le 24 uair an chloig anuas"
+  },
   "executionCard": {
     "orderNumber": "Ordú #{{orderId}}",
     "filled": "FORGHNÍOMHAITHE",

@@ -44,6 +44,9 @@
     "cancelling": "Kansellerer…",
     "cancelAriaLabel": "Kanseller ordre {{orderId}}"
   },
+  "unplaced": {
+    "title": "Ikke plassert de siste 24 timene"
+  },
   "executionCard": {
     "orderNumber": "Ordre #{{orderId}}",
     "filled": "UTFØRT",

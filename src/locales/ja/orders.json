@@ -44,6 +44,9 @@
     "cancelling": "キャンセル中…",
     "cancelAriaLabel": "注文 {{orderId}} をキャンセル"
   },
+  "unplaced": {
+    "title": "過去24時間に発注されなかった注文"
+  },
   "executionCard": {
     "orderNumber": "注文 #{{orderId}}",
     "filled": "約定済み",

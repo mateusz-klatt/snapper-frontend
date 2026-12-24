@@ -44,6 +44,9 @@
     "cancelling": "Отмена…",
     "cancelAriaLabel": "Отменить заявку {{orderId}}"
   },
+  "unplaced": {
+    "title": "Не размещены за последние 24 часа"
+  },
   "executionCard": {
     "orderNumber": "Заявка #{{orderId}}",
     "filled": "ИСПОЛНЕНО",
