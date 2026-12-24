@@ -1,9 +1,10 @@
 import React, { useState } from 'react'
 import clsx from 'clsx'
 import { useTranslation } from 'react-i18next'
-import { Play, RotateCcw, XCircle } from 'lucide-react'
+import { Play, RotateCcw, WalletCards, XCircle } from 'lucide-react'
 import { useBacktests, useCancelBacktest, useRerunBacktest } from '../../hooks/queries/backtests'
 import { BacktestCreateForm } from './BacktestCreateForm'
+import { useAppStore } from '../../stores/app'
 import { useAuth } from '../../stores/auth'
 import { Permission } from '../../types/permissions.generated'
 import { currentHashQuery } from '../../lib/hash/currentHashQuery'
@@ -127,7 +128,7 @@ const BacktestRow: React.FC<BacktestRowProps> = ({ run, onCancel, onRerun, canMa
   )
 }
 
-export const Backtests: React.FC = () => {
+const BacktestList: React.FC = () => {
   const { t } = useTranslation('backtests')
   const { t: tCommon } = useTranslation('common')
   const { hasPermission } = useAuth()
@@ -244,6 +245,20 @@ export const Backtests: React.FC = () => {
           navigateHash(`#backtests/${runPublicId}${currentHashQuery()}`)
         }}
       />
+    </div>
+  )
+}
+
+export const Backtests: React.FC = () => {
+  const { t } = useTranslation('backtests')
+  const walletPublicId = useAppStore(s => s.currentWalletPublicId)
+
+  if (walletPublicId !== null) return <BacktestList />
+
+  return (
+    <div className='space-y-6'>
+      <h2 className='text-xl font-semibold text-alpine-900'>{t('list.title')}</h2>
+      <EmptyState icon={<WalletCards className='h-6 w-6' />} title={t('list.noWallet.title')} />
     </div>
   )
 }

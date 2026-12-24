@@ -38,6 +38,9 @@
     "empty": {
       "title": "Walang backtests",
       "message": "Mag-run ng backtest sa CLI o API para makita dito ang results."
+    },
+    "noWallet": {
+      "title": "Pumili ng pitaka"
     }
   },
   "detail": {

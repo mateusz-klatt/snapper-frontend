@@ -38,6 +38,9 @@
     "empty": {
       "title": "백테스트 없음",
       "message": "CLI 또는 API로 백테스트를 실행하면 결과가 여기에 표시됩니다."
+    },
+    "noWallet": {
+      "title": "지갑 선택"
     }
   },
   "detail": {

@@ -38,6 +38,9 @@
     "empty": {
       "title": "Nema backtestova",
       "message": "Pokrenite backtest preko CLI-ja ili API-ja da biste ovde videli rezultate."
+    },
+    "noWallet": {
+      "title": "Izaberite novčanik"
     }
   },
   "detail": {

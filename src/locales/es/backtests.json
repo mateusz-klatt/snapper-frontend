@@ -38,6 +38,9 @@
     "empty": {
       "title": "Sin backtests",
       "message": "Ejecute un backtest desde la CLI o la API para ver los resultados aquí."
+    },
+    "noWallet": {
+      "title": "Seleccione una cartera"
     }
   },
   "detail": {

@@ -38,6 +38,9 @@
     "empty": {
       "title": "Nu există backtesturi",
       "message": "Rulați un backtest prin CLI sau API pentru a vedea rezultatele aici."
+    },
+    "noWallet": {
+      "title": "Selectați un portofel"
     }
   },
   "detail": {

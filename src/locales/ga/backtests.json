@@ -38,6 +38,9 @@
     "empty": {
       "title": "Níl aon tástáil stairiúil ann",
       "message": "Rith tástáil stairiúil tríd an CLI nó API chun torthaí a fheiceáil anseo."
+    },
+    "noWallet": {
+      "title": "Roghnaigh sparán"
     }
   },
   "detail": {

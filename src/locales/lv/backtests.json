@@ -38,6 +38,9 @@
     "empty": {
       "title": "Backtestu nav",
       "message": "Palaidiet backtestu caur CLI vai API, lai šeit redzētu rezultātus."
+    },
+    "noWallet": {
+      "title": "Izvēlieties maku"
     }
   },
   "detail": {

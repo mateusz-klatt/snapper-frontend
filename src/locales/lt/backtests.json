@@ -38,6 +38,9 @@
     "empty": {
       "title": "Backtestų nėra",
       "message": "Paleiskite backtestą per CLI arba API, kad rezultatai būtų rodomi čia."
+    },
+    "noWallet": {
+      "title": "Pasirinkite piniginę"
     }
   },
   "detail": {

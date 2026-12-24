@@ -38,6 +38,9 @@
     "empty": {
       "title": "Hakuna majaribio ya nyuma",
       "message": "Endesha jaribio la nyuma kupitia CLI au API ili kuona matokeo hapa."
+    },
+    "noWallet": {
+      "title": "Chagua pochi"
     }
   },
   "detail": {

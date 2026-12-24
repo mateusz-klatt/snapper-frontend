@@ -38,6 +38,9 @@
     "empty": {
       "title": "Nincsenek Backtesztek",
       "message": "Futtasson Backtesztet a CLI-n vagy API-n keresztül, hogy az eredmények itt megjelenjenek."
+    },
+    "noWallet": {
+      "title": "Válasszon pénztárcát"
     }
   },
   "detail": {
