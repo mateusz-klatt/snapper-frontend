@@ -150,6 +150,7 @@
     "scopesHeading": "Umbeðinn aðgangur",
     "scopes": {
       "snapperRead": "Lesa markaðsgögn, fyrirmæli, stöður og merki, aðeins þar sem þínar eigin heimildir leyfa.",
+      "accountRead": "Lesa innstæður, tryggingafé, hagnað og tap og mörk veskjanna þinna. Þetta veitir engan rétt til viðskipta.",
       "offlineAccess": "Halda tengingu án þess að biðja þig um að skrá þig inn aftur."
     },
     "unrecognizedScope": "Óþekkt heimild: {{scope}}",

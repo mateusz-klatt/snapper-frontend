@@ -150,6 +150,7 @@
     "scopesHeading": "Akses yang diminta",
     "scopes": {
       "snapperRead": "Membaca data pasar, pesanan, posisi, dan sinyal, hanya dalam batas yang diizinkan oleh izin Anda sendiri.",
+      "accountRead": "Membaca saldo, margin, laba rugi, dan batas dompet Anda. Ini tidak memberi hak untuk bertransaksi.",
       "offlineAccess": "Tetap terhubung tanpa meminta Anda masuk lagi."
     },
     "unrecognizedScope": "Izin tidak dikenali: {{scope}}",

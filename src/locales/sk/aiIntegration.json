@@ -150,6 +150,7 @@
     "scopesHeading": "Požadovaný prístup",
     "scopes": {
       "snapperRead": "Čítanie trhových údajov, pokynov, pozícií a signálov iba v rozsahu povolenom vašimi vlastnými oprávneniami.",
+      "accountRead": "Čítanie zostatkov, marže, ziskov a strát a limitov vašich peňaženiek. Nedáva to žiadne právo obchodovať.",
       "offlineAccess": "Zachovanie pripojenia bez potreby opätovného prihlásenia."
     },
     "unrecognizedScope": "Nerozpoznané oprávnenie: {{scope}}",

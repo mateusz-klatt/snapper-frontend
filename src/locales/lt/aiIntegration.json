@@ -150,6 +150,7 @@
     "scopesHeading": "Prašoma prieiga",
     "scopes": {
       "snapperRead": "Rinkos duomenų, pavedimų, pozicijų ir signalų skaitymas tik tiek, kiek leidžia jūsų pačių teisės.",
+      "accountRead": "Jūsų piniginių likučių, maržos, pelno ir nuostolių bei limitų skaitymas. Tai nesuteikia teisės prekiauti.",
       "offlineAccess": "Ryšio palaikymas neprašant prisijungti iš naujo."
     },
     "unrecognizedScope": "Neatpažinta teisė: {{scope}}",

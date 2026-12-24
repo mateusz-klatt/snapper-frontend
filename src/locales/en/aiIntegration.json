@@ -150,6 +150,7 @@
     "scopesHeading": "Requested access",
     "scopes": {
       "snapperRead": "Read market data, orders, positions and signals, only where your own permissions allow it.",
+      "accountRead": "Read balances, margin, profit and loss, and limits of your wallets. This gives no right to trade.",
       "offlineAccess": "Stay connected without asking you to sign in again."
     },
     "unrecognizedScope": "Unrecognized permission: {{scope}}",

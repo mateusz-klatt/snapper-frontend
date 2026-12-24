@@ -150,6 +150,7 @@
     "scopesHeading": "Angeforderter Zugriff",
     "scopes": {
       "snapperRead": "Marktdaten, Orders, Positionen und Signale lesen, jedoch nur, soweit Ihre eigenen Berechtigungen dies erlauben.",
+      "accountRead": "Guthaben, Margin, Gewinn und Verlust sowie Limits Ihrer Wallets lesen. Das gibt kein Recht zu handeln.",
       "offlineAccess": "Verbunden bleiben, ohne Sie erneut zur Anmeldung aufzufordern."
     },
     "unrecognizedScope": "Unbekannte Berechtigung: {{scope}}",

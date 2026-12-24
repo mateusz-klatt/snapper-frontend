@@ -215,6 +215,18 @@ describe('OAuthConsentPage', () => {
     })
   })
 
+  it('says that the account scope shows balances and gives no right to trade', async () => {
+    fetchConsent.mockResolvedValue(details({ scopes: ['snapper.read', 'snapper.account.read'] }))
+    renderPage()
+
+    expect(
+      await screen.findByText(
+        'Read balances, margin, profit and loss, and limits of your wallets. This gives no right to trade.'
+      )
+    ).toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
   it('fails closed for unrecognized scopes and still allows denial', async () => {
     fetchConsent.mockResolvedValue(details({ scopes: ['snapper.read', 'snapper.trade'] }))
     renderPage()

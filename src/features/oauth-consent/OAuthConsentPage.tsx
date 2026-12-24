@@ -27,6 +27,7 @@ type PageState =
 
 const SCOPE_LABEL_KEYS = {
   'snapper.read': 'consent.scopes.snapperRead',
+  'snapper.account.read': 'consent.scopes.accountRead',
   offline_access: 'consent.scopes.offlineAccess',
 } as const
 

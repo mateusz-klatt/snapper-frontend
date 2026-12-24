@@ -150,6 +150,7 @@
     "scopesHeading": "Zatraženi pristup",
     "scopes": {
       "snapperRead": "Čitanje tržišnih podataka, naloga, pozicija i signala, samo u okviru vaših vlastitih dozvola.",
+      "accountRead": "Čitanje stanja, marže, dobiti i gubitka te limita vaših novčanika. Ovo ne daje pravo na trgovanje.",
       "offlineAccess": "Ostanite povezani bez ponovnog zahtjeva za prijavu."
     },
     "unrecognizedScope": "Neprepoznata dozvola: {{scope}}",

@@ -150,6 +150,7 @@
     "scopesHeading": "Acces solicitat",
     "scopes": {
       "snapperRead": "Citirea datelor de piață, a ordinelor, a pozițiilor și a semnalelor, numai în limitele permise de propriile dumneavoastră permisiuni.",
+      "accountRead": "Citirea soldurilor, a marjei, a profitului și pierderii și a limitelor portofelelor dumneavoastră. Aceasta nu dă dreptul de a tranzacționa.",
       "offlineAccess": "Menținerea conexiunii fără a vi se cere să vă autentificați din nou."
     },
     "unrecognizedScope": "Permisiune nerecunoscută: {{scope}}",

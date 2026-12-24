@@ -35,6 +35,8 @@ describe('consentApi', () => {
   it('approves only read access that includes snapper.read', () => {
     expect(scopesApprovable(['snapper.read'])).toBe(true)
     expect(scopesApprovable(['snapper.read', 'offline_access'])).toBe(true)
+    expect(scopesApprovable(['snapper.read', 'snapper.account.read'])).toBe(true)
+    expect(scopesApprovable(['snapper.account.read'])).toBe(false)
     expect(scopesApprovable([])).toBe(false)
     expect(scopesApprovable(['offline_access'])).toBe(false)
     expect(scopesApprovable(['snapper.read', 'snapper.trade'])).toBe(false)
