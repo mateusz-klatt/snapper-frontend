@@ -150,6 +150,7 @@
     "scopesHeading": "Hinihiling na pag-access",
     "scopes": {
       "snapperRead": "Basahin ang datos ng merkado, mga order, posisyon at signal, sa saklaw lamang na pinapayagan ng sarili mong mga pahintulot.",
+      "accountRead": "Basahin ang mga balanse, margin, kita at lugi, at mga limitasyon ng iyong mga wallet. Hindi ito nagbibigay ng karapatang mag-trade.",
       "offlineAccess": "Manatiling nakakonekta nang hindi ka kailangang mag-sign in muli."
     },
     "unrecognizedScope": "Hindi kinikilalang pahintulot: {{scope}}",

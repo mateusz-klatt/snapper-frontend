@@ -150,6 +150,7 @@
     "scopesHeading": "An rochtain a iarrtar",
     "scopes": {
       "snapperRead": "Sonraí margaidh, orduithe, suíomhanna trádála agus comharthaí a léamh, ach amháin nuair a cheadaíonn do cheadanna féin é.",
+      "accountRead": "Iarmhéideanna, corrlach, brabús agus caillteanas, agus teorainneacha do sparán a léamh. Ní thugann sé seo aon cheart trádála.",
       "offlineAccess": "Fanacht ceangailte gan iarraidh ort síniú isteach arís."
     },
     "unrecognizedScope": "Cead nach n-aithnítear: {{scope}}",

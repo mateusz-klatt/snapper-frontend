@@ -150,6 +150,7 @@
     "scopesHeading": "Pyydetyt käyttöoikeudet",
     "scopes": {
       "snapperRead": "Lue markkinatietoja, toimeksiantoja, positioita ja signaaleja vain omien käyttöoikeuksiesi sallimissa rajoissa.",
+      "accountRead": "Lue lompakoidesi saldoja, marginaaleja, voittoja ja tappioita sekä rajoja. Tämä ei anna oikeutta käydä kauppaa.",
       "offlineAccess": "Yhteyden säilyttäminen ilman uutta kirjautumista."
     },
     "unrecognizedScope": "Tuntematon käyttöoikeus: {{scope}}",

@@ -150,6 +150,7 @@
     "scopesHeading": "İstenen erişim",
     "scopes": {
       "snapperRead": "Piyasa verilerini, emirleri, pozisyonları ve sinyalleri yalnızca kendi izinlerinizin elverdiği ölçüde okuma.",
+      "accountRead": "Cüzdanlarınızın bakiyelerini, teminatını, kâr ve zararını ve limitlerini okuma. Bu, işlem yapma hakkı vermez.",
       "offlineAccess": "Tekrar oturum açmanızı istemeden bağlı kalma."
     },
     "unrecognizedScope": "Tanınmayan izin: {{scope}}",

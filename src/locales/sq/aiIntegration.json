@@ -150,6 +150,7 @@
     "scopesHeading": "Qasja e kërkuar",
     "scopes": {
       "snapperRead": "Leximi i të dhënave të tregut, urdhrave, pozicioneve dhe sinjaleve, vetëm brenda kufijve të lejeve tuaja.",
+      "accountRead": "Leximi i gjendjeve, marzhit, fitimit dhe humbjes dhe kufijve të portofoleve tuaja. Kjo nuk jep të drejtë për tregtim.",
       "offlineAccess": "Ruajtja e lidhjes pa ju kërkuar të identifikoheni përsëri."
     },
     "unrecognizedScope": "Leje e panjohur: {{scope}}",

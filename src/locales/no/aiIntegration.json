@@ -150,6 +150,7 @@
     "scopesHeading": "Forespurt tilgang",
     "scopes": {
       "snapperRead": "Lese markedsdata, ordre, posisjoner og signaler, bare der dine egne tillatelser gir tilgang.",
+      "accountRead": "Lese saldoer, margin, gevinst og tap samt grenser for lommebøkene dine. Dette gir ingen rett til å handle.",
       "offlineAccess": "Forbli tilkoblet uten å be deg om å logge inn på nytt."
     },
     "unrecognizedScope": "Ukjent tillatelse: {{scope}}",

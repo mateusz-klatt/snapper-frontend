@@ -150,6 +150,7 @@
     "scopesHeading": "Begärd åtkomst",
     "scopes": {
       "snapperRead": "Läsa marknadsdata, ordrar, positioner och signaler, endast där dina egna behörigheter tillåter det.",
+      "accountRead": "Läsa saldon, marginal, vinst och förlust samt gränser för dina plånböcker. Detta ger ingen rätt att handla.",
       "offlineAccess": "Fortsätta vara ansluten utan att be dig logga in igen."
     },
     "unrecognizedScope": "Okänd behörighet: {{scope}}",

@@ -4,7 +4,7 @@ export const OAUTH_CONSENT_PATH = '/oauth/authorize'
 
 const CONSENT_URL = '/api/mcp-oauth/consent'
 
-const ALLOWED_SCOPES = ['snapper.read', 'offline_access'] as const
+const ALLOWED_SCOPES = ['snapper.read', 'snapper.account.read', 'offline_access'] as const
 
 export type AllowedScope = (typeof ALLOWED_SCOPES)[number]
 

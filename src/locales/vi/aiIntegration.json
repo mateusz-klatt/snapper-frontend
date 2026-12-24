@@ -150,6 +150,7 @@
     "scopesHeading": "Quyền truy cập được yêu cầu",
     "scopes": {
       "snapperRead": "Đọc dữ liệu thị trường, lệnh, vị thế và tín hiệu, chỉ trong phạm vi mà các quyền của chính bạn cho phép.",
+      "accountRead": "Đọc số dư, ký quỹ, lãi lỗ và hạn mức của các ví của bạn. Quyền này không cho phép giao dịch.",
       "offlineAccess": "Duy trì kết nối mà không yêu cầu bạn đăng nhập lại."
     },
     "unrecognizedScope": "Quyền không được nhận diện: {{scope}}",

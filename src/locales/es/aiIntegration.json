@@ -150,6 +150,7 @@
     "scopesHeading": "Acceso solicitado",
     "scopes": {
       "snapperRead": "Leer datos de mercado, órdenes, posiciones y señales, únicamente donde sus propios permisos lo permitan.",
+      "accountRead": "Leer saldos, margen, pérdidas y ganancias, y límites de sus carteras. Esto no da derecho a operar.",
       "offlineAccess": "Mantener la conexión sin solicitarle que vuelva a iniciar sesión."
     },
     "unrecognizedScope": "Permiso no reconocido: {{scope}}",

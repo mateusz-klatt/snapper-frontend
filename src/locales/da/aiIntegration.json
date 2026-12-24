@@ -150,6 +150,7 @@
     "scopesHeading": "Anmodet adgang",
     "scopes": {
       "snapperRead": "Læs markedsdata, ordrer, positioner og signaler, men kun hvor dine egne tilladelser giver adgang.",
+      "accountRead": "Læs saldi, margin, gevinst og tab samt grænser for dine wallets. Det giver ingen ret til at handle.",
       "offlineAccess": "Bevar forbindelsen uden at bede dig om at logge ind igen."
     },
     "unrecognizedScope": "Ukendt tilladelse: {{scope}}",

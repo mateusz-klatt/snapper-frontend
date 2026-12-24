@@ -150,6 +150,7 @@
     "scopesHeading": "Pieprasītā piekļuve",
     "scopes": {
       "snapperRead": "Tirgus datu, rīkojumu, pozīciju un signālu lasīšana tikai jūsu pašu atļauju robežās.",
+      "accountRead": "Jūsu maku atlikumu, maržas, peļņas un zaudējumu un limitu lasīšana. Tas nedod tiesības tirgoties.",
       "offlineAccess": "Savienojuma uzturēšana, nelūdzot jums atkārtoti pierakstīties."
     },
     "unrecognizedScope": "Neatpazīta atļauja: {{scope}}",

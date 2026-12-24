@@ -150,6 +150,7 @@
     "scopesHeading": "Kért hozzáférés",
     "scopes": {
       "snapperRead": "Piaci adatok, megbízások, pozíciók és jelzések olvasása, kizárólag az Ön saját jogosultságainak keretein belül.",
+      "accountRead": "A tárcák egyenlegének, fedezetének, nyereségének és veszteségének, valamint limitjeinek olvasása. Ez nem ad jogot kereskedésre.",
       "offlineAccess": "A kapcsolat fenntartása újbóli bejelentkezés kérése nélkül."
     },
     "unrecognizedScope": "Ismeretlen jogosultság: {{scope}}",

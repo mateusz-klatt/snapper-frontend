@@ -150,6 +150,7 @@
     "scopesHeading": "请求的访问权限",
     "scopes": {
       "snapperRead": "仅在您自身权限允许的范围内读取市场数据、订单、持仓和信号。",
+      "accountRead": "读取您钱包的余额、保证金、盈亏和限额。这不会授予交易权限。",
       "offlineAccess": "保持连接，无需您再次登录。"
     },
     "unrecognizedScope": "无法识别的权限：{{scope}}",

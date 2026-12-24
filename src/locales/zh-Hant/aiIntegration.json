@@ -150,6 +150,7 @@
     "scopesHeading": "請求的存取權限",
     "scopes": {
       "snapperRead": "僅在您自身權限允許的範圍內讀取市場資料、訂單、倉位和訊號。",
+      "accountRead": "讀取您錢包的餘額、保證金、損益和限額。這不會授予交易權限。",
       "offlineAccess": "保持連線，無需您再次登入。"
     },
     "unrecognizedScope": "無法識別的權限：{{scope}}",

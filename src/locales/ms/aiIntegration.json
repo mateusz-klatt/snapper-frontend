@@ -150,6 +150,7 @@
     "scopesHeading": "Akses yang diminta",
     "scopes": {
       "snapperRead": "Membaca data pasaran, pesanan, posisi dan isyarat, hanya dalam skop yang dibenarkan oleh kebenaran anda sendiri.",
+      "accountRead": "Membaca baki, margin, untung rugi dan had dompet anda. Ini tidak memberi hak untuk berdagang.",
       "offlineAccess": "Kekal bersambung tanpa meminta anda log masuk semula."
     },
     "unrecognizedScope": "Kebenaran tidak dikenali: {{scope}}",

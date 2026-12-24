@@ -150,6 +150,7 @@
     "scopesHeading": "Żądany dostęp",
     "scopes": {
       "snapperRead": "Odczyt danych rynkowych, zleceń, pozycji i sygnałów wyłącznie w zakresie dozwolonym przez Twoje własne uprawnienia.",
+      "accountRead": "Odczyt sald, depozytu zabezpieczającego, zysków i strat oraz limitów Twoich portfeli. Nie daje to prawa do handlu.",
       "offlineAccess": "Utrzymywanie połączenia bez konieczności ponownego logowania."
     },
     "unrecognizedScope": "Nierozpoznane uprawnienie: {{scope}}",

@@ -150,6 +150,7 @@
     "scopesHeading": "Gevraagde toegang",
     "scopes": {
       "snapperRead": "Marktgegevens, orders, posities en signalen lezen, uitsluitend voor zover uw eigen machtigingen dit toestaan.",
+      "accountRead": "Saldi, marge, winst en verlies en limieten van uw wallets lezen. Dit geeft geen recht om te handelen.",
       "offlineAccess": "Verbonden blijven zonder u te vragen opnieuw in te loggen."
     },
     "unrecognizedScope": "Onbekende machtiging: {{scope}}",

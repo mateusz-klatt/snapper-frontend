@@ -150,6 +150,7 @@
     "scopesHeading": "Ufikiaji unaoombwa",
     "scopes": {
       "snapperRead": "Kusoma data za soko, oda, nafasi za biashara na ishara, pale tu ruhusa zako mwenyewe zinaporuhusu.",
+      "accountRead": "Kusoma salio, dhamana ya biashara, faida na hasara, na mipaka ya pochi zako. Hii haitoi haki ya kufanya biashara.",
       "offlineAccess": "Kuendelea kuunganishwa bila kukuomba uingie tena."
     },
     "unrecognizedScope": "Ruhusa isiyotambuliwa: {{scope}}",
