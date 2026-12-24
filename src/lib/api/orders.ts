@@ -4,11 +4,13 @@ import {
   OrderListResponseSchema,
   ExecutionListResponseSchema,
   ExecutionPlanResponseSchema,
+  UnplacedOrderListResponseSchema,
 } from '../schemas/api.generated.zod'
 import type {
   OrderListResponse,
   ExecutionListResponse,
   ExecutionPlanResponse,
+  UnplacedOrderListResponse,
 } from '../../types/api'
 
 export async function getOrders(
@@ -34,6 +36,12 @@ export async function getOrders(
   const data = await apiClient.getJSON(`/api/orders?${params}`)
 
   return validateResponse(data, OrderListResponseSchema, '/orders')
+}
+
+export async function getUnplacedOrders(): Promise<UnplacedOrderListResponse> {
+  const data = await apiClient.getJSON('/api/orders/not-placed')
+
+  return validateResponse(data, UnplacedOrderListResponseSchema, '/orders/not-placed')
 }
 
 export async function getExecutions(limit: number = 100): Promise<ExecutionListResponse> {

@@ -44,6 +44,9 @@
     "cancelling": "ပယ်ဖျက်နေသည်…",
     "cancelAriaLabel": "အော်ဒါ {{orderId}} ကို ပယ်ဖျက်ပါ"
   },
+  "unplaced": {
+    "title": "ပြီးခဲ့သော ၂၄ နာရီအတွင်း မတင်နိုင်ခဲ့သော အော်ဒါများ"
+  },
   "executionCard": {
     "orderNumber": "အော်ဒါ #{{orderId}}",
     "filled": "ဖြည့်ပြီး",

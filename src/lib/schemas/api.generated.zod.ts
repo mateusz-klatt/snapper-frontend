@@ -2055,6 +2055,30 @@ export const TrailingStopStateDataSchema = _TrailingStopStateDataRawSchema as un
   Components['schemas']['TrailingStopStateData']
 >
 
+const _UnplacedOrderRawSchema = z
+  .object({
+    command_public_id: z.string(),
+    client_order_id: z.string(),
+    wallet_public_id: z.string(),
+    exchange: z.string(),
+    mode: z.string(),
+    instrument: z.string(),
+    side: z.string(),
+    order_type: z.string(),
+    quantity: z.number(),
+    price: z.number().nullable(),
+    reduce_only: z.boolean(),
+    status: z.string(),
+    reason: z.string().nullable(),
+    created_at: z.iso.datetime(),
+    ended_at: z.iso.datetime().nullable(),
+  })
+  .strict()
+
+export const UnplacedOrderSchema = _UnplacedOrderRawSchema as unknown as z.ZodType<
+  Components['schemas']['UnplacedOrder']
+>
+
 const _UserAlertDefaultInfoRawSchema = z
   .object({
     type: z.literal('user_alert_default_info'),
@@ -4080,6 +4104,24 @@ const _UnderlyingInstrumentListResponseRawSchema = z
 export const UnderlyingInstrumentListResponseSchema =
   _UnderlyingInstrumentListResponseRawSchema as unknown as z.ZodType<
     Components['schemas']['UnderlyingInstrumentListResponse']
+  >
+
+const _UnplacedOrderListResponseRawSchema = z
+  .object({
+    type: z.literal('unplaced_order_list'),
+    sequence_id: z.number().int(),
+    public_id: z.string(),
+    timestamp: z.iso.datetime(),
+    session_id: z.string(),
+    topic: z.string().nullable().optional(),
+    payload: z.array(UnplacedOrderSchema),
+    count: z.number().int(),
+  })
+  .strict()
+
+export const UnplacedOrderListResponseSchema =
+  _UnplacedOrderListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['UnplacedOrderListResponse']
   >
 
 const _UserAlertDefaultListResponseRawSchema = z
@@ -6935,6 +6977,7 @@ export type TradeDiffEntry = Components['schemas']['TradeDiffEntry']
 export type TrailingStopStateData = Components['schemas']['TrailingStopStateData']
 export type UnderlyingAssetData = Components['schemas']['UnderlyingAssetData']
 export type UnderlyingInstrumentData = Components['schemas']['UnderlyingInstrumentData']
+export type UnplacedOrder = Components['schemas']['UnplacedOrder']
 export type UserAlertDefaultInfo = Components['schemas']['UserAlertDefaultInfo']
 export type UserRole = Components['schemas']['UserRole']
 export type ValidationError = Components['schemas']['ValidationError']
@@ -7077,6 +7120,7 @@ export type TrailingStopStateResponse = Components['schemas']['TrailingStopState
 export type UnderlyingAssetListResponse = Components['schemas']['UnderlyingAssetListResponse']
 export type UnderlyingInstrumentListResponse =
   Components['schemas']['UnderlyingInstrumentListResponse']
+export type UnplacedOrderListResponse = Components['schemas']['UnplacedOrderListResponse']
 export type UserAlertDefaultListResponse = Components['schemas']['UserAlertDefaultListResponse']
 export type UserAlertDefaultResponse = Components['schemas']['UserAlertDefaultResponse']
 export type UserDirectoryProfile = Components['schemas']['UserDirectoryProfile']

@@ -44,6 +44,9 @@
     "cancelling": "Duke anuluar…",
     "cancelAriaLabel": "Anulo urdhrin {{orderId}}"
   },
+  "unplaced": {
+    "title": "Të pavendosura në 24 orët e fundit"
+  },
   "executionCard": {
     "orderNumber": "Urdhri #{{orderId}}",
     "filled": "EKZEKUTUAR",

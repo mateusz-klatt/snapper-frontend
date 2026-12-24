@@ -44,6 +44,9 @@
     "cancelling": "Annuleren…",
     "cancelAriaLabel": "Order {{orderId}} annuleren"
   },
+  "unplaced": {
+    "title": "Niet geplaatst in de afgelopen 24 uur"
+  },
   "executionCard": {
     "orderNumber": "Ordernr. {{orderId}}",
     "filled": "UITGEVOERD",

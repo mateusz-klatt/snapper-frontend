@@ -44,6 +44,9 @@
     "cancelling": "रद्द हो रहा है…",
     "cancelAriaLabel": "ऑर्डर {{orderId}} रद्द करें"
   },
+  "unplaced": {
+    "title": "पिछले 24 घंटों में नहीं लगाए गए"
+  },
   "executionCard": {
     "orderNumber": "ऑर्डर #{{orderId}}",
     "filled": "निष्पादित",

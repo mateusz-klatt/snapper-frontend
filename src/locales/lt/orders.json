@@ -44,6 +44,9 @@
     "cancelling": "Atšaukiama…",
     "cancelAriaLabel": "Atšaukti pavedimą {{orderId}}"
   },
+  "unplaced": {
+    "title": "Nepateikti per pastarąsias 24 valandas"
+  },
   "executionCard": {
     "orderNumber": "Pavedimas #{{orderId}}",
     "filled": "ĮVYKDYTA",

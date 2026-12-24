@@ -44,6 +44,9 @@
     "cancelling": "Perutaan…",
     "cancelAriaLabel": "Peruuta toimeksianto {{orderId}}"
   },
+  "unplaced": {
+    "title": "Ei asetettu viimeisten 24 tunnin aikana"
+  },
   "executionCard": {
     "orderNumber": "Toimeksianto #{{orderId}}",
     "filled": "TOTEUTUNUT",

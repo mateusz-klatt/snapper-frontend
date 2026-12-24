@@ -3,6 +3,7 @@ import { Download, Plus, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useOrders, useExecutions, useCancelOrder } from '../../hooks/queries/orders'
 import { NewOrderModal } from './NewOrderModal'
+import { UnplacedOrders } from './UnplacedOrders'
 import { canonicalOrderStatus } from './orderStatus'
 import type { Order, Execution } from '../../types/entities'
 import { OrderCardSkeleton } from '../../components/Skeleton'
@@ -470,6 +471,7 @@ export const Orders: React.FC = () => {
       <div className='space-y-4'>
         {activeTab === 'orders' && (
           <>
+            <UnplacedOrders />
             {ordersLoading && (
               <div className='space-y-3'>
                 <OrderCardSkeleton />

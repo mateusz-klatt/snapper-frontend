@@ -44,6 +44,9 @@
     "cancelling": "取消中…",
     "cancelAriaLabel": "取消订单 {{orderId}}"
   },
+  "unplaced": {
+    "title": "过去24小时内未提交成功的订单"
+  },
   "executionCard": {
     "orderNumber": "订单 #{{orderId}}",
     "filled": "已成交",

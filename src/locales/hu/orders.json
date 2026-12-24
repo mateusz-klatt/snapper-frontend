@@ -44,6 +44,9 @@
     "cancelling": "Visszavonás…",
     "cancelAriaLabel": "{{orderId}} megbízás visszavonása"
   },
+  "unplaced": {
+    "title": "Az elmúlt 24 órában nem leadott megbízások"
+  },
   "executionCard": {
     "orderNumber": "Megbízás #{{orderId}}",
     "filled": "TELJESÜLT",

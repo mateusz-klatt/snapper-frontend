@@ -44,6 +44,9 @@
     "cancelling": "Ακύρωση…",
     "cancelAriaLabel": "Ακύρωση εντολής {{orderId}}"
   },
+  "unplaced": {
+    "title": "Δεν τοποθετήθηκαν τις τελευταίες 24 ώρες"
+  },
   "executionCard": {
     "orderNumber": "Εντολή #{{orderId}}",
     "filled": "ΕΚΤΕΛΕΣΤΗΚΕ",

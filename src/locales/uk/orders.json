@@ -44,6 +44,9 @@
     "cancelling": "Скасування…",
     "cancelAriaLabel": "Скасувати ордер {{orderId}}"
   },
+  "unplaced": {
+    "title": "Не розміщені за останні 24 години"
+  },
   "executionCard": {
     "orderNumber": "Ордер №{{orderId}}",
     "filled": "ВИКОНАНО",

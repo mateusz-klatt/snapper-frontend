@@ -44,6 +44,9 @@
     "cancelling": "বাতিল হচ্ছে…",
     "cancelAriaLabel": "{{orderId}} অর্ডার বাতিল করুন"
   },
+  "unplaced": {
+    "title": "গত ২৪ ঘণ্টায় দেওয়া হয়নি"
+  },
   "executionCard": {
     "orderNumber": "অর্ডার #{{orderId}}",
     "filled": "নির্বাহিত",

@@ -44,6 +44,9 @@
     "cancelling": "Anulowanie…",
     "cancelAriaLabel": "Anuluj zlecenie {{orderId}}"
   },
+  "unplaced": {
+    "title": "Niezłożone w ciągu ostatnich 24 godzin"
+  },
   "executionCard": {
     "orderNumber": "Zlecenie #{{orderId}}",
     "filled": "ZREALIZOWANE",
