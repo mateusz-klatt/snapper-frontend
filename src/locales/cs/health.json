@@ -46,7 +46,7 @@
     "loading": "Načítání statistik databáze…",
     "unavailable": "Statistiky databáze nejsou dostupné: {{message}}",
     "fallbackError": "Statistiky databáze se nepodařilo načíst.",
-    "sampled": "vzorek před {{age}}",
+    "sampled": "vzorek: {{age}}",
     "samplerSummary": "Interval vzorkování: {{seconds}} s · Počet tabulek: {{count}}",
     "columns": {
       "table": "Tabulka",
