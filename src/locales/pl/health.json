@@ -46,7 +46,7 @@
     "loading": "Ładowanie statystyk bazy…",
     "unavailable": "Statystyki bazy niedostępne: {{message}}",
     "fallbackError": "Nie udało się załadować statystyk bazy danych.",
-    "sampled": "próbka sprzed {{age}}",
+    "sampled": "próbka: {{age}}",
     "samplerSummary": "Interwał próbkowania: {{seconds}} s · Liczba tabel: {{count}}",
     "columns": {
       "table": "Tabela",

@@ -46,7 +46,7 @@
     "loading": "Cargando estadísticas de la base de datos…",
     "unavailable": "Estadísticas de base de datos no disponibles: {{message}}",
     "fallbackError": "Error al cargar las estadísticas de la base de datos.",
-    "sampled": "muestreado hace {{age}}",
+    "sampled": "muestreado {{age}}",
     "samplerSummary": "Intervalo de muestreo: {{seconds}} s · Número de tablas: {{count}}",
     "columns": {
       "table": "Tabla",

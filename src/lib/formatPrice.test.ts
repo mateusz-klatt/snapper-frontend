@@ -13,6 +13,10 @@ describe('assetClassForExchange', () => {
   it('maps kraken_equities to equity', () => {
     expect(assetClassForExchange('kraken_equities')).toBe('equity')
   })
+  it('maps a CME contract on kraken_equities to future, not to a share', () => {
+    expect(assetClassForExchange('kraken_equities', 'future')).toBe('future')
+    expect(priceDisplayPrecision(1.0712, 'future')).toBe(4)
+  })
   it('maps kraken_futures to future', () => {
     expect(assetClassForExchange('kraken_futures')).toBe('future')
   })

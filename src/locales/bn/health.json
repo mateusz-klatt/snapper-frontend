@@ -46,7 +46,7 @@
     "loading": "ডেটাবেস stats লোড হচ্ছে…",
     "unavailable": "ডেটাবেস stats অনুপলভ্য: {{message}}",
     "fallbackError": "ডেটাবেস পরিসংখ্যান লোড করতে ব্যর্থ।",
-    "sampled": "{{age}} আগে sampled",
+    "sampled": "sampled {{age}}",
     "samplerSummary": "স্যাম্পলিং ব্যবধান: {{seconds}} সেকেন্ড · টেবিলের সংখ্যা: {{count}}",
     "columns": {
       "table": "টেবিল",

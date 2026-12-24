@@ -139,17 +139,19 @@ vi.mock('./MarketChart', () => ({
     onLodTimeframe,
     liveCandle,
     dispatcher,
+    precision,
   }: {
     instrument: string | null
     timeframe: string
     onLodTimeframe?: (tf: string) => void
     liveCandle?: WindowCandle | null
     dispatcher?: Pick<WSDispatcher, 'onLiveCandle'> | null
+    precision: number
   }) => {
     mockChartProps({ liveCandle, dispatcher })
 
     return (
-      <div data-testid='market-chart'>
+      <div data-testid='market-chart' data-precision={precision}>
         Chart {instrument} {timeframe}
         <button data-testid='lod-trigger' onClick={() => onLodTimeframe?.('5m')}>
           lod
@@ -640,6 +642,24 @@ describe('MarketData', () => {
     renderWithProviders(<MarketData />)
     expect(screen.getByText('Complete 24h history unavailable')).toBeInTheDocument()
     expect(screen.getAllByText('—')).toHaveLength(4)
+  })
+  it.each([
+    { name: 'the last candle without a last price', close: 1.0712, precision: '4' },
+    { name: 'the class minimum without any price', close: null, precision: '2' },
+  ])('takes the chart decimals from $name', async ({ close, precision }) => {
+    const { useCachedCandles } = await import('../../hooks/queries/market')
+
+    vi.mocked(useCachedCandles).mockReturnValue({
+      data: buildCachedEnvelope(
+        close === null
+          ? []
+          : [{ open_at: '2024-01-01T00:00:00Z', open: 1.08, high: 1.085, low: 1.07, close }]
+      ),
+      isFetching: false,
+    } as never)
+    mockStatsResult({ ...completeStats, price: null })
+    renderWithProviders(<MarketData />)
+    expect(screen.getByTestId('market-chart')).toHaveAttribute('data-precision', precision)
   })
   it('shows selected instrument in input', async () => {
     renderWithProviders(<MarketData />)

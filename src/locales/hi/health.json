@@ -46,7 +46,7 @@
     "loading": "डेटाबेस आँकड़े लोड हो रहे हैं…",
     "unavailable": "डेटाबेस आँकड़े उपलब्ध नहीं: {{message}}",
     "fallbackError": "डेटाबेस आँकड़े लोड करने में विफल।",
-    "sampled": "{{age}} पर सैंपल किया गया",
+    "sampled": "{{age}} सैंपल किया गया",
     "samplerSummary": "सैंपलर अंतराल: {{seconds}} सेकंड · टेबल की संख्या: {{count}}",
     "columns": {
       "table": "टेबल",

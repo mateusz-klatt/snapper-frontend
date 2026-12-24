@@ -230,9 +230,14 @@ export function MarketData() {
     () => assetClassForExchange(selectedExchange ?? '', instrumentKind),
     [selectedExchange, instrumentKind]
   )
+  /**
+   * A quiet or delayed market has no recent price. The last candle then gives
+   * the magnitude, otherwise the chart would label EUR/USD with two decimals.
+   */
+  const referencePrice = stats?.price ?? candles?.at(-1)?.close ?? 0
   const pricePrecision = useMemo(
-    () => priceDisplayPrecision(stats?.price ?? 0, assetClass),
-    [stats?.price, assetClass]
+    () => priceDisplayPrecision(referencePrice, assetClass),
+    [referencePrice, assetClass]
   )
 
   return (
