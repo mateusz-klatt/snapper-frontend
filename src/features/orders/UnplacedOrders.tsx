@@ -29,7 +29,9 @@ const UnplacedOrderCard: React.FC<{ order: UnplacedOrder }> = ({ order }) => {
               formatted={formatPrice(order.price, { locale, exchange: order.exchange })}
             />
           ) : (
-            t('orderCard.priceMarket')
+            t(`newOrderModal.orderTypeOptions.${order.order_type}`, {
+              defaultValue: order.order_type,
+            })
           )}
         </span>
         <span className='text-muted-500'>{order.exchange}</span>

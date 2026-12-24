@@ -59,7 +59,7 @@ describe('UnplacedOrders', () => {
   it('names the reason of each order', async () => {
     answer([
       order('a'),
-      order('b', { side: 'buy', price: null, status: 'failed', reason: null }),
+      order('b', { side: 'buy', price: null, status: 'failed', reason: null, order_type: 'stop' }),
       order('c', { status: 'expired', reason: 'dispatch failed: trader is starting' }),
     ])
     show()
@@ -75,7 +75,7 @@ describe('UnplacedOrders', () => {
       expect(screen.getByText(label)).toBeInTheDocument()
     }
 
-    expect(screen.getAllByRole('listitem')[1]).toHaveTextContent('Market')
+    expect(screen.getAllByRole('listitem')[1]).toHaveTextContent(/@ stop/i)
   })
 
   it('stays away when there is nothing to show', async () => {
