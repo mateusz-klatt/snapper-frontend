@@ -36,9 +36,10 @@ const NON_FINITE_DISPLAY = '—'
 /**
  * Map an exchange (and optional instrument kind) to a price asset class.
  *
- * Exchange is the strongest signal (walutomat is FX, kraken_equities is
- * equities, kraken_futures is futures). For mixed venues (polygon) and
- * spot crypto the instrument kind refines it, defaulting to crypto.
+ * Walutomat is always FX. A future or perpetual is a future on every exchange,
+ * because kraken_equities also carries CME contracts such as 6E, whose prices
+ * need more than the two decimals of a share. Then the exchange decides, and
+ * for mixed venues (polygon) the instrument kind, defaulting to crypto.
  */
 export function assetClassForExchange(
   exchange: string,
@@ -48,16 +49,16 @@ export function assetClassForExchange(
     return 'fx'
   }
 
+  if (
+    exchange === 'kraken_futures' ||
+    instrumentKind === 'future' ||
+    instrumentKind === 'perpetual'
+  ) {
+    return 'future'
+  }
+
   if (exchange === 'kraken_equities') {
     return 'equity'
-  }
-
-  if (exchange === 'kraken_futures') {
-    return 'future'
-  }
-
-  if (instrumentKind === 'future' || instrumentKind === 'perpetual') {
-    return 'future'
   }
 
   if (instrumentKind === 'etf' || instrumentKind === 'option') {
