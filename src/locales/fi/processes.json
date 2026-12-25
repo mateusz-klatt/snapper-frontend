@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "Etätoiminto epäonnistui: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "Kaupankäynnin koordinaattori",
+    "zmqBroker": "ZeroMQ XPUB/XSUB-viestinvälittäjä",
+    "zmqMessageLogger": "ZMQ-viestiloki",
+    "planExecutor": "ExecutionPlan-arvioijan suoritusaika",
+    "backtestRunner": "Kertaluonteinen backtest-ajuri (malli, ei käynnistetä koskaan automaattisesti)",
+    "executorKraken": "Kraken-toimeksiantojen suorittaja",
+    "executorKrakenFutures": "Kraken Futures -toimeksiantojen suorittaja",
+    "executorPaper": "Paperitoimeksiantojen suorittaja",
+    "executorWalutomat": "Walutomat-toimeksiantojen suorittaja",
+    "krakenFeedPublisher": "Kraken-markkinadatasyötteen julkaisija",
+    "krakenFuturesFeedPublisher": "Kraken Futures -markkinadatasyötteen julkaisija",
+    "krakenEquitiesFeedPublisher": "Kraken Equities (FCM Futures) -markkinadatasyötteen julkaisija",
+    "paperFeedPublisher": "Paperikaupankäyntisyötteen julkaisija",
+    "walutomatFeedPublisher": "Walutomat-markkinadatasyötteen julkaisija",
+    "krakenSymbolUpdater": "Kraken-symbolien päivittäjä",
+    "krakenFuturesSymbolUpdater": "Kraken Futures -symbolien päivittäjä",
+    "krakenEquitiesSymbolUpdater": "Kraken Equities (FCM Futures) -symbolien päivittäjä",
+    "polygonSymbolUpdater": "Polygon-symbolien päivittäjä",
+    "walutomatSymbolUpdater": "Walutomat-symbolien päivittäjä",
+    "polygonAggregatesBackfill": "Polygon-aggregaattien jälkitäyttö",
+    "polygonCsvLoad": "Polygon CSV -välimuistin lataaja",
+    "polygonGroupedCandleLoad": "Polygon-ryhmiteltyjen päivittäisten 1d-natiivikynttilöiden lataaja",
+    "polygonGroupedDailyBackfill": "Polygon-ryhmiteltyjen päivädatan jälkitäyttö",
+    "krakenEquitiesAggregatesBackfill": "Kraken Equities (TradFi FCM) OHLCV -jälkitäyttö",
+    "krakenFuturesAggregatesBackfill": "Kraken Futures OHLCV -jälkitäyttö",
+    "krakenFuturesFundingBackfill": "Kraken Futures -historiallisten rahoituskorkojen jälkitäyttö",
+    "synthesizedCandleBackfill": "Syntetisoitujen pidemmän aikavälin kynttilöiden jälkitäyttö tallennetuista 1m-kynttilöistä",
+    "tradeCandleBackfill": "Laskettujen 1m-kynttilöiden jälkitäyttö tallennetuista kaupoista",
+    "perWalletExecutor": "Lompakkokohtainen suorittaja pörssille={{exchange}} lompakko={{wallet}}",
+    "strategyProcess": "Strategia: {{strategyClass}} ({{strategyName}})"
   }
 }

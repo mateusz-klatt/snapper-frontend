@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "La acción remota falló: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "Coordinador de operaciones",
+    "zmqBroker": "Agente de mensajes ZeroMQ XPUB/XSUB",
+    "zmqMessageLogger": "Registrador de mensajes ZMQ",
+    "planExecutor": "Entorno de ejecución del evaluador ExecutionPlan",
+    "backtestRunner": "Ejecutor único de backtest (plantilla, nunca se inicia automáticamente)",
+    "executorKraken": "Ejecutor de órdenes de Kraken",
+    "executorKrakenFutures": "Ejecutor de órdenes de Kraken Futures",
+    "executorPaper": "Ejecutor de órdenes simuladas",
+    "executorWalutomat": "Ejecutor de órdenes de Walutomat",
+    "krakenFeedPublisher": "Publicador de flujo de datos de mercado de Kraken",
+    "krakenFuturesFeedPublisher": "Publicador de flujo de datos de mercado de Kraken Futures",
+    "krakenEquitiesFeedPublisher": "Publicador de flujo de datos de mercado de Kraken Equities (FCM Futures)",
+    "paperFeedPublisher": "Publicador de flujo de operaciones simuladas",
+    "walutomatFeedPublisher": "Publicador de flujo de datos de mercado de Walutomat",
+    "krakenSymbolUpdater": "Actualizador de símbolos de Kraken",
+    "krakenFuturesSymbolUpdater": "Actualizador de símbolos de Kraken Futures",
+    "krakenEquitiesSymbolUpdater": "Actualizador de símbolos de Kraken Equities (FCM Futures)",
+    "polygonSymbolUpdater": "Actualizador de símbolos de Polygon",
+    "walutomatSymbolUpdater": "Actualizador de símbolos de Walutomat",
+    "polygonAggregatesBackfill": "Relleno histórico de agregados de Polygon",
+    "polygonCsvLoad": "Cargador de caché CSV de Polygon",
+    "polygonGroupedCandleLoad": "Cargador de velas nativas diarias agrupadas 1d de Polygon",
+    "polygonGroupedDailyBackfill": "Relleno diario agrupado de Polygon",
+    "krakenEquitiesAggregatesBackfill": "Relleno OHLCV de Kraken Equities (TradFi FCM)",
+    "krakenFuturesAggregatesBackfill": "Relleno OHLCV de Kraken Futures",
+    "krakenFuturesFundingBackfill": "Relleno de tasas históricas de financiación de Kraken Futures",
+    "synthesizedCandleBackfill": "Relleno de velas sintetizadas de marcos temporales superiores desde velas 1m guardadas",
+    "tradeCandleBackfill": "Relleno de velas 1m calculadas a partir de operaciones guardadas",
+    "perWalletExecutor": "Ejecutor por billetera para mercado={{exchange}} billetera={{wallet}}",
+    "strategyProcess": "Estrategia: {{strategyClass}} ({{strategyName}})"
   }
 }

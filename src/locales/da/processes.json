@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "Fjernhandling mislykkedes: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "Handelskoordinator",
+    "zmqBroker": "ZeroMQ XPUB/XSUB-beskedformidler",
+    "zmqMessageLogger": "ZMQ-beskedlogger",
+    "planExecutor": "ExecutionPlan-evaluator-runtime",
+    "backtestRunner": "Engangs-backtestkører (skabelon, startes aldrig automatisk)",
+    "executorKraken": "Kraken-ordreudfører",
+    "executorKrakenFutures": "Kraken Futures-ordreudfører",
+    "executorPaper": "Papirordreudfører",
+    "executorWalutomat": "Walutomat-ordreudfører",
+    "krakenFeedPublisher": "Kraken-markedsdatafeed-udgiver",
+    "krakenFuturesFeedPublisher": "Kraken Futures-markedsdatafeed-udgiver",
+    "krakenEquitiesFeedPublisher": "Kraken Equities (FCM Futures)-markedsdatafeed-udgiver",
+    "paperFeedPublisher": "Papirhandelsfeed-udgiver",
+    "walutomatFeedPublisher": "Walutomat-markedsdatafeed-udgiver",
+    "krakenSymbolUpdater": "Kraken-symbolopdaterer",
+    "krakenFuturesSymbolUpdater": "Kraken Futures-symbolopdaterer",
+    "krakenEquitiesSymbolUpdater": "Kraken Equities (FCM Futures)-symbolopdaterer",
+    "polygonSymbolUpdater": "Polygon-symbolopdaterer",
+    "walutomatSymbolUpdater": "Walutomat-symbolopdaterer",
+    "polygonAggregatesBackfill": "Polygon-aggregat-efterfyldning",
+    "polygonCsvLoad": "Polygon CSV-cacheindlæser",
+    "polygonGroupedCandleLoad": "Polygon-indlæser af grupperede daglige 1d-lysestager",
+    "polygonGroupedDailyBackfill": "Polygon-efterfyldning af grupperede daglige data",
+    "krakenEquitiesAggregatesBackfill": "Kraken Equities (TradFi FCM) OHLCV-efterfyldning",
+    "krakenFuturesAggregatesBackfill": "Kraken Futures OHLCV-efterfyldning",
+    "krakenFuturesFundingBackfill": "Kraken Futures-efterfyldning af historiske finansieringsrater",
+    "synthesizedCandleBackfill": "Efterfyldning af syntetiserede lysestager i højere tidsrammer fra gemte 1m-lysestager",
+    "tradeCandleBackfill": "Efterfyldning af beregnede 1m-lysestager fra gemte handler",
+    "perWalletExecutor": "Tegnebogsspecifik udfører for børs={{exchange}} tegnebog={{wallet}}",
+    "strategyProcess": "Strategi: {{strategyClass}} ({{strategyName}})"
   }
 }

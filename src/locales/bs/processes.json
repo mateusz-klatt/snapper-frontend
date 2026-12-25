@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "Udaljena radnja nije uspjela: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "Koordinator trgovanja",
+    "zmqBroker": "ZeroMQ XPUB/XSUB posrednik poruka",
+    "zmqMessageLogger": "ZMQ zapisivač poruka",
+    "planExecutor": "Izvršno okruženje evaluatora ExecutionPlan",
+    "backtestRunner": "Jednokratni pokretač backtesta (predložak, nikad se ne pokreće automatski)",
+    "executorKraken": "Izvršilac naloga Kraken",
+    "executorKrakenFutures": "Izvršilac naloga Kraken Futures",
+    "executorPaper": "Izvršilac papirnih naloga",
+    "executorWalutomat": "Izvršilac naloga Walutomat",
+    "krakenFeedPublisher": "Izdavač tržišnih podataka Kraken",
+    "krakenFuturesFeedPublisher": "Izdavač tržišnih podataka Kraken Futures",
+    "krakenEquitiesFeedPublisher": "Izdavač tržišnih podataka Kraken Equities (FCM Futures)",
+    "paperFeedPublisher": "Izdavač toka papirnog trgovanja",
+    "walutomatFeedPublisher": "Izdavač tržišnih podataka Walutomat",
+    "krakenSymbolUpdater": "Ažurirač simbola Kraken",
+    "krakenFuturesSymbolUpdater": "Ažurirač simbola Kraken Futures",
+    "krakenEquitiesSymbolUpdater": "Ažurirač simbola Kraken Equities (FCM Futures)",
+    "polygonSymbolUpdater": "Ažurirač simbola Polygon",
+    "walutomatSymbolUpdater": "Ažurirač simbola Walutomat",
+    "polygonAggregatesBackfill": "Naknadno popunjavanje agregata Polygon",
+    "polygonCsvLoad": "Učitavač CSV predmemorije Polygon",
+    "polygonGroupedCandleLoad": "Učitavač grupisanih dnevnih 1d izvornih svijeća Polygon",
+    "polygonGroupedDailyBackfill": "Naknadno popunjavanje grupisanih dnevnih podataka Polygon",
+    "krakenEquitiesAggregatesBackfill": "Naknadno popunjavanje OHLCV podataka Kraken Equities (TradFi FCM)",
+    "krakenFuturesAggregatesBackfill": "Naknadno popunjavanje OHLCV podataka Kraken Futures",
+    "krakenFuturesFundingBackfill": "Naknadno popunjavanje historijskih stopa finansiranja Kraken Futures",
+    "synthesizedCandleBackfill": "Naknadno popunjavanje sintetizovanih svijeća viših intervala iz sačuvanih 1m svijeća",
+    "tradeCandleBackfill": "Naknadno popunjavanje izračunatih 1m svijeća iz sačuvanih transakcija",
+    "perWalletExecutor": "Izvršilac po novčaniku za berzu={{exchange}} novčanik={{wallet}}",
+    "strategyProcess": "Strategija: {{strategyClass}} ({{strategyName}})"
   }
 }

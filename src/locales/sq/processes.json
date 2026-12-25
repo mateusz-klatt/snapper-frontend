@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "Veprimi në distancë dështoi: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "Koordinator i tregtimit",
+    "zmqBroker": "Ndërmjetës mesazhesh ZeroMQ XPUB/XSUB",
+    "zmqMessageLogger": "Regjistrues mesazhesh ZMQ",
+    "planExecutor": "Mjedisi ekzekutues i vlerësuesit ExecutionPlan",
+    "backtestRunner": "Ekzekutues i njëhershëm i backtest-it (shabllon, nuk nis kurrë automatikisht)",
+    "executorKraken": "Ekzekutues urdhrash Kraken",
+    "executorKrakenFutures": "Ekzekutues urdhrash Kraken Futures",
+    "executorPaper": "Ekzekutues urdhrash letre",
+    "executorWalutomat": "Ekzekutues urdhrash Walutomat",
+    "krakenFeedPublisher": "Botues i rrjedhës së të dhënave të tregut Kraken",
+    "krakenFuturesFeedPublisher": "Botues i rrjedhës së të dhënave të tregut Kraken Futures",
+    "krakenEquitiesFeedPublisher": "Botues i rrjedhës së të dhënave të tregut Kraken Equities (FCM Futures)",
+    "paperFeedPublisher": "Botues i rrjedhës së tregtimit në letër",
+    "walutomatFeedPublisher": "Botues i rrjedhës së të dhënave të tregut Walutomat",
+    "krakenSymbolUpdater": "Përditësues simbolesh Kraken",
+    "krakenFuturesSymbolUpdater": "Përditësues simbolesh Kraken Futures",
+    "krakenEquitiesSymbolUpdater": "Përditësues simbolesh Kraken Equities (FCM Futures)",
+    "polygonSymbolUpdater": "Përditësues simbolesh Polygon",
+    "walutomatSymbolUpdater": "Përditësues simbolesh Walutomat",
+    "polygonAggregatesBackfill": "Plotësim prapaveprues i agregateve Polygon",
+    "polygonCsvLoad": "Ngarkues i memories së fshehtë CSV Polygon",
+    "polygonGroupedCandleLoad": "Ngarkues i qirinjve vendas ditorë të grupuar 1d Polygon",
+    "polygonGroupedDailyBackfill": "Plotësim prapaveprues i të dhënave ditore të grupuara Polygon",
+    "krakenEquitiesAggregatesBackfill": "Plotësim prapaveprues OHLCV Kraken Equities (TradFi FCM)",
+    "krakenFuturesAggregatesBackfill": "Plotësim prapaveprues OHLCV Kraken Futures",
+    "krakenFuturesFundingBackfill": "Plotësim prapaveprues i normave historike të financimit Kraken Futures",
+    "synthesizedCandleBackfill": "Plotësim prapaveprues i qirinjve të sintetizuar të afateve më të larta nga qirinjtë e ruajtur 1m",
+    "tradeCandleBackfill": "Plotësim prapaveprues i qirinjve të llogaritur 1m nga tregtimet e ruajtura",
+    "perWalletExecutor": "Ekzekutues sipas portofolit për bursën={{exchange}} portofoli={{wallet}}",
+    "strategyProcess": "Strategjia: {{strategyClass}} ({{strategyName}})"
   }
 }

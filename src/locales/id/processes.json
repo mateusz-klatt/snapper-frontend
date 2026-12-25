@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "Tindakan jarak jauh gagal: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "Koordinator perdagangan",
+    "zmqBroker": "Broker pesan ZeroMQ XPUB/XSUB",
+    "zmqMessageLogger": "Pencatat pesan ZMQ",
+    "planExecutor": "Runtime evaluator ExecutionPlan",
+    "backtestRunner": "Penjalan backtest sekali jalan (templat, tidak pernah dimulai otomatis)",
+    "executorKraken": "Eksekutor order Kraken",
+    "executorKrakenFutures": "Eksekutor order Kraken Futures",
+    "executorPaper": "Eksekutor order kertas",
+    "executorWalutomat": "Eksekutor order Walutomat",
+    "krakenFeedPublisher": "Penerbit feed data pasar Kraken",
+    "krakenFuturesFeedPublisher": "Penerbit feed data pasar Kraken Futures",
+    "krakenEquitiesFeedPublisher": "Penerbit feed data pasar Kraken Equities (FCM Futures)",
+    "paperFeedPublisher": "Penerbit feed perdagangan kertas",
+    "walutomatFeedPublisher": "Penerbit feed data pasar Walutomat",
+    "krakenSymbolUpdater": "Pembaru simbol Kraken",
+    "krakenFuturesSymbolUpdater": "Pembaru simbol Kraken Futures",
+    "krakenEquitiesSymbolUpdater": "Pembaru simbol Kraken Equities (FCM Futures)",
+    "polygonSymbolUpdater": "Pembaru simbol Polygon",
+    "walutomatSymbolUpdater": "Pembaru simbol Walutomat",
+    "polygonAggregatesBackfill": "Pengisian ulang agregat historis Polygon",
+    "polygonCsvLoad": "Pemuat cache CSV Polygon",
+    "polygonGroupedCandleLoad": "Pemuat candle native harian terkelompok 1d Polygon",
+    "polygonGroupedDailyBackfill": "Pengisian ulang data harian terkelompok Polygon",
+    "krakenEquitiesAggregatesBackfill": "Pengisian ulang OHLCV Kraken Equities (TradFi FCM)",
+    "krakenFuturesAggregatesBackfill": "Pengisian ulang OHLCV Kraken Futures",
+    "krakenFuturesFundingBackfill": "Pengisian ulang tarif pendanaan historis Kraken Futures",
+    "synthesizedCandleBackfill": "Pengisian ulang candle sintetis kerangka waktu lebih tinggi dari candle 1m tersimpan",
+    "tradeCandleBackfill": "Pengisian ulang candle 1m terhitung dari transaksi tersimpan",
+    "perWalletExecutor": "Eksekutor per dompet untuk bursa={{exchange}} dompet={{wallet}}",
+    "strategyProcess": "Strategi: {{strategyClass}} ({{strategyName}})"
   }
 }

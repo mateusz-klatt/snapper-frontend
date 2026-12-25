@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "Échec de l'action à distance : {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "Coordinateur de trading",
+    "zmqBroker": "Courtier de messages ZeroMQ XPUB/XSUB",
+    "zmqMessageLogger": "Journaliseur de messages ZMQ",
+    "planExecutor": "Environnement d'exécution de l'évaluateur ExecutionPlan",
+    "backtestRunner": "Exécuteur de backtest ponctuel (modèle, jamais démarré automatiquement)",
+    "executorKraken": "Exécuteur d'ordres Kraken",
+    "executorKrakenFutures": "Exécuteur d'ordres Kraken Futures",
+    "executorPaper": "Exécuteur d'ordres simulés",
+    "executorWalutomat": "Exécuteur d'ordres Walutomat",
+    "krakenFeedPublisher": "Éditeur de flux de données de marché Kraken",
+    "krakenFuturesFeedPublisher": "Éditeur de flux de données de marché Kraken Futures",
+    "krakenEquitiesFeedPublisher": "Éditeur de flux de données de marché Kraken Equities (FCM Futures)",
+    "paperFeedPublisher": "Éditeur de flux de trading simulé",
+    "walutomatFeedPublisher": "Éditeur de flux de données de marché Walutomat",
+    "krakenSymbolUpdater": "Outil de mise à jour des symboles Kraken",
+    "krakenFuturesSymbolUpdater": "Outil de mise à jour des symboles Kraken Futures",
+    "krakenEquitiesSymbolUpdater": "Outil de mise à jour des symboles Kraken Equities (FCM Futures)",
+    "polygonSymbolUpdater": "Outil de mise à jour des symboles Polygon",
+    "walutomatSymbolUpdater": "Outil de mise à jour des symboles Walutomat",
+    "polygonAggregatesBackfill": "Rattrapage des agrégats Polygon",
+    "polygonCsvLoad": "Chargeur du cache CSV Polygon",
+    "polygonGroupedCandleLoad": "Chargeur de bougies natives quotidiennes groupées 1d Polygon",
+    "polygonGroupedDailyBackfill": "Rattrapage quotidien groupé Polygon",
+    "krakenEquitiesAggregatesBackfill": "Rattrapage OHLCV Kraken Equities (TradFi FCM)",
+    "krakenFuturesAggregatesBackfill": "Rattrapage OHLCV Kraken Futures",
+    "krakenFuturesFundingBackfill": "Rattrapage des taux de financement historiques Kraken Futures",
+    "synthesizedCandleBackfill": "Rattrapage des bougies synthétisées d'unités de temps supérieures à partir des bougies 1m enregistrées",
+    "tradeCandleBackfill": "Rattrapage des bougies 1m calculées à partir des transactions enregistrées",
+    "perWalletExecutor": "Exécuteur par portefeuille pour plateforme={{exchange}} portefeuille={{wallet}}",
+    "strategyProcess": "Stratégie : {{strategyClass}} ({{strategyName}})"
   }
 }

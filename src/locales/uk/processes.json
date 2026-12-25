@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "Віддалена дія не вдалася: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "Координатор торгівлі",
+    "zmqBroker": "Брокер повідомлень ZeroMQ XPUB/XSUB",
+    "zmqMessageLogger": "Реєстратор повідомлень ZMQ",
+    "planExecutor": "Середовище виконання обчислювача ExecutionPlan",
+    "backtestRunner": "Одноразовий виконавець бектестів (шаблон, ніколи не запускається автоматично)",
+    "executorKraken": "Виконавець ордерів Kraken",
+    "executorKrakenFutures": "Виконавець ордерів Kraken Futures",
+    "executorPaper": "Виконавець паперових ордерів",
+    "executorWalutomat": "Виконавець ордерів Walutomat",
+    "krakenFeedPublisher": "Видавець потоку ринкових даних Kraken",
+    "krakenFuturesFeedPublisher": "Видавець потоку ринкових даних Kraken Futures",
+    "krakenEquitiesFeedPublisher": "Видавець потоку ринкових даних Kraken Equities (FCM Futures)",
+    "paperFeedPublisher": "Видавець потоку паперової торгівлі",
+    "walutomatFeedPublisher": "Видавець потоку ринкових даних Walutomat",
+    "krakenSymbolUpdater": "Оновлювач символів Kraken",
+    "krakenFuturesSymbolUpdater": "Оновлювач символів Kraken Futures",
+    "krakenEquitiesSymbolUpdater": "Оновлювач символів Kraken Equities (FCM Futures)",
+    "polygonSymbolUpdater": "Оновлювач символів Polygon",
+    "walutomatSymbolUpdater": "Оновлювач символів Walutomat",
+    "polygonAggregatesBackfill": "Дозаповнення історичних агрегатів Polygon",
+    "polygonCsvLoad": "Завантажувач кешу CSV Polygon",
+    "polygonGroupedCandleLoad": "Завантажувач згрупованих денних нативних свічок 1d Polygon",
+    "polygonGroupedDailyBackfill": "Дозаповнення згрупованих денних даних Polygon",
+    "krakenEquitiesAggregatesBackfill": "Дозаповнення свічок OHLCV Kraken Equities (TradFi FCM)",
+    "krakenFuturesAggregatesBackfill": "Дозаповнення свічок OHLCV Kraken Futures",
+    "krakenFuturesFundingBackfill": "Дозаповнення історичних ставок фінансування Kraken Futures",
+    "synthesizedCandleBackfill": "Дозаповнення синтезованих свічок вищих таймфреймів зі збережених свічок 1m",
+    "tradeCandleBackfill": "Дозаповнення обчислених свічок 1m зі збережених угод",
+    "perWalletExecutor": "Виконавець для гаманця: біржа={{exchange}} гаманець={{wallet}}",
+    "strategyProcess": "Стратегія: {{strategyClass}} ({{strategyName}})"
   }
 }

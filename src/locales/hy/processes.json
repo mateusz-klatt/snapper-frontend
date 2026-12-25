@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "Հեռավոր գործողությունը ձախողվեց․ {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "Առևտրի համակարգող",
+    "zmqBroker": "ZeroMQ XPUB/XSUB հաղորդագրությունների բրոքեր",
+    "zmqMessageLogger": "ZMQ հաղորդագրությունների գրանցիչ",
+    "planExecutor": "ExecutionPlan գնահատողի կատարման միջավայր",
+    "backtestRunner": "Մեկանգամյա բեքթեստի գործարկիչ (ձևանմուշ, երբեք ինքնաբերաբար չի գործարկվում)",
+    "executorKraken": "Kraken պատվերների կատարող",
+    "executorKrakenFutures": "Kraken Futures պատվերների կատարող",
+    "executorPaper": "Թղթային պատվերների կատարող",
+    "executorWalutomat": "Walutomat պատվերների կատարող",
+    "krakenFeedPublisher": "Kraken շուկայական տվյալների հոսքի հրապարակիչ",
+    "krakenFuturesFeedPublisher": "Kraken Futures շուկայական տվյալների հոսքի հրապարակիչ",
+    "krakenEquitiesFeedPublisher": "Kraken Equities (FCM Futures) շուկայական տվյալների հոսքի հրապարակիչ",
+    "paperFeedPublisher": "Թղթային առևտրի հոսքի հրապարակիչ",
+    "walutomatFeedPublisher": "Walutomat շուկայական տվյալների հոսքի հրապարակիչ",
+    "krakenSymbolUpdater": "Kraken խորհրդանիշների թարմացուցիչ",
+    "krakenFuturesSymbolUpdater": "Kraken Futures խորհրդանիշների թարմացուցիչ",
+    "krakenEquitiesSymbolUpdater": "Kraken Equities (FCM Futures) խորհրդանիշների թարմացուցիչ",
+    "polygonSymbolUpdater": "Polygon խորհրդանիշների թարմացուցիչ",
+    "walutomatSymbolUpdater": "Walutomat խորհրդանիշների թարմացուցիչ",
+    "polygonAggregatesBackfill": "Polygon ագրեգատների հետադարձ լրացում",
+    "polygonCsvLoad": "Polygon CSV քեշի բեռնիչ",
+    "polygonGroupedCandleLoad": "Polygon խմբավորված օրական 1d բնօրինակ մոմերի բեռնիչ",
+    "polygonGroupedDailyBackfill": "Polygon խմբավորված օրական տվյալների հետադարձ լրացում",
+    "krakenEquitiesAggregatesBackfill": "Kraken Equities (TradFi FCM) OHLCV հետադարձ լրացում",
+    "krakenFuturesAggregatesBackfill": "Kraken Futures OHLCV հետադարձ լրացում",
+    "krakenFuturesFundingBackfill": "Kraken Futures ֆինանսավորման պատմական տոկոսադրույքների հետադարձ լրացում",
+    "synthesizedCandleBackfill": "Ավելի բարձր ժամանակահատվածի սինթեզված մոմերի հետադարձ լրացում՝ պահպանված 1m մոմերից",
+    "tradeCandleBackfill": "Հաշվարկված 1m մոմերի հետադարձ լրացում՝ պահպանված գործարքներից",
+    "perWalletExecutor": "Դրամապանակային կատարող՝ բորսա={{exchange}} դրամապանակ={{wallet}}",
+    "strategyProcess": "Ռազմավարություն՝ {{strategyClass}} ({{strategyName}})"
   }
 }

@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "Zdalna akcja nie powiodła się: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "Koordynator handlu",
+    "zmqBroker": "Broker komunikatów ZeroMQ XPUB/XSUB",
+    "zmqMessageLogger": "Rejestrator komunikatów ZMQ",
+    "planExecutor": "Środowisko wykonawcze ewaluatora ExecutionPlan",
+    "backtestRunner": "Jednorazowy wykonawca backtestów (szablon, bez autostartu)",
+    "executorKraken": "Wykonawca zleceń Kraken",
+    "executorKrakenFutures": "Wykonawca zleceń Kraken Futures",
+    "executorPaper": "Wykonawca zleceń papierowych",
+    "executorWalutomat": "Wykonawca zleceń Walutomat",
+    "krakenFeedPublisher": "Publikator strumienia danych rynkowych Kraken",
+    "krakenFuturesFeedPublisher": "Publikator strumienia danych rynkowych Kraken Futures",
+    "krakenEquitiesFeedPublisher": "Publikator strumienia danych rynkowych Kraken Equities (FCM Futures)",
+    "paperFeedPublisher": "Publikator strumienia handlu papierowego",
+    "walutomatFeedPublisher": "Publikator strumienia danych rynkowych Walutomat",
+    "krakenSymbolUpdater": "Aktualizator symboli Kraken",
+    "krakenFuturesSymbolUpdater": "Aktualizator symboli Kraken Futures",
+    "krakenEquitiesSymbolUpdater": "Aktualizator symboli Kraken Equities (FCM Futures)",
+    "polygonSymbolUpdater": "Aktualizator symboli Polygon",
+    "walutomatSymbolUpdater": "Aktualizator symboli Walutomat",
+    "polygonAggregatesBackfill": "Uzupełnianie agregatów historycznych Polygon",
+    "polygonCsvLoad": "Ładowarka pamięci podręcznej CSV Polygon",
+    "polygonGroupedCandleLoad": "Ładowarka dziennych świec grupowych 1d Polygon",
+    "polygonGroupedDailyBackfill": "Uzupełnianie dziennych danych grupowych Polygon",
+    "krakenEquitiesAggregatesBackfill": "Uzupełnianie świec OHLCV Kraken Equities (TradFi FCM)",
+    "krakenFuturesAggregatesBackfill": "Uzupełnianie świec OHLCV Kraken Futures",
+    "krakenFuturesFundingBackfill": "Uzupełnianie historycznych stawek finansowania Kraken Futures",
+    "synthesizedCandleBackfill": "Uzupełnianie syntetyzowanych świec wyższych interwałów z zapisanych świec 1m",
+    "tradeCandleBackfill": "Uzupełnianie obliczanych świec 1m z zapisanych transakcji",
+    "perWalletExecutor": "Wykonawca portfela dla giełdy={{exchange}} portfel={{wallet}}",
+    "strategyProcess": "Strategia: {{strategyClass}} ({{strategyName}})"
   }
 }

@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "A távoli művelet sikertelen: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "Kereskedési koordinátor",
+    "zmqBroker": "ZeroMQ XPUB/XSUB üzenetbróker",
+    "zmqMessageLogger": "ZMQ üzenetnaplózó",
+    "planExecutor": "ExecutionPlan kiértékelő futtatókörnyezet",
+    "backtestRunner": "Egyszeri backtest-futtató (sablon, sosem indul automatikusan)",
+    "executorKraken": "Kraken megbízás-végrehajtó",
+    "executorKrakenFutures": "Kraken Futures megbízás-végrehajtó",
+    "executorPaper": "Papírmegbízás-végrehajtó",
+    "executorWalutomat": "Walutomat megbízás-végrehajtó",
+    "krakenFeedPublisher": "Kraken piaci adatfolyam-közzétevő",
+    "krakenFuturesFeedPublisher": "Kraken Futures piaci adatfolyam-közzétevő",
+    "krakenEquitiesFeedPublisher": "Kraken Equities (FCM Futures) piaci adatfolyam-közzétevő",
+    "paperFeedPublisher": "Papírkereskedési adatfolyam-közzétevő",
+    "walutomatFeedPublisher": "Walutomat piaci adatfolyam-közzétevő",
+    "krakenSymbolUpdater": "Kraken szimbólumfrissítő",
+    "krakenFuturesSymbolUpdater": "Kraken Futures szimbólumfrissítő",
+    "krakenEquitiesSymbolUpdater": "Kraken Equities (FCM Futures) szimbólumfrissítő",
+    "polygonSymbolUpdater": "Polygon szimbólumfrissítő",
+    "walutomatSymbolUpdater": "Walutomat szimbólumfrissítő",
+    "polygonAggregatesBackfill": "Polygon aggregátum-visszatöltő",
+    "polygonCsvLoad": "Polygon CSV-gyorsítótár-betöltő",
+    "polygonGroupedCandleLoad": "Polygon csoportosított napi 1d natív gyertyabetöltő",
+    "polygonGroupedDailyBackfill": "Polygon csoportosított napi visszatöltő",
+    "krakenEquitiesAggregatesBackfill": "Kraken Equities (TradFi FCM) OHLCV-visszatöltő",
+    "krakenFuturesAggregatesBackfill": "Kraken Futures OHLCV-visszatöltő",
+    "krakenFuturesFundingBackfill": "Kraken Futures historikus finanszírozási ráta visszatöltő",
+    "synthesizedCandleBackfill": "Szintetizált magasabb időtávú gyertyák visszatöltése mentett 1m gyertyákból",
+    "tradeCandleBackfill": "Számított 1m gyertyák visszatöltése mentett ügyletekből",
+    "perWalletExecutor": "Tárcánkénti végrehajtó: tőzsde={{exchange}} tárca={{wallet}}",
+    "strategyProcess": "Stratégia: {{strategyClass}} ({{strategyName}})"
   }
 }

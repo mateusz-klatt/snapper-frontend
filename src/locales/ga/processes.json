@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "Theip ar an ngníomh cianda: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "Comhordaitheoir trádála",
+    "zmqBroker": "Bróicéir teachtaireachtaí ZeroMQ XPUB/XSUB",
+    "zmqMessageLogger": "Logálaí teachtaireachtaí ZMQ",
+    "planExecutor": "Am rite meastóra ExecutionPlan",
+    "backtestRunner": "Reathaí cúltástála aonuaire (teimpléad, ní thosaítear go huathoibríoch riamh)",
+    "executorKraken": "Seiceadóir orduithe Kraken",
+    "executorKrakenFutures": "Seiceadóir orduithe Kraken Futures",
+    "executorPaper": "Seiceadóir orduithe páipéir",
+    "executorWalutomat": "Seiceadóir orduithe Walutomat",
+    "krakenFeedPublisher": "Foilsitheoir fotha sonraí margaidh Kraken",
+    "krakenFuturesFeedPublisher": "Foilsitheoir fotha sonraí margaidh Kraken Futures",
+    "krakenEquitiesFeedPublisher": "Foilsitheoir fotha sonraí margaidh Kraken Equities (FCM Futures)",
+    "paperFeedPublisher": "Foilsitheoir fotha trádála páipéir",
+    "walutomatFeedPublisher": "Foilsitheoir fotha sonraí margaidh Walutomat",
+    "krakenSymbolUpdater": "Nuashonraitheoir siombailí Kraken",
+    "krakenFuturesSymbolUpdater": "Nuashonraitheoir siombailí Kraken Futures",
+    "krakenEquitiesSymbolUpdater": "Nuashonraitheoir siombailí Kraken Equities (FCM Futures)",
+    "polygonSymbolUpdater": "Nuashonraitheoir siombailí Polygon",
+    "walutomatSymbolUpdater": "Nuashonraitheoir siombailí Walutomat",
+    "polygonAggregatesBackfill": "Cúllíonadh comhiomlán Polygon",
+    "polygonCsvLoad": "Luchtóir taisce CSV Polygon",
+    "polygonGroupedCandleLoad": "Luchtóir coinnle dúchasacha laethúla grúpáilte 1d Polygon",
+    "polygonGroupedDailyBackfill": "Cúllíonadh laethúil grúpáilte Polygon",
+    "krakenEquitiesAggregatesBackfill": "Cúllíonadh OHLCV Kraken Equities (TradFi FCM)",
+    "krakenFuturesAggregatesBackfill": "Cúllíonadh OHLCV Kraken Futures",
+    "krakenFuturesFundingBackfill": "Cúllíonadh rátaí maoinithe stairiúla Kraken Futures",
+    "synthesizedCandleBackfill": "Cúllíonadh coinnle sintéisithe d'fhrámaí ama níos airde ó choinnle 1m sábháilte",
+    "tradeCandleBackfill": "Cúllíonadh coinnle 1m ríofa ó thrádálacha sábháilte",
+    "perWalletExecutor": "Seiceadóir de réir sparán do mhalartán={{exchange}} sparán={{wallet}}",
+    "strategyProcess": "Straitéis: {{strategyClass}} ({{strategyName}})"
   }
 }

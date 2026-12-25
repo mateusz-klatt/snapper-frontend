@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "दूरस्थ कार्रवाई विफल रही: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "ट्रेडिंग समन्वयक",
+    "zmqBroker": "ZeroMQ XPUB/XSUB संदेश ब्रोकर",
+    "zmqMessageLogger": "ZMQ संदेश लॉगर",
+    "planExecutor": "ExecutionPlan मूल्यांकनकर्ता रनटाइम",
+    "backtestRunner": "एकबारगी बैकटेस्ट रनर (टेम्पलेट, कभी स्वतः प्रारंभ नहीं होता)",
+    "executorKraken": "Kraken ऑर्डर निष्पादक",
+    "executorKrakenFutures": "Kraken Futures ऑर्डर निष्पादक",
+    "executorPaper": "पेपर ऑर्डर निष्पादक",
+    "executorWalutomat": "Walutomat ऑर्डर निष्पादक",
+    "krakenFeedPublisher": "Kraken बाज़ार डेटा फ़ीड प्रकाशक",
+    "krakenFuturesFeedPublisher": "Kraken Futures बाज़ार डेटा फ़ीड प्रकाशक",
+    "krakenEquitiesFeedPublisher": "Kraken Equities (FCM Futures) बाज़ार डेटा फ़ीड प्रकाशक",
+    "paperFeedPublisher": "पेपर ट्रेडिंग फ़ीड प्रकाशक",
+    "walutomatFeedPublisher": "Walutomat बाज़ार डेटा फ़ीड प्रकाशक",
+    "krakenSymbolUpdater": "Kraken प्रतीक अद्यतनकर्ता",
+    "krakenFuturesSymbolUpdater": "Kraken Futures प्रतीक अद्यतनकर्ता",
+    "krakenEquitiesSymbolUpdater": "Kraken Equities (FCM Futures) प्रतीक अद्यतनकर्ता",
+    "polygonSymbolUpdater": "Polygon प्रतीक अद्यतनकर्ता",
+    "walutomatSymbolUpdater": "Walutomat प्रतीक अद्यतनकर्ता",
+    "polygonAggregatesBackfill": "Polygon एग्रीगेट बैकफ़िल",
+    "polygonCsvLoad": "Polygon CSV कैश लोडर",
+    "polygonGroupedCandleLoad": "Polygon समूहीकृत-दैनिक 1d मूल कैंडल लोडर",
+    "polygonGroupedDailyBackfill": "Polygon समूहीकृत दैनिक बैकफ़िल",
+    "krakenEquitiesAggregatesBackfill": "Kraken Equities (TradFi FCM) OHLCV बैकफ़िल",
+    "krakenFuturesAggregatesBackfill": "Kraken Futures OHLCV बैकफ़िल",
+    "krakenFuturesFundingBackfill": "Kraken Futures ऐतिहासिक फंडिंग दर बैकफ़िल",
+    "synthesizedCandleBackfill": "सहेजी गई 1m कैंडल से उच्च-समयावधि संश्लेषित कैंडल बैकफ़िल",
+    "tradeCandleBackfill": "सहेजे गए ट्रेड से परिकलित 1m कैंडल बैकफ़िल",
+    "perWalletExecutor": "एक्सचेंज={{exchange}} वॉलेट={{wallet}} के लिए प्रति-वॉलेट निष्पादक",
+    "strategyProcess": "रणनीति: {{strategyClass}} ({{strategyName}})"
   }
 }

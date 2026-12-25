@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "Η απομακρυσμένη ενέργεια απέτυχε: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "Συντονιστής συναλλαγών",
+    "zmqBroker": "Διαμεσολαβητής μηνυμάτων ZeroMQ XPUB/XSUB",
+    "zmqMessageLogger": "Καταγραφέας μηνυμάτων ZMQ",
+    "planExecutor": "Περιβάλλον εκτέλεσης αξιολογητή ExecutionPlan",
+    "backtestRunner": "Εκτελεστής εφάπαξ backtest (πρότυπο, δεν ξεκινά ποτέ αυτόματα)",
+    "executorKraken": "Εκτελεστής εντολών Kraken",
+    "executorKrakenFutures": "Εκτελεστής εντολών Kraken Futures",
+    "executorPaper": "Εκτελεστής εικονικών εντολών",
+    "executorWalutomat": "Εκτελεστής εντολών Walutomat",
+    "krakenFeedPublisher": "Εκδότης ροής δεδομένων αγοράς Kraken",
+    "krakenFuturesFeedPublisher": "Εκδότης ροής δεδομένων αγοράς Kraken Futures",
+    "krakenEquitiesFeedPublisher": "Εκδότης ροής δεδομένων αγοράς Kraken Equities (FCM Futures)",
+    "paperFeedPublisher": "Εκδότης ροής εικονικών συναλλαγών",
+    "walutomatFeedPublisher": "Εκδότης ροής δεδομένων αγοράς Walutomat",
+    "krakenSymbolUpdater": "Ενημερωτής συμβόλων Kraken",
+    "krakenFuturesSymbolUpdater": "Ενημερωτής συμβόλων Kraken Futures",
+    "krakenEquitiesSymbolUpdater": "Ενημερωτής συμβόλων Kraken Equities (FCM Futures)",
+    "polygonSymbolUpdater": "Ενημερωτής συμβόλων Polygon",
+    "walutomatSymbolUpdater": "Ενημερωτής συμβόλων Walutomat",
+    "polygonAggregatesBackfill": "Συμπλήρωση ιστορικών συγκεντρωτικών δεδομένων Polygon",
+    "polygonCsvLoad": "Φορτωτής προσωρινής μνήμης CSV Polygon",
+    "polygonGroupedCandleLoad": "Φορτωτής ομαδοποιημένων ημερήσιων εγγενών κεριών 1d Polygon",
+    "polygonGroupedDailyBackfill": "Συμπλήρωση ομαδοποιημένων ημερήσιων δεδομένων Polygon",
+    "krakenEquitiesAggregatesBackfill": "Συμπλήρωση OHLCV Kraken Equities (TradFi FCM)",
+    "krakenFuturesAggregatesBackfill": "Συμπλήρωση OHLCV Kraken Futures",
+    "krakenFuturesFundingBackfill": "Συμπλήρωση ιστορικών επιτοκίων χρηματοδότησης Kraken Futures",
+    "synthesizedCandleBackfill": "Συμπλήρωση συνθετικών κεριών μεγαλύτερων χρονικών πλαισίων από αποθηκευμένα κεριά 1m",
+    "tradeCandleBackfill": "Συμπλήρωση υπολογισμένων κεριών 1m από αποθηκευμένες συναλλαγές",
+    "perWalletExecutor": "Εκτελεστής ανά πορτοφόλι για ανταλλακτήριο={{exchange}} πορτοφόλι={{wallet}}",
+    "strategyProcess": "Στρατηγική: {{strategyClass}} ({{strategyName}})"
   }
 }

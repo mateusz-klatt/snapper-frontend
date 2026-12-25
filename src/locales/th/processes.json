@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "การดำเนินการระยะไกลล้มเหลว: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "ผู้ประสานงานการเทรด",
+    "zmqBroker": "ตัวกลางข้อความ ZeroMQ XPUB/XSUB",
+    "zmqMessageLogger": "ตัวบันทึกข้อความ ZMQ",
+    "planExecutor": "สภาพแวดล้อมรันไทม์ตัวประเมิน ExecutionPlan",
+    "backtestRunner": "ตัวรันแบ็กเทสต์แบบครั้งเดียว (เทมเพลต ไม่เคยเริ่มทำงานอัตโนมัติ)",
+    "executorKraken": "ตัวส่งคำสั่งซื้อขาย Kraken",
+    "executorKrakenFutures": "ตัวส่งคำสั่งซื้อขาย Kraken Futures",
+    "executorPaper": "ตัวส่งคำสั่งซื้อขายจำลอง",
+    "executorWalutomat": "ตัวส่งคำสั่งซื้อขาย Walutomat",
+    "krakenFeedPublisher": "ตัวเผยแพร่ฟีดข้อมูลตลาด Kraken",
+    "krakenFuturesFeedPublisher": "ตัวเผยแพร่ฟีดข้อมูลตลาด Kraken Futures",
+    "krakenEquitiesFeedPublisher": "ตัวเผยแพร่ฟีดข้อมูลตลาด Kraken Equities (FCM Futures)",
+    "paperFeedPublisher": "ตัวเผยแพร่ฟีดการเทรดจำลอง",
+    "walutomatFeedPublisher": "ตัวเผยแพร่ฟีดข้อมูลตลาด Walutomat",
+    "krakenSymbolUpdater": "ตัวอัปเดตสัญลักษณ์ Kraken",
+    "krakenFuturesSymbolUpdater": "ตัวอัปเดตสัญลักษณ์ Kraken Futures",
+    "krakenEquitiesSymbolUpdater": "ตัวอัปเดตสัญลักษณ์ Kraken Equities (FCM Futures)",
+    "polygonSymbolUpdater": "ตัวอัปเดตสัญลักษณ์ Polygon",
+    "walutomatSymbolUpdater": "ตัวอัปเดตสัญลักษณ์ Walutomat",
+    "polygonAggregatesBackfill": "ตัวเติมข้อมูลรวมย้อนหลัง Polygon",
+    "polygonCsvLoad": "ตัวโหลดแคช CSV ของ Polygon",
+    "polygonGroupedCandleLoad": "ตัวโหลดแท่งเทียนเนทีฟรายวันแบบจัดกลุ่ม 1d ของ Polygon",
+    "polygonGroupedDailyBackfill": "ตัวเติมข้อมูลรายวันแบบจัดกลุ่มย้อนหลัง Polygon",
+    "krakenEquitiesAggregatesBackfill": "ตัวเติมข้อมูล OHLCV ย้อนหลัง Kraken Equities (TradFi FCM)",
+    "krakenFuturesAggregatesBackfill": "ตัวเติมข้อมูล OHLCV ย้อนหลัง Kraken Futures",
+    "krakenFuturesFundingBackfill": "ตัวเติมข้อมูลอัตราค่าธรรมเนียมการระดมทุนย้อนหลัง Kraken Futures",
+    "synthesizedCandleBackfill": "ตัวเติมแท่งเทียนสังเคราะห์ในกรอบเวลาที่สูงขึ้นย้อนหลังจากแท่งเทียน 1m ที่บันทึกไว้",
+    "tradeCandleBackfill": "ตัวเติมแท่งเทียน 1m ที่คำนวณจากรายการเทรดที่บันทึกไว้ย้อนหลัง",
+    "perWalletExecutor": "ตัวดำเนินการรายกระเป๋าเงินสำหรับตลาดแลกเปลี่ยน={{exchange}} กระเป๋าเงิน={{wallet}}",
+    "strategyProcess": "กลยุทธ์: {{strategyClass}} ({{strategyName}})"
   }
 }
