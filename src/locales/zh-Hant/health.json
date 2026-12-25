@@ -216,5 +216,23 @@
   "memory": {
     "mb": "{{value}} MB",
     "gb": "{{value}} GB"
+  },
+  "candleLag": {
+    "title": "K線建置延遲",
+    "missingHint": "告警門檻：連續 2 分鐘超過 3 分鐘。過去 60 秒內無心跳的資料源顯示「無最新讀數」，而非「正常」。",
+    "columns": {
+      "exchange": "交易所",
+      "status": "狀態",
+      "delay": "K線延遲",
+      "completedThrough": "已完成至",
+      "consumerLag": "消費延遲",
+      "queueDepth": "佇列深度"
+    },
+    "status": {
+      "healthy": "正常",
+      "elevated": "偏高 (>3m)",
+      "behind": "落後",
+      "noReading": "無最新讀數"
+    }
   }
 }
