@@ -147,11 +147,13 @@
     "loading": "正在載入授權請求…",
     "intro": "{{client}} 請求連線至您的 Snapper 帳戶。",
     "readOnlyGuarantee": "僅提供唯讀存取，且存取範圍僅限於您現有的權限。此連接器無法下單、修改訂單或撤單。",
+    "proposingGuarantee": "此連接器可以讀取資料並提出訂單建議。它不能下單、修改或取消訂單。每項建議都等待您在 Snapper 中確認。",
     "scopesHeading": "請求的存取權限",
     "scopes": {
       "snapperRead": "僅在您自身權限允許的範圍內讀取市場資料、訂單、倉位和訊號。",
       "accountRead": "讀取您錢包的餘額、保證金、損益和限額。這不會授予交易權限。",
-      "offlineAccess": "保持連線，無需您再次登入。"
+      "offlineAccess": "保持連線，無需您再次登入。",
+      "propose": "提出訂單建議。在您於 Snapper 中確認之前，不會下達任何訂單。"
     },
     "unrecognizedScope": "無法識別的權限：{{scope}}",
     "notApprovable": "此請求要求的存取權限超出了 Snapper 可授予的範圍。請拒絕此請求並檢查連接器的配置。",

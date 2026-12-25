@@ -1461,7 +1461,7 @@ export type Components = {
             scopes: string[];
             resource: string;
             operators: Components["schemas"]["ConsentOperatorOption"][];
-            read_only: true;
+            read_only: boolean;
             expires_in: number;
         };
         ConsentRequestResponse: {

@@ -147,11 +147,13 @@
     "loading": "Autorisierungsanfrage wird geladen…",
     "intro": "{{client}} bittet um eine Verbindung mit Ihrem Snapper-Konto.",
     "readOnlyGuarantee": "Nur Lesezugriff, beschränkt auf Ihre bestehenden Berechtigungen. Dieser Konnektor kann keine Orders erteilen, ändern oder stornieren.",
+    "proposingGuarantee": "Dieser Konnektor kann lesen und Aufträge vorschlagen. Er kann keine Aufträge erteilen, ändern oder stornieren. Jeder Vorschlag wartet auf Ihre Bestätigung in Snapper.",
     "scopesHeading": "Angeforderter Zugriff",
     "scopes": {
       "snapperRead": "Marktdaten, Orders, Positionen und Signale lesen, jedoch nur, soweit Ihre eigenen Berechtigungen dies erlauben.",
       "accountRead": "Guthaben, Margin, Gewinn und Verlust sowie Limits Ihrer Wallets lesen. Das gibt kein Recht zu handeln.",
-      "offlineAccess": "Verbunden bleiben, ohne Sie erneut zur Anmeldung aufzufordern."
+      "offlineAccess": "Verbunden bleiben, ohne Sie erneut zur Anmeldung aufzufordern.",
+      "propose": "Aufträge vorschlagen. Nichts wird beauftragt, bis Sie es in Snapper bestätigen."
     },
     "unrecognizedScope": "Unbekannte Berechtigung: {{scope}}",
     "notApprovable": "Diese Anfrage fordert Zugriff an, den Snapper nicht gewähren kann. Lehnen Sie sie ab und prüfen Sie die Konfiguration des Konnektors.",

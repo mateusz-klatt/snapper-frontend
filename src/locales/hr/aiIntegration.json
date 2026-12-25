@@ -147,11 +147,13 @@
     "loading": "Učitavanje zahtjeva za autorizaciju…",
     "intro": "{{client}} traži povezivanje s vašim Snapper računom.",
     "readOnlyGuarantee": "Pristup samo za čitanje, ograničen na vaše postojeće dozvole. Ovaj konektor ne može postavljati, mijenjati ni otkazivati naloge.",
+    "proposingGuarantee": "Ovaj konektor može čitati podatke i predlagati naloge. Ne može zadavati, mijenjati ni otkazivati naloge. Svaki prijedlog čeka vašu potvrdu u Snapperu.",
     "scopesHeading": "Zatraženi pristup",
     "scopes": {
       "snapperRead": "Čitanje tržišnih podataka, naloga, pozicija i signala, samo u okviru vaših vlastitih dozvola.",
       "accountRead": "Čitanje stanja, marže, dobiti i gubitka te limita vaših novčanika. Ovo ne daje pravo na trgovanje.",
-      "offlineAccess": "Ostanite povezani bez ponovnog zahtjeva za prijavu."
+      "offlineAccess": "Ostanite povezani bez ponovnog zahtjeva za prijavu.",
+      "propose": "Predlaganje naloga. Ništa se ne zadaje dok to ne potvrdite u Snapperu."
     },
     "unrecognizedScope": "Neprepoznata dozvola: {{scope}}",
     "notApprovable": "Ovim se zahtjevom traži pristup koji Snapper ne može odobriti. Odbijte ga i provjerite konfiguraciju konektora.",

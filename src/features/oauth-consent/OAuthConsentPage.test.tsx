@@ -227,6 +227,22 @@ describe('OAuthConsentPage', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 
+  it('says that the connector can propose orders, and no longer that it only reads', async () => {
+    fetchConsent.mockResolvedValue(
+      details({ scopes: ['snapper.read', 'snapper.propose'], read_only: false })
+    )
+    renderPage()
+
+    expect(
+      await screen.findByText('Propose orders. Nothing is ordered until you confirm it in Snapper.')
+    ).toBeInTheDocument()
+    const guarantee = screen.getByTestId('oauth-consent-read-only')
+
+    expect(guarantee).toHaveTextContent('Each proposal waits for your confirmation')
+    expect(guarantee).not.toHaveTextContent('Read-only')
+    expect(approveButton()).toBeEnabled()
+  })
+
   it('fails closed for unrecognized scopes and still allows denial', async () => {
     fetchConsent.mockResolvedValue(details({ scopes: ['snapper.read', 'snapper.trade'] }))
     renderPage()

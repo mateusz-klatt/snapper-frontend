@@ -4,7 +4,14 @@ export const OAUTH_CONSENT_PATH = '/oauth/authorize'
 
 const CONSENT_URL = '/api/mcp-oauth/consent'
 
-const ALLOWED_SCOPES = ['snapper.read', 'snapper.account.read', 'offline_access'] as const
+const PROPOSE_SCOPE = 'snapper.propose'
+
+const ALLOWED_SCOPES = [
+  'snapper.read',
+  'snapper.account.read',
+  PROPOSE_SCOPE,
+  'offline_access',
+] as const
 
 export type AllowedScope = (typeof ALLOWED_SCOPES)[number]
 
@@ -66,8 +73,19 @@ export const classifyConsentError = (error: unknown): ConsentErrorKind => {
 export const isAllowedScope = (scope: string): scope is AllowedScope =>
   (ALLOWED_SCOPES as readonly string[]).includes(scope)
 
-export const scopesApprovable = (scopes: readonly string[]): boolean =>
-  scopes.includes('snapper.read') && scopes.every(isAllowedScope)
+export const mayPropose = (scopes: readonly string[]): boolean => scopes.includes(PROPOSE_SCOPE)
+
+/**
+ * The backend's own word has to match the scopes: read-only exactly when the client
+ * can't propose orders. Anything else is not approvable.
+ */
+export const consentApprovable = ({
+  scopes,
+  read_only,
+}: Pick<ConsentDetails, 'scopes' | 'read_only'>): boolean =>
+  scopes.includes('snapper.read') &&
+  scopes.every(isAllowedScope) &&
+  read_only === !mayPropose(scopes)
 
 const LOOPBACK_REDIRECT_HOSTS: ReadonlySet<string> = new Set(['localhost', '127.0.0.1', '[::1]'])
 

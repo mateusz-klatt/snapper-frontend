@@ -147,11 +147,13 @@
     "loading": "An t-iarratas ar údarú á lódáil…",
     "intro": "Tá {{client}} ag iarraidh nascadh le do chuntas Snapper.",
     "readOnlyGuarantee": "Rochtain inléite amháin atá teoranta do na ceadanna atá agat cheana. Ní féidir leis an nascóir seo orduithe a chur isteach, a athrú ná a chealú.",
+    "proposingGuarantee": "Is féidir leis an nascóir seo sonraí a léamh agus orduithe a mholadh. Ní féidir leis orduithe a chur, a athrú ná a chealú. Fanann gach moladh ar do dhearbhú in Snapper.",
     "scopesHeading": "An rochtain a iarrtar",
     "scopes": {
       "snapperRead": "Sonraí margaidh, orduithe, suíomhanna trádála agus comharthaí a léamh, ach amháin nuair a cheadaíonn do cheadanna féin é.",
       "accountRead": "Iarmhéideanna, corrlach, brabús agus caillteanas, agus teorainneacha do sparán a léamh. Ní thugann sé seo aon cheart trádála.",
-      "offlineAccess": "Fanacht ceangailte gan iarraidh ort síniú isteach arís."
+      "offlineAccess": "Fanacht ceangailte gan iarraidh ort síniú isteach arís.",
+      "propose": "Orduithe a mholadh. Ní ordaítear aon rud go dtí go ndeimhníonn tú in Snapper é."
     },
     "unrecognizedScope": "Cead nach n-aithnítear: {{scope}}",
     "notApprovable": "Iarrtar rochtain san iarratas seo nach féidir le Snapper a thabhairt. Diúltaigh dó agus seiceáil cumraíocht an nascóra.",

@@ -147,11 +147,13 @@
     "loading": "Ladataan valtuutuspyyntöä…",
     "intro": "{{client}} pyytää lupaa muodostaa yhteyden Snapper-tiliisi.",
     "readOnlyGuarantee": "Vain lukuoikeus, joka rajoittuu nykyisiin käyttöoikeuksiisi. Tämä liitin ei voi tehdä, muuttaa tai peruuttaa toimeksiantoja.",
+    "proposingGuarantee": "Tämä yhteys voi lukea tietoja ja ehdottaa toimeksiantoja. Se ei voi tehdä, muuttaa eikä peruuttaa toimeksiantoja. Jokainen ehdotus odottaa vahvistustasi Snapperissa.",
     "scopesHeading": "Pyydetyt käyttöoikeudet",
     "scopes": {
       "snapperRead": "Lue markkinatietoja, toimeksiantoja, positioita ja signaaleja vain omien käyttöoikeuksiesi sallimissa rajoissa.",
       "accountRead": "Lue lompakoidesi saldoja, marginaaleja, voittoja ja tappioita sekä rajoja. Tämä ei anna oikeutta käydä kauppaa.",
-      "offlineAccess": "Yhteyden säilyttäminen ilman uutta kirjautumista."
+      "offlineAccess": "Yhteyden säilyttäminen ilman uutta kirjautumista.",
+      "propose": "Toimeksiantojen ehdottaminen. Mitään ei tehdä, ennen kuin vahvistat sen Snapperissa."
     },
     "unrecognizedScope": "Tuntematon käyttöoikeus: {{scope}}",
     "notApprovable": "Tässä pyynnössä pyydetään käyttöoikeuksia, joita Snapper ei voi myöntää. Hylkää pyyntö ja tarkista liittimen asetukset.",

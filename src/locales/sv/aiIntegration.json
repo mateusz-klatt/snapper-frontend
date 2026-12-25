@@ -147,11 +147,13 @@
     "loading": "Laddar auktoriseringsbegäran…",
     "intro": "{{client}} ber om att få ansluta till ditt Snapper-konto.",
     "readOnlyGuarantee": "Endast läsåtkomst, begränsad till dina befintliga behörigheter. Den här kopplingen kan inte lägga, ändra eller makulera ordrar.",
+    "proposingGuarantee": "Den här anslutningen kan läsa och föreslå ordrar. Den kan inte lägga, ändra eller avbryta ordrar. Varje förslag väntar på din bekräftelse i Snapper.",
     "scopesHeading": "Begärd åtkomst",
     "scopes": {
       "snapperRead": "Läsa marknadsdata, ordrar, positioner och signaler, endast där dina egna behörigheter tillåter det.",
       "accountRead": "Läsa saldon, marginal, vinst och förlust samt gränser för dina plånböcker. Detta ger ingen rätt att handla.",
-      "offlineAccess": "Fortsätta vara ansluten utan att be dig logga in igen."
+      "offlineAccess": "Fortsätta vara ansluten utan att be dig logga in igen.",
+      "propose": "Föreslå ordrar. Inget läggs förrän du bekräftar det i Snapper."
     },
     "unrecognizedScope": "Okänd behörighet: {{scope}}",
     "notApprovable": "Den här begäran gäller åtkomst som Snapper inte kan bevilja. Neka den och kontrollera kopplingens konfiguration.",

@@ -147,11 +147,13 @@
     "loading": "Memuatkan permintaan kebenaran…",
     "intro": "{{client}} meminta untuk bersambung ke akaun Snapper anda.",
     "readOnlyGuarantee": "Akses baca sahaja yang terhad kepada kebenaran sedia ada anda. Penyambung ini tidak boleh membuat, mengubah atau membatalkan pesanan.",
+    "proposingGuarantee": "Penyambung ini boleh membaca data dan mencadangkan pesanan. Ia tidak boleh membuat, mengubah atau membatalkan pesanan. Setiap cadangan menunggu pengesahan anda dalam Snapper.",
     "scopesHeading": "Akses yang diminta",
     "scopes": {
       "snapperRead": "Membaca data pasaran, pesanan, posisi dan isyarat, hanya dalam skop yang dibenarkan oleh kebenaran anda sendiri.",
       "accountRead": "Membaca baki, margin, untung rugi dan had dompet anda. Ini tidak memberi hak untuk berdagang.",
-      "offlineAccess": "Kekal bersambung tanpa meminta anda log masuk semula."
+      "offlineAccess": "Kekal bersambung tanpa meminta anda log masuk semula.",
+      "propose": "Mencadangkan pesanan. Tiada apa-apa dipesan sehingga anda mengesahkannya dalam Snapper."
     },
     "unrecognizedScope": "Kebenaran tidak dikenali: {{scope}}",
     "notApprovable": "Permintaan ini meminta akses yang tidak dapat diberikan oleh Snapper. Tolak permintaan ini dan semak konfigurasi penyambung.",

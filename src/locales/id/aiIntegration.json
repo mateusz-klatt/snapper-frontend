@@ -147,11 +147,13 @@
     "loading": "Memuat permintaan otorisasi…",
     "intro": "{{client}} meminta untuk terhubung ke akun Snapper Anda.",
     "readOnlyGuarantee": "Akses hanya-baca yang terbatas pada izin yang Anda miliki saat ini. Konektor ini tidak dapat membuat, mengubah, atau membatalkan pesanan.",
+    "proposingGuarantee": "Konektor ini dapat membaca data dan mengusulkan order. Konektor ini tidak dapat membuat, mengubah, atau membatalkan order. Setiap usulan menunggu konfirmasi Anda di Snapper.",
     "scopesHeading": "Akses yang diminta",
     "scopes": {
       "snapperRead": "Membaca data pasar, pesanan, posisi, dan sinyal, hanya dalam batas yang diizinkan oleh izin Anda sendiri.",
       "accountRead": "Membaca saldo, margin, laba rugi, dan batas dompet Anda. Ini tidak memberi hak untuk bertransaksi.",
-      "offlineAccess": "Tetap terhubung tanpa meminta Anda masuk lagi."
+      "offlineAccess": "Tetap terhubung tanpa meminta Anda masuk lagi.",
+      "propose": "Mengusulkan order. Tidak ada yang dipesan sampai Anda mengonfirmasinya di Snapper."
     },
     "unrecognizedScope": "Izin tidak dikenali: {{scope}}",
     "notApprovable": "Permintaan ini meminta akses yang tidak dapat diberikan oleh Snapper. Tolak permintaan ini dan periksa konfigurasi konektor.",

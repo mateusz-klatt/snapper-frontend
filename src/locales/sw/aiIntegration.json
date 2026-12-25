@@ -147,11 +147,13 @@
     "loading": "Inapakia ombi la idhini…",
     "intro": "{{client}} inaomba kuunganishwa na akaunti yako ya Snapper.",
     "readOnlyGuarantee": "Ufikiaji wa kusoma tu, unaozingatia mipaka ya ruhusa zako zilizopo. Kiunganishi hiki hakiwezi kuweka, kubadilisha au kughairi oda.",
+    "proposingGuarantee": "Kiunganishi hiki kinaweza kusoma data na kupendekeza maagizo. Hakiwezi kuweka, kubadilisha au kughairi maagizo. Kila pendekezo linasubiri uthibitisho wako katika Snapper.",
     "scopesHeading": "Ufikiaji unaoombwa",
     "scopes": {
       "snapperRead": "Kusoma data za soko, oda, nafasi za biashara na ishara, pale tu ruhusa zako mwenyewe zinaporuhusu.",
       "accountRead": "Kusoma salio, dhamana ya biashara, faida na hasara, na mipaka ya pochi zako. Hii haitoi haki ya kufanya biashara.",
-      "offlineAccess": "Kuendelea kuunganishwa bila kukuomba uingie tena."
+      "offlineAccess": "Kuendelea kuunganishwa bila kukuomba uingie tena.",
+      "propose": "Kupendekeza maagizo. Hakuna kinachoagizwa hadi uthibitishe katika Snapper."
     },
     "unrecognizedScope": "Ruhusa isiyotambuliwa: {{scope}}",
     "notApprovable": "Ombi hili linaomba ufikiaji ambao Snapper haiwezi kutoa. Likatae na ukague usanidi wa kiunganishi.",

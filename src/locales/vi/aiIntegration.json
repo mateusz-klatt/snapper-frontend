@@ -147,11 +147,13 @@
     "loading": "Đang tải yêu cầu cấp quyền…",
     "intro": "{{client}} đang yêu cầu kết nối với tài khoản Snapper của bạn.",
     "readOnlyGuarantee": "Quyền truy cập chỉ đọc và bị giới hạn trong phạm vi các quyền hiện có của bạn. Trình kết nối này không thể đặt, sửa đổi hoặc hủy lệnh.",
+    "proposingGuarantee": "Trình kết nối này có thể đọc dữ liệu và đề xuất lệnh. Nó không thể đặt, thay đổi hoặc hủy lệnh. Mỗi đề xuất đều chờ bạn xác nhận trong Snapper.",
     "scopesHeading": "Quyền truy cập được yêu cầu",
     "scopes": {
       "snapperRead": "Đọc dữ liệu thị trường, lệnh, vị thế và tín hiệu, chỉ trong phạm vi mà các quyền của chính bạn cho phép.",
       "accountRead": "Đọc số dư, ký quỹ, lãi lỗ và hạn mức của các ví của bạn. Quyền này không cho phép giao dịch.",
-      "offlineAccess": "Duy trì kết nối mà không yêu cầu bạn đăng nhập lại."
+      "offlineAccess": "Duy trì kết nối mà không yêu cầu bạn đăng nhập lại.",
+      "propose": "Đề xuất lệnh. Không có lệnh nào được đặt cho đến khi bạn xác nhận trong Snapper."
     },
     "unrecognizedScope": "Quyền không được nhận diện: {{scope}}",
     "notApprovable": "Yêu cầu này đòi hỏi quyền truy cập mà Snapper không thể cấp. Hãy từ chối yêu cầu và kiểm tra cấu hình của trình kết nối.",

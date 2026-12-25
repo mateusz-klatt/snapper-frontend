@@ -147,11 +147,13 @@
     "loading": "Indlæser anmodningen om godkendelse…",
     "intro": "{{client}} beder om at oprette forbindelse til din Snapper-konto.",
     "readOnlyGuarantee": "Kun læseadgang, begrænset til dine eksisterende tilladelser. Denne connector kan ikke afgive, ændre eller annullere ordrer.",
+    "proposingGuarantee": "Denne forbindelse kan læse og foreslå ordrer. Den kan ikke afgive, ændre eller annullere ordrer. Hvert forslag venter på din bekræftelse i Snapper.",
     "scopesHeading": "Anmodet adgang",
     "scopes": {
       "snapperRead": "Læs markedsdata, ordrer, positioner og signaler, men kun hvor dine egne tilladelser giver adgang.",
       "accountRead": "Læs saldi, margin, gevinst og tab samt grænser for dine wallets. Det giver ingen ret til at handle.",
-      "offlineAccess": "Bevar forbindelsen uden at bede dig om at logge ind igen."
+      "offlineAccess": "Bevar forbindelsen uden at bede dig om at logge ind igen.",
+      "propose": "Foreslå ordrer. Intet bestilles, før du bekræfter det i Snapper."
     },
     "unrecognizedScope": "Ukendt tilladelse: {{scope}}",
     "notApprovable": "Denne anmodning beder om adgang, som Snapper ikke kan give. Afvis den, og kontrollér connectorens konfiguration.",
