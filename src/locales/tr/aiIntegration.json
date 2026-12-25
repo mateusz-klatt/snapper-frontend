@@ -147,11 +147,13 @@
     "loading": "Yetkilendirme isteği yükleniyor…",
     "intro": "{{client}}, Snapper hesabınıza bağlanmak istiyor.",
     "readOnlyGuarantee": "Mevcut izinlerinizle sınırlı, salt okunur erişim. Bu bağlayıcı emir veremez, emirleri değiştiremez veya iptal edemez.",
+    "proposingGuarantee": "Bu bağlayıcı verileri okuyabilir ve emir önerebilir. Emir veremez, değiştiremez veya iptal edemez. Her öneri Snapper’da onayınızı bekler.",
     "scopesHeading": "İstenen erişim",
     "scopes": {
       "snapperRead": "Piyasa verilerini, emirleri, pozisyonları ve sinyalleri yalnızca kendi izinlerinizin elverdiği ölçüde okuma.",
       "accountRead": "Cüzdanlarınızın bakiyelerini, teminatını, kâr ve zararını ve limitlerini okuma. Bu, işlem yapma hakkı vermez.",
-      "offlineAccess": "Tekrar oturum açmanızı istemeden bağlı kalma."
+      "offlineAccess": "Tekrar oturum açmanızı istemeden bağlı kalma.",
+      "propose": "Emir önerme. Siz Snapper’da onaylayana kadar hiçbir emir verilmez."
     },
     "unrecognizedScope": "Tanınmayan izin: {{scope}}",
     "notApprovable": "Bu istek, Snapper’ın veremeyeceği bir erişim talep ediyor. İsteği reddedin ve bağlayıcının yapılandırmasını kontrol edin.",

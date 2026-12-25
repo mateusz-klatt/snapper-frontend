@@ -147,11 +147,13 @@
     "loading": "Įkeliama leidimo užklausa…",
     "intro": "{{client}} prašo prisijungti prie jūsų Snapper paskyros.",
     "readOnlyGuarantee": "Tik skaitymo prieiga, apribota jūsų esamomis teisėmis. Ši jungtis negali pateikti, keisti ar atšaukti pavedimų.",
+    "proposingGuarantee": "Ši jungtis gali skaityti duomenis ir siūlyti pavedimus. Ji negali pateikti, keisti ar atšaukti pavedimų. Kiekvienas pasiūlymas laukia jūsų patvirtinimo „Snapper“.",
     "scopesHeading": "Prašoma prieiga",
     "scopes": {
       "snapperRead": "Rinkos duomenų, pavedimų, pozicijų ir signalų skaitymas tik tiek, kiek leidžia jūsų pačių teisės.",
       "accountRead": "Jūsų piniginių likučių, maržos, pelno ir nuostolių bei limitų skaitymas. Tai nesuteikia teisės prekiauti.",
-      "offlineAccess": "Ryšio palaikymas neprašant prisijungti iš naujo."
+      "offlineAccess": "Ryšio palaikymas neprašant prisijungti iš naujo.",
+      "propose": "Siūlyti pavedimus. Niekas nepateikiama, kol to nepatvirtinate „Snapper“."
     },
     "unrecognizedScope": "Neatpažinta teisė: {{scope}}",
     "notApprovable": "Šia užklausa prašoma prieigos, kurios Snapper negali suteikti. Atmeskite ją ir patikrinkite jungties konfigūraciją.",

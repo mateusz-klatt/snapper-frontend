@@ -44,6 +44,22 @@
     "cancelling": "Membatalkan…",
     "cancelAriaLabel": "Batalkan pesanan {{orderId}}"
   },
+  "proposals": {
+    "title": "Usulan asisten Anda",
+    "reason": "Alasan dari asisten",
+    "priceThen": "Harga saat diusulkan",
+    "priceNow": "Harga sekarang",
+    "validUntil": "Berlaku hingga {{time}}",
+    "reject": "Tolak",
+    "confirmed": "Order telah dibuat di Snapper.",
+    "moved": "Harga bergerak terlalu jauh. Minta usulan baru dari asisten.",
+    "refused": "Tidak ada order yang dibuat. Alasan: {{code}}",
+    "tryAgain": "Tidak ada order yang dibuat. Coba lagi.",
+    "gone": "Usulan ini tidak lagi menunggu.",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
+  },
   "unplaced": {
     "title": "Tidak ditempatkan dalam 24 jam terakhir"
   },

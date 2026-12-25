@@ -44,6 +44,22 @@
     "cancelling": "در حال لغو…",
     "cancelAriaLabel": "لغو سفارش {{orderId}}"
   },
+  "proposals": {
+    "title": "پیشنهادهای دستیار شما",
+    "reason": "دلیل دستیار",
+    "priceThen": "قیمت هنگام پیشنهاد",
+    "priceNow": "قیمت اکنون",
+    "validUntil": "معتبر تا {{time}}",
+    "reject": "رد کردن",
+    "confirmed": "سفارش در Snapper ایجاد شد.",
+    "moved": "قیمت بیش از حد تغییر کرده است. از دستیار پیشنهاد جدیدی بخواهید.",
+    "refused": "سفارشی ایجاد نشد. دلیل: {{code}}",
+    "tryAgain": "سفارشی ایجاد نشد. دوباره تلاش کنید.",
+    "gone": "این پیشنهاد دیگر در انتظار نیست.",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
+  },
   "unplaced": {
     "title": "ثبت‌نشده در ۲۴ ساعت گذشته"
   },

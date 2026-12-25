@@ -147,11 +147,13 @@
     "loading": "Ładowanie prośby o autoryzację…",
     "intro": "{{client}} prosi o połączenie z Twoim kontem Snapper.",
     "readOnlyGuarantee": "Dostęp tylko do odczytu, ograniczony do Twoich obecnych uprawnień. Ten konektor nie może składać, zmieniać ani anulować zleceń.",
+    "proposingGuarantee": "Ten konektor może czytać dane i proponować zlecenia. Nie może składać, zmieniać ani anulować zleceń. Każda propozycja czeka na Twoje potwierdzenie w Snapperze.",
     "scopesHeading": "Żądany dostęp",
     "scopes": {
       "snapperRead": "Odczyt danych rynkowych, zleceń, pozycji i sygnałów wyłącznie w zakresie dozwolonym przez Twoje własne uprawnienia.",
       "accountRead": "Odczyt sald, depozytu zabezpieczającego, zysków i strat oraz limitów Twoich portfeli. Nie daje to prawa do handlu.",
-      "offlineAccess": "Utrzymywanie połączenia bez konieczności ponownego logowania."
+      "offlineAccess": "Utrzymywanie połączenia bez konieczności ponownego logowania.",
+      "propose": "Proponowanie zleceń. Nic nie zostanie zlecone, dopóki nie potwierdzisz tego w Snapperze."
     },
     "unrecognizedScope": "Nierozpoznane uprawnienie: {{scope}}",
     "notApprovable": "Ta prośba dotyczy dostępu, którego Snapper nie może przyznać. Odrzuć ją i sprawdź konfigurację konektora.",

@@ -147,11 +147,13 @@
     "loading": "Se încarcă cererea de autorizare…",
     "intro": "{{client}} solicită conectarea la contul dumneavoastră Snapper.",
     "readOnlyGuarantee": "Acces doar pentru citire, limitat la permisiunile dumneavoastră existente. Acest conector nu poate plasa, modifica sau anula ordine.",
+    "proposingGuarantee": "Acest conector poate citi date și propune ordine. Nu poate plasa, modifica sau anula ordine. Fiecare propunere așteaptă confirmarea dvs. în Snapper.",
     "scopesHeading": "Acces solicitat",
     "scopes": {
       "snapperRead": "Citirea datelor de piață, a ordinelor, a pozițiilor și a semnalelor, numai în limitele permise de propriile dumneavoastră permisiuni.",
       "accountRead": "Citirea soldurilor, a marjei, a profitului și pierderii și a limitelor portofelelor dumneavoastră. Aceasta nu dă dreptul de a tranzacționa.",
-      "offlineAccess": "Menținerea conexiunii fără a vi se cere să vă autentificați din nou."
+      "offlineAccess": "Menținerea conexiunii fără a vi se cere să vă autentificați din nou.",
+      "propose": "Propunerea de ordine. Nu se plasează nimic până nu confirmați în Snapper."
     },
     "unrecognizedScope": "Permisiune nerecunoscută: {{scope}}",
     "notApprovable": "Această cerere solicită un acces pe care Snapper nu îl poate acorda. Respingeți-o și verificați configurația conectorului.",

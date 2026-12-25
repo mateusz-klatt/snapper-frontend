@@ -147,11 +147,13 @@
     "loading": "Notiek autorizācijas pieprasījuma ielāde…",
     "intro": "{{client}} lūdz izveidot savienojumu ar jūsu Snapper kontu.",
     "readOnlyGuarantee": "Tikai lasīšanas piekļuve jūsu esošo atļauju robežās. Šis savienotājs nevar iesniegt, mainīt vai atcelt rīkojumus.",
+    "proposingGuarantee": "Šis savienotājs var lasīt datus un ierosināt rīkojumus. Tas nevar iesniegt, mainīt vai atcelt rīkojumus. Katrs priekšlikums gaida jūsu apstiprinājumu Snapper.",
     "scopesHeading": "Pieprasītā piekļuve",
     "scopes": {
       "snapperRead": "Tirgus datu, rīkojumu, pozīciju un signālu lasīšana tikai jūsu pašu atļauju robežās.",
       "accountRead": "Jūsu maku atlikumu, maržas, peļņas un zaudējumu un limitu lasīšana. Tas nedod tiesības tirgoties.",
-      "offlineAccess": "Savienojuma uzturēšana, nelūdzot jums atkārtoti pierakstīties."
+      "offlineAccess": "Savienojuma uzturēšana, nelūdzot jums atkārtoti pierakstīties.",
+      "propose": "Ierosināt rīkojumus. Nekas netiek iesniegts, kamēr to neapstiprināt Snapper."
     },
     "unrecognizedScope": "Neatpazīta atļauja: {{scope}}",
     "notApprovable": "Šajā pieprasījumā tiek lūgta piekļuve, ko Snapper nevar piešķirt. Noraidiet to un pārbaudiet savienotāja konfigurāciju.",

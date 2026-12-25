@@ -44,6 +44,22 @@
     "cancelling": "Ruší sa…",
     "cancelAriaLabel": "Zrušiť pokyn {{orderId}}"
   },
+  "proposals": {
+    "title": "Návrhy vášho asistenta",
+    "reason": "Dôvod uvedený asistentom",
+    "priceThen": "Cena pri návrhu",
+    "priceNow": "Cena teraz",
+    "validUntil": "Platí do {{time}}",
+    "reject": "Odmietnuť",
+    "confirmed": "Príkaz bol v Snapperi zadaný.",
+    "moved": "Cena sa príliš zmenila. Požiadajte asistenta o nový návrh.",
+    "refused": "Príkaz nebol zadaný. Dôvod: {{code}}",
+    "tryAgain": "Príkaz nebol zadaný. Skúste to znova.",
+    "gone": "Tento návrh už nečaká.",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
+  },
   "unplaced": {
     "title": "Nezadané za posledných 24 hodín"
   },

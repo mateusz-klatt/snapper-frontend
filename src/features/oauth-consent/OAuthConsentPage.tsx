@@ -6,10 +6,11 @@ import { ConfirmDialog } from '../../components/ui/ConfirmDialog'
 import {
   approveConsent,
   classifyConsentError,
+  consentApprovable,
   denyConsent,
   fetchConsent,
   isAllowedScope,
-  scopesApprovable,
+  mayPropose,
   type ConsentDetails,
   type ConsentOperator,
   type ConsentErrorKind,
@@ -28,6 +29,7 @@ type PageState =
 const SCOPE_LABEL_KEYS = {
   'snapper.read': 'consent.scopes.snapperRead',
   'snapper.account.read': 'consent.scopes.accountRead',
+  'snapper.propose': 'consent.scopes.propose',
   offline_access: 'consent.scopes.offlineAccess',
 } as const
 
@@ -275,7 +277,7 @@ function ConsentForm({
     }
   }, [])
 
-  const approvable = details.read_only && scopesApprovable(details.scopes)
+  const approvable = consentApprovable(details)
   const operatorChosen = details.operators.length === 0 || operatorPublicId !== null
   const operatorForRequest = details.operators.length === 0 ? null : operatorPublicId
 
@@ -329,7 +331,11 @@ function ConsentForm({
         data-testid='oauth-consent-read-only'
       >
         <ShieldCheck className='mt-0.5 h-4 w-4 shrink-0' aria-hidden='true' />
-        <span>{t('consent.readOnlyGuarantee')}</span>
+        <span>
+          {t(
+            mayPropose(details.scopes) ? 'consent.proposingGuarantee' : 'consent.readOnlyGuarantee'
+          )}
+        </span>
       </p>
       <section className='space-y-2'>
         <h2 className='text-sm font-semibold text-alpine-900'>{t('consent.scopesHeading')}</h2>

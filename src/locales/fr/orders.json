@@ -44,6 +44,22 @@
     "cancelling": "Annulation…",
     "cancelAriaLabel": "Annuler l'ordre {{orderId}}"
   },
+  "proposals": {
+    "title": "Propositions de votre assistant",
+    "reason": "Raison donnée par l’assistant",
+    "priceThen": "Prix lors de la proposition",
+    "priceNow": "Prix actuel",
+    "validUntil": "Valable jusqu’à {{time}}",
+    "reject": "Refuser",
+    "confirmed": "L’ordre a été passé dans Snapper.",
+    "moved": "Le prix a trop bougé. Demandez une nouvelle proposition à l’assistant.",
+    "refused": "Aucun ordre passé. Raison : {{code}}",
+    "tryAgain": "Aucun ordre passé. Réessayez.",
+    "gone": "Cette proposition n’est plus en attente.",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
+  },
   "unplaced": {
     "title": "Non passés au cours des dernières 24 heures"
   },

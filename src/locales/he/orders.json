@@ -44,6 +44,22 @@
     "cancelling": "מבטל…",
     "cancelAriaLabel": "בטל פקודה {{orderId}}"
   },
+  "proposals": {
+    "title": "הצעות של העוזר שלך",
+    "reason": "הסיבה שציין העוזר",
+    "priceThen": "המחיר בעת ההצעה",
+    "priceNow": "המחיר כעת",
+    "validUntil": "בתוקף עד {{time}}",
+    "reject": "דחייה",
+    "confirmed": "ההוראה נוצרה ב-Snapper.",
+    "moved": "המחיר השתנה יותר מדי. יש לבקש מהעוזר הצעה חדשה.",
+    "refused": "לא נוצרה הוראה. סיבה: {{code}}",
+    "tryAgain": "לא נוצרה הוראה. יש לנסות שוב.",
+    "gone": "ההצעה הזו כבר אינה ממתינה.",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
+  },
   "unplaced": {
     "title": "לא הוגשו ב-24 השעות האחרונות"
   },

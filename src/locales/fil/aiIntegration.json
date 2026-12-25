@@ -147,11 +147,13 @@
     "loading": "Nilo-load ang kahilingan sa pahintulot…",
     "intro": "Humihiling ang {{client}} na kumonekta sa iyong Snapper account.",
     "readOnlyGuarantee": "Para sa pagbasa lamang ang pag-access at limitado sa iyong kasalukuyang mga pahintulot. Hindi maaaring maglagay, magbago o magkansela ng mga order ang konektor na ito.",
+    "proposingGuarantee": "Ang connector na ito ay maaaring magbasa ng data at magmungkahi ng mga order. Hindi ito maaaring maglagay, magbago o magkansela ng order. Naghihintay ang bawat mungkahi ng iyong kumpirmasyon sa Snapper.",
     "scopesHeading": "Hinihiling na pag-access",
     "scopes": {
       "snapperRead": "Basahin ang datos ng merkado, mga order, posisyon at signal, sa saklaw lamang na pinapayagan ng sarili mong mga pahintulot.",
       "accountRead": "Basahin ang mga balanse, margin, kita at lugi, at mga limitasyon ng iyong mga wallet. Hindi ito nagbibigay ng karapatang mag-trade.",
-      "offlineAccess": "Manatiling nakakonekta nang hindi ka kailangang mag-sign in muli."
+      "offlineAccess": "Manatiling nakakonekta nang hindi ka kailangang mag-sign in muli.",
+      "propose": "Magmungkahi ng mga order. Walang io-order hangga't hindi mo ito kinukumpirma sa Snapper."
     },
     "unrecognizedScope": "Hindi kinikilalang pahintulot: {{scope}}",
     "notApprovable": "Humihiling ito ng pag-access na hindi maibibigay ng Snapper. Tanggihan ang kahilingan at suriin ang pagsasaayos ng konektor.",

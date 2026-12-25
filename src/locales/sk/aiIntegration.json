@@ -147,11 +147,13 @@
     "loading": "Načítava sa žiadosť o autorizáciu…",
     "intro": "{{client}} žiada o pripojenie k vášmu účtu Snapper.",
     "readOnlyGuarantee": "Prístup iba na čítanie, obmedzený na vaše existujúce oprávnenia. Tento konektor nemôže zadávať, meniť ani rušiť pokyny.",
+    "proposingGuarantee": "Tento konektor môže čítať údaje a navrhovať príkazy. Nemôže príkazy zadávať, meniť ani rušiť. Každý návrh čaká na vaše potvrdenie v Snapperi.",
     "scopesHeading": "Požadovaný prístup",
     "scopes": {
       "snapperRead": "Čítanie trhových údajov, pokynov, pozícií a signálov iba v rozsahu povolenom vašimi vlastnými oprávneniami.",
       "accountRead": "Čítanie zostatkov, marže, ziskov a strát a limitov vašich peňaženiek. Nedáva to žiadne právo obchodovať.",
-      "offlineAccess": "Zachovanie pripojenia bez potreby opätovného prihlásenia."
+      "offlineAccess": "Zachovanie pripojenia bez potreby opätovného prihlásenia.",
+      "propose": "Navrhovať príkazy. Nič sa nezadá, kým to v Snapperi nepotvrdíte."
     },
     "unrecognizedScope": "Nerozpoznané oprávnenie: {{scope}}",
     "notApprovable": "Táto žiadosť požaduje prístup, ktorý Snapper nemôže udeliť. Zamietnite ju a skontrolujte konfiguráciu konektora.",

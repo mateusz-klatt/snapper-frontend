@@ -147,11 +147,13 @@
     "loading": "Autorisatieverzoek laden…",
     "intro": "{{client}} vraagt om verbinding te maken met uw Snapper-account.",
     "readOnlyGuarantee": "Alleen leestoegang, beperkt tot uw bestaande machtigingen. Deze connector kan geen orders plaatsen, wijzigen of annuleren.",
+    "proposingGuarantee": "Deze connector kan lezen en orders voorstellen. Hij kan geen orders plaatsen, wijzigen of annuleren. Elk voorstel wacht op jouw bevestiging in Snapper.",
     "scopesHeading": "Gevraagde toegang",
     "scopes": {
       "snapperRead": "Marktgegevens, orders, posities en signalen lezen, uitsluitend voor zover uw eigen machtigingen dit toestaan.",
       "accountRead": "Saldi, marge, winst en verlies en limieten van uw wallets lezen. Dit geeft geen recht om te handelen.",
-      "offlineAccess": "Verbonden blijven zonder u te vragen opnieuw in te loggen."
+      "offlineAccess": "Verbonden blijven zonder u te vragen opnieuw in te loggen.",
+      "propose": "Orders voorstellen. Er wordt niets geplaatst totdat je het in Snapper bevestigt."
     },
     "unrecognizedScope": "Onbekende machtiging: {{scope}}",
     "notApprovable": "Dit verzoek vraagt om toegang die Snapper niet kan verlenen. Weiger het verzoek en controleer de configuratie van de connector.",

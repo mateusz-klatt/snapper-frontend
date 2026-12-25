@@ -147,11 +147,13 @@
     "loading": "Hleð heimildarbeiðni…",
     "intro": "{{client}} óskar eftir að tengjast Snapper-reikningnum þínum.",
     "readOnlyGuarantee": "Aðeins lesaðgangur, takmarkaður við núverandi heimildir þínar. Þetta tengi getur ekki lagt inn, breytt eða afturkallað fyrirmæli.",
+    "proposingGuarantee": "Þessi tenging getur lesið gögn og lagt til pantanir. Hún getur ekki lagt inn, breytt eða afturkallað pantanir. Hver tillaga bíður staðfestingar þinnar í Snapper.",
     "scopesHeading": "Umbeðinn aðgangur",
     "scopes": {
       "snapperRead": "Lesa markaðsgögn, fyrirmæli, stöður og merki, aðeins þar sem þínar eigin heimildir leyfa.",
       "accountRead": "Lesa innstæður, tryggingafé, hagnað og tap og mörk veskjanna þinna. Þetta veitir engan rétt til viðskipta.",
-      "offlineAccess": "Halda tengingu án þess að biðja þig um að skrá þig inn aftur."
+      "offlineAccess": "Halda tengingu án þess að biðja þig um að skrá þig inn aftur.",
+      "propose": "Leggja til pantanir. Ekkert er pantað fyrr en þú staðfestir það í Snapper."
     },
     "unrecognizedScope": "Óþekkt heimild: {{scope}}",
     "notApprovable": "Þessi beiðni óskar eftir aðgangi sem Snapper getur ekki veitt. Hafnaðu henni og athugaðu stillingar tengisins.",

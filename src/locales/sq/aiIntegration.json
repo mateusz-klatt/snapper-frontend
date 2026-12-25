@@ -147,11 +147,13 @@
     "loading": "Duke ngarkuar kërkesën për autorizim…",
     "intro": "{{client}} kërkon të lidhet me llogarinë tuaj Snapper.",
     "readOnlyGuarantee": "Qasje vetëm për lexim, e kufizuar në lejet tuaja ekzistuese. Ky konektor nuk mund të vendosë, ndryshojë ose anulojë urdhra.",
+    "proposingGuarantee": "Ky lidhës mund të lexojë të dhëna dhe të propozojë urdhra. Ai nuk mund të japë, ndryshojë ose anulojë urdhra. Çdo propozim pret konfirmimin tuaj në Snapper.",
     "scopesHeading": "Qasja e kërkuar",
     "scopes": {
       "snapperRead": "Leximi i të dhënave të tregut, urdhrave, pozicioneve dhe sinjaleve, vetëm brenda kufijve të lejeve tuaja.",
       "accountRead": "Leximi i gjendjeve, marzhit, fitimit dhe humbjes dhe kufijve të portofoleve tuaja. Kjo nuk jep të drejtë për tregtim.",
-      "offlineAccess": "Ruajtja e lidhjes pa ju kërkuar të identifikoheni përsëri."
+      "offlineAccess": "Ruajtja e lidhjes pa ju kërkuar të identifikoheni përsëri.",
+      "propose": "Propozimi i urdhrave. Asgjë nuk urdhërohet derisa ta konfirmoni në Snapper."
     },
     "unrecognizedScope": "Leje e panjohur: {{scope}}",
     "notApprovable": "Kjo kërkesë kërkon qasje që Snapper nuk mund ta japë. Refuzojeni dhe kontrolloni konfigurimin e konektorit.",

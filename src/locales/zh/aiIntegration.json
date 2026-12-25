@@ -147,11 +147,13 @@
     "loading": "正在加载授权请求…",
     "intro": "{{client}} 请求连接到您的 Snapper 账户。",
     "readOnlyGuarantee": "仅提供只读访问，且访问范围仅限于您现有的权限。此连接器无法下单、修改订单或撤单。",
+    "proposingGuarantee": "此连接器可以读取数据并提出订单建议。它不能下单、修改或取消订单。每项建议都等待您在 Snapper 中确认。",
     "scopesHeading": "请求的访问权限",
     "scopes": {
       "snapperRead": "仅在您自身权限允许的范围内读取市场数据、订单、持仓和信号。",
       "accountRead": "读取您钱包的余额、保证金、盈亏和限额。这不会授予交易权限。",
-      "offlineAccess": "保持连接，无需您再次登录。"
+      "offlineAccess": "保持连接，无需您再次登录。",
+      "propose": "提出订单建议。在您于 Snapper 中确认之前，不会下达任何订单。"
     },
     "unrecognizedScope": "无法识别的权限：{{scope}}",
     "notApprovable": "此请求要求的访问权限超出了 Snapper 可授予的范围。请拒绝此请求并检查连接器的配置。",

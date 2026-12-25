@@ -147,11 +147,13 @@
     "loading": "Laster autorisasjonsforespørselen…",
     "intro": "{{client}} ber om å koble til Snapper-kontoen din.",
     "readOnlyGuarantee": "Kun lesetilgang, begrenset til dine eksisterende tillatelser. Denne koblingen kan ikke legge inn, endre eller kansellere ordre.",
+    "proposingGuarantee": "Denne koblingen kan lese og foreslå ordrer. Den kan ikke legge inn, endre eller kansellere ordrer. Hvert forslag venter på din bekreftelse i Snapper.",
     "scopesHeading": "Forespurt tilgang",
     "scopes": {
       "snapperRead": "Lese markedsdata, ordre, posisjoner og signaler, bare der dine egne tillatelser gir tilgang.",
       "accountRead": "Lese saldoer, margin, gevinst og tap samt grenser for lommebøkene dine. Dette gir ingen rett til å handle.",
-      "offlineAccess": "Forbli tilkoblet uten å be deg om å logge inn på nytt."
+      "offlineAccess": "Forbli tilkoblet uten å be deg om å logge inn på nytt.",
+      "propose": "Foreslå ordrer. Ingenting legges inn før du bekrefter det i Snapper."
     },
     "unrecognizedScope": "Ukjent tillatelse: {{scope}}",
     "notApprovable": "Denne forespørselen ber om tilgang som Snapper ikke kan gi. Avslå den og kontroller konfigurasjonen til koblingen.",

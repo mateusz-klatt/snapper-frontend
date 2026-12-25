@@ -147,11 +147,13 @@
     "loading": "Chargement de la demande d’autorisation…",
     "intro": "{{client}} demande à se connecter à votre compte Snapper.",
     "readOnlyGuarantee": "Accès en lecture seule limité à vos autorisations existantes. Ce connecteur ne peut ni passer, ni modifier, ni annuler d’ordres.",
+    "proposingGuarantee": "Ce connecteur peut lire et proposer des ordres. Il ne peut ni passer, ni modifier, ni annuler un ordre. Chaque proposition attend votre confirmation dans Snapper.",
     "scopesHeading": "Accès demandé",
     "scopes": {
       "snapperRead": "Lire les données de marché, les ordres, les positions et les signaux, uniquement dans les limites de vos propres autorisations.",
       "accountRead": "Lire les soldes, la marge, les gains et pertes et les limites de vos portefeuilles. Cela ne donne aucun droit de négocier.",
-      "offlineAccess": "Maintenir la connexion sans vous demander de vous reconnecter."
+      "offlineAccess": "Maintenir la connexion sans vous demander de vous reconnecter.",
+      "propose": "Proposer des ordres. Rien n’est passé tant que vous ne l’avez pas confirmé dans Snapper."
     },
     "unrecognizedScope": "Autorisation non reconnue : {{scope}}",
     "notApprovable": "Cette demande sollicite un accès que Snapper ne peut pas accorder. Refusez-la et vérifiez la configuration du connecteur.",

@@ -147,11 +147,13 @@
     "loading": "Engedélyezési kérelem betöltése…",
     "intro": "A(z) {{client}} csatlakozni szeretne az Ön Snapper-fiókjához.",
     "readOnlyGuarantee": "Csak olvasási hozzáférés, az Ön meglévő jogosultságaira korlátozva. Ez a csatlakozó nem adhat fel, nem módosíthat és nem vonhat vissza megbízásokat.",
+    "proposingGuarantee": "Ez a csatlakozó olvashat adatokat és javasolhat megbízásokat. Nem adhat, módosíthat vagy törölhet megbízást. Minden javaslat az Ön megerősítésére vár a Snapperben.",
     "scopesHeading": "Kért hozzáférés",
     "scopes": {
       "snapperRead": "Piaci adatok, megbízások, pozíciók és jelzések olvasása, kizárólag az Ön saját jogosultságainak keretein belül.",
       "accountRead": "A tárcák egyenlegének, fedezetének, nyereségének és veszteségének, valamint limitjeinek olvasása. Ez nem ad jogot kereskedésre.",
-      "offlineAccess": "A kapcsolat fenntartása újbóli bejelentkezés kérése nélkül."
+      "offlineAccess": "A kapcsolat fenntartása újbóli bejelentkezés kérése nélkül.",
+      "propose": "Megbízások javaslása. Semmi sem kerül megbízásra, amíg Ön meg nem erősíti a Snapperben."
     },
     "unrecognizedScope": "Ismeretlen jogosultság: {{scope}}",
     "notApprovable": "Ez a kérelem olyan hozzáférést kér, amelyet a Snapper nem tud megadni. Utasítsa el, és ellenőrizze a csatlakozó konfigurációját.",

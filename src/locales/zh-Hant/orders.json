@@ -44,6 +44,22 @@
     "cancelling": "取消中…",
     "cancelAriaLabel": "取消訂單 {{orderId}}"
   },
+  "proposals": {
+    "title": "助理的建議",
+    "reason": "助理提供的理由",
+    "priceThen": "建議時的價格",
+    "priceNow": "目前價格",
+    "validUntil": "有效期至 {{time}}",
+    "reject": "拒絕",
+    "confirmed": "訂單已在 Snapper 中建立。",
+    "moved": "價格變動過大。請讓助理提出新的建議。",
+    "refused": "未建立訂單。原因：{{code}}",
+    "tryAgain": "未建立訂單。請重試。",
+    "gone": "此建議已不再等待處理。",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
+  },
   "unplaced": {
     "title": "過去24小時內未提交成功的訂單"
   },

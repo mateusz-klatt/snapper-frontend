@@ -44,6 +44,22 @@
     "cancelling": "Se anulează…",
     "cancelAriaLabel": "Anulați ordinul {{orderId}}"
   },
+  "proposals": {
+    "title": "Propunerile asistentului dvs.",
+    "reason": "Motivul dat de asistent",
+    "priceThen": "Preț la propunere",
+    "priceNow": "Preț acum",
+    "validUntil": "Valabilă până la {{time}}",
+    "reject": "Respinge",
+    "confirmed": "Ordinul a fost creat în Snapper.",
+    "moved": "Prețul s-a modificat prea mult. Cereți asistentului o nouă propunere.",
+    "refused": "Nu s-a creat niciun ordin. Motiv: {{code}}",
+    "tryAgain": "Nu s-a creat niciun ordin. Încercați din nou.",
+    "gone": "Această propunere nu mai este în așteptare.",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
+  },
   "unplaced": {
     "title": "Neplasate în ultimele 24 de ore"
   },

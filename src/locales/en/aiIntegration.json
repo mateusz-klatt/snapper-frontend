@@ -147,11 +147,13 @@
     "loading": "Loading the authorization request…",
     "intro": "{{client}} is asking to connect to your Snapper account.",
     "readOnlyGuarantee": "Read-only access limited to your existing permissions. This connector cannot place, change or cancel orders.",
+    "proposingGuarantee": "This connector can read and propose orders. It cannot place, change or cancel an order. Each proposal waits for your confirmation in Snapper.",
     "scopesHeading": "Requested access",
     "scopes": {
       "snapperRead": "Read market data, orders, positions and signals, only where your own permissions allow it.",
       "accountRead": "Read balances, margin, profit and loss, and limits of your wallets. This gives no right to trade.",
-      "offlineAccess": "Stay connected without asking you to sign in again."
+      "offlineAccess": "Stay connected without asking you to sign in again.",
+      "propose": "Propose orders. Nothing is ordered until you confirm it in Snapper."
     },
     "unrecognizedScope": "Unrecognized permission: {{scope}}",
     "notApprovable": "This request asks for access that Snapper cannot grant. Deny it and check the connector's configuration.",

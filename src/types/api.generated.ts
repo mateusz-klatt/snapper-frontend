@@ -28,6 +28,7 @@ type OpenApiOperationCancelTrailingStopApiTrailingStopsPlanPublicIdCancelPost = 
 type OpenApiOperationChangeUserPasswordApiAuthUsersUserIdChangePasswordPost = Operations["change_user_password_api_auth_users__user_id__change_password_post"];
 type OpenApiOperationCloseOrphanCycleApiPositionCyclesCloseOrphanPost = Operations["close_orphan_cycle_api_position_cycles_close_orphan_post"];
 type OpenApiOperationConfirmLiveLossFundingApiLiveLossConfirmFundingPost = Operations["confirm_live_loss_funding_api_live_loss_confirm_funding_post"];
+type OpenApiOperationConfirmOrderProposalApiOrderProposalsProposalPublicIdConfirmPost = Operations["confirm_order_proposal_api_order_proposals__proposal_public_id__confirm_post"];
 type OpenApiOperationConsentRequestApiMcpOauthConsentGet = Operations["consent_request_api_mcp_oauth_consent_get"];
 type OpenApiOperationCreateBacktestApiBacktestsPost = Operations["create_backtest_api_backtests_post"];
 type OpenApiOperationCreateBracketApiExecutionPlansPost = Operations["create_bracket_api_execution_plans_post"];
@@ -83,6 +84,7 @@ type OpenApiOperationGetMarketDataCoverageApiMarketCoverageGet = Operations["get
 type OpenApiOperationGetMarketFeedHealthApiMarketFeedHealthGet = Operations["get_market_feed_health_api_market_feed_health_get"];
 type OpenApiOperationGetMarketSnapshotFreshnessApiMetricsMarketSnapshotsFreshnessGet = Operations["get_market_snapshot_freshness_api_metrics_market_snapshots_freshness_get"];
 type OpenApiOperationGetNotificationMetricsApiMetricsNotificationsGet = Operations["get_notification_metrics_api_metrics_notifications_get"];
+type OpenApiOperationGetOrderProposalsApiOrderProposalsGet = Operations["get_order_proposals_api_order_proposals_get"];
 type OpenApiOperationGetOrdersApiOrdersGet = Operations["get_orders_api_orders_get"];
 type OpenApiOperationGetPnlSeriesApiPortfolioPnlSeriesGet = Operations["get_pnl_series_api_portfolio_pnl_series_get"];
 type OpenApiOperationGetPnlTimelineApiPortfolioPnlTimelineGet = Operations["get_pnl_timeline_api_portfolio_pnl_timeline_get"];
@@ -145,6 +147,7 @@ type OpenApiOperationProtectedResourceMetadataWellKnownOauthProtectedResourceApi
 type OpenApiOperationRefreshTokenApiAuthRefreshPost = Operations["refresh_token_api_auth_refresh_post"];
 type OpenApiOperationRegisterAndroidDeviceApiDevicesAndroidPost = Operations["register_android_device_api_devices_android_post"];
 type OpenApiOperationRegisterDeviceApiDevicesPost = Operations["register_device_api_devices_post"];
+type OpenApiOperationRejectOrderProposalApiOrderProposalsProposalPublicIdRejectPost = Operations["reject_order_proposal_api_order_proposals__proposal_public_id__reject_post"];
 type OpenApiOperationRemoveSettingApiSettingsKeyRemovePost = Operations["remove_setting_api_settings__key__remove_post"];
 type OpenApiOperationReplaceLiveLossAnchorApiLiveLossReAnchorPost = Operations["replace_live_loss_anchor_api_live_loss_re_anchor_post"];
 type OpenApiOperationRerunBacktestApiBacktestsRunIdRerunPost = Operations["rerun_backtest_api_backtests__run_id__rerun_post"];
@@ -397,6 +400,15 @@ export type Paths = {
     }>;
     "/api/orders/by-client-order-id/{client_order_id}/cancel": OpenApiPathItem<{
         post: OpenApiOperationCancelOrderByClientOrderIdApiOrdersByClientOrderIdClientOrderIdCancelPost;
+    }>;
+    "/api/order-proposals": OpenApiPathItem<{
+        get: OpenApiOperationGetOrderProposalsApiOrderProposalsGet;
+    }>;
+    "/api/order-proposals/{proposal_public_id}/reject": OpenApiPathItem<{
+        post: OpenApiOperationRejectOrderProposalApiOrderProposalsProposalPublicIdRejectPost;
+    }>;
+    "/api/order-proposals/{proposal_public_id}/confirm": OpenApiPathItem<{
+        post: OpenApiOperationConfirmOrderProposalApiOrderProposalsProposalPublicIdConfirmPost;
     }>;
     "/api/execution-plans": OpenApiPathItem<{
         post: OpenApiOperationCreateBracketApiExecutionPlansPost;
@@ -1449,7 +1461,7 @@ export type Components = {
             scopes: string[];
             resource: string;
             operators: Components["schemas"]["ConsentOperatorOption"][];
-            read_only: true;
+            read_only: boolean;
             expires_in: number;
         };
         ConsentRequestResponse: {
@@ -2547,6 +2559,50 @@ export type Components = {
             payload: Components["schemas"]["OrderData"][];
             count: number;
         };
+        OrderProposalListResponse: {
+            type: "order_proposal_list";
+            sequence_id: number;
+            public_id: string;
+            timestamp: string;
+            session_id: string;
+            topic?: string | null | undefined;
+            payload: Components["schemas"]["OrderProposalView"][];
+            count: number;
+        };
+        OrderProposalResponse: {
+            type: "order_proposal";
+            sequence_id: number;
+            public_id: string;
+            timestamp: string;
+            session_id: string;
+            topic?: string | null | undefined;
+            payload: Components["schemas"]["OrderProposalView"];
+        };
+        OrderProposalView: {
+            proposal_public_id: string;
+            status: string;
+            refusal_code: string | null;
+            plan_public_id: string | null;
+            client_id: string;
+            wallet_public_id: string;
+            exchange: string;
+            instrument: string;
+            mode: string;
+            side: string;
+            order_type: string;
+            quantity: number;
+            price: number | null;
+            stop_price: number | null;
+            leverage: number | null;
+            reduce_only: boolean;
+            post_only: boolean;
+            reason: string;
+            reference_price_usd: number;
+            price_now_usd: number | null;
+            created_at: string;
+            expires_at: string;
+            decided_at: string | null;
+        };
         OrphanSweepResponse: {
             type: "orphan_sweep_result";
             sequence_id: number;
@@ -2667,7 +2723,7 @@ export type Components = {
             signal_envelope?: Record<string, unknown> | null | undefined;
             can_decide: boolean;
         };
-        Permission: "read:market_data" | "read:market_views" | "submit:market_view" | "submit:ai_review_decision" | "read:orders" | "create:orders" | "cancel:orders" | "read:positions" | "manage:positions" | "read:account_state" | "read:strategies" | "read:signals" | "start:strategies" | "stop:strategies" | "configure:strategies" | "read:system_status" | "manage:runtime_diagnostics" | "read:processes" | "manage:processes" | "read:ai_reviews" | "read:ai_integration" | "manage:ai_integration" | "read:system_settings" | "configure:system" | "read:users" | "manage:users" | "manage:self_account" | "read:desk_memberships" | "manage:desk_memberships" | "read:wallet_credentials" | "manage:wallet_credentials" | "read:scope_grants" | "manage:scope_grants" | "read:all_scopes" | "read:position_cycles" | "initialize:pnl_anchors" | "impersonate:operator" | "read:backtests" | "create:backtest_comparisons" | "manage:backtests" | "read:notifications" | "manage:notification_devices" | "manage:paired_execution" | "stop:live_trading" | "reset:live_halt";
+        Permission: "read:market_data" | "read:market_views" | "submit:market_view" | "submit:ai_review_decision" | "read:orders" | "create:orders" | "cancel:orders" | "propose:orders" | "read:positions" | "manage:positions" | "read:account_state" | "read:strategies" | "read:signals" | "start:strategies" | "stop:strategies" | "configure:strategies" | "read:system_status" | "manage:runtime_diagnostics" | "read:processes" | "manage:processes" | "read:ai_reviews" | "read:ai_integration" | "manage:ai_integration" | "read:system_settings" | "configure:system" | "read:users" | "manage:users" | "manage:self_account" | "read:desk_memberships" | "manage:desk_memberships" | "read:wallet_credentials" | "manage:wallet_credentials" | "read:scope_grants" | "manage:scope_grants" | "read:all_scopes" | "read:position_cycles" | "initialize:pnl_anchors" | "impersonate:operator" | "read:backtests" | "create:backtest_comparisons" | "manage:backtests" | "read:notifications" | "manage:notification_devices" | "manage:paired_execution" | "stop:live_trading" | "reset:live_halt";
         PnlAiDecisionMarkerData: {
             kind: "ai_decision";
             marker_time: string;
@@ -6907,6 +6963,83 @@ export interface Operations {
                 };
                 content: {
                     "application/json": Components["schemas"]["ExecutionPlanResponse"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_order_proposals_api_order_proposals_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["OrderProposalListResponse"];
+                };
+            };
+        };
+    };
+    reject_order_proposal_api_order_proposals__proposal_public_id__reject_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                proposal_public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["OrderProposalResponse"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_order_proposal_api_order_proposals__proposal_public_id__confirm_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                proposal_public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["OrderProposalResponse"];
                 };
             };
             422: {

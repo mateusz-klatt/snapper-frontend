@@ -147,11 +147,13 @@
     "loading": "Carregando a solicitação de autorização…",
     "intro": "{{client}} solicita uma conexão com sua conta Snapper.",
     "readOnlyGuarantee": "Acesso somente de leitura limitado às suas permissões atuais. Este conector não pode enviar, alterar ou cancelar ordens.",
+    "proposingGuarantee": "Este conector pode ler e propor ordens. Não pode criar, alterar nem cancelar ordens. Cada proposta aguarda a sua confirmação no Snapper.",
     "scopesHeading": "Acesso solicitado",
     "scopes": {
       "snapperRead": "Ler dados de mercado, ordens, posições e sinais, apenas onde suas próprias permissões permitirem.",
       "accountRead": "Ler saldos, margem, lucros e perdas e limites das suas carteiras. Isto não dá direito a negociar.",
-      "offlineAccess": "Manter a conexão sem solicitar que você entre novamente."
+      "offlineAccess": "Manter a conexão sem solicitar que você entre novamente.",
+      "propose": "Propor ordens. Nada é ordenado até confirmar no Snapper."
     },
     "unrecognizedScope": "Permissão não reconhecida: {{scope}}",
     "notApprovable": "Esta solicitação pede um acesso que o Snapper não pode conceder. Negue-a e verifique a configuração do conector.",

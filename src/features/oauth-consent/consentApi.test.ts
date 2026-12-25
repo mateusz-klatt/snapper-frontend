@@ -6,7 +6,7 @@ import {
   denyConsent,
   fetchConsent,
   safeRedirectTarget,
-  scopesApprovable,
+  consentApprovable,
 } from './consentApi'
 
 const requestJSON = vi.fn()
@@ -33,13 +33,25 @@ describe('consentApi', () => {
   })
 
   it('approves only read access that includes snapper.read', () => {
-    expect(scopesApprovable(['snapper.read'])).toBe(true)
-    expect(scopesApprovable(['snapper.read', 'offline_access'])).toBe(true)
-    expect(scopesApprovable(['snapper.read', 'snapper.account.read'])).toBe(true)
-    expect(scopesApprovable(['snapper.account.read'])).toBe(false)
-    expect(scopesApprovable([])).toBe(false)
-    expect(scopesApprovable(['offline_access'])).toBe(false)
-    expect(scopesApprovable(['snapper.read', 'snapper.trade'])).toBe(false)
+    expect(consentApprovable({ scopes: ['snapper.read'], read_only: true })).toBe(true)
+    expect(consentApprovable({ scopes: ['snapper.read', 'offline_access'], read_only: true })).toBe(
+      true
+    )
+    expect(
+      consentApprovable({ scopes: ['snapper.read', 'snapper.account.read'], read_only: true })
+    ).toBe(true)
+    expect(consentApprovable({ scopes: ['snapper.account.read'], read_only: true })).toBe(false)
+    expect(consentApprovable({ scopes: [], read_only: true })).toBe(false)
+    expect(consentApprovable({ scopes: ['offline_access'], read_only: true })).toBe(false)
+    expect(consentApprovable({ scopes: ['snapper.read', 'snapper.trade'], read_only: true })).toBe(
+      false
+    )
+
+    const proposing = ['snapper.read', 'snapper.propose']
+
+    expect(consentApprovable({ scopes: proposing, read_only: false })).toBe(true)
+    expect(consentApprovable({ scopes: proposing, read_only: true })).toBe(false)
+    expect(consentApprovable({ scopes: ['snapper.read'], read_only: false })).toBe(false)
   })
 
   it('accepts only the redirect forms the backend can register', () => {
