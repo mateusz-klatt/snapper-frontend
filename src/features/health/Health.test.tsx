@@ -165,7 +165,7 @@ describe('Health', () => {
     } as never)
     renderWithProviders(<Health />)
     await waitFor(() => {
-      expect(screen.getByText(/Completed/i)).toBeInTheDocument()
+      expect(screen.getByText('Completed')).toBeInTheDocument()
     })
   })
   it('displays backtest with error status', async () => {

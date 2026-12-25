@@ -216,5 +216,23 @@
   "memory": {
     "mb": "{{value}} MB",
     "gb": "{{value}} GB"
+  },
+  "candleLag": {
+    "title": "Opóźnienie budowy świec",
+    "missingHint": "Próg alertu: >3 min przez 2 min. Brak sygnału z ostatnich 60 s oznacza Brak aktualnego odczytu, a nie Sprawne.",
+    "columns": {
+      "exchange": "Giełda",
+      "status": "Status",
+      "delay": "Opóźnienie świec",
+      "completedThrough": "Ukończono do",
+      "consumerLag": "Opóźnienie konsumenta",
+      "queueDepth": "Głębokość kolejki"
+    },
+    "status": {
+      "healthy": "Sprawne",
+      "elevated": "Podwyższone (>3m)",
+      "behind": "Opóźnione",
+      "noReading": "Brak aktualnego odczytu"
+    }
   }
 }

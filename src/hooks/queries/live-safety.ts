@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query'
 import {
   OfflineLiveStopError,
@@ -14,7 +15,11 @@ import {
   useLiveHaltFenceStore,
   useLiveTradingModeFenceStore,
 } from '../../lib/liveSafetyFence'
-import { LIVE_SAFETY_POLL_INTERVAL_MS } from '../../lib/liveSafetyTruth'
+import {
+  LIVE_SAFETY_POLL_INTERVAL_MS,
+  LIVE_SAFETY_UNCONFIRMED_POLL_INTERVAL_MS,
+  LIVE_SAFETY_UNCONFIRMED_POLL_WINDOW_MS,
+} from '../../lib/liveSafetyTruth'
 import { useAuth } from '../../stores/auth'
 import type { LiveHaltState, LiveHaltSweepReport } from '../../types/api'
 import { Permission } from '../../types/permissions.generated'
@@ -54,6 +59,39 @@ export const useLiveTradingMode = () => {
   }
 }
 
+const isUnconfirmedLatchedReport = (report: Readonly<LiveHaltSweepReport> | undefined): boolean =>
+  Boolean(report?.state.latched && report.protection.protective_cancels_state !== 'known')
+
+/**
+ * Resolve the polling cadence for ``GET /api/live-halt/status``.
+ *
+ * When a stop is latched and protective cancel outcomes are still unconfirmed
+ * (``pending`` or ``unknown``), re-poll quickly for up to 5 minutes of a
+ * continuous unconfirmed streak so a transient interactive sub-read timeout
+ * recovers in seconds without leaving an open browser polling every 3 s
+ * indefinitely.
+ */
+export const resolveLiveHaltPollInterval = (
+  authorized: boolean,
+  report: Readonly<LiveHaltSweepReport> | undefined,
+  unconfirmedSinceMs: number | null,
+  nowMs: number
+): number | false => {
+  if (!authorized) {
+    return false
+  }
+
+  if (
+    isUnconfirmedLatchedReport(report) &&
+    unconfirmedSinceMs !== null &&
+    nowMs - unconfirmedSinceMs < LIVE_SAFETY_UNCONFIRMED_POLL_WINDOW_MS
+  ) {
+    return LIVE_SAFETY_UNCONFIRMED_POLL_INTERVAL_MS
+  }
+
+  return LIVE_SAFETY_POLL_INTERVAL_MS
+}
+
 /**
  * Poll the account-wide durable live halt latch status when the active principal
  * holds ``stop:live_trading`` permission.
@@ -61,6 +99,7 @@ export const useLiveTradingMode = () => {
 export const useLiveHaltStatus = () => {
   const { isAuthenticated, user } = useAuth()
   const queryEpoch = useLiveHaltFenceStore(s => s.queryEpoch)
+  const unconfirmedSinceRef = useRef<number | null>(null)
   const authorized =
     isAuthenticated &&
     hasEffectivePermission(user?.effective_permissions, Permission.STOP_LIVE_TRADING)
@@ -70,7 +109,18 @@ export const useLiveHaltStatus = () => {
     queryFn: ({ signal }) => getLiveHaltStatus(signal),
     enabled: authorized,
     networkMode: 'always',
-    refetchInterval: authorized ? LIVE_SAFETY_POLL_INTERVAL_MS : false,
+    refetchInterval: queryState => {
+      const report = queryState.state.data?.report
+      const nowMs = Date.now()
+
+      if (authorized && isUnconfirmedLatchedReport(report)) {
+        unconfirmedSinceRef.current ??= nowMs
+      } else {
+        unconfirmedSinceRef.current = null
+      }
+
+      return resolveLiveHaltPollInterval(authorized, report, unconfirmedSinceRef.current, nowMs)
+    },
     retry: false,
     throwOnError: false,
   })

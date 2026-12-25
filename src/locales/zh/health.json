@@ -216,5 +216,23 @@
   "memory": {
     "mb": "{{value}} MB",
     "gb": "{{value}} GB"
+  },
+  "candleLag": {
+    "title": "K线构建延迟",
+    "missingHint": "告警阈值：连续 2 分钟超过 3 分钟。过去 60 秒内无心跳的数据源显示“无最新读数”，而非“正常”。",
+    "columns": {
+      "exchange": "交易所",
+      "status": "状态",
+      "delay": "K线延迟",
+      "completedThrough": "已完成至",
+      "consumerLag": "消费延迟",
+      "queueDepth": "队列深度"
+    },
+    "status": {
+      "healthy": "正常",
+      "elevated": "偏高 (>3m)",
+      "behind": "滞后",
+      "noReading": "无最新读数"
+    }
   }
 }
