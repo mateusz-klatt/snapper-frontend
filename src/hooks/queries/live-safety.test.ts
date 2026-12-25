@@ -3,6 +3,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { act, renderHook, waitFor } from '@testing-library/react'
 import { QueryClient, QueryClientProvider, onlineManager } from '@tanstack/react-query'
 import {
+  resolveLiveHaltPollInterval,
   useLiveHaltStatus,
   useLiveTradingMode,
   useReleaseLiveStop,
@@ -22,7 +23,12 @@ import {
   useLiveHaltFenceStore,
   useLiveTradingModeFenceStore,
 } from '../../lib/liveSafetyFence'
-import { deriveHaltLatchDisplay } from '../../lib/liveSafetyTruth'
+import {
+  LIVE_SAFETY_POLL_INTERVAL_MS,
+  LIVE_SAFETY_UNCONFIRMED_POLL_INTERVAL_MS,
+  LIVE_SAFETY_UNCONFIRMED_POLL_WINDOW_MS,
+  deriveHaltLatchDisplay,
+} from '../../lib/liveSafetyTruth'
 import { useAuth } from '../../stores/auth'
 import { Permission } from '../../types/permissions.generated'
 import type { LiveHaltSweepReport } from '../../types/api'
@@ -477,5 +483,117 @@ describe('live-safety query hooks', () => {
       fetchedAt: null,
       report: null,
     })
+  })
+
+  it('polls quickly while latched with unconfirmed protection and caps or resets the streak', async () => {
+    const t0 = Date.parse('2026-12-20T14:00:00Z')
+
+    expect(resolveLiveHaltPollInterval(false, makeSweepReport(true), t0, t0)).toBe(false)
+    expect(resolveLiveHaltPollInterval(true, undefined, t0, t0)).toBe(LIVE_SAFETY_POLL_INTERVAL_MS)
+    expect(resolveLiveHaltPollInterval(true, makeSweepReport(false), t0, t0)).toBe(
+      LIVE_SAFETY_POLL_INTERVAL_MS
+    )
+    expect(resolveLiveHaltPollInterval(true, makeSweepReport(true), t0, t0)).toBe(
+      LIVE_SAFETY_POLL_INTERVAL_MS
+    )
+
+    const unknownReport: LiveHaltSweepReport = {
+      ...makeSweepReport(true),
+      protection: {
+        protective_cancels_state: 'unknown',
+        cancelled_protective_orders: null,
+        open_positions: null,
+      },
+    }
+    const pendingReport: LiveHaltSweepReport = {
+      ...makeSweepReport(true),
+      protection: {
+        protective_cancels_state: 'pending',
+        cancelled_protective_orders: null,
+        open_positions: [],
+      },
+    }
+    const knownReport = makeSweepReport(true)
+
+    expect(resolveLiveHaltPollInterval(true, unknownReport, t0, t0 + 10_000)).toBe(
+      LIVE_SAFETY_UNCONFIRMED_POLL_INTERVAL_MS
+    )
+    expect(resolveLiveHaltPollInterval(true, pendingReport, t0, t0 + 10_000)).toBe(
+      LIVE_SAFETY_UNCONFIRMED_POLL_INTERVAL_MS
+    )
+    expect(
+      resolveLiveHaltPollInterval(
+        true,
+        unknownReport,
+        t0,
+        t0 + LIVE_SAFETY_UNCONFIRMED_POLL_WINDOW_MS
+      )
+    ).toBe(LIVE_SAFETY_POLL_INTERVAL_MS)
+    expect(resolveLiveHaltPollInterval(true, unknownReport, null, t0 + 10_000)).toBe(
+      LIVE_SAFETY_POLL_INTERVAL_MS
+    )
+
+    const realSetTimeout = globalThis.setTimeout
+
+    vi.useFakeTimers()
+    vi.setSystemTime(t0)
+
+    try {
+      vi.mocked(useAuth).mockReturnValue({
+        isAuthenticated: true,
+        user: { effective_permissions: [Permission.STOP_LIVE_TRADING] },
+      } as unknown as ReturnType<typeof useAuth>)
+
+      vi.mocked(getLiveHaltStatus)
+        .mockResolvedValueOnce({ report: unknownReport, readStartedAt: Date.now(), epoch: 0 })
+        .mockResolvedValueOnce({ report: pendingReport, readStartedAt: Date.now(), epoch: 0 })
+        .mockResolvedValueOnce({ report: knownReport, readStartedAt: Date.now(), epoch: 0 })
+        .mockResolvedValueOnce({ report: unknownReport, readStartedAt: Date.now(), epoch: 0 })
+        .mockResolvedValue({ report: unknownReport, readStartedAt: Date.now(), epoch: 0 })
+
+      const { wrapper } = createHarness()
+      const { result } = renderHook(() => useLiveHaltStatus(), { wrapper })
+
+      const advanceAndFlush = async (ms: number) => {
+        await act(async () => {
+          await vi.advanceTimersByTimeAsync(ms)
+          await new Promise<void>(resolve => {
+            realSetTimeout(resolve, 0)
+          })
+          await vi.advanceTimersByTimeAsync(1)
+        })
+      }
+
+      await advanceAndFlush(0)
+      expect(getLiveHaltStatus).toHaveBeenCalledTimes(1)
+      expect(result.current.data?.report.protection.protective_cancels_state).toBe('unknown')
+
+      await advanceAndFlush(LIVE_SAFETY_UNCONFIRMED_POLL_INTERVAL_MS)
+      expect(getLiveHaltStatus).toHaveBeenCalledTimes(2)
+      expect(result.current.data?.report.protection.protective_cancels_state).toBe('pending')
+
+      await advanceAndFlush(LIVE_SAFETY_UNCONFIRMED_POLL_INTERVAL_MS)
+      expect(getLiveHaltStatus).toHaveBeenCalledTimes(3)
+      expect(result.current.data?.report.protection.protective_cancels_state).toBe('known')
+
+      await advanceAndFlush(LIVE_SAFETY_UNCONFIRMED_POLL_INTERVAL_MS)
+      expect(getLiveHaltStatus).toHaveBeenCalledTimes(3)
+
+      await advanceAndFlush(LIVE_SAFETY_POLL_INTERVAL_MS - LIVE_SAFETY_UNCONFIRMED_POLL_INTERVAL_MS)
+      expect(getLiveHaltStatus).toHaveBeenCalledTimes(4)
+      expect(result.current.data?.report.protection.protective_cancels_state).toBe('unknown')
+
+      await advanceAndFlush(LIVE_SAFETY_UNCONFIRMED_POLL_INTERVAL_MS)
+      expect(getLiveHaltStatus).toHaveBeenCalledTimes(5)
+
+      vi.setSystemTime(Date.now() + LIVE_SAFETY_UNCONFIRMED_POLL_WINDOW_MS)
+      await advanceAndFlush(LIVE_SAFETY_UNCONFIRMED_POLL_INTERVAL_MS)
+      const callsAfterCap = vi.mocked(getLiveHaltStatus).mock.calls.length
+
+      await advanceAndFlush(LIVE_SAFETY_UNCONFIRMED_POLL_INTERVAL_MS)
+      expect(getLiveHaltStatus).toHaveBeenCalledTimes(callsAfterCap)
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })
