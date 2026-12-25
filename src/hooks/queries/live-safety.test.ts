@@ -26,6 +26,7 @@ import {
 import {
   LIVE_SAFETY_POLL_INTERVAL_MS,
   LIVE_SAFETY_UNCONFIRMED_POLL_INTERVAL_MS,
+  LIVE_SAFETY_UNCONFIRMED_POLL_WINDOW_MS,
   deriveHaltLatchDisplay,
 } from '../../lib/liveSafetyTruth'
 import { useAuth } from '../../stores/auth'
@@ -512,16 +513,33 @@ describe('live-safety query hooks', () => {
     }
     const knownReport = makeSweepReport(true)
 
-    expect(resolveLiveHaltPollInterval(true, unknownReport)).toBe(
+    const latchedAtMs = Date.parse('2026-12-20T14:00:00Z')
+    const unknownWithoutTimestamp: LiveHaltSweepReport = {
+      ...unknownReport,
+      state: { ...unknownReport.state, latched_at: null },
+    }
+
+    expect(resolveLiveHaltPollInterval(true, unknownReport, latchedAtMs + 10_000)).toBe(
       LIVE_SAFETY_UNCONFIRMED_POLL_INTERVAL_MS
     )
-    expect(resolveLiveHaltPollInterval(true, pendingReport)).toBe(
+    expect(resolveLiveHaltPollInterval(true, pendingReport, latchedAtMs + 10_000)).toBe(
       LIVE_SAFETY_UNCONFIRMED_POLL_INTERVAL_MS
+    )
+    expect(
+      resolveLiveHaltPollInterval(
+        true,
+        unknownReport,
+        latchedAtMs + LIVE_SAFETY_UNCONFIRMED_POLL_WINDOW_MS
+      )
+    ).toBe(LIVE_SAFETY_POLL_INTERVAL_MS)
+    expect(resolveLiveHaltPollInterval(true, unknownWithoutTimestamp, latchedAtMs + 10_000)).toBe(
+      LIVE_SAFETY_POLL_INTERVAL_MS
     )
 
     const realSetTimeout = globalThis.setTimeout
 
     vi.useFakeTimers()
+    vi.setSystemTime(latchedAtMs + 10_000)
 
     try {
       vi.mocked(useAuth).mockReturnValue({

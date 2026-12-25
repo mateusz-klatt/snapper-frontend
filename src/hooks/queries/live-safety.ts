@@ -17,6 +17,7 @@ import {
 import {
   LIVE_SAFETY_POLL_INTERVAL_MS,
   LIVE_SAFETY_UNCONFIRMED_POLL_INTERVAL_MS,
+  LIVE_SAFETY_UNCONFIRMED_POLL_WINDOW_MS,
 } from '../../lib/liveSafetyTruth'
 import { useAuth } from '../../stores/auth'
 import type { LiveHaltState, LiveHaltSweepReport } from '../../types/api'
@@ -61,19 +62,29 @@ export const useLiveTradingMode = () => {
  * Resolve the polling cadence for ``GET /api/live-halt/status``.
  *
  * When a stop is latched and protective cancel outcomes are still unconfirmed
- * (``pending`` or ``unknown``), re-poll quickly so a single slow interactive
- * sub-read does not leave the banner showing ``unknown`` for 30 s.
+ * (``pending`` or ``unknown``), re-poll quickly for up to 5 minutes after
+ * ``latched_at`` so a single slow interactive sub-read does not leave the
+ * banner showing ``unknown`` for 30 s, while capping fast polling if an
+ * outcome never confirms.
  */
 export const resolveLiveHaltPollInterval = (
   authorized: boolean,
-  report: Readonly<LiveHaltSweepReport> | undefined
+  report: Readonly<LiveHaltSweepReport> | undefined,
+  nowMs: number = Date.now()
 ): number | false => {
   if (!authorized) {
     return false
   }
 
   if (report?.state.latched && report.protection.protective_cancels_state !== 'known') {
-    return LIVE_SAFETY_UNCONFIRMED_POLL_INTERVAL_MS
+    const latchedAtMs = report.state.latched_at ? Date.parse(report.state.latched_at) : Number.NaN
+
+    if (
+      Number.isFinite(latchedAtMs) &&
+      nowMs - latchedAtMs < LIVE_SAFETY_UNCONFIRMED_POLL_WINDOW_MS
+    ) {
+      return LIVE_SAFETY_UNCONFIRMED_POLL_INTERVAL_MS
+    }
   }
 
   return LIVE_SAFETY_POLL_INTERVAL_MS

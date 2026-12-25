@@ -21,6 +21,13 @@ export const LIVE_SAFETY_POLL_INTERVAL_MS = 30_000
 export const LIVE_SAFETY_UNCONFIRMED_POLL_INTERVAL_MS = 3_000
 
 /**
+ * Maximum elapsed time since ``latched_at`` during which ``useLiveHaltStatus``
+ * uses the fast unconfirmed cadence, matching the backend 5-minute follow-up
+ * window so an open browser never polls every 3 s indefinitely.
+ */
+export const LIVE_SAFETY_UNCONFIRMED_POLL_WINDOW_MS = 5 * 60 * 1_000
+
+/**
  * Maximum age of a successful read (measured from read-start time) before
  * client wall-clock time demotes it to ``unknown`` (stale). Set to three missed
  * polls so transient hiccups do not flap the indicator while prolonged delays
