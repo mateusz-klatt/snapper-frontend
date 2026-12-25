@@ -92,7 +92,7 @@ export const mayTrade = (scopes: readonly string[]): boolean => scopes.includes(
 export const mayWriteReviewOrResearch = (scopes: readonly string[]): boolean =>
   scopes.includes(REVIEW_WRITE_SCOPE) || scopes.includes(RESEARCH_WRITE_SCOPE)
 
-export const hasWriteScope = (scopes: readonly string[]): boolean =>
+const hasWriteScope = (scopes: readonly string[]): boolean =>
   scopes.some(scope => isAllowedScope(scope) && !READ_ONLY_SCOPES.has(scope))
 
 /**
