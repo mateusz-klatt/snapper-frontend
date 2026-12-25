@@ -5,6 +5,7 @@ import type { SettingRead } from '../../types/api'
 import { formatDateTime } from '../../lib/dateFormat'
 import type { AppLocale } from '../../i18n/types'
 import { JsonEditor } from './JsonEditor'
+import { resolveSettingDescription } from './settingDescriptions'
 import {
   isJsonString,
   isBooleanString,
@@ -496,6 +497,11 @@ export const SettingItem = ({
     )
   }
 
+  const hasToggleHelpText = isBoolean && SETTING_HELP_TEXT_KEYS[setting.key] !== undefined
+  const headerDescription = hasToggleHelpText
+    ? null
+    : resolveSettingDescription(setting.key, setting.description, t)
+
   return (
     <div className='bg-alpine-50 border border-dark-600 rounded-2xl p-3 hover:border-muted-400 transition-colors'>
       <div className='flex items-start justify-between mb-2'>
@@ -518,7 +524,7 @@ export const SettingItem = ({
               </span>
             )}
           </div>
-          {setting.description && <p className='text-muted-600 text-xs'>{setting.description}</p>}
+          {headerDescription && <p className='text-muted-600 text-xs'>{headerDescription}</p>}
         </div>
       </div>
       <div className='space-y-2'>{content}</div>

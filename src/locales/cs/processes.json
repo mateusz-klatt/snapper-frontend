@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "Vzdálená akce se nezdařila: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "Koordinátor obchodování",
+    "zmqBroker": "Zprostředkovatel zpráv ZeroMQ XPUB/XSUB",
+    "zmqMessageLogger": "Záznamník zpráv ZMQ",
+    "planExecutor": "Běhové prostředí vyhodnocovače ExecutionPlan",
+    "backtestRunner": "Jednorázový spouštěč backtestů (šablona, nikdy se nespouští automaticky)",
+    "executorKraken": "Vykonavatel příkazů Kraken",
+    "executorKrakenFutures": "Vykonavatel příkazů Kraken Futures",
+    "executorPaper": "Vykonavatel papírových příkazů",
+    "executorWalutomat": "Vykonavatel příkazů Walutomat",
+    "krakenFeedPublisher": "Vydavatel proudu tržních dat Kraken",
+    "krakenFuturesFeedPublisher": "Vydavatel proudu tržních dat Kraken Futures",
+    "krakenEquitiesFeedPublisher": "Vydavatel proudu tržních dat Kraken Equities (FCM Futures)",
+    "paperFeedPublisher": "Vydavatel proudu papírového obchodování",
+    "walutomatFeedPublisher": "Vydavatel proudu tržních dat Walutomat",
+    "krakenSymbolUpdater": "Aktualizátor symbolů Kraken",
+    "krakenFuturesSymbolUpdater": "Aktualizátor symbolů Kraken Futures",
+    "krakenEquitiesSymbolUpdater": "Aktualizátor symbolů Kraken Equities (FCM Futures)",
+    "polygonSymbolUpdater": "Aktualizátor symbolů Polygon",
+    "walutomatSymbolUpdater": "Aktualizátor symbolů Walutomat",
+    "polygonAggregatesBackfill": "Doplnění historických agregátů Polygon",
+    "polygonCsvLoad": "Načítač CSV mezipaměti Polygon",
+    "polygonGroupedCandleLoad": "Načítač nativních skupinových denních svíček 1d Polygon",
+    "polygonGroupedDailyBackfill": "Doplnění skupinových denních dat Polygon",
+    "krakenEquitiesAggregatesBackfill": "Doplnění OHLCV svíček Kraken Equities (TradFi FCM)",
+    "krakenFuturesAggregatesBackfill": "Doplnění OHLCV svíček Kraken Futures",
+    "krakenFuturesFundingBackfill": "Doplnění historických sazeb financování Kraken Futures",
+    "synthesizedCandleBackfill": "Doplnění syntetizovaných svíček vyšších rámců z uložených svíček 1m",
+    "tradeCandleBackfill": "Doplnění vypočtených svíček 1m z uložených obchodů",
+    "perWalletExecutor": "Vykonavatel pro peněženku pro burzu={{exchange}} peněženka={{wallet}}",
+    "strategyProcess": "Strategie: {{strategyClass}} ({{strategyName}})"
   }
 }

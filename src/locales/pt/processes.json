@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "A ação remota falhou: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "Coordenador de negociação",
+    "zmqBroker": "Corretor de mensagens ZeroMQ XPUB/XSUB",
+    "zmqMessageLogger": "Registador de mensagens ZMQ",
+    "planExecutor": "Runtime do avaliador ExecutionPlan",
+    "backtestRunner": "Executor único de backtest (modelo, nunca iniciado automaticamente)",
+    "executorKraken": "Executor de ordens Kraken",
+    "executorKrakenFutures": "Executor de ordens Kraken Futures",
+    "executorPaper": "Executor de ordens simuladas",
+    "executorWalutomat": "Executor de ordens Walutomat",
+    "krakenFeedPublisher": "Publicador de fluxo de dados de mercado Kraken",
+    "krakenFuturesFeedPublisher": "Publicador de fluxo de dados de mercado Kraken Futures",
+    "krakenEquitiesFeedPublisher": "Publicador de fluxo de dados de mercado Kraken Equities (FCM Futures)",
+    "paperFeedPublisher": "Publicador de fluxo de negociação simulada",
+    "walutomatFeedPublisher": "Publicador de fluxo de dados de mercado Walutomat",
+    "krakenSymbolUpdater": "Atualizador de símbolos Kraken",
+    "krakenFuturesSymbolUpdater": "Atualizador de símbolos Kraken Futures",
+    "krakenEquitiesSymbolUpdater": "Atualizador de símbolos Kraken Equities (FCM Futures)",
+    "polygonSymbolUpdater": "Atualizador de símbolos Polygon",
+    "walutomatSymbolUpdater": "Atualizador de símbolos Walutomat",
+    "polygonAggregatesBackfill": "Preenchimento retroativo de agregados Polygon",
+    "polygonCsvLoad": "Carregador de cache CSV Polygon",
+    "polygonGroupedCandleLoad": "Carregador de velas nativas diárias agrupadas 1d Polygon",
+    "polygonGroupedDailyBackfill": "Preenchimento retroativo diário agrupado Polygon",
+    "krakenEquitiesAggregatesBackfill": "Preenchimento retroativo OHLCV Kraken Equities (TradFi FCM)",
+    "krakenFuturesAggregatesBackfill": "Preenchimento retroativo OHLCV Kraken Futures",
+    "krakenFuturesFundingBackfill": "Preenchimento retroativo de taxas históricas de financiamento Kraken Futures",
+    "synthesizedCandleBackfill": "Preenchimento retroativo de velas sintetizadas de períodos maiores a partir de velas 1m salvas",
+    "tradeCandleBackfill": "Preenchimento retroativo de velas 1m calculadas a partir de negociações salvas",
+    "perWalletExecutor": "Executor por carteira para corretora={{exchange}} carteira={{wallet}}",
+    "strategyProcess": "Estratégia: {{strategyClass}} ({{strategyName}})"
   }
 }

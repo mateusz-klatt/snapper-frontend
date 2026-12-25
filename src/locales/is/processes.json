@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "Fjaraðgerð mistókst: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "Viðskiptasamhæfari",
+    "zmqBroker": "ZeroMQ XPUB/XSUB-skilaboðamiðlari",
+    "zmqMessageLogger": "ZMQ-skilaboðaskráning",
+    "planExecutor": "Keyrsluumhverfi ExecutionPlan-matsvélar",
+    "backtestRunner": "Einskiptis bakprófunarkeyrari (sniðmát, ræsist aldrei sjálfkrafa)",
+    "executorKraken": "Kraken-pöntunarframkvæmari",
+    "executorKrakenFutures": "Kraken Futures-pöntunarframkvæmari",
+    "executorPaper": "Pappírspöntunarframkvæmari",
+    "executorWalutomat": "Walutomat-pöntunarframkvæmari",
+    "krakenFeedPublisher": "Útgefandi markaðsgagnastraums Kraken",
+    "krakenFuturesFeedPublisher": "Útgefandi markaðsgagnastraums Kraken Futures",
+    "krakenEquitiesFeedPublisher": "Útgefandi markaðsgagnastraums Kraken Equities (FCM Futures)",
+    "paperFeedPublisher": "Útgefandi pappírsviðskiptastraums",
+    "walutomatFeedPublisher": "Útgefandi markaðsgagnastraums Walutomat",
+    "krakenSymbolUpdater": "Kraken-táknuppfærari",
+    "krakenFuturesSymbolUpdater": "Kraken Futures-táknuppfærari",
+    "krakenEquitiesSymbolUpdater": "Kraken Equities (FCM Futures)-táknuppfærari",
+    "polygonSymbolUpdater": "Polygon-táknuppfærari",
+    "walutomatSymbolUpdater": "Walutomat-táknuppfærari",
+    "polygonAggregatesBackfill": "Bakfylling samantekinna gagna frá Polygon",
+    "polygonCsvLoad": "Hleðslutól fyrir Polygon CSV-skyndiminni",
+    "polygonGroupedCandleLoad": "Hleðslutól fyrir flokkuð dagleg 1d innfædd kerti frá Polygon",
+    "polygonGroupedDailyBackfill": "Bakfylling flokkaðra daglegra gagna frá Polygon",
+    "krakenEquitiesAggregatesBackfill": "OHLCV-bakfylling fyrir Kraken Equities (TradFi FCM)",
+    "krakenFuturesAggregatesBackfill": "OHLCV-bakfylling fyrir Kraken Futures",
+    "krakenFuturesFundingBackfill": "Bakfylling sögulegra fjármögnunarvaxta Kraken Futures",
+    "synthesizedCandleBackfill": "Bakfylling samsettra kerta fyrir hærri tímabil úr vistuðum 1m-kertum",
+    "tradeCandleBackfill": "Bakfylling reiknaðra 1m-kerta úr vistuðum viðskiptum",
+    "perWalletExecutor": "Framkvæmari á veski fyrir kauphöll={{exchange}} veski={{wallet}}",
+    "strategyProcess": "Stefna: {{strategyClass}} ({{strategyName}})"
   }
 }

@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "Externe actie mislukt: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "Handelscoördinator",
+    "zmqBroker": "ZeroMQ XPUB/XSUB-berichtenbroker",
+    "zmqMessageLogger": "ZMQ-berichtenlogger",
+    "planExecutor": "ExecutionPlan-evaluator-runtime",
+    "backtestRunner": "Eenmalige backtest-uitvoerder (sjabloon, start nooit automatisch)",
+    "executorKraken": "Kraken-orderuitvoerder",
+    "executorKrakenFutures": "Kraken Futures-orderuitvoerder",
+    "executorPaper": "Papieren-orderuitvoerder",
+    "executorWalutomat": "Walutomat-orderuitvoerder",
+    "krakenFeedPublisher": "Kraken-marktdatafeed-uitgever",
+    "krakenFuturesFeedPublisher": "Kraken Futures-marktdatafeed-uitgever",
+    "krakenEquitiesFeedPublisher": "Kraken Equities (FCM Futures)-marktdatafeed-uitgever",
+    "paperFeedPublisher": "Papierhandelfeed-uitgever",
+    "walutomatFeedPublisher": "Walutomat-marktdatafeed-uitgever",
+    "krakenSymbolUpdater": "Kraken-symboolbijwerker",
+    "krakenFuturesSymbolUpdater": "Kraken Futures-symboolbijwerker",
+    "krakenEquitiesSymbolUpdater": "Kraken Equities (FCM Futures)-symboolbijwerker",
+    "polygonSymbolUpdater": "Polygon-symboolbijwerker",
+    "walutomatSymbolUpdater": "Walutomat-symboolbijwerker",
+    "polygonAggregatesBackfill": "Polygon-aggregaten-nabewerking",
+    "polygonCsvLoad": "Polygon CSV-cachelader",
+    "polygonGroupedCandleLoad": "Polygon-lader voor gegroepeerde dagelijkse 1d-basiskaarsen",
+    "polygonGroupedDailyBackfill": "Polygon-nabewerking van gegroepeerde daggegevens",
+    "krakenEquitiesAggregatesBackfill": "Kraken Equities (TradFi FCM) OHLCV-nabewerking",
+    "krakenFuturesAggregatesBackfill": "Kraken Futures OHLCV-nabewerking",
+    "krakenFuturesFundingBackfill": "Kraken Futures-nabewerking van historische financieringsrentes",
+    "synthesizedCandleBackfill": "Nabewerking van gesynthetiseerde kaarsen in hogere tijdframes uit opgeslagen 1m-kaarsen",
+    "tradeCandleBackfill": "Nabewerking van berekende 1m-kaarsen uit opgeslagen transacties",
+    "perWalletExecutor": "Wallet-uitvoerder voor beurs={{exchange}} wallet={{wallet}}",
+    "strategyProcess": "Strategie: {{strategyClass}} ({{strategyName}})"
   }
 }

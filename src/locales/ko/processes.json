@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "원격 작업 실패: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "트레이딩 코디네이터",
+    "zmqBroker": "ZeroMQ XPUB/XSUB 메시지 브로커",
+    "zmqMessageLogger": "ZMQ 메시지 로거",
+    "planExecutor": "ExecutionPlan 평가기 런타임",
+    "backtestRunner": "일회성 백테스트 실행기 (템플릿, 자동 시작 안 함)",
+    "executorKraken": "Kraken 주문 실행기",
+    "executorKrakenFutures": "Kraken Futures 주문 실행기",
+    "executorPaper": "모의 주문 실행기",
+    "executorWalutomat": "Walutomat 주문 실행기",
+    "krakenFeedPublisher": "Kraken 시장 데이터 피드 발행기",
+    "krakenFuturesFeedPublisher": "Kraken Futures 시장 데이터 피드 발행기",
+    "krakenEquitiesFeedPublisher": "Kraken Equities (FCM Futures) 시장 데이터 피드 발행기",
+    "paperFeedPublisher": "모의 거래 피드 발행기",
+    "walutomatFeedPublisher": "Walutomat 시장 데이터 피드 발행기",
+    "krakenSymbolUpdater": "Kraken 심볼 업데이터",
+    "krakenFuturesSymbolUpdater": "Kraken Futures 심볼 업데이터",
+    "krakenEquitiesSymbolUpdater": "Kraken Equities (FCM Futures) 심볼 업데이터",
+    "polygonSymbolUpdater": "Polygon 심볼 업데이터",
+    "walutomatSymbolUpdater": "Walutomat 심볼 업데이터",
+    "polygonAggregatesBackfill": "Polygon 집계 데이터 백필",
+    "polygonCsvLoad": "Polygon CSV 캐시 로더",
+    "polygonGroupedCandleLoad": "Polygon 일별 그룹 1d 기본 캔들 로더",
+    "polygonGroupedDailyBackfill": "Polygon 일별 그룹 백필",
+    "krakenEquitiesAggregatesBackfill": "Kraken Equities (TradFi FCM) OHLCV 백필",
+    "krakenFuturesAggregatesBackfill": "Kraken Futures OHLCV 백필",
+    "krakenFuturesFundingBackfill": "Kraken Futures 과거 펀딩비 백필",
+    "synthesizedCandleBackfill": "저장된 1m 캔들 기반 상위 타임프레임 합성 캔들 백필",
+    "tradeCandleBackfill": "저장된 체결 내역 기반 계산된 1m 캔들 백필",
+    "perWalletExecutor": "거래소={{exchange}} 지갑={{wallet}}용 지갑별 실행기",
+    "strategyProcess": "전략: {{strategyClass}} ({{strategyName}})"
   }
 }

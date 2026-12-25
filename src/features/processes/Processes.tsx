@@ -21,6 +21,7 @@ import { LABEL_TONES } from '../../lib/labelTones'
 import type { AppLocale } from '../../i18n/types'
 import { ProcessControlCard } from './ProcessControlCard'
 import { ExecutionModeModal } from './ExecutionModeModal'
+import { translateProcessDescription } from './processDescriptions'
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog'
 import { ProcessesSkeleton } from '../../components/Skeleton'
 import type { ConfiguredProcess, AvailableProcess, ProcessRun } from '../../types/api'
@@ -176,10 +177,11 @@ export const Processes: React.FC = () => {
   const getDescription = React.useCallback(
     (process: ConfiguredProcess): string => {
       const registryDetails = registryByName[process.name]
+      const rawDescription = registryDetails?.description || process.note || ''
 
-      return registryDetails?.description || process.note || ''
+      return translateProcessDescription(rawDescription, t)
     },
-    [registryByName]
+    [registryByName, t]
   )
 
   const startProcess = useStartProcessByName()
@@ -388,13 +390,14 @@ export const Processes: React.FC = () => {
         <div className='grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4'>
           {longRunningProcesses.map(process => {
             const description = getDescription(process)
+            const localizedNote = process.note ? translateProcessDescription(process.note, t) : ''
             const heartbeat = getHeartbeat(process.name)
 
             return (
               <ProcessControlCard
                 key={process.name}
                 title={description || process.name}
-                description={process.note && process.note !== description ? process.note : ''}
+                description={localizedNote && localizedNote !== description ? localizedNote : ''}
                 status={process.running ? 'running' : 'stopped'}
                 details={undefined}
                 heartbeat={heartbeat}

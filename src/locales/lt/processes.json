@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "Nuotolinis veiksmas nepavyko: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "Prekybos koordinatorius",
+    "zmqBroker": "ZeroMQ XPUB/XSUB pranešimų tarpininkas",
+    "zmqMessageLogger": "ZMQ pranešimų registratorius",
+    "planExecutor": "ExecutionPlan vertintojo vykdymo aplinka",
+    "backtestRunner": "Vienkartinis atgalinio testavimo vykdyklis (šablonas, niekada nepaleidžiamas automatiškai)",
+    "executorKraken": "Kraken pavedimų vykdyklis",
+    "executorKrakenFutures": "Kraken Futures pavedimų vykdyklis",
+    "executorPaper": "Popierinių pavedimų vykdyklis",
+    "executorWalutomat": "Walutomat pavedimų vykdyklis",
+    "krakenFeedPublisher": "Kraken rinkos duomenų srauto leidėjas",
+    "krakenFuturesFeedPublisher": "Kraken Futures rinkos duomenų srauto leidėjas",
+    "krakenEquitiesFeedPublisher": "Kraken Equities (FCM Futures) rinkos duomenų srauto leidėjas",
+    "paperFeedPublisher": "Popierinės prekybos srauto leidėjas",
+    "walutomatFeedPublisher": "Walutomat rinkos duomenų srauto leidėjas",
+    "krakenSymbolUpdater": "Kraken simbolių atnaujintojas",
+    "krakenFuturesSymbolUpdater": "Kraken Futures simbolių atnaujintojas",
+    "krakenEquitiesSymbolUpdater": "Kraken Equities (FCM Futures) simbolių atnaujintojas",
+    "polygonSymbolUpdater": "Polygon simbolių atnaujintojas",
+    "walutomatSymbolUpdater": "Walutomat simbolių atnaujintojas",
+    "polygonAggregatesBackfill": "Polygon agregatų istorinis papildymas",
+    "polygonCsvLoad": "Polygon CSV podėlio įkėliklis",
+    "polygonGroupedCandleLoad": "Polygon sugrupuotų dieninių 1d pradinių žvakių įkėliklis",
+    "polygonGroupedDailyBackfill": "Polygon sugrupuotų dieninių duomenų papildymas",
+    "krakenEquitiesAggregatesBackfill": "Kraken Equities (TradFi FCM) OHLCV papildymas",
+    "krakenFuturesAggregatesBackfill": "Kraken Futures OHLCV papildymas",
+    "krakenFuturesFundingBackfill": "Kraken Futures istorinių finansavimo normų papildymas",
+    "synthesizedCandleBackfill": "Sintetintų aukštesnių laiko intervalų žvakių papildymas iš išsaugotų 1m žvakių",
+    "tradeCandleBackfill": "Apskaičiuotų 1m žvakių papildymas iš išsaugotų sandorių",
+    "perWalletExecutor": "Piniginės vykdyklis biržai={{exchange}} piniginė={{wallet}}",
+    "strategyProcess": "Strategija: {{strategyClass}} ({{strategyName}})"
   }
 }

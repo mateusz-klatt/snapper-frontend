@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "အဝေးမှ လုပ်ဆောင်ချက် မအောင်မြင်ပါ: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "ကုန်သွယ်မှု ညှိနှိုင်းရေးမှူး",
+    "zmqBroker": "ZeroMQ XPUB/XSUB မက်ဆေ့ချ် ကြားခံ",
+    "zmqMessageLogger": "ZMQ မက်ဆေ့ချ် မှတ်တမ်းတင်စနစ်",
+    "planExecutor": "ExecutionPlan အကဲဖြတ်စနစ် လည်ပတ်မှုပတ်ဝန်းကျင်",
+    "backtestRunner": "တစ်ကြိမ်တည်း နောက်ကြောင်းပြန်စမ်းသပ်မောင်းနှင်သူ (ပုံစံခွက်၊ အလိုအလျောက် စတင်ခြင်းမရှိ)",
+    "executorKraken": "Kraken အော်ဒါ အကောင်အထည်ဖော်သူ",
+    "executorKrakenFutures": "Kraken Futures အော်ဒါ အကောင်အထည်ဖော်သူ",
+    "executorPaper": "စက္ကူအော်ဒါ အကောင်အထည်ဖော်သူ",
+    "executorWalutomat": "Walutomat အော်ဒါ အကောင်အထည်ဖော်သူ",
+    "krakenFeedPublisher": "Kraken ဈေးကွက်ဒေတာ ဖိဒ် ထုတ်ဝေသူ",
+    "krakenFuturesFeedPublisher": "Kraken Futures ဈေးကွက်ဒေတာ ဖိဒ် ထုတ်ဝေသူ",
+    "krakenEquitiesFeedPublisher": "Kraken Equities (FCM Futures) ဈေးကွက်ဒေတာ ဖိဒ် ထုတ်ဝေသူ",
+    "paperFeedPublisher": "စက္ကူကုန်သွယ်မှု ဖိဒ် ထုတ်ဝေသူ",
+    "walutomatFeedPublisher": "Walutomat ဈေးကွက်ဒေတာ ဖိဒ် ထုတ်ဝေသူ",
+    "krakenSymbolUpdater": "Kraken သင်္ကေတ အပ်ဒိတ်လုပ်သူ",
+    "krakenFuturesSymbolUpdater": "Kraken Futures သင်္ကေတ အပ်ဒိတ်လုပ်သူ",
+    "krakenEquitiesSymbolUpdater": "Kraken Equities (FCM Futures) သင်္ကေတ အပ်ဒိတ်လုပ်သူ",
+    "polygonSymbolUpdater": "Polygon သင်္ကေတ အပ်ဒိတ်လုပ်သူ",
+    "walutomatSymbolUpdater": "Walutomat သင်္ကေတ အပ်ဒိတ်လုပ်သူ",
+    "polygonAggregatesBackfill": "Polygon စုစည်းဒေတာ နောက်ကြောင်းပြန်ဖြည့်သွင်းမှု",
+    "polygonCsvLoad": "Polygon CSV ကက်ရှ် တင်သွင်းသူ",
+    "polygonGroupedCandleLoad": "Polygon စုစည်းထားသော နေ့စဉ် 1d မူရင်း ဖယောင်းတိုင် တင်သွင်းသူ",
+    "polygonGroupedDailyBackfill": "Polygon စုစည်းထားသော နေ့စဉ်ဒေတာ နောက်ကြောင်းပြန်ဖြည့်သွင်းမှု",
+    "krakenEquitiesAggregatesBackfill": "Kraken Equities (TradFi FCM) OHLCV နောက်ကြောင်းပြန်ဖြည့်သွင်းမှု",
+    "krakenFuturesAggregatesBackfill": "Kraken Futures OHLCV နောက်ကြောင်းပြန်ဖြည့်သွင်းမှု",
+    "krakenFuturesFundingBackfill": "Kraken Futures သမိုင်းဝင် ရန်ပုံငွေနှုန်း နောက်ကြောင်းပြန်ဖြည့်သွင်းမှု",
+    "synthesizedCandleBackfill": "သိမ်းဆည်းထားသော 1m ဖယောင်းတိုင်များမှ ပိုမြင့်သောအချိန်အတိုင်းအတာ ပေါင်းစပ်ဖယောင်းတိုင် နောက်ကြောင်းပြန်ဖြည့်သွင်းမှု",
+    "tradeCandleBackfill": "သိမ်းဆည်းထားသော ကုန်သွယ်မှုများမှ တွက်ချက်ထားသော 1m ဖယောင်းတိုင် နောက်ကြောင်းပြန်ဖြည့်သွင်းမှု",
+    "perWalletExecutor": "အိတ်ချိန်း={{exchange}} ပိုက်ဆံအိတ်={{wallet}} အတွက် ပိုက်ဆံအိတ်အလိုက် အကောင်အထည်ဖော်သူ",
+    "strategyProcess": "ဗျူဟာ- {{strategyClass}} ({{strategyName}})"
   }
 }

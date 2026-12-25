@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "Удалённое действие не выполнено: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "Координатор торговли",
+    "zmqBroker": "Брокер сообщений ZeroMQ XPUB/XSUB",
+    "zmqMessageLogger": "Регистратор сообщений ZMQ",
+    "planExecutor": "Среда выполнения вычислителя ExecutionPlan",
+    "backtestRunner": "Однократный исполнитель бэктестов (шаблон, никогда не запускается автоматически)",
+    "executorKraken": "Исполнитель ордеров Kraken",
+    "executorKrakenFutures": "Исполнитель ордеров Kraken Futures",
+    "executorPaper": "Исполнитель бумажных ордеров",
+    "executorWalutomat": "Исполнитель ордеров Walutomat",
+    "krakenFeedPublisher": "Издатель потока рыночных данных Kraken",
+    "krakenFuturesFeedPublisher": "Издатель потока рыночных данных Kraken Futures",
+    "krakenEquitiesFeedPublisher": "Издатель потока рыночных данных Kraken Equities (FCM Futures)",
+    "paperFeedPublisher": "Издатель потока бумажной торговли",
+    "walutomatFeedPublisher": "Издатель потока рыночных данных Walutomat",
+    "krakenSymbolUpdater": "Обновитель символов Kraken",
+    "krakenFuturesSymbolUpdater": "Обновитель символов Kraken Futures",
+    "krakenEquitiesSymbolUpdater": "Обновитель символов Kraken Equities (FCM Futures)",
+    "polygonSymbolUpdater": "Обновитель символов Polygon",
+    "walutomatSymbolUpdater": "Обновитель символов Walutomat",
+    "polygonAggregatesBackfill": "Дозаполнение исторических агрегатов Polygon",
+    "polygonCsvLoad": "Загрузчик кэша CSV Polygon",
+    "polygonGroupedCandleLoad": "Загрузчик сгруппированных дневных нативных свечей 1d Polygon",
+    "polygonGroupedDailyBackfill": "Дозаполнение сгруппированных дневных данных Polygon",
+    "krakenEquitiesAggregatesBackfill": "Дозаполнение свечей OHLCV Kraken Equities (TradFi FCM)",
+    "krakenFuturesAggregatesBackfill": "Дозаполнение свечей OHLCV Kraken Futures",
+    "krakenFuturesFundingBackfill": "Дозаполнение исторических ставок финансирования Kraken Futures",
+    "synthesizedCandleBackfill": "Дозаполнение синтезированных свечей старших таймфреймов из сохранённых свечей 1m",
+    "tradeCandleBackfill": "Дозаполнение вычисленных свечей 1m из сохранённых сделок",
+    "perWalletExecutor": "Исполнитель для кошелька: биржа={{exchange}} кошелёк={{wallet}}",
+    "strategyProcess": "Стратегия: {{strategyClass}} ({{strategyName}})"
   }
 }

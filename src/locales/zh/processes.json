@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "远程操作失败：{{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "交易协调器",
+    "zmqBroker": "ZeroMQ XPUB/XSUB 消息代理",
+    "zmqMessageLogger": "ZMQ 消息记录器",
+    "planExecutor": "ExecutionPlan 评估器运行时",
+    "backtestRunner": "单次回测运行器（模板，永不自动启动）",
+    "executorKraken": "Kraken 订单执行器",
+    "executorKrakenFutures": "Kraken Futures 订单执行器",
+    "executorPaper": "模拟订单执行器",
+    "executorWalutomat": "Walutomat 订单执行器",
+    "krakenFeedPublisher": "Kraken 市场数据源发布器",
+    "krakenFuturesFeedPublisher": "Kraken Futures 市场数据源发布器",
+    "krakenEquitiesFeedPublisher": "Kraken Equities (FCM Futures) 市场数据源发布器",
+    "paperFeedPublisher": "模拟交易数据源发布器",
+    "walutomatFeedPublisher": "Walutomat 市场数据源发布器",
+    "krakenSymbolUpdater": "Kraken 交易标的更新器",
+    "krakenFuturesSymbolUpdater": "Kraken Futures 交易标的更新器",
+    "krakenEquitiesSymbolUpdater": "Kraken Equities (FCM Futures) 交易标的更新器",
+    "polygonSymbolUpdater": "Polygon 交易标的更新器",
+    "walutomatSymbolUpdater": "Walutomat 交易标的更新器",
+    "polygonAggregatesBackfill": "Polygon 聚合历史数据回补",
+    "polygonCsvLoad": "Polygon CSV 缓存加载器",
+    "polygonGroupedCandleLoad": "Polygon 分组日线 1d 原生K线加载器",
+    "polygonGroupedDailyBackfill": "Polygon 分组日线数据回补",
+    "krakenEquitiesAggregatesBackfill": "Kraken Equities (TradFi FCM) OHLCV 回补",
+    "krakenFuturesAggregatesBackfill": "Kraken Futures OHLCV 回补",
+    "krakenFuturesFundingBackfill": "Kraken Futures 历史资金费率回补",
+    "synthesizedCandleBackfill": "基于已保存 1m K线的更高时间周期合成K线回补",
+    "tradeCandleBackfill": "基于已保存成交记录计算的 1m K线回补",
+    "perWalletExecutor": "交易所={{exchange}} 钱包={{wallet}} 的单钱包执行器",
+    "strategyProcess": "策略：{{strategyClass}}（{{strategyName}}）"
   }
 }

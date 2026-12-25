@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "Nabigo ang malayuang aksyon: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "Tagapag-ugnay ng pangangalakal",
+    "zmqBroker": "Broker ng mensahe ng ZeroMQ XPUB/XSUB",
+    "zmqMessageLogger": "Tagapagtala ng mensahe ng ZMQ",
+    "planExecutor": "Runtime ng tagasuri ng ExecutionPlan",
+    "backtestRunner": "Minsanang tagapagpatakbo ng backtest (template, hindi kailanman awtomatikong sinisimulan)",
+    "executorKraken": "Tagapagpatupad ng order sa Kraken",
+    "executorKrakenFutures": "Tagapagpatupad ng order sa Kraken Futures",
+    "executorPaper": "Tagapagpatupad ng paper order",
+    "executorWalutomat": "Tagapagpatupad ng order sa Walutomat",
+    "krakenFeedPublisher": "Tagapaglathala ng feed ng datos sa merkado ng Kraken",
+    "krakenFuturesFeedPublisher": "Tagapaglathala ng feed ng datos sa merkado ng Kraken Futures",
+    "krakenEquitiesFeedPublisher": "Tagapaglathala ng feed ng datos sa merkado ng Kraken Equities (FCM Futures)",
+    "paperFeedPublisher": "Tagapaglathala ng feed ng paper trading",
+    "walutomatFeedPublisher": "Tagapaglathala ng feed ng datos sa merkado ng Walutomat",
+    "krakenSymbolUpdater": "Tagapag-update ng simbolo ng Kraken",
+    "krakenFuturesSymbolUpdater": "Tagapag-update ng simbolo ng Kraken Futures",
+    "krakenEquitiesSymbolUpdater": "Tagapag-update ng simbolo ng Kraken Equities (FCM Futures)",
+    "polygonSymbolUpdater": "Tagapag-update ng simbolo ng Polygon",
+    "walutomatSymbolUpdater": "Tagapag-update ng simbolo ng Walutomat",
+    "polygonAggregatesBackfill": "Pagpupuno ng mga aggregate ng Polygon",
+    "polygonCsvLoad": "Tagapag-load ng CSV cache ng Polygon",
+    "polygonGroupedCandleLoad": "Tagapag-load ng nakagrupong pang-araw-araw na 1d native na kandila ng Polygon",
+    "polygonGroupedDailyBackfill": "Pagpupuno ng nakagrupong pang-araw-araw na datos ng Polygon",
+    "krakenEquitiesAggregatesBackfill": "Pagpupuno ng OHLCV ng Kraken Equities (TradFi FCM)",
+    "krakenFuturesAggregatesBackfill": "Pagpupuno ng OHLCV ng Kraken Futures",
+    "krakenFuturesFundingBackfill": "Pagpupuno ng makasaysayang funding rate ng Kraken Futures",
+    "synthesizedCandleBackfill": "Pagpupuno ng pinagsamang kandila sa mas mataas na timeframe mula sa nakaimbak na 1m na kandila",
+    "tradeCandleBackfill": "Pagpupuno ng kinalkulang 1m na kandila mula sa nakaimbak na mga trade",
+    "perWalletExecutor": "Tagapagpatupad bawat wallet para sa palitan={{exchange}} wallet={{wallet}}",
+    "strategyProcess": "Estratehiya: {{strategyClass}} ({{strategyName}})"
   }
 }

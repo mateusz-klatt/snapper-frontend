@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "Acțiunea la distanță a eșuat: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "Coordonator de tranzacționare",
+    "zmqBroker": "Broker de mesaje ZeroMQ XPUB/XSUB",
+    "zmqMessageLogger": "Jurnalizator de mesaje ZMQ",
+    "planExecutor": "Mediu de execuție al evaluatorului ExecutionPlan",
+    "backtestRunner": "Executant backtest unic (șablon, nu pornește niciodată automat)",
+    "executorKraken": "Executant de ordine Kraken",
+    "executorKrakenFutures": "Executant de ordine Kraken Futures",
+    "executorPaper": "Executant de ordine simulate",
+    "executorWalutomat": "Executant de ordine Walutomat",
+    "krakenFeedPublisher": "Publicator de flux de date de piață Kraken",
+    "krakenFuturesFeedPublisher": "Publicator de flux de date de piață Kraken Futures",
+    "krakenEquitiesFeedPublisher": "Publicator de flux de date de piață Kraken Equities (FCM Futures)",
+    "paperFeedPublisher": "Publicator de flux de tranzacționare simulată",
+    "walutomatFeedPublisher": "Publicator de flux de date de piață Walutomat",
+    "krakenSymbolUpdater": "Actualizator de simboluri Kraken",
+    "krakenFuturesSymbolUpdater": "Actualizator de simboluri Kraken Futures",
+    "krakenEquitiesSymbolUpdater": "Actualizator de simboluri Kraken Equities (FCM Futures)",
+    "polygonSymbolUpdater": "Actualizator de simboluri Polygon",
+    "walutomatSymbolUpdater": "Actualizator de simboluri Walutomat",
+    "polygonAggregatesBackfill": "Completare retroactivă a agregatelor Polygon",
+    "polygonCsvLoad": "Încărcător de cache CSV Polygon",
+    "polygonGroupedCandleLoad": "Încărcător de lumânări native zilnice grupate 1d Polygon",
+    "polygonGroupedDailyBackfill": "Completare retroactivă zilnică grupată Polygon",
+    "krakenEquitiesAggregatesBackfill": "Completare retroactivă OHLCV Kraken Equities (TradFi FCM)",
+    "krakenFuturesAggregatesBackfill": "Completare retroactivă OHLCV Kraken Futures",
+    "krakenFuturesFundingBackfill": "Completare retroactivă a ratelor istorice de finanțare Kraken Futures",
+    "synthesizedCandleBackfill": "Completare retroactivă a lumânărilor sintetizate pe intervale superioare din lumânări 1m salvate",
+    "tradeCandleBackfill": "Completare retroactivă a lumânărilor 1m calculate din tranzacții salvate",
+    "perWalletExecutor": "Executant per portofel pentru bursă={{exchange}} portofel={{wallet}}",
+    "strategyProcess": "Strategie: {{strategyClass}} ({{strategyName}})"
   }
 }

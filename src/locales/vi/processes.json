@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "Thao tác từ xa thất bại: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "Điều phối viên giao dịch",
+    "zmqBroker": "Trình môi giới thông điệp ZeroMQ XPUB/XSUB",
+    "zmqMessageLogger": "Trình ghi nhật ký thông điệp ZMQ",
+    "planExecutor": "Môi trường thực thi trình đánh giá ExecutionPlan",
+    "backtestRunner": "Trình chạy backtest một lần (mẫu, không bao giờ tự động khởi động)",
+    "executorKraken": "Trình thực thi lệnh Kraken",
+    "executorKrakenFutures": "Trình thực thi lệnh Kraken Futures",
+    "executorPaper": "Trình thực thi lệnh mô phỏng",
+    "executorWalutomat": "Trình thực thi lệnh Walutomat",
+    "krakenFeedPublisher": "Trình phát hành luồng dữ liệu thị trường Kraken",
+    "krakenFuturesFeedPublisher": "Trình phát hành luồng dữ liệu thị trường Kraken Futures",
+    "krakenEquitiesFeedPublisher": "Trình phát hành luồng dữ liệu thị trường Kraken Equities (FCM Futures)",
+    "paperFeedPublisher": "Trình phát hành luồng giao dịch mô phỏng",
+    "walutomatFeedPublisher": "Trình phát hành luồng dữ liệu thị trường Walutomat",
+    "krakenSymbolUpdater": "Trình cập nhật mã giao dịch Kraken",
+    "krakenFuturesSymbolUpdater": "Trình cập nhật mã giao dịch Kraken Futures",
+    "krakenEquitiesSymbolUpdater": "Trình cập nhật mã giao dịch Kraken Equities (FCM Futures)",
+    "polygonSymbolUpdater": "Trình cập nhật mã giao dịch Polygon",
+    "walutomatSymbolUpdater": "Trình cập nhật mã giao dịch Walutomat",
+    "polygonAggregatesBackfill": "Bổ sung dữ liệu tổng hợp lịch sử Polygon",
+    "polygonCsvLoad": "Trình tải bộ nhớ đệm CSV Polygon",
+    "polygonGroupedCandleLoad": "Trình tải nến gốc theo ngày gộp nhóm 1d Polygon",
+    "polygonGroupedDailyBackfill": "Bổ sung dữ liệu theo ngày gộp nhóm Polygon",
+    "krakenEquitiesAggregatesBackfill": "Bổ sung dữ liệu OHLCV Kraken Equities (TradFi FCM)",
+    "krakenFuturesAggregatesBackfill": "Bổ sung dữ liệu OHLCV Kraken Futures",
+    "krakenFuturesFundingBackfill": "Bổ sung tỷ lệ tài trợ lịch sử Kraken Futures",
+    "synthesizedCandleBackfill": "Bổ sung nến tổng hợp khung thời gian cao hơn từ nến 1m đã lưu",
+    "tradeCandleBackfill": "Bổ sung nến 1m được tính toán từ các giao dịch đã lưu",
+    "perWalletExecutor": "Trình thực thi theo ví cho sàn={{exchange}} ví={{wallet}}",
+    "strategyProcess": "Chiến lược: {{strategyClass}} ({{strategyName}})"
   }
 }

@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "দূরবর্তী কাজ ব্যর্থ হয়েছে: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "ট্রেডিং সমন্বয়কারী",
+    "zmqBroker": "ZeroMQ XPUB/XSUB বার্তা ব্রোকার",
+    "zmqMessageLogger": "ZMQ বার্তা লগার",
+    "planExecutor": "ExecutionPlan মূল্যায়নকারী রানটাইম",
+    "backtestRunner": "এককালীন ব্যাকটেস্ট রানার (টেমপ্লেট, কখনো স্বয়ংক্রিয়ভাবে শুরু হয় না)",
+    "executorKraken": "Kraken অর্ডার নির্বাহক",
+    "executorKrakenFutures": "Kraken Futures অর্ডার নির্বাহক",
+    "executorPaper": "পেপার অর্ডার নির্বাহক",
+    "executorWalutomat": "Walutomat অর্ডার নির্বাহক",
+    "krakenFeedPublisher": "Kraken বাজার ডেটা ফিড প্রকাশক",
+    "krakenFuturesFeedPublisher": "Kraken Futures বাজার ডেটা ফিড প্রকাশক",
+    "krakenEquitiesFeedPublisher": "Kraken Equities (FCM Futures) বাজার ডেটা ফিড প্রকাশক",
+    "paperFeedPublisher": "পেপার ট্রেডিং ফিড প্রকাশক",
+    "walutomatFeedPublisher": "Walutomat বাজার ডেটা ফিড প্রকাশক",
+    "krakenSymbolUpdater": "Kraken প্রতীক হালনাগাদকারী",
+    "krakenFuturesSymbolUpdater": "Kraken Futures প্রতীক হালনাগাদকারী",
+    "krakenEquitiesSymbolUpdater": "Kraken Equities (FCM Futures) প্রতীক হালনাগাদকারী",
+    "polygonSymbolUpdater": "Polygon প্রতীক হালনাগাদকারী",
+    "walutomatSymbolUpdater": "Walutomat প্রতীক হালনাগাদকারী",
+    "polygonAggregatesBackfill": "Polygon সমষ্টিগত ডেটা ব্যাকফিল",
+    "polygonCsvLoad": "Polygon CSV ক্যাশে লোডার",
+    "polygonGroupedCandleLoad": "Polygon গ্রুপড-দৈনিক 1d নেটিভ ক্যান্ডেল লোডার",
+    "polygonGroupedDailyBackfill": "Polygon গ্রুপড দৈনিক ব্যাকফিল",
+    "krakenEquitiesAggregatesBackfill": "Kraken Equities (TradFi FCM) OHLCV ব্যাকফিল",
+    "krakenFuturesAggregatesBackfill": "Kraken Futures OHLCV ব্যাকফিল",
+    "krakenFuturesFundingBackfill": "Kraken Futures ঐতিহাসিক ফান্ডিং রেট ব্যাকফিল",
+    "synthesizedCandleBackfill": "সংরক্ষিত 1m ক্যান্ডেল থেকে উচ্চতর-সময়সীমার সংশ্লেষিত ক্যান্ডেল ব্যাকফিল",
+    "tradeCandleBackfill": "সংরক্ষিত ট্রেড থেকে গণনাকৃত 1m ক্যান্ডেল ব্যাকফিল",
+    "perWalletExecutor": "এক্সচেঞ্জ={{exchange}} ওয়ালেট={{wallet}}-এর জন্য ওয়ালেটভিত্তিক নির্বাহক",
+    "strategyProcess": "কৌশল: {{strategyClass}} ({{strategyName}})"
   }
 }

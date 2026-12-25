@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "Remote action failed: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "Trading coordinator",
+    "zmqBroker": "ZeroMQ XPUB/XSUB message broker",
+    "zmqMessageLogger": "ZMQ message logger",
+    "planExecutor": "ExecutionPlan evaluator runtime",
+    "backtestRunner": "One-shot backtest runner (template, never auto-started)",
+    "executorKraken": "Kraken order executor",
+    "executorKrakenFutures": "Kraken Futures order executor",
+    "executorPaper": "Paper order executor",
+    "executorWalutomat": "Walutomat order executor",
+    "krakenFeedPublisher": "Kraken market data feed publisher",
+    "krakenFuturesFeedPublisher": "Kraken Futures market data feed publisher",
+    "krakenEquitiesFeedPublisher": "Kraken Equities (FCM Futures) market data feed publisher",
+    "paperFeedPublisher": "Paper trading feed publisher",
+    "walutomatFeedPublisher": "Walutomat market data feed publisher",
+    "krakenSymbolUpdater": "Kraken symbol updater",
+    "krakenFuturesSymbolUpdater": "Kraken Futures symbol updater",
+    "krakenEquitiesSymbolUpdater": "Kraken Equities (FCM Futures) symbol updater",
+    "polygonSymbolUpdater": "Polygon symbol updater",
+    "walutomatSymbolUpdater": "Walutomat symbol updater",
+    "polygonAggregatesBackfill": "Polygon aggregates backfill",
+    "polygonCsvLoad": "Polygon CSV cache loader",
+    "polygonGroupedCandleLoad": "Polygon grouped-daily 1d native candle loader",
+    "polygonGroupedDailyBackfill": "Polygon grouped daily backfill",
+    "krakenEquitiesAggregatesBackfill": "Kraken Equities (TradFi FCM) OHLCV backfill",
+    "krakenFuturesAggregatesBackfill": "Kraken Futures OHLCV backfill",
+    "krakenFuturesFundingBackfill": "Kraken Futures historical funding rate backfill",
+    "synthesizedCandleBackfill": "Synthesized higher-timeframe candle backfill from persisted 1m candles",
+    "tradeCandleBackfill": "Calculated 1m candle backfill from persisted trades",
+    "perWalletExecutor": "Per-wallet executor for exchange={{exchange}} wallet={{wallet}}",
+    "strategyProcess": "Strategy: {{strategyClass}} ({{strategyName}})"
   }
 }
