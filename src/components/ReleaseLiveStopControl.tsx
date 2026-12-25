@@ -254,7 +254,7 @@ const ReleaseResult: React.FC<{
       <button
         type='button'
         onClick={onClose}
-        className='min-h-10 w-full rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-700'
+        className='min-h-10 w-full rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-700'
       >
         {t('close')}
       </button>
@@ -418,7 +418,7 @@ const ReleaseForm: React.FC<ReleaseFormProps> = ({
           type='submit'
           data-testid='confirm-release-live-stop'
           disabled={!canSend}
-          className='min-h-10 flex-1 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-700 focus:outline-hidden focus:ring-2 focus:ring-brand-500 disabled:cursor-not-allowed disabled:opacity-50'
+          className='min-h-10 flex-1 rounded-lg bg-primary-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-700 focus:outline-hidden focus:ring-2 focus:ring-brand-500 disabled:cursor-not-allowed disabled:opacity-50'
         >
           {isSending ? t('chrome.liveHaltRelease.submitting') : t('chrome.liveHaltRelease.trigger')}
         </button>

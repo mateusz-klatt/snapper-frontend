@@ -125,6 +125,8 @@
     "walletWithMode": "{{label}} ({{mode}})",
     "valueAtMarket": "תלוי במחיר השוק",
     "liveHalted": "המסחר החי מושהה. ייתכן שהפקודה הזו תידחה.",
+    "liveReduceOnly": "המסחר החי במצב צמצום בלבד. פקודות שמגדילות פוזיציה עלולות להידחות.",
+    "liveSafetyUnknown": "לא ניתן לקרוא את מצב המסחר החי. ייתכן שהפקודה הזו תידחה.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

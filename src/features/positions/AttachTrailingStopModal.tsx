@@ -168,7 +168,7 @@ export const AttachTrailingStopModal: React.FC<AttachTrailingStopModalProps> = (
               type='button'
               onClick={handleSubmit}
               disabled={!canCreateOrders}
-              className='rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-500'
+              className='rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-700'
               data-testid='trailing-stop-submit'
             >
               {t('trailingStopModal.buttons.review')}
@@ -220,7 +220,7 @@ export const AttachTrailingStopModal: React.FC<AttachTrailingStopModalProps> = (
               type='button'
               onClick={handleConfirm}
               disabled={!canCreateOrders || createTrailingStop.isPending}
-              className='rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-500 disabled:opacity-50'
+              className='rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-700 disabled:opacity-50'
               data-testid='trailing-stop-confirm'
             >
               {createTrailingStop.isPending

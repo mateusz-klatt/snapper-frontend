@@ -169,7 +169,7 @@ const BacktestList: React.FC = () => {
             <button
               type='button'
               onClick={openCreateForm}
-              className='rounded-md bg-brand-600 px-4 py-1 text-sm font-medium text-white hover:bg-brand-700'
+              className='rounded-md bg-primary-600 px-4 py-1 text-sm font-medium text-white hover:bg-primary-700'
               data-testid='new-backtest'
             >
               {t('list.actions.create')}

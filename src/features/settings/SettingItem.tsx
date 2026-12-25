@@ -76,7 +76,7 @@ const SaveCancelButtons: React.FC<SaveCancelButtonsProps> = ({
         type='button'
         onClick={onSave}
         disabled={isSaving || readOnly}
-        className='px-3 py-1 text-xs bg-brand-600 hover:bg-brand-700 disabled:bg-brand-800 disabled:cursor-not-allowed text-white rounded transition-colors'
+        className='px-3 py-1 text-xs bg-primary-600 hover:bg-primary-700 disabled:bg-primary-800 disabled:cursor-not-allowed text-white rounded transition-colors'
       >
         {isSaving ? t('item.saving') : t('item.save')}
       </button>
@@ -223,7 +223,7 @@ const DisplayView: React.FC<DisplayViewProps> = ({
               setShowDeleteConfirm(false)
             }}
             disabled={isSaving || readOnly}
-            className='px-2 py-1 text-xs bg-loss-600 hover:bg-loss-700 disabled:bg-loss-800 disabled:cursor-not-allowed text-white rounded transition-colors'
+            className='px-2 py-1 text-xs bg-danger-600 hover:bg-danger-700 disabled:bg-danger-800 disabled:cursor-not-allowed text-white rounded transition-colors'
           >
             {isSaving ? t('item.deleting') : t('item.yesDelete')}
           </button>
@@ -250,7 +250,7 @@ const DisplayView: React.FC<DisplayViewProps> = ({
               type='button'
               onClick={() => setShowDeleteConfirm(true)}
               disabled={readOnly}
-              className='px-3 py-1 text-xs bg-loss-50 hover:bg-loss-800 text-loss-700 hover:text-white rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed'
+              className='px-3 py-1 text-xs bg-loss-50 hover:bg-danger-600 text-loss-700 hover:text-white rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed'
             >
               {t('item.delete')}
             </button>
@@ -322,7 +322,7 @@ const BooleanToggle: React.FC<BooleanToggleProps> = ({
             aria-pressed={isOn}
             aria-label={t('item.toggleAriaLabel', { key: setting.key })}
             className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
-              isOn ? 'bg-brand-600' : 'bg-muted-300'
+              isOn ? 'bg-primary-600' : 'bg-muted-300'
             }`}
           >
             <span
@@ -348,7 +348,7 @@ const BooleanToggle: React.FC<BooleanToggleProps> = ({
             type='button'
             onClick={handleConfirmDelete}
             disabled={isDeleting || readOnly}
-            className='rounded bg-loss-600 px-2 py-1 text-xs text-white transition-colors hover:bg-loss-700 disabled:cursor-not-allowed disabled:bg-loss-800'
+            className='rounded bg-danger-600 px-2 py-1 text-xs text-white transition-colors hover:bg-danger-700 disabled:cursor-not-allowed disabled:bg-danger-800'
           >
             {isDeleting ? t('item.deleting') : t('item.yesDelete')}
           </button>
@@ -368,7 +368,7 @@ const BooleanToggle: React.FC<BooleanToggleProps> = ({
             onClick={() => setShowDeleteConfirm(true)}
             disabled={isSaving || isDeleting || readOnly}
             data-testid={`setting-delete-${setting.key}`}
-            className='rounded bg-loss-50 px-3 py-1 text-xs text-loss-700 transition-colors hover:bg-loss-800 hover:text-white disabled:cursor-not-allowed disabled:opacity-50'
+            className='rounded bg-loss-50 px-3 py-1 text-xs text-loss-700 transition-colors hover:bg-danger-600 hover:text-white disabled:cursor-not-allowed disabled:opacity-50'
           >
             {t('item.delete')}
           </button>

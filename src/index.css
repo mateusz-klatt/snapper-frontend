@@ -70,6 +70,18 @@
   --color-primary-800: #6d0316;
   --color-primary-900: #4d020f;
 
+  /*
+   * Non-inverting solid action button fills (always dark enough for white text
+   * at >= 4.5 : 1 WCAG AA in both light and dark themes).
+   */
+  --color-danger-600: #760e20;
+  --color-danger-700: #5f0b19;
+  --color-danger-800: #470813;
+
+  --color-success-600: #08753f;
+  --color-success-700: #065b31;
+  --color-success-800: #044425;
+
   --color-accent-50: #eefaf4;
   --color-accent-100: #d6f2e2;
   --color-accent-200: #b1e5ca;
@@ -249,7 +261,7 @@
   }
 
   .btn-primary {
-    @apply rounded-xl bg-brand-600 px-4 py-2 font-medium text-white transition-all duration-200 hover:bg-brand-700 focus:outline-hidden focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 focus:ring-offset-dark-900;
+    @apply rounded-xl bg-primary-600 px-4 py-2 font-medium text-white transition-all duration-200 hover:bg-primary-700 focus:outline-hidden focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 focus:ring-offset-dark-900;
   }
 
   .btn-secondary {
@@ -257,7 +269,7 @@
   }
 
   .btn-danger {
-    @apply rounded-xl bg-loss-600 px-4 py-2 font-medium text-white transition-all duration-200 hover:bg-loss-700 focus:outline-hidden focus:ring-2 focus:ring-loss-500 focus:ring-offset-2 focus:ring-offset-dark-900;
+    @apply rounded-xl bg-danger-600 px-4 py-2 font-medium text-white transition-all duration-200 hover:bg-danger-700 focus:outline-hidden focus:ring-2 focus:ring-loss-500 focus:ring-offset-2 focus:ring-offset-dark-900;
   }
 
   .btn-sm {
@@ -397,6 +409,11 @@ html.dark {
   --color-loss-600: #c95072;
   --color-loss-700: #e088a0;
   --color-loss-800: #f0bcca;
+
+  /* Solid danger fills lift slightly on dark cards while staying AAA (>= 7.5 : 1) with white text */
+  --color-danger-600: #a61731;
+  --color-danger-700: #8b1025;
+  --color-danger-800: #760e20;
 
   /* Dark-mode rising/falling 600-800 stops */
   --color-rising-600: #3cb67a;

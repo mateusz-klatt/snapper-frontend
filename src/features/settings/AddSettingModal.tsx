@@ -192,7 +192,7 @@ export const AddSettingModal = ({
           <button
             type='submit'
             disabled={saving || readOnly}
-            className='px-4 py-2 text-sm bg-brand-600 hover:bg-brand-700 disabled:bg-brand-800 disabled:cursor-not-allowed text-white rounded-lg transition-colors'
+            className='px-4 py-2 text-sm bg-primary-600 hover:bg-primary-700 disabled:bg-primary-800 disabled:cursor-not-allowed text-white rounded-lg transition-colors'
           >
             {saving ? t('addModal.creating') : t('addModal.create')}
           </button>

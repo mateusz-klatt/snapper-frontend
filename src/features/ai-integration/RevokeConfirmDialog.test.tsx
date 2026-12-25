@@ -50,7 +50,7 @@ describe('RevokeConfirmDialog', () => {
     render(<RevokeConfirmDialog delegate={delegate} open onClose={vi.fn()} />)
     expect(screen.getByText(/Revoke delegate "Alpha"\?/)).toBeInTheDocument()
     const confirmButtons = screen.getAllByRole('button', { name: 'Revoke' })
-    const confirmButton = confirmButtons.find(el => el.className.includes('bg-loss-600'))
+    const confirmButton = confirmButtons.find(el => el.className.includes('bg-danger-600'))
 
     expect(confirmButton).toBeDefined()
   })
@@ -69,7 +69,7 @@ describe('RevokeConfirmDialog', () => {
     render(<RevokeConfirmDialog delegate={delegate} open onClose={vi.fn()} />)
     const confirmButton = screen
       .getAllByRole('button', { name: 'Revoke' })
-      .find(element => element.className.includes('bg-loss-600')) as HTMLElement
+      .find(element => element.className.includes('bg-danger-600')) as HTMLElement
 
     mockHasPermission.mockReturnValue(false)
     await user.click(confirmButton)
@@ -86,7 +86,7 @@ describe('RevokeConfirmDialog', () => {
     render(<RevokeConfirmDialog delegate={delegate} open onClose={onClose} />)
     const confirmBtn = screen
       .getAllByRole('button', { name: 'Revoke' })
-      .find(el => el.className.includes('bg-loss-600')) as HTMLElement
+      .find(el => el.className.includes('bg-danger-600')) as HTMLElement
 
     await user.click(confirmBtn)
     expect(mockDeactivate.mutateAsync).toHaveBeenCalledWith('d-1')
@@ -103,7 +103,7 @@ describe('RevokeConfirmDialog', () => {
     render(<RevokeConfirmDialog delegate={delegate} open onClose={onClose} />)
     const confirmBtn = screen
       .getAllByRole('button', { name: 'Revoke' })
-      .find(el => el.className.includes('bg-loss-600')) as HTMLElement
+      .find(el => el.className.includes('bg-danger-600')) as HTMLElement
 
     await user.click(confirmBtn)
     expect(toast.error).toHaveBeenCalledWith('database is locked')
@@ -118,7 +118,7 @@ describe('RevokeConfirmDialog', () => {
     render(<RevokeConfirmDialog delegate={delegate} open onClose={vi.fn()} />)
     const confirmBtn = screen
       .getAllByRole('button', { name: 'Revoke' })
-      .find(el => el.className.includes('bg-loss-600')) as HTMLElement
+      .find(el => el.className.includes('bg-danger-600')) as HTMLElement
 
     await user.click(confirmBtn)
     expect(toast.error).toHaveBeenCalledWith('Failed to revoke delegate')
@@ -147,7 +147,7 @@ describe('RevokeConfirmDialog', () => {
     const { unmount } = render(<RevokeConfirmDialog delegate={delegate} open onClose={onClose} />)
     const confirmBtn = screen
       .getAllByRole('button', { name: 'Revoke' })
-      .find(el => el.className.includes('bg-loss-600')) as HTMLElement
+      .find(el => el.className.includes('bg-danger-600')) as HTMLElement
 
     await user.click(confirmBtn)
     unmount()
@@ -171,7 +171,7 @@ describe('RevokeConfirmDialog', () => {
     const { unmount } = render(<RevokeConfirmDialog delegate={delegate} open onClose={vi.fn()} />)
     const confirmBtn = screen
       .getAllByRole('button', { name: 'Revoke' })
-      .find(el => el.className.includes('bg-loss-600')) as HTMLElement
+      .find(el => el.className.includes('bg-danger-600')) as HTMLElement
 
     await user.click(confirmBtn)
     unmount()

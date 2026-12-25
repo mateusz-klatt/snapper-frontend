@@ -409,7 +409,7 @@ export const Orders: React.FC = () => {
             <button
               type='button'
               onClick={openNewOrder}
-              className='flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-brand-600 text-white hover:bg-brand-500 rounded-lg transition-colors'
+              className='flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-primary-600 text-white hover:bg-primary-700 rounded-lg transition-colors'
             >
               <Plus size={14} />
               {t('page.newOrder')}
@@ -435,7 +435,7 @@ export const Orders: React.FC = () => {
           className={clsx(
             'flex-1 rounded-lg px-4 py-2 text-sm font-medium transition-colors',
             activeTab === 'orders'
-              ? 'bg-brand-600 text-white'
+              ? 'bg-primary-600 text-white'
               : 'text-muted-600 hover:bg-alpine-50 hover:text-alpine-900'
           )}
         >
@@ -447,7 +447,7 @@ export const Orders: React.FC = () => {
           className={clsx(
             'flex-1 rounded-lg px-4 py-2 text-sm font-medium transition-colors',
             activeTab === 'executions'
-              ? 'bg-brand-600 text-white'
+              ? 'bg-primary-600 text-white'
               : 'text-muted-600 hover:bg-alpine-50 hover:text-alpine-900'
           )}
         >

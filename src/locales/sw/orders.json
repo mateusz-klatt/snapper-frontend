@@ -125,6 +125,8 @@
     "walletWithMode": "{{label}} ({{mode}})",
     "valueAtMarket": "Inategemea bei ya soko",
     "liveHalted": "Biashara ya moja kwa moja imesimamishwa. Oda hii inaweza kukataliwa.",
+    "liveReduceOnly": "Biashara ya moja kwa moja iko katika hali ya kupunguza pekee. Oda zinazoongeza nafasi zinaweza kukataliwa.",
+    "liveSafetyUnknown": "Hali ya biashara ya moja kwa moja haikuweza kusomwa. Oda hii inaweza kukataliwa.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

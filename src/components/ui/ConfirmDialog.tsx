@@ -30,8 +30,8 @@ export const ConfirmDialog: React.FC<Readonly<ConfirmDialogProps>> = ({
   const cancelLabel = cancelText ?? t('cancel')
   const confirmButtonClasses =
     variant === 'danger'
-      ? 'bg-loss-600 hover:bg-loss-700 focus:ring-loss-500'
-      : 'bg-primary-600 hover:bg-primary-700 focus:ring-primary-500'
+      ? 'bg-danger-600 text-white hover:bg-danger-700 focus:ring-loss-500'
+      : 'bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500'
 
   return (
     <Modal open={open} onClose={onCancel} title={title} size='sm'>
@@ -51,7 +51,7 @@ export const ConfirmDialog: React.FC<Readonly<ConfirmDialogProps>> = ({
             type='button'
             onClick={onConfirm}
             disabled={readOnly}
-            className={`flex-1 px-4 py-2 text-sm font-medium text-white border border-transparent rounded-md focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-offset-dark-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${confirmButtonClasses}`}
+            className={`flex-1 px-4 py-2 text-sm font-medium border border-transparent rounded-md focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-offset-dark-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${confirmButtonClasses}`}
           >
             {confirmLabel}
           </button>

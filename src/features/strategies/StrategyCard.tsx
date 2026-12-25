@@ -210,7 +210,7 @@ const StrategyActionControls: React.FC<Readonly<StrategyActionControlsProps>> = 
           'flex-1 px-4 py-2 rounded-md text-sm font-medium transition-colors',
           controlsDisabled
             ? 'bg-loss-400/20 text-loss-700 cursor-not-allowed'
-            : 'bg-loss-600 text-white hover:bg-loss-700 focus:outline-none focus:ring-2 focus:ring-loss-500'
+            : 'bg-danger-600 text-white hover:bg-danger-700 focus:outline-none focus:ring-2 focus:ring-loss-500'
         )}
       >
         {isStopping ? (
@@ -235,7 +235,7 @@ const StrategyActionControls: React.FC<Readonly<StrategyActionControlsProps>> = 
         'flex-1 px-4 py-2 rounded-md text-sm font-medium transition-colors',
         controlsDisabled
           ? 'bg-accent-400/20 text-accent-700 cursor-not-allowed'
-          : 'bg-accent-600 text-white hover:bg-accent-700 focus:outline-none focus:ring-2 focus:ring-accent-500'
+          : 'bg-success-600 text-white hover:bg-success-700 focus:outline-none focus:ring-2 focus:ring-accent-500'
       )}
     >
       {isStarting ? (
@@ -535,7 +535,7 @@ export const StrategyCard: React.FC<Readonly<StrategyCardProps>> = React.memo(
                 type='button'
                 onClick={onBacktest}
                 aria-label={t('card.backtestAriaLabel', { name: displayName })}
-                className='px-4 py-2 rounded-md text-sm font-medium bg-brand-600 text-white transition-colors hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500'
+                className='px-4 py-2 rounded-md text-sm font-medium bg-primary-600 text-white transition-colors hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-brand-500'
               >
                 {t('card.backtest')}
               </button>

@@ -125,6 +125,8 @@
     "walletWithMode": "{{label}} ({{mode}})",
     "valueAtMarket": "A piaci ártól függ",
     "liveHalted": "Az élő kereskedés le van állítva. Ezt a megbízást a rendszer elutasíthatja.",
+    "liveReduceOnly": "Az élő kereskedés csak csökkentési módban van. A pozíciót növelő megbízásokat a rendszer elutasíthatja.",
+    "liveSafetyUnknown": "Az élő kereskedés állapota nem olvasható. Ezt a megbízást a rendszer elutasíthatja.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

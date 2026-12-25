@@ -125,6 +125,8 @@
     "walletWithMode": "{{label}} ({{mode}})",
     "valueAtMarket": "Hangt af van de marktprijs",
     "liveHalted": "Live handel is gepauzeerd. Deze order kan worden geweigerd.",
+    "liveReduceOnly": "Live handel staat in de modus alleen verminderen. Orders die een positie vergroten kunnen worden geweigerd.",
+    "liveSafetyUnknown": "De status van live handel kon niet worden gelezen. Deze order kan worden geweigerd.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

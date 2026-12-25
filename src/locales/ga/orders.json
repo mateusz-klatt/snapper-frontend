@@ -125,6 +125,8 @@
     "walletWithMode": "{{label}} ({{mode}})",
     "valueAtMarket": "Braitheann sé ar phraghas an mhargaidh",
     "liveHalted": "Tá trádáil bheo stoptha. D'fhéadfaí diúltú don ordú seo.",
+    "liveReduceOnly": "Tá trádáil bheo i mód laghdaithe amháin. D’fhéadfaí diúltú d’orduithe a mhéadaíonn suíomh.",
+    "liveSafetyUnknown": "Níorbh fhéidir stádas na trádála beo a léamh. D’fhéadfaí diúltú don ordú seo.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

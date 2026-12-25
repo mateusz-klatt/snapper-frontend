@@ -125,6 +125,8 @@
     "walletWithMode": "{{label}} ({{mode}})",
     "valueAtMarket": "시장 가격에 따라 달라짐",
     "liveHalted": "실거래가 중지되었습니다. 이 주문은 거부될 수 있습니다.",
+    "liveReduceOnly": "실거래가 축소 전용 모드입니다. 포지션을 늘리는 주문은 거부될 수 있습니다.",
+    "liveSafetyUnknown": "실거래 상태를 읽을 수 없습니다. 이 주문은 거부될 수 있습니다.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

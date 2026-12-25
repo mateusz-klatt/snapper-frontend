@@ -177,7 +177,7 @@ export const AttachBracketModal: React.FC<AttachBracketModalProps> = ({
               type='button'
               onClick={handleSubmit}
               disabled={!canCreateOrders}
-              className='rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-500'
+              className='rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-700'
               data-testid='bracket-submit'
             >
               {t('bracketModal.buttons.review')}
@@ -226,7 +226,7 @@ export const AttachBracketModal: React.FC<AttachBracketModalProps> = ({
               type='button'
               onClick={handleConfirm}
               disabled={!canCreateOrders || createBracket.isPending}
-              className='rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-500 disabled:opacity-50'
+              className='rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-700 disabled:opacity-50'
               data-testid='bracket-confirm'
             >
               {createBracket.isPending

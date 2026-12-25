@@ -125,6 +125,8 @@
     "walletWithMode": "{{label}} ({{mode}})",
     "valueAtMarket": "Nakadepende sa presyo sa merkado",
     "liveHalted": "Nakahinto ang live trading. Maaaring tanggihan ang order na ito.",
+    "liveReduceOnly": "Nasa reduce-only mode ang live trading. Maaaring tanggihan ang mga order na nagpapalaki ng posisyon.",
+    "liveSafetyUnknown": "Hindi mabasa ang katayuan ng live trading. Maaaring tanggihan ang order na ito.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

@@ -133,7 +133,7 @@ export const Settings = () => {
           <button
             type='button'
             onClick={() => setShowAddModal(true)}
-            className='px-3 py-1.5 text-sm bg-brand-600 hover:bg-brand-700 text-white rounded-lg transition-colors flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed'
+            className='px-3 py-1.5 text-sm bg-primary-600 hover:bg-primary-700 text-white rounded-lg transition-colors flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed'
           >
             <svg
               aria-hidden='true'

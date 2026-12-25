@@ -18,7 +18,10 @@ const CARD = 'alpine-50'
 const PAGE = 'dark-900'
 const INSET_PANEL = 'dark-700'
 
-const COLOR_CLASS = /(?<![\w:/.-])((?:[a-z-]+:)*)(text|bg)-([a-z]+-\d+)(?:\/(\d+))?(?![\w/-])/g
+const WHITE: Rgb = [255, 255, 255]
+
+const COLOR_CLASS =
+  /(?<![\w:/.-])((?:[a-z-]+:)*)(text|bg)-(white|[a-z]+-\d+)(?:\/(\d+))?(?![\w/-])/g
 /** Quotes are character codes, because check-no-comments takes a bare one for a string. */
 const STRING_LITERAL = /\x27([^\x27\n]*)\x27|\x22([^\x22\n]*)\x22|\x60([^\x60]*)\x60/g
 
@@ -58,14 +61,28 @@ const dark = tokensOf('html.dark')
 const risingRed = tokensOf("[data-color-convention='rising-red']")
 const darkRisingRed = tokensOf("html.dark[data-color-convention='rising-red']")
 
-const THEMES: readonly (readonly [string, Tokens])[] = [
-  ['light', light],
-  ['light, rising red', cascade(light, risingRed)],
-  ['dark', cascade(light, dark)],
-  ['dark, rising red', cascade(light, risingRed, dark, darkRisingRed)],
+interface ThemeEntry {
+  readonly name: string
+  readonly isDark: boolean
+  readonly tokens: Tokens
+}
+
+const THEMES: readonly ThemeEntry[] = [
+  { name: 'light', isDark: false, tokens: light },
+  { name: 'light, rising red', isDark: false, tokens: cascade(light, risingRed) },
+  { name: 'dark', isDark: true, tokens: cascade(light, dark) },
+  {
+    name: 'dark, rising red',
+    isDark: true,
+    tokens: cascade(light, risingRed, dark, darkRisingRed),
+  },
 ]
 
+const hasColorToken = (token: string): boolean => token === 'white' || light.has(token)
+
 const colorOf = (tokens: Tokens, token: string): Rgb => {
+  if (token === 'white') return WHITE
+
   const color = tokens.get(token)
 
   if (color === undefined) throw new Error(`index.css has no colour ${token}`)
@@ -95,11 +112,13 @@ const contrast = (first: Rgb, second: Rgb): number => {
   return (Math.max(one, other) + 0.05) / (Math.min(one, other) + 0.05)
 }
 
-/** Colours of `index.css` that a class list paints with, plain or while hovered. */
-const paints = (classes: string, kind: 'text' | 'bg', variant: '' | 'hover:' = ''): Paint[] =>
+type Variant = '' | 'hover:' | 'disabled:' | 'dark:' | 'dark:hover:' | 'dark:disabled:'
+
+/** Colours of `index.css` (and `white`) that a class list paints with for one variant. */
+const paints = (classes: string, kind: 'text' | 'bg', variant: Variant = ''): Paint[] =>
   [...classes.matchAll(COLOR_CLASS)].flatMap(
     ([name, itsVariant, itsKind, token = '', opacity = '100']) =>
-      itsVariant === variant && itsKind === kind && light.has(token)
+      itsVariant === variant && itsKind === kind && hasColorToken(token)
         ? [{ name, token, alpha: Number(opacity) / 100 }]
         : []
   )
@@ -111,39 +130,74 @@ const measure = (tokens: Tokens, text: Paint, fill: Paint | null, surface: strin
   return contrast(blend(colorOf(tokens, text.token), text.alpha, background), background)
 }
 
-const weakest = (text: Paint, fill: Paint | null, surfaces: readonly string[]): string[] => {
-  const [theme, ratio] = THEMES.flatMap(([name, tokens]) =>
-    surfaces.map(surface => [name, measure(tokens, text, fill, surface)] as const)
-  ).reduce((lowest, entry) => (entry[1] < lowest[1] ? entry : lowest))
-  const place = fill === null ? '' : ` on ${fill.name}`
+const statePaintsForTheme = (
+  classes: string,
+  kind: 'text' | 'bg',
+  state: '' | 'hover:' | 'disabled:',
+  isDark: boolean
+): Paint[] => {
+  const darkVariant = `dark:${state}` as Variant
+  const darkSpecific = isDark ? paints(classes, kind, darkVariant) : []
 
-  return ratio < WCAG_AA ? [`${text.name}${place}: ${ratio.toFixed(2)} (${theme})`] : []
+  return darkSpecific.length > 0 ? darkSpecific : paints(classes, kind, state)
 }
 
 /**
  * Text colours of a class list that are too weak in some theme on some surface.
  *
- * Without a background of its own the text is measured on the bare surface. A hovered
- * element keeps every colour that its `hover:` classes don't replace. White text belongs to
- * the filled buttons, and this test doesn't judge their colours.
+ * Covers plain, hovered and disabled states, including `text-white` on filled buttons and
+ * `dark:` overrides. Without a background of its own the text is measured on the bare surface.
+ * A hovered or disabled element keeps every colour that its state variant doesn't replace.
  */
 const weakText = (classes: string, surfaces: readonly string[]): string[] => {
-  const texts = paints(classes, 'text')
-  const fills = paints(classes, 'bg')
-  const hoverTexts = paints(classes, 'text', 'hover:')
-  const hoverFills = paints(classes, 'bg', 'hover:')
-  const keepsText = hoverTexts.length === 0 && !classes.includes('hover:text-white')
-  const states = [
-    [texts, fills],
-    [keepsText ? texts : hoverTexts, hoverFills.length > 0 ? hoverFills : fills],
-  ] as const
-  const weak = states.flatMap(([stateTexts, stateFills]) =>
-    stateTexts.flatMap(text =>
-      (stateFills.length > 0 ? stateFills : [null]).flatMap(fill => weakest(text, fill, surfaces))
-    )
-  )
+  const worst = new Map<string, readonly [string, number]>()
 
-  return [...new Set(weak)]
+  for (const theme of THEMES) {
+    const baseTexts = statePaintsForTheme(classes, 'text', '', theme.isDark)
+    const baseFills = statePaintsForTheme(classes, 'bg', '', theme.isDark)
+    const hoverTexts = statePaintsForTheme(classes, 'text', 'hover:', theme.isDark)
+    const hoverFills = statePaintsForTheme(classes, 'bg', 'hover:', theme.isDark)
+    const disabledTexts = statePaintsForTheme(classes, 'text', 'disabled:', theme.isDark)
+    const disabledFills = statePaintsForTheme(classes, 'bg', 'disabled:', theme.isDark)
+
+    const states: (readonly [Paint[], Paint[]])[] = [[baseTexts, baseFills]]
+
+    if (hoverTexts.length > 0 || hoverFills.length > 0) {
+      states.push([
+        hoverTexts.length > 0 ? hoverTexts : baseTexts,
+        hoverFills.length > 0 ? hoverFills : baseFills,
+      ])
+    }
+
+    if (disabledTexts.length > 0 || disabledFills.length > 0) {
+      states.push([
+        disabledTexts.length > 0 ? disabledTexts : baseTexts,
+        disabledFills.length > 0 ? disabledFills : baseFills,
+      ])
+    }
+
+    for (const [stateTexts, stateFills] of states) {
+      for (const text of stateTexts) {
+        for (const fill of stateFills.length > 0 ? stateFills : [null]) {
+          const place = fill === null ? '' : ` on ${fill.name}`
+          const key = `${text.name}${place}`
+
+          for (const surface of surfaces) {
+            const ratio = measure(theme.tokens, text, fill, surface)
+            const current = worst.get(key)
+
+            if (current === undefined || ratio < current[1]) {
+              worst.set(key, [theme.name, ratio])
+            }
+          }
+        }
+      }
+    }
+  }
+
+  return [...worst.entries()]
+    .filter(([, [, ratio]]) => ratio < WCAG_AA)
+    .map(([key, [themeName, ratio]]) => `${key}: ${ratio.toFixed(2)} (${themeName})`)
 }
 
 /** Class lists that a template can produce: its fixed part with each quoted alternative. */
@@ -170,6 +224,17 @@ const weakPlaces = (path: string, code: string): string[] => {
   })
 }
 
+const weakStylesheetApplies = (css: string): string[] => {
+  const bare = withoutComments(css)
+
+  return [...bare.matchAll(/@apply\s+([^;]+);/g)].flatMap(match => {
+    const classes = match[1] ?? ''
+    const line = bare.slice(0, match.index).split('\n').length
+
+    return weakText(classes, [CARD, PAGE]).map(problem => `../index.css:${line} ${problem}`)
+  })
+}
+
 describe('contrast of coloured text', () => {
   it('comes close to what a browser showed for the old label of a closed order', () => {
     const [text] = paints('text-muted-400', 'text')
@@ -178,6 +243,22 @@ describe('contrast of coloured text', () => {
 
     expect(ratio(light)).toBeCloseTo(1.32, 1)
     expect(ratio(cascade(light, dark))).toBeCloseTo(1.19, 1)
+  })
+
+  it('catches the dark-theme filled button and delete-hover contrasts from #898', () => {
+    const code = [
+      "const start = 'bg-accent-600 text-white'",
+      "const save = 'bg-brand-600 text-white'",
+      "const stop = 'bg-loss-600 text-white'",
+      "const remove = 'bg-loss-50 text-loss-700 hover:bg-loss-800 hover:text-white'",
+    ].join('\n')
+
+    expect(weakPlaces('Buttons.tsx', code)).toEqual([
+      'Buttons.tsx:1 text-white on bg-accent-600: 2.57 (dark)',
+      'Buttons.tsx:2 text-white on bg-brand-600: 3.75 (dark)',
+      'Buttons.tsx:3 text-white on bg-loss-600: 4.31 (dark)',
+      'Buttons.tsx:4 hover:text-white on hover:bg-loss-800: 1.65 (dark)',
+    ])
   })
 
   it('reports a weak class with its place, also in a template and while hovered', () => {
@@ -195,10 +276,11 @@ describe('contrast of coloured text', () => {
     ])
   })
 
-  it('leaves white text and alternatives that never meet alone', () => {
+  it('accepts filled buttons with non-inverting solid colours and separate template alternatives', () => {
     const code = [
-      "const remove = 'bg-loss-50 text-loss-700 hover:bg-loss-800 hover:text-white'",
+      "const remove = 'bg-loss-50 text-loss-700 hover:bg-danger-600 hover:text-white'",
       "const preset = `p-1 ${on ? 'bg-brand-500 text-white' : 'text-muted-600'}`",
+      "const heading = 'text-alpine-900 dark:text-white'",
     ].join('\n')
 
     expect(weakPlaces('Button.tsx', code)).toEqual([])
@@ -210,8 +292,11 @@ describe('contrast of coloured text', () => {
     expect(weakText(classes, [CARD, PAGE, INSET_PANEL])).toEqual([])
   })
 
-  it('finds no weak text colour in the sources', () => {
+  it('finds no weak text colour in the sources or index.css utilities', () => {
     expect(Object.keys(sources).length).toBeGreaterThan(200)
-    expect(Object.entries(sources).flatMap(([path, code]) => weakPlaces(path, code))).toEqual([])
+    expect([
+      ...Object.entries(sources).flatMap(([path, code]) => weakPlaces(path, code)),
+      ...weakStylesheetApplies(stylesheet),
+    ]).toEqual([])
   })
 })

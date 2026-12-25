@@ -602,7 +602,7 @@ export const Strategies: React.FC = () => {
               type='button'
               onClick={() => setStrategyModalOpen(true)}
               disabled={createProcessConfig.isPending || startProcess.isPending || readOnly}
-              className='px-4 py-2 bg-brand-600 text-white text-sm font-medium rounded-md hover:bg-brand-700 disabled:opacity-50 disabled:cursor-not-allowed'
+              className='px-4 py-2 bg-primary-600 text-white text-sm font-medium rounded-md hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed'
             >
               {createProcessConfig.isPending ? t('page.saving') : t('page.register')}
             </button>
@@ -697,7 +697,7 @@ export const Strategies: React.FC = () => {
                 type='button'
                 onClick={() => setStrategyModalOpen(true)}
                 disabled={readOnly}
-                className='mt-3 px-4 py-2 bg-brand-600 text-white text-sm font-medium rounded-md hover:bg-brand-700 disabled:opacity-50 disabled:cursor-not-allowed'
+                className='mt-3 px-4 py-2 bg-primary-600 text-white text-sm font-medium rounded-md hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed'
               >
                 {t('page.register')}
               </button>

@@ -125,6 +125,8 @@
     "walletWithMode": "{{label}} ({{mode}})",
     "valueAtMarket": "取決於市場價格",
     "liveHalted": "實盤交易已暫停。此訂單可能會被拒絕。",
+    "liveReduceOnly": "實盤交易處於僅減倉模式。增加倉位的訂單可能會被拒絕。",
+    "liveSafetyUnknown": "無法讀取實盤交易狀態。此訂單可能會被拒絕。",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

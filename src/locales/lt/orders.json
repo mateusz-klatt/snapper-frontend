@@ -125,6 +125,8 @@
     "walletWithMode": "{{label}} ({{mode}})",
     "valueAtMarket": "Priklauso nuo rinkos kainos",
     "liveHalted": "Tiesioginė prekyba sustabdyta. Šis pavedimas gali būti atmestas.",
+    "liveReduceOnly": "Tiesioginė prekyba veikia tik mažinimo režimu. Poziciją didinantys pavedimai gali būti atmesti.",
+    "liveSafetyUnknown": "Nepavyko nuskaityti tiesioginės prekybos būsenos. Šis pavedimas gali būti atmestas.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

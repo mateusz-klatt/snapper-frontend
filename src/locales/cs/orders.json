@@ -125,6 +125,8 @@
     "walletWithMode": "{{label}} ({{mode}})",
     "valueAtMarket": "Závisí na tržní ceně",
     "liveHalted": "Živé obchodování je pozastaveno. Tento pokyn může být odmítnut.",
+    "liveReduceOnly": "Živé obchodování je v režimu pouze snižování. Pokyny zvyšující pozici mohou být odmítnuty.",
+    "liveSafetyUnknown": "Stav živého obchodování se nepodařilo načíst. Tento pokyn může být odmítnut.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

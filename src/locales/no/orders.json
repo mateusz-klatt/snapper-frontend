@@ -125,6 +125,8 @@
     "walletWithMode": "{{label}} ({{mode}})",
     "valueAtMarket": "Avhenger av markedsprisen",
     "liveHalted": "Live-handel er stanset. Denne ordren kan bli avvist.",
+    "liveReduceOnly": "Live-handel er i kun-redusering-modus. Ordrer som øker en posisjon kan bli avvist.",
+    "liveSafetyUnknown": "Kunne ikke lese status for live-handel. Denne ordren kan bli avvist.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

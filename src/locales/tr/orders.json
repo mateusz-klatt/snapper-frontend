@@ -125,6 +125,8 @@
     "walletWithMode": "{{label}} ({{mode}})",
     "valueAtMarket": "Piyasa fiyatına bağlı",
     "liveHalted": "Canlı işlem durduruldu. Bu emir reddedilebilir.",
+    "liveReduceOnly": "Canlı işlem yalnızca azaltma modunda. Pozisyonu artıran emirler reddedilebilir.",
+    "liveSafetyUnknown": "Canlı işlem durumu okunamadı. Bu emir reddedilebilir.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

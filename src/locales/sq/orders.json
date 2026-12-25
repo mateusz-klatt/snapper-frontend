@@ -125,6 +125,8 @@
     "walletWithMode": "{{label}} ({{mode}})",
     "valueAtMarket": "Varet nga çmimi i tregut",
     "liveHalted": "Tregtimi live është ndaluar. Ky urdhër mund të refuzohet.",
+    "liveReduceOnly": "Tregtimi live është në modalitetin vetëm zvogëlim. Urdhrat që rrisin një pozicion mund të refuzohen.",
+    "liveSafetyUnknown": "Gjendja e tregtimit live nuk u arrit të lexohej. Ky urdhër mund të refuzohet.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

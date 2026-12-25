@@ -125,6 +125,8 @@
     "walletWithMode": "{{label}} ({{mode}})",
     "valueAtMarket": "市場価格によって決まります",
     "liveHalted": "本番取引は停止中です。この注文は拒否される可能性があります。",
+    "liveReduceOnly": "本番取引は縮小専用モードです。ポジションを増やす注文は拒否される可能性があります。",
+    "liveSafetyUnknown": "本番取引の状態を読み取れませんでした。この注文は拒否される可能性があります。",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

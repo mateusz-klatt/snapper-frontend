@@ -53,7 +53,7 @@ export function ErrorFallback({
       <button
         type='button'
         onClick={resetError}
-        className='px-4 py-2 bg-loss-600 hover:bg-loss-700 text-white rounded-md transition-colors text-sm font-medium'
+        className='px-4 py-2 bg-danger-600 hover:bg-danger-700 text-white rounded-md transition-colors text-sm font-medium'
       >
         {t('errorBoundary.tryAgain')}
       </button>
