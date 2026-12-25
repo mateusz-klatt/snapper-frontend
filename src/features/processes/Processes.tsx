@@ -465,9 +465,9 @@ export const Processes: React.FC = () => {
                   data-testid={`executor-template-${template.name}`}
                   className='bg-alpine-50 border border-dark-600 rounded-2xl p-6 flex flex-col gap-3'
                 >
-                  <div className='flex items-start justify-between gap-3'>
-                    <div className='min-w-0 flex-1'>
-                      <h3 className='text-lg font-semibold text-alpine-900 leading-snug'>
+                  <div className='flex flex-wrap items-start justify-between gap-3'>
+                    <div className='min-w-[12rem] flex-1'>
+                      <h3 className='text-lg font-semibold text-alpine-900 break-words leading-snug'>
                         {description || template.name}
                       </h3>
                       <p className='text-xs text-muted-500 mt-1 font-mono'>{template.name}</p>

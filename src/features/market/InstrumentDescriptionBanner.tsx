@@ -85,7 +85,7 @@ export function InstrumentDescriptionBanner({
       data-testid='instrument-description-banner'
     >
       {!isError && (
-        <div className='flex min-w-0 items-center gap-2'>
+        <div className='flex min-w-0 flex-wrap items-center gap-2'>
           <span
             className={`inline-flex w-fit shrink-0 items-center rounded-sm border px-2 py-1 text-xs font-medium ${assetClassColor(assetClass)}`}
           >
@@ -98,7 +98,7 @@ export function InstrumentDescriptionBanner({
             {underlying.ticker}
           </span>
           <span
-            className='min-w-0 truncate text-sm text-alpine-700'
+            className='min-w-0 break-words text-sm text-alpine-700'
             data-testid='instrument-banner-name'
           >
             {underlying.name}

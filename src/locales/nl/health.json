@@ -216,5 +216,23 @@
   "memory": {
     "mb": "{{value}} MB",
     "gb": "{{value}} GB"
+  },
+  "candleLag": {
+    "title": "Vertraging kaarsopbouw",
+    "missingHint": "Alarmdrempel: >3 min gedurende 2 min. Een feed zonder heartbeat in de laatste 60 s toont Geen recente meting, niet Gezond.",
+    "columns": {
+      "exchange": "Beurs",
+      "status": "Status",
+      "delay": "Kaarsvertraging",
+      "completedThrough": "Voltooid tot",
+      "consumerLag": "Consumentenvertraging",
+      "queueDepth": "Wachtrijdiepte"
+    },
+    "status": {
+      "healthy": "Gezond",
+      "elevated": "Verhoogd (>3m)",
+      "behind": "Achterlopend",
+      "noReading": "Geen recente meting"
+    }
   }
 }

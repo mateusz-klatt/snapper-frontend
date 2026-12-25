@@ -4,6 +4,7 @@ import { useSystemStatus } from '../../hooks/queries/system'
 import { HealthSkeleton } from '../../components/Skeleton'
 import { LiveOnlyNotice } from '../../components/LiveOnlyNotice'
 import { SystemMetricsCard } from './SystemMetricsCard'
+import { FeedCandleLagCard } from './FeedCandleLagCard'
 import { DbStatsCard } from './DbStatsCard'
 import { NotificationMetricsCard } from './NotificationMetricsCard'
 import { RetentionCard } from './RetentionCard'
@@ -269,6 +270,7 @@ export const Health: React.FC = () => {
           </div>
         )}
       <SystemMetricsCard />
+      <FeedCandleLagCard />
       <EgressCard />
       <DbStatsCard />
       <NotificationMetricsCard />

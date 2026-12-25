@@ -216,5 +216,23 @@
   "memory": {
     "mb": "{{value}} MB",
     "gb": "{{value}} GB"
+  },
+  "candleLag": {
+    "title": "Kerzenaufbau-Verzögerung",
+    "missingHint": "Alarmschwelle: >3 Min. für 2 Min. Ein Feed ohne Heartbeat in den letzten 60 s zeigt Kein aktueller Messwert statt Gesund.",
+    "columns": {
+      "exchange": "Börse",
+      "status": "Status",
+      "delay": "Kerzenverzögerung",
+      "completedThrough": "Abgeschlossen bis",
+      "consumerLag": "Verbraucher-Lag",
+      "queueDepth": "Warteschlangentiefe"
+    },
+    "status": {
+      "healthy": "Gesund",
+      "elevated": "Erhöht (>3m)",
+      "behind": "Im Rückstand",
+      "noReading": "Kein aktueller Messwert"
+    }
   }
 }

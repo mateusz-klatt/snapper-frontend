@@ -216,5 +216,23 @@
   "memory": {
     "mb": "{{value}} MB",
     "gb": "{{value}} GB"
+  },
+  "candleLag": {
+    "title": "Retraso de construcción de velas",
+    "missingHint": "Umbral de alerta: >3 min durante 2 min. Un canal sin latido en los últimos 60 s muestra Sin lectura reciente, no Saludable.",
+    "columns": {
+      "exchange": "Mercado",
+      "status": "Estado",
+      "delay": "Retraso de velas",
+      "completedThrough": "Completado hasta",
+      "consumerLag": "Retraso del consumidor",
+      "queueDepth": "Cola"
+    },
+    "status": {
+      "healthy": "Saludable",
+      "elevated": "Elevado (>3m)",
+      "behind": "Retrasado",
+      "noReading": "Sin lectura reciente"
+    }
   }
 }

@@ -71,10 +71,10 @@ export const AlertRow: React.FC<Readonly<AlertRowProps>> = ({ alert, onOpen }) =
         aria-hidden='true'
       />
       <div className='flex min-w-0 flex-1 flex-col gap-1'>
-        <div className='flex items-center justify-between gap-2'>
+        <div className='flex items-start justify-between gap-2'>
           <span
             className={clsx(
-              'truncate text-sm text-alpine-900',
+              'min-w-0 flex-1 break-words text-sm text-alpine-900',
               alert.is_safety_critical ? 'font-semibold' : 'font-medium'
             )}
           >
