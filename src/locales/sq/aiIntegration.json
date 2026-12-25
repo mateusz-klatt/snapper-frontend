@@ -153,7 +153,10 @@
       "snapperRead": "Leximi i të dhënave të tregut, urdhrave, pozicioneve dhe sinjaleve, vetëm brenda kufijve të lejeve tuaja.",
       "accountRead": "Leximi i gjendjeve, marzhit, fitimit dhe humbjes dhe kufijve të portofoleve tuaja. Kjo nuk jep të drejtë për tregtim.",
       "offlineAccess": "Ruajtja e lidhjes pa ju kërkuar të identifikoheni përsëri.",
-      "propose": "Propozimi i urdhrave. Asgjë nuk urdhërohet derisa ta konfirmoni në Snapper."
+      "propose": "Propozimi i urdhrave. Asgjë nuk urdhërohet derisa ta konfirmoni në Snapper.",
+      "trade": "Vendos dhe anulo urdhra drejtpërdrejt pa kërkuar konfirmim në Snapper.",
+      "reviewWrite": "Listo rishikimet AI në pritje dhe dërgo vendime.",
+      "researchWrite": "Listo raundet kërkimore në pritje dhe dërgo pamje tregu."
     },
     "unrecognizedScope": "Leje e panjohur: {{scope}}",
     "notApprovable": "Kjo kërkesë kërkon qasje që Snapper nuk mund ta japë. Refuzojeni dhe kontrolloni konfigurimin e konektorit.",
@@ -191,7 +194,9 @@
         "title": "Ndodhi një gabim",
         "message": "Kërkesa për autorizim nuk mund të ngarkohej. Provoni përsëri më vonë."
       }
-    }
+    },
+    "tradingGuarantee": "Ky lidhës mund të vendosë dhe anulojë urdhra drejtpërdrejt në emrin tuaj, pa kërkuar konfirmim në Snapper.",
+    "writeGuarantee": "Ky lidhës mund të ndryshojë gjendjen (të dërgojë vendime rishikimi AI, pamje tregu ose propozime urdhrash). Nuk mund të vendosë apo anulojë urdhra drejtpërdrejt."
   },
   "researchers": {
     "title": "Studiues të IA-së",

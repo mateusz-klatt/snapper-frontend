@@ -153,7 +153,10 @@
       "snapperRead": "Piyasa verilerini, emirleri, pozisyonları ve sinyalleri yalnızca kendi izinlerinizin elverdiği ölçüde okuma.",
       "accountRead": "Cüzdanlarınızın bakiyelerini, teminatını, kâr ve zararını ve limitlerini okuma. Bu, işlem yapma hakkı vermez.",
       "offlineAccess": "Tekrar oturum açmanızı istemeden bağlı kalma.",
-      "propose": "Emir önerme. Siz Snapper’da onaylayana kadar hiçbir emir verilmez."
+      "propose": "Emir önerme. Siz Snapper’da onaylayana kadar hiçbir emir verilmez.",
+      "trade": "Snapper'da onay istemeden doğrudan emir ver ve iptal et.",
+      "reviewWrite": "Bekleyen AI incelemelerini listele ve karar gönder.",
+      "researchWrite": "Bekleyen araştırma turlarını listele ve piyasa görüşü gönder."
     },
     "unrecognizedScope": "Tanınmayan izin: {{scope}}",
     "notApprovable": "Bu istek, Snapper’ın veremeyeceği bir erişim talep ediyor. İsteği reddedin ve bağlayıcının yapılandırmasını kontrol edin.",
@@ -191,7 +194,9 @@
         "title": "Bir sorun oluştu",
         "message": "Yetkilendirme isteği yüklenemedi. Daha sonra tekrar deneyin."
       }
-    }
+    },
+    "tradingGuarantee": "Bu bağlayıcı, Snapper'da onay istemeden sizin adınıza doğrudan emir verebilir ve iptal edebilir.",
+    "writeGuarantee": "Bu bağlayıcı durumu değiştirebilir (AI inceleme kararları, piyasa görüşleri veya emir önerileri gönderebilir). Doğrudan emir veremez veya iptal edemez."
   },
   "researchers": {
     "title": "Yapay zekâ araştırmacıları",

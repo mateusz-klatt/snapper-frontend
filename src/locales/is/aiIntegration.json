@@ -153,7 +153,10 @@
       "snapperRead": "Lesa markaðsgögn, fyrirmæli, stöður og merki, aðeins þar sem þínar eigin heimildir leyfa.",
       "accountRead": "Lesa innstæður, tryggingafé, hagnað og tap og mörk veskjanna þinna. Þetta veitir engan rétt til viðskipta.",
       "offlineAccess": "Halda tengingu án þess að biðja þig um að skrá þig inn aftur.",
-      "propose": "Leggja til pantanir. Ekkert er pantað fyrr en þú staðfestir það í Snapper."
+      "propose": "Leggja til pantanir. Ekkert er pantað fyrr en þú staðfestir það í Snapper.",
+      "trade": "Leggja inn og hætta við pantanir beint án þess að biðja um staðfestingu í Snapper.",
+      "reviewWrite": "Sýna gervigreindarmöt í bið og senda inn ákvarðanir.",
+      "researchWrite": "Sýna rannsóknarlotur í bið og senda inn markaðssýn."
     },
     "unrecognizedScope": "Óþekkt heimild: {{scope}}",
     "notApprovable": "Þessi beiðni óskar eftir aðgangi sem Snapper getur ekki veitt. Hafnaðu henni og athugaðu stillingar tengisins.",
@@ -191,7 +194,9 @@
         "title": "Eitthvað fór úrskeiðis",
         "message": "Ekki tókst að hlaða heimildarbeiðninni. Reyndu aftur síðar."
       }
-    }
+    },
+    "tradingGuarantee": "Þessi tenging getur lagt inn og hætt við pantanir beint fyrir þína hönd án þess að biðja um staðfestingu í Snapper.",
+    "writeGuarantee": "Þessi tenging getur breytt stöðu (sent inn gervigreindarákvarðanir, markaðssýn eða pöntunartillögur). Hún getur ekki lagt inn eða hætt við pantanir beint."
   },
   "researchers": {
     "title": "Gervigreindarrannsakendur",

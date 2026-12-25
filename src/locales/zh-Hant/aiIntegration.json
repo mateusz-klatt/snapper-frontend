@@ -153,7 +153,10 @@
       "snapperRead": "僅在您自身權限允許的範圍內讀取市場資料、訂單、倉位和訊號。",
       "accountRead": "讀取您錢包的餘額、保證金、損益和限額。這不會授予交易權限。",
       "offlineAccess": "保持連線，無需您再次登入。",
-      "propose": "提出訂單建議。在您於 Snapper 中確認之前，不會下達任何訂單。"
+      "propose": "提出訂單建議。在您於 Snapper 中確認之前，不會下達任何訂單。",
+      "trade": "在不經 Snapper 確認的情況下直接下達和取消訂單。",
+      "reviewWrite": "列出待處理的 AI 審查並提交決定。",
+      "researchWrite": "列出待處理的研究輪次並提交市場觀點。"
     },
     "unrecognizedScope": "無法識別的權限：{{scope}}",
     "notApprovable": "此請求要求的存取權限超出了 Snapper 可授予的範圍。請拒絕此請求並檢查連接器的配置。",
@@ -191,7 +194,9 @@
         "title": "發生錯誤",
         "message": "無法載入授權請求。請稍後重試。"
       }
-    }
+    },
+    "tradingGuarantee": "此連接器可以在不經 Snapper 確認的情況下，直接代表您下達和取消訂單。",
+    "writeGuarantee": "此連接器可以變更狀態（提交 AI 審查決定、市場觀點或訂單建議）。它不能直接下達或取消訂單。"
   },
   "researchers": {
     "title": "AI 研究員",

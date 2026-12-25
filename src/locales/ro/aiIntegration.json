@@ -153,7 +153,10 @@
       "snapperRead": "Citirea datelor de piață, a ordinelor, a pozițiilor și a semnalelor, numai în limitele permise de propriile dumneavoastră permisiuni.",
       "accountRead": "Citirea soldurilor, a marjei, a profitului și pierderii și a limitelor portofelelor dumneavoastră. Aceasta nu dă dreptul de a tranzacționa.",
       "offlineAccess": "Menținerea conexiunii fără a vi se cere să vă autentificați din nou.",
-      "propose": "Propunerea de ordine. Nu se plasează nimic până nu confirmați în Snapper."
+      "propose": "Propunerea de ordine. Nu se plasează nimic până nu confirmați în Snapper.",
+      "trade": "Plasează și anulează ordine direct fără a cere confirmare în Snapper.",
+      "reviewWrite": "Listează revizuirile AI în așteptare și trimite decizii.",
+      "researchWrite": "Listează rundele de cercetare în așteptare și trimite perspective de piață."
     },
     "unrecognizedScope": "Permisiune nerecunoscută: {{scope}}",
     "notApprovable": "Această cerere solicită un acces pe care Snapper nu îl poate acorda. Respingeți-o și verificați configurația conectorului.",
@@ -191,7 +194,9 @@
         "title": "A apărut o eroare",
         "message": "Cererea de autorizare nu a putut fi încărcată. Încercați din nou mai târziu."
       }
-    }
+    },
+    "tradingGuarantee": "Acest conector poate plasa și anula ordine direct în numele dvs., fără a cere confirmare în Snapper.",
+    "writeGuarantee": "Acest conector poate modifica starea (trimite decizii de revizuire AI, perspective de piață sau propuneri de ordine). Nu poate plasa sau anula ordine direct."
   },
   "researchers": {
     "title": "Cercetători AI",

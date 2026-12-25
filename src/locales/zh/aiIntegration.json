@@ -153,7 +153,10 @@
       "snapperRead": "仅在您自身权限允许的范围内读取市场数据、订单、持仓和信号。",
       "accountRead": "读取您钱包的余额、保证金、盈亏和限额。这不会授予交易权限。",
       "offlineAccess": "保持连接，无需您再次登录。",
-      "propose": "提出订单建议。在您于 Snapper 中确认之前，不会下达任何订单。"
+      "propose": "提出订单建议。在您于 Snapper 中确认之前，不会下达任何订单。",
+      "trade": "在不经 Snapper 确认的情况下直接下达和取消订单。",
+      "reviewWrite": "列出待处理的 AI 评审并提交决定。",
+      "researchWrite": "列出待处理的研究轮次并提交市场观点。"
     },
     "unrecognizedScope": "无法识别的权限：{{scope}}",
     "notApprovable": "此请求要求的访问权限超出了 Snapper 可授予的范围。请拒绝此请求并检查连接器的配置。",
@@ -191,7 +194,9 @@
         "title": "出现错误",
         "message": "无法加载授权请求。请稍后重试。"
       }
-    }
+    },
+    "tradingGuarantee": "此连接器可以在不经 Snapper 确认的情况下，直接代表您下达和取消订单。",
+    "writeGuarantee": "此连接器可以更改状态（提交 AI 评审决定、市场观点或订单建议）。它不能直接下达或取消订单。"
   },
   "researchers": {
     "title": "AI 研究员",

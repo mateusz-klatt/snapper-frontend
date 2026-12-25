@@ -153,7 +153,10 @@
       "snapperRead": "Čtení tržních dat, pokynů, pozic a signálů pouze tam, kde to dovolují vaše vlastní oprávnění.",
       "accountRead": "Čtení zůstatků, marže, zisků a ztrát a limitů vašich peněženek. Nedává to žádné právo obchodovat.",
       "offlineAccess": "Zachování připojení bez nutnosti opětovného přihlášení.",
-      "propose": "Navrhovat příkazy. Nic se nezadá, dokud to v Snapperu nepotvrdíte."
+      "propose": "Navrhovat příkazy. Nic se nezadá, dokud to v Snapperu nepotvrdíte.",
+      "trade": "Přímo zadávat a rušit příkazy bez žádosti o potvrzení ve Snapperu.",
+      "reviewWrite": "Zobrazit čekající AI revize a odesílat rozhodnutí.",
+      "researchWrite": "Zobrazit čekající kola výzkumu a odesílat pohledy na trh."
     },
     "unrecognizedScope": "Nerozpoznané oprávnění: {{scope}}",
     "notApprovable": "Tato žádost požaduje přístup, který Snapper nemůže udělit. Zamítněte ji a zkontrolujte konfiguraci konektoru.",
@@ -191,7 +194,9 @@
         "title": "Něco se pokazilo",
         "message": "Žádost o autorizaci se nepodařilo načíst. Zkuste to znovu později."
       }
-    }
+    },
+    "tradingGuarantee": "Tento konektor může přímo zadávat a rušit příkazy vaším jménem bez žádosti o potvrzení ve Snapperu.",
+    "writeGuarantee": "Tento konektor může měnit stav (odesílat rozhodnutí AI revizí, pohledy na trh nebo návrhy příkazů). Nemůže přímo zadávat ani rušit příkazy."
   },
   "researchers": {
     "title": "Výzkumníci AI",

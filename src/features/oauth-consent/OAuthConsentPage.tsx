@@ -11,6 +11,8 @@ import {
   fetchConsent,
   isAllowedScope,
   mayPropose,
+  mayTrade,
+  mayWriteReviewOrResearch,
   type ConsentDetails,
   type ConsentOperator,
   type ConsentErrorKind,
@@ -30,8 +32,36 @@ const SCOPE_LABEL_KEYS = {
   'snapper.read': 'consent.scopes.snapperRead',
   'snapper.account.read': 'consent.scopes.accountRead',
   'snapper.propose': 'consent.scopes.propose',
+  'snapper.trade': 'consent.scopes.trade',
+  'snapper.review.write': 'consent.scopes.reviewWrite',
+  'snapper.research.write': 'consent.scopes.researchWrite',
   offline_access: 'consent.scopes.offlineAccess',
 } as const
+
+type GuaranteeBanner = {
+  key:
+    | 'consent.tradingGuarantee'
+    | 'consent.writeGuarantee'
+    | 'consent.proposingGuarantee'
+    | 'consent.readOnlyGuarantee'
+  elevated: boolean
+}
+
+const resolveGuarantee = (scopes: readonly string[]): GuaranteeBanner => {
+  if (mayTrade(scopes)) {
+    return { key: 'consent.tradingGuarantee', elevated: true }
+  }
+
+  if (mayWriteReviewOrResearch(scopes)) {
+    return { key: 'consent.writeGuarantee', elevated: true }
+  }
+
+  if (mayPropose(scopes)) {
+    return { key: 'consent.proposingGuarantee', elevated: false }
+  }
+
+  return { key: 'consent.readOnlyGuarantee', elevated: false }
+}
 
 const ERROR_KEYS = {
   invalid_request: 'invalidRequest',
@@ -278,6 +308,7 @@ function ConsentForm({
   }, [])
 
   const approvable = consentApprovable(details)
+  const guarantee = resolveGuarantee(details.scopes)
   const operatorChosen = details.operators.length === 0 || operatorPublicId !== null
   const operatorForRequest = details.operators.length === 0 ? null : operatorPublicId
 
@@ -327,15 +358,19 @@ function ConsentForm({
         </p>
       </header>
       <p
-        className='flex items-start gap-2 rounded-lg border border-accent-400/40 bg-accent-400/10 px-3 py-2 text-sm text-alpine-900'
+        className={
+          guarantee.elevated
+            ? 'flex items-start gap-2 rounded-lg border border-warning-700/40 bg-warning-700/10 px-3 py-2 text-sm text-alpine-900'
+            : 'flex items-start gap-2 rounded-lg border border-accent-400/40 bg-accent-400/10 px-3 py-2 text-sm text-alpine-900'
+        }
         data-testid='oauth-consent-read-only'
       >
-        <ShieldCheck className='mt-0.5 h-4 w-4 shrink-0' aria-hidden='true' />
-        <span>
-          {t(
-            mayPropose(details.scopes) ? 'consent.proposingGuarantee' : 'consent.readOnlyGuarantee'
-          )}
-        </span>
+        {guarantee.elevated ? (
+          <ShieldAlert className='mt-0.5 h-4 w-4 shrink-0 text-warning-700' aria-hidden='true' />
+        ) : (
+          <ShieldCheck className='mt-0.5 h-4 w-4 shrink-0' aria-hidden='true' />
+        )}
+        <span>{t(guarantee.key)}</span>
       </p>
       <section className='space-y-2'>
         <h2 className='text-sm font-semibold text-alpine-900'>{t('consent.scopesHeading')}</h2>

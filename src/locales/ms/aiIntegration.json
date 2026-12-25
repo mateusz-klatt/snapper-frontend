@@ -153,7 +153,10 @@
       "snapperRead": "Membaca data pasaran, pesanan, posisi dan isyarat, hanya dalam skop yang dibenarkan oleh kebenaran anda sendiri.",
       "accountRead": "Membaca baki, margin, untung rugi dan had dompet anda. Ini tidak memberi hak untuk berdagang.",
       "offlineAccess": "Kekal bersambung tanpa meminta anda log masuk semula.",
-      "propose": "Mencadangkan pesanan. Tiada apa-apa dipesan sehingga anda mengesahkannya dalam Snapper."
+      "propose": "Mencadangkan pesanan. Tiada apa-apa dipesan sehingga anda mengesahkannya dalam Snapper.",
+      "trade": "Buat dan batalkan pesanan secara terus tanpa meminta pengesahan dalam Snapper.",
+      "reviewWrite": "Senaraikan semakan AI yang menunggu dan hantar keputusan.",
+      "researchWrite": "Senaraikan pusingan penyelidikan yang menunggu dan hantar pandangan pasaran."
     },
     "unrecognizedScope": "Kebenaran tidak dikenali: {{scope}}",
     "notApprovable": "Permintaan ini meminta akses yang tidak dapat diberikan oleh Snapper. Tolak permintaan ini dan semak konfigurasi penyambung.",
@@ -191,7 +194,9 @@
         "title": "Ralat telah berlaku",
         "message": "Permintaan kebenaran tidak dapat dimuatkan. Cuba lagi kemudian."
       }
-    }
+    },
+    "tradingGuarantee": "Penyambung ini boleh membuat dan membatalkan pesanan secara terus bagi pihak anda tanpa meminta pengesahan dalam Snapper.",
+    "writeGuarantee": "Penyambung ini boleh menukar keadaan (menghantar keputusan semakan AI, pandangan pasaran atau cadangan pesanan). Ia tidak boleh membuat atau membatalkan pesanan secara terus."
   },
   "researchers": {
     "title": "Penyelidik AI",

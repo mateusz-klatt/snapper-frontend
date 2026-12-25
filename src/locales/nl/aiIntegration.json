@@ -153,7 +153,10 @@
       "snapperRead": "Marktgegevens, orders, posities en signalen lezen, uitsluitend voor zover uw eigen machtigingen dit toestaan.",
       "accountRead": "Saldi, marge, winst en verlies en limieten van uw wallets lezen. Dit geeft geen recht om te handelen.",
       "offlineAccess": "Verbonden blijven zonder u te vragen opnieuw in te loggen.",
-      "propose": "Orders voorstellen. Er wordt niets geplaatst totdat je het in Snapper bevestigt."
+      "propose": "Orders voorstellen. Er wordt niets geplaatst totdat je het in Snapper bevestigt.",
+      "trade": "Orders rechtstreeks plaatsen en annuleren zonder bevestiging te vragen in Snapper.",
+      "reviewWrite": "Openstaande AI-reviews weergeven en beslissingen indienen.",
+      "researchWrite": "Openstaande onderzoeksronden weergeven en marktvisies indienen."
     },
     "unrecognizedScope": "Onbekende machtiging: {{scope}}",
     "notApprovable": "Dit verzoek vraagt om toegang die Snapper niet kan verlenen. Weiger het verzoek en controleer de configuratie van de connector.",
@@ -191,7 +194,9 @@
         "title": "Er is iets misgegaan",
         "message": "Het autorisatieverzoek kon niet worden geladen. Probeer het later opnieuw."
       }
-    }
+    },
+    "tradingGuarantee": "Deze connector kan rechtstreeks namens jou orders plaatsen en annuleren, zonder bevestiging te vragen in Snapper.",
+    "writeGuarantee": "Deze connector kan de status wijzigen (AI-reviewbeslissingen, marktvisies of ordervoorstellen indienen). Hij kan niet rechtstreeks orders plaatsen of annuleren."
   },
   "researchers": {
     "title": "AI-onderzoekers",

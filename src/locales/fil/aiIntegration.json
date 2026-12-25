@@ -153,7 +153,10 @@
       "snapperRead": "Basahin ang datos ng merkado, mga order, posisyon at signal, sa saklaw lamang na pinapayagan ng sarili mong mga pahintulot.",
       "accountRead": "Basahin ang mga balanse, margin, kita at lugi, at mga limitasyon ng iyong mga wallet. Hindi ito nagbibigay ng karapatang mag-trade.",
       "offlineAccess": "Manatiling nakakonekta nang hindi ka kailangang mag-sign in muli.",
-      "propose": "Magmungkahi ng mga order. Walang io-order hangga't hindi mo ito kinukumpirma sa Snapper."
+      "propose": "Magmungkahi ng mga order. Walang io-order hangga't hindi mo ito kinukumpirma sa Snapper.",
+      "trade": "Direktang maglagay at magkansela ng mga order nang hindi humihingi ng kumpirmasyon sa Snapper.",
+      "reviewWrite": "Ilista ang mga nakabinbing AI review at magsumite ng mga desisyon.",
+      "researchWrite": "Ilista ang mga nakabinbing research round at magsumite ng mga pananaw sa merkado."
     },
     "unrecognizedScope": "Hindi kinikilalang pahintulot: {{scope}}",
     "notApprovable": "Humihiling ito ng pag-access na hindi maibibigay ng Snapper. Tanggihan ang kahilingan at suriin ang pagsasaayos ng konektor.",
@@ -191,7 +194,9 @@
         "title": "Nagkaroon ng problema",
         "message": "Hindi ma-load ang kahilingan sa pahintulot. Subukan muli mamaya."
       }
-    }
+    },
+    "tradingGuarantee": "Ang konektor na ito ay maaaring direktang maglagay at magkansela ng mga order para sa iyo nang hindi humihingi ng kumpirmasyon sa Snapper.",
+    "writeGuarantee": "Ang konektor na ito ay maaaring magbago ng estado (magsumite ng mga desisyon sa AI review, pananaw sa merkado, o mga panukalang order). Hindi ito maaaring direktang maglagay o magkansela ng mga order."
   },
   "researchers": {
     "title": "Mga mananaliksik ng AI",

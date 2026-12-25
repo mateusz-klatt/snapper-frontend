@@ -153,7 +153,10 @@
       "snapperRead": "Piaci adatok, megbízások, pozíciók és jelzések olvasása, kizárólag az Ön saját jogosultságainak keretein belül.",
       "accountRead": "A tárcák egyenlegének, fedezetének, nyereségének és veszteségének, valamint limitjeinek olvasása. Ez nem ad jogot kereskedésre.",
       "offlineAccess": "A kapcsolat fenntartása újbóli bejelentkezés kérése nélkül.",
-      "propose": "Megbízások javaslása. Semmi sem kerül megbízásra, amíg Ön meg nem erősíti a Snapperben."
+      "propose": "Megbízások javaslása. Semmi sem kerül megbízásra, amíg Ön meg nem erősíti a Snapperben.",
+      "trade": "Megbízások közvetlen leadása és törlése a Snapperben való megerősítés nélkül.",
+      "reviewWrite": "Függőben lévő AI-ellenőrzések listázása és döntések beküldése.",
+      "researchWrite": "Függőben lévő kutatási körök listázása és piaci nézetek beküldése."
     },
     "unrecognizedScope": "Ismeretlen jogosultság: {{scope}}",
     "notApprovable": "Ez a kérelem olyan hozzáférést kér, amelyet a Snapper nem tud megadni. Utasítsa el, és ellenőrizze a csatlakozó konfigurációját.",
@@ -191,7 +194,9 @@
         "title": "Hiba történt",
         "message": "Nem sikerült betölteni az engedélyezési kérelmet. Próbálja újra később."
       }
-    }
+    },
+    "tradingGuarantee": "Ez a csatlakozó közvetlenül adhat le és törölhet megbízásokat az Ön nevében anélkül, hogy megerősítést kérne a Snapperben.",
+    "writeGuarantee": "Ez a csatlakozó állapotot módosíthat (AI-ellenőrzési döntéseket, piaci nézeteket vagy megbízási javaslatokat küldhet be). Közvetlenül nem adhat le és nem törölhet megbízásokat."
   },
   "researchers": {
     "title": "AI-kutatók",

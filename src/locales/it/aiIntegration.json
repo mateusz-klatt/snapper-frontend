@@ -153,7 +153,10 @@
       "snapperRead": "Leggere dati di mercato, ordini, posizioni e segnali, solo nei limiti consentiti dalle tue autorizzazioni.",
       "accountRead": "Leggere saldi, margine, profitti e perdite e limiti dei tuoi portafogli. Questo non dà alcun diritto di negoziare.",
       "offlineAccess": "Mantenere la connessione senza chiederti di effettuare nuovamente l’accesso.",
-      "propose": "Proporre ordini. Nulla viene ordinato finché non lo confermi in Snapper."
+      "propose": "Proporre ordini. Nulla viene ordinato finché non lo confermi in Snapper.",
+      "trade": "Inviare e annullare ordini direttamente senza chiedere conferma in Snapper.",
+      "reviewWrite": "Elencare le revisioni IA in attesa e inviare decisioni.",
+      "researchWrite": "Elencare i round di ricerca in attesa e inviare viste di mercato."
     },
     "unrecognizedScope": "Autorizzazione non riconosciuta: {{scope}}",
     "notApprovable": "Questa richiesta prevede un accesso che Snapper non può concedere. Rifiutala e verifica la configurazione del connettore.",
@@ -191,7 +194,9 @@
         "title": "Si è verificato un errore",
         "message": "Impossibile caricare la richiesta di autorizzazione. Riprova più tardi."
       }
-    }
+    },
+    "tradingGuarantee": "Questo connettore può inviare e annullare ordini direttamente per tuo conto, senza chiedere conferma in Snapper.",
+    "writeGuarantee": "Questo connettore può modificare lo stato (inviare decisioni di revisione IA, viste di mercato o proposte di ordini). Non può inviare o annullare ordini direttamente."
   },
   "researchers": {
     "title": "Ricercatori IA",

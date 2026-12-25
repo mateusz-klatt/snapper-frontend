@@ -153,7 +153,10 @@
       "snapperRead": "Sonraí margaidh, orduithe, suíomhanna trádála agus comharthaí a léamh, ach amháin nuair a cheadaíonn do cheadanna féin é.",
       "accountRead": "Iarmhéideanna, corrlach, brabús agus caillteanas, agus teorainneacha do sparán a léamh. Ní thugann sé seo aon cheart trádála.",
       "offlineAccess": "Fanacht ceangailte gan iarraidh ort síniú isteach arís.",
-      "propose": "Orduithe a mholadh. Ní ordaítear aon rud go dtí go ndeimhníonn tú in Snapper é."
+      "propose": "Orduithe a mholadh. Ní ordaítear aon rud go dtí go ndeimhníonn tú in Snapper é.",
+      "trade": "Orduithe a chur agus a chealú go díreach gan deimhniú a iarraidh in Snapper.",
+      "reviewWrite": "Athbhreithnithe IS ar feitheamh a liostú agus cinntí a chur isteach.",
+      "researchWrite": "Babhtaí taighde ar feitheamh a liostú agus tuairimí margaidh a chur isteach."
     },
     "unrecognizedScope": "Cead nach n-aithnítear: {{scope}}",
     "notApprovable": "Iarrtar rochtain san iarratas seo nach féidir le Snapper a thabhairt. Diúltaigh dó agus seiceáil cumraíocht an nascóra.",
@@ -191,7 +194,9 @@
         "title": "Tharla earráid",
         "message": "Níorbh fhéidir an t-iarratas ar údarú a lódáil. Bain triail eile as ar ball."
       }
-    }
+    },
+    "tradingGuarantee": "Is féidir leis an gceanglóir seo orduithe a chur agus a chealú go díreach thar do cheann gan deimhniú a iarraidh in Snapper.",
+    "writeGuarantee": "Is féidir leis an gceanglóir seo an staid a athrú (cinntí athbhreithnithe IS, tuairimí margaidh, nó moltaí orduithe a chur isteach). Ní féidir leis orduithe a chur ná a chealú go díreach."
   },
   "researchers": {
     "title": "Taighdeoirí IS",
