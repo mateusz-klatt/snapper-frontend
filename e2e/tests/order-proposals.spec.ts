@@ -66,6 +66,10 @@ test('the user confirms the order that an assistant proposed', async ({ browser 
 
   await expect(section.getByText(proposal.reason)).toBeVisible()
   await section.getByRole('button', { name: 'Confirm Order' }).click()
+  const dialog = page.getByRole('dialog')
+
+  await expect(dialog.getByText(proposal.reason)).toBeVisible()
+  await dialog.getByRole('button', { name: 'Confirm Order' }).click()
 
   await expect(page.getByText('The order was placed in Snapper.')).toBeVisible()
   expect(confirmed).toEqual(['/api/order-proposals/prop-1/confirm'])

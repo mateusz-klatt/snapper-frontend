@@ -20,59 +20,127 @@ import * as sharedSchemas from './shared.generated.zod'
 
 import type { Components } from '../../types/api.generated'
 
-export const JsonPrimitiveSchema = sharedSchemas.JsonPrimitiveSchema as unknown as z.ZodType<Components['schemas']['JsonPrimitive']>
+export const JsonPrimitiveSchema = sharedSchemas.JsonPrimitiveSchema as unknown as z.ZodType<
+  Components['schemas']['JsonPrimitive']
+>
 
-export const CandleDataSchema = sharedSchemas.CandleDataSchema as unknown as z.ZodType<Components['schemas']['CandleData']>
+export const CandleDataSchema = sharedSchemas.CandleDataSchema as unknown as z.ZodType<
+  Components['schemas']['CandleData']
+>
 
-export const ContinuousCandleDataSchema = sharedSchemas.ContinuousCandleDataSchema as unknown as z.ZodType<Components['schemas']['ContinuousCandleData']>
+export const ContinuousCandleDataSchema =
+  sharedSchemas.ContinuousCandleDataSchema as unknown as z.ZodType<
+    Components['schemas']['ContinuousCandleData']
+  >
 
-export const ContractDataSchema = sharedSchemas.ContractDataSchema as unknown as z.ZodType<Components['schemas']['ContractData']>
+export const ContractDataSchema = sharedSchemas.ContractDataSchema as unknown as z.ZodType<
+  Components['schemas']['ContractData']
+>
 
-export const EgressActiveReservationSnapshotSchema = sharedSchemas.EgressActiveReservationSnapshotSchema as unknown as z.ZodType<Components['schemas']['EgressActiveReservationSnapshot']>
+export const EgressActiveReservationSnapshotSchema =
+  sharedSchemas.EgressActiveReservationSnapshotSchema as unknown as z.ZodType<
+    Components['schemas']['EgressActiveReservationSnapshot']
+  >
 
-export const EgressConnectionSnapshotSchema = sharedSchemas.EgressConnectionSnapshotSchema as unknown as z.ZodType<Components['schemas']['EgressConnectionSnapshot']>
+export const EgressConnectionSnapshotSchema =
+  sharedSchemas.EgressConnectionSnapshotSchema as unknown as z.ZodType<
+    Components['schemas']['EgressConnectionSnapshot']
+  >
 
-export const EgressTransferSnapshotSchema = sharedSchemas.EgressTransferSnapshotSchema as unknown as z.ZodType<Components['schemas']['EgressTransferSnapshot']>
+export const EgressTransferSnapshotSchema =
+  sharedSchemas.EgressTransferSnapshotSchema as unknown as z.ZodType<
+    Components['schemas']['EgressTransferSnapshot']
+  >
 
-export const ExecutionDataSchema = sharedSchemas.ExecutionDataSchema as unknown as z.ZodType<Components['schemas']['ExecutionData']>
+export const ExecutionDataSchema = sharedSchemas.ExecutionDataSchema as unknown as z.ZodType<
+  Components['schemas']['ExecutionData']
+>
 
-export const ExecutionPlanDataSchema = sharedSchemas.ExecutionPlanDataSchema as unknown as z.ZodType<Components['schemas']['ExecutionPlanData']>
+export const ExecutionPlanDataSchema =
+  sharedSchemas.ExecutionPlanDataSchema as unknown as z.ZodType<
+    Components['schemas']['ExecutionPlanData']
+  >
 
-export const FrontMonthDataSchema = sharedSchemas.FrontMonthDataSchema as unknown as z.ZodType<Components['schemas']['FrontMonthData']>
+export const FrontMonthDataSchema = sharedSchemas.FrontMonthDataSchema as unknown as z.ZodType<
+  Components['schemas']['FrontMonthData']
+>
 
-export const InstrumentCapabilityDataSchema = sharedSchemas.InstrumentCapabilityDataSchema as unknown as z.ZodType<Components['schemas']['InstrumentCapabilityData']>
+export const InstrumentCapabilityDataSchema =
+  sharedSchemas.InstrumentCapabilityDataSchema as unknown as z.ZodType<
+    Components['schemas']['InstrumentCapabilityData']
+  >
 
-export const InstrumentDetailDataSchema = sharedSchemas.InstrumentDetailDataSchema as unknown as z.ZodType<Components['schemas']['InstrumentDetailData']>
+export const InstrumentDetailDataSchema =
+  sharedSchemas.InstrumentDetailDataSchema as unknown as z.ZodType<
+    Components['schemas']['InstrumentDetailData']
+  >
 
-export const OrderDataSchema = sharedSchemas.OrderDataSchema as unknown as z.ZodType<Components['schemas']['OrderData']>
+export const OrderDataSchema = sharedSchemas.OrderDataSchema as unknown as z.ZodType<
+  Components['schemas']['OrderData']
+>
 
-export const PositionDisplayFieldsSchema = sharedSchemas.PositionDisplayFieldsSchema as unknown as z.ZodType<Components['schemas']['PositionDisplayFields']>
+export const PositionDisplayFieldsSchema =
+  sharedSchemas.PositionDisplayFieldsSchema as unknown as z.ZodType<
+    Components['schemas']['PositionDisplayFields']
+  >
 
-export const ProcessSummaryItemSchema = sharedSchemas.ProcessSummaryItemSchema as unknown as z.ZodType<Components['schemas']['ProcessSummaryItem']>
+export const ProcessSummaryItemSchema =
+  sharedSchemas.ProcessSummaryItemSchema as unknown as z.ZodType<
+    Components['schemas']['ProcessSummaryItem']
+  >
 
-export const RelatedInstrumentDataSchema = sharedSchemas.RelatedInstrumentDataSchema as unknown as z.ZodType<Components['schemas']['RelatedInstrumentData']>
+export const RelatedInstrumentDataSchema =
+  sharedSchemas.RelatedInstrumentDataSchema as unknown as z.ZodType<
+    Components['schemas']['RelatedInstrumentData']
+  >
 
-export const SignalDataSchema = sharedSchemas.SignalDataSchema as unknown as z.ZodType<Components['schemas']['SignalData']>
+export const SignalDataSchema = sharedSchemas.SignalDataSchema as unknown as z.ZodType<
+  Components['schemas']['SignalData']
+>
 
-export const UnderlyingAssetDataSchema = sharedSchemas.UnderlyingAssetDataSchema as unknown as z.ZodType<Components['schemas']['UnderlyingAssetData']>
+export const UnderlyingAssetDataSchema =
+  sharedSchemas.UnderlyingAssetDataSchema as unknown as z.ZodType<
+    Components['schemas']['UnderlyingAssetData']
+  >
 
-export const UnderlyingInstrumentDataSchema = sharedSchemas.UnderlyingInstrumentDataSchema as unknown as z.ZodType<Components['schemas']['UnderlyingInstrumentData']>
+export const UnderlyingInstrumentDataSchema =
+  sharedSchemas.UnderlyingInstrumentDataSchema as unknown as z.ZodType<
+    Components['schemas']['UnderlyingInstrumentData']
+  >
 
-export const VenueFeeScheduleDataSchema = sharedSchemas.VenueFeeScheduleDataSchema as unknown as z.ZodType<Components['schemas']['VenueFeeScheduleData']>
+export const VenueFeeScheduleDataSchema =
+  sharedSchemas.VenueFeeScheduleDataSchema as unknown as z.ZodType<
+    Components['schemas']['VenueFeeScheduleData']
+  >
 
-export const UserRoleSchema = sharedSchemas.UserRoleSchema as unknown as z.ZodType<Components['schemas']['UserRole']>
+export const UserRoleSchema = sharedSchemas.UserRoleSchema as unknown as z.ZodType<
+  Components['schemas']['UserRole']
+>
 
-export const JsonValueSchema = sharedSchemas.JsonValueSchema as unknown as z.ZodType<Components['schemas']['JsonValue']>
+export const JsonValueSchema = sharedSchemas.JsonValueSchema as unknown as z.ZodType<
+  Components['schemas']['JsonValue']
+>
 
-export const EgressRouteStatusSnapshotSchema = sharedSchemas.EgressRouteStatusSnapshotSchema as unknown as z.ZodType<Components['schemas']['EgressRouteStatusSnapshot']>
+export const EgressRouteStatusSnapshotSchema =
+  sharedSchemas.EgressRouteStatusSnapshotSchema as unknown as z.ZodType<
+    Components['schemas']['EgressRouteStatusSnapshot']
+  >
 
-export const PositionDataSchema = sharedSchemas.PositionDataSchema as unknown as z.ZodType<Components['schemas']['PositionData']>
+export const PositionDataSchema = sharedSchemas.PositionDataSchema as unknown as z.ZodType<
+  Components['schemas']['PositionData']
+>
 
-export const JsonObjectSchema = sharedSchemas.JsonObjectSchema as unknown as z.ZodType<Components['schemas']['JsonObject']>
+export const JsonObjectSchema = sharedSchemas.JsonObjectSchema as unknown as z.ZodType<
+  Components['schemas']['JsonObject']
+>
 
-export const ExecutionPlanDecisionDataSchema = sharedSchemas.ExecutionPlanDecisionDataSchema as unknown as z.ZodType<Components['schemas']['ExecutionPlanDecisionData']>
+export const ExecutionPlanDecisionDataSchema =
+  sharedSchemas.ExecutionPlanDecisionDataSchema as unknown as z.ZodType<
+    Components['schemas']['ExecutionPlanDecisionData']
+  >
 
-const _AccountBalanceEntryRawSchema = z.object({
+const _AccountBalanceEntryRawSchema = z
+  .object({
     currency: z.string(),
     total: z.number(),
     free: z.number().nullable().optional(),
@@ -81,11 +149,15 @@ const _AccountBalanceEntryRawSchema = z.object({
     free_decimal: z.string().nullable().optional(),
     used_decimal: z.string().nullable().optional(),
     numeric_provenance: z.string().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const AccountBalanceEntrySchema = _AccountBalanceEntryRawSchema as unknown as z.ZodType<Components['schemas']['AccountBalanceEntry']>
+export const AccountBalanceEntrySchema = _AccountBalanceEntryRawSchema as unknown as z.ZodType<
+  Components['schemas']['AccountBalanceEntry']
+>
 
-const _AccountPositionEntryRawSchema = z.object({
+const _AccountPositionEntryRawSchema = z
+  .object({
     symbol: z.string(),
     side: z.string(),
     size: z.number(),
@@ -94,22 +166,30 @@ const _AccountPositionEntryRawSchema = z.object({
     unrealized_pnl: z.number(),
     unrealized_funding: z.number(),
     timestamp: z.iso.datetime(),
-  }).strict()
+  })
+  .strict()
 
-export const AccountPositionEntrySchema = _AccountPositionEntryRawSchema as unknown as z.ZodType<Components['schemas']['AccountPositionEntry']>
+export const AccountPositionEntrySchema = _AccountPositionEntryRawSchema as unknown as z.ZodType<
+  Components['schemas']['AccountPositionEntry']
+>
 
-const _AiResearchRoundItemRawSchema = z.object({
+const _AiResearchRoundItemRawSchema = z
+  .object({
     public_id: z.string(),
     trigger: z.string(),
     status: z.string(),
     created_at: z.iso.datetime(),
     updated_at: z.iso.datetime(),
     resolved_at: z.iso.datetime().nullable(),
-  }).strict()
+  })
+  .strict()
 
-export const AiResearchRoundItemSchema = _AiResearchRoundItemRawSchema as unknown as z.ZodType<Components['schemas']['AiResearchRoundItem']>
+export const AiResearchRoundItemSchema = _AiResearchRoundItemRawSchema as unknown as z.ZodType<
+  Components['schemas']['AiResearchRoundItem']
+>
 
-const _AiReviewAftermathExecutionRawSchema = z.object({
+const _AiReviewAftermathExecutionRawSchema = z
+  .object({
     public_id: z.string(),
     timestamp: z.iso.datetime(),
     session_id: z.string(),
@@ -139,11 +219,16 @@ const _AiReviewAftermathExecutionRawSchema = z.object({
     fee_decimal: z.string().nullable(),
     counter_amount_decimal: z.string().nullable(),
     numeric_provenance: z.string().nullable(),
-  }).strict()
+  })
+  .strict()
 
-export const AiReviewAftermathExecutionSchema = _AiReviewAftermathExecutionRawSchema as unknown as z.ZodType<Components['schemas']['AiReviewAftermathExecution']>
+export const AiReviewAftermathExecutionSchema =
+  _AiReviewAftermathExecutionRawSchema as unknown as z.ZodType<
+    Components['schemas']['AiReviewAftermathExecution']
+  >
 
-const _AiReviewAftermathOrderRawSchema = z.object({
+const _AiReviewAftermathOrderRawSchema = z
+  .object({
     public_id: z.string(),
     timestamp: z.iso.datetime(),
     session_id: z.string(),
@@ -169,11 +254,16 @@ const _AiReviewAftermathOrderRawSchema = z.object({
     wallet_public_id: z.string().nullable(),
     operator_public_id: z.string().nullable(),
     plan_public_id: z.string().nullable(),
-  }).strict()
+  })
+  .strict()
 
-export const AiReviewAftermathOrderSchema = _AiReviewAftermathOrderRawSchema as unknown as z.ZodType<Components['schemas']['AiReviewAftermathOrder']>
+export const AiReviewAftermathOrderSchema =
+  _AiReviewAftermathOrderRawSchema as unknown as z.ZodType<
+    Components['schemas']['AiReviewAftermathOrder']
+  >
 
-const _AiReviewAftermathPositionRawSchema = z.object({
+const _AiReviewAftermathPositionRawSchema = z
+  .object({
     public_id: z.string(),
     timestamp: z.iso.datetime(),
     session_id: z.string(),
@@ -193,11 +283,16 @@ const _AiReviewAftermathPositionRawSchema = z.object({
     source_venue_event_id: z.number().int().nullable(),
     position_cycle_public_id: z.string().nullable(),
     wallet_public_id: z.string(),
-  }).strict()
+  })
+  .strict()
 
-export const AiReviewAftermathPositionSchema = _AiReviewAftermathPositionRawSchema as unknown as z.ZodType<Components['schemas']['AiReviewAftermathPosition']>
+export const AiReviewAftermathPositionSchema =
+  _AiReviewAftermathPositionRawSchema as unknown as z.ZodType<
+    Components['schemas']['AiReviewAftermathPosition']
+  >
 
-const _AiReviewAftermathPositionCycleTransitionRawSchema = z.object({
+const _AiReviewAftermathPositionCycleTransitionRawSchema = z
+  .object({
     cycle_public_id: z.string(),
     transition: z.string(),
     occurred_at: z.iso.datetime(),
@@ -212,11 +307,16 @@ const _AiReviewAftermathPositionCycleTransitionRawSchema = z.object({
     status_at_as_of: z.string(),
     opening_command_public_id: z.string().nullable(),
     closing_command_public_id: z.string().nullable(),
-  }).strict()
+  })
+  .strict()
 
-export const AiReviewAftermathPositionCycleTransitionSchema = _AiReviewAftermathPositionCycleTransitionRawSchema as unknown as z.ZodType<Components['schemas']['AiReviewAftermathPositionCycleTransition']>
+export const AiReviewAftermathPositionCycleTransitionSchema =
+  _AiReviewAftermathPositionCycleTransitionRawSchema as unknown as z.ZodType<
+    Components['schemas']['AiReviewAftermathPositionCycleTransition']
+  >
 
-const _AndroidDeviceInfoRawSchema = z.object({
+const _AndroidDeviceInfoRawSchema = z
+  .object({
     type: z.literal('android_device_info'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -233,11 +333,15 @@ const _AndroidDeviceInfoRawSchema = z.object({
     status: z.literal('active'),
     registered_at: z.iso.datetime(),
     last_seen_at: z.iso.datetime().nullable(),
-  }).strict()
+  })
+  .strict()
 
-export const AndroidDeviceInfoSchema = _AndroidDeviceInfoRawSchema as unknown as z.ZodType<Components['schemas']['AndroidDeviceInfo']>
+export const AndroidDeviceInfoSchema = _AndroidDeviceInfoRawSchema as unknown as z.ZodType<
+  Components['schemas']['AndroidDeviceInfo']
+>
 
-const _AndroidPushConfigurationRawSchema = z.object({
+const _AndroidPushConfigurationRawSchema = z
+  .object({
     configuration_id: z.string(),
     protocol: z.literal('fcm_fid'),
     package_name: z.string().min(1).max(255),
@@ -245,11 +349,16 @@ const _AndroidPushConfigurationRawSchema = z.object({
     application_id: z.string().min(1).max(255),
     api_key: z.string().min(1).max(255),
     messaging_sender_id: z.string().min(1).max(255),
-  }).strict()
+  })
+  .strict()
 
-export const AndroidPushConfigurationSchema = _AndroidPushConfigurationRawSchema as unknown as z.ZodType<Components['schemas']['AndroidPushConfiguration']>
+export const AndroidPushConfigurationSchema =
+  _AndroidPushConfigurationRawSchema as unknown as z.ZodType<
+    Components['schemas']['AndroidPushConfiguration']
+  >
 
-const _AndroidRegistrationStateInfoRawSchema = z.object({
+const _AndroidRegistrationStateInfoRawSchema = z
+  .object({
     type: z.literal('android_registration_state_info'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -258,18 +367,27 @@ const _AndroidRegistrationStateInfoRawSchema = z.object({
     topic: z.string().nullable().optional(),
     revision: z.string(),
     current_binding_id: z.string().nullable(),
-  }).strict()
+  })
+  .strict()
 
-export const AndroidRegistrationStateInfoSchema = _AndroidRegistrationStateInfoRawSchema as unknown as z.ZodType<Components['schemas']['AndroidRegistrationStateInfo']>
+export const AndroidRegistrationStateInfoSchema =
+  _AndroidRegistrationStateInfoRawSchema as unknown as z.ZodType<
+    Components['schemas']['AndroidRegistrationStateInfo']
+  >
 
-const _AsyncioMetricsRawSchema = z.object({
+const _AsyncioMetricsRawSchema = z
+  .object({
     active_tasks: z.number().int(),
     pending_tasks: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const AsyncioMetricsSchema = _AsyncioMetricsRawSchema as unknown as z.ZodType<Components['schemas']['AsyncioMetrics']>
+export const AsyncioMetricsSchema = _AsyncioMetricsRawSchema as unknown as z.ZodType<
+  Components['schemas']['AsyncioMetrics']
+>
 
-const _AuthorizationServerMetadataRawSchema = z.object({
+const _AuthorizationServerMetadataRawSchema = z
+  .object({
     issuer: z.string(),
     authorization_endpoint: z.string(),
     token_endpoint: z.string(),
@@ -281,11 +399,16 @@ const _AuthorizationServerMetadataRawSchema = z.object({
     token_endpoint_auth_methods_supported: z.array(z.string()),
     revocation_endpoint_auth_methods_supported: z.array(z.string()),
     authorization_response_iss_parameter_supported: z.boolean(),
-  }).strict()
+  })
+  .strict()
 
-export const AuthorizationServerMetadataSchema = _AuthorizationServerMetadataRawSchema as unknown as z.ZodType<Components['schemas']['AuthorizationServerMetadata']>
+export const AuthorizationServerMetadataSchema =
+  _AuthorizationServerMetadataRawSchema as unknown as z.ZodType<
+    Components['schemas']['AuthorizationServerMetadata']
+  >
 
-const _BacktestComparisonDataRawSchema = z.object({
+const _BacktestComparisonDataRawSchema = z
+  .object({
     type: z.literal('backtest_comparison'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -298,21 +421,31 @@ const _BacktestComparisonDataRawSchema = z.object({
     config_hash: z.string().nullable().optional(),
     pairing_mode: z.string(),
     anchor_run_public_id: z.string().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const BacktestComparisonDataSchema = _BacktestComparisonDataRawSchema as unknown as z.ZodType<Components['schemas']['BacktestComparisonData']>
+export const BacktestComparisonDataSchema =
+  _BacktestComparisonDataRawSchema as unknown as z.ZodType<
+    Components['schemas']['BacktestComparisonData']
+  >
 
-const _BacktestEquityPointInlineRawSchema = z.object({
+const _BacktestEquityPointInlineRawSchema = z
+  .object({
     point_time: z.iso.datetime(),
     equity: z.number(),
     cash: z.number(),
     position_value: z.number(),
     drawdown: z.number(),
-  }).strict()
+  })
+  .strict()
 
-export const BacktestEquityPointInlineSchema = _BacktestEquityPointInlineRawSchema as unknown as z.ZodType<Components['schemas']['BacktestEquityPointInline']>
+export const BacktestEquityPointInlineSchema =
+  _BacktestEquityPointInlineRawSchema as unknown as z.ZodType<
+    Components['schemas']['BacktestEquityPointInline']
+  >
 
-const _BacktestEventDataRawSchema = z.object({
+const _BacktestEventDataRawSchema = z
+  .object({
     type: z.literal('backtest_event'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -322,11 +455,15 @@ const _BacktestEventDataRawSchema = z.object({
     run_public_id: z.string(),
     event_type: z.string(),
     detail: z.record(z.string(), z.unknown()),
-  }).strict()
+  })
+  .strict()
 
-export const BacktestEventDataSchema = _BacktestEventDataRawSchema as unknown as z.ZodType<Components['schemas']['BacktestEventData']>
+export const BacktestEventDataSchema = _BacktestEventDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['BacktestEventData']
+>
 
-const _BacktestSignalDataRawSchema = z.object({
+const _BacktestSignalDataRawSchema = z
+  .object({
     type: z.literal('backtest_signal'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -339,11 +476,15 @@ const _BacktestSignalDataRawSchema = z.object({
     instrument: z.string(),
     price: z.number(),
     indicators: z.record(z.string(), z.unknown()),
-  }).strict()
+  })
+  .strict()
 
-export const BacktestSignalDataSchema = _BacktestSignalDataRawSchema as unknown as z.ZodType<Components['schemas']['BacktestSignalData']>
+export const BacktestSignalDataSchema = _BacktestSignalDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['BacktestSignalData']
+>
 
-const _BacktestStrategyClassListResponseRawSchema = z.object({
+const _BacktestStrategyClassListResponseRawSchema = z
+  .object({
     type: z.literal('backtest_strategy_class_list'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -352,11 +493,16 @@ const _BacktestStrategyClassListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(z.string()),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const BacktestStrategyClassListResponseSchema = _BacktestStrategyClassListResponseRawSchema as unknown as z.ZodType<Components['schemas']['BacktestStrategyClassListResponse']>
+export const BacktestStrategyClassListResponseSchema =
+  _BacktestStrategyClassListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['BacktestStrategyClassListResponse']
+  >
 
-const _BacktestTradeDataRawSchema = z.object({
+const _BacktestTradeDataRawSchema = z
+  .object({
     type: z.literal('backtest_trade'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -373,19 +519,27 @@ const _BacktestTradeDataRawSchema = z.object({
     pnl: z.number().nullable().optional(),
     position_after: z.number(),
     signal_public_id: z.string().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const BacktestTradeDataSchema = _BacktestTradeDataRawSchema as unknown as z.ZodType<Components['schemas']['BacktestTradeData']>
+export const BacktestTradeDataSchema = _BacktestTradeDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['BacktestTradeData']
+>
 
-const _CacheHealthPayloadRawSchema = z.object({
+const _CacheHealthPayloadRawSchema = z
+  .object({
     instruments_cached: z.number().int(),
     pairs_cached: z.number().int(),
     persist_universe_size: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const CacheHealthPayloadSchema = _CacheHealthPayloadRawSchema as unknown as z.ZodType<Components['schemas']['CacheHealthPayload']>
+export const CacheHealthPayloadSchema = _CacheHealthPayloadRawSchema as unknown as z.ZodType<
+  Components['schemas']['CacheHealthPayload']
+>
 
-const _CachedCandleRawSchema = z.object({
+const _CachedCandleRawSchema = z
+  .object({
     open_at_ms: z.number().int(),
     timeframe: z.string(),
     open: z.number(),
@@ -393,11 +547,15 @@ const _CachedCandleRawSchema = z.object({
     low: z.number(),
     close: z.number(),
     volume: z.number(),
-  }).strict()
+  })
+  .strict()
 
-export const CachedCandleSchema = _CachedCandleRawSchema as unknown as z.ZodType<Components['schemas']['CachedCandle']>
+export const CachedCandleSchema = _CachedCandleRawSchema as unknown as z.ZodType<
+  Components['schemas']['CachedCandle']
+>
 
-const _CachedStatsPayloadRawSchema = z.object({
+const _CachedStatsPayloadRawSchema = z
+  .object({
     left: z.string(),
     right: z.string(),
     pearson_r: z.number().nullable(),
@@ -408,44 +566,64 @@ const _CachedStatsPayloadRawSchema = z.object({
     computed_at: z.iso.datetime().nullable(),
     sample_count: z.number().int(),
     is_warm: z.boolean(),
-  }).strict()
+  })
+  .strict()
 
-export const CachedStatsPayloadSchema = _CachedStatsPayloadRawSchema as unknown as z.ZodType<Components['schemas']['CachedStatsPayload']>
+export const CachedStatsPayloadSchema = _CachedStatsPayloadRawSchema as unknown as z.ZodType<
+  Components['schemas']['CachedStatsPayload']
+>
 
-const _ConnectionStatsRawSchema = z.object({
+const _ConnectionStatsRawSchema = z
+  .object({
     active_connections: z.number().int(),
     zmq_subscribers: z.number().int(),
     subscriber_tasks: z.number().int(),
     active_topics: z.number().int(),
     active_clients: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const ConnectionStatsSchema = _ConnectionStatsRawSchema as unknown as z.ZodType<Components['schemas']['ConnectionStats']>
+export const ConnectionStatsSchema = _ConnectionStatsRawSchema as unknown as z.ZodType<
+  Components['schemas']['ConnectionStats']
+>
 
-const _ConsentOperatorOptionRawSchema = z.object({
+const _ConsentOperatorOptionRawSchema = z
+  .object({
     public_id: z.string(),
     name: z.string(),
-  }).strict()
+  })
+  .strict()
 
-export const ConsentOperatorOptionSchema = _ConsentOperatorOptionRawSchema as unknown as z.ZodType<Components['schemas']['ConsentOperatorOption']>
+export const ConsentOperatorOptionSchema = _ConsentOperatorOptionRawSchema as unknown as z.ZodType<
+  Components['schemas']['ConsentOperatorOption']
+>
 
-const _ConsentRedirectRawSchema = z.object({
+const _ConsentRedirectRawSchema = z
+  .object({
     redirect_to: z.string(),
-  }).strict()
+  })
+  .strict()
 
-export const ConsentRedirectSchema = _ConsentRedirectRawSchema as unknown as z.ZodType<Components['schemas']['ConsentRedirect']>
+export const ConsentRedirectSchema = _ConsentRedirectRawSchema as unknown as z.ZodType<
+  Components['schemas']['ConsentRedirect']
+>
 
-const _CpuMetricsRawSchema = z.object({
+const _CpuMetricsRawSchema = z
+  .object({
     process_percent: z.number(),
     user_time_seconds: z.number(),
     system_time_seconds: z.number(),
     cgroup_quota_microseconds: z.number().int().nullable(),
     cgroup_throttled_count: z.number().int().nullable(),
-  }).strict()
+  })
+  .strict()
 
-export const CpuMetricsSchema = _CpuMetricsRawSchema as unknown as z.ZodType<Components['schemas']['CpuMetrics']>
+export const CpuMetricsSchema = _CpuMetricsRawSchema as unknown as z.ZodType<
+  Components['schemas']['CpuMetrics']
+>
 
-const _CredentialSummaryRawSchema = z.object({
+const _CredentialSummaryRawSchema = z
+  .object({
     type: z.literal('credential_summary'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -456,19 +634,27 @@ const _CredentialSummaryRawSchema = z.object({
     exchange: z.string(),
     credential_type: z.string(),
     label: z.string().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const CredentialSummarySchema = _CredentialSummaryRawSchema as unknown as z.ZodType<Components['schemas']['CredentialSummary']>
+export const CredentialSummarySchema = _CredentialSummaryRawSchema as unknown as z.ZodType<
+  Components['schemas']['CredentialSummary']
+>
 
-const _DbInternalMetricsRawSchema = z.object({
+const _DbInternalMetricsRawSchema = z
+  .object({
     aiosqlite_live_connections: z.number().int(),
     pool_size: z.number().int().nullable(),
     pool_checked_out: z.number().int().nullable(),
-  }).strict()
+  })
+  .strict()
 
-export const DbInternalMetricsSchema = _DbInternalMetricsRawSchema as unknown as z.ZodType<Components['schemas']['DbInternalMetrics']>
+export const DbInternalMetricsSchema = _DbInternalMetricsRawSchema as unknown as z.ZodType<
+  Components['schemas']['DbInternalMetrics']
+>
 
-const _DeviceAlertPrefInfoRawSchema = z.object({
+const _DeviceAlertPrefInfoRawSchema = z
+  .object({
     type: z.literal('device_alert_pref_info'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -485,11 +671,15 @@ const _DeviceAlertPrefInfoRawSchema = z.object({
     quiet_hours_end_min: z.number().int().nullable().optional(),
     mute_until: z.iso.datetime().nullable().optional(),
     timezone: z.string(),
-  }).strict()
+  })
+  .strict()
 
-export const DeviceAlertPrefInfoSchema = _DeviceAlertPrefInfoRawSchema as unknown as z.ZodType<Components['schemas']['DeviceAlertPrefInfo']>
+export const DeviceAlertPrefInfoSchema = _DeviceAlertPrefInfoRawSchema as unknown as z.ZodType<
+  Components['schemas']['DeviceAlertPrefInfo']
+>
 
-const _DiskMetricsRawSchema = z.object({
+const _DiskMetricsRawSchema = z
+  .object({
     mount_path: z.string(),
     total_bytes: z.number().int().nullable(),
     used_bytes: z.number().int().nullable(),
@@ -498,28 +688,41 @@ const _DiskMetricsRawSchema = z.object({
     disk_low: z.boolean(),
     disk_critical: z.boolean(),
     status: z.enum(['healthy', 'warning', 'error']),
-  }).strict()
+  })
+  .strict()
 
-export const DiskMetricsSchema = _DiskMetricsRawSchema as unknown as z.ZodType<Components['schemas']['DiskMetrics']>
+export const DiskMetricsSchema = _DiskMetricsRawSchema as unknown as z.ZodType<
+  Components['schemas']['DiskMetrics']
+>
 
-const _EgressContainerSummaryRawSchema = z.object({
+const _EgressContainerSummaryRawSchema = z
+  .object({
     container: z.string(),
     last_seen_age_seconds: z.number(),
     stale: z.boolean(),
     route_count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const EgressContainerSummarySchema = _EgressContainerSummaryRawSchema as unknown as z.ZodType<Components['schemas']['EgressContainerSummary']>
+export const EgressContainerSummarySchema =
+  _EgressContainerSummaryRawSchema as unknown as z.ZodType<
+    Components['schemas']['EgressContainerSummary']
+  >
 
-const _EquityOverlayPointRawSchema = z.object({
+const _EquityOverlayPointRawSchema = z
+  .object({
     point_time: z.iso.datetime(),
     equity_a: z.number().nullable().optional(),
     equity_b: z.number().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const EquityOverlayPointSchema = _EquityOverlayPointRawSchema as unknown as z.ZodType<Components['schemas']['EquityOverlayPoint']>
+export const EquityOverlayPointSchema = _EquityOverlayPointRawSchema as unknown as z.ZodType<
+  Components['schemas']['EquityOverlayPoint']
+>
 
-const _ExchangeListResponseRawSchema = z.object({
+const _ExchangeListResponseRawSchema = z
+  .object({
     type: z.literal('exchange_list'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -528,25 +731,44 @@ const _ExchangeListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(z.string()),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const ExchangeListResponseSchema = _ExchangeListResponseRawSchema as unknown as z.ZodType<Components['schemas']['ExchangeListResponse']>
+export const ExchangeListResponseSchema = _ExchangeListResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['ExchangeListResponse']
+>
 
-const _FeatureFlagsPayloadRawSchema = z.object({
+const _FeatureFlagsPayloadRawSchema = z
+  .object({
     ai_integration_enabled: z.boolean(),
-  }).strict()
+  })
+  .strict()
 
-export const FeatureFlagsPayloadSchema = _FeatureFlagsPayloadRawSchema as unknown as z.ZodType<Components['schemas']['FeatureFlagsPayload']>
+export const FeatureFlagsPayloadSchema = _FeatureFlagsPayloadRawSchema as unknown as z.ZodType<
+  Components['schemas']['FeatureFlagsPayload']
+>
 
-const _FreshnessFailureReasonRawSchema = z.enum(['missing_snapshot', 'invalid_timestamp', 'future_timestamp', 'stale_snapshot', 'invalid_price'])
+const _FreshnessFailureReasonRawSchema = z.enum([
+  'missing_snapshot',
+  'invalid_timestamp',
+  'future_timestamp',
+  'stale_snapshot',
+  'invalid_price',
+])
 
-export const FreshnessFailureReasonSchema = _FreshnessFailureReasonRawSchema as unknown as z.ZodType<Components['schemas']['FreshnessFailureReason']>
+export const FreshnessFailureReasonSchema =
+  _FreshnessFailureReasonRawSchema as unknown as z.ZodType<
+    Components['schemas']['FreshnessFailureReason']
+  >
 
 const _FxExclusionReasonRawSchema = z.literal('fx_venue_not_selected')
 
-export const FxExclusionReasonSchema = _FxExclusionReasonRawSchema as unknown as z.ZodType<Components['schemas']['FxExclusionReason']>
+export const FxExclusionReasonSchema = _FxExclusionReasonRawSchema as unknown as z.ZodType<
+  Components['schemas']['FxExclusionReason']
+>
 
-const _FxShadowPinMetricsRawSchema = z.object({
+const _FxShadowPinMetricsRawSchema = z
+  .object({
     creation: z.number().int(),
     reuse: z.number().int(),
     conflict: z.number().int(),
@@ -554,40 +776,56 @@ const _FxShadowPinMetricsRawSchema = z.object({
     mismatch: z.number().int(),
     failure: z.number().int(),
     dropped: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const FxShadowPinMetricsSchema = _FxShadowPinMetricsRawSchema as unknown as z.ZodType<Components['schemas']['FxShadowPinMetrics']>
+export const FxShadowPinMetricsSchema = _FxShadowPinMetricsRawSchema as unknown as z.ZodType<
+  Components['schemas']['FxShadowPinMetrics']
+>
 
-const _GapStatsRawSchema = z.object({
+const _GapStatsRawSchema = z
+  .object({
     gaps_detected: z.number().int(),
     session_resets: z.number().int(),
     duplicates: z.number().int(),
     mid_stream_joins: z.number().int(),
     rejected_unstamped: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const GapStatsSchema = _GapStatsRawSchema as unknown as z.ZodType<Components['schemas']['GapStats']>
+export const GapStatsSchema = _GapStatsRawSchema as unknown as z.ZodType<
+  Components['schemas']['GapStats']
+>
 
-const _GcMetricsRawSchema = z.object({
+const _GcMetricsRawSchema = z
+  .object({
     collections_gen0: z.number().int(),
     collections_gen1: z.number().int(),
     collections_gen2: z.number().int(),
     uncollectable: z.number().int(),
     current_objects: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const GcMetricsSchema = _GcMetricsRawSchema as unknown as z.ZodType<Components['schemas']['GcMetrics']>
+export const GcMetricsSchema = _GcMetricsRawSchema as unknown as z.ZodType<
+  Components['schemas']['GcMetrics']
+>
 
-const _HaltOpenPositionRawSchema = z.object({
+const _HaltOpenPositionRawSchema = z
+  .object({
     wallet_public_id: z.string(),
     instrument: z.string(),
     side: z.enum(['long', 'short']),
     quantity: z.number(),
-  }).strict()
+  })
+  .strict()
 
-export const HaltOpenPositionSchema = _HaltOpenPositionRawSchema as unknown as z.ZodType<Components['schemas']['HaltOpenPosition']>
+export const HaltOpenPositionSchema = _HaltOpenPositionRawSchema as unknown as z.ZodType<
+  Components['schemas']['HaltOpenPosition']
+>
 
-const _HaltProtectiveCancelRawSchema = z.object({
+const _HaltProtectiveCancelRawSchema = z
+  .object({
     wallet_public_id: z.string().nullable(),
     exchange: z.string(),
     instrument: z.string(),
@@ -595,17 +833,25 @@ const _HaltProtectiveCancelRawSchema = z.object({
     exchange_order_id: z.string().nullable(),
     order_type: z.string(),
     reduce_only: z.boolean(),
-  }).strict()
+  })
+  .strict()
 
-export const HaltProtectiveCancelSchema = _HaltProtectiveCancelRawSchema as unknown as z.ZodType<Components['schemas']['HaltProtectiveCancel']>
+export const HaltProtectiveCancelSchema = _HaltProtectiveCancelRawSchema as unknown as z.ZodType<
+  Components['schemas']['HaltProtectiveCancel']
+>
 
-const _HealthTopicsRawSchema = z.object({
+const _HealthTopicsRawSchema = z
+  .object({
     active: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const HealthTopicsSchema = _HealthTopicsRawSchema as unknown as z.ZodType<Components['schemas']['HealthTopics']>
+export const HealthTopicsSchema = _HealthTopicsRawSchema as unknown as z.ZodType<
+  Components['schemas']['HealthTopics']
+>
 
-const _InstrumentFeedHealthRowSchemaRawSchema = z.object({
+const _InstrumentFeedHealthRowSchemaRawSchema = z
+  .object({
     coordinator: z.string(),
     exchange: z.string(),
     channel: z.string(),
@@ -617,11 +863,16 @@ const _InstrumentFeedHealthRowSchemaRawSchema = z.object({
     last_error: z.string().nullable(),
     retry_count: z.number().int(),
     snapshot_at: z.iso.datetime(),
-  }).strict()
+  })
+  .strict()
 
-export const InstrumentFeedHealthRowSchemaSchema = _InstrumentFeedHealthRowSchemaRawSchema as unknown as z.ZodType<Components['schemas']['InstrumentFeedHealthRowSchema']>
+export const InstrumentFeedHealthRowSchemaSchema =
+  _InstrumentFeedHealthRowSchemaRawSchema as unknown as z.ZodType<
+    Components['schemas']['InstrumentFeedHealthRowSchema']
+  >
 
-const _InstrumentListResponseRawSchema = z.object({
+const _InstrumentListResponseRawSchema = z
+  .object({
     type: z.literal('instrument_list'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -630,19 +881,28 @@ const _InstrumentListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(z.string()),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const InstrumentListResponseSchema = _InstrumentListResponseRawSchema as unknown as z.ZodType<Components['schemas']['InstrumentListResponse']>
+export const InstrumentListResponseSchema =
+  _InstrumentListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['InstrumentListResponse']
+  >
 
-const _LimitsMetricsRawSchema = z.object({
+const _LimitsMetricsRawSchema = z
+  .object({
     rlimit_nproc: z.number().int(),
     rlimit_nofile: z.number().int(),
     rlimit_as_bytes: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const LimitsMetricsSchema = _LimitsMetricsRawSchema as unknown as z.ZodType<Components['schemas']['LimitsMetrics']>
+export const LimitsMetricsSchema = _LimitsMetricsRawSchema as unknown as z.ZodType<
+  Components['schemas']['LimitsMetrics']
+>
 
-const _LiveHaltCancelResultRawSchema = z.object({
+const _LiveHaltCancelResultRawSchema = z
+  .object({
     target_command_public_id: z.string(),
     client_order_id: z.string(),
     exchange: z.string(),
@@ -653,20 +913,28 @@ const _LiveHaltCancelResultRawSchema = z.object({
     cancel_error: z.string().nullable(),
     attempt: z.number().int(),
     outcome: z.enum(['requested', 'pending', 'failed', 'unrequested']),
-  }).strict()
+  })
+  .strict()
 
-export const LiveHaltCancelResultSchema = _LiveHaltCancelResultRawSchema as unknown as z.ZodType<Components['schemas']['LiveHaltCancelResult']>
+export const LiveHaltCancelResultSchema = _LiveHaltCancelResultRawSchema as unknown as z.ZodType<
+  Components['schemas']['LiveHaltCancelResult']
+>
 
-const _LiveHaltResetRequestRawSchema = z.object({
+const _LiveHaltResetRequestRawSchema = z
+  .object({
     reason: z.string().min(1).max(256),
     override_unresolved: z.boolean(),
     episode_id: z.string().min(1).max(64),
     release_anchor_ids: z.array(z.string().uuid()).optional(),
-  }).strict()
+  })
+  .strict()
 
-export const LiveHaltResetRequestSchema = _LiveHaltResetRequestRawSchema as unknown as z.ZodType<Components['schemas']['LiveHaltResetRequest']>
+export const LiveHaltResetRequestSchema = _LiveHaltResetRequestRawSchema as unknown as z.ZodType<
+  Components['schemas']['LiveHaltResetRequest']
+>
 
-const _LiveHaltStateRawSchema = z.object({
+const _LiveHaltStateRawSchema = z
+  .object({
     latched: z.boolean(),
     episode_id: z.string().nullable(),
     reason: z.string(),
@@ -674,44 +942,66 @@ const _LiveHaltStateRawSchema = z.object({
     actor: z.string(),
     latched_at: z.iso.datetime().nullable(),
     changed_at: z.iso.datetime(),
-  }).strict()
+  })
+  .strict()
 
-export const LiveHaltStateSchema = _LiveHaltStateRawSchema as unknown as z.ZodType<Components['schemas']['LiveHaltState']>
+export const LiveHaltStateSchema = _LiveHaltStateRawSchema as unknown as z.ZodType<
+  Components['schemas']['LiveHaltState']
+>
 
-const _LiveHaltStopRequestRawSchema = z.object({
+const _LiveHaltStopRequestRawSchema = z
+  .object({
     reason: z.string().min(1).max(256),
-  }).strict()
+  })
+  .strict()
 
-export const LiveHaltStopRequestSchema = _LiveHaltStopRequestRawSchema as unknown as z.ZodType<Components['schemas']['LiveHaltStopRequest']>
+export const LiveHaltStopRequestSchema = _LiveHaltStopRequestRawSchema as unknown as z.ZodType<
+  Components['schemas']['LiveHaltStopRequest']
+>
 
-const _LiveLossFundingRequestRawSchema = z.object({
+const _LiveLossFundingRequestRawSchema = z
+  .object({
     wallet_public_id: z.string().uuid(),
     reason: z.string().min(1).max(256),
     anchor_id: z.string().uuid(),
     ledger_ids: z.array(z.string().min(1).max(64)),
-  }).strict()
+  })
+  .strict()
 
-export const LiveLossFundingRequestSchema = _LiveLossFundingRequestRawSchema as unknown as z.ZodType<Components['schemas']['LiveLossFundingRequest']>
+export const LiveLossFundingRequestSchema =
+  _LiveLossFundingRequestRawSchema as unknown as z.ZodType<
+    Components['schemas']['LiveLossFundingRequest']
+  >
 
-const _LiveLossReanchorRequestRawSchema = z.object({
+const _LiveLossReanchorRequestRawSchema = z
+  .object({
     wallet_public_id: z.string().uuid(),
     reason: z.string().min(1).max(256),
     confirm_no_pending_withdrawals: z.boolean(),
     anchor_id: z.string().uuid(),
     confirm_new_budget: z.boolean(),
-  }).strict()
+  })
+  .strict()
 
-export const LiveLossReanchorRequestSchema = _LiveLossReanchorRequestRawSchema as unknown as z.ZodType<Components['schemas']['LiveLossReanchorRequest']>
+export const LiveLossReanchorRequestSchema =
+  _LiveLossReanchorRequestRawSchema as unknown as z.ZodType<
+    Components['schemas']['LiveLossReanchorRequest']
+  >
 
-const _LiveLossSealRequestRawSchema = z.object({
+const _LiveLossSealRequestRawSchema = z
+  .object({
     wallet_public_id: z.string().uuid(),
     reason: z.string().min(1).max(256),
     confirm_no_pending_withdrawals: z.boolean(),
-  }).strict()
+  })
+  .strict()
 
-export const LiveLossSealRequestSchema = _LiveLossSealRequestRawSchema as unknown as z.ZodType<Components['schemas']['LiveLossSealRequest']>
+export const LiveLossSealRequestSchema = _LiveLossSealRequestRawSchema as unknown as z.ZodType<
+  Components['schemas']['LiveLossSealRequest']
+>
 
-const _LossAnchorStatusRawSchema = z.object({
+const _LossAnchorStatusRawSchema = z
+  .object({
     anchor_id: z.string(),
     kind: z.string(),
     equity_eur: z.string(),
@@ -719,11 +1009,15 @@ const _LossAnchorStatusRawSchema = z.object({
     changed_at: z.iso.datetime(),
     reason: z.string(),
     actor: z.string(),
-  }).strict()
+  })
+  .strict()
 
-export const LossAnchorStatusSchema = _LossAnchorStatusRawSchema as unknown as z.ZodType<Components['schemas']['LossAnchorStatus']>
+export const LossAnchorStatusSchema = _LossAnchorStatusRawSchema as unknown as z.ZodType<
+  Components['schemas']['LossAnchorStatus']
+>
 
-const _LossFundingStatusRawSchema = z.object({
+const _LossFundingStatusRawSchema = z
+  .object({
     ledger_id: z.string(),
     entry_type: z.string(),
     subtype: z.string(),
@@ -734,50 +1028,71 @@ const _LossFundingStatusRawSchema = z.object({
     detected_at: z.iso.datetime(),
     proposed_eur: z.string().nullable(),
     minimum_eur: z.string().nullable(),
-  }).strict()
+  })
+  .strict()
 
-export const LossFundingStatusSchema = _LossFundingStatusRawSchema as unknown as z.ZodType<Components['schemas']['LossFundingStatus']>
+export const LossFundingStatusSchema = _LossFundingStatusRawSchema as unknown as z.ZodType<
+  Components['schemas']['LossFundingStatus']
+>
 
-const _LossHoldingRawSchema = z.object({
+const _LossHoldingRawSchema = z
+  .object({
     asset: z.string(),
     quantity: z.string(),
     value_eur: z.string().nullable(),
     stale: z.boolean(),
-  }).strict()
+  })
+  .strict()
 
-export const LossHoldingSchema = _LossHoldingRawSchema as unknown as z.ZodType<Components['schemas']['LossHolding']>
+export const LossHoldingSchema = _LossHoldingRawSchema as unknown as z.ZodType<
+  Components['schemas']['LossHolding']
+>
 
-const _MarketDataCoverageExchangeRawSchema = z.object({
+const _MarketDataCoverageExchangeRawSchema = z
+  .object({
     exchange: z.string(),
     instruments: z.number().int(),
     fresh_ticks: z.number().int(),
     fresh_candles: z.number().int(),
     gated_off: z.number().int(),
     dark: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const MarketDataCoverageExchangeSchema = _MarketDataCoverageExchangeRawSchema as unknown as z.ZodType<Components['schemas']['MarketDataCoverageExchange']>
+export const MarketDataCoverageExchangeSchema =
+  _MarketDataCoverageExchangeRawSchema as unknown as z.ZodType<
+    Components['schemas']['MarketDataCoverageExchange']
+  >
 
-const _MarketViewNextEventRawSchema = z.object({
+const _MarketViewNextEventRawSchema = z
+  .object({
     when_utc: z.iso.datetime(),
     name: z.string(),
     severity: z.string(),
-  }).strict()
+  })
+  .strict()
 
-export const MarketViewNextEventSchema = _MarketViewNextEventRawSchema as unknown as z.ZodType<Components['schemas']['MarketViewNextEvent']>
+export const MarketViewNextEventSchema = _MarketViewNextEventRawSchema as unknown as z.ZodType<
+  Components['schemas']['MarketViewNextEvent']
+>
 
-const _MarketViewSourceItemRawSchema = z.object({
+const _MarketViewSourceItemRawSchema = z
+  .object({
     public_id: z.string(),
     market_view_public_id: z.string(),
     ordinal: z.number().int(),
     url: z.string(),
     title: z.string(),
     retrieved_at: z.iso.datetime(),
-  }).strict()
+  })
+  .strict()
 
-export const MarketViewSourceItemSchema = _MarketViewSourceItemRawSchema as unknown as z.ZodType<Components['schemas']['MarketViewSourceItem']>
+export const MarketViewSourceItemSchema = _MarketViewSourceItemRawSchema as unknown as z.ZodType<
+  Components['schemas']['MarketViewSourceItem']
+>
 
-const _MemoryMetricsRawSchema = z.object({
+const _MemoryMetricsRawSchema = z
+  .object({
     rss_bytes: z.number().int(),
     rss_peak_bytes: z.number().int(),
     vms_bytes: z.number().int(),
@@ -786,11 +1101,15 @@ const _MemoryMetricsRawSchema = z.object({
     cgroup_limit_bytes: z.number().int().nullable(),
     cgroup_current_bytes: z.number().int().nullable(),
     saturation_pct: z.number().nullable(),
-  }).strict()
+  })
+  .strict()
 
-export const MemoryMetricsSchema = _MemoryMetricsRawSchema as unknown as z.ZodType<Components['schemas']['MemoryMetrics']>
+export const MemoryMetricsSchema = _MemoryMetricsRawSchema as unknown as z.ZodType<
+  Components['schemas']['MemoryMetrics']
+>
 
-const _MessageResponseRawSchema = z.object({
+const _MessageResponseRawSchema = z
+  .object({
     type: z.literal('message'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -798,21 +1117,29 @@ const _MessageResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: z.string(),
-  }).strict()
+  })
+  .strict()
 
-export const MessageResponseSchema = _MessageResponseRawSchema as unknown as z.ZodType<Components['schemas']['MessageResponse']>
+export const MessageResponseSchema = _MessageResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['MessageResponse']
+>
 
-const _MetricDiffRowRawSchema = z.object({
+const _MetricDiffRowRawSchema = z
+  .object({
     name: z.string(),
     run_a: z.number().nullable().optional(),
     run_b: z.number().nullable().optional(),
     delta: z.number().nullable().optional(),
     pct: z.number().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const MetricDiffRowSchema = _MetricDiffRowRawSchema as unknown as z.ZodType<Components['schemas']['MetricDiffRow']>
+export const MetricDiffRowSchema = _MetricDiffRowRawSchema as unknown as z.ZodType<
+  Components['schemas']['MetricDiffRow']
+>
 
-const _NotificationDeviceInfoRawSchema = z.object({
+const _NotificationDeviceInfoRawSchema = z
+  .object({
     type: z.literal('notification_device_info'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -828,11 +1155,16 @@ const _NotificationDeviceInfoRawSchema = z.object({
     previews_mode: z.string(),
     registered_at: z.iso.datetime(),
     last_seen_at: z.iso.datetime().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const NotificationDeviceInfoSchema = _NotificationDeviceInfoRawSchema as unknown as z.ZodType<Components['schemas']['NotificationDeviceInfo']>
+export const NotificationDeviceInfoSchema =
+  _NotificationDeviceInfoRawSchema as unknown as z.ZodType<
+    Components['schemas']['NotificationDeviceInfo']
+  >
 
-const _NotificationMetricsDataRawSchema = z.object({
+const _NotificationMetricsDataRawSchema = z
+  .object({
     type: z.literal('notification_metrics'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -844,11 +1176,16 @@ const _NotificationMetricsDataRawSchema = z.object({
     delivery_410_unregistered_total: z.number().int(),
     delivery_cancelled_scope_total: z.number().int(),
     outbox_queued_depth: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const NotificationMetricsDataSchema = _NotificationMetricsDataRawSchema as unknown as z.ZodType<Components['schemas']['NotificationMetricsData']>
+export const NotificationMetricsDataSchema =
+  _NotificationMetricsDataRawSchema as unknown as z.ZodType<
+    Components['schemas']['NotificationMetricsData']
+  >
 
-const _OperatorInfoRawSchema = z.object({
+const _OperatorInfoRawSchema = z
+  .object({
     type: z.literal('operator_info'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -857,11 +1194,15 @@ const _OperatorInfoRawSchema = z.object({
     topic: z.string().nullable().optional(),
     label: z.string(),
     description: z.string().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const OperatorInfoSchema = _OperatorInfoRawSchema as unknown as z.ZodType<Components['schemas']['OperatorInfo']>
+export const OperatorInfoSchema = _OperatorInfoRawSchema as unknown as z.ZodType<
+  Components['schemas']['OperatorInfo']
+>
 
-const _OrderProposalViewRawSchema = z.object({
+const _OrderProposalViewRawSchema = z
+  .object({
     proposal_public_id: z.string(),
     status: z.string(),
     refusal_code: z.string().nullable(),
@@ -885,11 +1226,15 @@ const _OrderProposalViewRawSchema = z.object({
     created_at: z.iso.datetime(),
     expires_at: z.iso.datetime(),
     decided_at: z.iso.datetime().nullable(),
-  }).strict()
+  })
+  .strict()
 
-export const OrderProposalViewSchema = _OrderProposalViewRawSchema as unknown as z.ZodType<Components['schemas']['OrderProposalView']>
+export const OrderProposalViewSchema = _OrderProposalViewRawSchema as unknown as z.ZodType<
+  Components['schemas']['OrderProposalView']
+>
 
-const _OrphanSweepResultDataRawSchema = z.object({
+const _OrphanSweepResultDataRawSchema = z
+  .object({
     type: z.literal('orphan_sweep_result'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -898,15 +1243,21 @@ const _OrphanSweepResultDataRawSchema = z.object({
     topic: z.string().nullable().optional(),
     closed_count: z.number().int(),
     closed_cycle_ids: z.array(z.string()),
-  }).strict()
+  })
+  .strict()
 
-export const OrphanSweepResultDataSchema = _OrphanSweepResultDataRawSchema as unknown as z.ZodType<Components['schemas']['OrphanSweepResultData']>
+export const OrphanSweepResultDataSchema = _OrphanSweepResultDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['OrphanSweepResultData']
+>
 
 const _OutageStageRawSchema = z.enum(['none', 'block', 'latch'])
 
-export const OutageStageSchema = _OutageStageRawSchema as unknown as z.ZodType<Components['schemas']['OutageStage']>
+export const OutageStageSchema = _OutageStageRawSchema as unknown as z.ZodType<
+  Components['schemas']['OutageStage']
+>
 
-const _PairedHaltInfoRawSchema = z.object({
+const _PairedHaltInfoRawSchema = z
+  .object({
     type: z.literal('paired_halt_info'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -917,11 +1268,15 @@ const _PairedHaltInfoRawSchema = z.object({
     reason: z.string(),
     group_public_id: z.string(),
     created_at: z.iso.datetime(),
-  }).strict()
+  })
+  .strict()
 
-export const PairedHaltInfoSchema = _PairedHaltInfoRawSchema as unknown as z.ZodType<Components['schemas']['PairedHaltInfo']>
+export const PairedHaltInfoSchema = _PairedHaltInfoRawSchema as unknown as z.ZodType<
+  Components['schemas']['PairedHaltInfo']
+>
 
-const _PairedLegExposureRawSchema = z.object({
+const _PairedLegExposureRawSchema = z
+  .object({
     type: z.literal('paired_leg_exposure'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -940,23 +1295,80 @@ const _PairedLegExposureRawSchema = z.object({
     compensated_signed_qty: z.number(),
     open_qty: z.number(),
     compensation_seq: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const PairedLegExposureSchema = _PairedLegExposureRawSchema as unknown as z.ZodType<Components['schemas']['PairedLegExposure']>
+export const PairedLegExposureSchema = _PairedLegExposureRawSchema as unknown as z.ZodType<
+  Components['schemas']['PairedLegExposure']
+>
 
-const _PermissionRawSchema = z.enum(['read:market_data', 'read:market_views', 'submit:market_view', 'submit:ai_review_decision', 'read:orders', 'create:orders', 'cancel:orders', 'propose:orders', 'read:positions', 'manage:positions', 'read:account_state', 'read:strategies', 'read:signals', 'start:strategies', 'stop:strategies', 'configure:strategies', 'read:system_status', 'manage:runtime_diagnostics', 'read:processes', 'manage:processes', 'read:ai_reviews', 'read:ai_integration', 'manage:ai_integration', 'read:system_settings', 'configure:system', 'read:users', 'manage:users', 'manage:self_account', 'read:desk_memberships', 'manage:desk_memberships', 'read:wallet_credentials', 'manage:wallet_credentials', 'read:scope_grants', 'manage:scope_grants', 'read:all_scopes', 'read:position_cycles', 'initialize:pnl_anchors', 'impersonate:operator', 'read:backtests', 'create:backtest_comparisons', 'manage:backtests', 'read:notifications', 'manage:notification_devices', 'manage:paired_execution', 'stop:live_trading', 'reset:live_halt'])
+const _PermissionRawSchema = z.enum([
+  'read:market_data',
+  'read:market_views',
+  'submit:market_view',
+  'submit:ai_review_decision',
+  'read:orders',
+  'create:orders',
+  'cancel:orders',
+  'propose:orders',
+  'read:positions',
+  'manage:positions',
+  'read:account_state',
+  'read:strategies',
+  'read:signals',
+  'start:strategies',
+  'stop:strategies',
+  'configure:strategies',
+  'read:system_status',
+  'manage:runtime_diagnostics',
+  'read:processes',
+  'manage:processes',
+  'read:ai_reviews',
+  'read:ai_integration',
+  'manage:ai_integration',
+  'read:system_settings',
+  'configure:system',
+  'read:users',
+  'manage:users',
+  'manage:self_account',
+  'read:desk_memberships',
+  'manage:desk_memberships',
+  'read:wallet_credentials',
+  'manage:wallet_credentials',
+  'read:scope_grants',
+  'manage:scope_grants',
+  'read:all_scopes',
+  'read:position_cycles',
+  'initialize:pnl_anchors',
+  'impersonate:operator',
+  'read:backtests',
+  'create:backtest_comparisons',
+  'manage:backtests',
+  'read:notifications',
+  'manage:notification_devices',
+  'manage:paired_execution',
+  'stop:live_trading',
+  'reset:live_halt',
+])
 
-export const PermissionSchema = _PermissionRawSchema as unknown as z.ZodType<Components['schemas']['Permission']>
+export const PermissionSchema = _PermissionRawSchema as unknown as z.ZodType<
+  Components['schemas']['Permission']
+>
 
 const _PnlAttributionOriginRawSchema = z.enum(['manual', 'plan', 'system', 'unattributed'])
 
-export const PnlAttributionOriginSchema = _PnlAttributionOriginRawSchema as unknown as z.ZodType<Components['schemas']['PnlAttributionOrigin']>
+export const PnlAttributionOriginSchema = _PnlAttributionOriginRawSchema as unknown as z.ZodType<
+  Components['schemas']['PnlAttributionOrigin']
+>
 
 const _PnlCarriedInputRoleRawSchema = z.enum(['mark', 'fx', 'event'])
 
-export const PnlCarriedInputRoleSchema = _PnlCarriedInputRoleRawSchema as unknown as z.ZodType<Components['schemas']['PnlCarriedInputRole']>
+export const PnlCarriedInputRoleSchema = _PnlCarriedInputRoleRawSchema as unknown as z.ZodType<
+  Components['schemas']['PnlCarriedInputRole']
+>
 
-const _PnlEquityCoverageDataRawSchema = z.object({
+const _PnlEquityCoverageDataRawSchema = z
+  .object({
     sampled: z.boolean(),
     venue_scope: z.literal('spot_only').nullable(),
     external_flows_adjusted: z.boolean().nullable(),
@@ -969,19 +1381,32 @@ const _PnlEquityCoverageDataRawSchema = z.object({
     conversion_rate_source: z.string().nullable(),
     conversion_withheld_minutes: z.number().int(),
     drawdown_withheld_reason: z.literal('currency_basis_unsupported').nullable(),
-  }).strict()
+  })
+  .strict()
 
-export const PnlEquityCoverageDataSchema = _PnlEquityCoverageDataRawSchema as unknown as z.ZodType<Components['schemas']['PnlEquityCoverageData']>
+export const PnlEquityCoverageDataSchema = _PnlEquityCoverageDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['PnlEquityCoverageData']
+>
 
-const _PnlExecutionCorrectionReasonRawSchema = z.enum(['unwitnessed_phantom', 'unwitnessed_legacy_lineage'])
+const _PnlExecutionCorrectionReasonRawSchema = z.enum([
+  'unwitnessed_phantom',
+  'unwitnessed_legacy_lineage',
+])
 
-export const PnlExecutionCorrectionReasonSchema = _PnlExecutionCorrectionReasonRawSchema as unknown as z.ZodType<Components['schemas']['PnlExecutionCorrectionReason']>
+export const PnlExecutionCorrectionReasonSchema =
+  _PnlExecutionCorrectionReasonRawSchema as unknown as z.ZodType<
+    Components['schemas']['PnlExecutionCorrectionReason']
+  >
 
 const _PnlExecutionHistoryStatusRawSchema = z.enum(['as_recorded', 'operator_corrected'])
 
-export const PnlExecutionHistoryStatusSchema = _PnlExecutionHistoryStatusRawSchema as unknown as z.ZodType<Components['schemas']['PnlExecutionHistoryStatus']>
+export const PnlExecutionHistoryStatusSchema =
+  _PnlExecutionHistoryStatusRawSchema as unknown as z.ZodType<
+    Components['schemas']['PnlExecutionHistoryStatus']
+  >
 
-const _PnlFillMarkerDataRawSchema = z.object({
+const _PnlFillMarkerDataRawSchema = z
+  .object({
     kind: z.literal('fill'),
     marker_time: z.iso.datetime(),
     instrument_public_id: z.string(),
@@ -992,25 +1417,57 @@ const _PnlFillMarkerDataRawSchema = z.object({
     order_public_id: z.string(),
     outcome: z.literal('executed'),
     status: z.string(),
-  }).strict()
+  })
+  .strict()
 
-export const PnlFillMarkerDataSchema = _PnlFillMarkerDataRawSchema as unknown as z.ZodType<Components['schemas']['PnlFillMarkerData']>
+export const PnlFillMarkerDataSchema = _PnlFillMarkerDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['PnlFillMarkerData']
+>
 
-const _PnlFxRateSourceDataRawSchema = z.object({
+const _PnlFxRateSourceDataRawSchema = z
+  .object({
     source_currency: z.string(),
     valuation_currency: z.string(),
     base_currency: z.string(),
     quote_currency: z.string(),
     exchange: z.string(),
-  }).strict()
+  })
+  .strict()
 
-export const PnlFxRateSourceDataSchema = _PnlFxRateSourceDataRawSchema as unknown as z.ZodType<Components['schemas']['PnlFxRateSourceData']>
+export const PnlFxRateSourceDataSchema = _PnlFxRateSourceDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['PnlFxRateSourceData']
+>
 
-const _PnlIncompletenessReasonRawSchema = z.enum(['scope_order_regression', 'before_activation', 'activation_baseline_non_finite', 'fill_evidence_gap', 'seed_quantity_non_finite', 'cost_basis_unavailable', 'execution_price_provenance_unproven', 'execution_size_invalid', 'execution_price_invalid', 'fx_conversion_unproven', 'mark_unavailable', 'cumulative_non_finite', 'unrealized_non_finite', 'net_non_finite', 'attribution_value_non_finite', 'attribution_reconciliation_failed', 'attribution_sum_unrepresentable', 'instrument_reconciliation_failed', 'instrument_sum_unrepresentable', 'late_pre_activation_execution'])
+const _PnlIncompletenessReasonRawSchema = z.enum([
+  'scope_order_regression',
+  'before_activation',
+  'activation_baseline_non_finite',
+  'fill_evidence_gap',
+  'seed_quantity_non_finite',
+  'cost_basis_unavailable',
+  'execution_price_provenance_unproven',
+  'execution_size_invalid',
+  'execution_price_invalid',
+  'fx_conversion_unproven',
+  'mark_unavailable',
+  'cumulative_non_finite',
+  'unrealized_non_finite',
+  'net_non_finite',
+  'attribution_value_non_finite',
+  'attribution_reconciliation_failed',
+  'attribution_sum_unrepresentable',
+  'instrument_reconciliation_failed',
+  'instrument_sum_unrepresentable',
+  'late_pre_activation_execution',
+])
 
-export const PnlIncompletenessReasonSchema = _PnlIncompletenessReasonRawSchema as unknown as z.ZodType<Components['schemas']['PnlIncompletenessReason']>
+export const PnlIncompletenessReasonSchema =
+  _PnlIncompletenessReasonRawSchema as unknown as z.ZodType<
+    Components['schemas']['PnlIncompletenessReason']
+  >
 
-const _PnlInstrumentContributionDataRawSchema = z.object({
+const _PnlInstrumentContributionDataRawSchema = z
+  .object({
     instrument_public_id: z.string(),
     native_symbol: z.string().nullable(),
     exchange: z.string().nullable(),
@@ -1018,15 +1475,22 @@ const _PnlInstrumentContributionDataRawSchema = z.object({
     fee_pnl: z.number().nullable(),
     accrual_pnl: z.number().nullable(),
     unrealized_pnl: z.number().nullable(),
-  }).strict()
+  })
+  .strict()
 
-export const PnlInstrumentContributionDataSchema = _PnlInstrumentContributionDataRawSchema as unknown as z.ZodType<Components['schemas']['PnlInstrumentContributionData']>
+export const PnlInstrumentContributionDataSchema =
+  _PnlInstrumentContributionDataRawSchema as unknown as z.ZodType<
+    Components['schemas']['PnlInstrumentContributionData']
+  >
 
 const _PnlMarkerOutcomeRawSchema = z.enum(['executed', 'rejected', 'no_fill'])
 
-export const PnlMarkerOutcomeSchema = _PnlMarkerOutcomeRawSchema as unknown as z.ZodType<Components['schemas']['PnlMarkerOutcome']>
+export const PnlMarkerOutcomeSchema = _PnlMarkerOutcomeRawSchema as unknown as z.ZodType<
+  Components['schemas']['PnlMarkerOutcome']
+>
 
-const _PnlSignalMarkerDataRawSchema = z.object({
+const _PnlSignalMarkerDataRawSchema = z
+  .object({
     kind: z.literal('signal'),
     marker_time: z.iso.datetime(),
     instrument_public_id: z.string(),
@@ -1038,23 +1502,33 @@ const _PnlSignalMarkerDataRawSchema = z.object({
     signal_public_id: z.string(),
     outcome: z.enum(['executed', 'no_fill']),
     status: z.enum(['executed', 'no_fill']),
-  }).strict()
+  })
+  .strict()
 
-export const PnlSignalMarkerDataSchema = _PnlSignalMarkerDataRawSchema as unknown as z.ZodType<Components['schemas']['PnlSignalMarkerData']>
+export const PnlSignalMarkerDataSchema = _PnlSignalMarkerDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['PnlSignalMarkerData']
+>
 
 const _PnlValuationStatusRawSchema = z.enum(['complete', 'incomplete'])
 
-export const PnlValuationStatusSchema = _PnlValuationStatusRawSchema as unknown as z.ZodType<Components['schemas']['PnlValuationStatus']>
+export const PnlValuationStatusSchema = _PnlValuationStatusRawSchema as unknown as z.ZodType<
+  Components['schemas']['PnlValuationStatus']
+>
 
 const _PnlWithholdingScopeRawSchema = z.enum(['global', 'instrument'])
 
-export const PnlWithholdingScopeSchema = _PnlWithholdingScopeRawSchema as unknown as z.ZodType<Components['schemas']['PnlWithholdingScope']>
+export const PnlWithholdingScopeSchema = _PnlWithholdingScopeRawSchema as unknown as z.ZodType<
+  Components['schemas']['PnlWithholdingScope']
+>
 
 const _PnlWithholdingTierRawSchema = z.enum(['mark_incomplete', 'untrusted'])
 
-export const PnlWithholdingTierSchema = _PnlWithholdingTierRawSchema as unknown as z.ZodType<Components['schemas']['PnlWithholdingTier']>
+export const PnlWithholdingTierSchema = _PnlWithholdingTierRawSchema as unknown as z.ZodType<
+  Components['schemas']['PnlWithholdingTier']
+>
 
-const _PortfolioReconciliationDriftEpisodeRawSchema = z.object({
+const _PortfolioReconciliationDriftEpisodeRawSchema = z
+  .object({
     public_id: z.string(),
     status: z.literal('open'),
     opened_at: z.iso.datetime(),
@@ -1062,23 +1536,57 @@ const _PortfolioReconciliationDriftEpisodeRawSchema = z.object({
     last_observation_id: z.number().int(),
     details_source_observation_id: z.number().int(),
     latest_full_mismatch_count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const PortfolioReconciliationDriftEpisodeSchema = _PortfolioReconciliationDriftEpisodeRawSchema as unknown as z.ZodType<Components['schemas']['PortfolioReconciliationDriftEpisode']>
+export const PortfolioReconciliationDriftEpisodeSchema =
+  _PortfolioReconciliationDriftEpisodeRawSchema as unknown as z.ZodType<
+    Components['schemas']['PortfolioReconciliationDriftEpisode']
+  >
 
-const _PortfolioReconciliationEffectiveStatusRawSchema = z.enum(['matched', 'mismatched', 'incomplete', 'unsupported', 'error', 'stale', 'clock_error', 'corrupt'])
+const _PortfolioReconciliationEffectiveStatusRawSchema = z.enum([
+  'matched',
+  'mismatched',
+  'incomplete',
+  'unsupported',
+  'error',
+  'stale',
+  'clock_error',
+  'corrupt',
+])
 
-export const PortfolioReconciliationEffectiveStatusSchema = _PortfolioReconciliationEffectiveStatusRawSchema as unknown as z.ZodType<Components['schemas']['PortfolioReconciliationEffectiveStatus']>
+export const PortfolioReconciliationEffectiveStatusSchema =
+  _PortfolioReconciliationEffectiveStatusRawSchema as unknown as z.ZodType<
+    Components['schemas']['PortfolioReconciliationEffectiveStatus']
+  >
 
-const _PortfolioReconciliationEvaluationStatusRawSchema = z.enum(['matched', 'mismatched', 'incomplete', 'unsupported', 'error'])
+const _PortfolioReconciliationEvaluationStatusRawSchema = z.enum([
+  'matched',
+  'mismatched',
+  'incomplete',
+  'unsupported',
+  'error',
+])
 
-export const PortfolioReconciliationEvaluationStatusSchema = _PortfolioReconciliationEvaluationStatusRawSchema as unknown as z.ZodType<Components['schemas']['PortfolioReconciliationEvaluationStatus']>
+export const PortfolioReconciliationEvaluationStatusSchema =
+  _PortfolioReconciliationEvaluationStatusRawSchema as unknown as z.ZodType<
+    Components['schemas']['PortfolioReconciliationEvaluationStatus']
+  >
 
-const _PortfolioReconciliationMethodRawSchema = z.enum(['futures_position', 'spot_execution_replay', 'margin_ledger_replay', 'unclassified'])
+const _PortfolioReconciliationMethodRawSchema = z.enum([
+  'futures_position',
+  'spot_execution_replay',
+  'margin_ledger_replay',
+  'unclassified',
+])
 
-export const PortfolioReconciliationMethodSchema = _PortfolioReconciliationMethodRawSchema as unknown as z.ZodType<Components['schemas']['PortfolioReconciliationMethod']>
+export const PortfolioReconciliationMethodSchema =
+  _PortfolioReconciliationMethodRawSchema as unknown as z.ZodType<
+    Components['schemas']['PortfolioReconciliationMethod']
+  >
 
-const _PositionCycleDataRawSchema = z.object({
+const _PositionCycleDataRawSchema = z
+  .object({
     type: z.literal('position_cycle'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -1096,25 +1604,38 @@ const _PositionCycleDataRawSchema = z.object({
     max_qty: z.number(),
     opened_at: z.string(),
     age_hours: z.number(),
-  }).extend(sharedSchemas.PositionDisplayFieldsSchema.shape).strict()
+  })
+  .extend(sharedSchemas.PositionDisplayFieldsSchema.shape)
+  .strict()
 
-export const PositionCycleDataSchema = _PositionCycleDataRawSchema as unknown as z.ZodType<Components['schemas']['PositionCycleData']>
+export const PositionCycleDataSchema = _PositionCycleDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['PositionCycleData']
+>
 
-const _ProcessCategoryCountRawSchema = z.object({
+const _ProcessCategoryCountRawSchema = z
+  .object({
     running: z.number().int(),
     total: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const ProcessCategoryCountSchema = _ProcessCategoryCountRawSchema as unknown as z.ZodType<Components['schemas']['ProcessCategoryCount']>
+export const ProcessCategoryCountSchema = _ProcessCategoryCountRawSchema as unknown as z.ZodType<
+  Components['schemas']['ProcessCategoryCount']
+>
 
-const _ProcessCreatedInfoRawSchema = z.object({
+const _ProcessCreatedInfoRawSchema = z
+  .object({
     name: z.string(),
     template: z.string(),
-  }).strict()
+  })
+  .strict()
 
-export const ProcessCreatedInfoSchema = _ProcessCreatedInfoRawSchema as unknown as z.ZodType<Components['schemas']['ProcessCreatedInfo']>
+export const ProcessCreatedInfoSchema = _ProcessCreatedInfoRawSchema as unknown as z.ZodType<
+  Components['schemas']['ProcessCreatedInfo']
+>
 
-const _ProcessDesiredStateDataRawSchema = z.object({
+const _ProcessDesiredStateDataRawSchema = z
+  .object({
     type: z.literal('process_desired_state'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -1127,22 +1648,31 @@ const _ProcessDesiredStateDataRawSchema = z.object({
     coordinator: z.string().nullable().optional(),
     managed_remotely: z.boolean(),
     message: z.string().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const ProcessDesiredStateDataSchema = _ProcessDesiredStateDataRawSchema as unknown as z.ZodType<Components['schemas']['ProcessDesiredStateData']>
+export const ProcessDesiredStateDataSchema =
+  _ProcessDesiredStateDataRawSchema as unknown as z.ZodType<
+    Components['schemas']['ProcessDesiredStateData']
+  >
 
-const _ProcessMetricsRawSchema = z.object({
+const _ProcessMetricsRawSchema = z
+  .object({
     pid: z.number().int(),
     uptime_seconds: z.number(),
     status: z.string(),
     num_threads: z.number().int(),
     num_fds: z.number().int(),
     num_connections: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const ProcessMetricsSchema = _ProcessMetricsRawSchema as unknown as z.ZodType<Components['schemas']['ProcessMetrics']>
+export const ProcessMetricsSchema = _ProcessMetricsRawSchema as unknown as z.ZodType<
+  Components['schemas']['ProcessMetrics']
+>
 
-const _ProcessStartDataRawSchema = z.object({
+const _ProcessStartDataRawSchema = z
+  .object({
     type: z.literal('process_start'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -1153,22 +1683,30 @@ const _ProcessStartDataRawSchema = z.object({
     name: z.string(),
     process_public_id: z.string().nullable().optional(),
     message: z.string().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const ProcessStartDataSchema = _ProcessStartDataRawSchema as unknown as z.ZodType<Components['schemas']['ProcessStartData']>
+export const ProcessStartDataSchema = _ProcessStartDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['ProcessStartData']
+>
 
-const _ProcessStatusRawSchema = z.object({
+const _ProcessStatusRawSchema = z
+  .object({
     status: z.enum(['not_running', 'running', 'stopped', 'completed', 'error']),
     pid: z.number().int().nullable().optional(),
     started_at: z.string().nullable().optional(),
     command: z.string().nullable().optional(),
     exit_code: z.number().int().nullable().optional(),
     error: z.string().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const ProcessStatusSchema = _ProcessStatusRawSchema as unknown as z.ZodType<Components['schemas']['ProcessStatus']>
+export const ProcessStatusSchema = _ProcessStatusRawSchema as unknown as z.ZodType<
+  Components['schemas']['ProcessStatus']
+>
 
-const _ProcessStopDataRawSchema = z.object({
+const _ProcessStopDataRawSchema = z
+  .object({
     type: z.literal('process_stop'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -1178,20 +1716,29 @@ const _ProcessStopDataRawSchema = z.object({
     status: z.enum(['success', 'not_running', 'error']),
     name: z.string(),
     message: z.string().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const ProcessStopDataSchema = _ProcessStopDataRawSchema as unknown as z.ZodType<Components['schemas']['ProcessStopData']>
+export const ProcessStopDataSchema = _ProcessStopDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['ProcessStopData']
+>
 
-const _ProtectedResourceMetadataRawSchema = z.object({
+const _ProtectedResourceMetadataRawSchema = z
+  .object({
     resource: z.string(),
     authorization_servers: z.array(z.string()),
     scopes_supported: z.array(z.string()),
     bearer_methods_supported: z.array(z.string()),
-  }).strict()
+  })
+  .strict()
 
-export const ProtectedResourceMetadataSchema = _ProtectedResourceMetadataRawSchema as unknown as z.ZodType<Components['schemas']['ProtectedResourceMetadata']>
+export const ProtectedResourceMetadataSchema =
+  _ProtectedResourceMetadataRawSchema as unknown as z.ZodType<
+    Components['schemas']['ProtectedResourceMetadata']
+  >
 
-const _PushBetaConfigReadRawSchema = z.object({
+const _PushBetaConfigReadRawSchema = z
+  .object({
     type: z.literal('push_beta_config_read'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -1200,37 +1747,60 @@ const _PushBetaConfigReadRawSchema = z.object({
     topic: z.string().nullable().optional(),
     enabled: z.boolean(),
     user_public_ids: z.array(z.string()),
-  }).strict()
+  })
+  .strict()
 
-export const PushBetaConfigReadSchema = _PushBetaConfigReadRawSchema as unknown as z.ZodType<Components['schemas']['PushBetaConfigRead']>
+export const PushBetaConfigReadSchema = _PushBetaConfigReadRawSchema as unknown as z.ZodType<
+  Components['schemas']['PushBetaConfigRead']
+>
 
-const _RealPortfolioReconciliationMethodRawSchema = z.enum(['futures_position', 'spot_execution_replay', 'margin_ledger_replay'])
+const _RealPortfolioReconciliationMethodRawSchema = z.enum([
+  'futures_position',
+  'spot_execution_replay',
+  'margin_ledger_replay',
+])
 
-export const RealPortfolioReconciliationMethodSchema = _RealPortfolioReconciliationMethodRawSchema as unknown as z.ZodType<Components['schemas']['RealPortfolioReconciliationMethod']>
+export const RealPortfolioReconciliationMethodSchema =
+  _RealPortfolioReconciliationMethodRawSchema as unknown as z.ZodType<
+    Components['schemas']['RealPortfolioReconciliationMethod']
+  >
 
-const _RelatedInstrumentsSelectedRawSchema = z.object({
+const _RelatedInstrumentsSelectedRawSchema = z
+  .object({
     exchange: z.string(),
     native_symbol: z.string(),
-  }).strict()
+  })
+  .strict()
 
-export const RelatedInstrumentsSelectedSchema = _RelatedInstrumentsSelectedRawSchema as unknown as z.ZodType<Components['schemas']['RelatedInstrumentsSelected']>
+export const RelatedInstrumentsSelectedSchema =
+  _RelatedInstrumentsSelectedRawSchema as unknown as z.ZodType<
+    Components['schemas']['RelatedInstrumentsSelected']
+  >
 
-const _RelatedInstrumentsUnderlyingRawSchema = z.object({
+const _RelatedInstrumentsUnderlyingRawSchema = z
+  .object({
     public_id: z.string(),
     ticker: z.string(),
     name: z.string(),
     asset_class: z.string(),
     sector: z.string().nullable(),
     description: z.string().nullable(),
-  }).strict()
+  })
+  .strict()
 
-export const RelatedInstrumentsUnderlyingSchema = _RelatedInstrumentsUnderlyingRawSchema as unknown as z.ZodType<Components['schemas']['RelatedInstrumentsUnderlying']>
+export const RelatedInstrumentsUnderlyingSchema =
+  _RelatedInstrumentsUnderlyingRawSchema as unknown as z.ZodType<
+    Components['schemas']['RelatedInstrumentsUnderlying']
+  >
 
 const _RelationshipTypeEnumRawSchema = z.enum(['exact', 'derivative', 'proxy'])
 
-export const RelationshipTypeEnumSchema = _RelationshipTypeEnumRawSchema as unknown as z.ZodType<Components['schemas']['RelationshipTypeEnum']>
+export const RelationshipTypeEnumSchema = _RelationshipTypeEnumRawSchema as unknown as z.ZodType<
+  Components['schemas']['RelationshipTypeEnum']
+>
 
-const _ResearcherReadRawSchema = z.object({
+const _ResearcherReadRawSchema = z
+  .object({
     public_id: z.string(),
     username: z.string(),
     label: z.string(),
@@ -1238,21 +1808,29 @@ const _ResearcherReadRawSchema = z.object({
     created_at: z.iso.datetime(),
     is_active: z.boolean(),
     token_expires_at: z.iso.datetime().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const ResearcherReadSchema = _ResearcherReadRawSchema as unknown as z.ZodType<Components['schemas']['ResearcherRead']>
+export const ResearcherReadSchema = _ResearcherReadRawSchema as unknown as z.ZodType<
+  Components['schemas']['ResearcherRead']
+>
 
-const _RestRateExchangeStatsRawSchema = z.object({
+const _RestRateExchangeStatsRawSchema = z
+  .object({
     rps_1s: z.number(),
     rps_10s: z.number(),
     rps_60s: z.number(),
     limit_rps: z.number().nullable().optional(),
     utilization: z.number().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const RestRateExchangeStatsSchema = _RestRateExchangeStatsRawSchema as unknown as z.ZodType<Components['schemas']['RestRateExchangeStats']>
+export const RestRateExchangeStatsSchema = _RestRateExchangeStatsRawSchema as unknown as z.ZodType<
+  Components['schemas']['RestRateExchangeStats']
+>
 
-const _RetentionPolicyResultRawSchema = z.object({
+const _RetentionPolicyResultRawSchema = z
+  .object({
     table: z.string(),
     retain_days: z.number().int(),
     backlog_lookback_days: z.number().int(),
@@ -1262,32 +1840,44 @@ const _RetentionPolicyResultRawSchema = z.object({
     purged_rows: z.number().int(),
     files_written: z.number().int(),
     error: z.string().nullable(),
-  }).strict()
+  })
+  .strict()
 
-export const RetentionPolicyResultSchema = _RetentionPolicyResultRawSchema as unknown as z.ZodType<Components['schemas']['RetentionPolicyResult']>
+export const RetentionPolicyResultSchema = _RetentionPolicyResultRawSchema as unknown as z.ZodType<
+  Components['schemas']['RetentionPolicyResult']
+>
 
-const _RevocationResponseRawSchema = z.object({
+const _RevocationResponseRawSchema = z.object({}).strict()
 
-  }).strict()
+export const RevocationResponseSchema = _RevocationResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['RevocationResponse']
+>
 
-export const RevocationResponseSchema = _RevocationResponseRawSchema as unknown as z.ZodType<Components['schemas']['RevocationResponse']>
-
-const _RollPointDetailRawSchema = z.object({
+const _RollPointDetailRawSchema = z
+  .object({
     from_contract: z.string(),
     to_contract: z.string(),
     roll_at: z.string(),
-  }).strict()
+  })
+  .strict()
 
-export const RollPointDetailSchema = _RollPointDetailRawSchema as unknown as z.ZodType<Components['schemas']['RollPointDetail']>
+export const RollPointDetailSchema = _RollPointDetailRawSchema as unknown as z.ZodType<
+  Components['schemas']['RollPointDetail']
+>
 
-const _SaturationMetricsRawSchema = z.object({
+const _SaturationMetricsRawSchema = z
+  .object({
     threads_pct: z.number().nullable(),
     fds_pct: z.number().nullable(),
-  }).strict()
+  })
+  .strict()
 
-export const SaturationMetricsSchema = _SaturationMetricsRawSchema as unknown as z.ZodType<Components['schemas']['SaturationMetrics']>
+export const SaturationMetricsSchema = _SaturationMetricsRawSchema as unknown as z.ZodType<
+  Components['schemas']['SaturationMetrics']
+>
 
-const _ScopeGrantInfoRawSchema = z.object({
+const _ScopeGrantInfoRawSchema = z
+  .object({
     type: z.literal('scope_grant_info'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -1302,11 +1892,15 @@ const _ScopeGrantInfoRawSchema = z.object({
     instrument_public_id: z.string().nullable().optional(),
     note: z.string().nullable().optional(),
     known_to: z.iso.datetime(),
-  }).strict()
+  })
+  .strict()
 
-export const ScopeGrantInfoSchema = _ScopeGrantInfoRawSchema as unknown as z.ZodType<Components['schemas']['ScopeGrantInfo']>
+export const ScopeGrantInfoSchema = _ScopeGrantInfoRawSchema as unknown as z.ZodType<
+  Components['schemas']['ScopeGrantInfo']
+>
 
-const _SettingCategoriesResponseRawSchema = z.object({
+const _SettingCategoriesResponseRawSchema = z
+  .object({
     type: z.literal('setting_categories'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -1315,11 +1909,16 @@ const _SettingCategoriesResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(z.string()),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const SettingCategoriesResponseSchema = _SettingCategoriesResponseRawSchema as unknown as z.ZodType<Components['schemas']['SettingCategoriesResponse']>
+export const SettingCategoriesResponseSchema =
+  _SettingCategoriesResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['SettingCategoriesResponse']
+  >
 
-const _SettingReadRawSchema = z.object({
+const _SettingReadRawSchema = z
+  .object({
     type: z.literal('setting_read'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -1332,20 +1931,28 @@ const _SettingReadRawSchema = z.object({
     description: z.string().nullable().optional(),
     updated_at: z.iso.datetime(),
     updated_by: z.string().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const SettingReadSchema = _SettingReadRawSchema as unknown as z.ZodType<Components['schemas']['SettingRead']>
+export const SettingReadSchema = _SettingReadRawSchema as unknown as z.ZodType<
+  Components['schemas']['SettingRead']
+>
 
-const _SignalDiffEntryRawSchema = z.object({
+const _SignalDiffEntryRawSchema = z
+  .object({
     instrument: z.string(),
     signal_time: z.iso.datetime(),
     signal_type: z.string(),
     leg: z.enum(['a', 'b', 'common']),
-  }).strict()
+  })
+  .strict()
 
-export const SignalDiffEntrySchema = _SignalDiffEntryRawSchema as unknown as z.ZodType<Components['schemas']['SignalDiffEntry']>
+export const SignalDiffEntrySchema = _SignalDiffEntryRawSchema as unknown as z.ZodType<
+  Components['schemas']['SignalDiffEntry']
+>
 
-const _StrategyProcessRawSchema = z.object({
+const _StrategyProcessRawSchema = z
+  .object({
     type: z.literal('strategy_process'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -1360,18 +1967,26 @@ const _StrategyProcessRawSchema = z.object({
     coordinator: z.string().nullable().optional(),
     coordinator_label: z.string().nullable().optional(),
     managed_remotely: z.boolean(),
-  }).strict()
+  })
+  .strict()
 
-export const StrategyProcessSchema = _StrategyProcessRawSchema as unknown as z.ZodType<Components['schemas']['StrategyProcess']>
+export const StrategyProcessSchema = _StrategyProcessRawSchema as unknown as z.ZodType<
+  Components['schemas']['StrategyProcess']
+>
 
-const _SubscriptionsStatsRawSchema = z.object({
+const _SubscriptionsStatsRawSchema = z
+  .object({
     per_topic: z.record(z.string(), z.number().int()),
     per_client: z.record(z.string(), z.array(z.string())),
-  }).strict()
+  })
+  .strict()
 
-export const SubscriptionsStatsSchema = _SubscriptionsStatsRawSchema as unknown as z.ZodType<Components['schemas']['SubscriptionsStats']>
+export const SubscriptionsStatsSchema = _SubscriptionsStatsRawSchema as unknown as z.ZodType<
+  Components['schemas']['SubscriptionsStats']
+>
 
-const _TableStatsItemRawSchema = z.object({
+const _TableStatsItemRawSchema = z
+  .object({
     table: z.string(),
     table_kind: z.enum(['event', 'state']),
     total: z.number().int().nullable(),
@@ -1380,21 +1995,29 @@ const _TableStatsItemRawSchema = z.object({
     archivable: z.number().int().nullable(),
     is_stale: z.boolean(),
     last_sampled_at: z.iso.datetime(),
-  }).strict()
+  })
+  .strict()
 
-export const TableStatsItemSchema = _TableStatsItemRawSchema as unknown as z.ZodType<Components['schemas']['TableStatsItem']>
+export const TableStatsItemSchema = _TableStatsItemRawSchema as unknown as z.ZodType<
+  Components['schemas']['TableStatsItem']
+>
 
-const _TokenResponseRawSchema = z.object({
+const _TokenResponseRawSchema = z
+  .object({
     access_token: z.string(),
     token_type: z.string(),
     expires_in: z.number().int(),
     scope: z.string(),
     refresh_token: z.string().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const TokenResponseSchema = _TokenResponseRawSchema as unknown as z.ZodType<Components['schemas']['TokenResponse']>
+export const TokenResponseSchema = _TokenResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['TokenResponse']
+>
 
-const _TopicMetricSnapshotRawSchema = z.object({
+const _TopicMetricSnapshotRawSchema = z
+  .object({
     active_subscribers: z.number().int(),
     received: z.number().int(),
     forwarded: z.number().int(),
@@ -1406,18 +2029,26 @@ const _TopicMetricSnapshotRawSchema = z.object({
     last_message_ts: z.number(),
     throttle_ms: z.number().int().nullable().optional(),
     pattern: z.string().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const TopicMetricSnapshotSchema = _TopicMetricSnapshotRawSchema as unknown as z.ZodType<Components['schemas']['TopicMetricSnapshot']>
+export const TopicMetricSnapshotSchema = _TopicMetricSnapshotRawSchema as unknown as z.ZodType<
+  Components['schemas']['TopicMetricSnapshot']
+>
 
-const _TracemallocStateRawSchema = z.object({
+const _TracemallocStateRawSchema = z
+  .object({
     active: z.boolean(),
     requested_duration_seconds: z.number().nullable(),
-  }).strict()
+  })
+  .strict()
 
-export const TracemallocStateSchema = _TracemallocStateRawSchema as unknown as z.ZodType<Components['schemas']['TracemallocState']>
+export const TracemallocStateSchema = _TracemallocStateRawSchema as unknown as z.ZodType<
+  Components['schemas']['TracemallocState']
+>
 
-const _TradeDiffEntryRawSchema = z.object({
+const _TradeDiffEntryRawSchema = z
+  .object({
     instrument: z.string(),
     executed_at: z.iso.datetime(),
     side: z.string(),
@@ -1427,11 +2058,15 @@ const _TradeDiffEntryRawSchema = z.object({
     pnl_a: z.number().nullable().optional(),
     pnl_b: z.number().nullable().optional(),
     pnl_delta: z.number().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const TradeDiffEntrySchema = _TradeDiffEntryRawSchema as unknown as z.ZodType<Components['schemas']['TradeDiffEntry']>
+export const TradeDiffEntrySchema = _TradeDiffEntryRawSchema as unknown as z.ZodType<
+  Components['schemas']['TradeDiffEntry']
+>
 
-const _TrailingStopStateDataRawSchema = z.object({
+const _TrailingStopStateDataRawSchema = z
+  .object({
     type: z.literal('trailing_stop_state'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -1446,11 +2081,15 @@ const _TrailingStopStateDataRawSchema = z.object({
     peak_price: z.number(),
     current_stop: z.number(),
     side: z.string(),
-  }).strict()
+  })
+  .strict()
 
-export const TrailingStopStateDataSchema = _TrailingStopStateDataRawSchema as unknown as z.ZodType<Components['schemas']['TrailingStopStateData']>
+export const TrailingStopStateDataSchema = _TrailingStopStateDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['TrailingStopStateData']
+>
 
-const _UnplacedOrderRawSchema = z.object({
+const _UnplacedOrderRawSchema = z
+  .object({
     command_public_id: z.string(),
     client_order_id: z.string(),
     wallet_public_id: z.string(),
@@ -1466,11 +2105,15 @@ const _UnplacedOrderRawSchema = z.object({
     reason: z.string().nullable(),
     created_at: z.iso.datetime(),
     ended_at: z.iso.datetime().nullable(),
-  }).strict()
+  })
+  .strict()
 
-export const UnplacedOrderSchema = _UnplacedOrderRawSchema as unknown as z.ZodType<Components['schemas']['UnplacedOrder']>
+export const UnplacedOrderSchema = _UnplacedOrderRawSchema as unknown as z.ZodType<
+  Components['schemas']['UnplacedOrder']
+>
 
-const _UserAlertDefaultInfoRawSchema = z.object({
+const _UserAlertDefaultInfoRawSchema = z
+  .object({
     type: z.literal('user_alert_default_info'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -1481,21 +2124,29 @@ const _UserAlertDefaultInfoRawSchema = z.object({
     alert_type: z.string(),
     enabled: z.boolean(),
     min_priority: z.string(),
-  }).strict()
+  })
+  .strict()
 
-export const UserAlertDefaultInfoSchema = _UserAlertDefaultInfoRawSchema as unknown as z.ZodType<Components['schemas']['UserAlertDefaultInfo']>
+export const UserAlertDefaultInfoSchema = _UserAlertDefaultInfoRawSchema as unknown as z.ZodType<
+  Components['schemas']['UserAlertDefaultInfo']
+>
 
-const _ValidationErrorRawSchema = z.object({
+const _ValidationErrorRawSchema = z
+  .object({
     loc: z.array(z.union([z.string(), z.number().int()])),
     msg: z.string(),
     type: z.string(),
     input: z.unknown().optional(),
     ctx: z.record(z.string(), z.unknown()).optional(),
-  }).strict()
+  })
+  .strict()
 
-export const ValidationErrorSchema = _ValidationErrorRawSchema as unknown as z.ZodType<Components['schemas']['ValidationError']>
+export const ValidationErrorSchema = _ValidationErrorRawSchema as unknown as z.ZodType<
+  Components['schemas']['ValidationError']
+>
 
-const _WalletInfoRawSchema = z.object({
+const _WalletInfoRawSchema = z
+  .object({
     type: z.literal('wallet_info'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -1505,26 +2156,38 @@ const _WalletInfoRawSchema = z.object({
     label: z.string(),
     description: z.string().nullable().optional(),
     is_paper: z.boolean(),
-  }).strict()
+  })
+  .strict()
 
-export const WalletInfoSchema = _WalletInfoRawSchema as unknown as z.ZodType<Components['schemas']['WalletInfo']>
+export const WalletInfoSchema = _WalletInfoRawSchema as unknown as z.ZodType<
+  Components['schemas']['WalletInfo']
+>
 
-const _WebSocketStatsRawSchema = z.object({
+const _WebSocketStatsRawSchema = z
+  .object({
     active_connections: z.number().int(),
     topic_subscribers: z.record(z.string(), z.number().int()),
     client_count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const WebSocketStatsSchema = _WebSocketStatsRawSchema as unknown as z.ZodType<Components['schemas']['WebSocketStats']>
+export const WebSocketStatsSchema = _WebSocketStatsRawSchema as unknown as z.ZodType<
+  Components['schemas']['WebSocketStats']
+>
 
-const _WsStatsConfigRawSchema = z.object({
+const _WsStatsConfigRawSchema = z
+  .object({
     broker_xpub: z.string(),
     heartbeat_interval_ms: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const WsStatsConfigSchema = _WsStatsConfigRawSchema as unknown as z.ZodType<Components['schemas']['WsStatsConfig']>
+export const WsStatsConfigSchema = _WsStatsConfigRawSchema as unknown as z.ZodType<
+  Components['schemas']['WsStatsConfig']
+>
 
-const _WsTokenDataRawSchema = z.object({
+const _WsTokenDataRawSchema = z
+  .object({
     type: z.literal('ws_token'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -1535,107 +2198,175 @@ const _WsTokenDataRawSchema = z.object({
     ws_token: z.string(),
     ws_token_exp: z.iso.datetime(),
     expires_in: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const WsTokenDataSchema = _WsTokenDataRawSchema as unknown as z.ZodType<Components['schemas']['WsTokenData']>
+export const WsTokenDataSchema = _WsTokenDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['WsTokenData']
+>
 
-const _ZmqBridgeStatsRawSchema = z.object({
+const _ZmqBridgeStatsRawSchema = z
+  .object({
     active_topics: z.number().int(),
     subscriber_tasks: z.number().int(),
     available_topics: z.array(z.string()),
-  }).strict()
+  })
+  .strict()
 
-export const ZmqBridgeStatsSchema = _ZmqBridgeStatsRawSchema as unknown as z.ZodType<Components['schemas']['ZmqBridgeStats']>
+export const ZmqBridgeStatsSchema = _ZmqBridgeStatsRawSchema as unknown as z.ZodType<
+  Components['schemas']['ZmqBridgeStats']
+>
 
-const _ZmqComponentsRawSchema = z.object({
+const _ZmqComponentsRawSchema = z
+  .object({
     zmq_context: z.enum(['ok', 'error']),
     websocket_manager: z.enum(['ok', 'error']),
     active_connections: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const ZmqComponentsSchema = _ZmqComponentsRawSchema as unknown as z.ZodType<Components['schemas']['ZmqComponents']>
+export const ZmqComponentsSchema = _ZmqComponentsRawSchema as unknown as z.ZodType<
+  Components['schemas']['ZmqComponents']
+>
 
-const _ZmqConfigRawSchema = z.object({
+const _ZmqConfigRawSchema = z
+  .object({
     available_topics: z.array(z.string()),
-  }).strict()
+  })
+  .strict()
 
-export const ZmqConfigSchema = _ZmqConfigRawSchema as unknown as z.ZodType<Components['schemas']['ZmqConfig']>
+export const ZmqConfigSchema = _ZmqConfigRawSchema as unknown as z.ZodType<
+  Components['schemas']['ZmqConfig']
+>
 
-const _RefreshTokenPayloadRawSchema = z.object({
+const _RefreshTokenPayloadRawSchema = z
+  .object({
     active_wallet_public_id: z.string().nullable().optional(),
     clear_active_wallet: z.boolean().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const RefreshTokenPayloadSchema = _RefreshTokenPayloadRawSchema as unknown as z.ZodType<Components['schemas']['RefreshTokenPayload']>
+export const RefreshTokenPayloadSchema = _RefreshTokenPayloadRawSchema as unknown as z.ZodType<
+  Components['schemas']['RefreshTokenPayload']
+>
 
-const _UpdateAuthMeBodyRawSchema = z.object({
+const _UpdateAuthMeBodyRawSchema = z
+  .object({
     default_language: z.string().max(20).nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const UpdateAuthMeBodySchema = _UpdateAuthMeBodyRawSchema as unknown as z.ZodType<Components['schemas']['UpdateAuthMeBody']>
+export const UpdateAuthMeBodySchema = _UpdateAuthMeBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['UpdateAuthMeBody']
+>
 
-const _DeactivateUserBodyRawSchema = z.object({
+const _DeactivateUserBodyRawSchema = z
+  .object({
     reason: z.string().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const DeactivateUserBodySchema = _DeactivateUserBodyRawSchema as unknown as z.ZodType<Components['schemas']['DeactivateUserBody']>
+export const DeactivateUserBodySchema = _DeactivateUserBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['DeactivateUserBody']
+>
 
-const _ChangePasswordBodyRawSchema = z.object({
+const _ChangePasswordBodyRawSchema = z
+  .object({
     current_password: z.string(),
     new_password: z.string().min(8),
-  }).strict()
+  })
+  .strict()
 
-export const ChangePasswordBodySchema = _ChangePasswordBodyRawSchema as unknown as z.ZodType<Components['schemas']['ChangePasswordBody']>
+export const ChangePasswordBodySchema = _ChangePasswordBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['ChangePasswordBody']
+>
 
-const _AdminResetPasswordBodyRawSchema = z.object({
+const _AdminResetPasswordBodyRawSchema = z
+  .object({
     new_password: z.string().min(8),
-  }).strict()
+  })
+  .strict()
 
-export const AdminResetPasswordBodySchema = _AdminResetPasswordBodyRawSchema as unknown as z.ZodType<Components['schemas']['AdminResetPasswordBody']>
+export const AdminResetPasswordBodySchema =
+  _AdminResetPasswordBodyRawSchema as unknown as z.ZodType<
+    Components['schemas']['AdminResetPasswordBody']
+  >
 
-const _SettingUpdateBodyRawSchema = z.object({
+const _SettingUpdateBodyRawSchema = z
+  .object({
     value: z.string(),
     category: z.string().optional(),
     description: z.string().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const SettingUpdateBodySchema = _SettingUpdateBodyRawSchema as unknown as z.ZodType<Components['schemas']['SettingUpdateBody']>
+export const SettingUpdateBodySchema = _SettingUpdateBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['SettingUpdateBody']
+>
 
-const _PushBetaUsersBodyRawSchema = z.object({
+const _PushBetaUsersBodyRawSchema = z
+  .object({
     enabled: z.boolean(),
     user_public_ids: z.array(z.string()).optional(),
-  }).strict()
+  })
+  .strict()
 
-export const PushBetaUsersBodySchema = _PushBetaUsersBodyRawSchema as unknown as z.ZodType<Components['schemas']['PushBetaUsersBody']>
+export const PushBetaUsersBodySchema = _PushBetaUsersBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['PushBetaUsersBody']
+>
 
-const _RemoveSettingBodyRawSchema = z.object({
+const _RemoveSettingBodyRawSchema = z.object({}).strict()
 
-  }).strict()
+export const RemoveSettingBodySchema = _RemoveSettingBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['RemoveSettingBody']
+>
 
-export const RemoveSettingBodySchema = _RemoveSettingBodyRawSchema as unknown as z.ZodType<Components['schemas']['RemoveSettingBody']>
-
-const _DelegateDeactivateBodyRawSchema = z.object({
+const _DelegateDeactivateBodyRawSchema = z
+  .object({
     reason: z.string().max(120).nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const DelegateDeactivateBodySchema = _DelegateDeactivateBodyRawSchema as unknown as z.ZodType<Components['schemas']['DelegateDeactivateBody']>
+export const DelegateDeactivateBodySchema =
+  _DelegateDeactivateBodyRawSchema as unknown as z.ZodType<
+    Components['schemas']['DelegateDeactivateBody']
+  >
 
-const _AiReviewDecisionRequestRawSchema = z.object({
+const _AiReviewDecisionRequestRawSchema = z
+  .object({
     decision: z.string(),
     rationale: z.string().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const AiReviewDecisionRequestSchema = _AiReviewDecisionRequestRawSchema as unknown as z.ZodType<Components['schemas']['AiReviewDecisionRequest']>
+export const AiReviewDecisionRequestSchema =
+  _AiReviewDecisionRequestRawSchema as unknown as z.ZodType<
+    Components['schemas']['AiReviewDecisionRequest']
+  >
 
-const _UserAlertDefaultBodyRawSchema = z.object({
-    alert_type: z.enum(['order_fill_full', 'order_rejected', 'order_unknown', 'position_stop_loss_fired', 'margin_warning', 'critical_system_error', 'drift', 'live_halt_latched']),
+const _UserAlertDefaultBodyRawSchema = z
+  .object({
+    alert_type: z.enum([
+      'order_fill_full',
+      'order_rejected',
+      'order_unknown',
+      'position_stop_loss_fired',
+      'margin_warning',
+      'critical_system_error',
+      'drift',
+      'live_halt_latched',
+    ]),
     enabled: z.boolean().optional(),
     min_priority: z.enum(['low', 'medium', 'high']).optional(),
-  }).strict()
+  })
+  .strict()
 
-export const UserAlertDefaultBodySchema = _UserAlertDefaultBodyRawSchema as unknown as z.ZodType<Components['schemas']['UserAlertDefaultBody']>
+export const UserAlertDefaultBodySchema = _UserAlertDefaultBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['UserAlertDefaultBody']
+>
 
-const _RegisterAndroidDeviceBodyRawSchema = z.object({
+const _RegisterAndroidDeviceBodyRawSchema = z
+  .object({
     protocol: z.literal('fcm_fid'),
     configuration_id: z.string(),
     package_name: z.string().min(1).max(255),
@@ -1645,45 +2376,75 @@ const _RegisterAndroidDeviceBodyRawSchema = z.object({
     firebase_installation_id: z.string().min(1).max(256),
     expected_user_public_id: z.string(),
     app_version: z.string().max(32).nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const RegisterAndroidDeviceBodySchema = _RegisterAndroidDeviceBodyRawSchema as unknown as z.ZodType<Components['schemas']['RegisterAndroidDeviceBody']>
+export const RegisterAndroidDeviceBodySchema =
+  _RegisterAndroidDeviceBodyRawSchema as unknown as z.ZodType<
+    Components['schemas']['RegisterAndroidDeviceBody']
+  >
 
-const _BacktestCompareBodyRawSchema = z.object({
+const _BacktestCompareBodyRawSchema = z
+  .object({
     mode: z.enum(['manual', 'auto']),
     run_a_public_id: z.string().nullable().optional(),
     run_b_public_id: z.string().nullable().optional(),
     config_hash: z.string().nullable().optional(),
     anchor_run_public_id: z.string().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const BacktestCompareBodySchema = _BacktestCompareBodyRawSchema as unknown as z.ZodType<Components['schemas']['BacktestCompareBody']>
+export const BacktestCompareBodySchema = _BacktestCompareBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['BacktestCompareBody']
+>
 
-const _BacktestCancelBodyRawSchema = z.object({
+const _BacktestCancelBodyRawSchema = z
+  .object({
     reason: z.string().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const BacktestCancelBodySchema = _BacktestCancelBodyRawSchema as unknown as z.ZodType<Components['schemas']['BacktestCancelBody']>
+export const BacktestCancelBodySchema = _BacktestCancelBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['BacktestCancelBody']
+>
 
-const _RotateCredentialBodyRawSchema = z.object({
+const _RotateCredentialBodyRawSchema = z
+  .object({
     credential_payload: z.record(z.string(), z.string()),
     label: z.string().max(128).nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const RotateCredentialBodySchema = _RotateCredentialBodyRawSchema as unknown as z.ZodType<Components['schemas']['RotateCredentialBody']>
+export const RotateCredentialBodySchema = _RotateCredentialBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['RotateCredentialBody']
+>
 
-const _RegisterDeviceBodyRawSchema = z.object({
+const _RegisterDeviceBodyRawSchema = z
+  .object({
     device_token: z.string().min(64).max(64),
     device_id: z.string().min(1).max(64),
     env: z.enum(['sandbox', 'prod']),
     app_version: z.string().max(32).nullable().optional(),
     previews_mode: z.enum(['private', 'public']).optional(),
-  }).strict()
+  })
+  .strict()
 
-export const RegisterDeviceBodySchema = _RegisterDeviceBodyRawSchema as unknown as z.ZodType<Components['schemas']['RegisterDeviceBody']>
+export const RegisterDeviceBodySchema = _RegisterDeviceBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['RegisterDeviceBody']
+>
 
-const _DeviceAlertPrefBodyRawSchema = z.object({
-    alert_type: z.enum(['order_fill_full', 'order_rejected', 'order_unknown', 'position_stop_loss_fired', 'margin_warning', 'critical_system_error', 'drift', 'live_halt_latched']),
+const _DeviceAlertPrefBodyRawSchema = z
+  .object({
+    alert_type: z.enum([
+      'order_fill_full',
+      'order_rejected',
+      'order_unknown',
+      'position_stop_loss_fired',
+      'margin_warning',
+      'critical_system_error',
+      'drift',
+      'live_halt_latched',
+    ]),
     operator_public_id: z.string().nullable().optional(),
     wallet_public_id: z.string().nullable().optional(),
     enabled: z.boolean().optional(),
@@ -1692,54 +2453,82 @@ const _DeviceAlertPrefBodyRawSchema = z.object({
     quiet_hours_end_min: z.number().int().nullable().optional(),
     mute_until: z.iso.datetime().nullable().optional(),
     timezone: z.string().max(64).optional(),
-  }).strict()
+  })
+  .strict()
 
-export const DeviceAlertPrefBodySchema = _DeviceAlertPrefBodyRawSchema as unknown as z.ZodType<Components['schemas']['DeviceAlertPrefBody']>
+export const DeviceAlertPrefBodySchema = _DeviceAlertPrefBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['DeviceAlertPrefBody']
+>
 
-const _RevokeDevicePrefBodyRawSchema = z.object({
+const _RevokeDevicePrefBodyRawSchema = z
+  .object({
     reason: z.string().max(512).nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const RevokeDevicePrefBodySchema = _RevokeDevicePrefBodyRawSchema as unknown as z.ZodType<Components['schemas']['RevokeDevicePrefBody']>
+export const RevokeDevicePrefBodySchema = _RevokeDevicePrefBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['RevokeDevicePrefBody']
+>
 
-const _BracketCreateBodyRawSchema = z.object({
+const _BracketCreateBodyRawSchema = z
+  .object({
     position_cycle_public_id: z.string(),
     sl_price: z.number().nullable().optional(),
     tp_price: z.number().nullable().optional(),
     idempotency_key: z.string().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const BracketCreateBodySchema = _BracketCreateBodyRawSchema as unknown as z.ZodType<Components['schemas']['BracketCreateBody']>
+export const BracketCreateBodySchema = _BracketCreateBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['BracketCreateBody']
+>
 
-const _BracketCancelBodyRawSchema = z.object({
+const _BracketCancelBodyRawSchema = z
+  .object({
     reason: z.string().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const BracketCancelBodySchema = _BracketCancelBodyRawSchema as unknown as z.ZodType<Components['schemas']['BracketCancelBody']>
+export const BracketCancelBodySchema = _BracketCancelBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['BracketCancelBody']
+>
 
-const _ConsentApproveBodyRawSchema = z.object({
+const _ConsentApproveBodyRawSchema = z
+  .object({
     oauth_request: z.string().min(1).max(512),
     operator_public_id: z.string().nullable().optional(),
     replace_existing_grant: z.boolean().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const ConsentApproveBodySchema = _ConsentApproveBodyRawSchema as unknown as z.ZodType<Components['schemas']['ConsentApproveBody']>
+export const ConsentApproveBodySchema = _ConsentApproveBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['ConsentApproveBody']
+>
 
-const _ConsentDenyBodyRawSchema = z.object({
+const _ConsentDenyBodyRawSchema = z
+  .object({
     oauth_request: z.string().min(1).max(512),
     operator_public_id: z.string().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const ConsentDenyBodySchema = _ConsentDenyBodyRawSchema as unknown as z.ZodType<Components['schemas']['ConsentDenyBody']>
+export const ConsentDenyBodySchema = _ConsentDenyBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['ConsentDenyBody']
+>
 
-const _CreateOperatorBodyRawSchema = z.object({
+const _CreateOperatorBodyRawSchema = z
+  .object({
     label: z.string().min(1).max(128),
     description: z.string().max(512).nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const CreateOperatorBodySchema = _CreateOperatorBodyRawSchema as unknown as z.ZodType<Components['schemas']['CreateOperatorBody']>
+export const CreateOperatorBodySchema = _CreateOperatorBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['CreateOperatorBody']
+>
 
-const _CreateOrderBodyRawSchema = z.object({
+const _CreateOrderBodyRawSchema = z
+  .object({
     instrument: z.string(),
     instrument_public_id: z.string(),
     exchange: z.string(),
@@ -1757,81 +2546,126 @@ const _CreateOrderBodyRawSchema = z.object({
     operator_public_id: z.string().nullable().optional(),
     idempotency_key: z.string().nullable().optional(),
     ai_review_public_id: z.string().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const CreateOrderBodySchema = _CreateOrderBodyRawSchema as unknown as z.ZodType<Components['schemas']['CreateOrderBody']>
+export const CreateOrderBodySchema = _CreateOrderBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['CreateOrderBody']
+>
 
-const _CancelOrderBodyRawSchema = z.object({
+const _CancelOrderBodyRawSchema = z
+  .object({
     reason: z.string().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const CancelOrderBodySchema = _CancelOrderBodyRawSchema as unknown as z.ZodType<Components['schemas']['CancelOrderBody']>
+export const CancelOrderBodySchema = _CancelOrderBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['CancelOrderBody']
+>
 
-const _ProcessDesiredStateBodyRawSchema = z.object({
+const _ProcessDesiredStateBodyRawSchema = z
+  .object({
     action: z.enum(['enable', 'disable', 'restart']),
     restart_nonce: z.string().min(8).max(64).nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const ProcessDesiredStateBodySchema = _ProcessDesiredStateBodyRawSchema as unknown as z.ZodType<Components['schemas']['ProcessDesiredStateBody']>
+export const ProcessDesiredStateBodySchema =
+  _ProcessDesiredStateBodyRawSchema as unknown as z.ZodType<
+    Components['schemas']['ProcessDesiredStateBody']
+  >
 
-const _ProcessConfigScopeBodyRawSchema = z.object({
+const _ProcessConfigScopeBodyRawSchema = z
+  .object({
     operator_public_id: z.string().max(256).nullable().optional(),
     wallet_public_id: z.string().max(256).nullable().optional(),
     max_order_base_qty: z.union([z.number().int(), z.number()]).nullable().optional(),
     reference_identity_params: z.record(z.string(), z.string()).nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const ProcessConfigScopeBodySchema = _ProcessConfigScopeBodyRawSchema as unknown as z.ZodType<Components['schemas']['ProcessConfigScopeBody']>
+export const ProcessConfigScopeBodySchema =
+  _ProcessConfigScopeBodyRawSchema as unknown as z.ZodType<
+    Components['schemas']['ProcessConfigScopeBody']
+  >
 
-const _CreateScopeGrantBodyRawSchema = z.object({
+const _CreateScopeGrantBodyRawSchema = z
+  .object({
     operator_public_id: z.string().min(1).max(64),
     wallet_public_id: z.string().min(1).max(64),
     scope_kind: z.enum(['underlying', 'instrument']),
     underlying_public_id: z.string().max(64).nullable().optional(),
     instrument_public_id: z.string().max(64).nullable().optional(),
     note: z.string().max(512).nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const CreateScopeGrantBodySchema = _CreateScopeGrantBodyRawSchema as unknown as z.ZodType<Components['schemas']['CreateScopeGrantBody']>
+export const CreateScopeGrantBodySchema = _CreateScopeGrantBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['CreateScopeGrantBody']
+>
 
-const _HandoverScopeGrantBodyRawSchema = z.object({
+const _HandoverScopeGrantBodyRawSchema = z
+  .object({
     from_grant_public_id: z.string().min(1).max(64),
     to_operator_public_id: z.string().min(1).max(64),
     reason: z.string().max(512).nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const HandoverScopeGrantBodySchema = _HandoverScopeGrantBodyRawSchema as unknown as z.ZodType<Components['schemas']['HandoverScopeGrantBody']>
+export const HandoverScopeGrantBodySchema =
+  _HandoverScopeGrantBodyRawSchema as unknown as z.ZodType<
+    Components['schemas']['HandoverScopeGrantBody']
+  >
 
-const _RevokeScopeGrantBodyRawSchema = z.object({
+const _RevokeScopeGrantBodyRawSchema = z
+  .object({
     reason: z.string().max(512).nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const RevokeScopeGrantBodySchema = _RevokeScopeGrantBodyRawSchema as unknown as z.ZodType<Components['schemas']['RevokeScopeGrantBody']>
+export const RevokeScopeGrantBodySchema = _RevokeScopeGrantBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['RevokeScopeGrantBody']
+>
 
-const _TrailingStopCreateBodyRawSchema = z.object({
+const _TrailingStopCreateBodyRawSchema = z
+  .object({
     position_cycle_public_id: z.string(),
     trailing_pct: z.number(),
     min_lock_pct: z.number().optional(),
     idempotency_key: z.string().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const TrailingStopCreateBodySchema = _TrailingStopCreateBodyRawSchema as unknown as z.ZodType<Components['schemas']['TrailingStopCreateBody']>
+export const TrailingStopCreateBodySchema =
+  _TrailingStopCreateBodyRawSchema as unknown as z.ZodType<
+    Components['schemas']['TrailingStopCreateBody']
+  >
 
-const _TrailingStopCancelBodyRawSchema = z.object({
+const _TrailingStopCancelBodyRawSchema = z
+  .object({
     reason: z.string().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const TrailingStopCancelBodySchema = _TrailingStopCancelBodyRawSchema as unknown as z.ZodType<Components['schemas']['TrailingStopCancelBody']>
+export const TrailingStopCancelBodySchema =
+  _TrailingStopCancelBodyRawSchema as unknown as z.ZodType<
+    Components['schemas']['TrailingStopCancelBody']
+  >
 
-const _CreateWalletBodyRawSchema = z.object({
+const _CreateWalletBodyRawSchema = z
+  .object({
     label: z.string().min(1).max(128),
     description: z.string().max(512).nullable().optional(),
     is_paper: z.boolean().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const CreateWalletBodySchema = _CreateWalletBodyRawSchema as unknown as z.ZodType<Components['schemas']['CreateWalletBody']>
+export const CreateWalletBodySchema = _CreateWalletBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['CreateWalletBody']
+>
 
-const _AndroidDeviceListResponseRawSchema = z.object({
+const _AndroidDeviceListResponseRawSchema = z
+  .object({
     type: z.literal('android_device_list_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -1840,11 +2674,16 @@ const _AndroidDeviceListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(AndroidDeviceInfoSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const AndroidDeviceListResponseSchema = _AndroidDeviceListResponseRawSchema as unknown as z.ZodType<Components['schemas']['AndroidDeviceListResponse']>
+export const AndroidDeviceListResponseSchema =
+  _AndroidDeviceListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['AndroidDeviceListResponse']
+  >
 
-const _AndroidDeviceResponseRawSchema = z.object({
+const _AndroidDeviceResponseRawSchema = z
+  .object({
     type: z.literal('android_device_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -1852,11 +2691,15 @@ const _AndroidDeviceResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: AndroidDeviceInfoSchema,
-  }).strict()
+  })
+  .strict()
 
-export const AndroidDeviceResponseSchema = _AndroidDeviceResponseRawSchema as unknown as z.ZodType<Components['schemas']['AndroidDeviceResponse']>
+export const AndroidDeviceResponseSchema = _AndroidDeviceResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['AndroidDeviceResponse']
+>
 
-const _AndroidPushConfigInfoRawSchema = z.object({
+const _AndroidPushConfigInfoRawSchema = z
+  .object({
     type: z.literal('android_push_config_info'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -1865,11 +2708,15 @@ const _AndroidPushConfigInfoRawSchema = z.object({
     topic: z.string().nullable().optional(),
     availability: z.enum(['configured', 'unavailable']),
     configuration: AndroidPushConfigurationSchema.nullable(),
-  }).strict()
+  })
+  .strict()
 
-export const AndroidPushConfigInfoSchema = _AndroidPushConfigInfoRawSchema as unknown as z.ZodType<Components['schemas']['AndroidPushConfigInfo']>
+export const AndroidPushConfigInfoSchema = _AndroidPushConfigInfoRawSchema as unknown as z.ZodType<
+  Components['schemas']['AndroidPushConfigInfo']
+>
 
-const _AndroidRegistrationStateResponseRawSchema = z.object({
+const _AndroidRegistrationStateResponseRawSchema = z
+  .object({
     type: z.literal('android_registration_state_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -1877,11 +2724,16 @@ const _AndroidRegistrationStateResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: AndroidRegistrationStateInfoSchema,
-  }).strict()
+  })
+  .strict()
 
-export const AndroidRegistrationStateResponseSchema = _AndroidRegistrationStateResponseRawSchema as unknown as z.ZodType<Components['schemas']['AndroidRegistrationStateResponse']>
+export const AndroidRegistrationStateResponseSchema =
+  _AndroidRegistrationStateResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['AndroidRegistrationStateResponse']
+  >
 
-const _BacktestComparisonListResponseRawSchema = z.object({
+const _BacktestComparisonListResponseRawSchema = z
+  .object({
     type: z.literal('backtest_comparison_list'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -1890,11 +2742,16 @@ const _BacktestComparisonListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(BacktestComparisonDataSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const BacktestComparisonListResponseSchema = _BacktestComparisonListResponseRawSchema as unknown as z.ZodType<Components['schemas']['BacktestComparisonListResponse']>
+export const BacktestComparisonListResponseSchema =
+  _BacktestComparisonListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['BacktestComparisonListResponse']
+  >
 
-const _BacktestComparisonResponseRawSchema = z.object({
+const _BacktestComparisonResponseRawSchema = z
+  .object({
     type: z.literal('backtest_comparison_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -1902,11 +2759,16 @@ const _BacktestComparisonResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: BacktestComparisonDataSchema,
-  }).strict()
+  })
+  .strict()
 
-export const BacktestComparisonResponseSchema = _BacktestComparisonResponseRawSchema as unknown as z.ZodType<Components['schemas']['BacktestComparisonResponse']>
+export const BacktestComparisonResponseSchema =
+  _BacktestComparisonResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['BacktestComparisonResponse']
+  >
 
-const _BacktestEquityPointListResponseRawSchema = z.object({
+const _BacktestEquityPointListResponseRawSchema = z
+  .object({
     type: z.literal('backtest_equity_point_list'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -1915,11 +2777,16 @@ const _BacktestEquityPointListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(BacktestEquityPointInlineSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const BacktestEquityPointListResponseSchema = _BacktestEquityPointListResponseRawSchema as unknown as z.ZodType<Components['schemas']['BacktestEquityPointListResponse']>
+export const BacktestEquityPointListResponseSchema =
+  _BacktestEquityPointListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['BacktestEquityPointListResponse']
+  >
 
-const _BacktestEventListResponseRawSchema = z.object({
+const _BacktestEventListResponseRawSchema = z
+  .object({
     type: z.literal('backtest_event_list'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -1928,11 +2795,16 @@ const _BacktestEventListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(BacktestEventDataSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const BacktestEventListResponseSchema = _BacktestEventListResponseRawSchema as unknown as z.ZodType<Components['schemas']['BacktestEventListResponse']>
+export const BacktestEventListResponseSchema =
+  _BacktestEventListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['BacktestEventListResponse']
+  >
 
-const _BacktestSignalListResponseRawSchema = z.object({
+const _BacktestSignalListResponseRawSchema = z
+  .object({
     type: z.literal('backtest_signal_list'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -1941,11 +2813,16 @@ const _BacktestSignalListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(BacktestSignalDataSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const BacktestSignalListResponseSchema = _BacktestSignalListResponseRawSchema as unknown as z.ZodType<Components['schemas']['BacktestSignalListResponse']>
+export const BacktestSignalListResponseSchema =
+  _BacktestSignalListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['BacktestSignalListResponse']
+  >
 
-const _BacktestTradeListResponseRawSchema = z.object({
+const _BacktestTradeListResponseRawSchema = z
+  .object({
     type: z.literal('backtest_trade_list'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -1954,11 +2831,16 @@ const _BacktestTradeListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(BacktestTradeDataSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const BacktestTradeListResponseSchema = _BacktestTradeListResponseRawSchema as unknown as z.ZodType<Components['schemas']['BacktestTradeListResponse']>
+export const BacktestTradeListResponseSchema =
+  _BacktestTradeListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['BacktestTradeListResponse']
+  >
 
-const _CacheHealthResponseRawSchema = z.object({
+const _CacheHealthResponseRawSchema = z
+  .object({
     type: z.literal('cache_health'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -1966,20 +2848,28 @@ const _CacheHealthResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: CacheHealthPayloadSchema,
-  }).strict()
+  })
+  .strict()
 
-export const CacheHealthResponseSchema = _CacheHealthResponseRawSchema as unknown as z.ZodType<Components['schemas']['CacheHealthResponse']>
+export const CacheHealthResponseSchema = _CacheHealthResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['CacheHealthResponse']
+>
 
-const _CachedCandlesPayloadRawSchema = z.object({
+const _CachedCandlesPayloadRawSchema = z
+  .object({
     candles: z.array(CachedCandleSchema),
     sample_count: z.number().int(),
     is_warm: z.boolean(),
     source: z.enum(['cache', 'derived', 'db']),
-  }).strict()
+  })
+  .strict()
 
-export const CachedCandlesPayloadSchema = _CachedCandlesPayloadRawSchema as unknown as z.ZodType<Components['schemas']['CachedCandlesPayload']>
+export const CachedCandlesPayloadSchema = _CachedCandlesPayloadRawSchema as unknown as z.ZodType<
+  Components['schemas']['CachedCandlesPayload']
+>
 
-const _CachedStatsResponseRawSchema = z.object({
+const _CachedStatsResponseRawSchema = z
+  .object({
     type: z.literal('cached_stats'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -1987,18 +2877,27 @@ const _CachedStatsResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: CachedStatsPayloadSchema,
-  }).strict()
+  })
+  .strict()
 
-export const CachedStatsResponseSchema = _CachedStatsResponseRawSchema as unknown as z.ZodType<Components['schemas']['CachedStatsResponse']>
+export const CachedStatsResponseSchema = _CachedStatsResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['CachedStatsResponse']
+>
 
-const _ListedCachedStatsPayloadRawSchema = z.object({
+const _ListedCachedStatsPayloadRawSchema = z
+  .object({
     count: z.number().int(),
     pairs: z.array(CachedStatsPayloadSchema),
-  }).strict()
+  })
+  .strict()
 
-export const ListedCachedStatsPayloadSchema = _ListedCachedStatsPayloadRawSchema as unknown as z.ZodType<Components['schemas']['ListedCachedStatsPayload']>
+export const ListedCachedStatsPayloadSchema =
+  _ListedCachedStatsPayloadRawSchema as unknown as z.ZodType<
+    Components['schemas']['ListedCachedStatsPayload']
+  >
 
-const _CandleListResponseRawSchema = z.object({
+const _CandleListResponseRawSchema = z
+  .object({
     type: z.literal('candle_list'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2007,22 +2906,30 @@ const _CandleListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(CandleDataSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const CandleListResponseSchema = _CandleListResponseRawSchema as unknown as z.ZodType<Components['schemas']['CandleListResponse']>
+export const CandleListResponseSchema = _CandleListResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['CandleListResponse']
+>
 
-const _ConsentRequestDetailRawSchema = z.object({
+const _ConsentRequestDetailRawSchema = z
+  .object({
     client_name: z.string(),
     scopes: z.array(z.string()),
     resource: z.string(),
     operators: z.array(ConsentOperatorOptionSchema),
     read_only: z.boolean(),
     expires_in: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const ConsentRequestDetailSchema = _ConsentRequestDetailRawSchema as unknown as z.ZodType<Components['schemas']['ConsentRequestDetail']>
+export const ConsentRequestDetailSchema = _ConsentRequestDetailRawSchema as unknown as z.ZodType<
+  Components['schemas']['ConsentRequestDetail']
+>
 
-const _ConsentRedirectResponseRawSchema = z.object({
+const _ConsentRedirectResponseRawSchema = z
+  .object({
     type: z.literal('mcp_oauth_consent_redirect'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2030,11 +2937,16 @@ const _ConsentRedirectResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: ConsentRedirectSchema,
-  }).strict()
+  })
+  .strict()
 
-export const ConsentRedirectResponseSchema = _ConsentRedirectResponseRawSchema as unknown as z.ZodType<Components['schemas']['ConsentRedirectResponse']>
+export const ConsentRedirectResponseSchema =
+  _ConsentRedirectResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['ConsentRedirectResponse']
+  >
 
-const _ContinuousCandleListResponseRawSchema = z.object({
+const _ContinuousCandleListResponseRawSchema = z
+  .object({
     type: z.literal('continuous_candle_list'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2043,11 +2955,16 @@ const _ContinuousCandleListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(ContinuousCandleDataSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const ContinuousCandleListResponseSchema = _ContinuousCandleListResponseRawSchema as unknown as z.ZodType<Components['schemas']['ContinuousCandleListResponse']>
+export const ContinuousCandleListResponseSchema =
+  _ContinuousCandleListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['ContinuousCandleListResponse']
+  >
 
-const _ContractListResponseRawSchema = z.object({
+const _ContractListResponseRawSchema = z
+  .object({
     type: z.literal('contract_list'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2056,11 +2973,15 @@ const _ContractListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(ContractDataSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const ContractListResponseSchema = _ContractListResponseRawSchema as unknown as z.ZodType<Components['schemas']['ContractListResponse']>
+export const ContractListResponseSchema = _ContractListResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['ContractListResponse']
+>
 
-const _CredentialListResponseRawSchema = z.object({
+const _CredentialListResponseRawSchema = z
+  .object({
     type: z.literal('credential_list_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2069,11 +2990,16 @@ const _CredentialListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(CredentialSummarySchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const CredentialListResponseSchema = _CredentialListResponseRawSchema as unknown as z.ZodType<Components['schemas']['CredentialListResponse']>
+export const CredentialListResponseSchema =
+  _CredentialListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['CredentialListResponse']
+  >
 
-const _CredentialResponseRawSchema = z.object({
+const _CredentialResponseRawSchema = z
+  .object({
     type: z.literal('credential_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2081,11 +3007,15 @@ const _CredentialResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: CredentialSummarySchema,
-  }).strict()
+  })
+  .strict()
 
-export const CredentialResponseSchema = _CredentialResponseRawSchema as unknown as z.ZodType<Components['schemas']['CredentialResponse']>
+export const CredentialResponseSchema = _CredentialResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['CredentialResponse']
+>
 
-const _DeviceAlertPrefListResponseRawSchema = z.object({
+const _DeviceAlertPrefListResponseRawSchema = z
+  .object({
     type: z.literal('device_alert_pref_list_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2094,11 +3024,16 @@ const _DeviceAlertPrefListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(DeviceAlertPrefInfoSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const DeviceAlertPrefListResponseSchema = _DeviceAlertPrefListResponseRawSchema as unknown as z.ZodType<Components['schemas']['DeviceAlertPrefListResponse']>
+export const DeviceAlertPrefListResponseSchema =
+  _DeviceAlertPrefListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['DeviceAlertPrefListResponse']
+  >
 
-const _DeviceAlertPrefResponseRawSchema = z.object({
+const _DeviceAlertPrefResponseRawSchema = z
+  .object({
     type: z.literal('device_alert_pref_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2106,11 +3041,16 @@ const _DeviceAlertPrefResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: DeviceAlertPrefInfoSchema,
-  }).strict()
+  })
+  .strict()
 
-export const DeviceAlertPrefResponseSchema = _DeviceAlertPrefResponseRawSchema as unknown as z.ZodType<Components['schemas']['DeviceAlertPrefResponse']>
+export const DeviceAlertPrefResponseSchema =
+  _DeviceAlertPrefResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['DeviceAlertPrefResponse']
+  >
 
-const _RevokeDevicePrefResponseRawSchema = z.object({
+const _RevokeDevicePrefResponseRawSchema = z
+  .object({
     type: z.literal('revoke_device_pref_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2118,11 +3058,16 @@ const _RevokeDevicePrefResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: DeviceAlertPrefInfoSchema,
-  }).strict()
+  })
+  .strict()
 
-export const RevokeDevicePrefResponseSchema = _RevokeDevicePrefResponseRawSchema as unknown as z.ZodType<Components['schemas']['RevokeDevicePrefResponse']>
+export const RevokeDevicePrefResponseSchema =
+  _RevokeDevicePrefResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['RevokeDevicePrefResponse']
+  >
 
-const _ExecutionListResponseRawSchema = z.object({
+const _ExecutionListResponseRawSchema = z
+  .object({
     type: z.literal('execution_list'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2131,11 +3076,15 @@ const _ExecutionListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(ExecutionDataSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const ExecutionListResponseSchema = _ExecutionListResponseRawSchema as unknown as z.ZodType<Components['schemas']['ExecutionListResponse']>
+export const ExecutionListResponseSchema = _ExecutionListResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['ExecutionListResponse']
+>
 
-const _ExecutionPlanResponseRawSchema = z.object({
+const _ExecutionPlanResponseRawSchema = z
+  .object({
     type: z.literal('execution_plan_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2143,11 +3092,15 @@ const _ExecutionPlanResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: ExecutionPlanDataSchema,
-  }).strict()
+  })
+  .strict()
 
-export const ExecutionPlanResponseSchema = _ExecutionPlanResponseRawSchema as unknown as z.ZodType<Components['schemas']['ExecutionPlanResponse']>
+export const ExecutionPlanResponseSchema = _ExecutionPlanResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['ExecutionPlanResponse']
+>
 
-const _FeatureFlagsResponseRawSchema = z.object({
+const _FeatureFlagsResponseRawSchema = z
+  .object({
     type: z.literal('feature_flags_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2155,11 +3108,15 @@ const _FeatureFlagsResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: FeatureFlagsPayloadSchema,
-  }).strict()
+  })
+  .strict()
 
-export const FeatureFlagsResponseSchema = _FeatureFlagsResponseRawSchema as unknown as z.ZodType<Components['schemas']['FeatureFlagsResponse']>
+export const FeatureFlagsResponseSchema = _FeatureFlagsResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['FeatureFlagsResponse']
+>
 
-const _MarketSnapshotFreshnessItemRawSchema = z.object({
+const _MarketSnapshotFreshnessItemRawSchema = z
+  .object({
     instrument_public_id: z.string(),
     native_symbol: z.string(),
     exchange: z.string(),
@@ -2169,11 +3126,16 @@ const _MarketSnapshotFreshnessItemRawSchema = z.object({
     snapshot_timestamp: z.iso.datetime().nullable(),
     age_seconds: z.number().nullable(),
     reason: FreshnessFailureReasonSchema.nullable(),
-  }).strict()
+  })
+  .strict()
 
-export const MarketSnapshotFreshnessItemSchema = _MarketSnapshotFreshnessItemRawSchema as unknown as z.ZodType<Components['schemas']['MarketSnapshotFreshnessItem']>
+export const MarketSnapshotFreshnessItemSchema =
+  _MarketSnapshotFreshnessItemRawSchema as unknown as z.ZodType<
+    Components['schemas']['MarketSnapshotFreshnessItem']
+  >
 
-const _FrontMonthResponseRawSchema = z.object({
+const _FrontMonthResponseRawSchema = z
+  .object({
     type: z.literal('front_month'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2181,11 +3143,15 @@ const _FrontMonthResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: FrontMonthDataSchema,
-  }).strict()
+  })
+  .strict()
 
-export const FrontMonthResponseSchema = _FrontMonthResponseRawSchema as unknown as z.ZodType<Components['schemas']['FrontMonthResponse']>
+export const FrontMonthResponseSchema = _FrontMonthResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['FrontMonthResponse']
+>
 
-const _ExcludedMarketSnapshotFxInstrumentRawSchema = z.object({
+const _ExcludedMarketSnapshotFxInstrumentRawSchema = z
+  .object({
     instrument_public_id: z.string(),
     native_symbol: z.string(),
     exchange: z.string(),
@@ -2193,26 +3159,39 @@ const _ExcludedMarketSnapshotFxInstrumentRawSchema = z.object({
     quote: z.string(),
     asset_type: z.string(),
     reason: FxExclusionReasonSchema,
-  }).strict()
+  })
+  .strict()
 
-export const ExcludedMarketSnapshotFxInstrumentSchema = _ExcludedMarketSnapshotFxInstrumentRawSchema as unknown as z.ZodType<Components['schemas']['ExcludedMarketSnapshotFxInstrument']>
+export const ExcludedMarketSnapshotFxInstrumentSchema =
+  _ExcludedMarketSnapshotFxInstrumentRawSchema as unknown as z.ZodType<
+    Components['schemas']['ExcludedMarketSnapshotFxInstrument']
+  >
 
-const _GapDetectionStatsRawSchema = z.object({
+const _GapDetectionStatsRawSchema = z
+  .object({
     bridge: GapStatsSchema,
     rest_clients: z.record(z.string(), GapStatsSchema),
-  }).strict()
+  })
+  .strict()
 
-export const GapDetectionStatsSchema = _GapDetectionStatsRawSchema as unknown as z.ZodType<Components['schemas']['GapDetectionStats']>
+export const GapDetectionStatsSchema = _GapDetectionStatsRawSchema as unknown as z.ZodType<
+  Components['schemas']['GapDetectionStats']
+>
 
-const _HaltProtectionRawSchema = z.object({
+const _HaltProtectionRawSchema = z
+  .object({
     protective_cancels_state: z.enum(['pending', 'known', 'unknown']),
     cancelled_protective_orders: z.array(HaltProtectiveCancelSchema).nullable().optional(),
     open_positions: z.array(HaltOpenPositionSchema).nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const HaltProtectionSchema = _HaltProtectionRawSchema as unknown as z.ZodType<Components['schemas']['HaltProtection']>
+export const HaltProtectionSchema = _HaltProtectionRawSchema as unknown as z.ZodType<
+  Components['schemas']['HaltProtection']
+>
 
-const _InstrumentCapabilityListResponseRawSchema = z.object({
+const _InstrumentCapabilityListResponseRawSchema = z
+  .object({
     type: z.literal('instrument_capability_list'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2221,11 +3200,16 @@ const _InstrumentCapabilityListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(InstrumentCapabilityDataSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const InstrumentCapabilityListResponseSchema = _InstrumentCapabilityListResponseRawSchema as unknown as z.ZodType<Components['schemas']['InstrumentCapabilityListResponse']>
+export const InstrumentCapabilityListResponseSchema =
+  _InstrumentCapabilityListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['InstrumentCapabilityListResponse']
+  >
 
-const _InstrumentDetailListResponseRawSchema = z.object({
+const _InstrumentDetailListResponseRawSchema = z
+  .object({
     type: z.literal('instrument_detail_list'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2234,26 +3218,40 @@ const _InstrumentDetailListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(InstrumentDetailDataSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const InstrumentDetailListResponseSchema = _InstrumentDetailListResponseRawSchema as unknown as z.ZodType<Components['schemas']['InstrumentDetailListResponse']>
+export const InstrumentDetailListResponseSchema =
+  _InstrumentDetailListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['InstrumentDetailListResponse']
+  >
 
-const _MarketFeedHealthPayloadRawSchema = z.object({
+const _MarketFeedHealthPayloadRawSchema = z
+  .object({
     rows: z.array(InstrumentFeedHealthRowSchemaSchema),
     exchange: z.string().nullable(),
     fresh_within_seconds: z.number().int().nullable(),
-  }).strict()
+  })
+  .strict()
 
-export const MarketFeedHealthPayloadSchema = _MarketFeedHealthPayloadRawSchema as unknown as z.ZodType<Components['schemas']['MarketFeedHealthPayload']>
+export const MarketFeedHealthPayloadSchema =
+  _MarketFeedHealthPayloadRawSchema as unknown as z.ZodType<
+    Components['schemas']['MarketFeedHealthPayload']
+  >
 
-const _OtherAccountBudgetRawSchema = z.object({
+const _OtherAccountBudgetRawSchema = z
+  .object({
     account_id: z.string(),
     anchor: LossAnchorStatusSchema,
-  }).strict()
+  })
+  .strict()
 
-export const OtherAccountBudgetSchema = _OtherAccountBudgetRawSchema as unknown as z.ZodType<Components['schemas']['OtherAccountBudget']>
+export const OtherAccountBudgetSchema = _OtherAccountBudgetRawSchema as unknown as z.ZodType<
+  Components['schemas']['OtherAccountBudget']
+>
 
-const _LossSampleStatusRawSchema = z.object({
+const _LossSampleStatusRawSchema = z
+  .object({
     requested_at: z.iso.datetime(),
     age_seconds: z.number(),
     valid: z.boolean(),
@@ -2264,19 +3262,28 @@ const _LossSampleStatusRawSchema = z.object({
     breach: z.boolean(),
     exposure: z.boolean(),
     holdings: z.array(LossHoldingSchema),
-  }).strict()
+  })
+  .strict()
 
-export const LossSampleStatusSchema = _LossSampleStatusRawSchema as unknown as z.ZodType<Components['schemas']['LossSampleStatus']>
+export const LossSampleStatusSchema = _LossSampleStatusRawSchema as unknown as z.ZodType<
+  Components['schemas']['LossSampleStatus']
+>
 
-const _MarketDataCoveragePayloadRawSchema = z.object({
+const _MarketDataCoveragePayloadRawSchema = z
+  .object({
     exchanges: z.array(MarketDataCoverageExchangeSchema),
     tick_window_seconds: z.number().int(),
     candle_window_seconds: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const MarketDataCoveragePayloadSchema = _MarketDataCoveragePayloadRawSchema as unknown as z.ZodType<Components['schemas']['MarketDataCoveragePayload']>
+export const MarketDataCoveragePayloadSchema =
+  _MarketDataCoveragePayloadRawSchema as unknown as z.ZodType<
+    Components['schemas']['MarketDataCoveragePayload']
+  >
 
-const _MarketViewReadItemRawSchema = z.object({
+const _MarketViewReadItemRawSchema = z
+  .object({
     public_id: z.string(),
     research_round_public_id: z.string(),
     trigger: z.string(),
@@ -2293,11 +3300,15 @@ const _MarketViewReadItemRawSchema = z.object({
     next_events: z.array(MarketViewNextEventSchema),
     rationale: z.string(),
     sources: z.array(MarketViewSourceItemSchema),
-  }).strict()
+  })
+  .strict()
 
-export const MarketViewReadItemSchema = _MarketViewReadItemRawSchema as unknown as z.ZodType<Components['schemas']['MarketViewReadItem']>
+export const MarketViewReadItemSchema = _MarketViewReadItemRawSchema as unknown as z.ZodType<
+  Components['schemas']['MarketViewReadItem']
+>
 
-const _NotificationDeviceListResponseRawSchema = z.object({
+const _NotificationDeviceListResponseRawSchema = z
+  .object({
     type: z.literal('notification_device_list_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2306,11 +3317,16 @@ const _NotificationDeviceListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(NotificationDeviceInfoSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const NotificationDeviceListResponseSchema = _NotificationDeviceListResponseRawSchema as unknown as z.ZodType<Components['schemas']['NotificationDeviceListResponse']>
+export const NotificationDeviceListResponseSchema =
+  _NotificationDeviceListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['NotificationDeviceListResponse']
+  >
 
-const _NotificationDeviceResponseRawSchema = z.object({
+const _NotificationDeviceResponseRawSchema = z
+  .object({
     type: z.literal('notification_device_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2318,11 +3334,16 @@ const _NotificationDeviceResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: NotificationDeviceInfoSchema,
-  }).strict()
+  })
+  .strict()
 
-export const NotificationDeviceResponseSchema = _NotificationDeviceResponseRawSchema as unknown as z.ZodType<Components['schemas']['NotificationDeviceResponse']>
+export const NotificationDeviceResponseSchema =
+  _NotificationDeviceResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['NotificationDeviceResponse']
+  >
 
-const _NotificationMetricsResponseRawSchema = z.object({
+const _NotificationMetricsResponseRawSchema = z
+  .object({
     type: z.literal('notification_metrics_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2330,11 +3351,16 @@ const _NotificationMetricsResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: NotificationMetricsDataSchema,
-  }).strict()
+  })
+  .strict()
 
-export const NotificationMetricsResponseSchema = _NotificationMetricsResponseRawSchema as unknown as z.ZodType<Components['schemas']['NotificationMetricsResponse']>
+export const NotificationMetricsResponseSchema =
+  _NotificationMetricsResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['NotificationMetricsResponse']
+  >
 
-const _OperatorListResponseRawSchema = z.object({
+const _OperatorListResponseRawSchema = z
+  .object({
     type: z.literal('operator_list_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2343,11 +3369,15 @@ const _OperatorListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(OperatorInfoSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const OperatorListResponseSchema = _OperatorListResponseRawSchema as unknown as z.ZodType<Components['schemas']['OperatorListResponse']>
+export const OperatorListResponseSchema = _OperatorListResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['OperatorListResponse']
+>
 
-const _OperatorResponseRawSchema = z.object({
+const _OperatorResponseRawSchema = z
+  .object({
     type: z.literal('operator_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2355,11 +3385,15 @@ const _OperatorResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: OperatorInfoSchema,
-  }).strict()
+  })
+  .strict()
 
-export const OperatorResponseSchema = _OperatorResponseRawSchema as unknown as z.ZodType<Components['schemas']['OperatorResponse']>
+export const OperatorResponseSchema = _OperatorResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['OperatorResponse']
+>
 
-const _OrderListResponseRawSchema = z.object({
+const _OrderListResponseRawSchema = z
+  .object({
     type: z.literal('order_list'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2368,11 +3402,15 @@ const _OrderListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(OrderDataSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const OrderListResponseSchema = _OrderListResponseRawSchema as unknown as z.ZodType<Components['schemas']['OrderListResponse']>
+export const OrderListResponseSchema = _OrderListResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['OrderListResponse']
+>
 
-const _OrderProposalListResponseRawSchema = z.object({
+const _OrderProposalListResponseRawSchema = z
+  .object({
     type: z.literal('order_proposal_list'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2381,11 +3419,16 @@ const _OrderProposalListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(OrderProposalViewSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const OrderProposalListResponseSchema = _OrderProposalListResponseRawSchema as unknown as z.ZodType<Components['schemas']['OrderProposalListResponse']>
+export const OrderProposalListResponseSchema =
+  _OrderProposalListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['OrderProposalListResponse']
+  >
 
-const _OrderProposalResponseRawSchema = z.object({
+const _OrderProposalResponseRawSchema = z
+  .object({
     type: z.literal('order_proposal'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2393,11 +3436,15 @@ const _OrderProposalResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: OrderProposalViewSchema,
-  }).strict()
+  })
+  .strict()
 
-export const OrderProposalResponseSchema = _OrderProposalResponseRawSchema as unknown as z.ZodType<Components['schemas']['OrderProposalResponse']>
+export const OrderProposalResponseSchema = _OrderProposalResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['OrderProposalResponse']
+>
 
-const _OrphanSweepResponseRawSchema = z.object({
+const _OrphanSweepResponseRawSchema = z
+  .object({
     type: z.literal('orphan_sweep_result'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2405,11 +3452,15 @@ const _OrphanSweepResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: OrphanSweepResultDataSchema,
-  }).strict()
+  })
+  .strict()
 
-export const OrphanSweepResponseSchema = _OrphanSweepResponseRawSchema as unknown as z.ZodType<Components['schemas']['OrphanSweepResponse']>
+export const OrphanSweepResponseSchema = _OrphanSweepResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['OrphanSweepResponse']
+>
 
-const _PairedGroupIncidentRawSchema = z.object({
+const _PairedGroupIncidentRawSchema = z
+  .object({
     type: z.literal('paired_group_incident'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2423,66 +3474,96 @@ const _PairedGroupIncidentRawSchema = z.object({
     halted_at: z.iso.datetime().nullable(),
     created_at: z.iso.datetime(),
     legs: z.array(PairedLegExposureSchema),
-  }).strict()
+  })
+  .strict()
 
-export const PairedGroupIncidentSchema = _PairedGroupIncidentRawSchema as unknown as z.ZodType<Components['schemas']['PairedGroupIncident']>
+export const PairedGroupIncidentSchema = _PairedGroupIncidentRawSchema as unknown as z.ZodType<
+  Components['schemas']['PairedGroupIncident']
+>
 
-const _LoginBodyRawSchema = z.object({
+const _LoginBodyRawSchema = z
+  .object({
     username: z.string(),
     password: z.string(),
     remember_me: z.boolean().optional(),
     permissions: z.array(PermissionSchema).nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const LoginBodySchema = _LoginBodyRawSchema as unknown as z.ZodType<Components['schemas']['LoginBody']>
+export const LoginBodySchema = _LoginBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['LoginBody']
+>
 
-const _ResearcherCreateBodyRawSchema = z.object({
+const _ResearcherCreateBodyRawSchema = z
+  .object({
     label: z.string().min(1).max(44),
     permissions: z.array(PermissionSchema).nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const ResearcherCreateBodySchema = _ResearcherCreateBodyRawSchema as unknown as z.ZodType<Components['schemas']['ResearcherCreateBody']>
+export const ResearcherCreateBodySchema = _ResearcherCreateBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['ResearcherCreateBody']
+>
 
-const _PnlAttributionContributionDataRawSchema = z.object({
+const _PnlAttributionContributionDataRawSchema = z
+  .object({
     origin: PnlAttributionOriginSchema,
     strategy_name: z.string().nullable(),
     realized_pnl: z.number().nullable(),
     fee_pnl: z.number().nullable(),
     accrual_pnl: z.number().nullable(),
     unrealized_pnl: z.number().nullable(),
-  }).strict()
+  })
+  .strict()
 
-export const PnlAttributionContributionDataSchema = _PnlAttributionContributionDataRawSchema as unknown as z.ZodType<Components['schemas']['PnlAttributionContributionData']>
+export const PnlAttributionContributionDataSchema =
+  _PnlAttributionContributionDataRawSchema as unknown as z.ZodType<
+    Components['schemas']['PnlAttributionContributionData']
+  >
 
-const _PnlAttributionKeyDataRawSchema = z.object({
+const _PnlAttributionKeyDataRawSchema = z
+  .object({
     origin: PnlAttributionOriginSchema,
     strategy_name: z.string().nullable(),
-  }).strict()
+  })
+  .strict()
 
-export const PnlAttributionKeyDataSchema = _PnlAttributionKeyDataRawSchema as unknown as z.ZodType<Components['schemas']['PnlAttributionKeyData']>
+export const PnlAttributionKeyDataSchema = _PnlAttributionKeyDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['PnlAttributionKeyData']
+>
 
-const _PnlCarriedInputDataRawSchema = z.object({
+const _PnlCarriedInputDataRawSchema = z
+  .object({
     instrument_public_id: z.string(),
     role: PnlCarriedInputRoleSchema,
     source_minute: z.iso.datetime(),
     age_minutes: z.number().int(),
     source_plane: z.string().nullable(),
-  }).strict()
+  })
+  .strict()
 
-export const PnlCarriedInputDataSchema = _PnlCarriedInputDataRawSchema as unknown as z.ZodType<Components['schemas']['PnlCarriedInputData']>
+export const PnlCarriedInputDataSchema = _PnlCarriedInputDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['PnlCarriedInputData']
+>
 
-const _PnlExecutionCorrectionDataRawSchema = z.object({
+const _PnlExecutionCorrectionDataRawSchema = z
+  .object({
     correction_public_id: z.string(),
     target_execution_public_id: z.string(),
     exchange: z.string(),
     scope_sequence: z.number().int(),
     reason: PnlExecutionCorrectionReasonSchema,
     correction_time: z.iso.datetime(),
-  }).strict()
+  })
+  .strict()
 
-export const PnlExecutionCorrectionDataSchema = _PnlExecutionCorrectionDataRawSchema as unknown as z.ZodType<Components['schemas']['PnlExecutionCorrectionData']>
+export const PnlExecutionCorrectionDataSchema =
+  _PnlExecutionCorrectionDataRawSchema as unknown as z.ZodType<
+    Components['schemas']['PnlExecutionCorrectionData']
+  >
 
-const _PnlAiDecisionMarkerDataRawSchema = z.object({
+const _PnlAiDecisionMarkerDataRawSchema = z
+  .object({
     kind: z.literal('ai_decision'),
     marker_time: z.iso.datetime(),
     instrument_public_id: z.string(),
@@ -2493,30 +3574,44 @@ const _PnlAiDecisionMarkerDataRawSchema = z.object({
     rationale: z.string().nullable(),
     outcome: PnlMarkerOutcomeSchema,
     status: z.string(),
-  }).strict()
+  })
+  .strict()
 
-export const PnlAiDecisionMarkerDataSchema = _PnlAiDecisionMarkerDataRawSchema as unknown as z.ZodType<Components['schemas']['PnlAiDecisionMarkerData']>
+export const PnlAiDecisionMarkerDataSchema =
+  _PnlAiDecisionMarkerDataRawSchema as unknown as z.ZodType<
+    Components['schemas']['PnlAiDecisionMarkerData']
+  >
 
-const _PnlIncompletenessReasonDataRawSchema = z.object({
+const _PnlIncompletenessReasonDataRawSchema = z
+  .object({
     reason: PnlIncompletenessReasonSchema,
     withholding_tier: PnlWithholdingTierSchema,
     withholding_scope: PnlWithholdingScopeSchema,
     trigger_instrument_public_id: z.string().nullable(),
-  }).strict()
+  })
+  .strict()
 
-export const PnlIncompletenessReasonDataSchema = _PnlIncompletenessReasonDataRawSchema as unknown as z.ZodType<Components['schemas']['PnlIncompletenessReasonData']>
+export const PnlIncompletenessReasonDataSchema =
+  _PnlIncompletenessReasonDataRawSchema as unknown as z.ZodType<
+    Components['schemas']['PnlIncompletenessReasonData']
+  >
 
-const _CreateCredentialBodyRawSchema = z.object({
+const _CreateCredentialBodyRawSchema = z
+  .object({
     exchange: z.string().min(1).max(20),
     credential_type: z.enum(['api_key_secret', 'rsa_pem', 'oauth', 'paper']),
     reconciliation_method: PortfolioReconciliationMethodSchema,
     credential_payload: z.record(z.string(), z.string()),
     label: z.string().max(128).nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const CreateCredentialBodySchema = _CreateCredentialBodyRawSchema as unknown as z.ZodType<Components['schemas']['CreateCredentialBody']>
+export const CreateCredentialBodySchema = _CreateCredentialBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['CreateCredentialBody']
+>
 
-const _PositionCycleListResponseRawSchema = z.object({
+const _PositionCycleListResponseRawSchema = z
+  .object({
     type: z.literal('position_cycles'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2525,11 +3620,16 @@ const _PositionCycleListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(PositionCycleDataSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const PositionCycleListResponseSchema = _PositionCycleListResponseRawSchema as unknown as z.ZodType<Components['schemas']['PositionCycleListResponse']>
+export const PositionCycleListResponseSchema =
+  _PositionCycleListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['PositionCycleListResponse']
+  >
 
-const _PositionListResponseRawSchema = z.object({
+const _PositionListResponseRawSchema = z
+  .object({
     type: z.literal('position_list'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2538,11 +3638,15 @@ const _PositionListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(PositionDataSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const PositionListResponseSchema = _PositionListResponseRawSchema as unknown as z.ZodType<Components['schemas']['PositionListResponse']>
+export const PositionListResponseSchema = _PositionListResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['PositionListResponse']
+>
 
-const _ProcessCreateDataRawSchema = z.object({
+const _ProcessCreateDataRawSchema = z
+  .object({
     type: z.literal('process_create'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2551,11 +3655,15 @@ const _ProcessCreateDataRawSchema = z.object({
     topic: z.string().nullable().optional(),
     status: z.literal('created'),
     process: ProcessCreatedInfoSchema,
-  }).strict()
+  })
+  .strict()
 
-export const ProcessCreateDataSchema = _ProcessCreateDataRawSchema as unknown as z.ZodType<Components['schemas']['ProcessCreateData']>
+export const ProcessCreateDataSchema = _ProcessCreateDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['ProcessCreateData']
+>
 
-const _ProcessDesiredStateResponseRawSchema = z.object({
+const _ProcessDesiredStateResponseRawSchema = z
+  .object({
     type: z.literal('process_desired_state_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2563,11 +3671,16 @@ const _ProcessDesiredStateResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: ProcessDesiredStateDataSchema,
-  }).strict()
+  })
+  .strict()
 
-export const ProcessDesiredStateResponseSchema = _ProcessDesiredStateResponseRawSchema as unknown as z.ZodType<Components['schemas']['ProcessDesiredStateResponse']>
+export const ProcessDesiredStateResponseSchema =
+  _ProcessDesiredStateResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['ProcessDesiredStateResponse']
+  >
 
-const _ProcessStartResponseRawSchema = z.object({
+const _ProcessStartResponseRawSchema = z
+  .object({
     type: z.literal('process_start_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2575,11 +3688,15 @@ const _ProcessStartResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: ProcessStartDataSchema,
-  }).strict()
+  })
+  .strict()
 
-export const ProcessStartResponseSchema = _ProcessStartResponseRawSchema as unknown as z.ZodType<Components['schemas']['ProcessStartResponse']>
+export const ProcessStartResponseSchema = _ProcessStartResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['ProcessStartResponse']
+>
 
-const _ProcessStopResponseRawSchema = z.object({
+const _ProcessStopResponseRawSchema = z
+  .object({
     type: z.literal('process_stop_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2587,11 +3704,15 @@ const _ProcessStopResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: ProcessStopDataSchema,
-  }).strict()
+  })
+  .strict()
 
-export const ProcessStopResponseSchema = _ProcessStopResponseRawSchema as unknown as z.ZodType<Components['schemas']['ProcessStopResponse']>
+export const ProcessStopResponseSchema = _ProcessStopResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['ProcessStopResponse']
+>
 
-const _ProcessSummaryDataRawSchema = z.object({
+const _ProcessSummaryDataRawSchema = z
+  .object({
     type: z.literal('process_summary'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2605,11 +3726,15 @@ const _ProcessSummaryDataRawSchema = z.object({
     executors: ProcessCategoryCountSchema,
     brokers: ProcessCategoryCountSchema,
     processes: z.array(ProcessSummaryItemSchema).optional(),
-  }).strict()
+  })
+  .strict()
 
-export const ProcessSummaryDataSchema = _ProcessSummaryDataRawSchema as unknown as z.ZodType<Components['schemas']['ProcessSummaryData']>
+export const ProcessSummaryDataSchema = _ProcessSummaryDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['ProcessSummaryData']
+>
 
-const _PushBetaConfigResponseRawSchema = z.object({
+const _PushBetaConfigResponseRawSchema = z
+  .object({
     type: z.literal('push_beta_config_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2617,11 +3742,16 @@ const _PushBetaConfigResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: PushBetaConfigReadSchema,
-  }).strict()
+  })
+  .strict()
 
-export const PushBetaConfigResponseSchema = _PushBetaConfigResponseRawSchema as unknown as z.ZodType<Components['schemas']['PushBetaConfigResponse']>
+export const PushBetaConfigResponseSchema =
+  _PushBetaConfigResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['PushBetaConfigResponse']
+  >
 
-const _CredentialReconciliationMethodInfoRawSchema = z.object({
+const _CredentialReconciliationMethodInfoRawSchema = z
+  .object({
     type: z.literal('credential_reconciliation_method_info'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2632,33 +3762,53 @@ const _CredentialReconciliationMethodInfoRawSchema = z.object({
     exchange: z.string(),
     mode: z.literal('live'),
     method: RealPortfolioReconciliationMethodSchema,
-  }).strict()
+  })
+  .strict()
 
-export const CredentialReconciliationMethodInfoSchema = _CredentialReconciliationMethodInfoRawSchema as unknown as z.ZodType<Components['schemas']['CredentialReconciliationMethodInfo']>
+export const CredentialReconciliationMethodInfoSchema =
+  _CredentialReconciliationMethodInfoRawSchema as unknown as z.ZodType<
+    Components['schemas']['CredentialReconciliationMethodInfo']
+  >
 
-const _SetCredentialReconciliationMethodBodyRawSchema = z.object({
+const _SetCredentialReconciliationMethodBodyRawSchema = z
+  .object({
     reconciliation_method: RealPortfolioReconciliationMethodSchema,
-  }).strict()
+  })
+  .strict()
 
-export const SetCredentialReconciliationMethodBodySchema = _SetCredentialReconciliationMethodBodyRawSchema as unknown as z.ZodType<Components['schemas']['SetCredentialReconciliationMethodBody']>
+export const SetCredentialReconciliationMethodBodySchema =
+  _SetCredentialReconciliationMethodBodyRawSchema as unknown as z.ZodType<
+    Components['schemas']['SetCredentialReconciliationMethodBody']
+  >
 
-const _RelatedInstrumentsGroupRawSchema = z.object({
+const _RelatedInstrumentsGroupRawSchema = z
+  .object({
     relationship_type: z.string(),
     label: z.string(),
     items: z.array(RelatedInstrumentDataSchema),
-  }).strict()
+  })
+  .strict()
 
-export const RelatedInstrumentsGroupSchema = _RelatedInstrumentsGroupRawSchema as unknown as z.ZodType<Components['schemas']['RelatedInstrumentsGroup']>
+export const RelatedInstrumentsGroupSchema =
+  _RelatedInstrumentsGroupRawSchema as unknown as z.ZodType<
+    Components['schemas']['RelatedInstrumentsGroup']
+  >
 
-const _ResearcherCreatedPayloadRawSchema = z.object({
+const _ResearcherCreatedPayloadRawSchema = z
+  .object({
     researcher: ResearcherReadSchema,
     access_token: z.string(),
     expires_in: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const ResearcherCreatedPayloadSchema = _ResearcherCreatedPayloadRawSchema as unknown as z.ZodType<Components['schemas']['ResearcherCreatedPayload']>
+export const ResearcherCreatedPayloadSchema =
+  _ResearcherCreatedPayloadRawSchema as unknown as z.ZodType<
+    Components['schemas']['ResearcherCreatedPayload']
+  >
 
-const _ResearcherListResponseRawSchema = z.object({
+const _ResearcherListResponseRawSchema = z
+  .object({
     type: z.literal('researcher_list'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2668,11 +3818,16 @@ const _ResearcherListResponseRawSchema = z.object({
     payload: z.array(ResearcherReadSchema),
     count: z.number().int(),
     active_limit: z.number().int().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const ResearcherListResponseSchema = _ResearcherListResponseRawSchema as unknown as z.ZodType<Components['schemas']['ResearcherListResponse']>
+export const ResearcherListResponseSchema =
+  _ResearcherListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['ResearcherListResponse']
+  >
 
-const _ResearcherResponseRawSchema = z.object({
+const _ResearcherResponseRawSchema = z
+  .object({
     type: z.literal('researcher_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2680,11 +3835,15 @@ const _ResearcherResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: ResearcherReadSchema,
-  }).strict()
+  })
+  .strict()
 
-export const ResearcherResponseSchema = _ResearcherResponseRawSchema as unknown as z.ZodType<Components['schemas']['ResearcherResponse']>
+export const ResearcherResponseSchema = _ResearcherResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['ResearcherResponse']
+>
 
-const _RestRateDataRawSchema = z.object({
+const _RestRateDataRawSchema = z
+  .object({
     type: z.literal('rest_rate'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2692,11 +3851,15 @@ const _RestRateDataRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     exchanges: z.record(z.string(), RestRateExchangeStatsSchema),
-  }).strict()
+  })
+  .strict()
 
-export const RestRateDataSchema = _RestRateDataRawSchema as unknown as z.ZodType<Components['schemas']['RestRateData']>
+export const RestRateDataSchema = _RestRateDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['RestRateData']
+>
 
-const _RetentionRunDataRawSchema = z.object({
+const _RetentionRunDataRawSchema = z
+  .object({
     type: z.literal('retention_run'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2707,11 +3870,15 @@ const _RetentionRunDataRawSchema = z.object({
     run_completed_at: z.iso.datetime(),
     dry_run: z.boolean(),
     results: z.array(RetentionPolicyResultSchema),
-  }).strict()
+  })
+  .strict()
 
-export const RetentionRunDataSchema = _RetentionRunDataRawSchema as unknown as z.ZodType<Components['schemas']['RetentionRunData']>
+export const RetentionRunDataSchema = _RetentionRunDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['RetentionRunData']
+>
 
-const _ContinuousSeriesPartialResponseRawSchema = z.object({
+const _ContinuousSeriesPartialResponseRawSchema = z
+  .object({
     type: z.literal('continuous_partial'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2722,11 +3889,16 @@ const _ContinuousSeriesPartialResponseRawSchema = z.object({
     count: z.number().int(),
     failed_roll: RollPointDetailSchema,
     message: z.string(),
-  }).strict()
+  })
+  .strict()
 
-export const ContinuousSeriesPartialResponseSchema = _ContinuousSeriesPartialResponseRawSchema as unknown as z.ZodType<Components['schemas']['ContinuousSeriesPartialResponse']>
+export const ContinuousSeriesPartialResponseSchema =
+  _ContinuousSeriesPartialResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['ContinuousSeriesPartialResponse']
+  >
 
-const _SystemMetricsDataRawSchema = z.object({
+const _SystemMetricsDataRawSchema = z
+  .object({
     type: z.literal('system_metrics'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2746,11 +3918,15 @@ const _SystemMetricsDataRawSchema = z.object({
     fx_shadow_pins: FxShadowPinMetricsSchema,
     tracemalloc_active: z.boolean(),
     cgroup_version: z.enum(['v1', 'v2']).nullable(),
-  }).strict()
+  })
+  .strict()
 
-export const SystemMetricsDataSchema = _SystemMetricsDataRawSchema as unknown as z.ZodType<Components['schemas']['SystemMetricsData']>
+export const SystemMetricsDataSchema = _SystemMetricsDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['SystemMetricsData']
+>
 
-const _SystemMetricsHistoryItemRawSchema = z.object({
+const _SystemMetricsHistoryItemRawSchema = z
+  .object({
     type: z.literal('system_metrics_history_item'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2770,18 +3946,28 @@ const _SystemMetricsHistoryItemRawSchema = z.object({
     fx_shadow_pins: FxShadowPinMetricsSchema,
     tracemalloc_active: z.boolean(),
     cgroup_version: z.enum(['v1', 'v2']).nullable(),
-  }).strict()
+  })
+  .strict()
 
-export const SystemMetricsHistoryItemSchema = _SystemMetricsHistoryItemRawSchema as unknown as z.ZodType<Components['schemas']['SystemMetricsHistoryItem']>
+export const SystemMetricsHistoryItemSchema =
+  _SystemMetricsHistoryItemRawSchema as unknown as z.ZodType<
+    Components['schemas']['SystemMetricsHistoryItem']
+  >
 
-const _HandoverScopeGrantResultRawSchema = z.object({
+const _HandoverScopeGrantResultRawSchema = z
+  .object({
     closed_grant: ScopeGrantInfoSchema,
     new_grant: ScopeGrantInfoSchema,
-  }).strict()
+  })
+  .strict()
 
-export const HandoverScopeGrantResultSchema = _HandoverScopeGrantResultRawSchema as unknown as z.ZodType<Components['schemas']['HandoverScopeGrantResult']>
+export const HandoverScopeGrantResultSchema =
+  _HandoverScopeGrantResultRawSchema as unknown as z.ZodType<
+    Components['schemas']['HandoverScopeGrantResult']
+  >
 
-const _RevokeScopeGrantResponseRawSchema = z.object({
+const _RevokeScopeGrantResponseRawSchema = z
+  .object({
     type: z.literal('revoke_scope_grant_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2789,11 +3975,16 @@ const _RevokeScopeGrantResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: ScopeGrantInfoSchema,
-  }).strict()
+  })
+  .strict()
 
-export const RevokeScopeGrantResponseSchema = _RevokeScopeGrantResponseRawSchema as unknown as z.ZodType<Components['schemas']['RevokeScopeGrantResponse']>
+export const RevokeScopeGrantResponseSchema =
+  _RevokeScopeGrantResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['RevokeScopeGrantResponse']
+  >
 
-const _ScopeGrantListResponseRawSchema = z.object({
+const _ScopeGrantListResponseRawSchema = z
+  .object({
     type: z.literal('scope_grant_list_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2802,11 +3993,16 @@ const _ScopeGrantListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(ScopeGrantInfoSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const ScopeGrantListResponseSchema = _ScopeGrantListResponseRawSchema as unknown as z.ZodType<Components['schemas']['ScopeGrantListResponse']>
+export const ScopeGrantListResponseSchema =
+  _ScopeGrantListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['ScopeGrantListResponse']
+  >
 
-const _ScopeGrantResponseRawSchema = z.object({
+const _ScopeGrantResponseRawSchema = z
+  .object({
     type: z.literal('scope_grant_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2814,11 +4010,15 @@ const _ScopeGrantResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: ScopeGrantInfoSchema,
-  }).strict()
+  })
+  .strict()
 
-export const ScopeGrantResponseSchema = _ScopeGrantResponseRawSchema as unknown as z.ZodType<Components['schemas']['ScopeGrantResponse']>
+export const ScopeGrantResponseSchema = _ScopeGrantResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['ScopeGrantResponse']
+>
 
-const _SettingListResponseRawSchema = z.object({
+const _SettingListResponseRawSchema = z
+  .object({
     type: z.literal('setting_list'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2827,11 +4027,15 @@ const _SettingListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(SettingReadSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const SettingListResponseSchema = _SettingListResponseRawSchema as unknown as z.ZodType<Components['schemas']['SettingListResponse']>
+export const SettingListResponseSchema = _SettingListResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['SettingListResponse']
+>
 
-const _SettingResponseRawSchema = z.object({
+const _SettingResponseRawSchema = z
+  .object({
     type: z.literal('setting_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2839,11 +4043,15 @@ const _SettingResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: SettingReadSchema,
-  }).strict()
+  })
+  .strict()
 
-export const SettingResponseSchema = _SettingResponseRawSchema as unknown as z.ZodType<Components['schemas']['SettingResponse']>
+export const SettingResponseSchema = _SettingResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['SettingResponse']
+>
 
-const _SignalListResponseRawSchema = z.object({
+const _SignalListResponseRawSchema = z
+  .object({
     type: z.literal('signal_list'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2852,11 +4060,15 @@ const _SignalListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(SignalDataSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const SignalListResponseSchema = _SignalListResponseRawSchema as unknown as z.ZodType<Components['schemas']['SignalListResponse']>
+export const SignalListResponseSchema = _SignalListResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['SignalListResponse']
+>
 
-const _StrategyListResponseRawSchema = z.object({
+const _StrategyListResponseRawSchema = z
+  .object({
     type: z.literal('strategy_list'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2865,11 +4077,15 @@ const _StrategyListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(StrategyProcessSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const StrategyListResponseSchema = _StrategyListResponseRawSchema as unknown as z.ZodType<Components['schemas']['StrategyListResponse']>
+export const StrategyListResponseSchema = _StrategyListResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['StrategyListResponse']
+>
 
-const _DbStatsDataRawSchema = z.object({
+const _DbStatsDataRawSchema = z
+  .object({
     type: z.literal('db_stats'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2880,11 +4096,15 @@ const _DbStatsDataRawSchema = z.object({
     snapshot_completed_at: z.iso.datetime(),
     interval_seconds: z.number().int(),
     tables: z.array(TableStatsItemSchema),
-  }).strict()
+  })
+  .strict()
 
-export const DbStatsDataSchema = _DbStatsDataRawSchema as unknown as z.ZodType<Components['schemas']['DbStatsData']>
+export const DbStatsDataSchema = _DbStatsDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['DbStatsData']
+>
 
-const _TracemallocStateResponseRawSchema = z.object({
+const _TracemallocStateResponseRawSchema = z
+  .object({
     type: z.literal('tracemalloc_state_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2892,11 +4112,16 @@ const _TracemallocStateResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: TracemallocStateSchema,
-  }).strict()
+  })
+  .strict()
 
-export const TracemallocStateResponseSchema = _TracemallocStateResponseRawSchema as unknown as z.ZodType<Components['schemas']['TracemallocStateResponse']>
+export const TracemallocStateResponseSchema =
+  _TracemallocStateResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['TracemallocStateResponse']
+  >
 
-const _TrailingStopStateResponseRawSchema = z.object({
+const _TrailingStopStateResponseRawSchema = z
+  .object({
     type: z.literal('trailing_stop_state'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2904,11 +4129,16 @@ const _TrailingStopStateResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: TrailingStopStateDataSchema,
-  }).strict()
+  })
+  .strict()
 
-export const TrailingStopStateResponseSchema = _TrailingStopStateResponseRawSchema as unknown as z.ZodType<Components['schemas']['TrailingStopStateResponse']>
+export const TrailingStopStateResponseSchema =
+  _TrailingStopStateResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['TrailingStopStateResponse']
+  >
 
-const _UnderlyingAssetListResponseRawSchema = z.object({
+const _UnderlyingAssetListResponseRawSchema = z
+  .object({
     type: z.literal('underlying_asset_list'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2917,11 +4147,16 @@ const _UnderlyingAssetListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(UnderlyingAssetDataSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const UnderlyingAssetListResponseSchema = _UnderlyingAssetListResponseRawSchema as unknown as z.ZodType<Components['schemas']['UnderlyingAssetListResponse']>
+export const UnderlyingAssetListResponseSchema =
+  _UnderlyingAssetListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['UnderlyingAssetListResponse']
+  >
 
-const _UnderlyingInstrumentListResponseRawSchema = z.object({
+const _UnderlyingInstrumentListResponseRawSchema = z
+  .object({
     type: z.literal('underlying_instrument_list'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2930,11 +4165,16 @@ const _UnderlyingInstrumentListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(UnderlyingInstrumentDataSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const UnderlyingInstrumentListResponseSchema = _UnderlyingInstrumentListResponseRawSchema as unknown as z.ZodType<Components['schemas']['UnderlyingInstrumentListResponse']>
+export const UnderlyingInstrumentListResponseSchema =
+  _UnderlyingInstrumentListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['UnderlyingInstrumentListResponse']
+  >
 
-const _UnplacedOrderListResponseRawSchema = z.object({
+const _UnplacedOrderListResponseRawSchema = z
+  .object({
     type: z.literal('unplaced_order_list'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2943,11 +4183,16 @@ const _UnplacedOrderListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(UnplacedOrderSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const UnplacedOrderListResponseSchema = _UnplacedOrderListResponseRawSchema as unknown as z.ZodType<Components['schemas']['UnplacedOrderListResponse']>
+export const UnplacedOrderListResponseSchema =
+  _UnplacedOrderListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['UnplacedOrderListResponse']
+  >
 
-const _UserAlertDefaultListResponseRawSchema = z.object({
+const _UserAlertDefaultListResponseRawSchema = z
+  .object({
     type: z.literal('user_alert_default_list_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2956,11 +4201,16 @@ const _UserAlertDefaultListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(UserAlertDefaultInfoSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const UserAlertDefaultListResponseSchema = _UserAlertDefaultListResponseRawSchema as unknown as z.ZodType<Components['schemas']['UserAlertDefaultListResponse']>
+export const UserAlertDefaultListResponseSchema =
+  _UserAlertDefaultListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['UserAlertDefaultListResponse']
+  >
 
-const _UserAlertDefaultResponseRawSchema = z.object({
+const _UserAlertDefaultResponseRawSchema = z
+  .object({
     type: z.literal('user_alert_default_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -2968,66 +4218,91 @@ const _UserAlertDefaultResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: UserAlertDefaultInfoSchema,
-  }).strict()
+  })
+  .strict()
 
-export const UserAlertDefaultResponseSchema = _UserAlertDefaultResponseRawSchema as unknown as z.ZodType<Components['schemas']['UserAlertDefaultResponse']>
+export const UserAlertDefaultResponseSchema =
+  _UserAlertDefaultResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['UserAlertDefaultResponse']
+  >
 
 const _UserDirectoryProfileUserProfileFieldsSchema = z.object({
-    type: z.literal('user_profile'),
-    sequence_id: z.number().int(),
-    public_id: z.string(),
-    timestamp: z.iso.datetime(),
-    session_id: z.string(),
-    topic: z.string().nullable().optional(),
-    username: z.string(),
-    email: z.string().nullable().optional(),
-    role: UserRoleSchema,
-    is_active: z.boolean(),
-    created_at: z.iso.datetime(),
-    operator_public_ids: z.array(z.string()),
-    primary_operator_public_id: z.string().nullable().optional(),
-    active_wallet_public_id: z.string().nullable().optional(),
-    default_language: z.string().nullable().optional(),
-    effective_permissions: z.array(PermissionSchema),
-  })
+  type: z.literal('user_profile'),
+  sequence_id: z.number().int(),
+  public_id: z.string(),
+  timestamp: z.iso.datetime(),
+  session_id: z.string(),
+  topic: z.string().nullable().optional(),
+  username: z.string(),
+  email: z.string().nullable().optional(),
+  role: UserRoleSchema,
+  is_active: z.boolean(),
+  created_at: z.iso.datetime(),
+  operator_public_ids: z.array(z.string()),
+  primary_operator_public_id: z.string().nullable().optional(),
+  active_wallet_public_id: z.string().nullable().optional(),
+  default_language: z.string().nullable().optional(),
+  effective_permissions: z.array(PermissionSchema),
+})
 
-const _UserDirectoryProfileRawSchema = _UserDirectoryProfileUserProfileFieldsSchema.extend({
+const _UserDirectoryProfileRawSchema = _UserDirectoryProfileUserProfileFieldsSchema
+  .extend({
     has_active_delegate_registration: z.boolean(),
-  }).strict()
+  })
+  .strict()
 
-export const UserDirectoryProfileSchema = _UserDirectoryProfileRawSchema as unknown as z.ZodType<Components['schemas']['UserDirectoryProfile']>
+export const UserDirectoryProfileSchema = _UserDirectoryProfileRawSchema as unknown as z.ZodType<
+  Components['schemas']['UserDirectoryProfile']
+>
 
-const _UserProfileRawSchema = _UserDirectoryProfileUserProfileFieldsSchema.extend({
+const _UserProfileRawSchema = _UserDirectoryProfileUserProfileFieldsSchema
+  .extend({
     delegate_public_id: z.string().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const UserProfileSchema = _UserProfileRawSchema as unknown as z.ZodType<Components['schemas']['UserProfile']>
+export const UserProfileSchema = _UserProfileRawSchema as unknown as z.ZodType<
+  Components['schemas']['UserProfile']
+>
 
-const _CreateUserBodyRawSchema = z.object({
+const _CreateUserBodyRawSchema = z
+  .object({
     username: z.string().min(3).max(64),
     email: z.string().max(255).nullable().optional(),
     password: z.string().min(8),
     role: UserRoleSchema,
     is_active: z.boolean().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const CreateUserBodySchema = _CreateUserBodyRawSchema as unknown as z.ZodType<Components['schemas']['CreateUserBody']>
+export const CreateUserBodySchema = _CreateUserBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['CreateUserBody']
+>
 
-const _UpdateUserBodyRawSchema = z.object({
+const _UpdateUserBodyRawSchema = z
+  .object({
     email: z.string().max(255).nullable().optional(),
     role: UserRoleSchema.nullable().optional(),
     is_active: z.boolean().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const UpdateUserBodySchema = _UpdateUserBodyRawSchema as unknown as z.ZodType<Components['schemas']['UpdateUserBody']>
+export const UpdateUserBodySchema = _UpdateUserBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['UpdateUserBody']
+>
 
-const _HTTPValidationErrorRawSchema = z.object({
+const _HTTPValidationErrorRawSchema = z
+  .object({
     detail: z.array(ValidationErrorSchema).optional(),
-  }).strict()
+  })
+  .strict()
 
-export const HTTPValidationErrorSchema = _HTTPValidationErrorRawSchema as unknown as z.ZodType<Components['schemas']['HTTPValidationError']>
+export const HTTPValidationErrorSchema = _HTTPValidationErrorRawSchema as unknown as z.ZodType<
+  Components['schemas']['HTTPValidationError']
+>
 
-const _VenueFeeScheduleListResponseRawSchema = z.object({
+const _VenueFeeScheduleListResponseRawSchema = z
+  .object({
     type: z.literal('venue_fee_schedule_list'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3036,11 +4311,16 @@ const _VenueFeeScheduleListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(VenueFeeScheduleDataSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const VenueFeeScheduleListResponseSchema = _VenueFeeScheduleListResponseRawSchema as unknown as z.ZodType<Components['schemas']['VenueFeeScheduleListResponse']>
+export const VenueFeeScheduleListResponseSchema =
+  _VenueFeeScheduleListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['VenueFeeScheduleListResponse']
+  >
 
-const _WalletListResponseRawSchema = z.object({
+const _WalletListResponseRawSchema = z
+  .object({
     type: z.literal('wallet_list_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3049,11 +4329,15 @@ const _WalletListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(WalletInfoSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const WalletListResponseSchema = _WalletListResponseRawSchema as unknown as z.ZodType<Components['schemas']['WalletListResponse']>
+export const WalletListResponseSchema = _WalletListResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['WalletListResponse']
+>
 
-const _WalletResponseRawSchema = z.object({
+const _WalletResponseRawSchema = z
+  .object({
     type: z.literal('wallet_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3061,11 +4345,15 @@ const _WalletResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: WalletInfoSchema,
-  }).strict()
+  })
+  .strict()
 
-export const WalletResponseSchema = _WalletResponseRawSchema as unknown as z.ZodType<Components['schemas']['WalletResponse']>
+export const WalletResponseSchema = _WalletResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['WalletResponse']
+>
 
-const _WsTokenResponseRawSchema = z.object({
+const _WsTokenResponseRawSchema = z
+  .object({
     type: z.literal('ws_token_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3073,11 +4361,15 @@ const _WsTokenResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: WsTokenDataSchema,
-  }).strict()
+  })
+  .strict()
 
-export const WsTokenResponseSchema = _WsTokenResponseRawSchema as unknown as z.ZodType<Components['schemas']['WsTokenResponse']>
+export const WsTokenResponseSchema = _WsTokenResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['WsTokenResponse']
+>
 
-const _WsStatsDataRawSchema = z.object({
+const _WsStatsDataRawSchema = z
+  .object({
     type: z.literal('ws_stats'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3090,11 +4382,15 @@ const _WsStatsDataRawSchema = z.object({
     topics: z.record(z.string(), TopicMetricSnapshotSchema),
     subscriptions: SubscriptionsStatsSchema,
     config: WsStatsConfigSchema,
-  }).strict()
+  })
+  .strict()
 
-export const WsStatsDataSchema = _WsStatsDataRawSchema as unknown as z.ZodType<Components['schemas']['WsStatsData']>
+export const WsStatsDataSchema = _WsStatsDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['WsStatsData']
+>
 
-const _ZmqHealthDataRawSchema = z.object({
+const _ZmqHealthDataRawSchema = z
+  .object({
     type: z.literal('zmq_health'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3107,11 +4403,15 @@ const _ZmqHealthDataRawSchema = z.object({
     connections: ConnectionStatsSchema,
     message_stats: z.record(z.string(), TopicMetricSnapshotSchema),
     errors: z.array(z.string()),
-  }).strict()
+  })
+  .strict()
 
-export const ZmqHealthDataSchema = _ZmqHealthDataRawSchema as unknown as z.ZodType<Components['schemas']['ZmqHealthData']>
+export const ZmqHealthDataSchema = _ZmqHealthDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['ZmqHealthData']
+>
 
-const _RefreshTokenRequestRawSchema = z.object({
+const _RefreshTokenRequestRawSchema = z
+  .object({
     type: z.literal('refresh_token_request').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3119,11 +4419,15 @@ const _RefreshTokenRequestRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: RefreshTokenPayloadSchema,
-  }).strict()
+  })
+  .strict()
 
-export const RefreshTokenRequestSchema = _RefreshTokenRequestRawSchema as unknown as z.ZodType<Components['schemas']['RefreshTokenRequest']>
+export const RefreshTokenRequestSchema = _RefreshTokenRequestRawSchema as unknown as z.ZodType<
+  Components['schemas']['RefreshTokenRequest']
+>
 
-const _UpdateAuthMeRequestRawSchema = z.object({
+const _UpdateAuthMeRequestRawSchema = z
+  .object({
     type: z.literal('update_auth_me_request').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3131,11 +4435,15 @@ const _UpdateAuthMeRequestRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: UpdateAuthMeBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const UpdateAuthMeRequestSchema = _UpdateAuthMeRequestRawSchema as unknown as z.ZodType<Components['schemas']['UpdateAuthMeRequest']>
+export const UpdateAuthMeRequestSchema = _UpdateAuthMeRequestRawSchema as unknown as z.ZodType<
+  Components['schemas']['UpdateAuthMeRequest']
+>
 
-const _DeactivateUserRequestRawSchema = z.object({
+const _DeactivateUserRequestRawSchema = z
+  .object({
     type: z.literal('deactivate_user_request').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3143,11 +4451,15 @@ const _DeactivateUserRequestRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: DeactivateUserBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const DeactivateUserRequestSchema = _DeactivateUserRequestRawSchema as unknown as z.ZodType<Components['schemas']['DeactivateUserRequest']>
+export const DeactivateUserRequestSchema = _DeactivateUserRequestRawSchema as unknown as z.ZodType<
+  Components['schemas']['DeactivateUserRequest']
+>
 
-const _ChangePasswordRequestRawSchema = z.object({
+const _ChangePasswordRequestRawSchema = z
+  .object({
     type: z.literal('change_password_request').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3155,11 +4467,15 @@ const _ChangePasswordRequestRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: ChangePasswordBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const ChangePasswordRequestSchema = _ChangePasswordRequestRawSchema as unknown as z.ZodType<Components['schemas']['ChangePasswordRequest']>
+export const ChangePasswordRequestSchema = _ChangePasswordRequestRawSchema as unknown as z.ZodType<
+  Components['schemas']['ChangePasswordRequest']
+>
 
-const _AdminResetPasswordRequestRawSchema = z.object({
+const _AdminResetPasswordRequestRawSchema = z
+  .object({
     type: z.literal('admin_reset_password_request').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3167,11 +4483,16 @@ const _AdminResetPasswordRequestRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: AdminResetPasswordBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const AdminResetPasswordRequestSchema = _AdminResetPasswordRequestRawSchema as unknown as z.ZodType<Components['schemas']['AdminResetPasswordRequest']>
+export const AdminResetPasswordRequestSchema =
+  _AdminResetPasswordRequestRawSchema as unknown as z.ZodType<
+    Components['schemas']['AdminResetPasswordRequest']
+  >
 
-const _SettingUpdateRawSchema = z.object({
+const _SettingUpdateRawSchema = z
+  .object({
     type: z.literal('setting_update').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3179,11 +4500,15 @@ const _SettingUpdateRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: SettingUpdateBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const SettingUpdateSchema = _SettingUpdateRawSchema as unknown as z.ZodType<Components['schemas']['SettingUpdate']>
+export const SettingUpdateSchema = _SettingUpdateRawSchema as unknown as z.ZodType<
+  Components['schemas']['SettingUpdate']
+>
 
-const _UpdatePushBetaUsersCommandRawSchema = z.object({
+const _UpdatePushBetaUsersCommandRawSchema = z
+  .object({
     type: z.literal('update_push_beta_users_command').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3191,11 +4516,16 @@ const _UpdatePushBetaUsersCommandRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: PushBetaUsersBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const UpdatePushBetaUsersCommandSchema = _UpdatePushBetaUsersCommandRawSchema as unknown as z.ZodType<Components['schemas']['UpdatePushBetaUsersCommand']>
+export const UpdatePushBetaUsersCommandSchema =
+  _UpdatePushBetaUsersCommandRawSchema as unknown as z.ZodType<
+    Components['schemas']['UpdatePushBetaUsersCommand']
+  >
 
-const _RemoveSettingRequestRawSchema = z.object({
+const _RemoveSettingRequestRawSchema = z
+  .object({
     type: z.literal('remove_setting_request').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3203,11 +4533,15 @@ const _RemoveSettingRequestRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: RemoveSettingBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const RemoveSettingRequestSchema = _RemoveSettingRequestRawSchema as unknown as z.ZodType<Components['schemas']['RemoveSettingRequest']>
+export const RemoveSettingRequestSchema = _RemoveSettingRequestRawSchema as unknown as z.ZodType<
+  Components['schemas']['RemoveSettingRequest']
+>
 
-const _DelegateDeactivateRequestRawSchema = z.object({
+const _DelegateDeactivateRequestRawSchema = z
+  .object({
     type: z.literal('delegate_deactivate_request').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3215,11 +4549,16 @@ const _DelegateDeactivateRequestRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: DelegateDeactivateBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const DelegateDeactivateRequestSchema = _DelegateDeactivateRequestRawSchema as unknown as z.ZodType<Components['schemas']['DelegateDeactivateRequest']>
+export const DelegateDeactivateRequestSchema =
+  _DelegateDeactivateRequestRawSchema as unknown as z.ZodType<
+    Components['schemas']['DelegateDeactivateRequest']
+  >
 
-const _ResearcherDeactivateRequestRawSchema = z.object({
+const _ResearcherDeactivateRequestRawSchema = z
+  .object({
     type: z.literal('researcher_deactivate_request').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3227,11 +4566,16 @@ const _ResearcherDeactivateRequestRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: DelegateDeactivateBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const ResearcherDeactivateRequestSchema = _ResearcherDeactivateRequestRawSchema as unknown as z.ZodType<Components['schemas']['ResearcherDeactivateRequest']>
+export const ResearcherDeactivateRequestSchema =
+  _ResearcherDeactivateRequestRawSchema as unknown as z.ZodType<
+    Components['schemas']['ResearcherDeactivateRequest']
+  >
 
-const _AiReviewDecisionCommandRawSchema = z.object({
+const _AiReviewDecisionCommandRawSchema = z
+  .object({
     type: z.literal('ai_review_decision_command').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3239,11 +4583,16 @@ const _AiReviewDecisionCommandRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: AiReviewDecisionRequestSchema,
-  }).strict()
+  })
+  .strict()
 
-export const AiReviewDecisionCommandSchema = _AiReviewDecisionCommandRawSchema as unknown as z.ZodType<Components['schemas']['AiReviewDecisionCommand']>
+export const AiReviewDecisionCommandSchema =
+  _AiReviewDecisionCommandRawSchema as unknown as z.ZodType<
+    Components['schemas']['AiReviewDecisionCommand']
+  >
 
-const _UpdateUserAlertDefaultCommandRawSchema = z.object({
+const _UpdateUserAlertDefaultCommandRawSchema = z
+  .object({
     type: z.literal('update_user_alert_default_command').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3251,11 +4600,16 @@ const _UpdateUserAlertDefaultCommandRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: UserAlertDefaultBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const UpdateUserAlertDefaultCommandSchema = _UpdateUserAlertDefaultCommandRawSchema as unknown as z.ZodType<Components['schemas']['UpdateUserAlertDefaultCommand']>
+export const UpdateUserAlertDefaultCommandSchema =
+  _UpdateUserAlertDefaultCommandRawSchema as unknown as z.ZodType<
+    Components['schemas']['UpdateUserAlertDefaultCommand']
+  >
 
-const _RegisterAndroidDeviceCommandRawSchema = z.object({
+const _RegisterAndroidDeviceCommandRawSchema = z
+  .object({
     type: z.literal('register_android_device_command').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3263,11 +4617,16 @@ const _RegisterAndroidDeviceCommandRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: RegisterAndroidDeviceBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const RegisterAndroidDeviceCommandSchema = _RegisterAndroidDeviceCommandRawSchema as unknown as z.ZodType<Components['schemas']['RegisterAndroidDeviceCommand']>
+export const RegisterAndroidDeviceCommandSchema =
+  _RegisterAndroidDeviceCommandRawSchema as unknown as z.ZodType<
+    Components['schemas']['RegisterAndroidDeviceCommand']
+  >
 
-const _BacktestCompareRequestRawSchema = z.object({
+const _BacktestCompareRequestRawSchema = z
+  .object({
     type: z.literal('backtest_compare_request').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3275,11 +4634,16 @@ const _BacktestCompareRequestRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: BacktestCompareBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const BacktestCompareRequestSchema = _BacktestCompareRequestRawSchema as unknown as z.ZodType<Components['schemas']['BacktestCompareRequest']>
+export const BacktestCompareRequestSchema =
+  _BacktestCompareRequestRawSchema as unknown as z.ZodType<
+    Components['schemas']['BacktestCompareRequest']
+  >
 
-const _BacktestCancelCommandRawSchema = z.object({
+const _BacktestCancelCommandRawSchema = z
+  .object({
     type: z.literal('backtest_cancel_command').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3287,11 +4651,15 @@ const _BacktestCancelCommandRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: BacktestCancelBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const BacktestCancelCommandSchema = _BacktestCancelCommandRawSchema as unknown as z.ZodType<Components['schemas']['BacktestCancelCommand']>
+export const BacktestCancelCommandSchema = _BacktestCancelCommandRawSchema as unknown as z.ZodType<
+  Components['schemas']['BacktestCancelCommand']
+>
 
-const _RotateCredentialCommandRawSchema = z.object({
+const _RotateCredentialCommandRawSchema = z
+  .object({
     type: z.literal('rotate_credential_command').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3299,11 +4667,16 @@ const _RotateCredentialCommandRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: RotateCredentialBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const RotateCredentialCommandSchema = _RotateCredentialCommandRawSchema as unknown as z.ZodType<Components['schemas']['RotateCredentialCommand']>
+export const RotateCredentialCommandSchema =
+  _RotateCredentialCommandRawSchema as unknown as z.ZodType<
+    Components['schemas']['RotateCredentialCommand']
+  >
 
-const _RegisterDeviceCommandRawSchema = z.object({
+const _RegisterDeviceCommandRawSchema = z
+  .object({
     type: z.literal('register_device_command').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3311,11 +4684,15 @@ const _RegisterDeviceCommandRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: RegisterDeviceBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const RegisterDeviceCommandSchema = _RegisterDeviceCommandRawSchema as unknown as z.ZodType<Components['schemas']['RegisterDeviceCommand']>
+export const RegisterDeviceCommandSchema = _RegisterDeviceCommandRawSchema as unknown as z.ZodType<
+  Components['schemas']['RegisterDeviceCommand']
+>
 
-const _UpdateDevicePrefCommandRawSchema = z.object({
+const _UpdateDevicePrefCommandRawSchema = z
+  .object({
     type: z.literal('update_device_pref_command').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3323,11 +4700,16 @@ const _UpdateDevicePrefCommandRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: DeviceAlertPrefBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const UpdateDevicePrefCommandSchema = _UpdateDevicePrefCommandRawSchema as unknown as z.ZodType<Components['schemas']['UpdateDevicePrefCommand']>
+export const UpdateDevicePrefCommandSchema =
+  _UpdateDevicePrefCommandRawSchema as unknown as z.ZodType<
+    Components['schemas']['UpdateDevicePrefCommand']
+  >
 
-const _RevokeDevicePrefCommandRawSchema = z.object({
+const _RevokeDevicePrefCommandRawSchema = z
+  .object({
     type: z.literal('revoke_device_pref_command').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3335,11 +4717,16 @@ const _RevokeDevicePrefCommandRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: RevokeDevicePrefBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const RevokeDevicePrefCommandSchema = _RevokeDevicePrefCommandRawSchema as unknown as z.ZodType<Components['schemas']['RevokeDevicePrefCommand']>
+export const RevokeDevicePrefCommandSchema =
+  _RevokeDevicePrefCommandRawSchema as unknown as z.ZodType<
+    Components['schemas']['RevokeDevicePrefCommand']
+  >
 
-const _BracketCreateCommandRawSchema = z.object({
+const _BracketCreateCommandRawSchema = z
+  .object({
     type: z.literal('create_bracket_command').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3347,11 +4734,15 @@ const _BracketCreateCommandRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: BracketCreateBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const BracketCreateCommandSchema = _BracketCreateCommandRawSchema as unknown as z.ZodType<Components['schemas']['BracketCreateCommand']>
+export const BracketCreateCommandSchema = _BracketCreateCommandRawSchema as unknown as z.ZodType<
+  Components['schemas']['BracketCreateCommand']
+>
 
-const _BracketCancelCommandRawSchema = z.object({
+const _BracketCancelCommandRawSchema = z
+  .object({
     type: z.literal('cancel_bracket_command').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3359,11 +4750,15 @@ const _BracketCancelCommandRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: BracketCancelBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const BracketCancelCommandSchema = _BracketCancelCommandRawSchema as unknown as z.ZodType<Components['schemas']['BracketCancelCommand']>
+export const BracketCancelCommandSchema = _BracketCancelCommandRawSchema as unknown as z.ZodType<
+  Components['schemas']['BracketCancelCommand']
+>
 
-const _ConsentApproveRequestRawSchema = z.object({
+const _ConsentApproveRequestRawSchema = z
+  .object({
     type: z.literal('mcp_oauth_consent_approve_request').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3371,11 +4766,15 @@ const _ConsentApproveRequestRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: ConsentApproveBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const ConsentApproveRequestSchema = _ConsentApproveRequestRawSchema as unknown as z.ZodType<Components['schemas']['ConsentApproveRequest']>
+export const ConsentApproveRequestSchema = _ConsentApproveRequestRawSchema as unknown as z.ZodType<
+  Components['schemas']['ConsentApproveRequest']
+>
 
-const _ConsentDenyRequestRawSchema = z.object({
+const _ConsentDenyRequestRawSchema = z
+  .object({
     type: z.literal('mcp_oauth_consent_deny_request').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3383,11 +4782,15 @@ const _ConsentDenyRequestRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: ConsentDenyBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const ConsentDenyRequestSchema = _ConsentDenyRequestRawSchema as unknown as z.ZodType<Components['schemas']['ConsentDenyRequest']>
+export const ConsentDenyRequestSchema = _ConsentDenyRequestRawSchema as unknown as z.ZodType<
+  Components['schemas']['ConsentDenyRequest']
+>
 
-const _CreateOperatorCommandRawSchema = z.object({
+const _CreateOperatorCommandRawSchema = z
+  .object({
     type: z.literal('create_operator_command').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3395,11 +4798,15 @@ const _CreateOperatorCommandRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: CreateOperatorBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const CreateOperatorCommandSchema = _CreateOperatorCommandRawSchema as unknown as z.ZodType<Components['schemas']['CreateOperatorCommand']>
+export const CreateOperatorCommandSchema = _CreateOperatorCommandRawSchema as unknown as z.ZodType<
+  Components['schemas']['CreateOperatorCommand']
+>
 
-const _CreateOrderCommandRawSchema = z.object({
+const _CreateOrderCommandRawSchema = z
+  .object({
     type: z.literal('create_order_command').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3407,11 +4814,15 @@ const _CreateOrderCommandRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: CreateOrderBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const CreateOrderCommandSchema = _CreateOrderCommandRawSchema as unknown as z.ZodType<Components['schemas']['CreateOrderCommand']>
+export const CreateOrderCommandSchema = _CreateOrderCommandRawSchema as unknown as z.ZodType<
+  Components['schemas']['CreateOrderCommand']
+>
 
-const _CancelOrderCommandRawSchema = z.object({
+const _CancelOrderCommandRawSchema = z
+  .object({
     type: z.literal('cancel_order_command').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3419,11 +4830,15 @@ const _CancelOrderCommandRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: CancelOrderBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const CancelOrderCommandSchema = _CancelOrderCommandRawSchema as unknown as z.ZodType<Components['schemas']['CancelOrderCommand']>
+export const CancelOrderCommandSchema = _CancelOrderCommandRawSchema as unknown as z.ZodType<
+  Components['schemas']['CancelOrderCommand']
+>
 
-const _ProcessDesiredStateRequestRawSchema = z.object({
+const _ProcessDesiredStateRequestRawSchema = z
+  .object({
     type: z.literal('process_desired_state_request').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3431,11 +4846,16 @@ const _ProcessDesiredStateRequestRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: ProcessDesiredStateBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const ProcessDesiredStateRequestSchema = _ProcessDesiredStateRequestRawSchema as unknown as z.ZodType<Components['schemas']['ProcessDesiredStateRequest']>
+export const ProcessDesiredStateRequestSchema =
+  _ProcessDesiredStateRequestRawSchema as unknown as z.ZodType<
+    Components['schemas']['ProcessDesiredStateRequest']
+  >
 
-const _ProcessConfigScopeRequestRawSchema = z.object({
+const _ProcessConfigScopeRequestRawSchema = z
+  .object({
     type: z.literal('process_config_scope_request').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3443,11 +4863,16 @@ const _ProcessConfigScopeRequestRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: ProcessConfigScopeBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const ProcessConfigScopeRequestSchema = _ProcessConfigScopeRequestRawSchema as unknown as z.ZodType<Components['schemas']['ProcessConfigScopeRequest']>
+export const ProcessConfigScopeRequestSchema =
+  _ProcessConfigScopeRequestRawSchema as unknown as z.ZodType<
+    Components['schemas']['ProcessConfigScopeRequest']
+  >
 
-const _CreateScopeGrantCommandRawSchema = z.object({
+const _CreateScopeGrantCommandRawSchema = z
+  .object({
     type: z.literal('create_scope_grant_command').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3455,11 +4880,16 @@ const _CreateScopeGrantCommandRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: CreateScopeGrantBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const CreateScopeGrantCommandSchema = _CreateScopeGrantCommandRawSchema as unknown as z.ZodType<Components['schemas']['CreateScopeGrantCommand']>
+export const CreateScopeGrantCommandSchema =
+  _CreateScopeGrantCommandRawSchema as unknown as z.ZodType<
+    Components['schemas']['CreateScopeGrantCommand']
+  >
 
-const _HandoverScopeGrantCommandRawSchema = z.object({
+const _HandoverScopeGrantCommandRawSchema = z
+  .object({
     type: z.literal('handover_scope_grant_command').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3467,11 +4897,16 @@ const _HandoverScopeGrantCommandRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: HandoverScopeGrantBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const HandoverScopeGrantCommandSchema = _HandoverScopeGrantCommandRawSchema as unknown as z.ZodType<Components['schemas']['HandoverScopeGrantCommand']>
+export const HandoverScopeGrantCommandSchema =
+  _HandoverScopeGrantCommandRawSchema as unknown as z.ZodType<
+    Components['schemas']['HandoverScopeGrantCommand']
+  >
 
-const _RevokeScopeGrantCommandRawSchema = z.object({
+const _RevokeScopeGrantCommandRawSchema = z
+  .object({
     type: z.literal('revoke_scope_grant_command').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3479,11 +4914,16 @@ const _RevokeScopeGrantCommandRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: RevokeScopeGrantBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const RevokeScopeGrantCommandSchema = _RevokeScopeGrantCommandRawSchema as unknown as z.ZodType<Components['schemas']['RevokeScopeGrantCommand']>
+export const RevokeScopeGrantCommandSchema =
+  _RevokeScopeGrantCommandRawSchema as unknown as z.ZodType<
+    Components['schemas']['RevokeScopeGrantCommand']
+  >
 
-const _TrailingStopCreateCommandRawSchema = z.object({
+const _TrailingStopCreateCommandRawSchema = z
+  .object({
     type: z.literal('create_trailing_stop_command').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3491,11 +4931,16 @@ const _TrailingStopCreateCommandRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: TrailingStopCreateBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const TrailingStopCreateCommandSchema = _TrailingStopCreateCommandRawSchema as unknown as z.ZodType<Components['schemas']['TrailingStopCreateCommand']>
+export const TrailingStopCreateCommandSchema =
+  _TrailingStopCreateCommandRawSchema as unknown as z.ZodType<
+    Components['schemas']['TrailingStopCreateCommand']
+  >
 
-const _TrailingStopCancelCommandRawSchema = z.object({
+const _TrailingStopCancelCommandRawSchema = z
+  .object({
     type: z.literal('cancel_trailing_stop_command').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3503,11 +4948,16 @@ const _TrailingStopCancelCommandRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: TrailingStopCancelBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const TrailingStopCancelCommandSchema = _TrailingStopCancelCommandRawSchema as unknown as z.ZodType<Components['schemas']['TrailingStopCancelCommand']>
+export const TrailingStopCancelCommandSchema =
+  _TrailingStopCancelCommandRawSchema as unknown as z.ZodType<
+    Components['schemas']['TrailingStopCancelCommand']
+  >
 
-const _CreateWalletCommandRawSchema = z.object({
+const _CreateWalletCommandRawSchema = z
+  .object({
     type: z.literal('create_wallet_command').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3515,11 +4965,15 @@ const _CreateWalletCommandRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: CreateWalletBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const CreateWalletCommandSchema = _CreateWalletCommandRawSchema as unknown as z.ZodType<Components['schemas']['CreateWalletCommand']>
+export const CreateWalletCommandSchema = _CreateWalletCommandRawSchema as unknown as z.ZodType<
+  Components['schemas']['CreateWalletCommand']
+>
 
-const _AndroidPushConfigResponseRawSchema = z.object({
+const _AndroidPushConfigResponseRawSchema = z
+  .object({
     type: z.literal('android_push_config_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3527,11 +4981,16 @@ const _AndroidPushConfigResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: AndroidPushConfigInfoSchema,
-  }).strict()
+  })
+  .strict()
 
-export const AndroidPushConfigResponseSchema = _AndroidPushConfigResponseRawSchema as unknown as z.ZodType<Components['schemas']['AndroidPushConfigResponse']>
+export const AndroidPushConfigResponseSchema =
+  _AndroidPushConfigResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['AndroidPushConfigResponse']
+  >
 
-const _CachedCandlesResponseRawSchema = z.object({
+const _CachedCandlesResponseRawSchema = z
+  .object({
     type: z.literal('cached_candles'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3539,11 +4998,15 @@ const _CachedCandlesResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: CachedCandlesPayloadSchema,
-  }).strict()
+  })
+  .strict()
 
-export const CachedCandlesResponseSchema = _CachedCandlesResponseRawSchema as unknown as z.ZodType<Components['schemas']['CachedCandlesResponse']>
+export const CachedCandlesResponseSchema = _CachedCandlesResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['CachedCandlesResponse']
+>
 
-const _ListedCachedStatsResponseRawSchema = z.object({
+const _ListedCachedStatsResponseRawSchema = z
+  .object({
     type: z.literal('listed_cached_stats'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3551,11 +5014,16 @@ const _ListedCachedStatsResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: ListedCachedStatsPayloadSchema,
-  }).strict()
+  })
+  .strict()
 
-export const ListedCachedStatsResponseSchema = _ListedCachedStatsResponseRawSchema as unknown as z.ZodType<Components['schemas']['ListedCachedStatsResponse']>
+export const ListedCachedStatsResponseSchema =
+  _ListedCachedStatsResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['ListedCachedStatsResponse']
+  >
 
-const _ConsentRequestResponseRawSchema = z.object({
+const _ConsentRequestResponseRawSchema = z
+  .object({
     type: z.literal('mcp_oauth_consent_request'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3563,11 +5031,16 @@ const _ConsentRequestResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: ConsentRequestDetailSchema,
-  }).strict()
+  })
+  .strict()
 
-export const ConsentRequestResponseSchema = _ConsentRequestResponseRawSchema as unknown as z.ZodType<Components['schemas']['ConsentRequestResponse']>
+export const ConsentRequestResponseSchema =
+  _ConsentRequestResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['ConsentRequestResponse']
+  >
 
-const _EgressHealthDataRawSchema = z.object({
+const _EgressHealthDataRawSchema = z
+  .object({
     type: z.literal('egress_health'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3580,11 +5053,15 @@ const _EgressHealthDataRawSchema = z.object({
     private_on_fallback: z.boolean(),
     containers: z.array(EgressContainerSummarySchema).optional(),
     routes: z.array(EgressRouteStatusSnapshotSchema).optional(),
-  }).strict()
+  })
+  .strict()
 
-export const EgressHealthDataSchema = _EgressHealthDataRawSchema as unknown as z.ZodType<Components['schemas']['EgressHealthData']>
+export const EgressHealthDataSchema = _EgressHealthDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['EgressHealthData']
+>
 
-const _MarketSnapshotFreshnessDataRawSchema = z.object({
+const _MarketSnapshotFreshnessDataRawSchema = z
+  .object({
     type: z.literal('market_snapshot_freshness'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3599,11 +5076,16 @@ const _MarketSnapshotFreshnessDataRawSchema = z.object({
     unresolved_fx_currencies: z.array(z.string()),
     instruments: z.array(MarketSnapshotFreshnessItemSchema),
     excluded_fx_instruments: z.array(ExcludedMarketSnapshotFxInstrumentSchema),
-  }).strict()
+  })
+  .strict()
 
-export const MarketSnapshotFreshnessDataSchema = _MarketSnapshotFreshnessDataRawSchema as unknown as z.ZodType<Components['schemas']['MarketSnapshotFreshnessData']>
+export const MarketSnapshotFreshnessDataSchema =
+  _MarketSnapshotFreshnessDataRawSchema as unknown as z.ZodType<
+    Components['schemas']['MarketSnapshotFreshnessData']
+  >
 
-const _HealthCheckDataRawSchema = z.object({
+const _HealthCheckDataRawSchema = z
+  .object({
     type: z.literal('health_check'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3615,21 +5097,29 @@ const _HealthCheckDataRawSchema = z.object({
     connections: ConnectionStatsSchema,
     topics: HealthTopicsSchema,
     gap_detection: GapDetectionStatsSchema,
-  }).strict()
+  })
+  .strict()
 
-export const HealthCheckDataSchema = _HealthCheckDataRawSchema as unknown as z.ZodType<Components['schemas']['HealthCheckData']>
+export const HealthCheckDataSchema = _HealthCheckDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['HealthCheckData']
+>
 
-const _LiveHaltSweepReportRawSchema = z.object({
+const _LiveHaltSweepReportRawSchema = z
+  .object({
     state: LiveHaltStateSchema,
     already_latched: z.boolean(),
     results: z.array(LiveHaltCancelResultSchema),
     sweep_error: z.string().nullable().optional(),
     protection: HaltProtectionSchema,
-  }).strict()
+  })
+  .strict()
 
-export const LiveHaltSweepReportSchema = _LiveHaltSweepReportRawSchema as unknown as z.ZodType<Components['schemas']['LiveHaltSweepReport']>
+export const LiveHaltSweepReportSchema = _LiveHaltSweepReportRawSchema as unknown as z.ZodType<
+  Components['schemas']['LiveHaltSweepReport']
+>
 
-const _MarketFeedHealthResponseRawSchema = z.object({
+const _MarketFeedHealthResponseRawSchema = z
+  .object({
     type: z.literal('market_feed_health'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3637,11 +5127,16 @@ const _MarketFeedHealthResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: MarketFeedHealthPayloadSchema,
-  }).strict()
+  })
+  .strict()
 
-export const MarketFeedHealthResponseSchema = _MarketFeedHealthResponseRawSchema as unknown as z.ZodType<Components['schemas']['MarketFeedHealthResponse']>
+export const MarketFeedHealthResponseSchema =
+  _MarketFeedHealthResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['MarketFeedHealthResponse']
+  >
 
-const _LiveLossStatusRawSchema = z.object({
+const _LiveLossStatusRawSchema = z
+  .object({
     wallet_public_id: z.string(),
     account_id: z.string().nullable(),
     limit_eur: z.string(),
@@ -3654,11 +5149,15 @@ const _LiveLossStatusRawSchema = z.object({
     exposure_block: z.string().nullable(),
     pending_funding: z.array(LossFundingStatusSchema),
     other_account_budgets: z.array(OtherAccountBudgetSchema),
-  }).strict()
+  })
+  .strict()
 
-export const LiveLossStatusSchema = _LiveLossStatusRawSchema as unknown as z.ZodType<Components['schemas']['LiveLossStatus']>
+export const LiveLossStatusSchema = _LiveLossStatusRawSchema as unknown as z.ZodType<
+  Components['schemas']['LiveLossStatus']
+>
 
-const _MarketDataCoverageResponseRawSchema = z.object({
+const _MarketDataCoverageResponseRawSchema = z
+  .object({
     type: z.literal('market_data_coverage'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3666,19 +5165,29 @@ const _MarketDataCoverageResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: MarketDataCoveragePayloadSchema,
-  }).strict()
+  })
+  .strict()
 
-export const MarketDataCoverageResponseSchema = _MarketDataCoverageResponseRawSchema as unknown as z.ZodType<Components['schemas']['MarketDataCoverageResponse']>
+export const MarketDataCoverageResponseSchema =
+  _MarketDataCoverageResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['MarketDataCoverageResponse']
+  >
 
-const _MarketViewOverviewResponseRawSchema = z.object({
+const _MarketViewOverviewResponseRawSchema = z
+  .object({
     active_view: MarketViewReadItemSchema.nullable(),
     views: z.array(MarketViewReadItemSchema),
     recent_rounds: z.array(AiResearchRoundItemSchema),
-  }).strict()
+  })
+  .strict()
 
-export const MarketViewOverviewResponseSchema = _MarketViewOverviewResponseRawSchema as unknown as z.ZodType<Components['schemas']['MarketViewOverviewResponse']>
+export const MarketViewOverviewResponseSchema =
+  _MarketViewOverviewResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['MarketViewOverviewResponse']
+  >
 
-const _PairedExecutionIncidentRawSchema = z.object({
+const _PairedExecutionIncidentRawSchema = z
+  .object({
     type: z.literal('paired_execution_incident'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3691,11 +5200,16 @@ const _PairedExecutionIncidentRawSchema = z.object({
     halt: PairedHaltInfoSchema.nullable(),
     halt_missing: z.boolean(),
     groups: z.array(PairedGroupIncidentSchema),
-  }).strict()
+  })
+  .strict()
 
-export const PairedExecutionIncidentSchema = _PairedExecutionIncidentRawSchema as unknown as z.ZodType<Components['schemas']['PairedExecutionIncident']>
+export const PairedExecutionIncidentSchema =
+  _PairedExecutionIncidentRawSchema as unknown as z.ZodType<
+    Components['schemas']['PairedExecutionIncident']
+  >
 
-const _PairedGroupTerminalizeResponseRawSchema = z.object({
+const _PairedGroupTerminalizeResponseRawSchema = z
+  .object({
     type: z.literal('paired_group_terminalize_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3703,11 +5217,16 @@ const _PairedGroupTerminalizeResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: PairedGroupIncidentSchema,
-  }).strict()
+  })
+  .strict()
 
-export const PairedGroupTerminalizeResponseSchema = _PairedGroupTerminalizeResponseRawSchema as unknown as z.ZodType<Components['schemas']['PairedGroupTerminalizeResponse']>
+export const PairedGroupTerminalizeResponseSchema =
+  _PairedGroupTerminalizeResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['PairedGroupTerminalizeResponse']
+  >
 
-const _LoginRequestRawSchema = z.object({
+const _LoginRequestRawSchema = z
+  .object({
     type: z.literal('login_request').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3715,11 +5234,15 @@ const _LoginRequestRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: LoginBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const LoginRequestSchema = _LoginRequestRawSchema as unknown as z.ZodType<Components['schemas']['LoginRequest']>
+export const LoginRequestSchema = _LoginRequestRawSchema as unknown as z.ZodType<
+  Components['schemas']['LoginRequest']
+>
 
-const _ResearcherCreateRequestRawSchema = z.object({
+const _ResearcherCreateRequestRawSchema = z
+  .object({
     type: z.literal('researcher_create_request').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3727,22 +5250,38 @@ const _ResearcherCreateRequestRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: ResearcherCreateBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const ResearcherCreateRequestSchema = _ResearcherCreateRequestRawSchema as unknown as z.ZodType<Components['schemas']['ResearcherCreateRequest']>
+export const ResearcherCreateRequestSchema =
+  _ResearcherCreateRequestRawSchema as unknown as z.ZodType<
+    Components['schemas']['ResearcherCreateRequest']
+  >
 
-const _PnlExecutionHistoryDataRawSchema = z.object({
+const _PnlExecutionHistoryDataRawSchema = z
+  .object({
     status: PnlExecutionHistoryStatusSchema,
     corrections: z.array(PnlExecutionCorrectionDataSchema),
-  }).strict()
+  })
+  .strict()
 
-export const PnlExecutionHistoryDataSchema = _PnlExecutionHistoryDataRawSchema as unknown as z.ZodType<Components['schemas']['PnlExecutionHistoryData']>
+export const PnlExecutionHistoryDataSchema =
+  _PnlExecutionHistoryDataRawSchema as unknown as z.ZodType<
+    Components['schemas']['PnlExecutionHistoryData']
+  >
 
-const _PnlTimelineMarkerDataRawSchema = z.union([PnlFillMarkerDataSchema, PnlSignalMarkerDataSchema, PnlAiDecisionMarkerDataSchema])
+const _PnlTimelineMarkerDataRawSchema = z.union([
+  PnlFillMarkerDataSchema,
+  PnlSignalMarkerDataSchema,
+  PnlAiDecisionMarkerDataSchema,
+])
 
-export const PnlTimelineMarkerDataSchema = _PnlTimelineMarkerDataRawSchema as unknown as z.ZodType<Components['schemas']['PnlTimelineMarkerData']>
+export const PnlTimelineMarkerDataSchema = _PnlTimelineMarkerDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['PnlTimelineMarkerData']
+>
 
-const _PnlTimelinePointDataRawSchema = z.object({
+const _PnlTimelinePointDataRawSchema = z
+  .object({
     point_time: z.iso.datetime(),
     realized_pnl: z.number().nullable(),
     fee_pnl: z.number().nullable(),
@@ -3764,11 +5303,15 @@ const _PnlTimelinePointDataRawSchema = z.object({
     absorber_deviation_ulps: z.number().nullable().optional(),
     instrument_absorber_id: z.string().nullable().optional(),
     attribution_absorber_key: PnlAttributionKeyDataSchema.nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const PnlTimelinePointDataSchema = _PnlTimelinePointDataRawSchema as unknown as z.ZodType<Components['schemas']['PnlTimelinePointData']>
+export const PnlTimelinePointDataSchema = _PnlTimelinePointDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['PnlTimelinePointData']
+>
 
-const _CreateCredentialCommandRawSchema = z.object({
+const _CreateCredentialCommandRawSchema = z
+  .object({
     type: z.literal('create_credential_command').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3776,11 +5319,16 @@ const _CreateCredentialCommandRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: CreateCredentialBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const CreateCredentialCommandSchema = _CreateCredentialCommandRawSchema as unknown as z.ZodType<Components['schemas']['CreateCredentialCommand']>
+export const CreateCredentialCommandSchema =
+  _CreateCredentialCommandRawSchema as unknown as z.ZodType<
+    Components['schemas']['CreateCredentialCommand']
+  >
 
-const _ProcessCreateResponseRawSchema = z.object({
+const _ProcessCreateResponseRawSchema = z
+  .object({
     type: z.literal('process_create_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3788,11 +5336,15 @@ const _ProcessCreateResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: ProcessCreateDataSchema,
-  }).strict()
+  })
+  .strict()
 
-export const ProcessCreateResponseSchema = _ProcessCreateResponseRawSchema as unknown as z.ZodType<Components['schemas']['ProcessCreateResponse']>
+export const ProcessCreateResponseSchema = _ProcessCreateResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['ProcessCreateResponse']
+>
 
-const _ProcessSummaryResponseRawSchema = z.object({
+const _ProcessSummaryResponseRawSchema = z
+  .object({
     type: z.literal('process_summary_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3800,11 +5352,16 @@ const _ProcessSummaryResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: ProcessSummaryDataSchema,
-  }).strict()
+  })
+  .strict()
 
-export const ProcessSummaryResponseSchema = _ProcessSummaryResponseRawSchema as unknown as z.ZodType<Components['schemas']['ProcessSummaryResponse']>
+export const ProcessSummaryResponseSchema =
+  _ProcessSummaryResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['ProcessSummaryResponse']
+  >
 
-const _CredentialReconciliationMethodResponseRawSchema = z.object({
+const _CredentialReconciliationMethodResponseRawSchema = z
+  .object({
     type: z.literal('credential_reconciliation_method_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3812,11 +5369,16 @@ const _CredentialReconciliationMethodResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: CredentialReconciliationMethodInfoSchema,
-  }).strict()
+  })
+  .strict()
 
-export const CredentialReconciliationMethodResponseSchema = _CredentialReconciliationMethodResponseRawSchema as unknown as z.ZodType<Components['schemas']['CredentialReconciliationMethodResponse']>
+export const CredentialReconciliationMethodResponseSchema =
+  _CredentialReconciliationMethodResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['CredentialReconciliationMethodResponse']
+  >
 
-const _SetCredentialReconciliationMethodCommandRawSchema = z.object({
+const _SetCredentialReconciliationMethodCommandRawSchema = z
+  .object({
     type: z.literal('set_credential_reconciliation_method_command').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3824,19 +5386,29 @@ const _SetCredentialReconciliationMethodCommandRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: SetCredentialReconciliationMethodBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const SetCredentialReconciliationMethodCommandSchema = _SetCredentialReconciliationMethodCommandRawSchema as unknown as z.ZodType<Components['schemas']['SetCredentialReconciliationMethodCommand']>
+export const SetCredentialReconciliationMethodCommandSchema =
+  _SetCredentialReconciliationMethodCommandRawSchema as unknown as z.ZodType<
+    Components['schemas']['SetCredentialReconciliationMethodCommand']
+  >
 
-const _RelatedInstrumentsPayloadDataRawSchema = z.object({
+const _RelatedInstrumentsPayloadDataRawSchema = z
+  .object({
     selected: RelatedInstrumentsSelectedSchema,
     underlying: RelatedInstrumentsUnderlyingSchema.nullable(),
     groups: z.array(RelatedInstrumentsGroupSchema),
-  }).strict()
+  })
+  .strict()
 
-export const RelatedInstrumentsPayloadDataSchema = _RelatedInstrumentsPayloadDataRawSchema as unknown as z.ZodType<Components['schemas']['RelatedInstrumentsPayloadData']>
+export const RelatedInstrumentsPayloadDataSchema =
+  _RelatedInstrumentsPayloadDataRawSchema as unknown as z.ZodType<
+    Components['schemas']['RelatedInstrumentsPayloadData']
+  >
 
-const _ResearcherCreatedResponseRawSchema = z.object({
+const _ResearcherCreatedResponseRawSchema = z
+  .object({
     type: z.literal('researcher_created_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3844,11 +5416,16 @@ const _ResearcherCreatedResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: ResearcherCreatedPayloadSchema,
-  }).strict()
+  })
+  .strict()
 
-export const ResearcherCreatedResponseSchema = _ResearcherCreatedResponseRawSchema as unknown as z.ZodType<Components['schemas']['ResearcherCreatedResponse']>
+export const ResearcherCreatedResponseSchema =
+  _ResearcherCreatedResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['ResearcherCreatedResponse']
+  >
 
-const _RestRateResponseRawSchema = z.object({
+const _RestRateResponseRawSchema = z
+  .object({
     type: z.literal('rest_rate_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3856,11 +5433,15 @@ const _RestRateResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: RestRateDataSchema,
-  }).strict()
+  })
+  .strict()
 
-export const RestRateResponseSchema = _RestRateResponseRawSchema as unknown as z.ZodType<Components['schemas']['RestRateResponse']>
+export const RestRateResponseSchema = _RestRateResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['RestRateResponse']
+>
 
-const _RetentionRunResponseRawSchema = z.object({
+const _RetentionRunResponseRawSchema = z
+  .object({
     type: z.literal('retention_run_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3868,11 +5449,15 @@ const _RetentionRunResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: RetentionRunDataSchema,
-  }).strict()
+  })
+  .strict()
 
-export const RetentionRunResponseSchema = _RetentionRunResponseRawSchema as unknown as z.ZodType<Components['schemas']['RetentionRunResponse']>
+export const RetentionRunResponseSchema = _RetentionRunResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['RetentionRunResponse']
+>
 
-const _SystemMetricsResponseRawSchema = z.object({
+const _SystemMetricsResponseRawSchema = z
+  .object({
     type: z.literal('system_metrics_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3880,11 +5465,15 @@ const _SystemMetricsResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: SystemMetricsDataSchema,
-  }).strict()
+  })
+  .strict()
 
-export const SystemMetricsResponseSchema = _SystemMetricsResponseRawSchema as unknown as z.ZodType<Components['schemas']['SystemMetricsResponse']>
+export const SystemMetricsResponseSchema = _SystemMetricsResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['SystemMetricsResponse']
+>
 
-const _SystemMetricsHistoryResponseRawSchema = z.object({
+const _SystemMetricsHistoryResponseRawSchema = z
+  .object({
     type: z.literal('system_metrics_history_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3893,11 +5482,16 @@ const _SystemMetricsHistoryResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(SystemMetricsHistoryItemSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const SystemMetricsHistoryResponseSchema = _SystemMetricsHistoryResponseRawSchema as unknown as z.ZodType<Components['schemas']['SystemMetricsHistoryResponse']>
+export const SystemMetricsHistoryResponseSchema =
+  _SystemMetricsHistoryResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['SystemMetricsHistoryResponse']
+  >
 
-const _HandoverScopeGrantResponseRawSchema = z.object({
+const _HandoverScopeGrantResponseRawSchema = z
+  .object({
     type: z.literal('handover_scope_grant_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3905,11 +5499,16 @@ const _HandoverScopeGrantResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: HandoverScopeGrantResultSchema,
-  }).strict()
+  })
+  .strict()
 
-export const HandoverScopeGrantResponseSchema = _HandoverScopeGrantResponseRawSchema as unknown as z.ZodType<Components['schemas']['HandoverScopeGrantResponse']>
+export const HandoverScopeGrantResponseSchema =
+  _HandoverScopeGrantResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['HandoverScopeGrantResponse']
+  >
 
-const _DbStatsResponseRawSchema = z.object({
+const _DbStatsResponseRawSchema = z
+  .object({
     type: z.literal('db_stats_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3917,11 +5516,15 @@ const _DbStatsResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: DbStatsDataSchema,
-  }).strict()
+  })
+  .strict()
 
-export const DbStatsResponseSchema = _DbStatsResponseRawSchema as unknown as z.ZodType<Components['schemas']['DbStatsResponse']>
+export const DbStatsResponseSchema = _DbStatsResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['DbStatsResponse']
+>
 
-const _UserDirectoryResponseRawSchema = z.object({
+const _UserDirectoryResponseRawSchema = z
+  .object({
     type: z.literal('user_list'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3930,11 +5533,15 @@ const _UserDirectoryResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(UserDirectoryProfileSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const UserDirectoryResponseSchema = _UserDirectoryResponseRawSchema as unknown as z.ZodType<Components['schemas']['UserDirectoryResponse']>
+export const UserDirectoryResponseSchema = _UserDirectoryResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['UserDirectoryResponse']
+>
 
-const _LoginDataRawSchema = z.object({
+const _LoginDataRawSchema = z
+  .object({
     type: z.literal('login'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3946,11 +5553,15 @@ const _LoginDataRawSchema = z.object({
     user: UserProfileSchema,
     access_token: z.string().nullable().optional(),
     refresh_token: z.string().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const LoginDataSchema = _LoginDataRawSchema as unknown as z.ZodType<Components['schemas']['LoginData']>
+export const LoginDataSchema = _LoginDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['LoginData']
+>
 
-const _RefreshDataRawSchema = z.object({
+const _RefreshDataRawSchema = z
+  .object({
     type: z.literal('refresh'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3964,11 +5575,15 @@ const _RefreshDataRawSchema = z.object({
     user: UserProfileSchema,
     access_token: z.string().nullable().optional(),
     refresh_token: z.string().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const RefreshDataSchema = _RefreshDataRawSchema as unknown as z.ZodType<Components['schemas']['RefreshData']>
+export const RefreshDataSchema = _RefreshDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['RefreshData']
+>
 
-const _UserListResponseRawSchema = z.object({
+const _UserListResponseRawSchema = z
+  .object({
     type: z.literal('user_list'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3977,11 +5592,15 @@ const _UserListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(UserProfileSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const UserListResponseSchema = _UserListResponseRawSchema as unknown as z.ZodType<Components['schemas']['UserListResponse']>
+export const UserListResponseSchema = _UserListResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['UserListResponse']
+>
 
-const _UserResponseRawSchema = z.object({
+const _UserResponseRawSchema = z
+  .object({
     type: z.literal('user_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -3989,11 +5608,15 @@ const _UserResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: UserProfileSchema,
-  }).strict()
+  })
+  .strict()
 
-export const UserResponseSchema = _UserResponseRawSchema as unknown as z.ZodType<Components['schemas']['UserResponse']>
+export const UserResponseSchema = _UserResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['UserResponse']
+>
 
-const _CreateUserRequestRawSchema = z.object({
+const _CreateUserRequestRawSchema = z
+  .object({
     type: z.literal('create_user_request').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4001,11 +5624,15 @@ const _CreateUserRequestRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: CreateUserBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const CreateUserRequestSchema = _CreateUserRequestRawSchema as unknown as z.ZodType<Components['schemas']['CreateUserRequest']>
+export const CreateUserRequestSchema = _CreateUserRequestRawSchema as unknown as z.ZodType<
+  Components['schemas']['CreateUserRequest']
+>
 
-const _UpdateUserRequestRawSchema = z.object({
+const _UpdateUserRequestRawSchema = z
+  .object({
     type: z.literal('update_user_request').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4013,11 +5640,15 @@ const _UpdateUserRequestRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: UpdateUserBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const UpdateUserRequestSchema = _UpdateUserRequestRawSchema as unknown as z.ZodType<Components['schemas']['UpdateUserRequest']>
+export const UpdateUserRequestSchema = _UpdateUserRequestRawSchema as unknown as z.ZodType<
+  Components['schemas']['UpdateUserRequest']
+>
 
-const _WsStatsResponseRawSchema = z.object({
+const _WsStatsResponseRawSchema = z
+  .object({
     type: z.literal('ws_stats_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4025,11 +5656,15 @@ const _WsStatsResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: WsStatsDataSchema,
-  }).strict()
+  })
+  .strict()
 
-export const WsStatsResponseSchema = _WsStatsResponseRawSchema as unknown as z.ZodType<Components['schemas']['WsStatsResponse']>
+export const WsStatsResponseSchema = _WsStatsResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['WsStatsResponse']
+>
 
-const _ZmqHealthResponseRawSchema = z.object({
+const _ZmqHealthResponseRawSchema = z
+  .object({
     type: z.literal('zmq_health_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4037,11 +5672,15 @@ const _ZmqHealthResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: ZmqHealthDataSchema,
-  }).strict()
+  })
+  .strict()
 
-export const ZmqHealthResponseSchema = _ZmqHealthResponseRawSchema as unknown as z.ZodType<Components['schemas']['ZmqHealthResponse']>
+export const ZmqHealthResponseSchema = _ZmqHealthResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['ZmqHealthResponse']
+>
 
-const _EgressHealthResponseRawSchema = z.object({
+const _EgressHealthResponseRawSchema = z
+  .object({
     type: z.literal('egress_health_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4049,11 +5688,15 @@ const _EgressHealthResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: EgressHealthDataSchema,
-  }).strict()
+  })
+  .strict()
 
-export const EgressHealthResponseSchema = _EgressHealthResponseRawSchema as unknown as z.ZodType<Components['schemas']['EgressHealthResponse']>
+export const EgressHealthResponseSchema = _EgressHealthResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['EgressHealthResponse']
+>
 
-const _MarketSnapshotFreshnessResponseRawSchema = z.object({
+const _MarketSnapshotFreshnessResponseRawSchema = z
+  .object({
     type: z.literal('market_snapshot_freshness_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4061,11 +5704,16 @@ const _MarketSnapshotFreshnessResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: MarketSnapshotFreshnessDataSchema,
-  }).strict()
+  })
+  .strict()
 
-export const MarketSnapshotFreshnessResponseSchema = _MarketSnapshotFreshnessResponseRawSchema as unknown as z.ZodType<Components['schemas']['MarketSnapshotFreshnessResponse']>
+export const MarketSnapshotFreshnessResponseSchema =
+  _MarketSnapshotFreshnessResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['MarketSnapshotFreshnessResponse']
+  >
 
-const _HealthCheckResponseRawSchema = z.object({
+const _HealthCheckResponseRawSchema = z
+  .object({
     type: z.literal('health_check_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4073,11 +5721,15 @@ const _HealthCheckResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: HealthCheckDataSchema,
-  }).strict()
+  })
+  .strict()
 
-export const HealthCheckResponseSchema = _HealthCheckResponseRawSchema as unknown as z.ZodType<Components['schemas']['HealthCheckResponse']>
+export const HealthCheckResponseSchema = _HealthCheckResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['HealthCheckResponse']
+>
 
-const _AdminAiReviewItemRawSchema = z.object({
+const _AdminAiReviewItemRawSchema = z
+  .object({
     review_public_id: z.string(),
     strategy_public_id: z.string(),
     user_public_id: z.string(),
@@ -4096,11 +5748,15 @@ const _AdminAiReviewItemRawSchema = z.object({
     resolved_at: z.iso.datetime().nullable(),
     deadline: z.iso.datetime(),
     signal_envelope: z.record(z.string(), z.any()).nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const AdminAiReviewItemSchema = _AdminAiReviewItemRawSchema as unknown as z.ZodType<Components['schemas']['AdminAiReviewItem']>
+export const AdminAiReviewItemSchema = _AdminAiReviewItemRawSchema as unknown as z.ZodType<
+  Components['schemas']['AdminAiReviewItem']
+>
 
-const _AiReviewAftermathReviewRawSchema = z.object({
+const _AiReviewAftermathReviewRawSchema = z
+  .object({
     public_id: z.string(),
     session_id: z.string(),
     sequence_id: z.number().int(),
@@ -4125,20 +5781,30 @@ const _AiReviewAftermathReviewRawSchema = z.object({
     created_at: z.iso.datetime(),
     updated_at: z.iso.datetime(),
     resolved_at: z.iso.datetime().nullable(),
-  }).strict()
+  })
+  .strict()
 
-export const AiReviewAftermathReviewSchema = _AiReviewAftermathReviewRawSchema as unknown as z.ZodType<Components['schemas']['AiReviewAftermathReview']>
+export const AiReviewAftermathReviewSchema =
+  _AiReviewAftermathReviewRawSchema as unknown as z.ZodType<
+    Components['schemas']['AiReviewAftermathReview']
+  >
 
-const _AiReviewDecisionResponseRawSchema = z.object({
+const _AiReviewDecisionResponseRawSchema = z
+  .object({
     success: z.boolean(),
     error_code: z.string().nullable(),
     message: z.string(),
     details: z.record(z.string(), z.any()),
-  }).strict()
+  })
+  .strict()
 
-export const AiReviewDecisionResponseSchema = _AiReviewDecisionResponseRawSchema as unknown as z.ZodType<Components['schemas']['AiReviewDecisionResponse']>
+export const AiReviewDecisionResponseSchema =
+  _AiReviewDecisionResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['AiReviewDecisionResponse']
+  >
 
-const _AlertEventInfoRawSchema = z.object({
+const _AlertEventInfoRawSchema = z
+  .object({
     type: z.literal('alert_event_info'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4161,11 +5827,15 @@ const _AlertEventInfoRawSchema = z.object({
     dedup_key: z.string().nullable().optional(),
     thread_key: z.string().nullable().optional(),
     source_topic: z.string().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const AlertEventInfoSchema = _AlertEventInfoRawSchema as unknown as z.ZodType<Components['schemas']['AlertEventInfo']>
+export const AlertEventInfoSchema = _AlertEventInfoRawSchema as unknown as z.ZodType<
+  Components['schemas']['AlertEventInfo']
+>
 
-const _AvailableProcessRawSchema = z.object({
+const _AvailableProcessRawSchema = z
+  .object({
     type: z.literal('available_process'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4180,11 +5850,15 @@ const _AvailableProcessRawSchema = z.object({
     role: z.enum(['core', 'task', 'strategy', 'backtest']),
     tags: z.array(z.string()),
     parameters_schema: z.record(z.string(), z.any()).nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const AvailableProcessSchema = _AvailableProcessRawSchema as unknown as z.ZodType<Components['schemas']['AvailableProcess']>
+export const AvailableProcessSchema = _AvailableProcessRawSchema as unknown as z.ZodType<
+  Components['schemas']['AvailableProcess']
+>
 
-const _BacktestResultInlineRawSchema = z.object({
+const _BacktestResultInlineRawSchema = z
+  .object({
     total_trades: z.number().int(),
     winning_trades: z.number().int(),
     losing_trades: z.number().int(),
@@ -4204,11 +5878,15 @@ const _BacktestResultInlineRawSchema = z.object({
     exposure_ratio: z.number().nullable().optional(),
     turnover_ratio: z.number().nullable().optional(),
     extra_metrics: z.record(z.string(), z.any()),
-  }).strict()
+  })
+  .strict()
 
-export const BacktestResultInlineSchema = _BacktestResultInlineRawSchema as unknown as z.ZodType<Components['schemas']['BacktestResultInline']>
+export const BacktestResultInlineSchema = _BacktestResultInlineRawSchema as unknown as z.ZodType<
+  Components['schemas']['BacktestResultInline']
+>
 
-const _BacktestRunDataRawSchema = z.object({
+const _BacktestRunDataRawSchema = z
+  .object({
     type: z.literal('backtest_run'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4235,11 +5913,15 @@ const _BacktestRunDataRawSchema = z.object({
     started_at: z.iso.datetime().nullable().optional(),
     completed_at: z.iso.datetime().nullable().optional(),
     error: z.string().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const BacktestRunDataSchema = _BacktestRunDataRawSchema as unknown as z.ZodType<Components['schemas']['BacktestRunData']>
+export const BacktestRunDataSchema = _BacktestRunDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['BacktestRunData']
+>
 
-const _ConfiguredProcessRawSchema = z.object({
+const _ConfiguredProcessRawSchema = z
+  .object({
     type: z.literal('configured_process'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4267,20 +5949,28 @@ const _ConfiguredProcessRawSchema = z.object({
     coordinator: z.string().nullable().optional(),
     coordinator_label: z.string().nullable().optional(),
     managed_remotely: z.boolean(),
-  }).strict()
+  })
+  .strict()
 
-export const ConfiguredProcessSchema = _ConfiguredProcessRawSchema as unknown as z.ZodType<Components['schemas']['ConfiguredProcess']>
+export const ConfiguredProcessSchema = _ConfiguredProcessRawSchema as unknown as z.ZodType<
+  Components['schemas']['ConfiguredProcess']
+>
 
-const _DelegateCapsBodyRawSchema = z.object({
+const _DelegateCapsBodyRawSchema = z
+  .object({
     max_order_quantity_per_instrument: z.record(z.string(), z.any()).nullable().optional(),
     max_open_orders: z.number().int().nullable().optional(),
     max_daily_notional_usd: z.number().nullable().optional(),
     max_cancels_per_minute: z.number().int().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const DelegateCapsBodySchema = _DelegateCapsBodyRawSchema as unknown as z.ZodType<Components['schemas']['DelegateCapsBody']>
+export const DelegateCapsBodySchema = _DelegateCapsBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['DelegateCapsBody']
+>
 
-const _PendingReviewSummaryItemRawSchema = z.object({
+const _PendingReviewSummaryItemRawSchema = z
+  .object({
     review_public_id: z.string(),
     selected_delegate_public_id: z.string(),
     wallet_public_id: z.string(),
@@ -4291,11 +5981,16 @@ const _PendingReviewSummaryItemRawSchema = z.object({
     instrument: z.string().nullable().optional(),
     signal_envelope: z.record(z.string(), z.any()).nullable().optional(),
     can_decide: z.boolean(),
-  }).strict()
+  })
+  .strict()
 
-export const PendingReviewSummaryItemSchema = _PendingReviewSummaryItemRawSchema as unknown as z.ZodType<Components['schemas']['PendingReviewSummaryItem']>
+export const PendingReviewSummaryItemSchema =
+  _PendingReviewSummaryItemRawSchema as unknown as z.ZodType<
+    Components['schemas']['PendingReviewSummaryItem']
+  >
 
-const _PortfolioReconciliationViewRawSchema = z.object({
+const _PortfolioReconciliationViewRawSchema = z
+  .object({
     method: PortfolioReconciliationMethodSchema.nullable(),
     evaluation_status: PortfolioReconciliationEvaluationStatusSchema.nullable(),
     effective_status: PortfolioReconciliationEffectiveStatusSchema,
@@ -4319,11 +6014,16 @@ const _PortfolioReconciliationViewRawSchema = z.object({
     authoritative_until: z.iso.datetime().nullable(),
     error: z.string().nullable(),
     open_drift_episode: PortfolioReconciliationDriftEpisodeSchema.nullable(),
-  }).strict()
+  })
+  .strict()
 
-export const PortfolioReconciliationViewSchema = _PortfolioReconciliationViewRawSchema as unknown as z.ZodType<Components['schemas']['PortfolioReconciliationView']>
+export const PortfolioReconciliationViewSchema =
+  _PortfolioReconciliationViewRawSchema as unknown as z.ZodType<
+    Components['schemas']['PortfolioReconciliationView']
+  >
 
-const _ProcessConfigScopeDataRawSchema = z.object({
+const _ProcessConfigScopeDataRawSchema = z
+  .object({
     type: z.literal('process_config_scope'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4334,11 +6034,16 @@ const _ProcessConfigScopeDataRawSchema = z.object({
     name: z.string(),
     parameters: z.record(z.string(), z.any()),
     restart_required: z.boolean(),
-  }).strict()
+  })
+  .strict()
 
-export const ProcessConfigScopeDataSchema = _ProcessConfigScopeDataRawSchema as unknown as z.ZodType<Components['schemas']['ProcessConfigScopeData']>
+export const ProcessConfigScopeDataSchema =
+  _ProcessConfigScopeDataRawSchema as unknown as z.ZodType<
+    Components['schemas']['ProcessConfigScopeData']
+  >
 
-const _ProcessRunRawSchema = z.object({
+const _ProcessRunRawSchema = z
+  .object({
     type: z.literal('process_run'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4355,11 +6060,15 @@ const _ProcessRunRawSchema = z.object({
     tags: z.array(z.string()),
     started_at: z.string(),
     completed_at: z.string().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const ProcessRunSchema = _ProcessRunRawSchema as unknown as z.ZodType<Components['schemas']['ProcessRun']>
+export const ProcessRunSchema = _ProcessRunRawSchema as unknown as z.ZodType<
+  Components['schemas']['ProcessRun']
+>
 
-const _ProcessSchemaDataRawSchema = z.object({
+const _ProcessSchemaDataRawSchema = z
+  .object({
     type: z.literal('process_schema'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4376,11 +6085,15 @@ const _ProcessSchemaDataRawSchema = z.object({
     reference_identity_params: z.record(z.string(), z.string()),
     seeded_identity_params: z.array(z.string()),
     lifecycle: z.enum(['long_running', 'one_shot']),
-  }).strict()
+  })
+  .strict()
 
-export const ProcessSchemaDataSchema = _ProcessSchemaDataRawSchema as unknown as z.ZodType<Components['schemas']['ProcessSchemaData']>
+export const ProcessSchemaDataSchema = _ProcessSchemaDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['ProcessSchemaData']
+>
 
-const _StrategyStatusPayloadRawSchema = z.object({
+const _StrategyStatusPayloadRawSchema = z
+  .object({
     strategy_name: z.string(),
     status: z.string(),
     details: z.record(z.string(), z.any()),
@@ -4391,11 +6104,15 @@ const _StrategyStatusPayloadRawSchema = z.object({
     pnl: z.number().nullable().optional(),
     pid: z.number().int().nullable().optional(),
     uptime: z.string().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const StrategyStatusPayloadSchema = _StrategyStatusPayloadRawSchema as unknown as z.ZodType<Components['schemas']['StrategyStatusPayload']>
+export const StrategyStatusPayloadSchema = _StrategyStatusPayloadRawSchema as unknown as z.ZodType<
+  Components['schemas']['StrategyStatusPayload']
+>
 
-const _BacktestCreateBodyRawSchema = z.object({
+const _BacktestCreateBodyRawSchema = z
+  .object({
     strategy_class: z.string(),
     instrument_public_id: z.string(),
     exchange: z.string(),
@@ -4408,30 +6125,45 @@ const _BacktestCreateBodyRawSchema = z.object({
     fill_model: z.string().optional(),
     slippage_bps: z.number().optional(),
     commission_bps: z.number().nullable().optional(),
-    target_execution_exchange: z.enum(['paper', 'kraken', 'kraken_futures', 'walutomat']).nullable().optional(),
-  }).strict()
+    target_execution_exchange: z
+      .enum(['paper', 'kraken', 'kraken_futures', 'walutomat'])
+      .nullable()
+      .optional(),
+  })
+  .strict()
 
-export const BacktestCreateBodySchema = _BacktestCreateBodyRawSchema as unknown as z.ZodType<Components['schemas']['BacktestCreateBody']>
+export const BacktestCreateBodySchema = _BacktestCreateBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['BacktestCreateBody']
+>
 
-const _ProcessCreateBodyRawSchema = z.object({
+const _ProcessCreateBodyRawSchema = z
+  .object({
     name: z.string().min(3).max(64),
     template: z.string(),
     enabled: z.boolean().nullable().optional(),
     mode: z.enum(['thread', 'process']).nullable().optional(),
     parameters: z.record(z.string(), z.any()).nullable().optional(),
     note: z.string().max(512).nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const ProcessCreateBodySchema = _ProcessCreateBodyRawSchema as unknown as z.ZodType<Components['schemas']['ProcessCreateBody']>
+export const ProcessCreateBodySchema = _ProcessCreateBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['ProcessCreateBody']
+>
 
-const _ProcessStartBodyRawSchema = z.object({
+const _ProcessStartBodyRawSchema = z
+  .object({
     mode: z.enum(['thread', 'process']).nullable().optional(),
     parameters: z.record(z.string(), z.any()).nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const ProcessStartBodySchema = _ProcessStartBodyRawSchema as unknown as z.ZodType<Components['schemas']['ProcessStartBody']>
+export const ProcessStartBodySchema = _ProcessStartBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['ProcessStartBody']
+>
 
-const _PairedExecutionIncidentListResponseRawSchema = z.object({
+const _PairedExecutionIncidentListResponseRawSchema = z
+  .object({
     type: z.literal('paired_execution_incident_list_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4440,11 +6172,16 @@ const _PairedExecutionIncidentListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(PairedExecutionIncidentSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const PairedExecutionIncidentListResponseSchema = _PairedExecutionIncidentListResponseRawSchema as unknown as z.ZodType<Components['schemas']['PairedExecutionIncidentListResponse']>
+export const PairedExecutionIncidentListResponseSchema =
+  _PairedExecutionIncidentListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['PairedExecutionIncidentListResponse']
+  >
 
-const _PnlSeriesDataRawSchema = z.object({
+const _PnlSeriesDataRawSchema = z
+  .object({
     type: z.literal('pnl_series'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4464,11 +6201,15 @@ const _PnlSeriesDataRawSchema = z.object({
     equity_coverage: PnlEquityCoverageDataSchema,
     execution_history: PnlExecutionHistoryDataSchema,
     points: z.array(PnlTimelinePointDataSchema),
-  }).strict()
+  })
+  .strict()
 
-export const PnlSeriesDataSchema = _PnlSeriesDataRawSchema as unknown as z.ZodType<Components['schemas']['PnlSeriesData']>
+export const PnlSeriesDataSchema = _PnlSeriesDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['PnlSeriesData']
+>
 
-const _PnlTimelineDataRawSchema = z.object({
+const _PnlTimelineDataRawSchema = z
+  .object({
     type: z.literal('pnl_timeline'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4491,11 +6232,15 @@ const _PnlTimelineDataRawSchema = z.object({
     marker_limit: z.number().int(),
     markers_truncated: z.boolean(),
     markers: z.array(PnlTimelineMarkerDataSchema),
-  }).strict()
+  })
+  .strict()
 
-export const PnlTimelineDataSchema = _PnlTimelineDataRawSchema as unknown as z.ZodType<Components['schemas']['PnlTimelineData']>
+export const PnlTimelineDataSchema = _PnlTimelineDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['PnlTimelineData']
+>
 
-const _RelatedInstrumentsResponseRawSchema = z.object({
+const _RelatedInstrumentsResponseRawSchema = z
+  .object({
     type: z.literal('related_instruments'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4503,11 +6248,16 @@ const _RelatedInstrumentsResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: RelatedInstrumentsPayloadDataSchema,
-  }).strict()
+  })
+  .strict()
 
-export const RelatedInstrumentsResponseSchema = _RelatedInstrumentsResponseRawSchema as unknown as z.ZodType<Components['schemas']['RelatedInstrumentsResponse']>
+export const RelatedInstrumentsResponseSchema =
+  _RelatedInstrumentsResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['RelatedInstrumentsResponse']
+  >
 
-const _LoginResponseRawSchema = z.object({
+const _LoginResponseRawSchema = z
+  .object({
     type: z.literal('login_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4515,11 +6265,15 @@ const _LoginResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: LoginDataSchema,
-  }).strict()
+  })
+  .strict()
 
-export const LoginResponseSchema = _LoginResponseRawSchema as unknown as z.ZodType<Components['schemas']['LoginResponse']>
+export const LoginResponseSchema = _LoginResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['LoginResponse']
+>
 
-const _RefreshResponseRawSchema = z.object({
+const _RefreshResponseRawSchema = z
+  .object({
     type: z.literal('refresh_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4527,18 +6281,27 @@ const _RefreshResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: RefreshDataSchema,
-  }).strict()
+  })
+  .strict()
 
-export const RefreshResponseSchema = _RefreshResponseRawSchema as unknown as z.ZodType<Components['schemas']['RefreshResponse']>
+export const RefreshResponseSchema = _RefreshResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['RefreshResponse']
+>
 
-const _AdminAiReviewListResponseRawSchema = z.object({
+const _AdminAiReviewListResponseRawSchema = z
+  .object({
     items: z.array(AdminAiReviewItemSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const AdminAiReviewListResponseSchema = _AdminAiReviewListResponseRawSchema as unknown as z.ZodType<Components['schemas']['AdminAiReviewListResponse']>
+export const AdminAiReviewListResponseSchema =
+  _AdminAiReviewListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['AdminAiReviewListResponse']
+  >
 
-const _AiReviewAftermathResponseRawSchema = z.object({
+const _AiReviewAftermathResponseRawSchema = z
+  .object({
     review: AiReviewAftermathReviewSchema,
     window_started_at: z.iso.datetime(),
     as_of: z.iso.datetime(),
@@ -4546,11 +6309,16 @@ const _AiReviewAftermathResponseRawSchema = z.object({
     executions: z.array(AiReviewAftermathExecutionSchema),
     position_cycle_transitions: z.array(AiReviewAftermathPositionCycleTransitionSchema),
     current_positions: z.array(AiReviewAftermathPositionSchema),
-  }).strict()
+  })
+  .strict()
 
-export const AiReviewAftermathResponseSchema = _AiReviewAftermathResponseRawSchema as unknown as z.ZodType<Components['schemas']['AiReviewAftermathResponse']>
+export const AiReviewAftermathResponseSchema =
+  _AiReviewAftermathResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['AiReviewAftermathResponse']
+  >
 
-const _AlertEventResponseRawSchema = z.object({
+const _AlertEventResponseRawSchema = z
+  .object({
     type: z.literal('alert_event_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4558,11 +6326,15 @@ const _AlertEventResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: AlertEventInfoSchema,
-  }).strict()
+  })
+  .strict()
 
-export const AlertEventResponseSchema = _AlertEventResponseRawSchema as unknown as z.ZodType<Components['schemas']['AlertEventResponse']>
+export const AlertEventResponseSchema = _AlertEventResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['AlertEventResponse']
+>
 
-const _AlertHistoryResponseRawSchema = z.object({
+const _AlertHistoryResponseRawSchema = z
+  .object({
     type: z.literal('alert_history_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4572,11 +6344,15 @@ const _AlertHistoryResponseRawSchema = z.object({
     payload: z.array(AlertEventInfoSchema),
     count: z.number().int(),
     next_cursor: z.string().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const AlertHistoryResponseSchema = _AlertHistoryResponseRawSchema as unknown as z.ZodType<Components['schemas']['AlertHistoryResponse']>
+export const AlertHistoryResponseSchema = _AlertHistoryResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['AlertHistoryResponse']
+>
 
-const _AvailableProcessesResponseRawSchema = z.object({
+const _AvailableProcessesResponseRawSchema = z
+  .object({
     type: z.literal('available_processes'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4585,11 +6361,16 @@ const _AvailableProcessesResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(AvailableProcessSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const AvailableProcessesResponseSchema = _AvailableProcessesResponseRawSchema as unknown as z.ZodType<Components['schemas']['AvailableProcessesResponse']>
+export const AvailableProcessesResponseSchema =
+  _AvailableProcessesResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['AvailableProcessesResponse']
+  >
 
-const _BacktestRunDetailDataRawSchema = z.object({
+const _BacktestRunDetailDataRawSchema = z
+  .object({
     type: z.literal('backtest_run'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4617,11 +6398,15 @@ const _BacktestRunDetailDataRawSchema = z.object({
     completed_at: z.iso.datetime().nullable().optional(),
     error: z.string().nullable().optional(),
     result: BacktestResultInlineSchema.nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const BacktestRunDetailDataSchema = _BacktestRunDetailDataRawSchema as unknown as z.ZodType<Components['schemas']['BacktestRunDetailData']>
+export const BacktestRunDetailDataSchema = _BacktestRunDetailDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['BacktestRunDetailData']
+>
 
-const _BacktestComparisonDetailResponseDataRawSchema = z.object({
+const _BacktestComparisonDetailResponseDataRawSchema = z
+  .object({
     type: z.literal('backtest_comparison_detail'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4635,11 +6420,16 @@ const _BacktestComparisonDetailResponseDataRawSchema = z.object({
     equity_overlay: z.array(EquityOverlayPointSchema),
     trades_diff: z.array(TradeDiffEntrySchema),
     signals_diff: z.array(SignalDiffEntrySchema),
-  }).strict()
+  })
+  .strict()
 
-export const BacktestComparisonDetailResponseDataSchema = _BacktestComparisonDetailResponseDataRawSchema as unknown as z.ZodType<Components['schemas']['BacktestComparisonDetailResponseData']>
+export const BacktestComparisonDetailResponseDataSchema =
+  _BacktestComparisonDetailResponseDataRawSchema as unknown as z.ZodType<
+    Components['schemas']['BacktestComparisonDetailResponseData']
+  >
 
-const _BacktestRunListResponseRawSchema = z.object({
+const _BacktestRunListResponseRawSchema = z
+  .object({
     type: z.literal('backtest_run_list'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4648,11 +6438,16 @@ const _BacktestRunListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(BacktestRunDataSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const BacktestRunListResponseSchema = _BacktestRunListResponseRawSchema as unknown as z.ZodType<Components['schemas']['BacktestRunListResponse']>
+export const BacktestRunListResponseSchema =
+  _BacktestRunListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['BacktestRunListResponse']
+  >
 
-const _BacktestRunResponseRawSchema = z.object({
+const _BacktestRunResponseRawSchema = z
+  .object({
     type: z.literal('backtest_run_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4660,11 +6455,15 @@ const _BacktestRunResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: BacktestRunDataSchema,
-  }).strict()
+  })
+  .strict()
 
-export const BacktestRunResponseSchema = _BacktestRunResponseRawSchema as unknown as z.ZodType<Components['schemas']['BacktestRunResponse']>
+export const BacktestRunResponseSchema = _BacktestRunResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['BacktestRunResponse']
+>
 
-const _ConfiguredProcessesResponseRawSchema = z.object({
+const _ConfiguredProcessesResponseRawSchema = z
+  .object({
     type: z.literal('configured_processes'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4673,11 +6472,16 @@ const _ConfiguredProcessesResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(ConfiguredProcessSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const ConfiguredProcessesResponseSchema = _ConfiguredProcessesResponseRawSchema as unknown as z.ZodType<Components['schemas']['ConfiguredProcessesResponse']>
+export const ConfiguredProcessesResponseSchema =
+  _ConfiguredProcessesResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['ConfiguredProcessesResponse']
+  >
 
-const _DelegateReadRawSchema = z.object({
+const _DelegateReadRawSchema = z
+  .object({
     public_id: z.string(),
     username: z.string(),
     label: z.string(),
@@ -4686,26 +6490,39 @@ const _DelegateReadRawSchema = z.object({
     is_active: z.boolean(),
     caps: DelegateCapsBodySchema,
     token_expires_at: z.iso.datetime().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const DelegateReadSchema = _DelegateReadRawSchema as unknown as z.ZodType<Components['schemas']['DelegateRead']>
+export const DelegateReadSchema = _DelegateReadRawSchema as unknown as z.ZodType<
+  Components['schemas']['DelegateRead']
+>
 
-const _DelegateCreateBodyRawSchema = z.object({
+const _DelegateCreateBodyRawSchema = z
+  .object({
     label: z.string().min(1).max(48),
     caps: DelegateCapsBodySchema.optional(),
     operator_public_id: z.string().nullable().optional(),
     permissions: z.array(PermissionSchema).nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const DelegateCreateBodySchema = _DelegateCreateBodyRawSchema as unknown as z.ZodType<Components['schemas']['DelegateCreateBody']>
+export const DelegateCreateBodySchema = _DelegateCreateBodyRawSchema as unknown as z.ZodType<
+  Components['schemas']['DelegateCreateBody']
+>
 
-const _DelegateCapsUpdateBodyRawSchema = z.object({
+const _DelegateCapsUpdateBodyRawSchema = z
+  .object({
     caps: DelegateCapsBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const DelegateCapsUpdateBodySchema = _DelegateCapsUpdateBodyRawSchema as unknown as z.ZodType<Components['schemas']['DelegateCapsUpdateBody']>
+export const DelegateCapsUpdateBodySchema =
+  _DelegateCapsUpdateBodyRawSchema as unknown as z.ZodType<
+    Components['schemas']['DelegateCapsUpdateBody']
+  >
 
-const _ExecutionPlanDecisionListResponseRawSchema = z.object({
+const _ExecutionPlanDecisionListResponseRawSchema = z
+  .object({
     type: z.literal('execution_plan_decision_list'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4714,18 +6531,28 @@ const _ExecutionPlanDecisionListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(ExecutionPlanDecisionDataSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const ExecutionPlanDecisionListResponseSchema = _ExecutionPlanDecisionListResponseRawSchema as unknown as z.ZodType<Components['schemas']['ExecutionPlanDecisionListResponse']>
+export const ExecutionPlanDecisionListResponseSchema =
+  _ExecutionPlanDecisionListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['ExecutionPlanDecisionListResponse']
+  >
 
-const _PendingReviewListResponseRawSchema = z.object({
+const _PendingReviewListResponseRawSchema = z
+  .object({
     items: z.array(PendingReviewSummaryItemSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const PendingReviewListResponseSchema = _PendingReviewListResponseRawSchema as unknown as z.ZodType<Components['schemas']['PendingReviewListResponse']>
+export const PendingReviewListResponseSchema =
+  _PendingReviewListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['PendingReviewListResponse']
+  >
 
-const _PortfolioAccountStateRawSchema = z.object({
+const _PortfolioAccountStateRawSchema = z
+  .object({
     type: z.literal('portfolio_account_state'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4751,11 +6578,15 @@ const _PortfolioAccountStateRawSchema = z.object({
     position_payload_source_observation_id: z.number().int().nullable().optional(),
     error: z.string().nullable().optional(),
     reconciliation: PortfolioReconciliationViewSchema,
-  }).strict()
+  })
+  .strict()
 
-export const PortfolioAccountStateSchema = _PortfolioAccountStateRawSchema as unknown as z.ZodType<Components['schemas']['PortfolioAccountState']>
+export const PortfolioAccountStateSchema = _PortfolioAccountStateRawSchema as unknown as z.ZodType<
+  Components['schemas']['PortfolioAccountState']
+>
 
-const _ProcessConfigScopeResponseRawSchema = z.object({
+const _ProcessConfigScopeResponseRawSchema = z
+  .object({
     type: z.literal('process_config_scope_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4763,11 +6594,16 @@ const _ProcessConfigScopeResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: ProcessConfigScopeDataSchema,
-  }).strict()
+  })
+  .strict()
 
-export const ProcessConfigScopeResponseSchema = _ProcessConfigScopeResponseRawSchema as unknown as z.ZodType<Components['schemas']['ProcessConfigScopeResponse']>
+export const ProcessConfigScopeResponseSchema =
+  _ProcessConfigScopeResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['ProcessConfigScopeResponse']
+  >
 
-const _ProcessRunsResponseRawSchema = z.object({
+const _ProcessRunsResponseRawSchema = z
+  .object({
     type: z.literal('process_runs'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4776,11 +6612,15 @@ const _ProcessRunsResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(ProcessRunSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const ProcessRunsResponseSchema = _ProcessRunsResponseRawSchema as unknown as z.ZodType<Components['schemas']['ProcessRunsResponse']>
+export const ProcessRunsResponseSchema = _ProcessRunsResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['ProcessRunsResponse']
+>
 
-const _ProcessSchemaResponseRawSchema = z.object({
+const _ProcessSchemaResponseRawSchema = z
+  .object({
     type: z.literal('process_schema_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4788,11 +6628,15 @@ const _ProcessSchemaResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: ProcessSchemaDataSchema,
-  }).strict()
+  })
+  .strict()
 
-export const ProcessSchemaResponseSchema = _ProcessSchemaResponseRawSchema as unknown as z.ZodType<Components['schemas']['ProcessSchemaResponse']>
+export const ProcessSchemaResponseSchema = _ProcessSchemaResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['ProcessSchemaResponse']
+>
 
-const _SystemStatusDataRawSchema = z.object({
+const _SystemStatusDataRawSchema = z
+  .object({
     type: z.literal('system_status'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4802,11 +6646,15 @@ const _SystemStatusDataRawSchema = z.object({
     trader: ProcessStatusSchema,
     backtests: z.record(z.string(), ProcessStatusSchema),
     strategies: z.array(StrategyStatusPayloadSchema),
-  }).strict()
+  })
+  .strict()
 
-export const SystemStatusDataSchema = _SystemStatusDataRawSchema as unknown as z.ZodType<Components['schemas']['SystemStatusData']>
+export const SystemStatusDataSchema = _SystemStatusDataRawSchema as unknown as z.ZodType<
+  Components['schemas']['SystemStatusData']
+>
 
-const _BacktestCreateCommandRawSchema = z.object({
+const _BacktestCreateCommandRawSchema = z
+  .object({
     type: z.literal('backtest_create_command').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4814,11 +6662,15 @@ const _BacktestCreateCommandRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: BacktestCreateBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const BacktestCreateCommandSchema = _BacktestCreateCommandRawSchema as unknown as z.ZodType<Components['schemas']['BacktestCreateCommand']>
+export const BacktestCreateCommandSchema = _BacktestCreateCommandRawSchema as unknown as z.ZodType<
+  Components['schemas']['BacktestCreateCommand']
+>
 
-const _ProcessCreateRequestRawSchema = z.object({
+const _ProcessCreateRequestRawSchema = z
+  .object({
     type: z.literal('process_create_request').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4826,11 +6678,15 @@ const _ProcessCreateRequestRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: ProcessCreateBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const ProcessCreateRequestSchema = _ProcessCreateRequestRawSchema as unknown as z.ZodType<Components['schemas']['ProcessCreateRequest']>
+export const ProcessCreateRequestSchema = _ProcessCreateRequestRawSchema as unknown as z.ZodType<
+  Components['schemas']['ProcessCreateRequest']
+>
 
-const _ProcessStartRequestRawSchema = z.object({
+const _ProcessStartRequestRawSchema = z
+  .object({
     type: z.literal('process_start_request').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4838,11 +6694,15 @@ const _ProcessStartRequestRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: ProcessStartBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const ProcessStartRequestSchema = _ProcessStartRequestRawSchema as unknown as z.ZodType<Components['schemas']['ProcessStartRequest']>
+export const ProcessStartRequestSchema = _ProcessStartRequestRawSchema as unknown as z.ZodType<
+  Components['schemas']['ProcessStartRequest']
+>
 
-const _PnlSeriesResponseRawSchema = z.object({
+const _PnlSeriesResponseRawSchema = z
+  .object({
     type: z.literal('pnl_series'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4850,11 +6710,15 @@ const _PnlSeriesResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: PnlSeriesDataSchema,
-  }).strict()
+  })
+  .strict()
 
-export const PnlSeriesResponseSchema = _PnlSeriesResponseRawSchema as unknown as z.ZodType<Components['schemas']['PnlSeriesResponse']>
+export const PnlSeriesResponseSchema = _PnlSeriesResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['PnlSeriesResponse']
+>
 
-const _PnlTimelineResponseRawSchema = z.object({
+const _PnlTimelineResponseRawSchema = z
+  .object({
     type: z.literal('pnl_timeline'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4862,11 +6726,15 @@ const _PnlTimelineResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: PnlTimelineDataSchema,
-  }).strict()
+  })
+  .strict()
 
-export const PnlTimelineResponseSchema = _PnlTimelineResponseRawSchema as unknown as z.ZodType<Components['schemas']['PnlTimelineResponse']>
+export const PnlTimelineResponseSchema = _PnlTimelineResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['PnlTimelineResponse']
+>
 
-const _BacktestRunDetailResponseRawSchema = z.object({
+const _BacktestRunDetailResponseRawSchema = z
+  .object({
     type: z.literal('backtest_run_detail_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4874,11 +6742,16 @@ const _BacktestRunDetailResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: BacktestRunDetailDataSchema,
-  }).strict()
+  })
+  .strict()
 
-export const BacktestRunDetailResponseSchema = _BacktestRunDetailResponseRawSchema as unknown as z.ZodType<Components['schemas']['BacktestRunDetailResponse']>
+export const BacktestRunDetailResponseSchema =
+  _BacktestRunDetailResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['BacktestRunDetailResponse']
+  >
 
-const _BacktestComparisonDetailResponseRawSchema = z.object({
+const _BacktestComparisonDetailResponseRawSchema = z
+  .object({
     type: z.literal('backtest_comparison_detail_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4886,19 +6759,29 @@ const _BacktestComparisonDetailResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: BacktestComparisonDetailResponseDataSchema,
-  }).strict()
+  })
+  .strict()
 
-export const BacktestComparisonDetailResponseSchema = _BacktestComparisonDetailResponseRawSchema as unknown as z.ZodType<Components['schemas']['BacktestComparisonDetailResponse']>
+export const BacktestComparisonDetailResponseSchema =
+  _BacktestComparisonDetailResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['BacktestComparisonDetailResponse']
+  >
 
-const _DelegateCreatedPayloadRawSchema = z.object({
+const _DelegateCreatedPayloadRawSchema = z
+  .object({
     delegate: DelegateReadSchema,
     access_token: z.string(),
     expires_in: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const DelegateCreatedPayloadSchema = _DelegateCreatedPayloadRawSchema as unknown as z.ZodType<Components['schemas']['DelegateCreatedPayload']>
+export const DelegateCreatedPayloadSchema =
+  _DelegateCreatedPayloadRawSchema as unknown as z.ZodType<
+    Components['schemas']['DelegateCreatedPayload']
+  >
 
-const _DelegateListResponseRawSchema = z.object({
+const _DelegateListResponseRawSchema = z
+  .object({
     type: z.literal('delegate_list'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4908,11 +6791,15 @@ const _DelegateListResponseRawSchema = z.object({
     payload: z.array(DelegateReadSchema),
     count: z.number().int(),
     active_limit: z.number().int().nullable().optional(),
-  }).strict()
+  })
+  .strict()
 
-export const DelegateListResponseSchema = _DelegateListResponseRawSchema as unknown as z.ZodType<Components['schemas']['DelegateListResponse']>
+export const DelegateListResponseSchema = _DelegateListResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['DelegateListResponse']
+>
 
-const _DelegateResponseRawSchema = z.object({
+const _DelegateResponseRawSchema = z
+  .object({
     type: z.literal('delegate_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4920,11 +6807,15 @@ const _DelegateResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: DelegateReadSchema,
-  }).strict()
+  })
+  .strict()
 
-export const DelegateResponseSchema = _DelegateResponseRawSchema as unknown as z.ZodType<Components['schemas']['DelegateResponse']>
+export const DelegateResponseSchema = _DelegateResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['DelegateResponse']
+>
 
-const _DelegateCreateRequestRawSchema = z.object({
+const _DelegateCreateRequestRawSchema = z
+  .object({
     type: z.literal('delegate_create_request').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4932,11 +6823,15 @@ const _DelegateCreateRequestRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: DelegateCreateBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const DelegateCreateRequestSchema = _DelegateCreateRequestRawSchema as unknown as z.ZodType<Components['schemas']['DelegateCreateRequest']>
+export const DelegateCreateRequestSchema = _DelegateCreateRequestRawSchema as unknown as z.ZodType<
+  Components['schemas']['DelegateCreateRequest']
+>
 
-const _DelegateCapsUpdateRequestRawSchema = z.object({
+const _DelegateCapsUpdateRequestRawSchema = z
+  .object({
     type: z.literal('delegate_caps_update_request').optional(),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4944,11 +6839,16 @@ const _DelegateCapsUpdateRequestRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: DelegateCapsUpdateBodySchema,
-  }).strict()
+  })
+  .strict()
 
-export const DelegateCapsUpdateRequestSchema = _DelegateCapsUpdateRequestRawSchema as unknown as z.ZodType<Components['schemas']['DelegateCapsUpdateRequest']>
+export const DelegateCapsUpdateRequestSchema =
+  _DelegateCapsUpdateRequestRawSchema as unknown as z.ZodType<
+    Components['schemas']['DelegateCapsUpdateRequest']
+  >
 
-const _PortfolioAccountStateListResponseRawSchema = z.object({
+const _PortfolioAccountStateListResponseRawSchema = z
+  .object({
     type: z.literal('portfolio_account_state_list'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4957,11 +6857,16 @@ const _PortfolioAccountStateListResponseRawSchema = z.object({
     topic: z.string().nullable().optional(),
     payload: z.array(PortfolioAccountStateSchema),
     count: z.number().int(),
-  }).strict()
+  })
+  .strict()
 
-export const PortfolioAccountStateListResponseSchema = _PortfolioAccountStateListResponseRawSchema as unknown as z.ZodType<Components['schemas']['PortfolioAccountStateListResponse']>
+export const PortfolioAccountStateListResponseSchema =
+  _PortfolioAccountStateListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['PortfolioAccountStateListResponse']
+  >
 
-const _SystemStatusResponseRawSchema = z.object({
+const _SystemStatusResponseRawSchema = z
+  .object({
     type: z.literal('system_status_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4969,11 +6874,15 @@ const _SystemStatusResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: SystemStatusDataSchema,
-  }).strict()
+  })
+  .strict()
 
-export const SystemStatusResponseSchema = _SystemStatusResponseRawSchema as unknown as z.ZodType<Components['schemas']['SystemStatusResponse']>
+export const SystemStatusResponseSchema = _SystemStatusResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['SystemStatusResponse']
+>
 
-const _DelegateCreatedResponseRawSchema = z.object({
+const _DelegateCreatedResponseRawSchema = z
+  .object({
     type: z.literal('delegate_created_response'),
     sequence_id: z.number().int(),
     public_id: z.string(),
@@ -4981,9 +6890,13 @@ const _DelegateCreatedResponseRawSchema = z.object({
     session_id: z.string(),
     topic: z.string().nullable().optional(),
     payload: DelegateCreatedPayloadSchema,
-  }).strict()
+  })
+  .strict()
 
-export const DelegateCreatedResponseSchema = _DelegateCreatedResponseRawSchema as unknown as z.ZodType<Components['schemas']['DelegateCreatedResponse']>
+export const DelegateCreatedResponseSchema =
+  _DelegateCreatedResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['DelegateCreatedResponse']
+  >
 
 // Type exports
 export type AccountBalanceEntry = Components['schemas']['AccountBalanceEntry']
@@ -4992,7 +6905,8 @@ export type AiResearchRoundItem = Components['schemas']['AiResearchRoundItem']
 export type AiReviewAftermathExecution = Components['schemas']['AiReviewAftermathExecution']
 export type AiReviewAftermathOrder = Components['schemas']['AiReviewAftermathOrder']
 export type AiReviewAftermathPosition = Components['schemas']['AiReviewAftermathPosition']
-export type AiReviewAftermathPositionCycleTransition = Components['schemas']['AiReviewAftermathPositionCycleTransition']
+export type AiReviewAftermathPositionCycleTransition =
+  Components['schemas']['AiReviewAftermathPositionCycleTransition']
 export type AndroidDeviceInfo = Components['schemas']['AndroidDeviceInfo']
 export type AndroidPushConfiguration = Components['schemas']['AndroidPushConfiguration']
 export type AndroidRegistrationStateInfo = Components['schemas']['AndroidRegistrationStateInfo']
@@ -5002,7 +6916,8 @@ export type BacktestComparisonData = Components['schemas']['BacktestComparisonDa
 export type BacktestEquityPointInline = Components['schemas']['BacktestEquityPointInline']
 export type BacktestEventData = Components['schemas']['BacktestEventData']
 export type BacktestSignalData = Components['schemas']['BacktestSignalData']
-export type BacktestStrategyClassListResponse = Components['schemas']['BacktestStrategyClassListResponse']
+export type BacktestStrategyClassListResponse =
+  Components['schemas']['BacktestStrategyClassListResponse']
 export type BacktestTradeData = Components['schemas']['BacktestTradeData']
 export type CacheHealthPayload = Components['schemas']['CacheHealthPayload']
 export type CachedCandle = Components['schemas']['CachedCandle']
@@ -5018,7 +6933,8 @@ export type CredentialSummary = Components['schemas']['CredentialSummary']
 export type DbInternalMetrics = Components['schemas']['DbInternalMetrics']
 export type DeviceAlertPrefInfo = Components['schemas']['DeviceAlertPrefInfo']
 export type DiskMetrics = Components['schemas']['DiskMetrics']
-export type EgressActiveReservationSnapshot = Components['schemas']['EgressActiveReservationSnapshot']
+export type EgressActiveReservationSnapshot =
+  Components['schemas']['EgressActiveReservationSnapshot']
 export type EgressConnectionSnapshot = Components['schemas']['EgressConnectionSnapshot']
 export type EgressContainerSummary = Components['schemas']['EgressContainerSummary']
 export type EgressTransferSnapshot = Components['schemas']['EgressTransferSnapshot']
@@ -5082,9 +6998,12 @@ export type PnlSignalMarkerData = Components['schemas']['PnlSignalMarkerData']
 export type PnlValuationStatus = Components['schemas']['PnlValuationStatus']
 export type PnlWithholdingScope = Components['schemas']['PnlWithholdingScope']
 export type PnlWithholdingTier = Components['schemas']['PnlWithholdingTier']
-export type PortfolioReconciliationDriftEpisode = Components['schemas']['PortfolioReconciliationDriftEpisode']
-export type PortfolioReconciliationEffectiveStatus = Components['schemas']['PortfolioReconciliationEffectiveStatus']
-export type PortfolioReconciliationEvaluationStatus = Components['schemas']['PortfolioReconciliationEvaluationStatus']
+export type PortfolioReconciliationDriftEpisode =
+  Components['schemas']['PortfolioReconciliationDriftEpisode']
+export type PortfolioReconciliationEffectiveStatus =
+  Components['schemas']['PortfolioReconciliationEffectiveStatus']
+export type PortfolioReconciliationEvaluationStatus =
+  Components['schemas']['PortfolioReconciliationEvaluationStatus']
 export type PortfolioReconciliationMethod = Components['schemas']['PortfolioReconciliationMethod']
 export type PositionCycleData = Components['schemas']['PositionCycleData']
 export type PositionData = Components['schemas']['PositionData']
@@ -5099,7 +7018,8 @@ export type ProcessStopData = Components['schemas']['ProcessStopData']
 export type ProcessSummaryItem = Components['schemas']['ProcessSummaryItem']
 export type ProtectedResourceMetadata = Components['schemas']['ProtectedResourceMetadata']
 export type PushBetaConfigRead = Components['schemas']['PushBetaConfigRead']
-export type RealPortfolioReconciliationMethod = Components['schemas']['RealPortfolioReconciliationMethod']
+export type RealPortfolioReconciliationMethod =
+  Components['schemas']['RealPortfolioReconciliationMethod']
 export type RelatedInstrumentData = Components['schemas']['RelatedInstrumentData']
 export type RelatedInstrumentsSelected = Components['schemas']['RelatedInstrumentsSelected']
 export type RelatedInstrumentsUnderlying = Components['schemas']['RelatedInstrumentsUnderlying']
@@ -5173,10 +7093,12 @@ export type CreateWalletBody = Components['schemas']['CreateWalletBody']
 export type AndroidDeviceListResponse = Components['schemas']['AndroidDeviceListResponse']
 export type AndroidDeviceResponse = Components['schemas']['AndroidDeviceResponse']
 export type AndroidPushConfigInfo = Components['schemas']['AndroidPushConfigInfo']
-export type AndroidRegistrationStateResponse = Components['schemas']['AndroidRegistrationStateResponse']
+export type AndroidRegistrationStateResponse =
+  Components['schemas']['AndroidRegistrationStateResponse']
 export type BacktestComparisonListResponse = Components['schemas']['BacktestComparisonListResponse']
 export type BacktestComparisonResponse = Components['schemas']['BacktestComparisonResponse']
-export type BacktestEquityPointListResponse = Components['schemas']['BacktestEquityPointListResponse']
+export type BacktestEquityPointListResponse =
+  Components['schemas']['BacktestEquityPointListResponse']
 export type BacktestEventListResponse = Components['schemas']['BacktestEventListResponse']
 export type BacktestSignalListResponse = Components['schemas']['BacktestSignalListResponse']
 export type BacktestTradeListResponse = Components['schemas']['BacktestTradeListResponse']
@@ -5200,10 +7122,12 @@ export type ExecutionPlanResponse = Components['schemas']['ExecutionPlanResponse
 export type FeatureFlagsResponse = Components['schemas']['FeatureFlagsResponse']
 export type MarketSnapshotFreshnessItem = Components['schemas']['MarketSnapshotFreshnessItem']
 export type FrontMonthResponse = Components['schemas']['FrontMonthResponse']
-export type ExcludedMarketSnapshotFxInstrument = Components['schemas']['ExcludedMarketSnapshotFxInstrument']
+export type ExcludedMarketSnapshotFxInstrument =
+  Components['schemas']['ExcludedMarketSnapshotFxInstrument']
 export type GapDetectionStats = Components['schemas']['GapDetectionStats']
 export type HaltProtection = Components['schemas']['HaltProtection']
-export type InstrumentCapabilityListResponse = Components['schemas']['InstrumentCapabilityListResponse']
+export type InstrumentCapabilityListResponse =
+  Components['schemas']['InstrumentCapabilityListResponse']
 export type InstrumentDetailListResponse = Components['schemas']['InstrumentDetailListResponse']
 export type MarketFeedHealthPayload = Components['schemas']['MarketFeedHealthPayload']
 export type JsonValue = Components['schemas']['JsonValue']
@@ -5238,15 +7162,18 @@ export type ProcessStartResponse = Components['schemas']['ProcessStartResponse']
 export type ProcessStopResponse = Components['schemas']['ProcessStopResponse']
 export type ProcessSummaryData = Components['schemas']['ProcessSummaryData']
 export type PushBetaConfigResponse = Components['schemas']['PushBetaConfigResponse']
-export type CredentialReconciliationMethodInfo = Components['schemas']['CredentialReconciliationMethodInfo']
-export type SetCredentialReconciliationMethodBody = Components['schemas']['SetCredentialReconciliationMethodBody']
+export type CredentialReconciliationMethodInfo =
+  Components['schemas']['CredentialReconciliationMethodInfo']
+export type SetCredentialReconciliationMethodBody =
+  Components['schemas']['SetCredentialReconciliationMethodBody']
 export type RelatedInstrumentsGroup = Components['schemas']['RelatedInstrumentsGroup']
 export type ResearcherCreatedPayload = Components['schemas']['ResearcherCreatedPayload']
 export type ResearcherListResponse = Components['schemas']['ResearcherListResponse']
 export type ResearcherResponse = Components['schemas']['ResearcherResponse']
 export type RestRateData = Components['schemas']['RestRateData']
 export type RetentionRunData = Components['schemas']['RetentionRunData']
-export type ContinuousSeriesPartialResponse = Components['schemas']['ContinuousSeriesPartialResponse']
+export type ContinuousSeriesPartialResponse =
+  Components['schemas']['ContinuousSeriesPartialResponse']
 export type SystemMetricsData = Components['schemas']['SystemMetricsData']
 export type SystemMetricsHistoryItem = Components['schemas']['SystemMetricsHistoryItem']
 export type HandoverScopeGrantResult = Components['schemas']['HandoverScopeGrantResult']
@@ -5261,7 +7188,8 @@ export type DbStatsData = Components['schemas']['DbStatsData']
 export type TracemallocStateResponse = Components['schemas']['TracemallocStateResponse']
 export type TrailingStopStateResponse = Components['schemas']['TrailingStopStateResponse']
 export type UnderlyingAssetListResponse = Components['schemas']['UnderlyingAssetListResponse']
-export type UnderlyingInstrumentListResponse = Components['schemas']['UnderlyingInstrumentListResponse']
+export type UnderlyingInstrumentListResponse =
+  Components['schemas']['UnderlyingInstrumentListResponse']
 export type UnplacedOrderListResponse = Components['schemas']['UnplacedOrderListResponse']
 export type UserAlertDefaultListResponse = Components['schemas']['UserAlertDefaultListResponse']
 export type UserAlertDefaultResponse = Components['schemas']['UserAlertDefaultResponse']
@@ -5333,8 +7261,10 @@ export type PnlTimelinePointData = Components['schemas']['PnlTimelinePointData']
 export type CreateCredentialCommand = Components['schemas']['CreateCredentialCommand']
 export type ProcessCreateResponse = Components['schemas']['ProcessCreateResponse']
 export type ProcessSummaryResponse = Components['schemas']['ProcessSummaryResponse']
-export type CredentialReconciliationMethodResponse = Components['schemas']['CredentialReconciliationMethodResponse']
-export type SetCredentialReconciliationMethodCommand = Components['schemas']['SetCredentialReconciliationMethodCommand']
+export type CredentialReconciliationMethodResponse =
+  Components['schemas']['CredentialReconciliationMethodResponse']
+export type SetCredentialReconciliationMethodCommand =
+  Components['schemas']['SetCredentialReconciliationMethodCommand']
 export type RelatedInstrumentsPayloadData = Components['schemas']['RelatedInstrumentsPayloadData']
 export type ResearcherCreatedResponse = Components['schemas']['ResearcherCreatedResponse']
 export type RestRateResponse = Components['schemas']['RestRateResponse']
@@ -5353,7 +7283,8 @@ export type UpdateUserRequest = Components['schemas']['UpdateUserRequest']
 export type WsStatsResponse = Components['schemas']['WsStatsResponse']
 export type ZmqHealthResponse = Components['schemas']['ZmqHealthResponse']
 export type EgressHealthResponse = Components['schemas']['EgressHealthResponse']
-export type MarketSnapshotFreshnessResponse = Components['schemas']['MarketSnapshotFreshnessResponse']
+export type MarketSnapshotFreshnessResponse =
+  Components['schemas']['MarketSnapshotFreshnessResponse']
 export type HealthCheckResponse = Components['schemas']['HealthCheckResponse']
 export type AdminAiReviewItem = Components['schemas']['AdminAiReviewItem']
 export type AiReviewAftermathReview = Components['schemas']['AiReviewAftermathReview']
@@ -5374,7 +7305,8 @@ export type StrategyStatusPayload = Components['schemas']['StrategyStatusPayload
 export type BacktestCreateBody = Components['schemas']['BacktestCreateBody']
 export type ProcessCreateBody = Components['schemas']['ProcessCreateBody']
 export type ProcessStartBody = Components['schemas']['ProcessStartBody']
-export type PairedExecutionIncidentListResponse = Components['schemas']['PairedExecutionIncidentListResponse']
+export type PairedExecutionIncidentListResponse =
+  Components['schemas']['PairedExecutionIncidentListResponse']
 export type PnlSeriesData = Components['schemas']['PnlSeriesData']
 export type PnlTimelineData = Components['schemas']['PnlTimelineData']
 export type RelatedInstrumentsResponse = Components['schemas']['RelatedInstrumentsResponse']
@@ -5386,14 +7318,16 @@ export type AlertEventResponse = Components['schemas']['AlertEventResponse']
 export type AlertHistoryResponse = Components['schemas']['AlertHistoryResponse']
 export type AvailableProcessesResponse = Components['schemas']['AvailableProcessesResponse']
 export type BacktestRunDetailData = Components['schemas']['BacktestRunDetailData']
-export type BacktestComparisonDetailResponseData = Components['schemas']['BacktestComparisonDetailResponseData']
+export type BacktestComparisonDetailResponseData =
+  Components['schemas']['BacktestComparisonDetailResponseData']
 export type BacktestRunListResponse = Components['schemas']['BacktestRunListResponse']
 export type BacktestRunResponse = Components['schemas']['BacktestRunResponse']
 export type ConfiguredProcessesResponse = Components['schemas']['ConfiguredProcessesResponse']
 export type DelegateRead = Components['schemas']['DelegateRead']
 export type DelegateCreateBody = Components['schemas']['DelegateCreateBody']
 export type DelegateCapsUpdateBody = Components['schemas']['DelegateCapsUpdateBody']
-export type ExecutionPlanDecisionListResponse = Components['schemas']['ExecutionPlanDecisionListResponse']
+export type ExecutionPlanDecisionListResponse =
+  Components['schemas']['ExecutionPlanDecisionListResponse']
 export type PendingReviewListResponse = Components['schemas']['PendingReviewListResponse']
 export type PortfolioAccountState = Components['schemas']['PortfolioAccountState']
 export type ProcessConfigScopeResponse = Components['schemas']['ProcessConfigScopeResponse']
@@ -5406,12 +7340,14 @@ export type ProcessStartRequest = Components['schemas']['ProcessStartRequest']
 export type PnlSeriesResponse = Components['schemas']['PnlSeriesResponse']
 export type PnlTimelineResponse = Components['schemas']['PnlTimelineResponse']
 export type BacktestRunDetailResponse = Components['schemas']['BacktestRunDetailResponse']
-export type BacktestComparisonDetailResponse = Components['schemas']['BacktestComparisonDetailResponse']
+export type BacktestComparisonDetailResponse =
+  Components['schemas']['BacktestComparisonDetailResponse']
 export type DelegateCreatedPayload = Components['schemas']['DelegateCreatedPayload']
 export type DelegateListResponse = Components['schemas']['DelegateListResponse']
 export type DelegateResponse = Components['schemas']['DelegateResponse']
 export type DelegateCreateRequest = Components['schemas']['DelegateCreateRequest']
 export type DelegateCapsUpdateRequest = Components['schemas']['DelegateCapsUpdateRequest']
-export type PortfolioAccountStateListResponse = Components['schemas']['PortfolioAccountStateListResponse']
+export type PortfolioAccountStateListResponse =
+  Components['schemas']['PortfolioAccountStateListResponse']
 export type SystemStatusResponse = Components['schemas']['SystemStatusResponse']
 export type DelegateCreatedResponse = Components['schemas']['DelegateCreatedResponse']
