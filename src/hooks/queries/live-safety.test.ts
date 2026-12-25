@@ -485,13 +485,15 @@ describe('live-safety query hooks', () => {
     })
   })
 
-  it('polls quickly while latched with unconfirmed protection and slows once known', async () => {
-    expect(resolveLiveHaltPollInterval(false, makeSweepReport(true))).toBe(false)
-    expect(resolveLiveHaltPollInterval(true, undefined)).toBe(LIVE_SAFETY_POLL_INTERVAL_MS)
-    expect(resolveLiveHaltPollInterval(true, makeSweepReport(false))).toBe(
+  it('polls quickly while latched with unconfirmed protection and caps or resets the streak', async () => {
+    const t0 = Date.parse('2026-12-20T14:00:00Z')
+
+    expect(resolveLiveHaltPollInterval(false, makeSweepReport(true), t0, t0)).toBe(false)
+    expect(resolveLiveHaltPollInterval(true, undefined, t0, t0)).toBe(LIVE_SAFETY_POLL_INTERVAL_MS)
+    expect(resolveLiveHaltPollInterval(true, makeSweepReport(false), t0, t0)).toBe(
       LIVE_SAFETY_POLL_INTERVAL_MS
     )
-    expect(resolveLiveHaltPollInterval(true, makeSweepReport(true))).toBe(
+    expect(resolveLiveHaltPollInterval(true, makeSweepReport(true), t0, t0)).toBe(
       LIVE_SAFETY_POLL_INTERVAL_MS
     )
 
@@ -513,33 +515,28 @@ describe('live-safety query hooks', () => {
     }
     const knownReport = makeSweepReport(true)
 
-    const latchedAtMs = Date.parse('2026-12-20T14:00:00Z')
-    const unknownWithoutTimestamp: LiveHaltSweepReport = {
-      ...unknownReport,
-      state: { ...unknownReport.state, latched_at: null },
-    }
-
-    expect(resolveLiveHaltPollInterval(true, unknownReport, latchedAtMs + 10_000)).toBe(
+    expect(resolveLiveHaltPollInterval(true, unknownReport, t0, t0 + 10_000)).toBe(
       LIVE_SAFETY_UNCONFIRMED_POLL_INTERVAL_MS
     )
-    expect(resolveLiveHaltPollInterval(true, pendingReport, latchedAtMs + 10_000)).toBe(
+    expect(resolveLiveHaltPollInterval(true, pendingReport, t0, t0 + 10_000)).toBe(
       LIVE_SAFETY_UNCONFIRMED_POLL_INTERVAL_MS
     )
     expect(
       resolveLiveHaltPollInterval(
         true,
         unknownReport,
-        latchedAtMs + LIVE_SAFETY_UNCONFIRMED_POLL_WINDOW_MS
+        t0,
+        t0 + LIVE_SAFETY_UNCONFIRMED_POLL_WINDOW_MS
       )
     ).toBe(LIVE_SAFETY_POLL_INTERVAL_MS)
-    expect(resolveLiveHaltPollInterval(true, unknownWithoutTimestamp, latchedAtMs + 10_000)).toBe(
+    expect(resolveLiveHaltPollInterval(true, unknownReport, null, t0 + 10_000)).toBe(
       LIVE_SAFETY_POLL_INTERVAL_MS
     )
 
     const realSetTimeout = globalThis.setTimeout
 
     vi.useFakeTimers()
-    vi.setSystemTime(latchedAtMs + 10_000)
+    vi.setSystemTime(t0)
 
     try {
       vi.mocked(useAuth).mockReturnValue({
@@ -551,7 +548,8 @@ describe('live-safety query hooks', () => {
         .mockResolvedValueOnce({ report: unknownReport, readStartedAt: Date.now(), epoch: 0 })
         .mockResolvedValueOnce({ report: pendingReport, readStartedAt: Date.now(), epoch: 0 })
         .mockResolvedValueOnce({ report: knownReport, readStartedAt: Date.now(), epoch: 0 })
-        .mockResolvedValueOnce({ report: knownReport, readStartedAt: Date.now(), epoch: 0 })
+        .mockResolvedValueOnce({ report: unknownReport, readStartedAt: Date.now(), epoch: 0 })
+        .mockResolvedValue({ report: unknownReport, readStartedAt: Date.now(), epoch: 0 })
 
       const { wrapper } = createHarness()
       const { result } = renderHook(() => useLiveHaltStatus(), { wrapper })
@@ -583,6 +581,17 @@ describe('live-safety query hooks', () => {
 
       await advanceAndFlush(LIVE_SAFETY_POLL_INTERVAL_MS - LIVE_SAFETY_UNCONFIRMED_POLL_INTERVAL_MS)
       expect(getLiveHaltStatus).toHaveBeenCalledTimes(4)
+      expect(result.current.data?.report.protection.protective_cancels_state).toBe('unknown')
+
+      await advanceAndFlush(LIVE_SAFETY_UNCONFIRMED_POLL_INTERVAL_MS)
+      expect(getLiveHaltStatus).toHaveBeenCalledTimes(5)
+
+      vi.setSystemTime(Date.now() + LIVE_SAFETY_UNCONFIRMED_POLL_WINDOW_MS)
+      await advanceAndFlush(LIVE_SAFETY_UNCONFIRMED_POLL_INTERVAL_MS)
+      const callsAfterCap = vi.mocked(getLiveHaltStatus).mock.calls.length
+
+      await advanceAndFlush(LIVE_SAFETY_UNCONFIRMED_POLL_INTERVAL_MS)
+      expect(getLiveHaltStatus).toHaveBeenCalledTimes(callsAfterCap)
     } finally {
       vi.useRealTimers()
     }

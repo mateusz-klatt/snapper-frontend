@@ -21,9 +21,9 @@ export const LIVE_SAFETY_POLL_INTERVAL_MS = 30_000
 export const LIVE_SAFETY_UNCONFIRMED_POLL_INTERVAL_MS = 3_000
 
 /**
- * Maximum elapsed time since ``latched_at`` during which ``useLiveHaltStatus``
- * uses the fast unconfirmed cadence, matching the backend 5-minute follow-up
- * window so an open browser never polls every 3 s indefinitely.
+ * Maximum duration of a continuous unconfirmed latched streak during which
+ * ``useLiveHaltStatus`` uses the fast 3 s cadence, so an open browser never
+ * polls every 3 s indefinitely if an outcome stays unconfirmed.
  */
 export const LIVE_SAFETY_UNCONFIRMED_POLL_WINDOW_MS = 5 * 60 * 1_000
 
