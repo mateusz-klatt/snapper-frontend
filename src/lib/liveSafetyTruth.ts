@@ -14,6 +14,13 @@ import { Permission } from '../types/permissions.generated'
 export const LIVE_SAFETY_POLL_INTERVAL_MS = 30_000
 
 /**
+ * Faster polling cadence while a live halt is latched and protective cancel
+ * outcomes are still ``pending`` or ``unknown``, so transient interactive
+ * timeout fallbacks resolve within seconds instead of waiting 30 s.
+ */
+export const LIVE_SAFETY_UNCONFIRMED_POLL_INTERVAL_MS = 3_000
+
+/**
  * Maximum age of a successful read (measured from read-start time) before
  * client wall-clock time demotes it to ``unknown`` (stale). Set to three missed
  * polls so transient hiccups do not flap the indicator while prolonged delays

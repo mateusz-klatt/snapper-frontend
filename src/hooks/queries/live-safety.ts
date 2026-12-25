@@ -14,7 +14,10 @@ import {
   useLiveHaltFenceStore,
   useLiveTradingModeFenceStore,
 } from '../../lib/liveSafetyFence'
-import { LIVE_SAFETY_POLL_INTERVAL_MS } from '../../lib/liveSafetyTruth'
+import {
+  LIVE_SAFETY_POLL_INTERVAL_MS,
+  LIVE_SAFETY_UNCONFIRMED_POLL_INTERVAL_MS,
+} from '../../lib/liveSafetyTruth'
 import { useAuth } from '../../stores/auth'
 import type { LiveHaltState, LiveHaltSweepReport } from '../../types/api'
 import { Permission } from '../../types/permissions.generated'
@@ -55,6 +58,28 @@ export const useLiveTradingMode = () => {
 }
 
 /**
+ * Resolve the polling cadence for ``GET /api/live-halt/status``.
+ *
+ * When a stop is latched and protective cancel outcomes are still unconfirmed
+ * (``pending`` or ``unknown``), re-poll quickly so a single slow interactive
+ * sub-read does not leave the banner showing ``unknown`` for 30 s.
+ */
+export const resolveLiveHaltPollInterval = (
+  authorized: boolean,
+  report: Readonly<LiveHaltSweepReport> | undefined
+): number | false => {
+  if (!authorized) {
+    return false
+  }
+
+  if (report?.state.latched && report.protection.protective_cancels_state !== 'known') {
+    return LIVE_SAFETY_UNCONFIRMED_POLL_INTERVAL_MS
+  }
+
+  return LIVE_SAFETY_POLL_INTERVAL_MS
+}
+
+/**
  * Poll the account-wide durable live halt latch status when the active principal
  * holds ``stop:live_trading`` permission.
  */
@@ -70,7 +95,8 @@ export const useLiveHaltStatus = () => {
     queryFn: ({ signal }) => getLiveHaltStatus(signal),
     enabled: authorized,
     networkMode: 'always',
-    refetchInterval: authorized ? LIVE_SAFETY_POLL_INTERVAL_MS : false,
+    refetchInterval: queryState =>
+      resolveLiveHaltPollInterval(authorized, queryState.state.data?.report),
     retry: false,
     throwOnError: false,
   })
