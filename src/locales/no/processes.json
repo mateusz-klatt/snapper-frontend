@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "Fjernhandling mislyktes: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "Handelskoordinator",
+    "zmqBroker": "ZeroMQ XPUB/XSUB-meldingsformidler",
+    "zmqMessageLogger": "ZMQ-meldingslogger",
+    "planExecutor": "ExecutionPlan-evaluator-kjøretid",
+    "backtestRunner": "Engangs backtest-kjører (mal, startes aldri automatisk)",
+    "executorKraken": "Kraken-ordreutfører",
+    "executorKrakenFutures": "Kraken Futures-ordreutfører",
+    "executorPaper": "Papirordreutfører",
+    "executorWalutomat": "Walutomat-ordreutfører",
+    "krakenFeedPublisher": "Kraken-markedsdatafeed-utgiver",
+    "krakenFuturesFeedPublisher": "Kraken Futures-markedsdatafeed-utgiver",
+    "krakenEquitiesFeedPublisher": "Kraken Equities (FCM Futures)-markedsdatafeed-utgiver",
+    "paperFeedPublisher": "Papirhandelsfeed-utgiver",
+    "walutomatFeedPublisher": "Walutomat-markedsdatafeed-utgiver",
+    "krakenSymbolUpdater": "Kraken-symboloppdaterer",
+    "krakenFuturesSymbolUpdater": "Kraken Futures-symboloppdaterer",
+    "krakenEquitiesSymbolUpdater": "Kraken Equities (FCM Futures)-symboloppdaterer",
+    "polygonSymbolUpdater": "Polygon-symboloppdaterer",
+    "walutomatSymbolUpdater": "Walutomat-symboloppdaterer",
+    "polygonAggregatesBackfill": "Polygon-etterfylling av aggregater",
+    "polygonCsvLoad": "Polygon CSV-hurtigbufferlaster",
+    "polygonGroupedCandleLoad": "Polygon-laster for grupperte daglige 1d-lysestaker",
+    "polygonGroupedDailyBackfill": "Polygon-etterfylling av grupperte daglige data",
+    "krakenEquitiesAggregatesBackfill": "Kraken Equities (TradFi FCM) OHLCV-etterfylling",
+    "krakenFuturesAggregatesBackfill": "Kraken Futures OHLCV-etterfylling",
+    "krakenFuturesFundingBackfill": "Kraken Futures-etterfylling av historiske finansieringsrater",
+    "synthesizedCandleBackfill": "Etterfylling av syntetiserte lysestaker i høyere tidsrammer fra lagrede 1m-lysestaker",
+    "tradeCandleBackfill": "Etterfylling av beregnede 1m-lysestaker fra lagrede handler",
+    "perWalletExecutor": "Lommebokutfører for børs={{exchange}} lommebok={{wallet}}",
+    "strategyProcess": "Strategi: {{strategyClass}} ({{strategyName}})"
   }
 }

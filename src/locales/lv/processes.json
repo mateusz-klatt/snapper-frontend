@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "Attālā darbība neizdevās: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "Tirdzniecības koordinators",
+    "zmqBroker": "ZeroMQ XPUB/XSUB ziņojumu starpnieks",
+    "zmqMessageLogger": "ZMQ ziņojumu reģistrētājs",
+    "planExecutor": "ExecutionPlan vērtētāja izpildvide",
+    "backtestRunner": "Vienreizējs vēsturiskās pārbaudes palaidējs (veidne, nekad nestartējas automātiski)",
+    "executorKraken": "Kraken rīkojumu izpildītājs",
+    "executorKrakenFutures": "Kraken Futures rīkojumu izpildītājs",
+    "executorPaper": "Papīra rīkojumu izpildītājs",
+    "executorWalutomat": "Walutomat rīkojumu izpildītājs",
+    "krakenFeedPublisher": "Kraken tirgus datu plūsmas publicētājs",
+    "krakenFuturesFeedPublisher": "Kraken Futures tirgus datu plūsmas publicētājs",
+    "krakenEquitiesFeedPublisher": "Kraken Equities (FCM Futures) tirgus datu plūsmas publicētājs",
+    "paperFeedPublisher": "Papīra tirdzniecības plūsmas publicētājs",
+    "walutomatFeedPublisher": "Walutomat tirgus datu plūsmas publicētājs",
+    "krakenSymbolUpdater": "Kraken simbolu atjauninātājs",
+    "krakenFuturesSymbolUpdater": "Kraken Futures simbolu atjauninātājs",
+    "krakenEquitiesSymbolUpdater": "Kraken Equities (FCM Futures) simbolu atjauninātājs",
+    "polygonSymbolUpdater": "Polygon simbolu atjauninātājs",
+    "walutomatSymbolUpdater": "Walutomat simbolu atjauninātājs",
+    "polygonAggregatesBackfill": "Polygon agregātu vēsturiskā aizpilde",
+    "polygonCsvLoad": "Polygon CSV kešatmiņas ielādētājs",
+    "polygonGroupedCandleLoad": "Polygon grupēto dienas 1d pamatsveču ielādētājs",
+    "polygonGroupedDailyBackfill": "Polygon grupēto dienas datu aizpilde",
+    "krakenEquitiesAggregatesBackfill": "Kraken Equities (TradFi FCM) OHLCV aizpilde",
+    "krakenFuturesAggregatesBackfill": "Kraken Futures OHLCV aizpilde",
+    "krakenFuturesFundingBackfill": "Kraken Futures vēsturisko finansēšanas likmju aizpilde",
+    "synthesizedCandleBackfill": "Sintezēto augstāku laika intervālu sveču aizpilde no saglabātajām 1m svecēm",
+    "tradeCandleBackfill": "Aprēķināto 1m sveču aizpilde no saglabātajiem darījumiem",
+    "perWalletExecutor": "Maka izpildītājs biržai={{exchange}} maks={{wallet}}",
+    "strategyProcess": "Stratēģija: {{strategyClass}} ({{strategyName}})"
   }
 }

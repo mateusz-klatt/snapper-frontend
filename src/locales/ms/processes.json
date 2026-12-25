@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "Tindakan jauh gagal: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "Penyelaras dagangan",
+    "zmqBroker": "Broker mesej ZeroMQ XPUB/XSUB",
+    "zmqMessageLogger": "Pencatat mesej ZMQ",
+    "planExecutor": "Masa jalan penilai ExecutionPlan",
+    "backtestRunner": "Pelaksana ujian balik sekali jalan (templat, tidak pernah dimulakan secara automatik)",
+    "executorKraken": "Pelaksana pesanan Kraken",
+    "executorKrakenFutures": "Pelaksana pesanan Kraken Futures",
+    "executorPaper": "Pelaksana pesanan kertas",
+    "executorWalutomat": "Pelaksana pesanan Walutomat",
+    "krakenFeedPublisher": "Penerbit suapan data pasaran Kraken",
+    "krakenFuturesFeedPublisher": "Penerbit suapan data pasaran Kraken Futures",
+    "krakenEquitiesFeedPublisher": "Penerbit suapan data pasaran Kraken Equities (FCM Futures)",
+    "paperFeedPublisher": "Penerbit suapan dagangan kertas",
+    "walutomatFeedPublisher": "Penerbit suapan data pasaran Walutomat",
+    "krakenSymbolUpdater": "Pengemas kini simbol Kraken",
+    "krakenFuturesSymbolUpdater": "Pengemas kini simbol Kraken Futures",
+    "krakenEquitiesSymbolUpdater": "Pengemas kini simbol Kraken Equities (FCM Futures)",
+    "polygonSymbolUpdater": "Pengemas kini simbol Polygon",
+    "walutomatSymbolUpdater": "Pengemas kini simbol Walutomat",
+    "polygonAggregatesBackfill": "Pengisian semula agregat Polygon",
+    "polygonCsvLoad": "Pemuat cache CSV Polygon",
+    "polygonGroupedCandleLoad": "Pemuat lilin asli harian terkumpul 1d Polygon",
+    "polygonGroupedDailyBackfill": "Pengisian semula data harian terkumpul Polygon",
+    "krakenEquitiesAggregatesBackfill": "Pengisian semula OHLCV Kraken Equities (TradFi FCM)",
+    "krakenFuturesAggregatesBackfill": "Pengisian semula OHLCV Kraken Futures",
+    "krakenFuturesFundingBackfill": "Pengisian semula kadar pembiayaan sejarah Kraken Futures",
+    "synthesizedCandleBackfill": "Pengisian semula lilin tersintesis rangka masa lebih tinggi daripada lilin 1m tersimpan",
+    "tradeCandleBackfill": "Pengisian semula lilin 1m terkira daripada dagangan tersimpan",
+    "perWalletExecutor": "Pelaksana setiap dompet untuk bursa={{exchange}} dompet={{wallet}}",
+    "strategyProcess": "Strategi: {{strategyClass}} ({{strategyName}})"
   }
 }

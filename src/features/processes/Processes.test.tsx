@@ -2662,4 +2662,71 @@ describe('Processes', () => {
     expect(screen.queryByText('Executor Templates')).toBeNull()
     expect(screen.queryByText('Wallet Instances')).toBeNull()
   })
+  it('renders localized Polish process descriptions and deduplicates matching notes', async () => {
+    const { renderWithI18n } = await import('../../test/renderWithI18n')
+    const { useConfiguredProcesses, useAvailableProcesses } =
+      await import('../../hooks/queries/processes')
+    const items = [
+      makeConfiguredProcess({
+        name: 'trader_coordinator',
+        kind: 'instance',
+        running: true,
+        enabled: true,
+        note: 'Trading coordinator',
+        lifecycle: 'long_running',
+        role: 'core',
+      }),
+      makeConfiguredProcess({
+        name: 'zmq_broker',
+        kind: 'instance',
+        running: true,
+        enabled: true,
+        note: 'Per-wallet executor for exchange=kraken wallet=01975a8b',
+        lifecycle: 'long_running',
+        role: 'core',
+      }),
+    ]
+    const available = [
+      makeAvailableProcess({
+        name: 'trader_coordinator',
+        description: 'Trading coordinator',
+      }),
+      makeAvailableProcess({
+        name: 'zmq_broker',
+        description: 'ZeroMQ XPUB/XSUB message broker',
+      }),
+    ]
+
+    vi.mocked(useConfiguredProcesses).mockReturnValue({
+      data: makeListEnvelope('configured_processes', items),
+      isLoading: false,
+      refetch: vi.fn(),
+    } as never)
+    vi.mocked(useAvailableProcesses).mockReturnValue({
+      data: makeListEnvelope('available_processes', available),
+      isLoading: false,
+      refetch: vi.fn(),
+    } as never)
+
+    const queryClient = createQueryClient()
+
+    try {
+      renderWithI18n(
+        <QueryClientProvider client={queryClient}>
+          <Processes />
+        </QueryClientProvider>,
+        'pl'
+      )
+      await waitFor(() => {
+        expect(screen.getByText('Koordynator handlu')).toBeInTheDocument()
+      })
+      expect(screen.getAllByText('Koordynator handlu')).toHaveLength(1)
+      expect(screen.getByText('Broker komunikatów ZeroMQ XPUB/XSUB')).toBeInTheDocument()
+      expect(
+        screen.getByText('Wykonawca portfela dla giełdy=kraken portfel=01975a8b')
+      ).toBeInTheDocument()
+    } finally {
+      renderWithI18n(<div />, 'en').unmount()
+    }
+  })
 })

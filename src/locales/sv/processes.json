@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "Fjärråtgärden misslyckades: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "Handelskoordinator",
+    "zmqBroker": "ZeroMQ XPUB/XSUB-meddelandeförmedlare",
+    "zmqMessageLogger": "ZMQ-meddelandeloggare",
+    "planExecutor": "Exekveringsmiljö för ExecutionPlan-utvärderare",
+    "backtestRunner": "Engångskörare för backtest (mall, startas aldrig automatiskt)",
+    "executorKraken": "Kraken-orderexekverare",
+    "executorKrakenFutures": "Kraken Futures-orderexekverare",
+    "executorPaper": "Pappersorderexekverare",
+    "executorWalutomat": "Walutomat-orderexekverare",
+    "krakenFeedPublisher": "Utgivare av marknadsdataflöde för Kraken",
+    "krakenFuturesFeedPublisher": "Utgivare av marknadsdataflöde för Kraken Futures",
+    "krakenEquitiesFeedPublisher": "Utgivare av marknadsdataflöde för Kraken Equities (FCM Futures)",
+    "paperFeedPublisher": "Utgivare av pappershandelsflöde",
+    "walutomatFeedPublisher": "Utgivare av marknadsdataflöde för Walutomat",
+    "krakenSymbolUpdater": "Kraken-symboluppdaterare",
+    "krakenFuturesSymbolUpdater": "Kraken Futures-symboluppdaterare",
+    "krakenEquitiesSymbolUpdater": "Kraken Equities (FCM Futures)-symboluppdaterare",
+    "polygonSymbolUpdater": "Polygon-symboluppdaterare",
+    "walutomatSymbolUpdater": "Walutomat-symboluppdaterare",
+    "polygonAggregatesBackfill": "Efterfyllnad av Polygon-aggregat",
+    "polygonCsvLoad": "Laddare för Polygon CSV-cache",
+    "polygonGroupedCandleLoad": "Laddare för grupperade dagliga 1d-inbyggda ljusstaplar från Polygon",
+    "polygonGroupedDailyBackfill": "Efterfyllnad av grupperad dagsdata från Polygon",
+    "krakenEquitiesAggregatesBackfill": "OHLCV-efterfyllnad för Kraken Equities (TradFi FCM)",
+    "krakenFuturesAggregatesBackfill": "OHLCV-efterfyllnad för Kraken Futures",
+    "krakenFuturesFundingBackfill": "Efterfyllnad av historiska finansieringsräntor för Kraken Futures",
+    "synthesizedCandleBackfill": "Efterfyllnad av syntetiserade ljusstaplar för högre tidsramar från sparade 1m-ljusstaplar",
+    "tradeCandleBackfill": "Efterfyllnad av beräknade 1m-ljusstaplar från sparade affärer",
+    "perWalletExecutor": "Plånboksspecifik exekverare för börs={{exchange}} plånbok={{wallet}}",
+    "strategyProcess": "Strategi: {{strategyClass}} ({{strategyName}})"
   }
 }

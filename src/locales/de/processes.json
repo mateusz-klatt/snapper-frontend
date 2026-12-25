@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "Remote-Aktion fehlgeschlagen: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "Handelskoordinator",
+    "zmqBroker": "ZeroMQ XPUB/XSUB-Nachrichtenbroker",
+    "zmqMessageLogger": "ZMQ-Nachrichtenlogger",
+    "planExecutor": "ExecutionPlan-Evaluator-Laufzeitumgebung",
+    "backtestRunner": "Einmaliger Backtest-Runner (Vorlage, wird nie automatisch gestartet)",
+    "executorKraken": "Kraken-Order-Executor",
+    "executorKrakenFutures": "Kraken Futures-Order-Executor",
+    "executorPaper": "Paper-Order-Executor",
+    "executorWalutomat": "Walutomat-Order-Executor",
+    "krakenFeedPublisher": "Kraken-Marktdaten-Feed-Publisher",
+    "krakenFuturesFeedPublisher": "Kraken Futures-Marktdaten-Feed-Publisher",
+    "krakenEquitiesFeedPublisher": "Kraken Equities (FCM Futures)-Marktdaten-Feed-Publisher",
+    "paperFeedPublisher": "Paper-Trading-Feed-Publisher",
+    "walutomatFeedPublisher": "Walutomat-Marktdaten-Feed-Publisher",
+    "krakenSymbolUpdater": "Kraken-Symbolaktualisierer",
+    "krakenFuturesSymbolUpdater": "Kraken Futures-Symbolaktualisierer",
+    "krakenEquitiesSymbolUpdater": "Kraken Equities (FCM Futures)-Symbolaktualisierer",
+    "polygonSymbolUpdater": "Polygon-Symbolaktualisierer",
+    "walutomatSymbolUpdater": "Walutomat-Symbolaktualisierer",
+    "polygonAggregatesBackfill": "Polygon-Aggregate-Nachfüllung",
+    "polygonCsvLoad": "Polygon-CSV-Cache-Lader",
+    "polygonGroupedCandleLoad": "Polygon-Lader für gruppierte native 1d-Tageskerzen",
+    "polygonGroupedDailyBackfill": "Polygon-Nachfüllung gruppierter Tagesdaten",
+    "krakenEquitiesAggregatesBackfill": "Kraken Equities (TradFi FCM) OHLCV-Nachfüllung",
+    "krakenFuturesAggregatesBackfill": "Kraken Futures OHLCV-Nachfüllung",
+    "krakenFuturesFundingBackfill": "Kraken Futures-Nachfüllung historischer Finanzierungsraten",
+    "synthesizedCandleBackfill": "Nachfüllung synthetisierter Kerzen höherer Zeitrahmen aus gespeicherten 1m-Kerzen",
+    "tradeCandleBackfill": "Nachfüllung berechneter 1m-Kerzen aus gespeicherten Trades",
+    "perWalletExecutor": "Wallet-Executor für Börse={{exchange}} Wallet={{wallet}}",
+    "strategyProcess": "Strategie: {{strategyClass}} ({{strategyName}})"
   }
 }

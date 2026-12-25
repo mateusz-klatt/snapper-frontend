@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "Kitendo cha mbali kimeshindikana: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "Mratibu wa biashara",
+    "zmqBroker": "Dalali wa ujumbe wa ZeroMQ XPUB/XSUB",
+    "zmqMessageLogger": "Kirekodi ujumbe cha ZMQ",
+    "planExecutor": "Mazingira ya utekelezaji ya mkaguzi wa ExecutionPlan",
+    "backtestRunner": "Mwendeshaji wa majaribio ya nyuma wa mara moja (kiolezo, haianzishwi kiotomatiki kamwe)",
+    "executorKraken": "Mtekelezaji wa maagizo ya Kraken",
+    "executorKrakenFutures": "Mtekelezaji wa maagizo ya Kraken Futures",
+    "executorPaper": "Mtekelezaji wa maagizo ya karatasi",
+    "executorWalutomat": "Mtekelezaji wa maagizo ya Walutomat",
+    "krakenFeedPublisher": "Mchapishaji wa mlisho wa data ya soko ya Kraken",
+    "krakenFuturesFeedPublisher": "Mchapishaji wa mlisho wa data ya soko ya Kraken Futures",
+    "krakenEquitiesFeedPublisher": "Mchapishaji wa mlisho wa data ya soko ya Kraken Equities (FCM Futures)",
+    "paperFeedPublisher": "Mchapishaji wa mlisho wa biashara ya karatasi",
+    "walutomatFeedPublisher": "Mchapishaji wa mlisho wa data ya soko ya Walutomat",
+    "krakenSymbolUpdater": "Kisasishaji cha alama za Kraken",
+    "krakenFuturesSymbolUpdater": "Kisasishaji cha alama za Kraken Futures",
+    "krakenEquitiesSymbolUpdater": "Kisasishaji cha alama za Kraken Equities (FCM Futures)",
+    "polygonSymbolUpdater": "Kisasishaji cha alama za Polygon",
+    "walutomatSymbolUpdater": "Kisasishaji cha alama za Walutomat",
+    "polygonAggregatesBackfill": "Ujazaji wa nyuma wa jumla ya data ya Polygon",
+    "polygonCsvLoad": "Kipakiaji cha hifadhi ya muda ya CSV ya Polygon",
+    "polygonGroupedCandleLoad": "Kipakiaji cha mishumaa asilia ya kila siku iliyokusanywa ya 1d ya Polygon",
+    "polygonGroupedDailyBackfill": "Ujazaji wa nyuma wa data ya kila siku iliyokusanywa ya Polygon",
+    "krakenEquitiesAggregatesBackfill": "Ujazaji wa nyuma wa OHLCV ya Kraken Equities (TradFi FCM)",
+    "krakenFuturesAggregatesBackfill": "Ujazaji wa nyuma wa OHLCV ya Kraken Futures",
+    "krakenFuturesFundingBackfill": "Ujazaji wa nyuma wa viwango vya kihistoria vya ufadhili vya Kraken Futures",
+    "synthesizedCandleBackfill": "Ujazaji wa nyuma wa mishumaa iliyounganishwa ya vipindi virefu kutoka kwa mishumaa ya 1m iliyohifadhiwa",
+    "tradeCandleBackfill": "Ujazaji wa nyuma wa mishumaa ya 1m iliyokokotolewa kutoka kwa biashara zilizohifadhiwa",
+    "perWalletExecutor": "Mtekelezaji wa kila pochi kwa soko={{exchange}} pochi={{wallet}}",
+    "strategyProcess": "Mkakati: {{strategyClass}} ({{strategyName}})"
   }
 }

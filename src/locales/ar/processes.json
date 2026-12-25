@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "فشل الإجراء عن بُعد: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "منسق التداول",
+    "zmqBroker": "وسيط رسائل ZeroMQ XPUB/XSUB",
+    "zmqMessageLogger": "مسجل رسائل ZMQ",
+    "planExecutor": "بيئة تشغيل مقيّم ExecutionPlan",
+    "backtestRunner": "مشغل الاختبار الخلفي أحادي التشغيل (قالب، لا يبدأ تلقائياً أبداً)",
+    "executorKraken": "منفذ أوامر Kraken",
+    "executorKrakenFutures": "منفذ أوامر Kraken Futures",
+    "executorPaper": "منفذ الأوامر الورقية",
+    "executorWalutomat": "منفذ أوامر Walutomat",
+    "krakenFeedPublisher": "ناشر بث بيانات السوق Kraken",
+    "krakenFuturesFeedPublisher": "ناشر بث بيانات السوق Kraken Futures",
+    "krakenEquitiesFeedPublisher": "ناشر بث بيانات السوق Kraken Equities (FCM Futures)",
+    "paperFeedPublisher": "ناشر بث التداول الورقي",
+    "walutomatFeedPublisher": "ناشر بث بيانات السوق Walutomat",
+    "krakenSymbolUpdater": "محدّث رموز Kraken",
+    "krakenFuturesSymbolUpdater": "محدّث رموز Kraken Futures",
+    "krakenEquitiesSymbolUpdater": "محدّث رموز Kraken Equities (FCM Futures)",
+    "polygonSymbolUpdater": "محدّث رموز Polygon",
+    "walutomatSymbolUpdater": "محدّث رموز Walutomat",
+    "polygonAggregatesBackfill": "ملء التجميعات التاريخية لـ Polygon",
+    "polygonCsvLoad": "محمّل ذاكرة التخزين المؤقت CSV لـ Polygon",
+    "polygonGroupedCandleLoad": "محمّل شموع 1d اليومية المجمعة الأصلية لـ Polygon",
+    "polygonGroupedDailyBackfill": "ملء البيانات اليومية المجمعة لـ Polygon",
+    "krakenEquitiesAggregatesBackfill": "ملء شموع OHLCV لـ Kraken Equities (TradFi FCM)",
+    "krakenFuturesAggregatesBackfill": "ملء شموع OHLCV لـ Kraken Futures",
+    "krakenFuturesFundingBackfill": "ملء معدلات التمويل التاريخية لـ Kraken Futures",
+    "synthesizedCandleBackfill": "ملء الشموع المُركّبة للأطر الزمنية الأعلى من شموع 1m المحفوظة",
+    "tradeCandleBackfill": "ملء شموع 1m المحسوبة من الصفقات المحفوظة",
+    "perWalletExecutor": "منفذ خاص بالمحفظة للبورصة={{exchange}} المحفظة={{wallet}}",
+    "strategyProcess": "الاستراتيجية: {{strategyClass}} ({{strategyName}})"
   }
 }

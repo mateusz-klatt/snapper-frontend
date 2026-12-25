@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { SettingItem } from './SettingItem'
+import { resolveSettingDescription } from './settingDescriptions'
 import { AddSettingModal } from './AddSettingModal'
 import { FinancialColorPreferencePicker } from './FinancialColorPreferencePicker'
 import { ThemeSelect } from '../../components/ThemeSelect'
@@ -93,10 +94,13 @@ export const Settings = () => {
 
   const filteredSettings = settings.filter(setting => {
     const categoryMatch = selectedCategory === 'all' || setting.category === selectedCategory
+    const localizedDescription = resolveSettingDescription(setting.key, setting.description, t)
+    const normalizedSearch = searchTerm.toLowerCase()
     const searchMatch =
       searchTerm === '' ||
-      setting.key.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      setting.description?.toLowerCase().includes(searchTerm.toLowerCase())
+      setting.key.toLowerCase().includes(normalizedSearch) ||
+      Boolean(setting.description?.toLowerCase().includes(normalizedSearch)) ||
+      Boolean(localizedDescription?.toLowerCase().includes(normalizedSearch))
 
     return categoryMatch && searchMatch
   })

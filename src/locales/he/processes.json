@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "הפעולה המרוחקת נכשלה: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "מתאם מסחר",
+    "zmqBroker": "מתווך הודעות ZeroMQ XPUB/XSUB",
+    "zmqMessageLogger": "רושם הודעות ZMQ",
+    "planExecutor": "סביבת ריצה של מעריך ExecutionPlan",
+    "backtestRunner": "מריץ בק-טסט חד-פעמי (תבנית, לעולם אינו מופעל אוטומטית)",
+    "executorKraken": "מבצע פקודות Kraken",
+    "executorKrakenFutures": "מבצע פקודות Kraken Futures",
+    "executorPaper": "מבצע פקודות מדומות",
+    "executorWalutomat": "מבצע פקודות Walutomat",
+    "krakenFeedPublisher": "מפיץ הזנת נתוני שוק Kraken",
+    "krakenFuturesFeedPublisher": "מפיץ הזנת נתוני שוק Kraken Futures",
+    "krakenEquitiesFeedPublisher": "מפיץ הזנת נתוני שוק Kraken Equities (FCM Futures)",
+    "paperFeedPublisher": "מפיץ הזנת מסחר מדומה",
+    "walutomatFeedPublisher": "מפיץ הזנת נתוני שוק Walutomat",
+    "krakenSymbolUpdater": "מעדכן סימולים Kraken",
+    "krakenFuturesSymbolUpdater": "מעדכן סימולים Kraken Futures",
+    "krakenEquitiesSymbolUpdater": "מעדכן סימולים Kraken Equities (FCM Futures)",
+    "polygonSymbolUpdater": "מעדכן סימולים Polygon",
+    "walutomatSymbolUpdater": "מעדכן סימולים Walutomat",
+    "polygonAggregatesBackfill": "השלמת נתונים מצרפיים היסטוריים Polygon",
+    "polygonCsvLoad": "טוען מטמון CSV של Polygon",
+    "polygonGroupedCandleLoad": "טוען נרות מקומיים יומיים מקובצים 1d של Polygon",
+    "polygonGroupedDailyBackfill": "השלמת נתונים יומיים מקובצים Polygon",
+    "krakenEquitiesAggregatesBackfill": "השלמת OHLCV של Kraken Equities (TradFi FCM)",
+    "krakenFuturesAggregatesBackfill": "השלמת OHLCV של Kraken Futures",
+    "krakenFuturesFundingBackfill": "השלמת שיעורי מימון היסטוריים של Kraken Futures",
+    "synthesizedCandleBackfill": "השלמת נרות מסונתזים לטווחי זמן גבוהים יותר מנרות 1m שמורים",
+    "tradeCandleBackfill": "השלמת נרות 1m מחושבים מעסקאות שמורות",
+    "perWalletExecutor": "מבצע לפי ארנק עבור בורסה={{exchange}} ארנק={{wallet}}",
+    "strategyProcess": "אסטרטגיה: {{strategyClass}} ({{strategyName}})"
   }
 }

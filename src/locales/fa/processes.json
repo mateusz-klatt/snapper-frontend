@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "عملیات از راه دور ناموفق بود: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "هماهنگ‌کننده معاملات",
+    "zmqBroker": "کارگزار پیام ZeroMQ XPUB/XSUB",
+    "zmqMessageLogger": "ثبت‌کننده پیام‌های ZMQ",
+    "planExecutor": "محیط اجرای ارزیاب ExecutionPlan",
+    "backtestRunner": "اجراکننده تک‌باره بک‌تست (الگو، هرگز به‌صورت خودکار شروع نمی‌شود)",
+    "executorKraken": "اجراکننده سفارش‌های Kraken",
+    "executorKrakenFutures": "اجراکننده سفارش‌های Kraken Futures",
+    "executorPaper": "اجراکننده سفارش‌های کاغذی",
+    "executorWalutomat": "اجراکننده سفارش‌های Walutomat",
+    "krakenFeedPublisher": "ناشر فید داده‌های بازار Kraken",
+    "krakenFuturesFeedPublisher": "ناشر فید داده‌های بازار Kraken Futures",
+    "krakenEquitiesFeedPublisher": "ناشر فید داده‌های بازار Kraken Equities (FCM Futures)",
+    "paperFeedPublisher": "ناشر فید معاملات کاغذی",
+    "walutomatFeedPublisher": "ناشر فید داده‌های بازار Walutomat",
+    "krakenSymbolUpdater": "به‌روزرسان نمادهای Kraken",
+    "krakenFuturesSymbolUpdater": "به‌روزرسان نمادهای Kraken Futures",
+    "krakenEquitiesSymbolUpdater": "به‌روزرسان نمادهای Kraken Equities (FCM Futures)",
+    "polygonSymbolUpdater": "به‌روزرسان نمادهای Polygon",
+    "walutomatSymbolUpdater": "به‌روزرسان نمادهای Walutomat",
+    "polygonAggregatesBackfill": "تکمیل داده‌های تجمیعی تاریخی Polygon",
+    "polygonCsvLoad": "بارگذار حافظه پنهان CSV برای Polygon",
+    "polygonGroupedCandleLoad": "بارگذار کندل‌های بومی روزانه گروهی 1d برای Polygon",
+    "polygonGroupedDailyBackfill": "تکمیل داده‌های روزانه گروهی Polygon",
+    "krakenEquitiesAggregatesBackfill": "تکمیل داده‌های OHLCV برای Kraken Equities (TradFi FCM)",
+    "krakenFuturesAggregatesBackfill": "تکمیل داده‌های OHLCV برای Kraken Futures",
+    "krakenFuturesFundingBackfill": "تکمیل نرخ‌های تاریخی تامین مالی Kraken Futures",
+    "synthesizedCandleBackfill": "تکمیل کندل‌های ترکیبی بازه‌های زمانی بالاتر از کندل‌های 1m ذخیره‌شده",
+    "tradeCandleBackfill": "تکمیل کندل‌های محاسبه‌شده 1m از معاملات ذخیره‌شده",
+    "perWalletExecutor": "اجراکننده هر کیف‌پول برای صرافی={{exchange}} کیف‌پول={{wallet}}",
+    "strategyProcess": "استراتژی: {{strategyClass}} ({{strategyName}})"
   }
 }

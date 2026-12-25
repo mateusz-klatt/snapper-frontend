@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "リモート操作に失敗しました: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "トレーディングコーディネーター",
+    "zmqBroker": "ZeroMQ XPUB/XSUB メッセージブローカー",
+    "zmqMessageLogger": "ZMQ メッセージロガー",
+    "planExecutor": "ExecutionPlan 評価ランタイム",
+    "backtestRunner": "単発バックテストランナー（テンプレート、自動起動なし）",
+    "executorKraken": "Kraken 注文エグゼキューター",
+    "executorKrakenFutures": "Kraken Futures 注文エグゼキューター",
+    "executorPaper": "ペーパー注文エグゼキューター",
+    "executorWalutomat": "Walutomat 注文エグゼキューター",
+    "krakenFeedPublisher": "Kraken 市場データフィード配信",
+    "krakenFuturesFeedPublisher": "Kraken Futures 市場データフィード配信",
+    "krakenEquitiesFeedPublisher": "Kraken Equities (FCM Futures) 市場データフィード配信",
+    "paperFeedPublisher": "ペーパートレードフィード配信",
+    "walutomatFeedPublisher": "Walutomat 市場データフィード配信",
+    "krakenSymbolUpdater": "Kraken シンボル更新",
+    "krakenFuturesSymbolUpdater": "Kraken Futures シンボル更新",
+    "krakenEquitiesSymbolUpdater": "Kraken Equities (FCM Futures) シンボル更新",
+    "polygonSymbolUpdater": "Polygon シンボル更新",
+    "walutomatSymbolUpdater": "Walutomat シンボル更新",
+    "polygonAggregatesBackfill": "Polygon 集計データバックフィル",
+    "polygonCsvLoad": "Polygon CSV キャッシュローダー",
+    "polygonGroupedCandleLoad": "Polygon グループ化日次 1d ネイティブローソク足ローダー",
+    "polygonGroupedDailyBackfill": "Polygon グループ化日次バックフィル",
+    "krakenEquitiesAggregatesBackfill": "Kraken Equities (TradFi FCM) OHLCV バックフィル",
+    "krakenFuturesAggregatesBackfill": "Kraken Futures OHLCV バックフィル",
+    "krakenFuturesFundingBackfill": "Kraken Futures 履歴ファンディングレートバックフィル",
+    "synthesizedCandleBackfill": "保存済み 1m ローソク足からの上位足合成ローソク足バックフィル",
+    "tradeCandleBackfill": "保存済み約定履歴からの 1m ローソク足算出バックフィル",
+    "perWalletExecutor": "ウォレット別エグゼキューター exchange={{exchange}} wallet={{wallet}}",
+    "strategyProcess": "ストラテジー: {{strategyClass}} ({{strategyName}})"
   }
 }

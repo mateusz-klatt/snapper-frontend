@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "Uzak eylem başarısız oldu: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "İşlem koordinatörü",
+    "zmqBroker": "ZeroMQ XPUB/XSUB mesaj aracısı",
+    "zmqMessageLogger": "ZMQ mesaj günlükleyicisi",
+    "planExecutor": "ExecutionPlan değerlendirici çalışma zamanı",
+    "backtestRunner": "Tek seferlik geriye dönük test çalıştırıcısı (şablon, asla otomatik başlatılmaz)",
+    "executorKraken": "Kraken emir yürütücüsü",
+    "executorKrakenFutures": "Kraken Futures emir yürütücüsü",
+    "executorPaper": "Sanal emir yürütücüsü",
+    "executorWalutomat": "Walutomat emir yürütücüsü",
+    "krakenFeedPublisher": "Kraken piyasa veri akışı yayıncısı",
+    "krakenFuturesFeedPublisher": "Kraken Futures piyasa veri akışı yayıncısı",
+    "krakenEquitiesFeedPublisher": "Kraken Equities (FCM Futures) piyasa veri akışı yayıncısı",
+    "paperFeedPublisher": "Sanal işlem akışı yayıncısı",
+    "walutomatFeedPublisher": "Walutomat piyasa veri akışı yayıncısı",
+    "krakenSymbolUpdater": "Kraken sembol güncelleyici",
+    "krakenFuturesSymbolUpdater": "Kraken Futures sembol güncelleyici",
+    "krakenEquitiesSymbolUpdater": "Kraken Equities (FCM Futures) sembol güncelleyici",
+    "polygonSymbolUpdater": "Polygon sembol güncelleyici",
+    "walutomatSymbolUpdater": "Walutomat sembol güncelleyici",
+    "polygonAggregatesBackfill": "Polygon toplu geçmiş veri tamamlama",
+    "polygonCsvLoad": "Polygon CSV önbellek yükleyicisi",
+    "polygonGroupedCandleLoad": "Polygon gruplanmış günlük 1d yerel mum yükleyicisi",
+    "polygonGroupedDailyBackfill": "Polygon gruplanmış günlük veri tamamlama",
+    "krakenEquitiesAggregatesBackfill": "Kraken Equities (TradFi FCM) OHLCV veri tamamlama",
+    "krakenFuturesAggregatesBackfill": "Kraken Futures OHLCV veri tamamlama",
+    "krakenFuturesFundingBackfill": "Kraken Futures geçmiş fonlama oranı tamamlama",
+    "synthesizedCandleBackfill": "Kayıtlı 1m mumlardan üst zaman dilimi sentezlenmiş mum tamamlama",
+    "tradeCandleBackfill": "Kayıtlı işlemlerden hesaplanan 1m mum tamamlama",
+    "perWalletExecutor": "Borsa={{exchange}} cüzdan={{wallet}} için cüzdan başına yürütücü",
+    "strategyProcess": "Strateji: {{strategyClass}} ({{strategyName}})"
   }
 }

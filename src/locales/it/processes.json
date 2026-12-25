@@ -75,5 +75,37 @@
   },
   "toast": {
     "remoteActionFailed": "Azione remota non riuscita: {{message}}"
+  },
+  "descriptions": {
+    "traderCoordinator": "Coordinatore di trading",
+    "zmqBroker": "Broker di messaggi ZeroMQ XPUB/XSUB",
+    "zmqMessageLogger": "Registratore di messaggi ZMQ",
+    "planExecutor": "Runtime del valutatore ExecutionPlan",
+    "backtestRunner": "Esecutore di backtest singolo (modello, mai avviato automaticamente)",
+    "executorKraken": "Esecutore ordini Kraken",
+    "executorKrakenFutures": "Esecutore ordini Kraken Futures",
+    "executorPaper": "Esecutore ordini simulati",
+    "executorWalutomat": "Esecutore ordini Walutomat",
+    "krakenFeedPublisher": "Editore flusso dati di mercato Kraken",
+    "krakenFuturesFeedPublisher": "Editore flusso dati di mercato Kraken Futures",
+    "krakenEquitiesFeedPublisher": "Editore flusso dati di mercato Kraken Equities (FCM Futures)",
+    "paperFeedPublisher": "Editore flusso trading simulato",
+    "walutomatFeedPublisher": "Editore flusso dati di mercato Walutomat",
+    "krakenSymbolUpdater": "Aggiornatore simboli Kraken",
+    "krakenFuturesSymbolUpdater": "Aggiornatore simboli Kraken Futures",
+    "krakenEquitiesSymbolUpdater": "Aggiornatore simboli Kraken Equities (FCM Futures)",
+    "polygonSymbolUpdater": "Aggiornatore simboli Polygon",
+    "walutomatSymbolUpdater": "Aggiornatore simboli Walutomat",
+    "polygonAggregatesBackfill": "Ripristino storico aggregati Polygon",
+    "polygonCsvLoad": "Caricatore cache CSV Polygon",
+    "polygonGroupedCandleLoad": "Caricatore candele native giornaliere raggruppate 1d Polygon",
+    "polygonGroupedDailyBackfill": "Ripristino dati giornalieri raggruppati Polygon",
+    "krakenEquitiesAggregatesBackfill": "Ripristino OHLCV Kraken Equities (TradFi FCM)",
+    "krakenFuturesAggregatesBackfill": "Ripristino OHLCV Kraken Futures",
+    "krakenFuturesFundingBackfill": "Ripristino tassi di finanziamento storici Kraken Futures",
+    "synthesizedCandleBackfill": "Ripristino candele sintetizzate a timeframe superiore da candele 1m salvate",
+    "tradeCandleBackfill": "Ripristino candele 1m calcolate da operazioni salvate",
+    "perWalletExecutor": "Esecutore per portafoglio per borsa={{exchange}} portafoglio={{wallet}}",
+    "strategyProcess": "Strategia: {{strategyClass}} ({{strategyName}})"
   }
 }

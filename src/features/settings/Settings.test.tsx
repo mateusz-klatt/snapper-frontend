@@ -2048,4 +2048,62 @@ describe('Settings', () => {
     await userEvent.click(screen.getByText('Show less'))
     expect(screen.getByText('Show more')).toBeTruthy()
   })
+  it('renders localized Polish setting descriptions and filters by localized Polish text', async () => {
+    const mockSettings = [
+      {
+        key: 'live_wallet_settlement_delay_seconds',
+        value: '60',
+        category: 'risk',
+        description:
+          'Seconds after a Kraken order report before an account snapshot can confirm it.',
+        updated_at: '2024-01-01T00:00:00Z',
+        updated_by: 'admin',
+      },
+      {
+        key: 'live_cap_reduction_exemption_enabled',
+        value: 'false',
+        category: 'risk',
+        description: null,
+        updated_at: '2024-01-01T00:00:00Z',
+        updated_by: 'admin',
+      },
+    ]
+
+    vi.mocked(getSettingCategories).mockResolvedValue(['risk'])
+    vi.mocked(getSettings).mockResolvedValue({
+      payload: mockSettings,
+      count: mockSettings.length,
+    } as never)
+
+    const queryClient = createQueryClient()
+
+    try {
+      renderWithI18n(
+        <QueryClientProvider client={queryClient}>
+          <Settings />
+        </QueryClientProvider>,
+        'pl'
+      )
+      await waitFor(() => {
+        expect(
+          screen.getByText(
+            'Liczba sekund po raporcie zlecenia Kraken, zanim migawka konta będzie mogła je potwierdzić.'
+          )
+        ).toBeInTheDocument()
+      })
+      expect(
+        screen.getByText(
+          'Pozwól udowodnionym zleceniom redukującym pozycję przekraczać limity wielkości live.'
+        )
+      ).toBeInTheDocument()
+
+      const searchInput = screen.getByPlaceholderText('Szukaj ustawień...')
+
+      await userEvent.type(searchInput, 'redukującym')
+      expect(screen.getByText('live_cap_reduction_exemption_enabled')).toBeInTheDocument()
+      expect(screen.queryByText('live_wallet_settlement_delay_seconds')).toBeNull()
+    } finally {
+      renderWithI18n(<div />, 'en').unmount()
+    }
+  })
 })
