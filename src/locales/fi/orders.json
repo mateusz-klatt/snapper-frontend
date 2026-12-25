@@ -125,6 +125,8 @@
     "walletWithMode": "{{label}} ({{mode}})",
     "valueAtMarket": "Riippuu markkinahinnasta",
     "liveHalted": "Live-kaupankäynti on pysäytetty. Tämä toimeksianto voidaan hylätä.",
+    "liveReduceOnly": "Live-kaupankäynti on vain vähentämistilassa. Positiota kasvattavat toimeksiannot voidaan hylätä.",
+    "liveSafetyUnknown": "Live-kaupankäynnin tilaa ei voitu lukea. Tämä toimeksianto voidaan hylätä.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

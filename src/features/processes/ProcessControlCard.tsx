@@ -163,7 +163,7 @@ export const ProcessControlCard: React.FC<Readonly<ProcessControlCardProps>> = (
                 'flex-1 px-4 py-2 rounded-md text-sm font-medium transition-colors',
                 controlsBusy || readOnly
                   ? 'bg-loss-400/20 text-loss-700 cursor-not-allowed'
-                  : 'bg-loss-600 text-white hover:bg-loss-700'
+                  : 'bg-danger-600 text-white hover:bg-danger-700'
               )}
             >
               {isStopping ? (
@@ -184,7 +184,7 @@ export const ProcessControlCard: React.FC<Readonly<ProcessControlCardProps>> = (
                 'flex-1 px-4 py-2 rounded-md text-sm font-medium transition-colors',
                 controlsBusy || readOnly
                   ? 'bg-accent-400/20 text-accent-700 cursor-not-allowed'
-                  : 'bg-accent-600 text-white hover:bg-accent-700'
+                  : 'bg-success-600 text-white hover:bg-success-700'
               )}
             >
               {isStarting ? (

@@ -125,6 +125,8 @@
     "walletWithMode": "{{label}} ({{mode}})",
     "valueAtMarket": "Atkarīga no tirgus cenas",
     "liveHalted": "Tiešā tirdzniecība ir apturēta. Šis rīkojums var tikt noraidīts.",
+    "liveReduceOnly": "Tiešā tirdzniecība ir tikai samazināšanas režīmā. Rīkojumi, kas palielina pozīciju, var tikt noraidīti.",
+    "liveSafetyUnknown": "Neizdevās nolasīt tiešās tirdzniecības statusu. Šis rīkojums var tikt noraidīts.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

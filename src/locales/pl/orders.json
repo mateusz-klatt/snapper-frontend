@@ -125,6 +125,8 @@
     "walletWithMode": "{{label}} ({{mode}})",
     "valueAtMarket": "Zależy od ceny rynkowej",
     "liveHalted": "Handel live jest wstrzymany. To zlecenie może zostać odrzucone.",
+    "liveReduceOnly": "Handel live działa w trybie tylko redukcji. Zlecenia zwiększające pozycję mogą zostać odrzucone.",
+    "liveSafetyUnknown": "Nie udało się odczytać stanu handlu live. To zlecenie może zostać odrzucone.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

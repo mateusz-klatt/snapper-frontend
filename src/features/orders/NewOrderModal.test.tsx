@@ -1749,6 +1749,9 @@ describe('NewOrderModal', () => {
 
   describe('summary of the order', () => {
     const HALTED = 'Live trading is halted. This order may be refused.'
+    const REDUCE_ONLY =
+      'Live trading is in reduce-only mode. Orders that increase a position may be refused.'
+    const UNKNOWN = 'Live trading status could not be read. This order may be refused.'
     const previous = mockHookState.instruments
 
     const review = async (kind: string, type: string, terms: Record<string, string>) => {
@@ -1770,6 +1773,7 @@ describe('NewOrderModal', () => {
 
     afterEach(async () => {
       mockHookState.instruments = previous
+      Object.assign(mockLiveSafety, { mode: 'enabled', latch: 'released' })
       await i18n.changeLanguage('en')
     })
 
@@ -1803,27 +1807,35 @@ describe('NewOrderModal', () => {
     })
 
     it.each([
-      ['halted', 'released'],
-      ['enabled', 'latched'],
-    ])('says that live trading is halted for mode %s and latch %s', async (mode, latch) => {
+      ['halted', 'released', HALTED],
+      ['enabled', 'latched', HALTED],
+      ['reduce_only', 'latched', HALTED],
+      ['unknown', 'latched', HALTED],
+      ['reduce_only', 'released', REDUCE_ONLY],
+      ['reduce_only', 'unknown', REDUCE_ONLY],
+      ['unknown', 'released', UNKNOWN],
+      ['unknown', 'unknown', UNKNOWN],
+      ['enabled', 'unknown', UNKNOWN],
+    ])('warns on a live order for mode %s and latch %s', async (mode, latch, expectedNotice) => {
       Object.assign(mockLiveSafety, { mode, latch })
       useAppStore.setState({ currentWalletPublicId: 'wallet-1' })
       await review('spot', 'limit', { Quantity: '0.5', Price: '50000' })
 
-      expect(screen.getByRole('status')).toHaveTextContent(HALTED)
+      expect(screen.getByRole('status')).toHaveTextContent(expectedNotice)
       expect(screen.getByRole('button', { name: 'Confirm Order' })).toBeEnabled()
     })
 
     it.each([
       ['wallet-1', 'enabled', 'released'],
-      ['wallet-1', 'unknown', 'unknown'],
       ['wallet-2', 'halted', 'latched'],
+      ['wallet-2', 'reduce_only', 'released'],
+      ['wallet-2', 'unknown', 'unknown'],
     ])('says nothing for %s with mode %s and latch %s', async (wallet, mode, latch) => {
       Object.assign(mockLiveSafety, { mode, latch })
       useAppStore.setState({ currentWalletPublicId: wallet })
       await review('spot', 'limit', { Quantity: '0.5', Price: '50000' })
 
-      expect(screen.queryByText(HALTED)).not.toBeInTheDocument()
+      expect(screen.queryByRole('status')).not.toBeInTheDocument()
     })
   })
 })

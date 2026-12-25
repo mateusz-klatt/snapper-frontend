@@ -424,7 +424,7 @@ export function MarketChart({
       )}
       {state.error !== null && (
         <div
-          className='absolute right-2 top-2 rounded-sm bg-loss-600/90 px-2 py-1 text-xs text-white'
+          className='absolute right-2 top-2 rounded-sm bg-danger-600/90 px-2 py-1 text-xs text-white'
           data-testid='older-error'
         >
           {t('chart.errorPrefix')} {state.error}

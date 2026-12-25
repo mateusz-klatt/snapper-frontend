@@ -125,6 +125,8 @@
     "walletWithMode": "{{label}} ({{mode}})",
     "valueAtMarket": "Zavisi od tržišne cijene",
     "liveHalted": "Trgovanje uživo je zaustavljeno. Ovaj nalog može biti odbijen.",
+    "liveReduceOnly": "Trgovanje uživo je u načinu samo smanjenja. Nalozi koji povećavaju poziciju mogu biti odbijeni.",
+    "liveSafetyUnknown": "Status trgovanja uživo nije moguće pročitati. Ovaj nalog može biti odbijen.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

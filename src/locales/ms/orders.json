@@ -125,6 +125,8 @@
     "walletWithMode": "{{label}} ({{mode}})",
     "valueAtMarket": "Bergantung pada harga pasaran",
     "liveHalted": "Dagangan langsung dihentikan. Pesanan ini mungkin ditolak.",
+    "liveReduceOnly": "Dagangan langsung dalam mod kurangkan sahaja. Pesanan yang menambah kedudukan mungkin ditolak.",
+    "liveSafetyUnknown": "Status dagangan langsung tidak dapat dibaca. Pesanan ini mungkin ditolak.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

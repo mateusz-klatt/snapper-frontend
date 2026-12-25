@@ -81,7 +81,7 @@ const LoginForm: React.FC<Readonly<LoginFormProps>> = ({ onSuccess, className = 
         <button
           type='submit'
           disabled={isLoading || !username || !password}
-          className='flex w-full items-center justify-center rounded-xl border border-transparent bg-brand-600 px-4 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:bg-brand-700 focus:outline-hidden focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-muted-400'
+          className='flex w-full items-center justify-center rounded-xl border border-transparent bg-primary-600 px-4 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:bg-primary-700 focus:outline-hidden focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50'
         >
           {isLoading ? (
             <div className='flex items-center gap-2'>

@@ -125,6 +125,8 @@
     "walletWithMode": "{{label}} ({{mode}})",
     "valueAtMarket": "Depends on the market price",
     "liveHalted": "Live trading is halted. This order may be refused.",
+    "liveReduceOnly": "Live trading is in reduce-only mode. Orders that increase a position may be refused.",
+    "liveSafetyUnknown": "Live trading status could not be read. This order may be refused.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

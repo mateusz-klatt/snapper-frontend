@@ -125,6 +125,8 @@
     "walletWithMode": "{{label}} ({{mode}})",
     "valueAtMarket": "Depinde de prețul pieței",
     "liveHalted": "Tranzacționarea live este oprită. Acest ordin poate fi refuzat.",
+    "liveReduceOnly": "Tranzacționarea live este în modul doar reducere. Ordinele care măresc o poziție pot fi refuzate.",
+    "liveSafetyUnknown": "Starea tranzacționării live nu a putut fi citită. Acest ordin poate fi refuzat.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

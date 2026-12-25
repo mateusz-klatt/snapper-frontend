@@ -125,6 +125,8 @@
     "walletWithMode": "{{label}} ({{mode}})",
     "valueAtMarket": "Fer eftir markaðsverði",
     "liveHalted": "Raunviðskipti eru stöðvuð. Þessum fyrirmælum gæti verið hafnað.",
+    "liveReduceOnly": "Raunviðskipti eru í einungis-minnkun ham. Fyrirmælum sem auka stöðu gæti verið hafnað.",
+    "liveSafetyUnknown": "Ekki tókst að lesa stöðu raunviðskipta. Þessum fyrirmælum gæti verið hafnað.",
     "placeholders": {
       "quantity": "0.00",
       "price": "0.00",

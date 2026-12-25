@@ -77,7 +77,7 @@ describe('ConfirmDialog', () => {
     render(<ConfirmDialog {...defaultProps} variant='danger' />)
     const confirmButton = screen.getByText('Confirm')
 
-    expect(confirmButton.className).toContain('bg-loss-600')
+    expect(confirmButton.className).toContain('bg-danger-600')
   })
   it('applies danger variant to custom confirm button text', () => {
     render(
@@ -85,7 +85,7 @@ describe('ConfirmDialog', () => {
     )
     const confirmButton = screen.getByText('Delete')
 
-    expect(confirmButton.className).toContain('bg-loss-600')
+    expect(confirmButton.className).toContain('bg-danger-600')
   })
   it('disables confirm button in read-only mode', () => {
     vi.mocked(useIsReadOnly).mockReturnValue(true)

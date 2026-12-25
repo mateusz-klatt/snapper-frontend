@@ -98,7 +98,7 @@ export const StopLiveTradingControl: React.FC<StopLiveTradingControlProps> = ({
         type='button'
         data-testid='stop-live-trading-button'
         onClick={handleOpen}
-        className='inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg bg-loss-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-loss-700 focus:outline-hidden focus:ring-2 focus:ring-loss-500 focus:ring-offset-2 focus:ring-offset-alpine-50'
+        className='inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg bg-danger-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-danger-700 focus:outline-hidden focus:ring-2 focus:ring-loss-500 focus:ring-offset-2 focus:ring-offset-alpine-50'
       >
         <OctagonAlert size={14} aria-hidden='true' className='shrink-0' />
         <span>{t('chrome.liveHaltStop.trigger')}</span>
@@ -199,7 +199,7 @@ export const StopLiveTradingControl: React.FC<StopLiveTradingControlProps> = ({
                 type='submit'
                 data-testid='confirm-stop-live-trading'
                 disabled={!canSubmit}
-                className='min-h-10 flex-1 rounded-lg bg-loss-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-loss-700 focus:outline-hidden focus:ring-2 focus:ring-loss-500 disabled:cursor-not-allowed disabled:opacity-50'
+                className='min-h-10 flex-1 rounded-lg bg-danger-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-danger-700 focus:outline-hidden focus:ring-2 focus:ring-loss-500 disabled:cursor-not-allowed disabled:opacity-50'
               >
                 {isSubmitting
                   ? t('chrome.liveHaltStop.submitting')
@@ -293,7 +293,7 @@ export const StopLiveTradingControl: React.FC<StopLiveTradingControlProps> = ({
               <button
                 type='button'
                 onClick={handleClose}
-                className='min-h-10 flex-1 rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-700'
+                className='min-h-10 flex-1 rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-700'
               >
                 {t('close')}
               </button>
