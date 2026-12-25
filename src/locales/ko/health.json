@@ -216,5 +216,23 @@
   "memory": {
     "mb": "{{value}} MB",
     "gb": "{{value}} GB"
+  },
+  "candleLag": {
+    "title": "캔들 생성 지연",
+    "missingHint": "경보 기준: 2분 연속 3분 초과. 최근 60초 내 하트비트가 없는 피드는 정상이 아닌 최근 측정값 없음으로 표시됩니다.",
+    "columns": {
+      "exchange": "거래소",
+      "status": "상태",
+      "delay": "캔들 지연",
+      "completedThrough": "완료 시각",
+      "consumerLag": "컨슈머 지연",
+      "queueDepth": "큐 깊이"
+    },
+    "status": {
+      "healthy": "정상",
+      "elevated": "상승 (>3m)",
+      "behind": "지연됨",
+      "noReading": "최근 측정값 없음"
+    }
   }
 }

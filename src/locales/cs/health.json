@@ -216,5 +216,23 @@
   "memory": {
     "mb": "{{value}} MB",
     "gb": "{{value}} GB"
+  },
+  "candleLag": {
+    "title": "Zpoždění sestavení svíček",
+    "missingHint": "Práh výstrahy: >3 min po dobu 2 min. Feed bez signálu za posledních 60 s zobrazuje Žádné nedávné měření, nikoli V pořádku.",
+    "columns": {
+      "exchange": "Burza",
+      "status": "Stav",
+      "delay": "Zpoždění svíček",
+      "completedThrough": "Dokončeno do",
+      "consumerLag": "Zpoždění konzumenta",
+      "queueDepth": "Hloubka fronty"
+    },
+    "status": {
+      "healthy": "V pořádku",
+      "elevated": "Zvýšené (>3m)",
+      "behind": "Opožděné",
+      "noReading": "Žádné nedávné měření"
+    }
   }
 }

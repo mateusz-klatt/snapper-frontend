@@ -216,5 +216,23 @@
   "memory": {
     "mb": "{{value}} MB",
     "gb": "{{value}} GB"
+  },
+  "candleLag": {
+    "title": "Oneskorenie zostavenia sviečok",
+    "missingHint": "Prah výstrahy: >3 min počas 2 min. Feed bez signálu za posledných 60 s zobrazuje Žiadny nedávny odpočet, nie V poriadku.",
+    "columns": {
+      "exchange": "Burza",
+      "status": "Stav",
+      "delay": "Oneskorenie sviečok",
+      "completedThrough": "Dokončené do",
+      "consumerLag": "Oneskorenie konzumenta",
+      "queueDepth": "Hĺbka frontu"
+    },
+    "status": {
+      "healthy": "V poriadku",
+      "elevated": "Zvýšené (>3m)",
+      "behind": "Oneskorené",
+      "noReading": "Žiadny nedávny odpočet"
+    }
   }
 }

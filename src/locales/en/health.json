@@ -216,5 +216,23 @@
   "memory": {
     "mb": "{{value}} MB",
     "gb": "{{value}} GB"
+  },
+  "candleLag": {
+    "title": "Candle Build Delay",
+    "missingHint": "Alert threshold: >3 min for 2 min. A feed without a heartbeat in the last 60s shows No recent reading, not Healthy.",
+    "columns": {
+      "exchange": "Exchange",
+      "status": "Status",
+      "delay": "Candle delay",
+      "completedThrough": "Completed through",
+      "consumerLag": "Consumer lag",
+      "queueDepth": "Queue depth"
+    },
+    "status": {
+      "healthy": "Healthy",
+      "elevated": "Elevated (>3m)",
+      "behind": "Behind",
+      "noReading": "No recent reading"
+    }
   }
 }

@@ -216,5 +216,23 @@
   "memory": {
     "mb": "{{value}} Mo",
     "gb": "{{value}} Go"
+  },
+  "candleLag": {
+    "title": "Retard de construction des bougies",
+    "missingHint": "Seuil d’alerte : >3 min pendant 2 min. Un flux sans battement depuis 60 s affiche Aucune mesure récente, et non Sain.",
+    "columns": {
+      "exchange": "Plateforme",
+      "status": "Statut",
+      "delay": "Retard des bougies",
+      "completedThrough": "Complété jusqu’à",
+      "consumerLag": "Retard consommateur",
+      "queueDepth": "Taille de file"
+    },
+    "status": {
+      "healthy": "Sain",
+      "elevated": "Élevé (>3m)",
+      "behind": "En retard",
+      "noReading": "Aucune mesure récente"
+    }
   }
 }
