@@ -1201,6 +1201,38 @@ export const OperatorInfoSchema = _OperatorInfoRawSchema as unknown as z.ZodType
   Components['schemas']['OperatorInfo']
 >
 
+const _OrderProposalViewRawSchema = z
+  .object({
+    proposal_public_id: z.string(),
+    status: z.string(),
+    refusal_code: z.string().nullable(),
+    plan_public_id: z.string().nullable(),
+    client_id: z.string(),
+    wallet_public_id: z.string(),
+    exchange: z.string(),
+    instrument: z.string(),
+    mode: z.string(),
+    side: z.string(),
+    order_type: z.string(),
+    quantity: z.number(),
+    price: z.number().nullable(),
+    stop_price: z.number().nullable(),
+    leverage: z.number().int().nullable(),
+    reduce_only: z.boolean(),
+    post_only: z.boolean(),
+    reason: z.string(),
+    reference_price_usd: z.number(),
+    price_now_usd: z.number().nullable(),
+    created_at: z.iso.datetime(),
+    expires_at: z.iso.datetime(),
+    decided_at: z.iso.datetime().nullable(),
+  })
+  .strict()
+
+export const OrderProposalViewSchema = _OrderProposalViewRawSchema as unknown as z.ZodType<
+  Components['schemas']['OrderProposalView']
+>
+
 const _OrphanSweepResultDataRawSchema = z
   .object({
     type: z.literal('orphan_sweep_result'),
@@ -1278,6 +1310,7 @@ const _PermissionRawSchema = z.enum([
   'read:orders',
   'create:orders',
   'cancel:orders',
+  'propose:orders',
   'read:positions',
   'manage:positions',
   'read:account_state',
@@ -3374,6 +3407,40 @@ const _OrderListResponseRawSchema = z
 
 export const OrderListResponseSchema = _OrderListResponseRawSchema as unknown as z.ZodType<
   Components['schemas']['OrderListResponse']
+>
+
+const _OrderProposalListResponseRawSchema = z
+  .object({
+    type: z.literal('order_proposal_list'),
+    sequence_id: z.number().int(),
+    public_id: z.string(),
+    timestamp: z.iso.datetime(),
+    session_id: z.string(),
+    topic: z.string().nullable().optional(),
+    payload: z.array(OrderProposalViewSchema),
+    count: z.number().int(),
+  })
+  .strict()
+
+export const OrderProposalListResponseSchema =
+  _OrderProposalListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['OrderProposalListResponse']
+  >
+
+const _OrderProposalResponseRawSchema = z
+  .object({
+    type: z.literal('order_proposal'),
+    sequence_id: z.number().int(),
+    public_id: z.string(),
+    timestamp: z.iso.datetime(),
+    session_id: z.string(),
+    topic: z.string().nullable().optional(),
+    payload: OrderProposalViewSchema,
+  })
+  .strict()
+
+export const OrderProposalResponseSchema = _OrderProposalResponseRawSchema as unknown as z.ZodType<
+  Components['schemas']['OrderProposalResponse']
 >
 
 const _OrphanSweepResponseRawSchema = z
@@ -6911,6 +6978,7 @@ export type NotificationDeviceInfo = Components['schemas']['NotificationDeviceIn
 export type NotificationMetricsData = Components['schemas']['NotificationMetricsData']
 export type OperatorInfo = Components['schemas']['OperatorInfo']
 export type OrderData = Components['schemas']['OrderData']
+export type OrderProposalView = Components['schemas']['OrderProposalView']
 export type OrphanSweepResultData = Components['schemas']['OrphanSweepResultData']
 export type OutageStage = Components['schemas']['OutageStage']
 export type PairedHaltInfo = Components['schemas']['PairedHaltInfo']
@@ -7073,6 +7141,8 @@ export type NotificationMetricsResponse = Components['schemas']['NotificationMet
 export type OperatorListResponse = Components['schemas']['OperatorListResponse']
 export type OperatorResponse = Components['schemas']['OperatorResponse']
 export type OrderListResponse = Components['schemas']['OrderListResponse']
+export type OrderProposalListResponse = Components['schemas']['OrderProposalListResponse']
+export type OrderProposalResponse = Components['schemas']['OrderProposalResponse']
 export type OrphanSweepResponse = Components['schemas']['OrphanSweepResponse']
 export type PairedGroupIncident = Components['schemas']['PairedGroupIncident']
 export type LoginBody = Components['schemas']['LoginBody']

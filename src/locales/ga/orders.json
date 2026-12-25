@@ -44,6 +44,19 @@
     "cancelling": "Á chealú…",
     "cancelAriaLabel": "Cealaigh ordú {{orderId}}"
   },
+  "proposals": {
+    "title": "Moltaí ó do chúntóir",
+    "reason": "Cúis a thug an cúntóir",
+    "priceThen": "Praghas ag am an mholta",
+    "priceNow": "Praghas anois",
+    "validUntil": "Bailí go dtí {{time}}",
+    "reject": "Diúltaigh",
+    "confirmed": "Cruthaíodh an t-ordú in Snapper.",
+    "moved": "D’athraigh an praghas an iomarca. Iarr moladh nua ar an gcúntóir.",
+    "refused": "Níor cruthaíodh ordú. Cúis: {{code}}",
+    "tryAgain": "Níor cruthaíodh ordú. Bain triail eile as.",
+    "gone": "Níl an moladh seo ag fanacht a thuilleadh."
+  },
   "unplaced": {
     "title": "Nár cuireadh isteach le 24 uair an chloig anuas"
   },

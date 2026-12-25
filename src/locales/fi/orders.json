@@ -44,6 +44,19 @@
     "cancelling": "Perutaan…",
     "cancelAriaLabel": "Peruuta toimeksianto {{orderId}}"
   },
+  "proposals": {
+    "title": "Avustajasi ehdotukset",
+    "reason": "Avustajan perustelu",
+    "priceThen": "Hinta ehdotushetkellä",
+    "priceNow": "Hinta nyt",
+    "validUntil": "Voimassa {{time}} asti",
+    "reject": "Hylkää",
+    "confirmed": "Toimeksianto on tehty Snapperissa.",
+    "moved": "Hinta on muuttunut liikaa. Pyydä avustajalta uusi ehdotus.",
+    "refused": "Toimeksiantoa ei tehty. Syy: {{code}}",
+    "tryAgain": "Toimeksiantoa ei tehty. Yritä uudelleen.",
+    "gone": "Tämä ehdotus ei enää odota."
+  },
   "unplaced": {
     "title": "Ei asetettu viimeisten 24 tunnin aikana"
   },

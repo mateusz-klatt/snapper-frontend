@@ -4,13 +4,16 @@ import {
   getOrders,
   getExecutions,
   getUnplacedOrders,
+  getOrderProposals,
+  decideOrderProposal,
   createOrder,
   cancelOrder,
 } from '../../lib/api/orders'
 import { useAppStore } from '../../stores/app'
 import { useAuth } from '../../stores/auth'
 import { safeOrderFromAPI, safeExecutionFromAPI } from '../../lib/transforms'
-import type { ExecutionPlanResponse } from '../../types/api'
+import type { ExecutionPlanResponse, OrderProposalResponse } from '../../types/api'
+import { Permission } from '../../types/permissions.generated'
 import type { Order } from '../../types/entities'
 import { queryKeys } from './keys'
 
@@ -80,6 +83,38 @@ export const useUnplacedOrders = () => {
     enabled: isAuthenticated && !asOf,
     refetchInterval: 30_000,
     throwOnError: false,
+  })
+}
+
+/** Proposals of the user's own assistants. Only who may create orders can decide them. */
+export const useOrderProposals = () => {
+  const { isAuthenticated, hasPermission } = useAuth()
+  const asOf = useAppStore(s => s.asOf)
+
+  return useQuery({
+    queryKey: queryKeys.orderProposals,
+    queryFn: getOrderProposals,
+    select: data => data.payload,
+    enabled: isAuthenticated && !asOf && hasPermission(Permission.CREATE_ORDERS),
+    refetchInterval: 15_000,
+    throwOnError: false,
+  })
+}
+
+export const useDecideOrderProposal = () => {
+  const queryClient = useQueryClient()
+
+  return useMutation<
+    OrderProposalResponse,
+    Error,
+    { publicId: string; decision: 'confirm' | 'reject' }
+  >({
+    mutationFn: ({ publicId, decision }) => decideOrderProposal(publicId, decision),
+    retry: false,
+    onSettled: () => {
+      void queryClient.invalidateQueries({ queryKey: queryKeys.orderProposals })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.ordersAll })
+    },
   })
 }
 

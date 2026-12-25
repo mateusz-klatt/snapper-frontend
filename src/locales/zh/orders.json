@@ -44,6 +44,19 @@
     "cancelling": "取消中…",
     "cancelAriaLabel": "取消订单 {{orderId}}"
   },
+  "proposals": {
+    "title": "助手的建议",
+    "reason": "助手给出的理由",
+    "priceThen": "建议时的价格",
+    "priceNow": "当前价格",
+    "validUntil": "有效期至 {{time}}",
+    "reject": "拒绝",
+    "confirmed": "订单已在 Snapper 中创建。",
+    "moved": "价格变动过大。请让助手提出新的建议。",
+    "refused": "未创建订单。原因：{{code}}",
+    "tryAgain": "未创建订单。请重试。",
+    "gone": "此建议已不再等待处理。"
+  },
   "unplaced": {
     "title": "过去24小时内未提交成功的订单"
   },

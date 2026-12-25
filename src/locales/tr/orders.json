@@ -44,6 +44,19 @@
     "cancelling": "İptal ediliyor…",
     "cancelAriaLabel": "{{orderId}} emrini iptal et"
   },
+  "proposals": {
+    "title": "Asistanınızın önerileri",
+    "reason": "Asistanın gerekçesi",
+    "priceThen": "Öneri anındaki fiyat",
+    "priceNow": "Şimdiki fiyat",
+    "validUntil": "Geçerlilik: {{time}}",
+    "reject": "Reddet",
+    "confirmed": "Emir Snapper’da oluşturuldu.",
+    "moved": "Fiyat çok fazla değişti. Asistandan yeni bir öneri isteyin.",
+    "refused": "Emir oluşturulmadı. Neden: {{code}}",
+    "tryAgain": "Emir oluşturulmadı. Tekrar deneyin.",
+    "gone": "Bu öneri artık beklemiyor."
+  },
   "unplaced": {
     "title": "Son 24 saatte verilemeyen emirler"
   },

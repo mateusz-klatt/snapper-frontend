@@ -44,6 +44,19 @@
     "cancelling": "Kinakansela…",
     "cancelAriaLabel": "Kanselahin ang order {{orderId}}"
   },
+  "proposals": {
+    "title": "Mga mungkahi ng iyong assistant",
+    "reason": "Dahilang ibinigay ng assistant",
+    "priceThen": "Presyo noong iminungkahi",
+    "priceNow": "Presyo ngayon",
+    "validUntil": "May bisa hanggang {{time}}",
+    "reject": "Tanggihan",
+    "confirmed": "Nagawa na ang order sa Snapper.",
+    "moved": "Masyadong nagbago ang presyo. Humingi ng bagong mungkahi sa assistant.",
+    "refused": "Walang nagawang order. Dahilan: {{code}}",
+    "tryAgain": "Walang nagawang order. Subukan muli.",
+    "gone": "Hindi na naghihintay ang mungkahing ito."
+  },
   "unplaced": {
     "title": "Hindi nailagay sa nakalipas na 24 na oras"
   },

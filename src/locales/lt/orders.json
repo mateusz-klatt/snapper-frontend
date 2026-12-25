@@ -44,6 +44,19 @@
     "cancelling": "Atšaukiama…",
     "cancelAriaLabel": "Atšaukti pavedimą {{orderId}}"
   },
+  "proposals": {
+    "title": "Jūsų asistento pasiūlymai",
+    "reason": "Asistento nurodyta priežastis",
+    "priceThen": "Kaina siūlant",
+    "priceNow": "Kaina dabar",
+    "validUntil": "Galioja iki {{time}}",
+    "reject": "Atmesti",
+    "confirmed": "Pavedimas sukurtas „Snapper“.",
+    "moved": "Kaina per daug pasikeitė. Paprašykite asistento naujo pasiūlymo.",
+    "refused": "Pavedimas nesukurtas. Priežastis: {{code}}",
+    "tryAgain": "Pavedimas nesukurtas. Bandykite dar kartą.",
+    "gone": "Šis pasiūlymas nebelaukia."
+  },
   "unplaced": {
     "title": "Nepateikti per pastarąsias 24 valandas"
   },

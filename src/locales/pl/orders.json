@@ -44,6 +44,19 @@
     "cancelling": "Anulowanie…",
     "cancelAriaLabel": "Anuluj zlecenie {{orderId}}"
   },
+  "proposals": {
+    "title": "Propozycje Twojego asystenta",
+    "reason": "Powód podany przez asystenta",
+    "priceThen": "Cena przy propozycji",
+    "priceNow": "Cena teraz",
+    "validUntil": "Ważne do {{time}}",
+    "reject": "Odrzuć",
+    "confirmed": "Zlecenie zostało złożone w Snapperze.",
+    "moved": "Cena zmieniła się za bardzo. Poproś asystenta o nową propozycję.",
+    "refused": "Nie złożono zlecenia. Powód: {{code}}",
+    "tryAgain": "Nie złożono zlecenia. Spróbuj ponownie.",
+    "gone": "Ta propozycja już nie czeka."
+  },
   "unplaced": {
     "title": "Niezłożone w ciągu ostatnich 24 godzin"
   },

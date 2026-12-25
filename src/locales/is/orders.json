@@ -44,6 +44,19 @@
     "cancelling": "Afturkalla…",
     "cancelAriaLabel": "Afturkalla fyrirmæli {{orderId}}"
   },
+  "proposals": {
+    "title": "Tillögur aðstoðarmannsins",
+    "reason": "Ástæða aðstoðarmannsins",
+    "priceThen": "Verð við tillögu",
+    "priceNow": "Verð núna",
+    "validUntil": "Gildir til {{time}}",
+    "reject": "Hafna",
+    "confirmed": "Pöntunin var stofnuð í Snapper.",
+    "moved": "Verðið hefur breyst of mikið. Biddu aðstoðarmanninn um nýja tillögu.",
+    "refused": "Engin pöntun stofnuð. Ástæða: {{code}}",
+    "tryAgain": "Engin pöntun stofnuð. Reyndu aftur.",
+    "gone": "Þessi tillaga bíður ekki lengur."
+  },
   "unplaced": {
     "title": "Ekki lagðar inn síðustu 24 klukkustundir"
   },

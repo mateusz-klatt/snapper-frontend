@@ -44,6 +44,19 @@
     "cancelling": "Đang hủy…",
     "cancelAriaLabel": "Hủy lệnh {{orderId}}"
   },
+  "proposals": {
+    "title": "Đề xuất từ trợ lý của bạn",
+    "reason": "Lý do trợ lý đưa ra",
+    "priceThen": "Giá khi đề xuất",
+    "priceNow": "Giá hiện tại",
+    "validUntil": "Có hiệu lực đến {{time}}",
+    "reject": "Từ chối",
+    "confirmed": "Lệnh đã được tạo trong Snapper.",
+    "moved": "Giá đã thay đổi quá nhiều. Hãy yêu cầu trợ lý đưa ra đề xuất mới.",
+    "refused": "Không có lệnh nào được tạo. Lý do: {{code}}",
+    "tryAgain": "Không có lệnh nào được tạo. Hãy thử lại.",
+    "gone": "Đề xuất này không còn chờ nữa."
+  },
   "unplaced": {
     "title": "Không được đặt trong 24 giờ qua"
   },

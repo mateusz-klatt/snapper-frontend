@@ -74,6 +74,9 @@ export type CredentialReconciliationMethodResponse =
 export type RealPortfolioReconciliationMethod =
   Components['schemas']['RealPortfolioReconciliationMethod']
 export type OrderListResponse = Components['schemas']['OrderListResponse']
+export type OrderProposal = Components['schemas']['OrderProposalView']
+export type OrderProposalListResponse = Components['schemas']['OrderProposalListResponse']
+export type OrderProposalResponse = Components['schemas']['OrderProposalResponse']
 export type UnplacedOrder = Components['schemas']['UnplacedOrder']
 export type UnplacedOrderListResponse = Components['schemas']['UnplacedOrderListResponse']
 export type ExecutionListResponse = Components['schemas']['ExecutionListResponse']

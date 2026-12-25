@@ -44,6 +44,19 @@
     "cancelling": "Inaghairi…",
     "cancelAriaLabel": "Ghairi oda {{orderId}}"
   },
+  "proposals": {
+    "title": "Mapendekezo ya msaidizi wako",
+    "reason": "Sababu iliyotolewa na msaidizi",
+    "priceThen": "Bei wakati wa pendekezo",
+    "priceNow": "Bei sasa",
+    "validUntil": "Halali hadi {{time}}",
+    "reject": "Kataa",
+    "confirmed": "Agizo limeundwa katika Snapper.",
+    "moved": "Bei imebadilika sana. Mwombe msaidizi pendekezo jipya.",
+    "refused": "Hakuna agizo lililoundwa. Sababu: {{code}}",
+    "tryAgain": "Hakuna agizo lililoundwa. Jaribu tena.",
+    "gone": "Pendekezo hili halisubiri tena."
+  },
   "unplaced": {
     "title": "Hazikuwekwa katika saa 24 zilizopita"
   },

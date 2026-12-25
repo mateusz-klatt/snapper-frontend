@@ -44,6 +44,19 @@
     "cancelling": "Storniere…",
     "cancelAriaLabel": "Order {{orderId}} stornieren"
   },
+  "proposals": {
+    "title": "Vorschläge Ihres Assistenten",
+    "reason": "Begründung des Assistenten",
+    "priceThen": "Preis beim Vorschlag",
+    "priceNow": "Preis jetzt",
+    "validUntil": "Gültig bis {{time}}",
+    "reject": "Ablehnen",
+    "confirmed": "Der Auftrag wurde in Snapper erteilt.",
+    "moved": "Der Preis hat sich zu stark bewegt. Bitten Sie den Assistenten um einen neuen Vorschlag.",
+    "refused": "Kein Auftrag erteilt. Grund: {{code}}",
+    "tryAgain": "Kein Auftrag erteilt. Versuchen Sie es erneut.",
+    "gone": "Dieser Vorschlag wartet nicht mehr."
+  },
   "unplaced": {
     "title": "In den letzten 24 Stunden nicht platziert"
   },

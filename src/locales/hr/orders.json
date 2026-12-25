@@ -44,6 +44,19 @@
     "cancelling": "Otkazivanje…",
     "cancelAriaLabel": "Otkaži nalog {{orderId}}"
   },
+  "proposals": {
+    "title": "Prijedlozi vašeg asistenta",
+    "reason": "Razlog koji navodi asistent",
+    "priceThen": "Cijena pri prijedlogu",
+    "priceNow": "Cijena sada",
+    "validUntil": "Vrijedi do {{time}}",
+    "reject": "Odbij",
+    "confirmed": "Nalog je izrađen u Snapperu.",
+    "moved": "Cijena se previše promijenila. Zatražite od asistenta novi prijedlog.",
+    "refused": "Nalog nije izrađen. Razlog: {{code}}",
+    "tryAgain": "Nalog nije izrađen. Pokušajte ponovno.",
+    "gone": "Ovaj prijedlog više ne čeka."
+  },
   "unplaced": {
     "title": "Nije postavljeno u posljednja 24 sata"
   },

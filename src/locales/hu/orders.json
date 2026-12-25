@@ -44,6 +44,19 @@
     "cancelling": "Visszavonás…",
     "cancelAriaLabel": "{{orderId}} megbízás visszavonása"
   },
+  "proposals": {
+    "title": "Az asszisztens javaslatai",
+    "reason": "Az asszisztens indoklása",
+    "priceThen": "Ár a javaslatkor",
+    "priceNow": "Jelenlegi ár",
+    "validUntil": "Érvényes eddig: {{time}}",
+    "reject": "Elutasítás",
+    "confirmed": "A megbízás létrejött a Snapperben.",
+    "moved": "Az ár túl sokat változott. Kérjen új javaslatot az asszisztenstől.",
+    "refused": "Nem jött létre megbízás. Ok: {{code}}",
+    "tryAgain": "Nem jött létre megbízás. Próbálja újra.",
+    "gone": "Ez a javaslat már nem vár döntésre."
+  },
   "unplaced": {
     "title": "Az elmúlt 24 órában nem leadott megbízások"
   },

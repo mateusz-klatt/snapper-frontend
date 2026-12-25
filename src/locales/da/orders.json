@@ -44,6 +44,19 @@
     "cancelling": "Annullerer…",
     "cancelAriaLabel": "Annuller ordre {{orderId}}"
   },
+  "proposals": {
+    "title": "Forslag fra din assistent",
+    "reason": "Assistentens begrundelse",
+    "priceThen": "Pris ved forslaget",
+    "priceNow": "Pris nu",
+    "validUntil": "Gyldigt til {{time}}",
+    "reject": "Afvis",
+    "confirmed": "Ordren er oprettet i Snapper.",
+    "moved": "Prisen har flyttet sig for meget. Bed assistenten om et nyt forslag.",
+    "refused": "Ingen ordre oprettet. Årsag: {{code}}",
+    "tryAgain": "Ingen ordre oprettet. Prøv igen.",
+    "gone": "Dette forslag venter ikke længere."
+  },
   "unplaced": {
     "title": "Ikke afgivet i de seneste 24 timer"
   },

@@ -44,6 +44,19 @@
     "cancelling": "Makulerar…",
     "cancelAriaLabel": "Makulera order {{orderId}}"
   },
+  "proposals": {
+    "title": "Förslag från din assistent",
+    "reason": "Assistentens motivering",
+    "priceThen": "Pris vid förslaget",
+    "priceNow": "Pris nu",
+    "validUntil": "Giltigt till {{time}}",
+    "reject": "Avvisa",
+    "confirmed": "Ordern har lagts i Snapper.",
+    "moved": "Priset har rört sig för mycket. Be assistenten om ett nytt förslag.",
+    "refused": "Ingen order lades. Orsak: {{code}}",
+    "tryAgain": "Ingen order lades. Försök igen.",
+    "gone": "Förslaget väntar inte längre."
+  },
   "unplaced": {
     "title": "Inte lagda under de senaste 24 timmarna"
   },

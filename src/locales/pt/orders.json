@@ -44,6 +44,19 @@
     "cancelling": "Cancelando…",
     "cancelAriaLabel": "Cancelar ordem {{orderId}}"
   },
+  "proposals": {
+    "title": "Propostas do seu assistente",
+    "reason": "Motivo indicado pelo assistente",
+    "priceThen": "Preço na proposta",
+    "priceNow": "Preço atual",
+    "validUntil": "Válida até {{time}}",
+    "reject": "Rejeitar",
+    "confirmed": "A ordem foi criada no Snapper.",
+    "moved": "O preço mudou demasiado. Peça uma nova proposta ao assistente.",
+    "refused": "Nenhuma ordem criada. Motivo: {{code}}",
+    "tryAgain": "Nenhuma ordem criada. Tente novamente.",
+    "gone": "Esta proposta já não está pendente."
+  },
   "unplaced": {
     "title": "Não colocadas nas últimas 24 horas"
   },
