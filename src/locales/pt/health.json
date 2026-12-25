@@ -216,5 +216,23 @@
   "memory": {
     "mb": "{{value}} MB",
     "gb": "{{value}} GB"
+  },
+  "candleLag": {
+    "title": "Atraso na construção de velas",
+    "missingHint": "Limite de alerta: >3 min por 2 min. Um feed sem sinal nos últimos 60 s mostra Sem leitura recente, não Saudável.",
+    "columns": {
+      "exchange": "Bolsa",
+      "status": "Estado",
+      "delay": "Atraso das velas",
+      "completedThrough": "Concluído até",
+      "consumerLag": "Atraso do consumidor",
+      "queueDepth": "Tamanho da fila"
+    },
+    "status": {
+      "healthy": "Saudável",
+      "elevated": "Elevado (>3m)",
+      "behind": "Atrasado",
+      "noReading": "Sem leitura recente"
+    }
   }
 }

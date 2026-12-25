@@ -216,5 +216,23 @@
   "memory": {
     "mb": "{{value}} MB",
     "gb": "{{value}} GB"
+  },
+  "candleLag": {
+    "title": "Ritardo costruzione candele",
+    "missingHint": "Soglia avviso: >3 min per 2 min. Un feed senza heartbeat negli ultimi 60 s mostra Nessuna lettura recente, non Sano.",
+    "columns": {
+      "exchange": "Borsa",
+      "status": "Stato",
+      "delay": "Ritardo candele",
+      "completedThrough": "Completato fino a",
+      "consumerLag": "Ritardo consumer",
+      "queueDepth": "Profondità coda"
+    },
+    "status": {
+      "healthy": "Sano",
+      "elevated": "Elevato (>3m)",
+      "behind": "In ritardo",
+      "noReading": "Nessuna lettura recente"
+    }
   }
 }

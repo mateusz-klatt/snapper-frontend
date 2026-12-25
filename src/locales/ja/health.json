@@ -216,5 +216,23 @@
   "memory": {
     "mb": "{{value}} MB",
     "gb": "{{value}} GB"
+  },
+  "candleLag": {
+    "title": "ローソク足生成遅延",
+    "missingHint": "アラート閾値: 3分超が2分間継続。直近60秒間にハートビートがないフィードは正常ではなく「最新の計測値なし」と表示されます。",
+    "columns": {
+      "exchange": "取引所",
+      "status": "状態",
+      "delay": "生成遅延",
+      "completedThrough": "完了時刻",
+      "consumerLag": "コンシューマー遅延",
+      "queueDepth": "キュー深さ"
+    },
+    "status": {
+      "healthy": "正常",
+      "elevated": "上昇 (>3m)",
+      "behind": "遅延",
+      "noReading": "最新の計測値なし"
+    }
   }
 }

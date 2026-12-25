@@ -27,7 +27,7 @@ const SETTING_HELP_TEXT_KEYS: Record<string, SettingHelpTextKey> = {
 }
 
 const JSON_TOKEN_COLORS: Record<JsonTokenType, string> = {
-  key: 'text-brand-600',
+  key: 'text-brand-700',
   string: 'text-accent-600',
   number: 'text-info-700',
   boolean: 'text-warning-700',
@@ -199,7 +199,7 @@ const DisplayView: React.FC<DisplayViewProps> = ({
           <button
             type='button'
             onClick={() => setIsCollapsed(prev => !prev)}
-            className='flex items-center gap-1 mt-1 text-xs text-brand-600 hover:text-brand-700 transition-colors'
+            className='flex items-center gap-1 mt-1 text-xs text-brand-700 hover:text-brand-800 transition-colors'
           >
             {isCollapsed ? (
               <>
