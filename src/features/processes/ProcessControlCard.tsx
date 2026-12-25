@@ -104,12 +104,14 @@ export const ProcessControlCard: React.FC<Readonly<ProcessControlCardProps>> = (
   return (
     <div className='bg-alpine-50 border border-dark-600 rounded-2xl p-6 flex flex-col gap-4'>
       {}
-      <div className='flex items-start justify-between gap-3'>
-        <div className='min-w-0 flex-1'>
-          <h3 className='text-lg font-semibold text-alpine-900 line-clamp-2 leading-snug'>
+      <div className='flex flex-wrap items-start justify-between gap-3'>
+        <div className='min-w-[12rem] flex-1'>
+          <h3 className='text-lg font-semibold text-alpine-900 break-words leading-snug'>
             {title}
           </h3>
-          {description && <p className='text-sm text-muted-600 mt-1 line-clamp-2'>{description}</p>}
+          {description && (
+            <p className='text-sm text-muted-600 mt-1 break-words line-clamp-2'>{description}</p>
+          )}
         </div>
         <div className='flex flex-col items-end gap-1 shrink-0'>
           <div className='flex items-center gap-1.5'>
