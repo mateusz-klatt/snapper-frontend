@@ -55,7 +55,10 @@
     "moved": "价格变动过大。请让助手提出新的建议。",
     "refused": "未创建订单。原因：{{code}}",
     "tryAgain": "未创建订单。请重试。",
-    "gone": "此建议已不再等待处理。"
+    "gone": "此建议已不再等待处理。",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
   },
   "unplaced": {
     "title": "过去24小时内未提交成功的订单"

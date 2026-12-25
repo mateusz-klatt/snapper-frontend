@@ -55,7 +55,10 @@
     "moved": "Der Preis hat sich zu stark bewegt. Bitten Sie den Assistenten um einen neuen Vorschlag.",
     "refused": "Kein Auftrag erteilt. Grund: {{code}}",
     "tryAgain": "Kein Auftrag erteilt. Versuchen Sie es erneut.",
-    "gone": "Dieser Vorschlag wartet nicht mehr."
+    "gone": "Dieser Vorschlag wartet nicht mehr.",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
   },
   "unplaced": {
     "title": "In den letzten 24 Stunden nicht platziert"

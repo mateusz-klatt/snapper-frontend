@@ -55,7 +55,10 @@
     "moved": "ราคาเปลี่ยนไปมากเกินไป โปรดขอข้อเสนอใหม่จากผู้ช่วย",
     "refused": "ไม่ได้สร้างคำสั่ง เหตุผล: {{code}}",
     "tryAgain": "ไม่ได้สร้างคำสั่ง โปรดลองอีกครั้ง",
-    "gone": "ข้อเสนอนี้ไม่ได้รอการตัดสินใจแล้ว"
+    "gone": "ข้อเสนอนี้ไม่ได้รอการตัดสินใจแล้ว",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
   },
   "unplaced": {
     "title": "ไม่ได้ส่งในช่วง 24 ชั่วโมงที่ผ่านมา"

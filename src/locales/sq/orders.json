@@ -55,7 +55,10 @@
     "moved": "Çmimi ka lëvizur shumë. Kërkojini asistentit një propozim të ri.",
     "refused": "Nuk u krijua asnjë urdhër. Arsyeja: {{code}}",
     "tryAgain": "Nuk u krijua asnjë urdhër. Provoni përsëri.",
-    "gone": "Ky propozim nuk është më në pritje."
+    "gone": "Ky propozim nuk është më në pritje.",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
   },
   "unplaced": {
     "title": "Të pavendosura në 24 orët e fundit"

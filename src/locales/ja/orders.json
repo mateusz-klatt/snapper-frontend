@@ -55,7 +55,10 @@
     "moved": "価格が大きく動きました。アシスタントに新しい提案を依頼してください。",
     "refused": "注文は作成されませんでした。理由: {{code}}",
     "tryAgain": "注文は作成されませんでした。もう一度お試しください。",
-    "gone": "この提案はすでに待機中ではありません。"
+    "gone": "この提案はすでに待機中ではありません。",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
   },
   "unplaced": {
     "title": "過去24時間に発注されなかった注文"

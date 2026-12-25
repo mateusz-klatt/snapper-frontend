@@ -55,7 +55,10 @@
     "moved": "ဈေးနှုန်း အလွန်ပြောင်းလဲသွားပါသည်။ လက်ထောက်ထံမှ အဆိုပြုချက်အသစ် တောင်းပါ။",
     "refused": "အော်ဒါ မဖန်တီးခဲ့ပါ။ အကြောင်းရင်း - {{code}}",
     "tryAgain": "အော်ဒါ မဖန်တီးခဲ့ပါ။ ထပ်ကြိုးစားပါ။",
-    "gone": "ဤအဆိုပြုချက်သည် စောင့်ဆိုင်းမနေတော့ပါ။"
+    "gone": "ဤအဆိုပြုချက်သည် စောင့်ဆိုင်းမနေတော့ပါ။",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
   },
   "unplaced": {
     "title": "ပြီးခဲ့သော ၂၄ နာရီအတွင်း မတင်နိုင်ခဲ့သော အော်ဒါများ"

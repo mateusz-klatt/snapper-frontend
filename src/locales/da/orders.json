@@ -55,7 +55,10 @@
     "moved": "Prisen har flyttet sig for meget. Bed assistenten om et nyt forslag.",
     "refused": "Ingen ordre oprettet. Årsag: {{code}}",
     "tryAgain": "Ingen ordre oprettet. Prøv igen.",
-    "gone": "Dette forslag venter ikke længere."
+    "gone": "Dette forslag venter ikke længere.",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
   },
   "unplaced": {
     "title": "Ikke afgivet i de seneste 24 timer"

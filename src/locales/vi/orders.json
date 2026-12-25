@@ -55,7 +55,10 @@
     "moved": "Giá đã thay đổi quá nhiều. Hãy yêu cầu trợ lý đưa ra đề xuất mới.",
     "refused": "Không có lệnh nào được tạo. Lý do: {{code}}",
     "tryAgain": "Không có lệnh nào được tạo. Hãy thử lại.",
-    "gone": "Đề xuất này không còn chờ nữa."
+    "gone": "Đề xuất này không còn chờ nữa.",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
   },
   "unplaced": {
     "title": "Không được đặt trong 24 giờ qua"

@@ -55,7 +55,10 @@
     "moved": "Masyadong nagbago ang presyo. Humingi ng bagong mungkahi sa assistant.",
     "refused": "Walang nagawang order. Dahilan: {{code}}",
     "tryAgain": "Walang nagawang order. Subukan muli.",
-    "gone": "Hindi na naghihintay ang mungkahing ito."
+    "gone": "Hindi na naghihintay ang mungkahing ito.",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
   },
   "unplaced": {
     "title": "Hindi nailagay sa nakalipas na 24 na oras"

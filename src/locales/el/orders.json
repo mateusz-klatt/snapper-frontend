@@ -55,7 +55,10 @@
     "moved": "Η τιμή άλλαξε πάρα πολύ. Ζητήστε νέα πρόταση από τον βοηθό.",
     "refused": "Δεν δημιουργήθηκε εντολή. Αιτία: {{code}}",
     "tryAgain": "Δεν δημιουργήθηκε εντολή. Δοκιμάστε ξανά.",
-    "gone": "Αυτή η πρόταση δεν εκκρεμεί πλέον."
+    "gone": "Αυτή η πρόταση δεν εκκρεμεί πλέον.",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
   },
   "unplaced": {
     "title": "Δεν τοποθετήθηκαν τις τελευταίες 24 ώρες"

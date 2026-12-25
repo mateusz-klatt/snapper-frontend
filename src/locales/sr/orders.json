@@ -55,7 +55,10 @@
     "moved": "Цена се превише променила. Затражите од асистента нови предлог.",
     "refused": "Налог није креиран. Разлог: {{code}}",
     "tryAgain": "Налог није креиран. Покушајте поново.",
-    "gone": "Овај предлог више не чека."
+    "gone": "Овај предлог више не чека.",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
   },
   "unplaced": {
     "title": "Није постављено у последња 24 сата"

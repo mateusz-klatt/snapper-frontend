@@ -55,7 +55,10 @@
     "moved": "D’athraigh an praghas an iomarca. Iarr moladh nua ar an gcúntóir.",
     "refused": "Níor cruthaíodh ordú. Cúis: {{code}}",
     "tryAgain": "Níor cruthaíodh ordú. Bain triail eile as.",
-    "gone": "Níl an moladh seo ag fanacht a thuilleadh."
+    "gone": "Níl an moladh seo ag fanacht a thuilleadh.",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
   },
   "unplaced": {
     "title": "Nár cuireadh isteach le 24 uair an chloig anuas"

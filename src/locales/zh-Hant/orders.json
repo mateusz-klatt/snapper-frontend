@@ -55,7 +55,10 @@
     "moved": "價格變動過大。請讓助理提出新的建議。",
     "refused": "未建立訂單。原因：{{code}}",
     "tryAgain": "未建立訂單。請重試。",
-    "gone": "此建議已不再等待處理。"
+    "gone": "此建議已不再等待處理。",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
   },
   "unplaced": {
     "title": "過去24小時內未提交成功的訂單"

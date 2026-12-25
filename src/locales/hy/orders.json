@@ -55,7 +55,10 @@
     "moved": "Գինը չափազանց է փոխվել։ Օգնականից նոր առաջարկ խնդրեք։",
     "refused": "Պատվեր չի ստեղծվել։ Պատճառ՝ {{code}}",
     "tryAgain": "Պատվեր չի ստեղծվել։ Փորձեք կրկին։",
-    "gone": "Այս առաջարկն այլևս չի սպասում։"
+    "gone": "Այս առաջարկն այլևս չի սպասում։",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
   },
   "unplaced": {
     "title": "Չտեղադրված վերջին 24 ժամում"

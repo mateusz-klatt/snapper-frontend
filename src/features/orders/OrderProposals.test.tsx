@@ -64,16 +64,25 @@ const list = (...payload: OrderProposal[]): void => {
   })
 }
 
-const show = () =>
-  render(
-    <QueryClientProvider
-      client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
-    >
+const show = () => {
+  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+  const view = render(
+    <QueryClientProvider client={queryClient}>
       <OrderProposals />
     </QueryClientProvider>
   )
 
+  return { ...view, queryClient }
+}
+
 const press = async (name: string) => userEvent.click(await screen.findByRole('button', { name }))
+
+const confirmViaDialog = async () => {
+  await press('Confirm Order')
+  const dialog = await screen.findByRole('dialog')
+
+  await userEvent.click(within(dialog).getByRole('button', { name: 'Confirm Order' }))
+}
 
 describe('OrderProposals', () => {
   beforeEach(() => {
@@ -82,7 +91,7 @@ describe('OrderProposals', () => {
     useAppStore.setState({ asOf: null })
   })
 
-  it('shows everything that the user needs to decide, and only what waits', async () => {
+  it('shows waiting and confirming proposals, and hides decided ones', async () => {
     list(
       proposal('a'),
       proposal('b', {
@@ -97,16 +106,21 @@ describe('OrderProposals', () => {
         price_now_usd: null,
         wallet_public_id: 'unknown-wallet',
       }),
-      proposal('c', { status: 'confirmed', plan_public_id: 'plan' })
+      proposal('c', { status: 'confirming' }),
+      proposal('d', { status: 'confirmed', plan_public_id: 'plan' })
     )
     show()
 
     expect(
-      await screen.findByRole('region', { name: 'Proposed by your assistant (2)' })
+      await screen.findByRole('region', { name: 'Proposed by your assistant (3)' })
     ).toBeInTheDocument()
     expect(getJSON).toHaveBeenCalledWith('/api/order-proposals')
-    expect(screen.getAllByRole('listitem')).toHaveLength(2)
-    const [first, second] = screen.getAllByRole('listitem') as [HTMLElement, HTMLElement]
+    expect(screen.getAllByRole('listitem')).toHaveLength(3)
+    const [first, second, third] = screen.getAllByRole('listitem') as [
+      HTMLElement,
+      HTMLElement,
+      HTMLElement,
+    ]
 
     for (const text of ['Paper', 'Practice', 'Limit', '<b>Breakout</b>']) {
       expect(within(first).getByText(text)).toBeInTheDocument()
@@ -114,16 +128,27 @@ describe('OrderProposals', () => {
 
     expect(first).toHaveTextContent(/Order value.*302/)
     expect(first).toHaveTextContent(/Price when proposed.*150.*Price now.*151/)
+    expect(within(first).getByText('<b>Breakout</b>')).toHaveClass('max-h-24', 'overflow-y-auto')
 
     for (const text of ['Live', 'unknown-wallet', '2x', 'REDUCE-ONLY', 'Maker only', '—']) {
       expect(within(second).getByText(text)).toBeInTheDocument()
     }
 
     expect(second).toHaveTextContent(/Order value.*300/)
+    expect(within(third).getByRole('status')).toHaveTextContent(
+      'Confirmation in progress. Check again in 2 minutes.'
+    )
+    expect(within(third).queryByRole('button')).not.toBeInTheDocument()
   })
 
   it.each([
     ['Confirm Order', 'confirm', { status: 'confirmed' }, 'The order was placed in Snapper.'],
+    [
+      'Confirm Order',
+      'confirm',
+      { status: 'confirming' },
+      'It is not known yet whether an order was made. Check again in 2 minutes.',
+    ],
     [
       'Confirm Order',
       'confirm',
@@ -147,7 +172,9 @@ describe('OrderProposals', () => {
       type: 'order_proposal',
       payload: proposal('a', changes),
     })
-    await press(button)
+
+    if (path === 'confirm') await confirmViaDialog()
+    else await press(button)
 
     await waitFor(() => expect(screen.queryByRole('listitem')).not.toBeInTheDocument())
     expect(postJSON).toHaveBeenCalledExactlyOnceWith(`/api/order-proposals/a/${path}`, {})
@@ -159,22 +186,62 @@ describe('OrderProposals', () => {
   it.each([
     [new APIError('x', 409, 'Conflict'), 'This proposal is no longer waiting.'],
     [new APIError('x', 503, 'Unavailable'), 'No order was made. Try again.'],
-    [new Error('network'), 'No order was made. Try again.'],
+    [
+      new APIError('x', 500, 'Server error'),
+      'It is not known yet whether an order was made. Check again in 2 minutes.',
+    ],
+    [
+      new Error('network'),
+      'It is not known yet whether an order was made. Check again in 2 minutes.',
+    ],
   ])('explains the error %s without sending twice', async (error, message) => {
     list(proposal('a'))
     postJSON.mockRejectedValue(error)
     show()
-    await press('Confirm Order')
+    await confirmViaDialog()
 
     expect(await screen.findByRole('alert')).toHaveTextContent(message)
     expect(postJSON).toHaveBeenCalledOnce()
+  })
+
+  it('keeps the shown terms frozen in the dialog even if the list swaps behind it', async () => {
+    list(proposal('a', { quantity: 2, price: 150, reason: 'Original reason' }))
+    const { queryClient } = show()
+
+    await press('Confirm Order')
+
+    const dialog = await screen.findByRole('dialog')
+
+    expect(within(dialog).getByText('Original reason')).toBeInTheDocument()
+
+    list(proposal('b', { quantity: 99, price: 500, reason: 'Swapped reason' }))
+    await queryClient.invalidateQueries({ queryKey: ['order-proposals'] })
+    await waitFor(() => expect(screen.getByText('Swapped reason')).toBeInTheDocument())
+
+    expect(within(dialog).getByText('Original reason')).toBeInTheDocument()
+    expect(within(dialog).queryByText('Swapped reason')).not.toBeInTheDocument()
+
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Confirm Order' }))
+    expect(postJSON).toHaveBeenCalledExactlyOnceWith('/api/order-proposals/a/confirm', {})
+  })
+
+  it('closes the dialog on Cancel without posting', async () => {
+    list(proposal('a'))
+    show()
+    await press('Confirm Order')
+    const dialog = await screen.findByRole('dialog')
+
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }))
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(postJSON).not.toHaveBeenCalled()
   })
 
   it('locks both buttons while a decision is on its way', async () => {
     list(proposal('a'))
     postJSON.mockReturnValue(new Promise(() => {}))
     show()
-    await press('Confirm Order')
+    await confirmViaDialog()
 
     for (const button of screen.getAllByRole('button')) expect(button).toBeDisabled()
   })

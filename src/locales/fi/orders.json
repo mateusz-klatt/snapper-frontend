@@ -55,7 +55,10 @@
     "moved": "Hinta on muuttunut liikaa. Pyydä avustajalta uusi ehdotus.",
     "refused": "Toimeksiantoa ei tehty. Syy: {{code}}",
     "tryAgain": "Toimeksiantoa ei tehty. Yritä uudelleen.",
-    "gone": "Tämä ehdotus ei enää odota."
+    "gone": "Tämä ehdotus ei enää odota.",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
   },
   "unplaced": {
     "title": "Ei asetettu viimeisten 24 tunnin aikana"

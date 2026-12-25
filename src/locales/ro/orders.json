@@ -55,7 +55,10 @@
     "moved": "Prețul s-a modificat prea mult. Cereți asistentului o nouă propunere.",
     "refused": "Nu s-a creat niciun ordin. Motiv: {{code}}",
     "tryAgain": "Nu s-a creat niciun ordin. Încercați din nou.",
-    "gone": "Această propunere nu mai este în așteptare."
+    "gone": "Această propunere nu mai este în așteptare.",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
   },
   "unplaced": {
     "title": "Neplasate în ultimele 24 de ore"

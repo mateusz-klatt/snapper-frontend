@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import clsx from 'clsx'
 import { useTranslation } from 'react-i18next'
 import { useDecideOrderProposal, useOrderProposals } from '../../hooks/queries/orders'
@@ -63,13 +63,63 @@ const ProposalFacts: React.FC<{ proposal: OrderProposal }> = ({ proposal }) => {
   )
 }
 
+const ProposalSummaryHeader: React.FC<{ proposal: OrderProposal; titleId: string }> = ({
+  proposal,
+  titleId,
+}) => {
+  const { t } = useTranslation('orders')
+
+  return (
+    <div className='flex flex-wrap items-center gap-3'>
+      <span
+        className={clsx(
+          'rounded-md px-3 py-1 text-lg font-bold uppercase',
+          proposal.mode === 'live' ? LABEL_TONES.danger : LABEL_TONES.info
+        )}
+      >
+        {t(`newOrderModal.modeOptions.${proposal.mode}`, { defaultValue: proposal.mode })}
+      </span>
+      <h4 id={titleId} className='text-lg font-semibold text-alpine-900'>
+        <span className={proposal.side === 'buy' ? 'text-rising-700' : 'text-falling-700'}>
+          {t(`newOrderModal.sideOptions.${proposal.side}`, { defaultValue: proposal.side })}
+        </span>{' '}
+        {proposal.instrument}
+      </h4>
+      {proposal.reduce_only ? <span>{t('orderCard.reduceOnly')}</span> : null}
+      {proposal.post_only ? <span>{t('newOrderModal.fields.postOnly')}</span> : null}
+    </div>
+  )
+}
+
+const ProposalReason: React.FC<{ reason: string }> = ({ reason }) => {
+  const { t } = useTranslation('orders')
+
+  return (
+    <figure className='rounded-md border border-dark-600 p-3'>
+      <figcaption className='text-xs text-muted-500'>{t('proposals.reason')}</figcaption>
+      <blockquote
+        dir='auto'
+        className='mt-1 max-h-24 overflow-y-auto whitespace-pre-wrap break-words text-alpine-900'
+      >
+        {reason}
+      </blockquote>
+    </figure>
+  )
+}
+
 interface ProposalCardProps {
   proposal: OrderProposal
   busy: boolean
-  onDecide: (publicId: string, decision: 'confirm' | 'reject') => void
+  onReviewConfirm: (proposal: OrderProposal) => void
+  onReject: (publicId: string) => void
 }
 
-const ProposalCard: React.FC<ProposalCardProps> = ({ proposal, busy, onDecide }) => {
+const ProposalCard: React.FC<ProposalCardProps> = ({
+  proposal,
+  busy,
+  onReviewConfirm,
+  onReject,
+}) => {
   const { t, i18n } = useTranslation('orders')
   const titleId = `proposal-${proposal.proposal_public_id}`
 
@@ -78,73 +128,113 @@ const ProposalCard: React.FC<ProposalCardProps> = ({ proposal, busy, onDecide })
       aria-labelledby={titleId}
       className='space-y-3 rounded-xl border border-dark-600 bg-alpine-50 p-4 text-sm'
     >
-      <div className='flex flex-wrap items-center gap-3'>
-        <span
-          className={clsx(
-            'rounded-md px-3 py-1 text-lg font-bold uppercase',
-            proposal.mode === 'live' ? LABEL_TONES.danger : LABEL_TONES.info
-          )}
-        >
-          {t(`newOrderModal.modeOptions.${proposal.mode}`, { defaultValue: proposal.mode })}
-        </span>
-        <h4 id={titleId} className='text-lg font-semibold text-alpine-900'>
-          <span className={proposal.side === 'buy' ? 'text-rising-700' : 'text-falling-700'}>
-            {t(`newOrderModal.sideOptions.${proposal.side}`, { defaultValue: proposal.side })}
-          </span>{' '}
-          {proposal.instrument}
-        </h4>
-        {proposal.reduce_only ? <span>{t('orderCard.reduceOnly')}</span> : null}
-        {proposal.post_only ? <span>{t('newOrderModal.fields.postOnly')}</span> : null}
-      </div>
+      <ProposalSummaryHeader proposal={proposal} titleId={titleId} />
       <ProposalFacts proposal={proposal} />
-      <figure className='rounded-md border border-dark-600 p-3'>
-        <figcaption className='text-xs text-muted-500'>{t('proposals.reason')}</figcaption>
-        <blockquote dir='auto' className='mt-1 whitespace-pre-wrap break-words text-alpine-900'>
-          {proposal.reason}
-        </blockquote>
-      </figure>
+      <ProposalReason reason={proposal.reason} />
       <p className='text-xs text-muted-500'>
         {t('proposals.validUntil', {
           time: formatDateTime(new Date(proposal.expires_at), i18n.language as AppLocale),
         })}
       </p>
-      <div className='flex gap-3'>
-        <button
-          type='button'
-          disabled={busy}
-          onClick={() => onDecide(proposal.proposal_public_id, 'reject')}
-          className='flex-1 rounded-md border border-dark-600 px-4 py-2 font-medium text-alpine-900 hover:bg-dark-700 disabled:cursor-not-allowed disabled:opacity-50'
-        >
-          {t('proposals.reject')}
-        </button>
-        <button
-          type='button'
-          disabled={busy}
-          onClick={() => onDecide(proposal.proposal_public_id, 'confirm')}
-          className='flex-1 rounded-md bg-primary-600 px-4 py-2 font-medium text-white hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-50'
-        >
-          {t('newOrderModal.buttons.confirmOrder')}
-        </button>
-      </div>
+      {proposal.status === 'confirming' ? (
+        <p role='status' className='font-medium text-alpine-900'>
+          {t('proposals.confirming')}
+        </p>
+      ) : (
+        <div className='flex gap-3'>
+          <button
+            type='button'
+            disabled={busy}
+            onClick={() => onReject(proposal.proposal_public_id)}
+            className='flex-1 rounded-md border border-dark-600 px-4 py-2 font-medium text-alpine-900 hover:bg-dark-700 disabled:cursor-not-allowed disabled:opacity-50'
+          >
+            {t('proposals.reject')}
+          </button>
+          <button
+            type='button'
+            disabled={busy}
+            onClick={() => onReviewConfirm(proposal)}
+            className='flex-1 rounded-md bg-primary-600 px-4 py-2 font-medium text-white hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-50'
+          >
+            {t('newOrderModal.buttons.confirmOrder')}
+          </button>
+        </div>
+      )}
     </li>
   )
 }
 
-/** What came of the last decision. The proposal itself has left the list by then. */
+interface ConfirmDialogProps {
+  proposal: OrderProposal
+  busy: boolean
+  onCancel: () => void
+  onConfirm: () => void
+}
+
+const ConfirmProposalDialog: React.FC<ConfirmDialogProps> = ({
+  proposal,
+  busy,
+  onCancel,
+  onConfirm,
+}) => {
+  const { t } = useTranslation('orders')
+  const titleId = 'order-proposal-confirm-title'
+
+  return (
+    <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4'>
+      <div
+        role='dialog'
+        aria-modal='true'
+        aria-labelledby={titleId}
+        className='w-full max-w-md space-y-3 rounded-xl border border-dark-600 bg-alpine-50 p-5 text-sm shadow-xl'
+      >
+        <h3 className='text-base font-semibold text-alpine-900'>{t('proposals.reviewTitle')}</h3>
+        <ProposalSummaryHeader proposal={proposal} titleId={titleId} />
+        <ProposalFacts proposal={proposal} />
+        <ProposalReason reason={proposal.reason} />
+        <div className='flex gap-3 pt-1'>
+          <button
+            type='button'
+            onClick={onCancel}
+            className='flex-1 rounded-md border border-dark-600 px-4 py-2 font-medium text-alpine-900 hover:bg-dark-700'
+          >
+            {t('newOrderModal.buttons.cancel')}
+          </button>
+          <button
+            type='button'
+            disabled={busy}
+            onClick={onConfirm}
+            className='flex-1 rounded-md bg-primary-600 px-4 py-2 font-medium text-white hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-50'
+          >
+            {t('newOrderModal.buttons.confirmOrder')}
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 const Outcome: React.FC<{ decision: ReturnType<typeof useDecideOrderProposal> }> = ({
   decision,
 }) => {
   const { t } = useTranslation('orders')
 
   if (decision.isError) {
-    const isGone = decision.error instanceof APIError && decision.error.status === 409
+    if (decision.error instanceof APIError && decision.error.status === 409) {
+      return <p role='alert'>{t('proposals.gone')}</p>
+    }
 
-    return <p role='alert'>{t(isGone ? 'proposals.gone' : 'proposals.tryAgain')}</p>
+    if (decision.error instanceof APIError && decision.error.status === 503) {
+      return <p role='alert'>{t('proposals.tryAgain')}</p>
+    }
+
+    return <p role='alert'>{t('proposals.outcomeUnknown')}</p>
   }
 
   const result = decision.data?.payload
 
   if (result?.status === 'confirmed') return <p role='status'>{t('proposals.confirmed')}</p>
+  if (result?.status === 'confirming') return <p role='status'>{t('proposals.outcomeUnknown')}</p>
   if (result?.status !== 'refused') return null
 
   return (
@@ -156,32 +246,46 @@ const Outcome: React.FC<{ decision: ReturnType<typeof useDecideOrderProposal> }>
   )
 }
 
-/** Orders that an assistant proposed. Nothing is ordered until the user confirms here. */
 export const OrderProposals: React.FC = () => {
   const { t } = useTranslation('orders')
   const asOf = useAppStore(s => s.asOf)
   const { data: proposals = [] } = useOrderProposals()
   const decision = useDecideOrderProposal()
-  const waiting = proposals.filter(p => p.status === 'waiting')
+  const [selected, setSelected] = useState<OrderProposal | null>(null)
+  const open = proposals.filter(p => p.status === 'waiting' || p.status === 'confirming')
 
-  if (asOf || (waiting.length === 0 && decision.isIdle)) return null
+  if (asOf || (open.length === 0 && decision.isIdle)) return null
 
   return (
     <section aria-labelledby='order-proposals-title' className='space-y-3 text-sm'>
       <h3 id='order-proposals-title' className='font-semibold text-alpine-900'>
-        {t('proposals.title')} ({waiting.length})
+        {t('proposals.title')} ({open.length})
       </h3>
       <Outcome decision={decision} />
       <ul className='space-y-2'>
-        {waiting.map(proposal => (
+        {open.map(proposal => (
           <ProposalCard
             key={proposal.proposal_public_id}
             proposal={proposal}
             busy={decision.isPending}
-            onDecide={(publicId, choice) => decision.mutate({ publicId, decision: choice })}
+            onReviewConfirm={frozen => setSelected(frozen)}
+            onReject={publicId => decision.mutate({ publicId, decision: 'reject' })}
           />
         ))}
       </ul>
+      {selected ? (
+        <ConfirmProposalDialog
+          proposal={selected}
+          busy={decision.isPending}
+          onCancel={() => setSelected(null)}
+          onConfirm={() => {
+            const publicId = selected.proposal_public_id
+
+            setSelected(null)
+            decision.mutate({ publicId, decision: 'confirm' })
+          }}
+        />
+      ) : null}
     </section>
   )
 }

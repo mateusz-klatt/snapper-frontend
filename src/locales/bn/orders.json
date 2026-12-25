@@ -55,7 +55,10 @@
     "moved": "মূল্য খুব বেশি বদলেছে। সহকারীর কাছে নতুন প্রস্তাব চান।",
     "refused": "কোনো অর্ডার তৈরি হয়নি। কারণ: {{code}}",
     "tryAgain": "কোনো অর্ডার তৈরি হয়নি। আবার চেষ্টা করুন।",
-    "gone": "এই প্রস্তাবটি আর অপেক্ষায় নেই।"
+    "gone": "এই প্রস্তাবটি আর অপেক্ষায় নেই।",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
   },
   "unplaced": {
     "title": "গত ২৪ ঘণ্টায় দেওয়া হয়নি"

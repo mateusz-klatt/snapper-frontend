@@ -55,7 +55,10 @@
     "moved": "Cena se příliš změnila. Požádejte asistenta o nový návrh.",
     "refused": "Příkaz nebyl zadán. Důvod: {{code}}",
     "tryAgain": "Příkaz nebyl zadán. Zkuste to znovu.",
-    "gone": "Tento návrh už nečeká."
+    "gone": "Tento návrh už nečeká.",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
   },
   "unplaced": {
     "title": "Nezadané za posledních 24 hodin"

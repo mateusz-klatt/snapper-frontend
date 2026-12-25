@@ -55,7 +55,10 @@
     "moved": "Ціна змінилася надто сильно. Попросіть асистента про нову пропозицію.",
     "refused": "Ордер не створено. Причина: {{code}}",
     "tryAgain": "Ордер не створено. Спробуйте ще раз.",
-    "gone": "Ця пропозиція вже не очікує."
+    "gone": "Ця пропозиція вже не очікує.",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
   },
   "unplaced": {
     "title": "Не розміщені за останні 24 години"

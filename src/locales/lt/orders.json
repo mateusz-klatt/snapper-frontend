@@ -55,7 +55,10 @@
     "moved": "Kaina per daug pasikeitė. Paprašykite asistento naujo pasiūlymo.",
     "refused": "Pavedimas nesukurtas. Priežastis: {{code}}",
     "tryAgain": "Pavedimas nesukurtas. Bandykite dar kartą.",
-    "gone": "Šis pasiūlymas nebelaukia."
+    "gone": "Šis pasiūlymas nebelaukia.",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
   },
   "unplaced": {
     "title": "Nepateikti per pastarąsias 24 valandas"

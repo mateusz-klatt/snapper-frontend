@@ -55,7 +55,10 @@
     "moved": "De prijs is te veel veranderd. Vraag de assistent om een nieuw voorstel.",
     "refused": "Geen order geplaatst. Reden: {{code}}",
     "tryAgain": "Geen order geplaatst. Probeer het opnieuw.",
-    "gone": "Dit voorstel wacht niet meer."
+    "gone": "Dit voorstel wacht niet meer.",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
   },
   "unplaced": {
     "title": "Niet geplaatst in de afgelopen 24 uur"

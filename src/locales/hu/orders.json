@@ -55,7 +55,10 @@
     "moved": "Az ár túl sokat változott. Kérjen új javaslatot az asszisztenstől.",
     "refused": "Nem jött létre megbízás. Ok: {{code}}",
     "tryAgain": "Nem jött létre megbízás. Próbálja újra.",
-    "gone": "Ez a javaslat már nem vár döntésre."
+    "gone": "Ez a javaslat már nem vár döntésre.",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
   },
   "unplaced": {
     "title": "Az elmúlt 24 órában nem leadott megbízások"

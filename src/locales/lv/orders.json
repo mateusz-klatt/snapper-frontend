@@ -55,7 +55,10 @@
     "moved": "Cena ir pārāk mainījusies. Lūdziet asistentam jaunu priekšlikumu.",
     "refused": "Rīkojums nav izveidots. Iemesls: {{code}}",
     "tryAgain": "Rīkojums nav izveidots. Mēģiniet vēlreiz.",
-    "gone": "Šis priekšlikums vairs negaida."
+    "gone": "Šis priekšlikums vairs negaida.",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
   },
   "unplaced": {
     "title": "Nav iesniegti pēdējo 24 stundu laikā"

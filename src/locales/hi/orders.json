@@ -55,7 +55,10 @@
     "moved": "मूल्य बहुत अधिक बदल गया है। सहायक से नया प्रस्ताव माँगें।",
     "refused": "कोई ऑर्डर नहीं बना। कारण: {{code}}",
     "tryAgain": "कोई ऑर्डर नहीं बना। फिर से प्रयास करें।",
-    "gone": "यह प्रस्ताव अब प्रतीक्षा में नहीं है।"
+    "gone": "यह प्रस्ताव अब प्रतीक्षा में नहीं है।",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
   },
   "unplaced": {
     "title": "पिछले 24 घंटों में नहीं लगाए गए"

@@ -55,7 +55,10 @@
     "moved": "Harga telah berubah terlalu banyak. Minta cadangan baharu daripada pembantu.",
     "refused": "Tiada pesanan dibuat. Sebab: {{code}}",
     "tryAgain": "Tiada pesanan dibuat. Cuba lagi.",
-    "gone": "Cadangan ini tidak lagi menunggu."
+    "gone": "Cadangan ini tidak lagi menunggu.",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
   },
   "unplaced": {
     "title": "Tidak dibuat dalam 24 jam yang lalu"

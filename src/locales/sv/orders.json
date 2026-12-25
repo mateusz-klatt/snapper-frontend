@@ -55,7 +55,10 @@
     "moved": "Priset har rört sig för mycket. Be assistenten om ett nytt förslag.",
     "refused": "Ingen order lades. Orsak: {{code}}",
     "tryAgain": "Ingen order lades. Försök igen.",
-    "gone": "Förslaget väntar inte längre."
+    "gone": "Förslaget väntar inte längre.",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
   },
   "unplaced": {
     "title": "Inte lagda under de senaste 24 timmarna"

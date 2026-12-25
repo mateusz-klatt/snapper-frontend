@@ -55,7 +55,10 @@
     "moved": "Fiyat çok fazla değişti. Asistandan yeni bir öneri isteyin.",
     "refused": "Emir oluşturulmadı. Neden: {{code}}",
     "tryAgain": "Emir oluşturulmadı. Tekrar deneyin.",
-    "gone": "Bu öneri artık beklemiyor."
+    "gone": "Bu öneri artık beklemiyor.",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
   },
   "unplaced": {
     "title": "Son 24 saatte verilemeyen emirler"

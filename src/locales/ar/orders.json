@@ -55,7 +55,10 @@
     "moved": "تغيّر السعر كثيرًا. اطلب من المساعد اقتراحًا جديدًا.",
     "refused": "لم يتم إنشاء أي أمر. السبب: {{code}}",
     "tryAgain": "لم يتم إنشاء أي أمر. حاول مرة أخرى.",
-    "gone": "لم يعد هذا الاقتراح قيد الانتظار."
+    "gone": "لم يعد هذا الاقتراح قيد الانتظار.",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
   },
   "unplaced": {
     "title": "أوامر لم تُقدَّم خلال آخر 24 ساعة"

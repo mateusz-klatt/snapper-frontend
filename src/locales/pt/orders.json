@@ -55,7 +55,10 @@
     "moved": "O preço mudou demasiado. Peça uma nova proposta ao assistente.",
     "refused": "Nenhuma ordem criada. Motivo: {{code}}",
     "tryAgain": "Nenhuma ordem criada. Tente novamente.",
-    "gone": "Esta proposta já não está pendente."
+    "gone": "Esta proposta já não está pendente.",
+    "reviewTitle": "Confirm proposed order",
+    "confirming": "Confirmation in progress. Check again in 2 minutes.",
+    "outcomeUnknown": "It is not known yet whether an order was made. Check again in 2 minutes."
   },
   "unplaced": {
     "title": "Não colocadas nas últimas 24 horas"
