@@ -153,7 +153,10 @@
       "snapperRead": "Lue markkinatietoja, toimeksiantoja, positioita ja signaaleja vain omien käyttöoikeuksiesi sallimissa rajoissa.",
       "accountRead": "Lue lompakoidesi saldoja, marginaaleja, voittoja ja tappioita sekä rajoja. Tämä ei anna oikeutta käydä kauppaa.",
       "offlineAccess": "Yhteyden säilyttäminen ilman uutta kirjautumista.",
-      "propose": "Toimeksiantojen ehdottaminen. Mitään ei tehdä, ennen kuin vahvistat sen Snapperissa."
+      "propose": "Toimeksiantojen ehdottaminen. Mitään ei tehdä, ennen kuin vahvistat sen Snapperissa.",
+      "trade": "Tee ja peruuta toimeksiantoja suoraan pyytämättä vahvistusta Snapperissa.",
+      "reviewWrite": "Listaa odottavat tekoälyarvioinnit ja lähetä päätöksiä.",
+      "researchWrite": "Listaa odottavat tutkimuskierrokset ja lähetä markkinanäkemyksiä."
     },
     "unrecognizedScope": "Tuntematon käyttöoikeus: {{scope}}",
     "notApprovable": "Tässä pyynnössä pyydetään käyttöoikeuksia, joita Snapper ei voi myöntää. Hylkää pyyntö ja tarkista liittimen asetukset.",
@@ -191,7 +194,9 @@
         "title": "Jokin meni pieleen",
         "message": "Valtuutuspyyntöä ei voitu ladata. Yritä myöhemmin uudelleen."
       }
-    }
+    },
+    "tradingGuarantee": "Tämä liitin voi tehdä ja peruuttaa toimeksiantoja suoraan puolestasi pyytämättä vahvistusta Snapperissa.",
+    "writeGuarantee": "Tämä liitin voi muuttaa tilaa (lähettää tekoälyarviointipäätöksiä, markkinanäkemyksiä tai toimeksiantoehdotuksia). Se ei voi tehdä tai peruuttaa toimeksiantoja suoraan."
   },
   "researchers": {
     "title": "Tekoälytutkijat",

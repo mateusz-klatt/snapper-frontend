@@ -4,12 +4,24 @@ export const OAUTH_CONSENT_PATH = '/oauth/authorize'
 
 const CONSENT_URL = '/api/mcp-oauth/consent'
 
+const READ_ONLY_SCOPES: ReadonlySet<string> = new Set([
+  'snapper.read',
+  'snapper.account.read',
+  'offline_access',
+])
+
 const PROPOSE_SCOPE = 'snapper.propose'
+const TRADE_SCOPE = 'snapper.trade'
+const REVIEW_WRITE_SCOPE = 'snapper.review.write'
+const RESEARCH_WRITE_SCOPE = 'snapper.research.write'
 
 const ALLOWED_SCOPES = [
   'snapper.read',
   'snapper.account.read',
   PROPOSE_SCOPE,
+  TRADE_SCOPE,
+  REVIEW_WRITE_SCOPE,
+  RESEARCH_WRITE_SCOPE,
   'offline_access',
 ] as const
 
@@ -75,9 +87,17 @@ export const isAllowedScope = (scope: string): scope is AllowedScope =>
 
 export const mayPropose = (scopes: readonly string[]): boolean => scopes.includes(PROPOSE_SCOPE)
 
+export const mayTrade = (scopes: readonly string[]): boolean => scopes.includes(TRADE_SCOPE)
+
+export const mayWriteReviewOrResearch = (scopes: readonly string[]): boolean =>
+  scopes.includes(REVIEW_WRITE_SCOPE) || scopes.includes(RESEARCH_WRITE_SCOPE)
+
+const hasWriteScope = (scopes: readonly string[]): boolean =>
+  scopes.some(scope => isAllowedScope(scope) && !READ_ONLY_SCOPES.has(scope))
+
 /**
  * The backend's own word has to match the scopes: read-only exactly when the client
- * can't propose orders. Anything else is not approvable.
+ * holds only reading and refresh scopes. Anything else is not approvable.
  */
 export const consentApprovable = ({
   scopes,
@@ -85,7 +105,7 @@ export const consentApprovable = ({
 }: Pick<ConsentDetails, 'scopes' | 'read_only'>): boolean =>
   scopes.includes('snapper.read') &&
   scopes.every(isAllowedScope) &&
-  read_only === !mayPropose(scopes)
+  read_only === !hasWriteScope(scopes)
 
 const LOOPBACK_REDIRECT_HOSTS: ReadonlySet<string> = new Set(['localhost', '127.0.0.1', '[::1]'])
 

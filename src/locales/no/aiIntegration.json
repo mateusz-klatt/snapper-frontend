@@ -153,7 +153,10 @@
       "snapperRead": "Lese markedsdata, ordre, posisjoner og signaler, bare der dine egne tillatelser gir tilgang.",
       "accountRead": "Lese saldoer, margin, gevinst og tap samt grenser for lommebøkene dine. Dette gir ingen rett til å handle.",
       "offlineAccess": "Forbli tilkoblet uten å be deg om å logge inn på nytt.",
-      "propose": "Foreslå ordrer. Ingenting legges inn før du bekrefter det i Snapper."
+      "propose": "Foreslå ordrer. Ingenting legges inn før du bekrefter det i Snapper.",
+      "trade": "Legg inn og kanseller ordrer direkte uten å be om bekreftelse i Snapper.",
+      "reviewWrite": "Vis ventende AI-gjennomganger og send inn beslutninger.",
+      "researchWrite": "Vis ventende analyserunder og send inn markedssyn."
     },
     "unrecognizedScope": "Ukjent tillatelse: {{scope}}",
     "notApprovable": "Denne forespørselen ber om tilgang som Snapper ikke kan gi. Avslå den og kontroller konfigurasjonen til koblingen.",
@@ -191,7 +194,9 @@
         "title": "Noe gikk galt",
         "message": "Autorisasjonsforespørselen kunne ikke lastes. Prøv igjen senere."
       }
-    }
+    },
+    "tradingGuarantee": "Denne tilkoblingen kan legge inn og kansellere ordrer direkte på dine vegne uten å be om bekreftelse i Snapper.",
+    "writeGuarantee": "Denne tilkoblingen kan endre tilstand (sende inn AI-gjennomgangsbeslutninger, markedssyn eller ordreforslag). Den kan ikke legge inn eller kansellere ordrer direkte."
   },
   "researchers": {
     "title": "AI-forskere",

@@ -153,7 +153,10 @@
       "snapperRead": "Lire les données de marché, les ordres, les positions et les signaux, uniquement dans les limites de vos propres autorisations.",
       "accountRead": "Lire les soldes, la marge, les gains et pertes et les limites de vos portefeuilles. Cela ne donne aucun droit de négocier.",
       "offlineAccess": "Maintenir la connexion sans vous demander de vous reconnecter.",
-      "propose": "Proposer des ordres. Rien n’est passé tant que vous ne l’avez pas confirmé dans Snapper."
+      "propose": "Proposer des ordres. Rien n’est passé tant que vous ne l’avez pas confirmé dans Snapper.",
+      "trade": "Passer et annuler des ordres directement sans demander de confirmation dans Snapper.",
+      "reviewWrite": "Lister les revues IA en attente et soumettre des décisions.",
+      "researchWrite": "Lister les cycles de recherche en attente et soumettre des vues de marché."
     },
     "unrecognizedScope": "Autorisation non reconnue : {{scope}}",
     "notApprovable": "Cette demande sollicite un accès que Snapper ne peut pas accorder. Refusez-la et vérifiez la configuration du connecteur.",
@@ -191,7 +194,9 @@
         "title": "Une erreur s’est produite",
         "message": "La demande d’autorisation n’a pas pu être chargée. Réessayez plus tard."
       }
-    }
+    },
+    "tradingGuarantee": "Ce connecteur peut passer et annuler des ordres directement en votre nom, sans demander de confirmation dans Snapper.",
+    "writeGuarantee": "Ce connecteur peut modifier l’état (soumettre des décisions de revue IA, des vues de marché ou des propositions d’ordres). Il ne peut pas passer ni annuler d’ordres directement."
   },
   "researchers": {
     "title": "Chercheurs IA",

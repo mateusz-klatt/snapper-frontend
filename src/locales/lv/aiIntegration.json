@@ -153,7 +153,10 @@
       "snapperRead": "Tirgus datu, rīkojumu, pozīciju un signālu lasīšana tikai jūsu pašu atļauju robežās.",
       "accountRead": "Jūsu maku atlikumu, maržas, peļņas un zaudējumu un limitu lasīšana. Tas nedod tiesības tirgoties.",
       "offlineAccess": "Savienojuma uzturēšana, nelūdzot jums atkārtoti pierakstīties.",
-      "propose": "Ierosināt rīkojumus. Nekas netiek iesniegts, kamēr to neapstiprināt Snapper."
+      "propose": "Ierosināt rīkojumus. Nekas netiek iesniegts, kamēr to neapstiprināt Snapper.",
+      "trade": "Tieši iesniegt un atcelt rīkojumus bez apstiprinājuma pieprasīšanas Snapper.",
+      "reviewWrite": "Parādīt gaidāmos MI pārskatus un iesniegt lēmumus.",
+      "researchWrite": "Parādīt gaidāmās izpētes kārtas un iesniegt tirgus skatījumus."
     },
     "unrecognizedScope": "Neatpazīta atļauja: {{scope}}",
     "notApprovable": "Šajā pieprasījumā tiek lūgta piekļuve, ko Snapper nevar piešķirt. Noraidiet to un pārbaudiet savienotāja konfigurāciju.",
@@ -191,7 +194,9 @@
         "title": "Radās kļūda",
         "message": "Neizdevās ielādēt autorizācijas pieprasījumu. Mēģiniet vēlreiz vēlāk."
       }
-    }
+    },
+    "tradingGuarantee": "Šis savienotājs var tieši iesniegt un atcelt rīkojumus jūsu vārdā, neprasot apstiprinājumu Snapper.",
+    "writeGuarantee": "Šis savienotājs var mainīt stāvokli (iesniegt MI pārskatu lēmumus, tirgus skatījumus vai rīkojumu priekšlikumus). Tas nevar tieši iesniegt vai atcelt rīkojumus."
   },
   "researchers": {
     "title": "MI pētnieki",

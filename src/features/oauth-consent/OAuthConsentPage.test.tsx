@@ -187,7 +187,7 @@ describe('OAuthConsentPage', () => {
   it('sends the only operator explicitly when denying', async () => {
     const user = userEvent.setup()
 
-    fetchConsent.mockResolvedValue(details({ scopes: ['snapper.trade'] }))
+    fetchConsent.mockResolvedValue(details({ scopes: ['snapper.unknown'] }))
     denyConsent.mockResolvedValue('https://client.example/cb?error=access_denied')
     renderPage()
 
@@ -243,11 +243,64 @@ describe('OAuthConsentPage', () => {
     expect(approveButton()).toBeEnabled()
   })
 
-  it('fails closed for unrecognized scopes and still allows denial', async () => {
-    fetchConsent.mockResolvedValue(details({ scopes: ['snapper.read', 'snapper.trade'] }))
+  it('warns plainly when the connector can trade directly without confirmation', async () => {
+    fetchConsent.mockResolvedValue(
+      details({
+        scopes: [
+          'snapper.read',
+          'snapper.account.read',
+          'snapper.propose',
+          'snapper.trade',
+          'snapper.review.write',
+          'snapper.research.write',
+          'offline_access',
+        ],
+        read_only: false,
+      })
+    )
     renderPage()
 
-    expect(await screen.findByText('Unrecognized permission: snapper.trade')).toBeInTheDocument()
+    expect(
+      await screen.findByText(
+        'Place and cancel orders directly without asking for confirmation in Snapper.'
+      )
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText('List pending AI reviews and submit review decisions.')
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText('List pending research rounds and submit market views.')
+    ).toBeInTheDocument()
+    const guarantee = screen.getByTestId('oauth-consent-read-only')
+
+    expect(guarantee).toHaveTextContent(
+      'place and cancel orders directly on your behalf, without asking for confirmation in Snapper'
+    )
+    expect(guarantee).not.toHaveTextContent('Read-only')
+    expect(approveButton()).toBeEnabled()
+  })
+
+  it('warns plainly when the connector can write reviews or market views without trading', async () => {
+    fetchConsent.mockResolvedValue(
+      details({
+        scopes: ['snapper.read', 'snapper.review.write', 'snapper.research.write'],
+        read_only: false,
+      })
+    )
+    renderPage()
+
+    const guarantee = await screen.findByTestId('oauth-consent-read-only')
+
+    expect(guarantee).toHaveTextContent('cannot place or cancel orders directly')
+    expect(guarantee).not.toHaveTextContent('Read-only')
+    expect(approveButton()).toBeEnabled()
+  })
+
+  it('fails closed for unrecognized scopes and still allows denial', async () => {
+    fetchConsent.mockResolvedValue(details({ scopes: ['snapper.read', 'snapper.unknown'] }))
+    renderPage()
+
+    expect(await screen.findByText('Unrecognized permission: snapper.unknown')).toBeInTheDocument()
     expect(screen.getByRole('alert')).toHaveTextContent('cannot grant')
     expect(approveButton()).toBeDisabled()
     expect(screen.getByRole('button', { name: 'Deny' })).toBeEnabled()

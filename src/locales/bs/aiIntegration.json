@@ -153,7 +153,10 @@
       "snapperRead": "Čitanje tržišnih podataka, naloga, pozicija i signala, samo u okviru vaših vlastitih dozvola.",
       "accountRead": "Čitanje stanja, marže, dobiti i gubitka te limita vaših novčanika. Ovo ne daje pravo na trgovanje.",
       "offlineAccess": "Ostanite povezani bez ponovnog zahtjeva za prijavu.",
-      "propose": "Predlaganje naloga. Ništa se ne nalaže dok to ne potvrdite u Snapperu."
+      "propose": "Predlaganje naloga. Ništa se ne nalaže dok to ne potvrdite u Snapperu.",
+      "trade": "Direktno zadavanje i otkazivanje naloga bez traženja potvrde u Snapperu.",
+      "reviewWrite": "Prikaz AI pregleda na čekanju i slanje odluka.",
+      "researchWrite": "Prikaz istraživačkih rundi na čekanju i slanje tržišnih pogleda."
     },
     "unrecognizedScope": "Neprepoznata dozvola: {{scope}}",
     "notApprovable": "Ovim zahtjevom traži se pristup koji Snapper ne može odobriti. Odbijte ga i provjerite konfiguraciju konektora.",
@@ -191,7 +194,9 @@
         "title": "Došlo je do greške",
         "message": "Zahtjev za autorizaciju nije bilo moguće učitati. Pokušajte ponovo kasnije."
       }
-    }
+    },
+    "tradingGuarantee": "Ovaj konektor može direktno zadavati i otkazivati naloge u vaše ime bez traženja potvrde u Snapperu.",
+    "writeGuarantee": "Ovaj konektor može mijenjati stanje (slati odluke AI pregleda, tržišne poglede ili prijedloge naloga). Ne može direktno zadavati niti otkazivati naloge."
   },
   "researchers": {
     "title": "AI istraživači",

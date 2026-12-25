@@ -153,7 +153,10 @@
       "snapperRead": "Membaca data pasar, pesanan, posisi, dan sinyal, hanya dalam batas yang diizinkan oleh izin Anda sendiri.",
       "accountRead": "Membaca saldo, margin, laba rugi, dan batas dompet Anda. Ini tidak memberi hak untuk bertransaksi.",
       "offlineAccess": "Tetap terhubung tanpa meminta Anda masuk lagi.",
-      "propose": "Mengusulkan order. Tidak ada yang dipesan sampai Anda mengonfirmasinya di Snapper."
+      "propose": "Mengusulkan order. Tidak ada yang dipesan sampai Anda mengonfirmasinya di Snapper.",
+      "trade": "Pasang dan batalkan pesanan secara langsung tanpa meminta konfirmasi di Snapper.",
+      "reviewWrite": "Tampilkan tinjauan AI yang tertunda dan kirim keputusan.",
+      "researchWrite": "Tampilkan putaran riset yang tertunda dan kirim pandangan pasar."
     },
     "unrecognizedScope": "Izin tidak dikenali: {{scope}}",
     "notApprovable": "Permintaan ini meminta akses yang tidak dapat diberikan oleh Snapper. Tolak permintaan ini dan periksa konfigurasi konektor.",
@@ -191,7 +194,9 @@
         "title": "Terjadi kesalahan",
         "message": "Permintaan otorisasi tidak dapat dimuat. Coba lagi nanti."
       }
-    }
+    },
+    "tradingGuarantee": "Konektor ini dapat memasang dan membatalkan pesanan secara langsung atas nama Anda tanpa meminta konfirmasi di Snapper.",
+    "writeGuarantee": "Konektor ini dapat mengubah status (mengirim keputusan tinjauan AI, pandangan pasar, atau proposal pesanan). Konektor ini tidak dapat memasang atau membatalkan pesanan secara langsung."
   },
   "researchers": {
     "title": "Peneliti AI",

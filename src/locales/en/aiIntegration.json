@@ -153,7 +153,10 @@
       "snapperRead": "Read market data, orders, positions and signals, only where your own permissions allow it.",
       "accountRead": "Read balances, margin, profit and loss, and limits of your wallets. This gives no right to trade.",
       "offlineAccess": "Stay connected without asking you to sign in again.",
-      "propose": "Propose orders. Nothing is ordered until you confirm it in Snapper."
+      "propose": "Propose orders. Nothing is ordered until you confirm it in Snapper.",
+      "trade": "Place and cancel orders directly without asking for confirmation in Snapper.",
+      "reviewWrite": "List pending AI reviews and submit review decisions.",
+      "researchWrite": "List pending research rounds and submit market views."
     },
     "unrecognizedScope": "Unrecognized permission: {{scope}}",
     "notApprovable": "This request asks for access that Snapper cannot grant. Deny it and check the connector's configuration.",
@@ -191,7 +194,9 @@
         "title": "Something went wrong",
         "message": "The authorization request could not be loaded. Try again later."
       }
-    }
+    },
+    "tradingGuarantee": "This connector can place and cancel orders directly on your behalf, without asking for confirmation in Snapper.",
+    "writeGuarantee": "This connector can change state (submit AI review decisions, market views, or order proposals). It cannot place or cancel orders directly."
   },
   "researchers": {
     "title": "AI researchers",

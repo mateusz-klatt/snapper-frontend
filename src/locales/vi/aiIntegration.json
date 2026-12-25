@@ -153,7 +153,10 @@
       "snapperRead": "Đọc dữ liệu thị trường, lệnh, vị thế và tín hiệu, chỉ trong phạm vi mà các quyền của chính bạn cho phép.",
       "accountRead": "Đọc số dư, ký quỹ, lãi lỗ và hạn mức của các ví của bạn. Quyền này không cho phép giao dịch.",
       "offlineAccess": "Duy trì kết nối mà không yêu cầu bạn đăng nhập lại.",
-      "propose": "Đề xuất lệnh. Không có lệnh nào được đặt cho đến khi bạn xác nhận trong Snapper."
+      "propose": "Đề xuất lệnh. Không có lệnh nào được đặt cho đến khi bạn xác nhận trong Snapper.",
+      "trade": "Đặt và hủy lệnh trực tiếp mà không cần hỏi xác nhận trong Snapper.",
+      "reviewWrite": "Liệt kê các đánh giá AI đang chờ và gửi quyết định.",
+      "researchWrite": "Liệt kê các vòng nghiên cứu đang chờ và gửi quan điểm thị trường."
     },
     "unrecognizedScope": "Quyền không được nhận diện: {{scope}}",
     "notApprovable": "Yêu cầu này đòi hỏi quyền truy cập mà Snapper không thể cấp. Hãy từ chối yêu cầu và kiểm tra cấu hình của trình kết nối.",
@@ -191,7 +194,9 @@
         "title": "Đã xảy ra lỗi",
         "message": "Không thể tải yêu cầu cấp quyền. Vui lòng thử lại sau."
       }
-    }
+    },
+    "tradingGuarantee": "Trình kết nối này có thể đặt và hủy lệnh trực tiếp thay mặt bạn mà không cần hỏi xác nhận trong Snapper.",
+    "writeGuarantee": "Trình kết nối này có thể thay đổi trạng thái (gửi quyết định đánh giá AI, quan điểm thị trường hoặc đề xuất lệnh). Nó không thể đặt hoặc hủy lệnh trực tiếp."
   },
   "researchers": {
     "title": "Nhà nghiên cứu AI",

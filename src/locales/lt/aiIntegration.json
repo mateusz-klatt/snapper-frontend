@@ -153,7 +153,10 @@
       "snapperRead": "Rinkos duomenų, pavedimų, pozicijų ir signalų skaitymas tik tiek, kiek leidžia jūsų pačių teisės.",
       "accountRead": "Jūsų piniginių likučių, maržos, pelno ir nuostolių bei limitų skaitymas. Tai nesuteikia teisės prekiauti.",
       "offlineAccess": "Ryšio palaikymas neprašant prisijungti iš naujo.",
-      "propose": "Siūlyti pavedimus. Niekas nepateikiama, kol to nepatvirtinate „Snapper“."
+      "propose": "Siūlyti pavedimus. Niekas nepateikiama, kol to nepatvirtinate „Snapper“.",
+      "trade": "Tiesiogiai pateikti ir atšaukti pavedimus neprašant patvirtinimo „Snapper“.",
+      "reviewWrite": "Rodyti laukiančias DI peržiūras ir teikti sprendimus.",
+      "researchWrite": "Rodyti laukiančius tyrimo etapus ir teikti rinkos įžvalgas."
     },
     "unrecognizedScope": "Neatpažinta teisė: {{scope}}",
     "notApprovable": "Šia užklausa prašoma prieigos, kurios Snapper negali suteikti. Atmeskite ją ir patikrinkite jungties konfigūraciją.",
@@ -191,7 +194,9 @@
         "title": "Įvyko klaida",
         "message": "Nepavyko įkelti leidimo užklausos. Bandykite dar kartą vėliau."
       }
-    }
+    },
+    "tradingGuarantee": "Šis jungiklis gali tiesiogiai pateikti ir atšaukti pavedimus jūsų vardu neprašydamas patvirtinimo „Snapper“.",
+    "writeGuarantee": "Šis jungiklis gali keisti būseną (teikti DI peržiūros sprendimus, rinkos įžvalgas ar pavedimų pasiūlymus). Jis negali tiesiogiai pateikti ar atšaukti pavedimų."
   },
   "researchers": {
     "title": "DI tyrėjai",

@@ -153,7 +153,10 @@
       "snapperRead": "Kusoma data za soko, oda, nafasi za biashara na ishara, pale tu ruhusa zako mwenyewe zinaporuhusu.",
       "accountRead": "Kusoma salio, dhamana ya biashara, faida na hasara, na mipaka ya pochi zako. Hii haitoi haki ya kufanya biashara.",
       "offlineAccess": "Kuendelea kuunganishwa bila kukuomba uingie tena.",
-      "propose": "Kupendekeza maagizo. Hakuna kinachoagizwa hadi uthibitishe katika Snapper."
+      "propose": "Kupendekeza maagizo. Hakuna kinachoagizwa hadi uthibitishe katika Snapper.",
+      "trade": "Weka na ughairi maagizo moja kwa moja bila kuomba uthibitisho katika Snapper.",
+      "reviewWrite": "Orodhesha ukaguzi wa AI unaosubiri na uwasilishe maamuzi.",
+      "researchWrite": "Orodhesha mizunguko ya utafiti inayosubiri na uwasilishe mitazamo ya soko."
     },
     "unrecognizedScope": "Ruhusa isiyotambuliwa: {{scope}}",
     "notApprovable": "Ombi hili linaomba ufikiaji ambao Snapper haiwezi kutoa. Likatae na ukague usanidi wa kiunganishi.",
@@ -191,7 +194,9 @@
         "title": "Hitilafu imetokea",
         "message": "Ombi la idhini halikuweza kupakiwa. Jaribu tena baadaye."
       }
-    }
+    },
+    "tradingGuarantee": "Kiunganishi hiki kinaweza kuweka na kughairi maagizo moja kwa moja kwa niaba yako bila kuomba uthibitisho katika Snapper.",
+    "writeGuarantee": "Kiunganishi hiki kinaweza kubadilisha hali (kuwasilisha maamuzi ya ukaguzi wa AI, mitazamo ya soko au mapendekezo ya maagizo). Hakiwezi kuweka au kughairi maagizo moja kwa moja."
   },
   "researchers": {
     "title": "Watafiti wa AI",

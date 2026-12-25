@@ -153,7 +153,10 @@
       "snapperRead": "Marktdaten, Orders, Positionen und Signale lesen, jedoch nur, soweit Ihre eigenen Berechtigungen dies erlauben.",
       "accountRead": "Guthaben, Margin, Gewinn und Verlust sowie Limits Ihrer Wallets lesen. Das gibt kein Recht zu handeln.",
       "offlineAccess": "Verbunden bleiben, ohne Sie erneut zur Anmeldung aufzufordern.",
-      "propose": "Aufträge vorschlagen. Nichts wird beauftragt, bis Sie es in Snapper bestätigen."
+      "propose": "Aufträge vorschlagen. Nichts wird beauftragt, bis Sie es in Snapper bestätigen.",
+      "trade": "Aufträge direkt erteilen und stornieren, ohne in Snapper um Bestätigung zu bitten.",
+      "reviewWrite": "Ausstehende KI-Prüfungen auflisten und Prüfungsentscheidungen einreichen.",
+      "researchWrite": "Ausstehende Research-Runden auflisten und Marktansichten einreichen."
     },
     "unrecognizedScope": "Unbekannte Berechtigung: {{scope}}",
     "notApprovable": "Diese Anfrage fordert Zugriff an, den Snapper nicht gewähren kann. Lehnen Sie sie ab und prüfen Sie die Konfiguration des Konnektors.",
@@ -191,7 +194,9 @@
         "title": "Etwas ist schiefgelaufen",
         "message": "Die Autorisierungsanfrage konnte nicht geladen werden. Versuchen Sie es später erneut."
       }
-    }
+    },
+    "tradingGuarantee": "Dieser Konnektor kann in Ihrem Namen direkt Aufträge erteilen und stornieren, ohne in Snapper nach einer Bestätigung zu fragen.",
+    "writeGuarantee": "Dieser Konnektor kann den Zustand ändern (KI-Prüfungsentscheidungen, Marktansichten oder Auftragsvorschläge einreichen). Er kann keine Aufträge direkt erteilen oder stornieren."
   },
   "researchers": {
     "title": "KI-Forschende",
