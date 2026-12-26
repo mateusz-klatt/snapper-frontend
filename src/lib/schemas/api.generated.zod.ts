@@ -15,6 +15,7 @@
  */
 
 import { z } from 'zod'
+import { hasAtLeastUnicodeCodePoints, hasAtMostUnicodeCodePoints } from './unicodeLength'
 
 import * as sharedSchemas from './shared.generated.zod'
 
@@ -344,11 +345,26 @@ const _AndroidPushConfigurationRawSchema = z
   .object({
     configuration_id: z.string(),
     protocol: z.literal('fcm_fid'),
-    package_name: z.string().min(1).max(255),
-    project_id: z.string().min(1).max(255),
-    application_id: z.string().min(1).max(255),
-    api_key: z.string().min(1).max(255),
-    messaging_sender_id: z.string().min(1).max(255),
+    package_name: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(255)),
+    project_id: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(255)),
+    application_id: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(255)),
+    api_key: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(255)),
+    messaging_sender_id: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(255)),
   })
   .strict()
 
@@ -922,9 +938,15 @@ export const LiveHaltCancelResultSchema = _LiveHaltCancelResultRawSchema as unkn
 
 const _LiveHaltResetRequestRawSchema = z
   .object({
-    reason: z.string().min(1).max(256),
+    reason: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(256)),
     override_unresolved: z.boolean(),
-    episode_id: z.string().min(1).max(64),
+    episode_id: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(64)),
     release_anchor_ids: z.array(z.string().uuid()).optional(),
   })
   .strict()
@@ -951,7 +973,10 @@ export const LiveHaltStateSchema = _LiveHaltStateRawSchema as unknown as z.ZodTy
 
 const _LiveHaltStopRequestRawSchema = z
   .object({
-    reason: z.string().min(1).max(256),
+    reason: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(256)),
   })
   .strict()
 
@@ -962,9 +987,14 @@ export const LiveHaltStopRequestSchema = _LiveHaltStopRequestRawSchema as unknow
 const _LiveLossFundingRequestRawSchema = z
   .object({
     wallet_public_id: z.string().uuid(),
-    reason: z.string().min(1).max(256),
+    reason: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(256)),
     anchor_id: z.string().uuid(),
-    ledger_ids: z.array(z.string().min(1).max(64)),
+    ledger_ids: z.array(
+      z.string().refine(hasAtLeastUnicodeCodePoints(1)).refine(hasAtMostUnicodeCodePoints(64))
+    ),
   })
   .strict()
 
@@ -976,7 +1006,10 @@ export const LiveLossFundingRequestSchema =
 const _LiveLossReanchorRequestRawSchema = z
   .object({
     wallet_public_id: z.string().uuid(),
-    reason: z.string().min(1).max(256),
+    reason: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(256)),
     confirm_no_pending_withdrawals: z.boolean(),
     anchor_id: z.string().uuid(),
     confirm_new_budget: z.boolean(),
@@ -991,7 +1024,10 @@ export const LiveLossReanchorRequestSchema =
 const _LiveLossSealRequestRawSchema = z
   .object({
     wallet_public_id: z.string().uuid(),
-    reason: z.string().min(1).max(256),
+    reason: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(256)),
     confirm_no_pending_withdrawals: z.boolean(),
   })
   .strict()
@@ -2252,7 +2288,7 @@ export const RefreshTokenPayloadSchema = _RefreshTokenPayloadRawSchema as unknow
 
 const _UpdateAuthMeBodyRawSchema = z
   .object({
-    default_language: z.string().max(20).nullable().optional(),
+    default_language: z.string().refine(hasAtMostUnicodeCodePoints(20)).nullable().optional(),
   })
   .strict()
 
@@ -2273,7 +2309,7 @@ export const DeactivateUserBodySchema = _DeactivateUserBodyRawSchema as unknown 
 const _ChangePasswordBodyRawSchema = z
   .object({
     current_password: z.string(),
-    new_password: z.string().min(8),
+    new_password: z.string().refine(hasAtLeastUnicodeCodePoints(8)),
   })
   .strict()
 
@@ -2283,7 +2319,7 @@ export const ChangePasswordBodySchema = _ChangePasswordBodyRawSchema as unknown 
 
 const _AdminResetPasswordBodyRawSchema = z
   .object({
-    new_password: z.string().min(8),
+    new_password: z.string().refine(hasAtLeastUnicodeCodePoints(8)),
   })
   .strict()
 
@@ -2323,7 +2359,7 @@ export const RemoveSettingBodySchema = _RemoveSettingBodyRawSchema as unknown as
 
 const _DelegateDeactivateBodyRawSchema = z
   .object({
-    reason: z.string().max(120).nullable().optional(),
+    reason: z.string().refine(hasAtMostUnicodeCodePoints(120)).nullable().optional(),
   })
   .strict()
 
@@ -2369,13 +2405,22 @@ const _RegisterAndroidDeviceBodyRawSchema = z
   .object({
     protocol: z.literal('fcm_fid'),
     configuration_id: z.string(),
-    package_name: z.string().min(1).max(255),
+    package_name: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(255)),
     installation_id: z.string(),
     binding_id: z.string(),
-    expected_revision: z.string().min(64).max(64),
-    firebase_installation_id: z.string().min(1).max(256),
+    expected_revision: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(64))
+      .refine(hasAtMostUnicodeCodePoints(64)),
+    firebase_installation_id: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(256)),
     expected_user_public_id: z.string(),
-    app_version: z.string().max(32).nullable().optional(),
+    app_version: z.string().refine(hasAtMostUnicodeCodePoints(32)).nullable().optional(),
   })
   .strict()
 
@@ -2411,7 +2456,7 @@ export const BacktestCancelBodySchema = _BacktestCancelBodyRawSchema as unknown 
 const _RotateCredentialBodyRawSchema = z
   .object({
     credential_payload: z.record(z.string(), z.string()),
-    label: z.string().max(128).nullable().optional(),
+    label: z.string().refine(hasAtMostUnicodeCodePoints(128)).nullable().optional(),
   })
   .strict()
 
@@ -2421,10 +2466,16 @@ export const RotateCredentialBodySchema = _RotateCredentialBodyRawSchema as unkn
 
 const _RegisterDeviceBodyRawSchema = z
   .object({
-    device_token: z.string().min(64).max(64),
-    device_id: z.string().min(1).max(64),
+    device_token: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(64))
+      .refine(hasAtMostUnicodeCodePoints(64)),
+    device_id: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(64)),
     env: z.enum(['sandbox', 'prod']),
-    app_version: z.string().max(32).nullable().optional(),
+    app_version: z.string().refine(hasAtMostUnicodeCodePoints(32)).nullable().optional(),
     previews_mode: z.enum(['private', 'public']).optional(),
   })
   .strict()
@@ -2452,7 +2503,7 @@ const _DeviceAlertPrefBodyRawSchema = z
     quiet_hours_start_min: z.number().int().nullable().optional(),
     quiet_hours_end_min: z.number().int().nullable().optional(),
     mute_until: z.iso.datetime().nullable().optional(),
-    timezone: z.string().max(64).optional(),
+    timezone: z.string().refine(hasAtMostUnicodeCodePoints(64)).optional(),
   })
   .strict()
 
@@ -2462,7 +2513,7 @@ export const DeviceAlertPrefBodySchema = _DeviceAlertPrefBodyRawSchema as unknow
 
 const _RevokeDevicePrefBodyRawSchema = z
   .object({
-    reason: z.string().max(512).nullable().optional(),
+    reason: z.string().refine(hasAtMostUnicodeCodePoints(512)).nullable().optional(),
   })
   .strict()
 
@@ -2495,7 +2546,10 @@ export const BracketCancelBodySchema = _BracketCancelBodyRawSchema as unknown as
 
 const _ConsentApproveBodyRawSchema = z
   .object({
-    oauth_request: z.string().min(1).max(512),
+    oauth_request: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(512)),
     operator_public_id: z.string().nullable().optional(),
     replace_existing_grant: z.boolean().optional(),
   })
@@ -2507,7 +2561,10 @@ export const ConsentApproveBodySchema = _ConsentApproveBodyRawSchema as unknown 
 
 const _ConsentDenyBodyRawSchema = z
   .object({
-    oauth_request: z.string().min(1).max(512),
+    oauth_request: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(512)),
     operator_public_id: z.string().nullable().optional(),
   })
   .strict()
@@ -2518,8 +2575,11 @@ export const ConsentDenyBodySchema = _ConsentDenyBodyRawSchema as unknown as z.Z
 
 const _CreateOperatorBodyRawSchema = z
   .object({
-    label: z.string().min(1).max(128),
-    description: z.string().max(512).nullable().optional(),
+    label: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(128)),
+    description: z.string().refine(hasAtMostUnicodeCodePoints(512)).nullable().optional(),
   })
   .strict()
 
@@ -2566,7 +2626,12 @@ export const CancelOrderBodySchema = _CancelOrderBodyRawSchema as unknown as z.Z
 const _ProcessDesiredStateBodyRawSchema = z
   .object({
     action: z.enum(['enable', 'disable', 'restart']),
-    restart_nonce: z.string().min(8).max(64).nullable().optional(),
+    restart_nonce: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(8))
+      .refine(hasAtMostUnicodeCodePoints(64))
+      .nullable()
+      .optional(),
   })
   .strict()
 
@@ -2577,8 +2642,8 @@ export const ProcessDesiredStateBodySchema =
 
 const _ProcessConfigScopeBodyRawSchema = z
   .object({
-    operator_public_id: z.string().max(256).nullable().optional(),
-    wallet_public_id: z.string().max(256).nullable().optional(),
+    operator_public_id: z.string().refine(hasAtMostUnicodeCodePoints(256)).nullable().optional(),
+    wallet_public_id: z.string().refine(hasAtMostUnicodeCodePoints(256)).nullable().optional(),
     max_order_base_qty: z.union([z.number().int(), z.number()]).nullable().optional(),
     reference_identity_params: z.record(z.string(), z.string()).nullable().optional(),
   })
@@ -2591,12 +2656,18 @@ export const ProcessConfigScopeBodySchema =
 
 const _CreateScopeGrantBodyRawSchema = z
   .object({
-    operator_public_id: z.string().min(1).max(64),
-    wallet_public_id: z.string().min(1).max(64),
+    operator_public_id: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(64)),
+    wallet_public_id: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(64)),
     scope_kind: z.enum(['underlying', 'instrument']),
-    underlying_public_id: z.string().max(64).nullable().optional(),
-    instrument_public_id: z.string().max(64).nullable().optional(),
-    note: z.string().max(512).nullable().optional(),
+    underlying_public_id: z.string().refine(hasAtMostUnicodeCodePoints(64)).nullable().optional(),
+    instrument_public_id: z.string().refine(hasAtMostUnicodeCodePoints(64)).nullable().optional(),
+    note: z.string().refine(hasAtMostUnicodeCodePoints(512)).nullable().optional(),
   })
   .strict()
 
@@ -2606,9 +2677,15 @@ export const CreateScopeGrantBodySchema = _CreateScopeGrantBodyRawSchema as unkn
 
 const _HandoverScopeGrantBodyRawSchema = z
   .object({
-    from_grant_public_id: z.string().min(1).max(64),
-    to_operator_public_id: z.string().min(1).max(64),
-    reason: z.string().max(512).nullable().optional(),
+    from_grant_public_id: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(64)),
+    to_operator_public_id: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(64)),
+    reason: z.string().refine(hasAtMostUnicodeCodePoints(512)).nullable().optional(),
   })
   .strict()
 
@@ -2619,7 +2696,7 @@ export const HandoverScopeGrantBodySchema =
 
 const _RevokeScopeGrantBodyRawSchema = z
   .object({
-    reason: z.string().max(512).nullable().optional(),
+    reason: z.string().refine(hasAtMostUnicodeCodePoints(512)).nullable().optional(),
   })
   .strict()
 
@@ -2654,8 +2731,11 @@ export const TrailingStopCancelBodySchema =
 
 const _CreateWalletBodyRawSchema = z
   .object({
-    label: z.string().min(1).max(128),
-    description: z.string().max(512).nullable().optional(),
+    label: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(128)),
+    description: z.string().refine(hasAtMostUnicodeCodePoints(512)).nullable().optional(),
     is_paper: z.boolean().optional(),
   })
   .strict()
@@ -3496,7 +3576,7 @@ export const LoginBodySchema = _LoginBodyRawSchema as unknown as z.ZodType<
 
 const _ResearcherCreateBodyRawSchema = z
   .object({
-    label: z.string().min(1).max(44),
+    label: z.string().refine(hasAtLeastUnicodeCodePoints(1)).refine(hasAtMostUnicodeCodePoints(44)),
     permissions: z.array(PermissionSchema).nullable().optional(),
   })
   .strict()
@@ -3598,11 +3678,14 @@ export const PnlIncompletenessReasonDataSchema =
 
 const _CreateCredentialBodyRawSchema = z
   .object({
-    exchange: z.string().min(1).max(20),
+    exchange: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(20)),
     credential_type: z.enum(['api_key_secret', 'rsa_pem', 'oauth', 'paper']),
     reconciliation_method: PortfolioReconciliationMethodSchema,
     credential_payload: z.record(z.string(), z.string()),
-    label: z.string().max(128).nullable().optional(),
+    label: z.string().refine(hasAtMostUnicodeCodePoints(128)).nullable().optional(),
   })
   .strict()
 
@@ -4267,9 +4350,12 @@ export const UserProfileSchema = _UserProfileRawSchema as unknown as z.ZodType<
 
 const _CreateUserBodyRawSchema = z
   .object({
-    username: z.string().min(3).max(64),
-    email: z.string().max(255).nullable().optional(),
-    password: z.string().min(8),
+    username: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(3))
+      .refine(hasAtMostUnicodeCodePoints(64)),
+    email: z.string().refine(hasAtMostUnicodeCodePoints(255)).nullable().optional(),
+    password: z.string().refine(hasAtLeastUnicodeCodePoints(8)),
     role: UserRoleSchema,
     is_active: z.boolean().optional(),
   })
@@ -4281,7 +4367,7 @@ export const CreateUserBodySchema = _CreateUserBodyRawSchema as unknown as z.Zod
 
 const _UpdateUserBodyRawSchema = z
   .object({
-    email: z.string().max(255).nullable().optional(),
+    email: z.string().refine(hasAtMostUnicodeCodePoints(255)).nullable().optional(),
     role: UserRoleSchema.nullable().optional(),
     is_active: z.boolean().nullable().optional(),
   })
@@ -6138,12 +6224,12 @@ export const BacktestCreateBodySchema = _BacktestCreateBodyRawSchema as unknown 
 
 const _ProcessCreateBodyRawSchema = z
   .object({
-    name: z.string().min(3).max(64),
+    name: z.string().refine(hasAtLeastUnicodeCodePoints(3)).refine(hasAtMostUnicodeCodePoints(64)),
     template: z.string(),
     enabled: z.boolean().nullable().optional(),
     mode: z.enum(['thread', 'process']).nullable().optional(),
     parameters: z.record(z.string(), z.any()).nullable().optional(),
-    note: z.string().max(512).nullable().optional(),
+    note: z.string().refine(hasAtMostUnicodeCodePoints(512)).nullable().optional(),
   })
   .strict()
 
@@ -6499,7 +6585,7 @@ export const DelegateReadSchema = _DelegateReadRawSchema as unknown as z.ZodType
 
 const _DelegateCreateBodyRawSchema = z
   .object({
-    label: z.string().min(1).max(48),
+    label: z.string().refine(hasAtLeastUnicodeCodePoints(1)).refine(hasAtMostUnicodeCodePoints(48)),
     caps: DelegateCapsBodySchema.optional(),
     operator_public_id: z.string().nullable().optional(),
     permissions: z.array(PermissionSchema).nullable().optional(),
