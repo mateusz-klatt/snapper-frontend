@@ -4,6 +4,7 @@
  */
 
 import { z } from 'zod/v4'
+import { hasAtLeastUnicodeCodePoints, hasAtMostUnicodeCodePoints } from './unicodeLength'
 
 import * as sharedSchemas from './shared.generated.zod'
 
@@ -925,11 +926,14 @@ export const AlertEventDataSchema = z
     ]),
     priority: z.enum(['low', 'medium', 'high']),
     is_safety_critical: z.boolean(),
-    title: z.string().min(1).max(160),
-    body: z.string().min(1).max(512),
+    title: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(160)),
+    body: z.string().refine(hasAtLeastUnicodeCodePoints(1)).refine(hasAtMostUnicodeCodePoints(512)),
     payload: z.record(z.string(), z.any()).nullable().optional(),
-    dedup_key: z.string().max(128).nullable().optional(),
-    thread_key: z.string().max(64).nullable().optional(),
+    dedup_key: z.string().refine(hasAtMostUnicodeCodePoints(128)).nullable().optional(),
+    thread_key: z.string().refine(hasAtMostUnicodeCodePoints(64)).nullable().optional(),
     source_topic: z.string().nullable().optional(),
   })
   .strict()
