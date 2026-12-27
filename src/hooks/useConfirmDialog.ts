@@ -10,6 +10,7 @@ type OpenConfirmOptions = {
 
 type ConfirmDialogState = Required<OpenConfirmOptions> & {
   open: boolean
+  pausing: boolean
   waiting: OpenConfirmOptions[]
 }
 
@@ -33,53 +34,61 @@ const CLOSED: ConfirmDialogState = {
   message: '',
   variant: 'default',
   onConfirm: noop,
+  pausing: false,
   waiting: [],
 }
 
-/** Pause before a waiting question opens, so a double click can't answer it too. */
+/** Pause after every answer, so a double click can't answer the next question too. */
 export const NEXT_CONFIRM_DELAY_MS = 500
 
 const show = (options: OpenConfirmOptions, waiting: OpenConfirmOptions[]): ConfirmDialogState => ({
   variant: 'default',
   ...options,
   open: true,
+  pausing: false,
   waiting,
 })
 
-const showNext = (state: ConfirmDialogState): ConfirmDialogState => {
+const ask = (state: ConfirmDialogState, options: OpenConfirmOptions): ConfirmDialogState =>
+  state.open || state.pausing
+    ? { ...state, waiting: [...state.waiting, options] }
+    : show(options, [])
+
+const endPause = (state: ConfirmDialogState): ConfirmDialogState => {
   const [next, ...waiting] = state.waiting
 
-  return state.open || next === undefined ? state : show(next, waiting)
+  return next === undefined ? { ...state, pausing: false } : show(next, waiting)
 }
 
 /**
  * State of one confirmation dialog.
  *
  * An open question is never replaced. One that arrives meanwhile, such as a
- * late refusal from the server, waits until the open one is answered.
+ * late refusal from the server, waits until the open one is answered. After an
+ * answer nothing opens for a moment, not even a question that arrives just then.
  */
 export const useConfirmDialog = (): UseConfirmDialog => {
   const [state, setState] = React.useState<ConfirmDialogState>(CLOSED)
+  const { pausing, onConfirm } = state
 
   React.useEffect(() => {
-    if (state.open || state.waiting.length === 0) return undefined
+    if (!pausing) return undefined
 
-    const timer = setTimeout(() => setState(showNext), NEXT_CONFIRM_DELAY_MS)
+    const timer = setTimeout(() => setState(endPause), NEXT_CONFIRM_DELAY_MS)
 
     return () => clearTimeout(timer)
-  }, [state])
-
-  const close = React.useCallback(() => setState(prev => ({ ...prev, open: false })), [])
+  }, [pausing])
 
   const openConfirm = React.useCallback(
-    (options: OpenConfirmOptions) =>
-      setState(prev =>
-        prev.open ? { ...prev, waiting: [...prev.waiting, options] } : show(options, prev.waiting)
-      ),
+    (options: OpenConfirmOptions) => setState(prev => ask(prev, options)),
     []
   )
 
-  const { onConfirm } = state
+  const close = React.useCallback(
+    () => setState(prev => ({ ...prev, open: false, pausing: true })),
+    []
+  )
+
   const handleConfirm = React.useCallback(() => {
     close()
     onConfirm()

@@ -2151,6 +2151,8 @@ describe('Strategies', () => {
       renderWithProviders(<Strategies />)
       fireEvent.click(await screen.findByRole('button', { name: /^stop guarded strategy/i }))
       fireEvent.click(await screen.findByRole('button', { name: /confirm/i }))
+      await act(() => Promise.resolve())
+      expect(screen.queryByRole('button', { name: /confirm/i })).toBeNull()
       expect(await screen.findByText('Stop strategy_guarded anyway?')).toBeTruthy()
       fireEvent.click(screen.getByRole('button', { name: /confirm/i }))
     }

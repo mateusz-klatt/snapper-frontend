@@ -152,27 +152,39 @@ describe('useConfirmDialog', () => {
     expect(second).toHaveBeenCalledOnce()
   })
 
-  it('shows a question that is asked during the pause first', () => {
+  it('lets no question open right after an answer, not even a new one', () => {
     const { result } = renderHook(() => useConfirmDialog())
     const ask = (title: string) =>
       act(() => result.current.openConfirm({ title, message: 'M', onConfirm: vi.fn() }))
 
-    ask('open')
-    ask('waiting')
-    act(() => result.current.dialogProps.onCancel())
-    ask('asked in the pause')
+    ask('answered')
+    act(() => result.current.dialogProps.onConfirm())
+    ask('refused')
     act(() => {
-      vi.advanceTimersByTime(NEXT_CONFIRM_DELAY_MS)
+      vi.advanceTimersByTime(NEXT_CONFIRM_DELAY_MS - 1)
     })
-    expect(result.current.dialogProps.title).toBe('asked in the pause')
-    act(() => result.current.dialogProps.onCancel())
+    expect(result.current.dialogProps.open).toBe(false)
     act(() => {
-      vi.advanceTimersByTime(NEXT_CONFIRM_DELAY_MS)
+      vi.advanceTimersByTime(1)
     })
-    expect(result.current.dialogProps).toMatchObject({ open: true, title: 'waiting' })
+    expect(result.current.dialogProps).toMatchObject({ open: true, title: 'refused' })
   })
 
-  it('keeps a question that is asked in the moment the pause ends', () => {
+  it('opens a question at once when the pause is over', () => {
+    const { result } = renderHook(() => useConfirmDialog())
+    const ask = (title: string) =>
+      act(() => result.current.openConfirm({ title, message: 'M', onConfirm: vi.fn() }))
+
+    ask('answered')
+    act(() => result.current.dialogProps.onCancel())
+    act(() => {
+      vi.advanceTimersByTime(NEXT_CONFIRM_DELAY_MS)
+    })
+    ask('next')
+    expect(result.current.dialogProps).toMatchObject({ open: true, title: 'next' })
+  })
+
+  it('asks in the order of arrival, also in the moment the pause ends', () => {
     const { result } = renderHook(() => useConfirmDialog())
     const options = (title: string) => ({ title, message: 'M', onConfirm: vi.fn() })
 
@@ -183,11 +195,11 @@ describe('useConfirmDialog', () => {
       result.current.openConfirm(options('asked at the end'))
       vi.advanceTimersByTime(NEXT_CONFIRM_DELAY_MS)
     })
-    expect(result.current.dialogProps).toMatchObject({ open: true, title: 'asked at the end' })
+    expect(result.current.dialogProps).toMatchObject({ open: true, title: 'waiting' })
     act(() => result.current.dialogProps.onCancel())
     act(() => {
       vi.advanceTimersByTime(NEXT_CONFIRM_DELAY_MS)
     })
-    expect(result.current.dialogProps).toMatchObject({ open: true, title: 'waiting' })
+    expect(result.current.dialogProps).toMatchObject({ open: true, title: 'asked at the end' })
   })
 })
