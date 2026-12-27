@@ -227,7 +227,7 @@ export const Overview: React.FC = () => {
   const brokers = processSummary?.payload?.brokers ?? zeroCounts
   const summaryPayload = processSummary?.payload
   const nonRunningFeeds = (summaryPayload?.processes ?? []).filter(
-    item => item.role === 'feed' && !item.running
+    item => item.name.includes('feed_publisher') && !item.running
   )
   const stoppedFeedNames = nonRunningFeeds.filter(item => item.enabled).map(item => item.name)
   const disabledFeedNames = nonRunningFeeds.filter(item => !item.enabled).map(item => item.name)

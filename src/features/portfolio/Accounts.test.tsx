@@ -459,6 +459,7 @@ describe('Accounts', () => {
           balances: [
             { currency: 'flex_collateral_value', total: 42.5, free: null, used: null },
             { currency: 'cash_collateral_value', total: 10, free: null, used: null },
+            { currency: 'toString', total: 7, free: null, used: null },
           ],
         }),
       ],
@@ -469,12 +470,25 @@ describe('Accounts', () => {
 
     const flexRow = screen.getByTestId('account-balance-w-1-kraken-live-flex_collateral_value')
     const cashRow = screen.getByTestId('account-balance-w-1-kraken-live-cash_collateral_value')
+    const inheritedRow = screen.getByTestId('account-balance-w-1-kraken-live-toString')
+    const flexCells = flexRow.querySelectorAll('td')
+    const cashCells = cashRow.querySelectorAll('td')
+    const inheritedCells = inheritedRow.querySelectorAll('td')
 
-    expect(flexRow).toHaveTextContent('Flex collateral value')
-    expect(flexRow).not.toHaveTextContent('flex_collateral_value')
-    expect(flexRow).not.toHaveTextContent('N/A')
-    expect(flexRow).toHaveTextContent('—')
-    expect(cashRow).toHaveTextContent('Cash collateral value')
-    expect(cashRow).not.toHaveTextContent('cash_collateral_value')
+    expect(flexCells[0]).toHaveTextContent(/^Flex collateral value$/)
+    expect(flexCells[0]).toHaveClass('font-sans')
+    expect(flexCells[1]).toHaveTextContent(/^42\.5$/)
+    expect(flexCells[2]).toHaveTextContent(/^—$/)
+    expect(flexCells[3]).toHaveTextContent(/^—$/)
+    expect(cashCells[0]).toHaveTextContent(/^Cash collateral value$/)
+    expect(cashCells[0]).toHaveClass('font-sans')
+    expect(cashCells[1]).toHaveTextContent(/^10$/)
+    expect(cashCells[2]).toHaveTextContent(/^—$/)
+    expect(cashCells[3]).toHaveTextContent(/^—$/)
+    expect(inheritedCells[0]).toHaveTextContent(/^toString$/)
+    expect(inheritedCells[0]).not.toHaveClass('font-sans')
+    expect(inheritedCells[1]).toHaveTextContent(/^7$/)
+    expect(inheritedCells[2]).toHaveTextContent(/^N\/A$/)
+    expect(inheritedCells[3]).toHaveTextContent(/^N\/A$/)
   })
 })
