@@ -47,7 +47,11 @@
     "currency": "สกุลเงิน",
     "total": "รวม",
     "free": "พร้อมใช้",
-    "used": "ใช้ไป"
+    "used": "ใช้ไป",
+    "syntheticCurrency": {
+      "flexCollateralValue": "มูลค่าหลักประกัน Flex",
+      "cashCollateralValue": "มูลค่าหลักประกันเงินสด"
+    }
   },
   "position": {
     "symbol": "สัญลักษณ์",

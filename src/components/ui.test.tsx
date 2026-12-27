@@ -214,6 +214,36 @@ describe('MetricCard', () => {
     render(<MetricCard label='Status' value='Active' />)
     expect(screen.getByText('Active')).toBeInTheDocument()
   })
+  it('renders muted wrapping detail when tone is not negative without change', () => {
+    render(
+      <MetricCard
+        label='Feeds Running'
+        value='3/4'
+        changeType='positive'
+        detail='Disabled: polygon_feed_publisher'
+      />
+    )
+    expect(screen.getByText('3/4')).toHaveClass('text-alpine-900')
+    expect(screen.getByTestId('metric-card-detail')).toHaveClass(
+      'text-muted-600',
+      '[overflow-wrap:anywhere]'
+    )
+  })
+  it('applies negative warning tone to value and detail when change badge is absent', () => {
+    render(
+      <MetricCard
+        label='Feeds Running'
+        value='3/5'
+        changeType='negative'
+        detail='Stopped: kraken_futures_feed_publisher'
+      />
+    )
+    expect(screen.getByText('3/5')).toHaveClass('text-loss-700')
+    expect(screen.getByTestId('metric-card-detail')).toHaveClass(
+      'text-loss-700',
+      '[overflow-wrap:anywhere]'
+    )
+  })
 })
 describe('EmptyState', () => {
   it('renders title', () => {

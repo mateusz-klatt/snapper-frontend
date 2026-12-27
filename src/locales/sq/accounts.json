@@ -47,7 +47,11 @@
     "currency": "Monedha",
     "total": "Gjithsej",
     "free": "E disponueshme",
-    "used": "E përdorur"
+    "used": "E përdorur",
+    "syntheticCurrency": {
+      "flexCollateralValue": "Vlera e kolateralit Flex",
+      "cashCollateralValue": "Vlera e kolateralit në para"
+    }
   },
   "position": {
     "symbol": "Simboli",

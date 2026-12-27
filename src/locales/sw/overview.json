@@ -7,7 +7,9 @@
     "strategiesActive": "Mikakati Inayotumika",
     "openOrders": "Oda Zilizofunguliwa",
     "todaysExecutions": "Utekelezaji wa Leo",
-    "executionsOn": "Utekelezaji ({{date}})"
+    "executionsOn": "Utekelezaji ({{date}})",
+    "feedsStopped": "Imesimamishwa: {{names}}",
+    "feedsDisabled": "Imelemazwa: {{names}}"
   },
   "status": {
     "stopped": "Imesimamishwa",

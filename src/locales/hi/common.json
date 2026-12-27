@@ -193,5 +193,9 @@
     "signals": "सिग्नल",
     "strategies": "रणनीतियाँ"
   },
-  "view": "देखें"
+  "view": "देखें",
+  "alertsList": {
+    "loadMore": "और लोड करें",
+    "capReached": "नवीनतम {{count}} अलर्ट दिखाए जा रहे हैं।"
+  }
 }

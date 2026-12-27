@@ -193,5 +193,9 @@
     "signals": "Sinyal",
     "strategies": "Strategi"
   },
-  "view": "Lihat"
+  "view": "Lihat",
+  "alertsList": {
+    "loadMore": "Muat lebih banyak",
+    "capReached": "Menampilkan {{count}} peringatan terbaru."
+  }
 }

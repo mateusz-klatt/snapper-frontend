@@ -193,5 +193,9 @@
     "signals": "シグナル",
     "strategies": "戦略"
   },
-  "view": "表示"
+  "view": "表示",
+  "alertsList": {
+    "loadMore": "さらに読み込む",
+    "capReached": "最新の {{count}} 件のアラートを表示しています。"
+  }
 }

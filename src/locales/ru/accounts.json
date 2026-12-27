@@ -47,7 +47,11 @@
     "currency": "Валюта",
     "total": "Всего",
     "free": "Доступно",
-    "used": "Используется"
+    "used": "Используется",
+    "syntheticCurrency": {
+      "flexCollateralValue": "Стоимость обеспечения Flex",
+      "cashCollateralValue": "Стоимость денежного обеспечения"
+    }
   },
   "position": {
     "symbol": "Символ",

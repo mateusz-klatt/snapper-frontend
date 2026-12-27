@@ -47,7 +47,11 @@
     "currency": "Sarafu",
     "total": "Jumla",
     "free": "Inayopatikana",
-    "used": "Imetumika"
+    "used": "Imetumika",
+    "syntheticCurrency": {
+      "flexCollateralValue": "Thamani ya dhamana ya Flex",
+      "cashCollateralValue": "Thamani ya dhamana ya pesa taslimu"
+    }
   },
   "position": {
     "symbol": "Alama",

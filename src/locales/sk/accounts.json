@@ -47,7 +47,11 @@
     "currency": "Mena",
     "total": "Celkom",
     "free": "Dostupné",
-    "used": "Použité"
+    "used": "Použité",
+    "syntheticCurrency": {
+      "flexCollateralValue": "Hodnota zábezpeky Flex",
+      "cashCollateralValue": "Hodnota hotovostnej zábezpeky"
+    }
   },
   "position": {
     "symbol": "Symbol",

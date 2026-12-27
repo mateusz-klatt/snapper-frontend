@@ -47,7 +47,11 @@
     "currency": "Mata Wang",
     "total": "Jumlah",
     "free": "Tersedia",
-    "used": "Digunakan"
+    "used": "Digunakan",
+    "syntheticCurrency": {
+      "flexCollateralValue": "Nilai cagaran Flex",
+      "cashCollateralValue": "Nilai cagaran tunai"
+    }
   },
   "position": {
     "symbol": "Simbol",

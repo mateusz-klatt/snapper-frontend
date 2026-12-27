@@ -193,5 +193,9 @@
     "signals": "Semnale",
     "strategies": "Strategii"
   },
-  "view": "Vezi"
+  "view": "Vezi",
+  "alertsList": {
+    "loadMore": "Încarcă mai multe",
+    "capReached": "Se afișează cele mai recente {{count}} alerte."
+  }
 }

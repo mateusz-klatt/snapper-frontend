@@ -47,7 +47,11 @@
     "currency": "Valuta",
     "total": "Totalt",
     "free": "Tillgängligt",
-    "used": "Använt"
+    "used": "Använt",
+    "syntheticCurrency": {
+      "flexCollateralValue": "Flex-säkerhetsvärde",
+      "cashCollateralValue": "Kontantsäkerhetsvärde"
+    }
   },
   "position": {
     "symbol": "Symbol",

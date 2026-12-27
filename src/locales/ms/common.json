@@ -193,5 +193,9 @@
     "signals": "Isyarat",
     "strategies": "Strategi"
   },
-  "view": "Lihat"
+  "view": "Lihat",
+  "alertsList": {
+    "loadMore": "Muat lagi",
+    "capReached": "Memaparkan {{count}} amaran terkini."
+  }
 }

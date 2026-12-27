@@ -47,7 +47,11 @@
     "currency": "Měna",
     "total": "Celkem",
     "free": "Volné",
-    "used": "Použité"
+    "used": "Použité",
+    "syntheticCurrency": {
+      "flexCollateralValue": "Hodnota zajištění Flex",
+      "cashCollateralValue": "Hodnota hotovostního zajištění"
+    }
   },
   "position": {
     "symbol": "Symbol",

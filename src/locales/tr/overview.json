@@ -7,7 +7,9 @@
     "strategiesActive": "Aktif Stratejiler",
     "openOrders": "Açık Emirler",
     "todaysExecutions": "Bugünkü Gerçekleşmeler",
-    "executionsOn": "Gerçekleşmeler ({{date}})"
+    "executionsOn": "Gerçekleşmeler ({{date}})",
+    "feedsStopped": "Durduruldu: {{names}}",
+    "feedsDisabled": "Devre dışı: {{names}}"
   },
   "status": {
     "stopped": "Durduruldu",

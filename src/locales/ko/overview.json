@@ -7,7 +7,9 @@
     "strategiesActive": "활성 전략",
     "openOrders": "미체결 주문",
     "todaysExecutions": "오늘의 체결",
-    "executionsOn": "체결 ({{date}})"
+    "executionsOn": "체결 ({{date}})",
+    "feedsStopped": "중지됨: {{names}}",
+    "feedsDisabled": "비활성화됨: {{names}}"
   },
   "status": {
     "stopped": "중지됨",
