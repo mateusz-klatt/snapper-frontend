@@ -27,6 +27,8 @@ const details = (overrides: Partial<ConsentDetails> = {}): ConsentDetails => ({
   operators: [{ public_id: 'op-1', name: 'Main desk' }],
   read_only: true,
   expires_in: 600,
+  can_stay_connected: false,
+  access_expires_in: 900,
   ...overrides,
 })
 
@@ -147,6 +149,7 @@ describe('OAuthConsentPage', () => {
       request: 'opaque-1',
       operatorPublicId: 'op-1',
       replaceExistingGrant: false,
+      stayConnected: false,
     })
     expect(navigate).toHaveBeenCalledWith('https://client.example/cb?code=c&state=s')
     expect(screen.getByText('Returning you to the connector…')).toBeInTheDocument()
@@ -212,6 +215,7 @@ describe('OAuthConsentPage', () => {
       request: 'opaque-1',
       operatorPublicId: null,
       replaceExistingGrant: false,
+      stayConnected: false,
     })
   })
 
@@ -478,7 +482,110 @@ describe('OAuthConsentPage', () => {
       request: 'opaque-1',
       operatorPublicId: 'op-1',
       replaceExistingGrant: true,
+      stayConnected: false,
     })
+  })
+
+  it('offers no choice when the app asked to stay connected or may not', async () => {
+    fetchConsent.mockResolvedValue(details())
+    renderPage()
+
+    expect(await screen.findByRole('button', { name: 'Allow access' })).toBeEnabled()
+    expect(screen.queryByTestId('oauth-consent-stay-connected')).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('button', { name: 'Allow and stay connected' })
+    ).not.toBeInTheDocument()
+  })
+
+  it.each([
+    ['Allow for 15 min', false],
+    ['Allow and stay connected', true],
+  ])('sends the choice of an app that did not ask to stay connected (%s)', async (name, choice) => {
+    const user = userEvent.setup()
+    const approved = deferred<string>()
+
+    fetchConsent.mockResolvedValue(
+      details({ client_name: 'ChatGPT', scopes: ['snapper.read'], can_stay_connected: true })
+    )
+    approveConsent.mockReturnValue(approved.promise)
+    const { navigate } = renderPage()
+
+    expect(await screen.findByTestId('oauth-consent-stay-connected')).toHaveTextContent(
+      'ChatGPT asked for a short connection only. It lasts 15 min, and then you have to connect again. If you choose to stay connected, the access remains until it expires or you revoke it.'
+    )
+    expect(screen.queryByRole('button', { name: 'Allow access' })).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name }))
+
+    expect(approveConsent).toHaveBeenCalledExactlyOnceWith({
+      request: 'opaque-1',
+      operatorPublicId: 'op-1',
+      replaceExistingGrant: false,
+      stayConnected: choice,
+    })
+    expect(screen.queryByRole('button', { name })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Loading...' })).toHaveAttribute('aria-busy', 'true')
+    screen.getAllByRole('button').forEach(button => expect(button).toBeDisabled())
+
+    await act(async () => {
+      approved.resolve('https://client.example/cb')
+      await Promise.resolve()
+    })
+
+    expect(navigate).toHaveBeenCalledWith('https://client.example/cb')
+  })
+
+  it.each([
+    ['Allow for 15 min', false],
+    ['Allow and stay connected', true],
+  ])('keeps the choice when an old connection has to be replaced (%s)', async (name, choice) => {
+    const user = userEvent.setup()
+
+    fetchConsent.mockResolvedValue(details({ scopes: ['snapper.read'], can_stay_connected: true }))
+    approveConsent
+      .mockRejectedValueOnce(apiError(409, 'grant_replacement_required'))
+      .mockResolvedValueOnce('https://client.example/cb')
+    const { navigate } = renderPage()
+
+    await user.click(await screen.findByRole('button', { name }))
+    await user.click(await screen.findByRole('button', { name: 'Replace connection' }))
+
+    await waitFor(() => expect(navigate).toHaveBeenCalledWith('https://client.example/cb'))
+    expect(approveConsent).toHaveBeenLastCalledWith({
+      request: 'opaque-1',
+      operatorPublicId: 'op-1',
+      replaceExistingGrant: true,
+      stayConnected: choice,
+    })
+  })
+
+  it('sends the latest choice after the owner kept the old connection first', async () => {
+    const user = userEvent.setup()
+
+    fetchConsent.mockResolvedValue(details({ scopes: ['snapper.read'], can_stay_connected: true }))
+    approveConsent.mockRejectedValue(apiError(409, 'grant_replacement_required'))
+    renderPage()
+
+    await user.click(await screen.findByRole('button', { name: 'Allow and stay connected' }))
+    await user.click(await screen.findByRole('button', { name: 'Keep existing' }))
+    await user.click(await screen.findByRole('button', { name: 'Allow for 15 min' }))
+    await user.click(await screen.findByRole('button', { name: 'Replace connection' }))
+
+    await waitFor(() => expect(approveConsent).toHaveBeenCalledTimes(3))
+    expect(approveConsent).toHaveBeenLastCalledWith(
+      expect.objectContaining({ replaceExistingGrant: true, stayConnected: false })
+    )
+  })
+
+  it('offers neither approval for access that Snapper cannot grant', async () => {
+    fetchConsent.mockResolvedValue(
+      details({ scopes: ['snapper.read', 'snapper.unknown'], can_stay_connected: true })
+    )
+    renderPage()
+
+    expect(await screen.findByRole('button', { name: 'Allow for 15 min' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Allow and stay connected' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Deny' })).toBeEnabled()
   })
 
   it('keeps the form after an unexpected submit failure', async () => {

@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { APIError } from '../../lib/api/error'
 import {
+  accessMinutes,
   approveConsent,
   classifyConsentError,
   denyConsent,
@@ -92,6 +93,12 @@ describe('consentApi', () => {
     expect(consentApprovable({ scopes: ['snapper.read'], read_only: false })).toBe(false)
   })
 
+  it('names whole minutes and never more than there are, except for the last one', () => {
+    expect(accessMinutes({ access_expires_in: 900 })).toBe(15)
+    expect(accessMinutes({ access_expires_in: 119 })).toBe(1)
+    expect(accessMinutes({ access_expires_in: 30 })).toBe(1)
+  })
+
   it('accepts only the redirect forms the backend can register', () => {
     expect(safeRedirectTarget('https://client.example/cb?code=x&state=y')).toBe(
       'https://client.example/cb?code=x&state=y'
@@ -141,6 +148,8 @@ describe('consentApi', () => {
       operators: [],
       read_only: true,
       expires_in: 600,
+      can_stay_connected: true,
+      access_expires_in: 900,
     }
 
     requestJSON.mockResolvedValue({ type: 'mcp_oauth_consent_request', payload: details })
@@ -156,12 +165,30 @@ describe('consentApi', () => {
     postJSON.mockResolvedValue({ payload: { redirect_to: 'https://client.example/cb' } })
 
     await expect(
-      approveConsent({ request: 'r', operatorPublicId: 'op-1', replaceExistingGrant: true })
+      approveConsent({
+        request: 'r',
+        operatorPublicId: 'op-1',
+        replaceExistingGrant: true,
+        stayConnected: true,
+      })
     ).resolves.toBe('https://client.example/cb')
     expect(postJSON).toHaveBeenCalledWith('/api/mcp-oauth/consent/approve', {
       oauth_request: 'r',
       operator_public_id: 'op-1',
       replace_existing_grant: true,
+      stay_connected: true,
+    })
+
+    await approveConsent({
+      request: 'r',
+      operatorPublicId: 'op-1',
+      replaceExistingGrant: false,
+      stayConnected: false,
+    })
+    expect(postJSON).toHaveBeenLastCalledWith('/api/mcp-oauth/consent/approve', {
+      oauth_request: 'r',
+      operator_public_id: 'op-1',
+      replace_existing_grant: false,
     })
 
     await expect(denyConsent('r', null)).resolves.toBe('https://client.example/cb')

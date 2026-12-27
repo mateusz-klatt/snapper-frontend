@@ -166,6 +166,11 @@
     "operatorPlaceholder": "Válasszon operátort",
     "approve": "Hozzáférés engedélyezése",
     "deny": "Elutasítás",
+    "stayConnected": {
+      "notice": "A(z) {{client}} csak rövid kapcsolatot kér. Ennek időtartama {{minutes}} perc, utána újra kell csatlakoznia. Ha a kapcsolat fenntartását választja, a hozzáférés addig érvényes, amíg le nem jár, vagy amíg vissza nem vonja.",
+      "approveShort": "Engedélyezés ({{minutes}} perc)",
+      "approve": "Engedélyezés és a kapcsolat fenntartása"
+    },
     "redirecting": "Visszairányítás a csatlakozóhoz…",
     "submitFailed": "Nem sikerült elküldeni a döntést. Próbálja újra.",
     "replace": {

@@ -166,6 +166,11 @@
     "operatorPlaceholder": "Selecione um operador",
     "approve": "Permitir acesso",
     "deny": "Negar",
+    "stayConnected": {
+      "notice": "{{client}} pede apenas uma conexão curta. Ela dura {{minutes}} min, e depois você precisa conectar novamente. Se você optar por manter a conexão, o acesso vale até expirar ou até que você o revogue.",
+      "approveShort": "Permitir por {{minutes}} min",
+      "approve": "Permitir e manter a conexão"
+    },
     "redirecting": "Retornando ao conector…",
     "submitFailed": "Não foi possível enviar a decisão. Tente novamente.",
     "replace": {

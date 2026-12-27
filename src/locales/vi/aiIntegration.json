@@ -166,6 +166,11 @@
     "operatorPlaceholder": "Chọn người vận hành",
     "approve": "Cho phép truy cập",
     "deny": "Từ chối",
+    "stayConnected": {
+      "notice": "{{client}} chỉ yêu cầu một kết nối ngắn. Kết nối kéo dài {{minutes}} phút, sau đó bạn phải kết nối lại. Nếu bạn chọn duy trì kết nối, quyền truy cập sẽ có hiệu lực cho đến khi hết hạn hoặc bạn thu hồi.",
+      "approveShort": "Cho phép trong {{minutes}} phút",
+      "approve": "Cho phép và duy trì kết nối"
+    },
     "redirecting": "Đang đưa bạn trở lại trình kết nối…",
     "submitFailed": "Không thể gửi quyết định. Vui lòng thử lại.",
     "replace": {
