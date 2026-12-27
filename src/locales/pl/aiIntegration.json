@@ -155,6 +155,7 @@
       "offlineAccess": "Utrzymywanie połączenia bez konieczności ponownego logowania.",
       "propose": "Proponowanie zleceń. Nic nie zostanie zlecone, dopóki nie potwierdzisz tego w Snapperze.",
       "trade": "Bezpośrednie składanie i anulowanie zleceń bez pytania o potwierdzenie w Snapperze.",
+      "futures": "Odgrywanie próbnych pozycji w kontraktach futures. Żadne zlecenie nie trafia na giełdę.",
       "reviewWrite": "Wyświetlanie oczekujących AI review i przesyłanie decyzji.",
       "researchWrite": "Wyświetlanie oczekujących rund badawczych i przesyłanie widoków rynku."
     },
@@ -196,7 +197,7 @@
       }
     },
     "tradingGuarantee": "To połączenie może bezpośrednio składać i anulować zlecenia w Twoim imieniu, bez pytania o potwierdzenie w Snapperze.",
-    "writeGuarantee": "To połączenie może zmieniać stan (przesyłać decyzje AI review, widoki rynku lub propozycje zleceń). Nie może bezpośrednio składać ani anulować zleceń."
+    "writeGuarantee": "To połączenie może zmieniać stan. Nie może bezpośrednio składać ani anulować zleceń."
   },
   "researchers": {
     "title": "Researcherzy AI",

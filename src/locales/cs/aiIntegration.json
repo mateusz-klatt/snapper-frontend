@@ -155,6 +155,7 @@
       "offlineAccess": "Zachování připojení bez nutnosti opětovného přihlášení.",
       "propose": "Navrhovat příkazy. Nic se nezadá, dokud to v Snapperu nepotvrdíte.",
       "trade": "Přímo zadávat a rušit příkazy bez žádosti o potvrzení ve Snapperu.",
+      "futures": "Zkoušet cvičné pozice ve futures. Na burzu se neodešle žádný příkaz.",
       "reviewWrite": "Zobrazit čekající AI revize a odesílat rozhodnutí.",
       "researchWrite": "Zobrazit čekající kola výzkumu a odesílat pohledy na trh."
     },
@@ -196,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Tento konektor může přímo zadávat a rušit příkazy vaším jménem bez žádosti o potvrzení ve Snapperu.",
-    "writeGuarantee": "Tento konektor může měnit stav (odesílat rozhodnutí AI revizí, pohledy na trh nebo návrhy příkazů). Nemůže přímo zadávat ani rušit příkazy."
+    "writeGuarantee": "Tento konektor může měnit stav. Nemůže přímo zadávat ani rušit příkazy."
   },
   "researchers": {
     "title": "Výzkumníci AI",

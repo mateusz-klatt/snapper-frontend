@@ -155,6 +155,7 @@
       "offlineAccess": "Forbli tilkoblet uten å be deg om å logge inn på nytt.",
       "propose": "Foreslå ordrer. Ingenting legges inn før du bekrefter det i Snapper.",
       "trade": "Legg inn og kanseller ordrer direkte uten å be om bekreftelse i Snapper.",
+      "futures": "Prøv simulerte posisjoner i futures. Ingen ordre sendes til børsen.",
       "reviewWrite": "Vis ventende AI-gjennomganger og send inn beslutninger.",
       "researchWrite": "Vis ventende analyserunder og send inn markedssyn."
     },
@@ -196,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Denne tilkoblingen kan legge inn og kansellere ordrer direkte på dine vegne uten å be om bekreftelse i Snapper.",
-    "writeGuarantee": "Denne tilkoblingen kan endre tilstand (sende inn AI-gjennomgangsbeslutninger, markedssyn eller ordreforslag). Den kan ikke legge inn eller kansellere ordrer direkte."
+    "writeGuarantee": "Denne tilkoblingen kan endre tilstand. Den kan ikke legge inn eller kansellere ordrer direkte."
   },
   "researchers": {
     "title": "AI-forskere",

@@ -155,6 +155,7 @@
       "offlineAccess": "Bevar forbindelsen uden at bede dig om at logge ind igen.",
       "propose": "Foreslå ordrer. Intet bestilles, før du bekræfter det i Snapper.",
       "trade": "Afgiv og annuller ordrer direkte uden at bede om bekræftelse i Snapper.",
+      "futures": "Afprøv simulerede positioner i futures. Der sendes ingen ordre til børsen.",
       "reviewWrite": "Vis afventende AI-gennemgange og indsend beslutninger.",
       "researchWrite": "Vis afventende analyserunder og indsend markedsvurderinger."
     },
@@ -196,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Denne forbindelse kan afgive og annullere ordrer direkte på dine vegne uden at bede om bekræftelse i Snapper.",
-    "writeGuarantee": "Denne forbindelse kan ændre tilstand (indsende AI-gennemgangsbeslutninger, markedsvurderinger eller ordreforslag). Den kan ikke afgive eller annullere ordrer direkte."
+    "writeGuarantee": "Denne forbindelse kan ændre tilstand. Den kan ikke afgive eller annullere ordrer direkte."
   },
   "researchers": {
     "title": "AI-forskere",

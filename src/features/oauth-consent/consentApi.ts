@@ -12,6 +12,7 @@ const READ_ONLY_SCOPES: ReadonlySet<string> = new Set([
 
 const PROPOSE_SCOPE = 'snapper.propose'
 const TRADE_SCOPE = 'snapper.trade'
+const FUTURES_SCOPE = 'snapper.futures'
 const REVIEW_WRITE_SCOPE = 'snapper.review.write'
 const RESEARCH_WRITE_SCOPE = 'snapper.research.write'
 
@@ -20,6 +21,7 @@ const ALLOWED_SCOPES = [
   'snapper.account.read',
   PROPOSE_SCOPE,
   TRADE_SCOPE,
+  FUTURES_SCOPE,
   REVIEW_WRITE_SCOPE,
   RESEARCH_WRITE_SCOPE,
   'offline_access',
@@ -89,8 +91,9 @@ export const mayPropose = (scopes: readonly string[]): boolean => scopes.include
 
 export const mayTrade = (scopes: readonly string[]): boolean => scopes.includes(TRADE_SCOPE)
 
-export const mayWriteReviewOrResearch = (scopes: readonly string[]): boolean =>
-  scopes.includes(REVIEW_WRITE_SCOPE) || scopes.includes(RESEARCH_WRITE_SCOPE)
+/** Changes something in Snapper, but neither places nor cancels an order. */
+export const mayWriteWithoutTrading = (scopes: readonly string[]): boolean =>
+  [FUTURES_SCOPE, REVIEW_WRITE_SCOPE, RESEARCH_WRITE_SCOPE].some(scope => scopes.includes(scope))
 
 const hasWriteScope = (scopes: readonly string[]): boolean =>
   scopes.some(scope => isAllowedScope(scope) && !READ_ONLY_SCOPES.has(scope))

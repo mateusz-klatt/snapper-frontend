@@ -155,6 +155,7 @@
       "offlineAccess": "Kekal bersambung tanpa meminta anda log masuk semula.",
       "propose": "Mencadangkan pesanan. Tiada apa-apa dipesan sehingga anda mengesahkannya dalam Snapper.",
       "trade": "Buat dan batalkan pesanan secara terus tanpa meminta pengesahan dalam Snapper.",
+      "futures": "Mensimulasikan posisi ujian dalam niaga hadapan. Tiada pesanan dihantar ke bursa.",
       "reviewWrite": "Senaraikan semakan AI yang menunggu dan hantar keputusan.",
       "researchWrite": "Senaraikan pusingan penyelidikan yang menunggu dan hantar pandangan pasaran."
     },
@@ -196,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Penyambung ini boleh membuat dan membatalkan pesanan secara terus bagi pihak anda tanpa meminta pengesahan dalam Snapper.",
-    "writeGuarantee": "Penyambung ini boleh menukar keadaan (menghantar keputusan semakan AI, pandangan pasaran atau cadangan pesanan). Ia tidak boleh membuat atau membatalkan pesanan secara terus."
+    "writeGuarantee": "Penyambung ini boleh menukar keadaan. Ia tidak boleh membuat atau membatalkan pesanan secara terus."
   },
   "researchers": {
     "title": "Penyelidik AI",
