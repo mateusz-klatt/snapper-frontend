@@ -47,7 +47,11 @@
     "currency": "العملة",
     "total": "الإجمالي",
     "free": "متاح",
-    "used": "مستخدم"
+    "used": "مستخدم",
+    "syntheticCurrency": {
+      "flexCollateralValue": "قيمة ضمان Flex",
+      "cashCollateralValue": "قيمة الضمان النقدي"
+    }
   },
   "position": {
     "symbol": "الرمز",

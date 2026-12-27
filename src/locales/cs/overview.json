@@ -7,7 +7,9 @@
     "strategiesActive": "Aktivní strategie",
     "openOrders": "Otevřené pokyny",
     "todaysExecutions": "Dnešní provedení",
-    "executionsOn": "Provedení ({{date}})"
+    "executionsOn": "Provedení ({{date}})",
+    "feedsStopped": "Zastaveno: {{names}}",
+    "feedsDisabled": "Vypnuto: {{names}}"
   },
   "status": {
     "stopped": "Zastaveno",

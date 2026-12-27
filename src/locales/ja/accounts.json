@@ -47,7 +47,11 @@
     "currency": "通貨",
     "total": "合計",
     "free": "利用可能",
-    "used": "使用中"
+    "used": "使用中",
+    "syntheticCurrency": {
+      "flexCollateralValue": "フレックス担保評価額",
+      "cashCollateralValue": "現金担保評価額"
+    }
   },
   "position": {
     "symbol": "シンボル",

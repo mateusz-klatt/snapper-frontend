@@ -198,5 +198,9 @@
     "title": "Arrestare comunque {{name}}?",
     "exposed": "Questa strategia live ha ancora una posizione aperta o un ordine attivo. Una volta arrestata, nulla sorveglia il suo stop loss. L'arresto non vende nulla.",
     "unknown": "Non è stato possibile verificare se questa strategia live ha ancora una posizione aperta o un ordine attivo. Una volta arrestata, nulla sorveglia il suo stop loss. L'arresto non vende nulla."
+  },
+  "alertsList": {
+    "loadMore": "Carica altro",
+    "capReached": "Visualizzazione degli ultimi {{count}} avvisi."
   }
 }

@@ -47,7 +47,11 @@
     "currency": "Mata Uang",
     "total": "Total",
     "free": "Tersedia",
-    "used": "Digunakan"
+    "used": "Digunakan",
+    "syntheticCurrency": {
+      "flexCollateralValue": "Nilai agunan Flex",
+      "cashCollateralValue": "Nilai agunan tunai"
+    }
   },
   "position": {
     "symbol": "Simbol",

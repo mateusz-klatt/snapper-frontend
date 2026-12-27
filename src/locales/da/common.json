@@ -198,5 +198,9 @@
     "title": "Stop {{name}} alligevel?",
     "exposed": "Denne livestrategi har stadig en åben position eller en aktiv ordre. Når den er stoppet, overvåger intet dens stop loss. At stoppe den sælger ikke noget.",
     "unknown": "Det kunne ikke kontrolleres, om denne livestrategi stadig har en åben position eller en aktiv ordre. Når den er stoppet, overvåger intet dens stop loss. At stoppe den sælger ikke noget."
+  },
+  "alertsList": {
+    "loadMore": "Indlæs mere",
+    "capReached": "Viser de {{count}} seneste advarsler."
   }
 }

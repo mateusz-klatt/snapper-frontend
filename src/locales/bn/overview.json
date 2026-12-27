@@ -7,7 +7,9 @@
     "strategiesActive": "সক্রিয় কৌশল",
     "openOrders": "খোলা অর্ডার",
     "todaysExecutions": "আজকের নির্বাহ",
-    "executionsOn": "নির্বাহ ({{date}})"
+    "executionsOn": "নির্বাহ ({{date}})",
+    "feedsStopped": "বন্ধ: {{names}}",
+    "feedsDisabled": "নিষ্ক্রিয়: {{names}}"
   },
   "status": {
     "stopped": "বন্ধ",

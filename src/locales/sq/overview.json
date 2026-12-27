@@ -7,7 +7,9 @@
     "strategiesActive": "Strategji aktive",
     "openOrders": "Urdhra të hapur",
     "todaysExecutions": "Ekzekutimet e sotme",
-    "executionsOn": "Ekzekutime ({{date}})"
+    "executionsOn": "Ekzekutime ({{date}})",
+    "feedsStopped": "Ndaluar: {{names}}",
+    "feedsDisabled": "Çaktivizuar: {{names}}"
   },
   "status": {
     "stopped": "Ndaluar",

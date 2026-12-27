@@ -47,7 +47,11 @@
     "currency": "货币",
     "total": "总计",
     "free": "可用",
-    "used": "已用"
+    "used": "已用",
+    "syntheticCurrency": {
+      "flexCollateralValue": "弹性抵押品价值",
+      "cashCollateralValue": "现金抵押品价值"
+    }
   },
   "position": {
     "symbol": "标的",

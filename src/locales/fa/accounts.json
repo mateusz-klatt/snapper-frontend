@@ -47,7 +47,11 @@
     "currency": "ارز",
     "total": "کل",
     "free": "در دسترس",
-    "used": "استفاده شده"
+    "used": "استفاده شده",
+    "syntheticCurrency": {
+      "flexCollateralValue": "ارزش وثیقه Flex",
+      "cashCollateralValue": "ارزش وثیقه نقدی"
+    }
   },
   "position": {
     "symbol": "نماد",

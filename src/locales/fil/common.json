@@ -198,5 +198,9 @@
     "title": "Ihinto pa rin ang {{name}}?",
     "exposed": "May bukas na posisyon o aktibong order pa ang live na estratehiyang ito. Kapag inihinto, wala nang nagbabantay sa stop loss nito. Walang ibinebenta ang paghinto.",
     "unknown": "Hindi masuri kung may bukas na posisyon o aktibong order pa ang live na estratehiyang ito. Kapag inihinto, wala nang nagbabantay sa stop loss nito. Walang ibinebenta ang paghinto."
+  },
+  "alertsList": {
+    "loadMore": "Mag-load pa",
+    "capReached": "Ipinapakita ang pinakabagong {{count}} na alerto."
   }
 }

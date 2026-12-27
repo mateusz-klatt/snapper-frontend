@@ -198,5 +198,9 @@
     "title": "Mégis leállítja: {{name}}?",
     "exposed": "Ennek az éles stratégiának még van nyitott pozíciója vagy aktív megbízása. A leállítás után semmi sem figyeli a stop lossát. A leállítás semmit sem ad el.",
     "unknown": "Nem sikerült ellenőrizni, hogy ennek az éles stratégiának van-e még nyitott pozíciója vagy aktív megbízása. A leállítás után semmi sem figyeli a stop lossát. A leállítás semmit sem ad el."
+  },
+  "alertsList": {
+    "loadMore": "Több betöltése",
+    "capReached": "A legutóbbi {{count}} riasztás látható."
   }
 }

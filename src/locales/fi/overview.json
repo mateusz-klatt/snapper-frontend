@@ -7,7 +7,9 @@
     "strategiesActive": "Strategiat aktiivisina",
     "openOrders": "Avoimet toimeksiannot",
     "todaysExecutions": "Tämän päivän toteutukset",
-    "executionsOn": "Toteutukset ({{date}})"
+    "executionsOn": "Toteutukset ({{date}})",
+    "feedsStopped": "Pysäytetty: {{names}}",
+    "feedsDisabled": "Poissa käytöstä: {{names}}"
   },
   "status": {
     "stopped": "Pysäytetty",

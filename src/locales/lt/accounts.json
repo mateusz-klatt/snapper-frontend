@@ -47,7 +47,11 @@
     "currency": "Valiuta",
     "total": "Iš viso",
     "free": "Prieinama",
-    "used": "Naudojama"
+    "used": "Naudojama",
+    "syntheticCurrency": {
+      "flexCollateralValue": "Flex užstato vertė",
+      "cashCollateralValue": "Grynųjų pinigų užstato vertė"
+    }
   },
   "position": {
     "symbol": "Simbolis",

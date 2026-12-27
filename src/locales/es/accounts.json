@@ -47,7 +47,11 @@
     "currency": "Moneda",
     "total": "Total",
     "free": "Disponible",
-    "used": "Usado"
+    "used": "Usado",
+    "syntheticCurrency": {
+      "flexCollateralValue": "Valor de garantía Flex",
+      "cashCollateralValue": "Valor de garantía en efectivo"
+    }
   },
   "position": {
     "symbol": "Símbolo",

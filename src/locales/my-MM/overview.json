@@ -7,7 +7,9 @@
     "strategiesActive": "ဗျူဟာများ လှုပ်ရှားနေသည်",
     "openOrders": "ဖွင့်ထားသော အော်ဒါများ",
     "todaysExecutions": "ယနေ့ အကောင်အထည်ဖော်မှုများ",
-    "executionsOn": "အကောင်အထည်ဖော်မှုများ ({{date}})"
+    "executionsOn": "အကောင်အထည်ဖော်မှုများ ({{date}})",
+    "feedsStopped": "ရပ်တန့်ထားသည်: {{names}}",
+    "feedsDisabled": "ပိတ်ထားသည်: {{names}}"
   },
   "status": {
     "stopped": "ရပ်ထားသည်",

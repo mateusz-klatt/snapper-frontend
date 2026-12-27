@@ -7,7 +7,9 @@
     "strategiesActive": "Активные стратегии",
     "openOrders": "Открытые заявки",
     "todaysExecutions": "Исполнения за сегодня",
-    "executionsOn": "Исполнения ({{date}})"
+    "executionsOn": "Исполнения ({{date}})",
+    "feedsStopped": "Остановлены: {{names}}",
+    "feedsDisabled": "Отключены: {{names}}"
   },
   "status": {
     "stopped": "Остановлено",

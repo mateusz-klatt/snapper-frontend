@@ -198,5 +198,9 @@
     "title": "Oprești {{name}} oricum?",
     "exposed": "Această strategie live are încă o poziție deschisă sau un ordin activ. După oprire, nimic nu îi mai supraveghează stop lossul. Oprirea nu vinde nimic.",
     "unknown": "Nu s-a putut verifica dacă această strategie live are încă o poziție deschisă sau un ordin activ. După oprire, nimic nu îi mai supraveghează stop lossul. Oprirea nu vinde nimic."
+  },
+  "alertsList": {
+    "loadMore": "Încarcă mai multe",
+    "capReached": "Se afișează cele mai recente {{count}} alerte."
   }
 }

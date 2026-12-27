@@ -7,7 +7,9 @@
     "strategiesActive": "กลยุทธ์ที่ใช้งานอยู่",
     "openOrders": "คำสั่งเปิด",
     "todaysExecutions": "การดำเนินการวันนี้",
-    "executionsOn": "การดำเนินการ ({{date}})"
+    "executionsOn": "การดำเนินการ ({{date}})",
+    "feedsStopped": "หยุดทำงาน: {{names}}",
+    "feedsDisabled": "ปิดใช้งาน: {{names}}"
   },
   "status": {
     "stopped": "หยุดแล้ว",

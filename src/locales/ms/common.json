@@ -198,5 +198,9 @@
     "title": "Hentikan {{name}} juga?",
     "exposed": "Strategi langsung ini masih memegang posisi terbuka atau mempunyai pesanan aktif. Selepas dihentikan, tiada apa yang memantau stop loss-nya. Menghentikannya tidak menjual apa-apa.",
     "unknown": "Tidak dapat disemak sama ada strategi langsung ini masih memegang posisi terbuka atau mempunyai pesanan aktif. Selepas dihentikan, tiada apa yang memantau stop loss-nya. Menghentikannya tidak menjual apa-apa."
+  },
+  "alertsList": {
+    "loadMore": "Muat lagi",
+    "capReached": "Memaparkan {{count}} amaran terkini."
   }
 }
