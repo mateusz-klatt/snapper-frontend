@@ -43,8 +43,8 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} melaporkan {{2}} selama {{3}} heartbeat berturut-turut",
-    "live_halt_kept_order_cancelled": "Pesanan pengurangan yang dikekalkan sebelum ini {{0}} {{1}} ({{2}}) telah dibatalkan semasa hentian langsung ({{3}}).",
-    "live_halt_kept_reduce_only_cancelled": "Pesanan pengurangan yang dikekalkan sebelum ini {{0}} {{1}} reduce-only ({{2}}) telah dibatalkan semasa hentian langsung ({{3}}).",
+    "live_halt_kept_order_cancelled": "Hentian langsung memutuskan untuk membatalkan pesanan pengurangan yang dikekalkan sebelum ini {{0}} {{1}} ({{2}}): {{3}}. Ini tidak mengesahkan pembatalan. Semak pesanan di bursa sebelum menggantikan perlindungan.",
+    "live_halt_kept_reduce_only_cancelled": "Hentian langsung memutuskan untuk membatalkan pesanan pengurangan yang dikekalkan sebelum ini {{0}} {{1}} reduce-only ({{2}}): {{3}}. Ini tidak mengesahkan pembatalan. Semak pesanan di bursa sebelum menggantikan perlindungan.",
     "live_halt_protection_incomplete": "Pesanan perlindungan dibatalkan: {{0}}. Inventori bursa atau keputusan akhir pembatalan masih tidak diketahui. Posisi terbuka: {{1}}.",
     "live_halt_protection_incomplete_kept": "Pesanan perlindungan dibatalkan: {{0}}. Inventori bursa atau keputusan akhir pembatalan masih tidak diketahui. Posisi terbuka: {{1}}. Pesanan pengurangan dikekalkan: {{2}}.",
     "live_halt_protection_known": "Pesanan perlindungan dibatalkan: {{0}}. Posisi terbuka: {{1}}.",
@@ -111,7 +111,7 @@
   },
   "title": {
     "critical_system_error": "Sistem merosot: {{0}}",
-    "live_halt_kept_order_cancelled": "Pesanan dikekalkan semasa hentian langsung dibatalkan",
+    "live_halt_kept_order_cancelled": "Hentian langsung tidak lagi mengekalkan pesanan",
     "live_halt_protection_update": "Kemas kini perlindungan hentian langsung",
     "live_loss_equity_unknown": "Ekuiti akaun langsung tidak diketahui",
     "live_loss_funding_unconfirmed": "Pembiayaan akaun langsung memerlukan pengesahan",

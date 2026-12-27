@@ -43,8 +43,8 @@
   },
   "body": {
     "critical_system_error": "Raport {{0}}/{{1}}: {{2}}; liczba kolejnych sygnałów heartbeat z tym stanem: {{3}}",
-    "live_halt_kept_order_cancelled": "Wcześniej zachowane zlecenie redukujące {{0}} {{1}} ({{2}}) zostało anulowane podczas zatrzymania handlu ({{3}}).",
-    "live_halt_kept_reduce_only_cancelled": "Wcześniej zachowane zlecenie redukujące {{0}} {{1}} reduce-only ({{2}}) zostało anulowane podczas zatrzymania handlu ({{3}}).",
+    "live_halt_kept_order_cancelled": "Zatrzymanie handlu zdecydowało o anulowaniu wcześniej zachowanego zlecenia redukującego {{0}} {{1}} ({{2}}): {{3}}. Nie potwierdza to anulowania. Sprawdź zlecenie na giełdzie przed zastąpieniem ochrony.",
+    "live_halt_kept_reduce_only_cancelled": "Zatrzymanie handlu zdecydowało o anulowaniu wcześniej zachowanego zlecenia redukującego {{0}} {{1}} reduce-only ({{2}}): {{3}}. Nie potwierdza to anulowania. Sprawdź zlecenie na giełdzie przed zastąpieniem ochrony.",
     "live_halt_protection_incomplete": "Anulowane zlecenia ochronne: {{0}}. Stan na giełdzie lub ostateczne wyniki anulowania pozostają nieznane. Otwarte pozycje: {{1}}.",
     "live_halt_protection_incomplete_kept": "Anulowane zlecenia ochronne: {{0}}. Stan na giełdzie lub ostateczne wyniki anulowania pozostają nieznane. Otwarte pozycje: {{1}}. Zachowane zlecenia redukujące: {{2}}.",
     "live_halt_protection_known": "Anulowane zlecenia ochronne: {{0}}. Otwarte pozycje: {{1}}.",
@@ -111,7 +111,7 @@
   },
   "title": {
     "critical_system_error": "Degradacja systemu: {{0}}",
-    "live_halt_kept_order_cancelled": "Zachowane zlecenie z zatrzymania handlu anulowane",
+    "live_halt_kept_order_cancelled": "Zatrzymanie handlu nie zachowuje już zlecenia",
     "live_halt_protection_update": "Aktualizacja ochrony po zatrzymaniu handlu",
     "live_loss_equity_unknown": "Nieznana wartość kapitału konta live",
     "live_loss_funding_unconfirmed": "Przepływ środków na koncie live wymaga potwierdzenia",

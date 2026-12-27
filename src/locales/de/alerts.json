@@ -43,8 +43,8 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} meldet {{2}} für {{3}} aufeinanderfolgende Heartbeats",
-    "live_halt_kept_order_cancelled": "Die zuvor beibehaltene reduzierende Order {{0}} {{1}} ({{2}}) wurde während des Live-Stopps storniert ({{3}}).",
-    "live_halt_kept_reduce_only_cancelled": "Die zuvor beibehaltene reduzierende Order {{0}} {{1}} reduce-only ({{2}}) wurde während des Live-Stopps storniert ({{3}}).",
+    "live_halt_kept_order_cancelled": "Der Live-Stopp hat entschieden, die zuvor beibehaltene reduzierende Order {{0}} {{1}} ({{2}}) zu stornieren: {{3}}. Dies bestätigt die Stornierung nicht. Prüfen Sie die Order an der Börse, bevor Sie den Schutz ersetzen.",
+    "live_halt_kept_reduce_only_cancelled": "Der Live-Stopp hat entschieden, die zuvor beibehaltene reduzierende Order {{0}} {{1}} reduce-only ({{2}}) zu stornieren: {{3}}. Dies bestätigt die Stornierung nicht. Prüfen Sie die Order an der Börse, bevor Sie den Schutz ersetzen.",
     "live_halt_protection_incomplete": "Stornierte Schutzorders: {{0}}. Börsenbestand oder endgültige Stornierungsergebnisse bleiben unbekannt. Offene Positionen: {{1}}.",
     "live_halt_protection_incomplete_kept": "Stornierte Schutzorders: {{0}}. Börsenbestand oder endgültige Stornierungsergebnisse bleiben unbekannt. Offene Positionen: {{1}}. Beibehaltene reduzierende Orders: {{2}}.",
     "live_halt_protection_known": "Stornierte Schutzorders: {{0}}. Offene Positionen: {{1}}.",
@@ -111,7 +111,7 @@
   },
   "title": {
     "critical_system_error": "System beeinträchtigt: {{0}}",
-    "live_halt_kept_order_cancelled": "Beibehaltene Live-Stopp-Order storniert",
+    "live_halt_kept_order_cancelled": "Live-Stopp behält eine Order nicht mehr bei",
     "live_halt_protection_update": "Schutzstatus nach Live-Handelsstopp",
     "live_loss_equity_unknown": "Eigenkapital des Live-Kontos unbekannt",
     "live_loss_funding_unconfirmed": "Kontobewegung auf Live-Konto erfordert Bestätigung",

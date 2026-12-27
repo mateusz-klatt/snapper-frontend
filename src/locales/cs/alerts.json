@@ -43,8 +43,8 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} hlásí {{2}} po {{3}} po sobě jdoucích heartbeatech",
-    "live_halt_kept_order_cancelled": "Dříve ponechaný redukční příkaz {{0}} {{1}} ({{2}}) byl během zastavení obchodování zrušen ({{3}}).",
-    "live_halt_kept_reduce_only_cancelled": "Dříve ponechaný redukční příkaz {{0}} {{1}} reduce-only ({{2}}) byl během zastavení obchodování zrušen ({{3}}).",
+    "live_halt_kept_order_cancelled": "Zastavení obchodování rozhodlo o zrušení dříve ponechaného redukčního příkazu {{0}} {{1}} ({{2}}): {{3}}. Toto nepotvrzuje zrušení. Před nahrazením ochrany zkontrolujte příkaz na burze.",
+    "live_halt_kept_reduce_only_cancelled": "Zastavení obchodování rozhodlo o zrušení dříve ponechaného redukčního příkazu {{0}} {{1}} reduce-only ({{2}}): {{3}}. Toto nepotvrzuje zrušení. Před nahrazením ochrany zkontrolujte příkaz na burze.",
     "live_halt_protection_incomplete": "Zrušené ochranné příkazy: {{0}}. Stav na burze nebo konečné výsledky rušení zůstávají neznámé. Otevřené pozice: {{1}}.",
     "live_halt_protection_incomplete_kept": "Zrušené ochranné příkazy: {{0}}. Stav na burze nebo konečné výsledky rušení zůstávají neznámé. Otevřené pozice: {{1}}. Ponechané redukční příkazy: {{2}}.",
     "live_halt_protection_known": "Zrušené ochranné příkazy: {{0}}. Otevřené pozice: {{1}}.",
@@ -111,7 +111,7 @@
   },
   "title": {
     "critical_system_error": "Systém je degradovaný: {{0}}",
-    "live_halt_kept_order_cancelled": "Ponechaný příkaz při zastavení obchodování zrušen",
+    "live_halt_kept_order_cancelled": "Zastavení obchodování již příkaz neponechává",
     "live_halt_protection_update": "Aktualizace ochrany při zastavení živého obchodování",
     "live_loss_equity_unknown": "Kapitál živého účtu není znám",
     "live_loss_funding_unconfirmed": "Pohyb prostředků na živém účtu vyžaduje potvrzení",

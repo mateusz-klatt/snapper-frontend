@@ -43,8 +43,8 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} tilkynnti {{2}} í {{3}} heartbeat-merkjum í röð",
-    "live_halt_kept_order_cancelled": "Minnkandi fyrirmæli {{0}} {{1}} ({{2}}) sem áður voru varðveitt voru afturkölluð í stöðvun raunviðskipta ({{3}}).",
-    "live_halt_kept_reduce_only_cancelled": "Minnkandi fyrirmæli {{0}} {{1}} reduce-only ({{2}}) sem áður voru varðveitt voru afturkölluð í stöðvun raunviðskipta ({{3}}).",
+    "live_halt_kept_order_cancelled": "Stöðvun raunviðskipta ákvað að afturkalla minnkandi fyrirmælin {{0}} {{1}} ({{2}}) sem áður voru varðveitt: {{3}}. Þetta staðfestir ekki afturköllunina. Athugaðu fyrirmælin í kauphöllinni áður en vörn er endurnýjuð.",
+    "live_halt_kept_reduce_only_cancelled": "Stöðvun raunviðskipta ákvað að afturkalla minnkandi fyrirmælin {{0}} {{1}} reduce-only ({{2}}) sem áður voru varðveitt: {{3}}. Þetta staðfestir ekki afturköllunina. Athugaðu fyrirmælin í kauphöllinni áður en vörn er endurnýjuð.",
     "live_halt_protection_incomplete": "Afturkölluð verndarfyrirmæli: {{0}}. Eignastaða hjá kauphöll eða endanlegar niðurstöður afturköllunar eru enn óþekktar. Opnar stöður: {{1}}.",
     "live_halt_protection_incomplete_kept": "Afturkölluð verndarfyrirmæli: {{0}}. Eignastaða hjá kauphöll eða endanlegar niðurstöður afturköllunar eru enn óþekktar. Opnar stöður: {{1}}. Varðveitt minnkandi fyrirmæli: {{2}}.",
     "live_halt_protection_known": "Afturkölluð verndarfyrirmæli: {{0}}. Opnar stöður: {{1}}.",
@@ -111,7 +111,7 @@
   },
   "title": {
     "critical_system_error": "Kerfi í skertu ástandi: {{0}}",
-    "live_halt_kept_order_cancelled": "Varðveitt fyrirmæli í stöðvun raunviðskipta afturkölluð",
+    "live_halt_kept_order_cancelled": "Stöðvun raunviðskipta varðveitir ekki lengur fyrirmæli",
     "live_halt_protection_update": "Verndaruppfærsla við stöðvun raunviðskipta",
     "live_loss_equity_unknown": "Eigið fé raunreiknings óþekkt",
     "live_loss_funding_unconfirmed": "Fjármagnshreyfing á raunreikningi þarfnast staðfestingar",

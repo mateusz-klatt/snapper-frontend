@@ -43,8 +43,8 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} 回報 {{2}}，已連續 {{3}} 次心跳",
-    "live_halt_kept_order_cancelled": "先前保留的減倉訂單 {{0}} {{1}}（{{2}}）已在實盤停機期間取消（{{3}}）。",
-    "live_halt_kept_reduce_only_cancelled": "先前保留的減倉訂單 {{0}} {{1}} reduce-only（{{2}}）已在實盤停機期間取消（{{3}}）。",
+    "live_halt_kept_order_cancelled": "實盤停機已決定取消先前保留的減倉訂單 {{0}} {{1}}（{{2}}）：{{3}}。這並不確認訂單已取消。替換保護訂單前，請先前往交易所核查該訂單。",
+    "live_halt_kept_reduce_only_cancelled": "實盤停機已決定取消先前保留的減倉訂單 {{0}} {{1}} reduce-only（{{2}}）：{{3}}。這並不確認訂單已取消。替換保護訂單前，請先前往交易所核查該訂單。",
     "live_halt_protection_incomplete": "已撤銷的保護性訂單：{{0}}。交易所持倉或最終撤單結果仍未知。目前持倉：{{1}}。",
     "live_halt_protection_incomplete_kept": "已撤銷的保護性訂單：{{0}}。交易所持倉或最終撤單結果仍未知。目前持倉：{{1}}。保留的減倉訂單：{{2}}。",
     "live_halt_protection_known": "已撤銷的保護性訂單：{{0}}。目前持倉：{{1}}。",
@@ -111,7 +111,7 @@
   },
   "title": {
     "critical_system_error": "系統降級：{{0}}",
-    "live_halt_kept_order_cancelled": "實盤停機期間保留的訂單已取消",
+    "live_halt_kept_order_cancelled": "實盤停機不再保留該訂單",
     "live_halt_protection_update": "實盤停機保護更新",
     "live_loss_equity_unknown": "實盤帳戶淨值未知",
     "live_loss_funding_unconfirmed": "實盤帳戶資金變動需確認",

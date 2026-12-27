@@ -43,8 +43,8 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} ha segnalato {{2}} per {{3}} heartbeat consecutivi",
-    "live_halt_kept_order_cancelled": "L'ordine di riduzione precedentemente mantenuto {{0}} {{1}} ({{2}}) è stato annullato durante l'arresto live ({{3}}).",
-    "live_halt_kept_reduce_only_cancelled": "L'ordine di riduzione precedentemente mantenuto {{0}} {{1}} reduce-only ({{2}}) è stato annullato durante l'arresto live ({{3}}).",
+    "live_halt_kept_order_cancelled": "L'arresto live ha deciso di annullare l'ordine di riduzione precedentemente mantenuto {{0}} {{1}} ({{2}}): {{3}}. Questo non conferma l'annullamento. Controlla l'ordine sull'exchange prima di sostituire la protezione.",
+    "live_halt_kept_reduce_only_cancelled": "L'arresto live ha deciso di annullare l'ordine di riduzione precedentemente mantenuto {{0}} {{1}} reduce-only ({{2}}): {{3}}. Questo non conferma l'annullamento. Controlla l'ordine sull'exchange prima di sostituire la protezione.",
     "live_halt_protection_incomplete": "Ordini protettivi annullati: {{0}}. L'inventario della sede o gli esiti finali di annullamento restano sconosciuti. Posizioni aperte: {{1}}.",
     "live_halt_protection_incomplete_kept": "Ordini protettivi annullati: {{0}}. L'inventario della sede o gli esiti finali di annullamento restano sconosciuti. Posizioni aperte: {{1}}. Ordini di riduzione mantenuti: {{2}}.",
     "live_halt_protection_known": "Ordini protettivi annullati: {{0}}. Posizioni aperte: {{1}}.",
@@ -111,7 +111,7 @@
   },
   "title": {
     "critical_system_error": "Sistema degradato: {{0}}",
-    "live_halt_kept_order_cancelled": "Ordine mantenuto durante l'arresto live annullato",
+    "live_halt_kept_order_cancelled": "L'arresto live non mantiene più un ordine",
     "live_halt_protection_update": "Aggiornamento protezione arresto live",
     "live_loss_equity_unknown": "Patrimonio del conto live sconosciuto",
     "live_loss_funding_unconfirmed": "Movimento fondi del conto live da confermare",

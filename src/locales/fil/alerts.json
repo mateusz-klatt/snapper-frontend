@@ -43,8 +43,8 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} nag-ulat ng {{2}} sa loob ng {{3}} sunod-sunod na heartbeat",
-    "live_halt_kept_order_cancelled": "Kinansela ang dating pinanatiling reducing order na {{0}} {{1}} ({{2}}) sa panahon ng live halt ({{3}}).",
-    "live_halt_kept_reduce_only_cancelled": "Kinansela ang dating pinanatiling reducing order na {{0}} {{1}} reduce-only ({{2}}) sa panahon ng live halt ({{3}}).",
+    "live_halt_kept_order_cancelled": "Nagpasya ang live halt na kanselahin ang dating pinanatiling reducing order na {{0}} {{1}} ({{2}}): {{3}}. Hindi nito kinukumpirma ang pagkansela. Suriin ang order sa exchange bago palitan ang proteksyon.",
+    "live_halt_kept_reduce_only_cancelled": "Nagpasya ang live halt na kanselahin ang dating pinanatiling reducing order na {{0}} {{1}} reduce-only ({{2}}): {{3}}. Hindi nito kinukumpirma ang pagkansela. Suriin ang order sa exchange bago palitan ang proteksyon.",
     "live_halt_protection_incomplete": "Mga kinanselang protective order: {{0}}. Hindi pa rin alam ang imbentaryo sa exchange o ang pinal na resulta ng pagkansela. Mga bukas na posisyon: {{1}}.",
     "live_halt_protection_incomplete_kept": "Mga kinanselang protective order: {{0}}. Hindi pa rin alam ang imbentaryo sa exchange o ang pinal na resulta ng pagkansela. Mga bukas na posisyon: {{1}}. Mga pinanatiling reducing order: {{2}}.",
     "live_halt_protection_known": "Mga kinanselang protective order: {{0}}. Mga bukas na posisyon: {{1}}.",
@@ -111,7 +111,7 @@
   },
   "title": {
     "critical_system_error": "Humina ang sistema: {{0}}",
-    "live_halt_kept_order_cancelled": "Kinansela ang pinanatiling order sa live halt",
+    "live_halt_kept_order_cancelled": "Hindi na pinananatili ng live halt ang isang order",
     "live_halt_protection_update": "Update sa proteksiyon ng live halt",
     "live_loss_equity_unknown": "Hindi alam ang equity ng live account",
     "live_loss_funding_unconfirmed": "Kailangan ng kumpirmasyon sa pondo ng live account",

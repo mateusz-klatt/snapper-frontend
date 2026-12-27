@@ -43,8 +43,8 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} thuairiscigh {{2}} ar feadh {{3}} chomhartha heartbeat as a chéile",
-    "live_halt_kept_order_cancelled": "Cuireadh an t-ordú laghdaithe {{0}} {{1}} ({{2}}) a coinníodh roimhe seo ar ceal le linn an stoptha bheo ({{3}}).",
-    "live_halt_kept_reduce_only_cancelled": "Cuireadh an t-ordú laghdaithe {{0}} {{1}} reduce-only ({{2}}) a coinníodh roimhe seo ar ceal le linn an stoptha bheo ({{3}}).",
+    "live_halt_kept_order_cancelled": "Chinn an stopadh beo an t-ordú laghdaithe {{0}} {{1}} ({{2}}) a coinníodh roimhe seo a chur ar ceal: {{3}}. Ní dheimhníonn sé seo an cealú. Seiceáil an t-ordú ag an ionad sula gcuirtear cosaint nua ina áit.",
+    "live_halt_kept_reduce_only_cancelled": "Chinn an stopadh beo an t-ordú laghdaithe {{0}} {{1}} reduce-only ({{2}}) a coinníodh roimhe seo a chur ar ceal: {{3}}. Ní dheimhníonn sé seo an cealú. Seiceáil an t-ordú ag an ionad sula gcuirtear cosaint nua ina áit.",
     "live_halt_protection_incomplete": "Orduithe cosanta curtha ar ceal: {{0}}. Tá fardal an ionaid nó torthaí deiridh cealaithe fós anaithnid. Suíomhanna oscailte: {{1}}.",
     "live_halt_protection_incomplete_kept": "Orduithe cosanta curtha ar ceal: {{0}}. Tá fardal an ionaid nó torthaí deiridh cealaithe fós anaithnid. Suíomhanna oscailte: {{1}}. Orduithe laghdaithe coinnithe: {{2}}.",
     "live_halt_protection_known": "Orduithe cosanta curtha ar ceal: {{0}}. Suíomhanna oscailte: {{1}}.",
@@ -111,7 +111,7 @@
   },
   "title": {
     "critical_system_error": "Díghrádú córais: {{0}}",
-    "live_halt_kept_order_cancelled": "Ordú coinnithe le linn stoptha beo curtha ar ceal",
+    "live_halt_kept_order_cancelled": "Ní choinníonn an stopadh beo ordú a thuilleadh",
     "live_halt_protection_update": "Nuashonrú cosanta ar stopadh beo",
     "live_loss_equity_unknown": "Cothromas cuntais bheo anaithnid",
     "live_loss_funding_unconfirmed": "Teastaíonn deimhniú maidir le maoiniú cuntais bheo",

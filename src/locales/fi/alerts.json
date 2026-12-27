@@ -43,8 +43,8 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} ilmoitti tilan {{2}} {{3}} peräkkäisen heartbeatin ajan",
-    "live_halt_kept_order_cancelled": "Aiemmin säilytetty pienentävä toimeksianto {{0}} {{1}} ({{2}}) peruutettiin live-pysäytyksen aikana ({{3}}).",
-    "live_halt_kept_reduce_only_cancelled": "Aiemmin säilytetty pienentävä toimeksianto {{0}} {{1}} reduce-only ({{2}}) peruutettiin live-pysäytyksen aikana ({{3}}).",
+    "live_halt_kept_order_cancelled": "Live-pysäytys päätti peruuttaa aiemmin säilytetyn pienentävän toimeksiannon {{0}} {{1}} ({{2}}): {{3}}. Tämä ei vahvista peruutusta. Tarkista toimeksianto pörssissä ennen suojauksen korvaamista.",
+    "live_halt_kept_reduce_only_cancelled": "Live-pysäytys päätti peruuttaa aiemmin säilytetyn pienentävän toimeksiannon {{0}} {{1}} reduce-only ({{2}}): {{3}}. Tämä ei vahvista peruutusta. Tarkista toimeksianto pörssissä ennen suojauksen korvaamista.",
     "live_halt_protection_incomplete": "Peruutetut suojatoimeksiannot: {{0}}. Pörssin saldo tai lopulliset peruutustulokset ovat yhä tuntemattomia. Avoimet positiot: {{1}}.",
     "live_halt_protection_incomplete_kept": "Peruutetut suojatoimeksiannot: {{0}}. Pörssin saldo tai lopulliset peruutustulokset ovat yhä tuntemattomia. Avoimet positiot: {{1}}. Säilytetyt pienentävät toimeksiannot: {{2}}.",
     "live_halt_protection_known": "Peruutetut suojatoimeksiannot: {{0}}. Avoimet positiot: {{1}}.",
@@ -111,7 +111,7 @@
   },
   "title": {
     "critical_system_error": "Järjestelmä heikentynyt: {{0}}",
-    "live_halt_kept_order_cancelled": "Live-pysäytyksessä säilytetty toimeksianto peruutettu",
+    "live_halt_kept_order_cancelled": "Live-pysäytys ei enää säilytä toimeksiantoa",
     "live_halt_protection_update": "Live-pysäytyksen suojauspäivitys",
     "live_loss_equity_unknown": "Live-tilin oma pääoma tuntematon",
     "live_loss_funding_unconfirmed": "Live-tilin rahaliikenne vaatii vahvistuksen",

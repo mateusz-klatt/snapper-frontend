@@ -43,8 +43,8 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} iliripoti {{2}} kwa heartbeat {{3}} mfululizo",
-    "live_halt_kept_order_cancelled": "Agizo la kupunguza lililohifadhiwa awali {{0}} {{1}} ({{2}}) limeghairiwa wakati wa kusimamishwa ({{3}}).",
-    "live_halt_kept_reduce_only_cancelled": "Agizo la kupunguza lililohifadhiwa awali {{0}} {{1}} reduce-only ({{2}}) limeghairiwa wakati wa kusimamishwa ({{3}}).",
+    "live_halt_kept_order_cancelled": "Kusimamishwa kwa biashara kumeamua kughairi agizo la kupunguza lililohifadhiwa awali {{0}} {{1}} ({{2}}): {{3}}. Hii haithibitishi kughairiwa. Angalia agizo kwenye soko kabla ya kubadilisha ulinzi.",
+    "live_halt_kept_reduce_only_cancelled": "Kusimamishwa kwa biashara kumeamua kughairi agizo la kupunguza lililohifadhiwa awali {{0}} {{1}} reduce-only ({{2}}): {{3}}. Hii haithibitishi kughairiwa. Angalia agizo kwenye soko kabla ya kubadilisha ulinzi.",
     "live_halt_protection_incomplete": "Maagizo ya kinga yaliyoghairiwa: {{0}}. Salio la soko au matokeo ya mwisho ya kughairi bado hayajulikani. Nafasi zilizo wazi: {{1}}.",
     "live_halt_protection_incomplete_kept": "Maagizo ya kinga yaliyoghairiwa: {{0}}. Salio la soko au matokeo ya mwisho ya kughairi bado hayajulikani. Nafasi zilizo wazi: {{1}}. Maagizo ya kupunguza yaliyohifadhiwa: {{2}}.",
     "live_halt_protection_known": "Maagizo ya kinga yaliyoghairiwa: {{0}}. Nafasi zilizo wazi: {{1}}.",
@@ -111,7 +111,7 @@
   },
   "title": {
     "critical_system_error": "Mfumo umezorota: {{0}}",
-    "live_halt_kept_order_cancelled": "Agizo lililohifadhiwa wakati wa kusimamishwa limeghairiwa",
+    "live_halt_kept_order_cancelled": "Kusimamishwa hakuhifadhi tena agizo",
     "live_halt_protection_update": "Sasisho la ulinzi wa kusimamisha biashara mubashara",
     "live_loss_equity_unknown": "Mtaji wa akaunti ya moja kwa moja haujulikani",
     "live_loss_funding_unconfirmed": "Ufadhili wa akaunti ya moja kwa moja unahitaji uthibitisho",

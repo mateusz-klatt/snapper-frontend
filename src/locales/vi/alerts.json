@@ -43,8 +43,8 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} đã báo cáo {{2}} trong {{3}} heartbeat liên tiếp",
-    "live_halt_kept_order_cancelled": "Lệnh giảm vị thế được giữ trước đó {{0}} {{1}} ({{2}}) đã bị hủy trong khi dừng giao dịch ({{3}}).",
-    "live_halt_kept_reduce_only_cancelled": "Lệnh giảm vị thế được giữ trước đó {{0}} {{1}} reduce-only ({{2}}) đã bị hủy trong khi dừng giao dịch ({{3}}).",
+    "live_halt_kept_order_cancelled": "Dừng giao dịch đã quyết định hủy lệnh giảm vị thế được giữ trước đó {{0}} {{1}} ({{2}}): {{3}}. Điều này không xác nhận lệnh đã bị hủy. Hãy kiểm tra lệnh trên sàn trước khi đặt lại lệnh bảo vệ.",
+    "live_halt_kept_reduce_only_cancelled": "Dừng giao dịch đã quyết định hủy lệnh giảm vị thế được giữ trước đó {{0}} {{1}} reduce-only ({{2}}): {{3}}. Điều này không xác nhận lệnh đã bị hủy. Hãy kiểm tra lệnh trên sàn trước khi đặt lại lệnh bảo vệ.",
     "live_halt_protection_incomplete": "Lệnh bảo vệ đã hủy: {{0}}. Số dư trên sàn hoặc kết quả hủy cuối cùng vẫn chưa rõ. Vị thế đang mở: {{1}}.",
     "live_halt_protection_incomplete_kept": "Lệnh bảo vệ đã hủy: {{0}}. Số dư trên sàn hoặc kết quả hủy cuối cùng vẫn chưa rõ. Vị thế đang mở: {{1}}. Lệnh giảm vị thế được giữ lại: {{2}}.",
     "live_halt_protection_known": "Lệnh bảo vệ đã hủy: {{0}}. Vị thế đang mở: {{1}}.",
@@ -111,7 +111,7 @@
   },
   "title": {
     "critical_system_error": "Hệ thống suy giảm: {{0}}",
-    "live_halt_kept_order_cancelled": "Lệnh giữ lại khi dừng giao dịch đã bị hủy",
+    "live_halt_kept_order_cancelled": "Dừng giao dịch không còn giữ lại lệnh",
     "live_halt_protection_update": "Cập nhật bảo vệ khi dừng giao dịch trực tiếp",
     "live_loss_equity_unknown": "Không rõ vốn chủ sở hữu tài khoản trực tiếp",
     "live_loss_funding_unconfirmed": "Biến động vốn tài khoản trực tiếp cần xác nhận",

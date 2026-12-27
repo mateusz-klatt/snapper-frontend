@@ -43,8 +43,8 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} je prijavio {{2}} tokom {{3}} uzastopnih heartbeatova",
-    "live_halt_kept_order_cancelled": "Prethodno zadržani reducirajući nalog {{0}} {{1}} ({{2}}) otkazan je tokom zaustavljanja uživo ({{3}}).",
-    "live_halt_kept_reduce_only_cancelled": "Prethodno zadržani reducirajući nalog {{0}} {{1}} reduce-only ({{2}}) otkazan je tokom zaustavljanja uživo ({{3}}).",
+    "live_halt_kept_order_cancelled": "Zaustavljanje uživo odlučilo je da otkaže prethodno zadržani reducirajući nalog {{0}} {{1}} ({{2}}): {{3}}. Ovo ne potvrđuje otkazivanje. Proverite nalog na berzi pre zamene zaštite.",
+    "live_halt_kept_reduce_only_cancelled": "Zaustavljanje uživo odlučilo je da otkaže prethodno zadržani reducirajući nalog {{0}} {{1}} reduce-only ({{2}}): {{3}}. Ovo ne potvrđuje otkazivanje. Proverite nalog na berzi pre zamene zaštite.",
     "live_halt_protection_incomplete": "Otkazani zaštitni nalozi: {{0}}. Stanje na berzi ili konačni ishodi otkazivanja ostaju nepoznati. Otvorene pozicije: {{1}}.",
     "live_halt_protection_incomplete_kept": "Otkazani zaštitni nalozi: {{0}}. Stanje na berzi ili konačni ishodi otkazivanja ostaju nepoznati. Otvorene pozicije: {{1}}. Zadržani reducirajući nalozi: {{2}}.",
     "live_halt_protection_known": "Otkazani zaštitni nalozi: {{0}}. Otvorene pozicije: {{1}}.",
@@ -111,7 +111,7 @@
   },
   "title": {
     "critical_system_error": "Sistem degradiran: {{0}}",
-    "live_halt_kept_order_cancelled": "Zadržani nalog pri zaustavljanju uživo otkazan",
+    "live_halt_kept_order_cancelled": "Zaustavljanje uživo više ne zadržava nalog",
     "live_halt_protection_update": "Ažuriranje zaštite pri zaustavljanju uživo",
     "live_loss_equity_unknown": "Kapital računa uživo nepoznat",
     "live_loss_funding_unconfirmed": "Kretanje sredstava na računu uživo zahteva potvrdu",

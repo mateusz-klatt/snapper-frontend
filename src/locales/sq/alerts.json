@@ -43,8 +43,8 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} raportoi {{2}} për {{3}} heartbeat-e radhazi",
-    "live_halt_kept_order_cancelled": "Urdhri reduktues i mbajtur më parë {{0}} {{1}} ({{2}}) u anulua gjatë ndalimit live ({{3}}).",
-    "live_halt_kept_reduce_only_cancelled": "Urdhri reduktues i mbajtur më parë {{0}} {{1}} reduce-only ({{2}}) u anulua gjatë ndalimit live ({{3}}).",
+    "live_halt_kept_order_cancelled": "Ndalimi live vendosi të anulojë urdhrin reduktues të mbajtur më parë {{0}} {{1}} ({{2}}): {{3}}. Kjo nuk e konfirmon anulimin. Kontrolloni urdhrin në bursë para se të zëvendësoni mbrojtjen.",
+    "live_halt_kept_reduce_only_cancelled": "Ndalimi live vendosi të anulojë urdhrin reduktues të mbajtur më parë {{0}} {{1}} reduce-only ({{2}}): {{3}}. Kjo nuk e konfirmon anulimin. Kontrolloni urdhrin në bursë para se të zëvendësoni mbrojtjen.",
     "live_halt_protection_incomplete": "Urdhrat mbrojtës të anuluar: {{0}}. Gjendja në bursë ose rezultatet përfundimtare të anulimit mbeten të panjohura. Pozicionet e hapura: {{1}}.",
     "live_halt_protection_incomplete_kept": "Urdhrat mbrojtës të anuluar: {{0}}. Gjendja në bursë ose rezultatet përfundimtare të anulimit mbeten të panjohura. Pozicionet e hapura: {{1}}. Urdhrat reduktues të mbajtur: {{2}}.",
     "live_halt_protection_known": "Urdhrat mbrojtës të anuluar: {{0}}. Pozicionet e hapura: {{1}}.",
@@ -111,7 +111,7 @@
   },
   "title": {
     "critical_system_error": "Sistemi është degraduar: {{0}}",
-    "live_halt_kept_order_cancelled": "Urdhri i mbajtur gjatë ndalimit live u anulua",
+    "live_halt_kept_order_cancelled": "Ndalimi live nuk e mban më një urdhër",
     "live_halt_protection_update": "Përditësim i mbrojtjes së ndalimit live",
     "live_loss_equity_unknown": "Kapitali i llogarisë live i panjohur",
     "live_loss_funding_unconfirmed": "Lëvizja e fondeve në llogarinë live kërkon konfirmim",

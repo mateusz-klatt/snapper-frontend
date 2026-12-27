@@ -43,8 +43,8 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} pranešė {{2}} per {{3}} iš eilės einančius heartbeatus",
-    "live_halt_kept_order_cancelled": "Anksčiau paliktas mažinantis pavedimas {{0}} {{1}} ({{2}}) buvo atšauktas sustabdymo metu ({{3}}).",
-    "live_halt_kept_reduce_only_cancelled": "Anksčiau paliktas mažinantis pavedimas {{0}} {{1}} reduce-only ({{2}}) buvo atšauktas sustabdymo metu ({{3}}).",
+    "live_halt_kept_order_cancelled": "Sustabdymas nusprendė atšaukti anksčiau paliktą mažinantį pavedimą {{0}} {{1}} ({{2}}): {{3}}. Tai nepatvirtina atšaukimo. Prieš pakeisdami apsaugą patikrinkite pavedimą biržoje.",
+    "live_halt_kept_reduce_only_cancelled": "Sustabdymas nusprendė atšaukti anksčiau paliktą mažinantį pavedimą {{0}} {{1}} reduce-only ({{2}}): {{3}}. Tai nepatvirtina atšaukimo. Prieš pakeisdami apsaugą patikrinkite pavedimą biržoje.",
     "live_halt_protection_incomplete": "Atšaukti apsauginiai pavedimai: {{0}}. Biržos likučiai arba galutiniai atšaukimo rezultatai lieka nežinomi. Atviros pozicijos: {{1}}.",
     "live_halt_protection_incomplete_kept": "Atšaukti apsauginiai pavedimai: {{0}}. Biržos likučiai arba galutiniai atšaukimo rezultatai lieka nežinomi. Atviros pozicijos: {{1}}. Palikti mažinantys pavedimai: {{2}}.",
     "live_halt_protection_known": "Atšaukti apsauginiai pavedimai: {{0}}. Atviros pozicijos: {{1}}.",
@@ -111,7 +111,7 @@
   },
   "title": {
     "critical_system_error": "Sistema veikia pablogintai: {{0}}",
-    "live_halt_kept_order_cancelled": "Paliktas sustabdymo pavedimas atšauktas",
+    "live_halt_kept_order_cancelled": "Sustabdymas nebepalieka pavedimo",
     "live_halt_protection_update": "Apsaugos atnaujinimas sustabdžius prekybą",
     "live_loss_equity_unknown": "Tiesioginės sąskaitos nuosavas kapitalas nežinomas",
     "live_loss_funding_unconfirmed": "Tiesioginės sąskaitos lėšų judėjimą reikia patvirtinti",

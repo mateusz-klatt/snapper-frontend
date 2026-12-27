@@ -43,8 +43,8 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} a raportat {{2}} timp de {{3}} heartbeaturi consecutive",
-    "live_halt_kept_order_cancelled": "Ordinul de reducere păstrat anterior {{0}} {{1}} ({{2}}) a fost anulat în timpul opririi live ({{3}}).",
-    "live_halt_kept_reduce_only_cancelled": "Ordinul de reducere păstrat anterior {{0}} {{1}} reduce-only ({{2}}) a fost anulat în timpul opririi live ({{3}}).",
+    "live_halt_kept_order_cancelled": "Oprirea live a decis anularea ordinului de reducere păstrat anterior {{0}} {{1}} ({{2}}): {{3}}. Aceasta nu confirmă anularea. Verificați ordinul la bursă înainte de a înlocui protecția.",
+    "live_halt_kept_reduce_only_cancelled": "Oprirea live a decis anularea ordinului de reducere păstrat anterior {{0}} {{1}} reduce-only ({{2}}): {{3}}. Aceasta nu confirmă anularea. Verificați ordinul la bursă înainte de a înlocui protecția.",
     "live_halt_protection_incomplete": "Ordine de protecție anulate: {{0}}. Soldul de la bursă sau rezultatele finale ale anulării rămân necunoscute. Poziții deschise: {{1}}.",
     "live_halt_protection_incomplete_kept": "Ordine de protecție anulate: {{0}}. Soldul de la bursă sau rezultatele finale ale anulării rămân necunoscute. Poziții deschise: {{1}}. Ordine de reducere păstrate: {{2}}.",
     "live_halt_protection_known": "Ordine de protecție anulate: {{0}}. Poziții deschise: {{1}}.",
@@ -111,7 +111,7 @@
   },
   "title": {
     "critical_system_error": "Sistem degradat: {{0}}",
-    "live_halt_kept_order_cancelled": "Ordinul păstrat la oprirea live a fost anulat",
+    "live_halt_kept_order_cancelled": "Oprirea live nu mai păstrează un ordin",
     "live_halt_protection_update": "Actualizare protecție la oprirea live",
     "live_loss_equity_unknown": "Capitalul contului live este necunoscut",
     "live_loss_funding_unconfirmed": "Mișcarea de fonduri din contul live necesită confirmare",

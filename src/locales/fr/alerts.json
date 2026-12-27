@@ -43,8 +43,8 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} a signalé {{2}} pendant {{3}} heartbeats consécutifs",
-    "live_halt_kept_order_cancelled": "L'ordre de réduction précédemment conservé {{0}} {{1}} ({{2}}) a été annulé pendant l'arrêt en direct ({{3}}).",
-    "live_halt_kept_reduce_only_cancelled": "L'ordre de réduction précédemment conservé {{0}} {{1}} reduce-only ({{2}}) a été annulé pendant l'arrêt en direct ({{3}}).",
+    "live_halt_kept_order_cancelled": "L'arrêt en direct a décidé d'annuler l'ordre de réduction précédemment conservé {{0}} {{1}} ({{2}}) : {{3}}. Cela ne confirme pas l'annulation. Vérifiez l'ordre auprès de la plateforme avant de remplacer la protection.",
+    "live_halt_kept_reduce_only_cancelled": "L'arrêt en direct a décidé d'annuler l'ordre de réduction précédemment conservé {{0}} {{1}} reduce-only ({{2}}) : {{3}}. Cela ne confirme pas l'annulation. Vérifiez l'ordre auprès de la plateforme avant de remplacer la protection.",
     "live_halt_protection_incomplete": "Ordres de protection annulés : {{0}}. L'inventaire de la plateforme ou les résultats finaux d'annulation restent inconnus. Positions ouvertes : {{1}}.",
     "live_halt_protection_incomplete_kept": "Ordres de protection annulés : {{0}}. L'inventaire de la plateforme ou les résultats finaux d'annulation restent inconnus. Positions ouvertes : {{1}}. Ordres de réduction conservés : {{2}}.",
     "live_halt_protection_known": "Ordres de protection annulés : {{0}}. Positions ouvertes : {{1}}.",
@@ -111,7 +111,7 @@
   },
   "title": {
     "critical_system_error": "Système dégradé : {{0}}",
-    "live_halt_kept_order_cancelled": "Ordre conservé pendant l'arrêt en direct annulé",
+    "live_halt_kept_order_cancelled": "L'arrêt en direct ne conserve plus un ordre",
     "live_halt_protection_update": "Mise à jour de protection de l'arrêt en direct",
     "live_loss_equity_unknown": "Capitaux propres du compte en direct inconnus",
     "live_loss_funding_unconfirmed": "Mouvement de fonds du compte en direct à confirmer",

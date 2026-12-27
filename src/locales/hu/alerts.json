@@ -43,8 +43,8 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} {{2}} állapotot jelzett {{3}} egymást követő heartbeat során",
-    "live_halt_kept_order_cancelled": "A korábban megtartott {{0}} {{1}} ({{2}}) csökkentő megbízás az élő leállítás során törölve lett ({{3}}).",
-    "live_halt_kept_reduce_only_cancelled": "A korábban megtartott {{0}} {{1}} reduce-only ({{2}}) csökkentő megbízás az élő leállítás során törölve lett ({{3}}).",
+    "live_halt_kept_order_cancelled": "Az élő leállítás úgy döntött, hogy törli a korábban megtartott {{0}} {{1}} ({{2}}) csökkentő megbízást: {{3}}. Ez nem erősíti meg a törlést. A védelem pótlása előtt ellenőrizze a megbízást a tőzsdén.",
+    "live_halt_kept_reduce_only_cancelled": "Az élő leállítás úgy döntött, hogy törli a korábban megtartott {{0}} {{1}} reduce-only ({{2}}) csökkentő megbízást: {{3}}. Ez nem erősíti meg a törlést. A védelem pótlása előtt ellenőrizze a megbízást a tőzsdén.",
     "live_halt_protection_incomplete": "Törölt védelmi megbízások: {{0}}. A tőzsdei készlet vagy a végleges törlési eredmények továbbra is ismeretlenek. Nyitott pozíciók: {{1}}.",
     "live_halt_protection_incomplete_kept": "Törölt védelmi megbízások: {{0}}. A tőzsdei készlet vagy a végleges törlési eredmények továbbra is ismeretlenek. Nyitott pozíciók: {{1}}. Megtartott csökkentő megbízások: {{2}}.",
     "live_halt_protection_known": "Törölt védelmi megbízások: {{0}}. Nyitott pozíciók: {{1}}.",
@@ -111,7 +111,7 @@
   },
   "title": {
     "critical_system_error": "A rendszer degradált: {{0}}",
-    "live_halt_kept_order_cancelled": "Megtartott élő leállítási megbízás törölve",
+    "live_halt_kept_order_cancelled": "Az élő leállítás már nem tart meg egy megbízást",
     "live_halt_protection_update": "Élő leállítás védelmi frissítése",
     "live_loss_equity_unknown": "Élő számla tőkéje ismeretlen",
     "live_loss_funding_unconfirmed": "Élő számla pénzmozgása megerősítést igényel",
