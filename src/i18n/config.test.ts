@@ -206,6 +206,21 @@ describe('adoptAccountLanguage', () => {
     expect(changeSpy).toHaveBeenCalledWith('de')
   })
 
+  it('supersedes an in-flight language change even when active i18n.language still matches', () => {
+    const instance = i18n as typeof i18n & { isLanguageChangingTo?: string | undefined }
+    const changeSpy = vi.spyOn(i18n, 'changeLanguage').mockResolvedValue(i18n.t)
+
+    instance.isLanguageChangingTo = 'fr'
+
+    try {
+      adoptAccountLanguage('en')
+      expect(localStorage.getItem(LOCALE_STORAGE_KEY)).toBe('us')
+      expect(changeSpy).toHaveBeenCalledWith('en')
+    } finally {
+      instance.isLanguageChangingTo = undefined
+    }
+  })
+
   it('ignores unrecognized language tags and tolerates localStorage failures', () => {
     const seen: AppLocale[] = []
     const unsubscribe = subscribeAccountLocale(locale => seen.push(locale))

@@ -163,6 +163,10 @@ export const switchLanguage = (language: CatalogLanguage): void => {
   i18n.options.fallbackLng = FALLBACK_LANGUAGE
 }
 
+const targetCatalogLanguage = (): string =>
+  (i18n as typeof i18n & { isLanguageChangingTo?: string | undefined }).isLanguageChangingTo ??
+  i18n.language
+
 /**
  * Adopt the server-persisted `user.default_language` across storage, `useAppStore.locale`, and
  * `i18n` without echoing a write back to `/api/auth/me/update`.
@@ -188,7 +192,7 @@ export const adoptAccountLanguage = (defaultLanguage: string): void => {
 
   const language = getCatalogLanguage(locale)
 
-  if (language !== i18n.language) {
+  if (language !== targetCatalogLanguage()) {
     switchLanguage(language)
   }
 }

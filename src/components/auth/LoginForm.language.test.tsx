@@ -120,6 +120,46 @@ describe('choosing a language on the login screen', () => {
     expect(screen.getByTestId('locale-switcher-trigger')).toHaveTextContent('🇵🇱')
   })
 
+  it('supersedes a pending picker switch when account adoption matches the still-active language', async () => {
+    let releaseFrench: (() => void) | undefined
+    const frenchGate = new Promise<void>(resolve => {
+      releaseFrench = resolve
+    })
+
+    await openLoginScreen(catalog => {
+      if (!catalog.startsWith('fr/')) return undefined
+      const namespace = catalog.slice(3)
+
+      return frenchGate.then(
+        async () => (await import(`../../locales/fr/${namespace}.json`)).default
+      )
+    })
+    await choose('fr')
+    expect(screen.getByTestId('locale-switcher-trigger')).toHaveTextContent('🇫🇷')
+
+    const { apiClient } = await import('../../lib/apiClient')
+    const { default: i18n, LOCALE_STORAGE_KEY } = await import('../../i18n/config')
+    const { useAppStore } = await import('../../stores/app')
+    const user = makeUserProfile({
+      username: 'english-admin',
+      default_language: 'en',
+      effective_permissions: [Permission.MANAGE_SELF_ACCOUNT],
+    })
+
+    vi.spyOn(apiClient, 'post').mockResolvedValue(Response.json({ payload: { user } }))
+    await userEvent.type(screen.getByLabelText(enAuth.login.usernameLabel), 'english-admin')
+    await userEvent.type(screen.getByLabelText(enAuth.login.passwordLabel), 'password')
+    await userEvent.click(screen.getByRole('button', { name: enAuth.login.submit }))
+
+    releaseFrench?.()
+    await frenchGate
+    await waitFor(() => expect(useAppStore.getState().locale).toBe('us'))
+    await expectForm(enAuth, 'en', 'ltr')
+    expect(i18n.language).toBe('en')
+    expect(localStorage.getItem(LOCALE_STORAGE_KEY)).toBe('us')
+    expect(screen.getByTestId('locale-switcher-trigger')).toHaveTextContent('🇺🇸')
+  })
+
   it('goes on to the next choice while the first one is still on its way', async () => {
     await openLoginScreen(catalog => (catalog.startsWith('fr/') ? late : undefined))
 
