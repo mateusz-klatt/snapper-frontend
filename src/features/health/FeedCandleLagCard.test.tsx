@@ -302,7 +302,7 @@ describe('FeedCandleLagCard component', () => {
 
     expect(screen.getByText('Candle Build Delay')).toBeInTheDocument()
     expect(screen.getByText('No recent reading')).toBeInTheDocument()
-    expect(mockSubscribe).toHaveBeenCalledWith(['system.heartbeats.feed.'])
+    expect(mockSubscribe).toHaveBeenCalledWith(['system.heartbeats.'])
 
     act(() => {
       connectionHandler?.(false)
@@ -345,7 +345,7 @@ describe('FeedCandleLagCard component', () => {
     expect(screen.getAllByText('No recent reading').length).toBeGreaterThanOrEqual(2)
 
     unmount()
-    expect(mockUnsubscribe).toHaveBeenCalledWith(['system.heartbeats.feed.'])
+    expect(mockUnsubscribe).toHaveBeenCalledWith(['system.heartbeats.'])
   })
 
   it('skips subscription and shows No recent reading during time travel or behind latch', () => {

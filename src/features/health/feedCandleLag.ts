@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
+import { HEARTBEATS_TOPIC_PREFIX } from '../../lib/websocket/topics'
 import { useAppStore } from '../../stores/app'
 import { useWebSocketStore } from '../../stores/websocket'
 import type { HeartbeatData as WsHeartbeatData } from '../../types/ws.generated'
-
-const FEED_HEARTBEAT_TOPIC = 'system.heartbeats.feed.'
 
 export const LAG_THRESHOLD_SECONDS = 180
 const LAG_DURATION_MS = 120_000
@@ -195,7 +194,11 @@ export function projectFeedCandleLagRows(
 }
 
 /**
- * Subscribe to live feed heartbeats and expose per-exchange candle-build delay rows.
+ * Subscribe to live heartbeats and expose per-exchange candle-build delay rows.
+ *
+ * The server accepts prefix subscriptions for registered roots only and rejects
+ * ``system.heartbeats.feed.``, so the whole heartbeat root is requested and
+ * components other than feeds are ignored.
  */
 export function useFeedCandleLag(): FeedCandleLagRow[] {
   const wsClient = useWebSocketStore(s => s.wsClient)
@@ -208,7 +211,7 @@ export function useFeedCandleLag(): FeedCandleLagRow[] {
       return
     }
 
-    const topics = [FEED_HEARTBEAT_TOPIC]
+    const topics = [HEARTBEATS_TOPIC_PREFIX]
 
     wsClient.subscribe(topics)
     const unsubscribeConnection = wsClient.onConnection((connected: boolean) => {
