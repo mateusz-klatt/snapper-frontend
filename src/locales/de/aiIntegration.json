@@ -155,6 +155,7 @@
       "offlineAccess": "Verbunden bleiben, ohne Sie erneut zur Anmeldung aufzufordern.",
       "propose": "Aufträge vorschlagen. Nichts wird beauftragt, bis Sie es in Snapper bestätigen.",
       "trade": "Aufträge direkt erteilen und stornieren, ohne in Snapper um Bestätigung zu bitten.",
+      "futures": "Futures-Positionen nur zur Probe durchspielen. Es geht kein Auftrag an die Börse.",
       "reviewWrite": "Ausstehende KI-Prüfungen auflisten und Prüfungsentscheidungen einreichen.",
       "researchWrite": "Ausstehende Research-Runden auflisten und Marktansichten einreichen."
     },
@@ -196,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Dieser Konnektor kann in Ihrem Namen direkt Aufträge erteilen und stornieren, ohne in Snapper nach einer Bestätigung zu fragen.",
-    "writeGuarantee": "Dieser Konnektor kann den Zustand ändern (KI-Prüfungsentscheidungen, Marktansichten oder Auftragsvorschläge einreichen). Er kann keine Aufträge direkt erteilen oder stornieren."
+    "writeGuarantee": "Dieser Konnektor kann den Zustand ändern. Er kann keine Aufträge direkt erteilen oder stornieren."
   },
   "researchers": {
     "title": "KI-Forschende",

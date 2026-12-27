@@ -296,6 +296,22 @@ describe('OAuthConsentPage', () => {
     expect(approveButton()).toBeEnabled()
   })
 
+  it('says that futures tests are only played', async () => {
+    fetchConsent.mockResolvedValue(
+      details({ scopes: ['snapper.read', 'snapper.futures'], read_only: false })
+    )
+    renderPage()
+
+    expect(
+      await screen.findByText('Play test positions in futures. No order is sent to the exchange.')
+    ).toBeInTheDocument()
+    expect(screen.getByTestId('oauth-consent-read-only')).toHaveTextContent(
+      'cannot place or cancel orders directly'
+    )
+    expect(screen.getByTestId('oauth-consent-read-only')).not.toHaveTextContent(/review|proposal/)
+    expect(approveButton()).toBeEnabled()
+  })
+
   it('fails closed for unrecognized scopes and still allows denial', async () => {
     fetchConsent.mockResolvedValue(details({ scopes: ['snapper.read', 'snapper.unknown'] }))
     renderPage()

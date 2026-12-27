@@ -155,6 +155,7 @@
       "offlineAccess": "Tekrar oturum açmanızı istemeden bağlı kalma.",
       "propose": "Emir önerme. Siz Snapper’da onaylayana kadar hiçbir emir verilmez.",
       "trade": "Snapper'da onay istemeden doğrudan emir ver ve iptal et.",
+      "futures": "Vadeli işlemlerde deneme pozisyonlarını canlandırma. Borsaya hiçbir emir gönderilmez.",
       "reviewWrite": "Bekleyen AI incelemelerini listele ve karar gönder.",
       "researchWrite": "Bekleyen araştırma turlarını listele ve piyasa görüşü gönder."
     },
@@ -196,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Bu bağlayıcı, Snapper'da onay istemeden sizin adınıza doğrudan emir verebilir ve iptal edebilir.",
-    "writeGuarantee": "Bu bağlayıcı durumu değiştirebilir (AI inceleme kararları, piyasa görüşleri veya emir önerileri gönderebilir). Doğrudan emir veremez veya iptal edemez."
+    "writeGuarantee": "Bu bağlayıcı durumu değiştirebilir. Doğrudan emir veremez veya iptal edemez."
   },
   "researchers": {
     "title": "Yapay zekâ araştırmacıları",

@@ -70,6 +70,12 @@ describe('consentApi', () => {
       consentApprovable({ scopes: ['snapper.read', 'snapper.research.write'], read_only: false })
     ).toBe(true)
     expect(
+      consentApprovable({ scopes: ['snapper.read', 'snapper.futures'], read_only: false })
+    ).toBe(true)
+    expect(
+      consentApprovable({ scopes: ['snapper.read', 'snapper.futures'], read_only: true })
+    ).toBe(false)
+    expect(
       consentApprovable({
         scopes: [
           'snapper.read',

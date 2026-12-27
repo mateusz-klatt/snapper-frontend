@@ -12,7 +12,7 @@ import {
   isAllowedScope,
   mayPropose,
   mayTrade,
-  mayWriteReviewOrResearch,
+  mayWriteWithoutTrading,
   type ConsentDetails,
   type ConsentOperator,
   type ConsentErrorKind,
@@ -33,6 +33,7 @@ const SCOPE_LABEL_KEYS = {
   'snapper.account.read': 'consent.scopes.accountRead',
   'snapper.propose': 'consent.scopes.propose',
   'snapper.trade': 'consent.scopes.trade',
+  'snapper.futures': 'consent.scopes.futures',
   'snapper.review.write': 'consent.scopes.reviewWrite',
   'snapper.research.write': 'consent.scopes.researchWrite',
   offline_access: 'consent.scopes.offlineAccess',
@@ -52,7 +53,7 @@ const resolveGuarantee = (scopes: readonly string[]): GuaranteeBanner => {
     return { key: 'consent.tradingGuarantee', elevated: true }
   }
 
-  if (mayWriteReviewOrResearch(scopes)) {
+  if (mayWriteWithoutTrading(scopes)) {
     return { key: 'consent.writeGuarantee', elevated: true }
   }
 

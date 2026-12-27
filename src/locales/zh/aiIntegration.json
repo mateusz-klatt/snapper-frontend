@@ -155,6 +155,7 @@
       "offlineAccess": "保持连接，无需您再次登录。",
       "propose": "提出订单建议。在您于 Snapper 中确认之前，不会下达任何订单。",
       "trade": "在不经 Snapper 确认的情况下直接下达和取消订单。",
+      "futures": "模拟期货测试仓位。不会向交易所发送任何订单。",
       "reviewWrite": "列出待处理的 AI 评审并提交决定。",
       "researchWrite": "列出待处理的研究轮次并提交市场观点。"
     },
@@ -196,7 +197,7 @@
       }
     },
     "tradingGuarantee": "此连接器可以在不经 Snapper 确认的情况下，直接代表您下达和取消订单。",
-    "writeGuarantee": "此连接器可以更改状态（提交 AI 评审决定、市场观点或订单建议）。它不能直接下达或取消订单。"
+    "writeGuarantee": "此连接器可以更改状态。它不能直接下达或取消订单。"
   },
   "researchers": {
     "title": "AI 研究员",

@@ -155,6 +155,7 @@
       "offlineAccess": "A kapcsolat fenntartása újbóli bejelentkezés kérése nélkül.",
       "propose": "Megbízások javaslása. Semmi sem kerül megbízásra, amíg Ön meg nem erősíti a Snapperben.",
       "trade": "Megbízások közvetlen leadása és törlése a Snapperben való megerősítés nélkül.",
+      "futures": "Próbapozíciók szimulálása határidős ügyletekben. Semmilyen megbízás nem kerül a tőzsdére.",
       "reviewWrite": "Függőben lévő AI-ellenőrzések listázása és döntések beküldése.",
       "researchWrite": "Függőben lévő kutatási körök listázása és piaci nézetek beküldése."
     },
@@ -196,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Ez a csatlakozó közvetlenül adhat le és törölhet megbízásokat az Ön nevében anélkül, hogy megerősítést kérne a Snapperben.",
-    "writeGuarantee": "Ez a csatlakozó állapotot módosíthat (AI-ellenőrzési döntéseket, piaci nézeteket vagy megbízási javaslatokat küldhet be). Közvetlenül nem adhat le és nem törölhet megbízásokat."
+    "writeGuarantee": "Ez a csatlakozó állapotot módosíthat. Közvetlenül nem adhat le és nem törölhet megbízásokat."
   },
   "researchers": {
     "title": "AI-kutatók",

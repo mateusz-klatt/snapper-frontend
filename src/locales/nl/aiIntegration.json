@@ -155,6 +155,7 @@
       "offlineAccess": "Verbonden blijven zonder u te vragen opnieuw in te loggen.",
       "propose": "Orders voorstellen. Er wordt niets geplaatst totdat je het in Snapper bevestigt.",
       "trade": "Orders rechtstreeks plaatsen en annuleren zonder bevestiging te vragen in Snapper.",
+      "futures": "Testposities in futures naspelen. Er wordt geen order naar de beurs gestuurd.",
       "reviewWrite": "Openstaande AI-reviews weergeven en beslissingen indienen.",
       "researchWrite": "Openstaande onderzoeksronden weergeven en marktvisies indienen."
     },
@@ -196,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Deze connector kan rechtstreeks namens jou orders plaatsen en annuleren, zonder bevestiging te vragen in Snapper.",
-    "writeGuarantee": "Deze connector kan de status wijzigen (AI-reviewbeslissingen, marktvisies of ordervoorstellen indienen). Hij kan niet rechtstreeks orders plaatsen of annuleren."
+    "writeGuarantee": "Deze connector kan de status wijzigen. Hij kan niet rechtstreeks orders plaatsen of annuleren."
   },
   "researchers": {
     "title": "AI-onderzoekers",

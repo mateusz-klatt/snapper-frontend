@@ -155,6 +155,7 @@
       "offlineAccess": "Fortsätta vara ansluten utan att be dig logga in igen.",
       "propose": "Föreslå ordrar. Inget läggs förrän du bekräftar det i Snapper.",
       "trade": "Lägg och avbryt ordrar direkt utan att be om bekräftelse i Snapper.",
+      "futures": "Prova simulerade positioner i futures. Ingen order skickas till börsen.",
       "reviewWrite": "Lista väntande AI-granskningar och skicka in beslut.",
       "researchWrite": "Lista väntande analysrundor och skicka in marknadsvyer."
     },
@@ -196,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Den här anslutningen kan lägga och avbryta ordrar direkt för din räkning utan att be om bekräftelse i Snapper.",
-    "writeGuarantee": "Den här anslutningen kan ändra tillstånd (skicka in AI-granskningsbeslut, marknadsvyer eller orderförslag). Den kan inte lägga eller avbryta ordrar direkt."
+    "writeGuarantee": "Den här anslutningen kan ändra tillstånd. Den kan inte lägga eller avbryta ordrar direkt."
   },
   "researchers": {
     "title": "AI-forskare",

@@ -155,6 +155,7 @@
       "offlineAccess": "Manter a conexão sem solicitar que você entre novamente.",
       "propose": "Propor ordens. Nada é ordenado até confirmar no Snapper.",
       "trade": "Colocar e cancelar ordens diretamente sem pedir confirmação no Snapper.",
+      "futures": "Simular posições de teste em futuros. Nenhuma ordem é enviada para a bolsa.",
       "reviewWrite": "Listar revisões de IA pendentes e enviar decisões.",
       "researchWrite": "Listar rodadas de pesquisa pendentes e enviar visões de mercado."
     },
@@ -196,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Este conector pode colocar e cancelar ordens diretamente em seu nome, sem pedir confirmação no Snapper.",
-    "writeGuarantee": "Este conector pode alterar o estado (enviar decisões de revisão de IA, visões de mercado ou propostas de ordens). Não pode colocar nem cancelar ordens diretamente."
+    "writeGuarantee": "Este conector pode alterar o estado. Não pode colocar nem cancelar ordens diretamente."
   },
   "researchers": {
     "title": "Pesquisadores de IA",
