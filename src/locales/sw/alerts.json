@@ -20,6 +20,7 @@
   },
   "argument": {
     "halt": {
+      "more_count": "(+{{0}} zaidi)",
       "none": "hakuna",
       "none_confirmed": "hakuna iliyothibitishwa",
       "pending": "inasubiri",
@@ -27,6 +28,7 @@
     },
     "reason": {
       "ambiguous": "Jibu lisiloeleweka kutoka soko la ubadilishaji",
+      "matched": "inalingana",
       "unknown": "Sababu haijulikani"
     },
     "side": {

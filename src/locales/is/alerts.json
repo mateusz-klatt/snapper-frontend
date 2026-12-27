@@ -20,6 +20,7 @@
   },
   "argument": {
     "halt": {
+      "more_count": "(+{{0}} í viðbót)",
       "none": "engar",
       "none_confirmed": "ekkert staðfest",
       "pending": "í bið",
@@ -27,6 +28,7 @@
     },
     "reason": {
       "ambiguous": "Óljóst svar kauphallar",
+      "matched": "samræmt",
       "unknown": "Óþekkt ástæða"
     },
     "side": {

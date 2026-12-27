@@ -20,6 +20,7 @@
   },
   "argument": {
     "halt": {
+      "more_count": "(dar +{{0}})",
       "none": "nėra",
       "none_confirmed": "nėra patvirtintų",
       "pending": "laukiama",
@@ -27,6 +28,7 @@
     },
     "reason": {
       "ambiguous": "Dviprasmiškas biržos atsakas",
+      "matched": "sutampa",
       "unknown": "Nežinoma priežastis"
     },
     "side": {

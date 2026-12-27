@@ -20,6 +20,7 @@
   },
   "argument": {
     "halt": {
+      "more_count": "(+{{0}} mais)",
       "none": "nenhuma",
       "none_confirmed": "nenhuma confirmada",
       "pending": "pendente",
@@ -27,6 +28,7 @@
     },
     "reason": {
       "ambiguous": "Resposta ambígua da exchange",
+      "matched": "correspondente",
       "unknown": "Motivo desconhecido"
     },
     "side": {

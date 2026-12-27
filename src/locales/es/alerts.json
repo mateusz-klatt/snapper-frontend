@@ -20,6 +20,7 @@
   },
   "argument": {
     "halt": {
+      "more_count": "(+{{0}} más)",
       "none": "ninguna",
       "none_confirmed": "ninguna confirmada",
       "pending": "pendiente",
@@ -27,6 +28,7 @@
     },
     "reason": {
       "ambiguous": "Respuesta ambigua de la plataforma de intercambio",
+      "matched": "coincidente",
       "unknown": "Motivo desconocido"
     },
     "side": {
@@ -76,7 +78,7 @@
     "strategy_close_refused": "{{0}} no pudo cerrar {{1}} en {{2}}: {{3}}. La posición puede seguir abierta.",
     "strategy_stop_ended": "El plan {{0}} para {{1}} en {{2}} ha finalizado sin cerrar la posición: {{3}}. Revise la posición y configure un nuevo stop o ciérrela manualmente.",
     "strategy_stop_ended_durable": "El plan {{0}} para {{1}} en {{2}} ha finalizado sin cerrar la posición. Revise la posición y el registro del plan, y configure un nuevo stop o ciérrela manualmente.",
-    "strategy_stop_waiting": "El plan {{0}} para {{1}} en {{2}} aún no puede cerrar la posición: {{3}}. Snapper vuelve a intentarlo mientras el precio supere el stop. Revise la posición y los límites, o ciérrela manualmente."
+    "strategy_stop_waiting": "El plan {{0}} para {{1}} en {{2}} aún no puede cerrar la posición: {{3}}. Snapper vuelve a intentarlo mientras el precio permanezca más allá del stop. Revise la posición y los límites, o ciérrela manualmente."
   },
   "detail": {
     "navTitle": "Detalle de alerta",

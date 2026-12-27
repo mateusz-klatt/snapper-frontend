@@ -20,6 +20,7 @@
   },
   "argument": {
     "halt": {
+      "more_count": "(+{{0}} više)",
       "none": "nema",
       "none_confirmed": "nijedan potvrđen",
       "pending": "na čekanju",
@@ -27,6 +28,7 @@
     },
     "reason": {
       "ambiguous": "Nejasan odgovor berze",
+      "matched": "usklađeno",
       "unknown": "Nepoznat razlog"
     },
     "side": {

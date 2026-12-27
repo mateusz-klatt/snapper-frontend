@@ -20,6 +20,7 @@
   },
   "argument": {
     "halt": {
+      "more_count": "(+{{0}} مورد دیگر)",
       "none": "هیچ‌کدام",
       "none_confirmed": "مورد تأییدشده‌ای نیست",
       "pending": "در انتظار",
@@ -27,6 +28,7 @@
     },
     "reason": {
       "ambiguous": "پاسخ مبهم صرافی",
+      "matched": "منطبق",
       "unknown": "دلیل نامشخص"
     },
     "side": {

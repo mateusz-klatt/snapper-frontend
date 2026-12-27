@@ -20,6 +20,7 @@
   },
   "argument": {
     "halt": {
+      "more_count": "(+{{0}} weitere)",
       "none": "keine",
       "none_confirmed": "keine bestätigt",
       "pending": "ausstehend",
@@ -27,6 +28,7 @@
     },
     "reason": {
       "ambiguous": "Mehrdeutige Antwort der Börse",
+      "matched": "übereinstimmend",
       "unknown": "Unbekannter Grund"
     },
     "side": {

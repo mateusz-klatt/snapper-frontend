@@ -20,6 +20,7 @@
   },
   "argument": {
     "halt": {
+      "more_count": "(+{{0}} więcej)",
       "none": "brak",
       "none_confirmed": "brak potwierdzonych",
       "pending": "w toku",
@@ -27,6 +28,7 @@
     },
     "reason": {
       "ambiguous": "Niejednoznaczna odpowiedź giełdy",
+      "matched": "zgodne",
       "unknown": "Nieznana przyczyna"
     },
     "side": {
@@ -76,7 +78,7 @@
     "strategy_close_refused": "{{0}} nie mogła zamknąć {{1}} na {{2}}: {{3}}. Pozycja może nadal być otwarta.",
     "strategy_stop_ended": "Plan {{0}} dla {{1}} na {{2}} zakończył się bez zamknięcia pozycji: {{3}}. Sprawdź pozycję, a następnie ustaw nowy stop albo zamknij ją ręcznie.",
     "strategy_stop_ended_durable": "Plan {{0}} dla {{1}} na {{2}} zakończył się bez zamknięcia pozycji. Sprawdź pozycję oraz log planu, a następnie ustaw nowy stop albo zamknij ją ręcznie.",
-    "strategy_stop_waiting": "Plan {{0}} dla {{1}} na {{2}} nie może jeszcze zamknąć pozycji: {{3}}. Snapper ponawia próby, dopóki cena przekracza poziom stop. Sprawdź pozycję oraz limity albo zamknij ją ręcznie."
+    "strategy_stop_waiting": "Plan {{0}} dla {{1}} na {{2}} nie może jeszcze zamknąć pozycji: {{3}}. Snapper ponawia próby, dopóki cena pozostaje poza poziomem stop. Sprawdź pozycję oraz limity albo zamknij ją ręcznie."
   },
   "detail": {
     "navTitle": "Szczegóły alertu",

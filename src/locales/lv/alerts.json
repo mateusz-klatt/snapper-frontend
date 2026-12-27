@@ -20,6 +20,7 @@
   },
   "argument": {
     "halt": {
+      "more_count": "(vēl +{{0}})",
       "none": "nav",
       "none_confirmed": "nav apstiprinātu",
       "pending": "gaida",
@@ -27,6 +28,7 @@
     },
     "reason": {
       "ambiguous": "Neviennozīmīga biržas atbilde",
+      "matched": "sakrīt",
       "unknown": "Nezināms iemesls"
     },
     "side": {

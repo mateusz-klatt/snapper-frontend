@@ -20,6 +20,7 @@
   },
   "argument": {
     "halt": {
+      "more_count": "(+{{0}} lisää)",
       "none": "ei yhtään",
       "none_confirmed": "ei vahvistettuja",
       "pending": "odottaa",
@@ -27,6 +28,7 @@
     },
     "reason": {
       "ambiguous": "Pörssin monitulkintainen vastaus",
+      "matched": "täsmäävä",
       "unknown": "Tuntematon syy"
     },
     "side": {

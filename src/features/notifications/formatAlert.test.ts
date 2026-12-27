@@ -125,13 +125,14 @@ describe.each([
   it('localizes the health value without translating an identically named process', () => {
     const alert = _alert({
       body_loc_key: 'alerts.body.critical_system_error',
-      body_loc_args: ['warning', 'container-id', 'WARNING'],
+      body_loc_args: ['warning', 'container-id', 'WARNING', '3'],
     })
     const result = resolveAlertBody(alert, i18n.getFixedT(expectations.language, 'alerts'))
 
     expect(result).toContain('warning')
     expect(result).toContain('container-id')
     expect(result).toContain(expectations.health)
+    expect(result).not.toContain('{{3}}')
   })
 
   it('localizes urgent live-halt, cancel-unknown, and manual-check alerts', () => {
@@ -310,6 +311,63 @@ describe('resolveAlertBody', () => {
     const alert = _alert({ body_loc_key: 'alerts.body.order_unknown', body_loc_args: [] })
 
     expect(resolveAlertBody(alert, _makeT())).toBe(alert.body)
+  })
+
+  it('falls back to server title and body when a known catalog template receives empty or short args', async () => {
+    await i18n.loadLanguages(['pl'])
+    const tPl = i18n.getFixedT('pl', 'alerts')
+    const shortTitle = _alert({
+      title: 'Critical system error: executor',
+      title_loc_key: 'alerts.title.critical_system_error',
+      title_loc_args: [],
+    })
+    const emptyBody = _alert({
+      body: 'Server safety fallback body',
+      body_loc_key: 'alerts.body.order_unknown',
+      body_loc_args: [],
+    })
+    const shortBody = _alert({
+      body: 'Server safety fallback body',
+      body_loc_key: 'alerts.body.order_unknown',
+      body_loc_args: ['BUY'],
+    })
+
+    expect(resolveAlertTitle(shortTitle, tPl)).toBe('Critical system error: executor')
+    expect(resolveAlertBody(emptyBody, tPl)).toBe('Server safety fallback body')
+    expect(resolveAlertBody(shortBody, tPl)).toBe('Server safety fallback body')
+  })
+
+  it('localizes drift matched reason and capped halt remainder counts without leaking English', async () => {
+    await i18n.loadLanguages(['en', 'pl'])
+    const tEn = i18n.getFixedT('en', 'alerts')
+    const tPl = i18n.getFixedT('pl', 'alerts')
+    const drift = _alert({
+      body: 'Portfolio drift resolved on Kraken for wallet w-1: matched',
+      body_loc_key: 'alerts.body.portfolio_drift_resolved_reason',
+      body_loc_args: ['Kraken', 'w-1', 'matched'],
+    })
+    const halt = _alert({
+      body: 'Fallback halt',
+      body_loc_key: 'alerts.body.live_halt_protection_known_kept',
+      body_loc_args: [
+        'BTC-EUR limit (o1) (+3 more)',
+        '(+2 more)',
+        'ETH-EUR sell 1 limit (k1) (+4 more)',
+      ],
+    })
+
+    expect(resolveAlertBody(drift, tEn)).toBe(drift.body)
+    const driftPl = resolveAlertBody(drift, tPl)
+
+    expect(driftPl).toContain('zgodne')
+    expect(driftPl).not.toContain('matched')
+
+    const haltPl = resolveAlertBody(halt, tPl)
+
+    expect(haltPl).toContain('BTC-EUR limit (o1) (+3 więcej)')
+    expect(haltPl).toContain('(+2 więcej)')
+    expect(haltPl).toContain('ETH-EUR sell 1 limit (k1) (+4 więcej)')
+    expect(haltPl).not.toContain('more)')
   })
 
   it('returns the server-rendered body when no loc_key is set', () => {

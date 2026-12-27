@@ -20,6 +20,7 @@
   },
   "argument": {
     "halt": {
+      "more_count": "(+{{0}} til)",
       "none": "ingen",
       "none_confirmed": "ingen bekreftet",
       "pending": "venter",
@@ -27,6 +28,7 @@
     },
     "reason": {
       "ambiguous": "Tvetydig svar fra børsen",
+      "matched": "samsvarende",
       "unknown": "Ukjent årsak"
     },
     "side": {

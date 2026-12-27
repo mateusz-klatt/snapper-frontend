@@ -20,6 +20,7 @@
   },
   "argument": {
     "halt": {
+      "more_count": "(+{{0}} meer)",
       "none": "geen",
       "none_confirmed": "geen bevestigd",
       "pending": "in behandeling",
@@ -27,6 +28,7 @@
     },
     "reason": {
       "ambiguous": "Dubbelzinnig antwoord van de beurs",
+      "matched": "overeenkomend",
       "unknown": "Onbekende reden"
     },
     "side": {

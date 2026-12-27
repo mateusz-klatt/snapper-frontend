@@ -20,6 +20,7 @@
   },
   "argument": {
     "halt": {
+      "more_count": "(+{{0}} dalších)",
       "none": "žádné",
       "none_confirmed": "žádné potvrzené",
       "pending": "čeká na vyřízení",
@@ -27,6 +28,7 @@
     },
     "reason": {
       "ambiguous": "Nejednoznačná odpověď burzy",
+      "matched": "shodné",
       "unknown": "Neznámý důvod"
     },
     "side": {

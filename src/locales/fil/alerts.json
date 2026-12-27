@@ -20,6 +20,7 @@
   },
   "argument": {
     "halt": {
+      "more_count": "(+{{0}} pa)",
       "none": "wala",
       "none_confirmed": "walang nakumpirma",
       "pending": "nakabinbin",
@@ -27,6 +28,7 @@
     },
     "reason": {
       "ambiguous": "Malabong tugon ng palitan",
+      "matched": "tugma",
       "unknown": "Hindi kilalang dahilan"
     },
     "side": {

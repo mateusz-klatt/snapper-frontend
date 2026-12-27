@@ -20,6 +20,7 @@
   },
   "argument": {
     "halt": {
+      "more_count": "(+{{0}} të tjera)",
       "none": "asnjë",
       "none_confirmed": "asnjë i konfirmuar",
       "pending": "në pritje",
@@ -27,6 +28,7 @@
     },
     "reason": {
       "ambiguous": "Përgjigje e paqartë nga bursa",
+      "matched": "përputhur",
       "unknown": "Arsye e panjohur"
     },
     "side": {

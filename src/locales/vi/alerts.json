@@ -20,6 +20,7 @@
   },
   "argument": {
     "halt": {
+      "more_count": "(+{{0}} mục nữa)",
       "none": "không có",
       "none_confirmed": "chưa xác nhận lệnh nào",
       "pending": "đang chờ",
@@ -27,6 +28,7 @@
     },
     "reason": {
       "ambiguous": "Phản hồi không rõ ràng từ sàn giao dịch",
+      "matched": "khớp",
       "unknown": "Không rõ lý do"
     },
     "side": {
@@ -76,7 +78,7 @@
     "strategy_close_refused": "{{0}} không thể đóng {{1}} trên {{2}}: {{3}}. Vị thế có thể vẫn đang mở.",
     "strategy_stop_ended": "Kế hoạch {{0}} cho {{1}} trên {{2}} đã kết thúc mà chưa đóng vị thế: {{3}}. Hãy kiểm tra vị thế, đặt lệnh dừng mới hoặc đóng thủ công.",
     "strategy_stop_ended_durable": "Kế hoạch {{0}} cho {{1}} trên {{2}} đã kết thúc mà chưa đóng vị thế. Hãy kiểm tra vị thế và nhật ký kế hoạch, đặt lệnh dừng mới hoặc đóng thủ công.",
-    "strategy_stop_waiting": "Kế hoạch {{0}} cho {{1}} trên {{2}} chưa thể đóng vị thế: {{3}}. Snapper sẽ thử lại khi giá vẫn vượt ngưỡng dừng. Hãy kiểm tra vị thế và giới hạn, hoặc đóng thủ công."
+    "strategy_stop_waiting": "Kế hoạch {{0}} cho {{1}} trên {{2}} chưa thể đóng vị thế: {{3}}. Snapper sẽ thử lại khi giá vẫn nằm ngoài ngưỡng dừng. Hãy kiểm tra vị thế và giới hạn, hoặc đóng thủ công."
   },
   "detail": {
     "navTitle": "Chi tiết cảnh báo",

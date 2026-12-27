@@ -20,6 +20,7 @@
   },
   "argument": {
     "halt": {
+      "more_count": "(+{{0}} további)",
       "none": "nincs",
       "none_confirmed": "nincs megerősített",
       "pending": "függőben",
@@ -27,6 +28,7 @@
     },
     "reason": {
       "ambiguous": "Nem egyértelmű tőzsdei válasz",
+      "matched": "egyező",
       "unknown": "Ismeretlen ok"
     },
     "side": {

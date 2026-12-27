@@ -20,6 +20,7 @@
   },
   "argument": {
     "halt": {
+      "more_count": "(+{{0}} और)",
       "none": "कोई नहीं",
       "none_confirmed": "कोई पुष्ट नहीं",
       "pending": "लंबित",
@@ -27,6 +28,7 @@
     },
     "reason": {
       "ambiguous": "एक्सचेंज से अस्पष्ट प्रतिक्रिया",
+      "matched": "मेल खाता है",
       "unknown": "अज्ञात कारण"
     },
     "side": {

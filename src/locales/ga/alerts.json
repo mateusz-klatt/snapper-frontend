@@ -20,6 +20,7 @@
   },
   "argument": {
     "halt": {
+      "more_count": "(+{{0}} eile)",
       "none": "ceann ar bith",
       "none_confirmed": "ceann ar bith deimhnithe",
       "pending": "ar feitheamh",
@@ -27,6 +28,7 @@
     },
     "reason": {
       "ambiguous": "Freagra débhríoch ón malartán",
+      "matched": "comhoiriúnaithe",
       "unknown": "Cúis anaithnid"
     },
     "side": {

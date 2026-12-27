@@ -20,6 +20,7 @@
   },
   "argument": {
     "halt": {
+      "more_count": "(ևս +{{0}})",
       "none": "չկա",
       "none_confirmed": "հաստատված չկա",
       "pending": "սպասման մեջ",
@@ -27,6 +28,7 @@
     },
     "reason": {
       "ambiguous": "Բորսայի երկիմաստ պատասխան",
+      "matched": "համընկել է",
       "unknown": "Անհայտ պատճառ"
     },
     "side": {

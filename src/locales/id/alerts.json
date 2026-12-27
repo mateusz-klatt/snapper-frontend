@@ -20,6 +20,7 @@
   },
   "argument": {
     "halt": {
+      "more_count": "(+{{0}} lagi)",
       "none": "tidak ada",
       "none_confirmed": "tidak ada yang dikonfirmasi",
       "pending": "tertunda",
@@ -27,6 +28,7 @@
     },
     "reason": {
       "ambiguous": "Respons bursa ambigu",
+      "matched": "cocok",
       "unknown": "Alasan tidak diketahui"
     },
     "side": {
@@ -76,7 +78,7 @@
     "strategy_close_refused": "{{0}} tidak dapat menutup {{1}} di {{2}}: {{3}}. Posisi mungkin masih terbuka.",
     "strategy_stop_ended": "Rencana {{0}} untuk {{1}} di {{2}} telah berakhir tanpa menutup posisi: {{3}}. Periksa posisi, lalu atur stop baru atau tutup secara manual.",
     "strategy_stop_ended_durable": "Rencana {{0}} untuk {{1}} di {{2}} telah berakhir tanpa menutup posisi. Periksa posisi dan log rencana, lalu atur stop baru atau tutup secara manual.",
-    "strategy_stop_waiting": "Rencana {{0}} untuk {{1}} di {{2}} belum dapat menutup posisi: {{3}}. Snapper mencoba lagi selama harga melewati stop. Periksa posisi dan batasnya, atau tutup secara manual."
+    "strategy_stop_waiting": "Rencana {{0}} untuk {{1}} di {{2}} belum dapat menutup posisi: {{3}}. Snapper mencoba lagi selama harga berada melampaui batas stop. Periksa posisi dan batasnya, atau tutup secara manual."
   },
   "detail": {
     "navTitle": "Detail peringatan",

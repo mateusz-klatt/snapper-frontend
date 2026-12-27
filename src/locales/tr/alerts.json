@@ -20,6 +20,7 @@
   },
   "argument": {
     "halt": {
+      "more_count": "(+{{0}} daha)",
       "none": "yok",
       "none_confirmed": "doğrulanan yok",
       "pending": "beklemede",
@@ -27,6 +28,7 @@
     },
     "reason": {
       "ambiguous": "Borsadan belirsiz yanıt",
+      "matched": "eşleşti",
       "unknown": "Bilinmeyen neden"
     },
     "side": {

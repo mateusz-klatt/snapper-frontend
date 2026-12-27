@@ -20,6 +20,7 @@
   },
   "argument": {
     "halt": {
+      "more_count": "(+{{0}} lagi)",
       "none": "tiada",
       "none_confirmed": "tiada disahkan",
       "pending": "menunggu",
@@ -27,6 +28,7 @@
     },
     "reason": {
       "ambiguous": "Respons bursa yang tidak jelas",
+      "matched": "sepadan",
       "unknown": "Sebab tidak diketahui"
     },
     "side": {
@@ -76,7 +78,7 @@
     "strategy_close_refused": "{{0}} tidak dapat menutup {{1}} pada {{2}}: {{3}}. Posisi mungkin masih terbuka.",
     "strategy_stop_ended": "Pelan {{0}} untuk {{1}} pada {{2}} telah tamat tanpa menutup posisi: {{3}}. Semak posisi, kemudian tetapkan stop baharu atau tutup secara manual.",
     "strategy_stop_ended_durable": "Pelan {{0}} untuk {{1}} pada {{2}} telah tamat tanpa menutup posisi. Semak posisi dan log pelan, kemudian tetapkan stop baharu atau tutup secara manual.",
-    "strategy_stop_waiting": "Pelan {{0}} untuk {{1}} pada {{2}} masih belum dapat menutup posisi: {{3}}. Snapper mencuba lagi selagi harga melepasi stop. Semak posisi dan had, atau tutup secara manual."
+    "strategy_stop_waiting": "Pelan {{0}} untuk {{1}} pada {{2}} masih belum dapat menutup posisi: {{3}}. Snapper mencuba lagi selagi harga berada melangkaui paras stop. Semak posisi dan had, atau tutup secara manual."
   },
   "detail": {
     "navTitle": "Butiran amaran",

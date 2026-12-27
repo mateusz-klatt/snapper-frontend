@@ -20,6 +20,7 @@
   },
   "argument": {
     "halt": {
+      "more_count": "(외 +{{0}}건)",
       "none": "없음",
       "none_confirmed": "확인된 항목 없음",
       "pending": "보류 중",
@@ -27,6 +28,7 @@
     },
     "reason": {
       "ambiguous": "거래소 응답이 모호함",
+      "matched": "일치",
       "unknown": "알 수 없는 사유"
     },
     "side": {
