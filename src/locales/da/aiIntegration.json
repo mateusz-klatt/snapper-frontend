@@ -166,6 +166,11 @@
     "operatorPlaceholder": "Vælg en operatør",
     "approve": "Tillad adgang",
     "deny": "Afvis",
+    "stayConnected": {
+      "notice": "{{client}} beder kun om en kort forbindelse. Den varer {{minutes}} min., og derefter skal du oprette forbindelse igen. Hvis du vælger at bevare forbindelsen, gælder adgangen, indtil du tilbagekalder den.",
+      "approveShort": "Tillad i {{minutes}} min.",
+      "approve": "Tillad og bevar forbindelsen"
+    },
     "redirecting": "Sender dig tilbage til connectoren…",
     "submitFailed": "Beslutningen kunne ikke sendes. Prøv igen.",
     "replace": {

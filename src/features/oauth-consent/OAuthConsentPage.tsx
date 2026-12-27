@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '../../components/ui'
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog'
 import {
+  accessMinutes,
   approveConsent,
   classifyConsentError,
   consentApprovable,
@@ -280,6 +281,59 @@ function LoadFailedPanel({ onRetry }: Readonly<{ onRetry: () => void }>): React.
   )
 }
 
+interface ApproveButtonsProps {
+  details: ConsentDetails
+  disabled: boolean
+  submitting: boolean
+  stayConnected: boolean
+  onApprove: (stayConnected: boolean) => void
+}
+
+/**
+ * One button for a request that is approved as it is. Two when the app didn't ask to stay
+ * connected although it may: nothing is preselected, so the choice can't be overlooked.
+ */
+function ApproveButtons({
+  details,
+  disabled,
+  submitting,
+  stayConnected,
+  onApprove,
+}: Readonly<ApproveButtonsProps>): React.ReactElement {
+  const { t } = useTranslation('aiIntegration')
+
+  if (!details.can_stay_connected) {
+    return (
+      <Button disabled={disabled} loading={submitting} onClick={() => onApprove(false)}>
+        {t('consent.approve')}
+      </Button>
+    )
+  }
+
+  return (
+    <>
+      <Button
+        className='justify-center'
+        disabled={disabled}
+        loading={submitting && !stayConnected}
+        onClick={() => onApprove(false)}
+      >
+        {t('consent.stayConnected.approveShort', {
+          minutes: accessMinutes(details),
+        })}
+      </Button>
+      <Button
+        className='justify-center'
+        disabled={disabled}
+        loading={submitting && stayConnected}
+        onClick={() => onApprove(true)}
+      >
+        {t('consent.stayConnected.approve')}
+      </Button>
+    </>
+  )
+}
+
 interface ConsentFormProps {
   details: ConsentDetails
   request: string
@@ -295,6 +349,7 @@ function ConsentForm({
   const [operatorPublicId, setOperatorPublicId] = useState<string | null>(() =>
     initialOperator(details)
   )
+  const [stayConnected, setStayConnected] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [confirmingReplacement, setConfirmingReplacement] = useState(false)
   const [submitFailed, setSubmitFailed] = useState(false)
@@ -343,10 +398,15 @@ function ConsentForm({
     }
   }
 
-  const approve = (replaceExistingGrant: boolean): Promise<void> =>
-    submit(() =>
-      approveConsent({ request, operatorPublicId: operatorForRequest, replaceExistingGrant })
+  const approve = (
+    choice: Readonly<{ stayConnected: boolean; replaceExistingGrant: boolean }>
+  ): Promise<void> => {
+    setStayConnected(choice.stayConnected)
+
+    return submit(() =>
+      approveConsent({ request, operatorPublicId: operatorForRequest, ...choice })
     )
+  }
 
   const deny = (): Promise<void> => submit(() => denyConsent(request, operatorForRequest))
 
@@ -421,26 +481,39 @@ function ConsentForm({
           <dd className='text-alpine-900'>{(details.operators.at(0) as ConsentOperator).name}</dd>
         </dl>
       )}
+      {details.can_stay_connected && (
+        <p className='text-sm text-muted-600' data-testid='oauth-consent-stay-connected'>
+          {t('consent.stayConnected.notice', {
+            client: details.client_name,
+            minutes: accessMinutes(details),
+          })}
+        </p>
+      )}
       {submitFailed && (
         <p role='alert' className='text-sm text-loss-700'>
           {t('consent.submitFailed')}
         </p>
       )}
-      <div className='flex flex-wrap justify-end gap-3'>
+      <div
+        className={
+          details.can_stay_connected ? 'flex flex-col gap-3' : 'flex flex-wrap justify-end gap-3'
+        }
+      >
         <Button
           variant='secondary'
+          className='justify-center'
           disabled={!operatorChosen || submitting}
           onClick={() => void deny()}
         >
           {t('consent.deny')}
         </Button>
-        <Button
+        <ApproveButtons
+          details={details}
           disabled={!approvable || !operatorChosen || submitting}
-          loading={submitting}
-          onClick={() => void approve(false)}
-        >
-          {t('consent.approve')}
-        </Button>
+          submitting={submitting}
+          stayConnected={stayConnected}
+          onApprove={choice => void approve({ stayConnected: choice, replaceExistingGrant: false })}
+        />
       </div>
       <ConfirmDialog
         open={confirmingReplacement}
@@ -451,7 +524,7 @@ function ConsentForm({
         variant='danger'
         onConfirm={() => {
           setConfirmingReplacement(false)
-          void approve(true)
+          void approve({ stayConnected, replaceExistingGrant: true })
         }}
         onCancel={() => setConfirmingReplacement(false)}
       />

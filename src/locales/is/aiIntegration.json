@@ -166,6 +166,11 @@
     "operatorPlaceholder": "Veldu rekstraraðila",
     "approve": "Heimila aðgang",
     "deny": "Hafna",
+    "stayConnected": {
+      "notice": "{{client}} biður aðeins um stutta tengingu. Hún varir í {{minutes}} mín. og eftir það þarftu að tengjast aftur. Ef þú velur að halda tengingunni gildir aðgangurinn þar til þú afturkallar hann.",
+      "approveShort": "Heimila í {{minutes}} mín.",
+      "approve": "Heimila og halda tengingu"
+    },
     "redirecting": "Fer aftur í tengið…",
     "submitFailed": "Ekki tókst að senda ákvörðunina. Reyndu aftur.",
     "replace": {

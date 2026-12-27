@@ -166,6 +166,11 @@
     "operatorPlaceholder": "オペレーターを選択",
     "approve": "アクセスを許可",
     "deny": "拒否",
+    "stayConnected": {
+      "notice": "{{client}} が求めているのは短時間の接続だけです。接続は {{minutes}} 分間続き、その後は再接続が必要です。接続の維持を選ぶと、取り消すまでアクセスが有効です。",
+      "approveShort": "{{minutes}} 分間だけ許可",
+      "approve": "許可して接続を維持"
+    },
     "redirecting": "コネクターに戻っています…",
     "submitFailed": "選択した内容を送信できませんでした。もう一度お試しください。",
     "replace": {

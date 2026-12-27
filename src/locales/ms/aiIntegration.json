@@ -166,6 +166,11 @@
     "operatorPlaceholder": "Pilih operator",
     "approve": "Benarkan akses",
     "deny": "Tolak",
+    "stayConnected": {
+      "notice": "{{client}} hanya meminta sambungan singkat. Sambungan ini bertahan selama {{minutes}} minit, kemudian anda perlu menyambung semula. Jika anda memilih untuk kekal bersambung, akses ini sah sehingga anda membatalkannya.",
+      "approveShort": "Benarkan selama {{minutes}} minit",
+      "approve": "Benarkan dan kekal bersambung"
+    },
     "redirecting": "Mengembalikan anda ke penyambung…",
     "submitFailed": "Keputusan tidak dapat dihantar. Cuba lagi.",
     "replace": {

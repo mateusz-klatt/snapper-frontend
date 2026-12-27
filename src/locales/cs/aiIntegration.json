@@ -166,6 +166,11 @@
     "operatorPlaceholder": "Vyberte operátora",
     "approve": "Povolit přístup",
     "deny": "Zamítnout",
+    "stayConnected": {
+      "notice": "{{client}} žádá jen o krátké připojení. To trvá {{minutes}} min a potom se musíte připojit znovu. Pokud zvolíte trvalé připojení, přístup platí, dokud jej neodvoláte.",
+      "approveShort": "Povolit na {{minutes}} min",
+      "approve": "Povolit a zachovat připojení"
+    },
     "redirecting": "Přesměrování zpět do konektoru…",
     "submitFailed": "Rozhodnutí se nepodařilo odeslat. Zkuste to znovu.",
     "replace": {

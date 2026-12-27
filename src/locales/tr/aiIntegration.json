@@ -166,6 +166,11 @@
     "operatorPlaceholder": "Bir operatör seçin",
     "approve": "Erişime izin ver",
     "deny": "Reddet",
+    "stayConnected": {
+      "notice": "{{client}} yalnızca kısa bir bağlantı istiyor. Bu bağlantı {{minutes}} dakika sürer, sonra yeniden bağlanmanız gerekir. Bağlı kalmayı seçerseniz erişim, siz iptal edene kadar geçerli olur.",
+      "approveShort": "{{minutes}} dakika için izin ver",
+      "approve": "İzin ver ve bağlı kal"
+    },
     "redirecting": "Bağlayıcıya geri yönlendiriliyorsunuz…",
     "submitFailed": "Karar gönderilemedi. Tekrar deneyin.",
     "replace": {

@@ -166,6 +166,11 @@
     "operatorPlaceholder": "选择操作员",
     "approve": "允许访问",
     "deny": "拒绝",
+    "stayConnected": {
+      "notice": "{{client}} 只请求了短时连接。连接持续 {{minutes}} 分钟，之后您需要重新连接。如果您选择保持连接，访问权限将一直有效，直到您撤销为止。",
+      "approveShort": "允许 {{minutes}} 分钟",
+      "approve": "允许并保持连接"
+    },
     "redirecting": "正在返回连接器…",
     "submitFailed": "无法提交您的决定。请重试。",
     "replace": {

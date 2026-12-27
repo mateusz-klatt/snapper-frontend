@@ -166,6 +166,11 @@
     "operatorPlaceholder": "Seleziona un operatore",
     "approve": "Consenti accesso",
     "deny": "Rifiuta",
+    "stayConnected": {
+      "notice": "{{client}} chiede solo una connessione breve. Dura {{minutes}} min, poi dovrai collegarti di nuovo. Se scegli di mantenere la connessione, l’accesso resta valido finché non lo revochi.",
+      "approveShort": "Consenti per {{minutes}} min",
+      "approve": "Consenti e mantieni la connessione"
+    },
     "redirecting": "Ritorno al connettore…",
     "submitFailed": "Impossibile inviare la decisione. Riprova.",
     "replace": {

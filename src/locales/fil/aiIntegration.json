@@ -166,6 +166,11 @@
     "operatorPlaceholder": "Pumili ng tagapagpatakbo",
     "approve": "Payagan ang pag-access",
     "deny": "Tanggihan",
+    "stayConnected": {
+      "notice": "Maikling koneksyon lang ang hinihingi ng {{client}}. Tumatagal ito nang {{minutes}} minuto, at pagkatapos ay kailangan mong kumonekta muli. Kung pipiliin mong manatiling nakakonekta, mananatili ang pag-access hanggang sa i-revoke mo ito.",
+      "approveShort": "Payagan nang {{minutes}} minuto",
+      "approve": "Payagan at manatiling nakakonekta"
+    },
     "redirecting": "Ibinabalik ka sa konektor…",
     "submitFailed": "Hindi maipadala ang desisyon. Subukan muli.",
     "replace": {

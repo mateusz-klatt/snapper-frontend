@@ -166,6 +166,11 @@
     "operatorPlaceholder": "Valitse operaattori",
     "approve": "Salli pääsy",
     "deny": "Hylkää",
+    "stayConnected": {
+      "notice": "{{client}} pyytää vain lyhyttä yhteyttä. Se kestää {{minutes}} min, ja sen jälkeen yhteys on muodostettava uudelleen. Jos valitset yhteyden säilyttämisen, käyttöoikeus on voimassa, kunnes perut sen.",
+      "approveShort": "Salli {{minutes}} min ajaksi",
+      "approve": "Salli ja säilytä yhteys"
+    },
     "redirecting": "Palataan liittimeen…",
     "submitFailed": "Päätöstä ei voitu lähettää. Yritä uudelleen.",
     "replace": {

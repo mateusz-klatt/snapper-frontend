@@ -166,6 +166,11 @@
     "operatorPlaceholder": "Odaberite operatera",
     "approve": "Dopusti pristup",
     "deny": "Odbij",
+    "stayConnected": {
+      "notice": "{{client}} traži samo kratku vezu. Ona traje {{minutes}} min, a zatim se morate ponovno povezati. Ako odaberete da ostanete povezani, pristup vrijedi dok ga ne opozovete.",
+      "approveShort": "Dopusti na {{minutes}} min",
+      "approve": "Dopusti i zadrži vezu"
+    },
     "redirecting": "Povratak na konektor…",
     "submitFailed": "Odluku nije bilo moguće poslati. Pokušajte ponovno.",
     "replace": {

@@ -41,6 +41,8 @@ export interface ConsentDetails {
   operators: ConsentOperator[]
   read_only: boolean
   expires_in: number
+  can_stay_connected: boolean
+  access_expires_in: number
 }
 
 interface PayloadEnvelope<T> {
@@ -110,6 +112,12 @@ export const consentApprovable = ({
   scopes.every(isAllowedScope) &&
   read_only === !hasWriteScope(scopes)
 
+/** Whole minutes until a connection without `offline_access` ends, never more than there are. */
+export const accessMinutes = ({
+  access_expires_in,
+}: Pick<ConsentDetails, 'access_expires_in'>): number =>
+  Math.max(1, Math.floor(access_expires_in / 60))
+
 const LOOPBACK_REDIRECT_HOSTS: ReadonlySet<string> = new Set(['localhost', '127.0.0.1', '[::1]'])
 
 export const safeRedirectTarget = (value: unknown): string | null => {
@@ -152,14 +160,20 @@ export interface ApproveInput {
   request: string
   operatorPublicId: string | null
   replaceExistingGrant: boolean
+  stayConnected: boolean
 }
 
+/**
+ * `stay_connected` is sent only when the owner chose it: a server that doesn't offer the
+ * choice refuses a body with an unknown field.
+ */
 export const approveConsent = async (input: ApproveInput): Promise<string> =>
   redirectOf(
     await apiClient.postJSON<PayloadEnvelope<ConsentRedirect>>(`${CONSENT_URL}/approve`, {
       oauth_request: input.request,
       operator_public_id: input.operatorPublicId,
       replace_existing_grant: input.replaceExistingGrant,
+      ...(input.stayConnected && { stay_connected: true }),
     })
   )
 

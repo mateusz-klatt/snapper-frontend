@@ -166,6 +166,11 @@
     "operatorPlaceholder": "選擇操作員",
     "approve": "允許存取",
     "deny": "拒絕",
+    "stayConnected": {
+      "notice": "{{client}} 只要求短時間連線。連線持續 {{minutes}} 分鐘，之後您需要重新連線。如果您選擇保持連線，存取權限將持續有效，直到您撤銷為止。",
+      "approveShort": "允許 {{minutes}} 分鐘",
+      "approve": "允許並保持連線"
+    },
     "redirecting": "正在返回連接器…",
     "submitFailed": "無法提交您的決定。請重試。",
     "replace": {

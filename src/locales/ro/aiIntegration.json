@@ -166,6 +166,11 @@
     "operatorPlaceholder": "Alegeți un operator",
     "approve": "Permiteți accesul",
     "deny": "Respingeți",
+    "stayConnected": {
+      "notice": "{{client}} cere doar o conexiune scurtă. Aceasta durează {{minutes}} min., apoi trebuie să vă conectați din nou. Dacă alegeți să mențineți conexiunea, accesul rămâne valabil până când îl revocați.",
+      "approveShort": "Permiteți timp de {{minutes}} min.",
+      "approve": "Permiteți și mențineți conexiunea"
+    },
     "redirecting": "Revenire la conector…",
     "submitFailed": "Decizia nu a putut fi trimisă. Încercați din nou.",
     "replace": {

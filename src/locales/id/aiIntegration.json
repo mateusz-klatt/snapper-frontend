@@ -166,6 +166,11 @@
     "operatorPlaceholder": "Pilih operator",
     "approve": "Izinkan akses",
     "deny": "Tolak",
+    "stayConnected": {
+      "notice": "{{client}} hanya meminta koneksi singkat. Koneksi ini berlangsung selama {{minutes}} menit, lalu Anda harus menghubungkannya lagi. Jika Anda memilih tetap terhubung, akses ini berlaku sampai Anda mencabutnya.",
+      "approveShort": "Izinkan selama {{minutes}} menit",
+      "approve": "Izinkan dan tetap terhubung"
+    },
     "redirecting": "Mengembalikan Anda ke konektor…",
     "submitFailed": "Keputusan tidak dapat dikirim. Coba lagi.",
     "replace": {

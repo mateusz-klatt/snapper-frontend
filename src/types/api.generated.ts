@@ -1463,6 +1463,8 @@ export type Components = {
             operators: Components["schemas"]["ConsentOperatorOption"][];
             read_only: boolean;
             expires_in: number;
+            can_stay_connected: boolean;
+            access_expires_in: number;
         };
         ConsentRequestResponse: {
             type: "mcp_oauth_consent_request";
@@ -4581,6 +4583,7 @@ export type Components = {
             oauth_request: string;
             operator_public_id?: string | null;
             replace_existing_grant?: boolean;
+            stay_connected?: boolean;
         };
         ConsentDenyRequest: {
             type?: "mcp_oauth_consent_deny_request";

@@ -166,6 +166,11 @@
     "operatorPlaceholder": "Choose an operator",
     "approve": "Allow access",
     "deny": "Deny",
+    "stayConnected": {
+      "notice": "{{client}} asked for a short connection only. It lasts {{minutes}} min, and then you have to connect again. If you choose to stay connected, the access remains until you revoke it.",
+      "approveShort": "Allow for {{minutes}} min",
+      "approve": "Allow and stay connected"
+    },
     "redirecting": "Returning you to the connector…",
     "submitFailed": "The decision could not be sent. Try again.",
     "replace": {
