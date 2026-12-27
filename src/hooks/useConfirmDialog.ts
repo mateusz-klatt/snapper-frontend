@@ -46,6 +46,12 @@ const show = (options: OpenConfirmOptions, waiting: OpenConfirmOptions[]): Confi
   waiting,
 })
 
+const showNext = (state: ConfirmDialogState): ConfirmDialogState => {
+  const [next, ...waiting] = state.waiting
+
+  return state.open || next === undefined ? state : show(next, waiting)
+}
+
 /**
  * State of one confirmation dialog.
  *
@@ -54,18 +60,14 @@ const show = (options: OpenConfirmOptions, waiting: OpenConfirmOptions[]): Confi
  */
 export const useConfirmDialog = (): UseConfirmDialog => {
   const [state, setState] = React.useState<ConfirmDialogState>(CLOSED)
-  const next = state.open ? undefined : state.waiting[0]
 
   React.useEffect(() => {
-    if (next === undefined) return undefined
+    if (state.open || state.waiting.length === 0) return undefined
 
-    const timer = setTimeout(
-      () => setState(prev => show(next, prev.waiting.slice(1))),
-      NEXT_CONFIRM_DELAY_MS
-    )
+    const timer = setTimeout(() => setState(showNext), NEXT_CONFIRM_DELAY_MS)
 
     return () => clearTimeout(timer)
-  }, [next])
+  }, [state])
 
   const close = React.useCallback(() => setState(prev => ({ ...prev, open: false })), [])
 

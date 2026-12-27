@@ -8,6 +8,7 @@ import {
   useProcessSummary,
   useProcessSchema,
   useProcessRuns,
+  usePendingProcessNames,
   useStartProcessByName,
   useStopProcessByName,
   usePatchProcessDesiredState,
@@ -345,6 +346,38 @@ describe('processes queries', () => {
       await waitFor(() => expect(onSuccess).toHaveBeenCalledOnce())
       act(() => refuse(refusal))
       await waitFor(() => expect(onError).toHaveBeenCalledWith(refusal))
+    })
+    it('counts every process as pending until its own request ends', async () => {
+      const { result } = renderHook(
+        () => ({
+          start: useStartProcessByName(),
+          stop: useStopProcessByName(),
+          starting: usePendingProcessNames('start'),
+          stopping: usePendingProcessNames('stop'),
+        }),
+        { wrapper: createWrapper() }
+      )
+      const answers: (() => void)[] = []
+      const answerLater = () =>
+        new Promise<never>(resolve => {
+          answers.push(() => resolve({} as never))
+        })
+
+      vi.mocked(stopProcessByName)
+        .mockImplementationOnce(answerLater)
+        .mockImplementationOnce(answerLater)
+      vi.mocked(startProcessByName).mockImplementationOnce(answerLater)
+      act(() => result.current.stop.mutate({ name: 'alpha' }))
+      act(() => result.current.stop.mutate({ name: 'beta' }))
+      act(() => result.current.start.mutate({ name: 'gamma' }))
+      await waitFor(() => expect(answers).toHaveLength(3))
+      expect(result.current.stopping).toEqual(['alpha', 'beta'])
+      expect(result.current.starting).toEqual(['gamma'])
+      act(() => answers[1]?.())
+      await waitFor(() => expect(result.current.stopping).toEqual(['alpha']))
+      act(() => answers[0]?.())
+      await waitFor(() => expect(result.current.stopping).toEqual([]))
+      expect(result.current.starting).toEqual(['gamma'])
     })
     it('needs no callbacks', async () => {
       const { result } = renderHook(() => useStopProcessByName(), { wrapper: createWrapper() })

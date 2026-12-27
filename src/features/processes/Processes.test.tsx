@@ -12,6 +12,7 @@ import {
   makeListEnvelope,
 } from '../../test/factories'
 import {
+  usePendingProcessNames,
   useStartProcessByName,
   useConfiguredProcesses,
   useStopProcessByName,
@@ -60,6 +61,7 @@ vi.mock('../../hooks/queries/processes', () => ({
     data: null,
     isLoading: false,
   })),
+  usePendingProcessNames: vi.fn((): string[] => []),
   useStartProcessByName: vi.fn(() => ({
     mutate: mockStartProcessMutate,
     isPending: false,
@@ -87,6 +89,9 @@ vi.mock('../../stores/websocket', () => ({
     wsClient: mockWsClient,
   })),
 }))
+const mockPendingProcess = (action: 'start' | 'stop', name: string) =>
+  vi.mocked(usePendingProcessNames).mockImplementation(asked => (asked === action ? [name] : []))
+
 const createQueryClient = () =>
   new QueryClient({
     defaultOptions: {
@@ -107,6 +112,7 @@ describe('Processes', () => {
     mockPatchDesiredStateMutate.mockReset()
     mockPatchDesiredStateMutateAsync.mockReset()
     mockPatchDesiredStateMutateAsync.mockReturnValue(new Promise(() => {}))
+    vi.mocked(usePendingProcessNames).mockReturnValue([])
     vi.mocked(useStartProcessByName).mockReturnValue({
       mutate: mockStartProcessMutate,
       isPending: false,
@@ -1782,19 +1788,14 @@ describe('Processes', () => {
         is_one_shot: false,
       }),
     ]
-    const { useConfiguredProcesses, useStartProcessByName } =
-      await import('../../hooks/queries/processes')
+    const { useConfiguredProcesses } = await import('../../hooks/queries/processes')
 
     vi.mocked(useConfiguredProcesses).mockReturnValue({
       data: makeListEnvelope('configured_processes', items),
       isLoading: false,
       refetch: vi.fn(),
     } as never)
-    vi.mocked(useStartProcessByName).mockReturnValue({
-      mutate: mockStartProcessMutate,
-      isPending: true,
-      variables: { name: 'zmq_broker' },
-    } as never)
+    mockPendingProcess('start', 'zmq_broker')
     renderWithProviders(<Processes />)
     await waitFor(() => {
       expect(screen.getByText('zmq_broker')).toBeTruthy()
@@ -1817,19 +1818,14 @@ describe('Processes', () => {
         is_one_shot: false,
       }),
     ]
-    const { useConfiguredProcesses, useStartProcessByName } =
-      await import('../../hooks/queries/processes')
+    const { useConfiguredProcesses } = await import('../../hooks/queries/processes')
 
     vi.mocked(useConfiguredProcesses).mockReturnValue({
       data: makeListEnvelope('configured_processes', items),
       isLoading: false,
       refetch: vi.fn(),
     } as never)
-    vi.mocked(useStartProcessByName).mockReturnValue({
-      mutate: mockStartProcessMutate,
-      isPending: true,
-      variables: { name: 'executor_kraken' },
-    } as never)
+    mockPendingProcess('start', 'executor_kraken')
     renderWithProviders(<Processes />)
     await waitFor(() => {
       expect(screen.getByText('Long-Running Processes')).toBeTruthy()
@@ -1852,19 +1848,14 @@ describe('Processes', () => {
         is_one_shot: true,
       }),
     ]
-    const { useConfiguredProcesses, useStartProcessByName } =
-      await import('../../hooks/queries/processes')
+    const { useConfiguredProcesses } = await import('../../hooks/queries/processes')
 
     vi.mocked(useConfiguredProcesses).mockReturnValue({
       data: makeListEnvelope('configured_processes', items),
       isLoading: false,
       refetch: vi.fn(),
     } as never)
-    vi.mocked(useStartProcessByName).mockReturnValue({
-      mutate: mockStartProcessMutate,
-      isPending: true,
-      variables: { name: 'sync_task' },
-    } as never)
+    mockPendingProcess('start', 'sync_task')
     renderWithProviders(<Processes />)
     await waitFor(() => {
       expect(screen.getByText('Task Processes')).toBeTruthy()
@@ -1900,19 +1891,14 @@ describe('Processes', () => {
         is_one_shot: false,
       }),
     ]
-    const { useConfiguredProcesses, useStopProcessByName } =
-      await import('../../hooks/queries/processes')
+    const { useConfiguredProcesses } = await import('../../hooks/queries/processes')
 
     vi.mocked(useConfiguredProcesses).mockReturnValue({
       data: makeListEnvelope('configured_processes', items),
       isLoading: false,
       refetch: vi.fn(),
     } as never)
-    vi.mocked(useStopProcessByName).mockReturnValue({
-      mutate: mockStopProcessMutate,
-      isPending: true,
-      variables: { name: 'executor_kraken' },
-    } as never)
+    mockPendingProcess('stop', 'executor_kraken')
     renderWithProviders(<Processes />)
     await waitFor(() => {
       expect(screen.getByText('Long-Running Processes')).toBeTruthy()
@@ -1935,19 +1921,14 @@ describe('Processes', () => {
         is_one_shot: true,
       }),
     ]
-    const { useConfiguredProcesses, useStopProcessByName } =
-      await import('../../hooks/queries/processes')
+    const { useConfiguredProcesses } = await import('../../hooks/queries/processes')
 
     vi.mocked(useConfiguredProcesses).mockReturnValue({
       data: makeListEnvelope('configured_processes', items),
       isLoading: false,
       refetch: vi.fn(),
     } as never)
-    vi.mocked(useStopProcessByName).mockReturnValue({
-      mutate: mockStopProcessMutate,
-      isPending: true,
-      variables: { name: 'sync_task' },
-    } as never)
+    mockPendingProcess('stop', 'sync_task')
     renderWithProviders(<Processes />)
     await waitFor(() => {
       expect(screen.getByText('Task Processes')).toBeTruthy()
@@ -2319,16 +2300,7 @@ describe('Processes', () => {
       isLoading: false,
       refetch: vi.fn(),
     } as never)
-    vi.mocked(useStartProcessByName).mockReturnValue({
-      mutate: mockStartProcessMutate,
-      isPending: true,
-      variables: { name: 'executor_kraken_w000000000003' },
-    } as never)
-    vi.mocked(useStopProcessByName).mockReturnValue({
-      mutate: mockStopProcessMutate,
-      isPending: true,
-      variables: { name: 'executor_kraken_w000000000003' },
-    } as never)
+    vi.mocked(usePendingProcessNames).mockReturnValue(['executor_kraken_w000000000003'])
     renderWithProviders(<Processes />)
     await waitFor(() => {
       expect(screen.getByText('Wallet Instances')).toBeTruthy()

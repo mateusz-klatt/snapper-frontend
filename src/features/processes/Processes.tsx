@@ -5,6 +5,7 @@ import { v7 as uuid7 } from 'uuid'
 import { useTranslation } from 'react-i18next'
 import { LiveOnlyNotice } from '../../components/LiveOnlyNotice'
 import {
+  usePendingProcessNames,
   useStartProcessByName,
   useStopProcessByName,
   usePatchProcessDesiredState,
@@ -193,6 +194,8 @@ export const Processes: React.FC = () => {
 
   const startProcess = useStartProcessByName()
   const stopProcess = useStopProcessByName()
+  const startingNames = usePendingProcessNames('start')
+  const stoppingNames = usePendingProcessNames('stop')
   const patchDesiredState = usePatchProcessDesiredState()
   const [pendingRemote, setPendingRemote] = useState<Record<string, RemoteProcessAction>>({})
 
@@ -448,12 +451,12 @@ export const Processes: React.FC = () => {
                 isStarting={
                   process.managed_remotely
                     ? remotePending(process.name, 'enable')
-                    : startProcess.isPending && startProcess.variables?.name === process.name
+                    : startingNames.includes(process.name)
                 }
                 isStopping={
                   process.managed_remotely
                     ? remotePending(process.name, 'disable')
-                    : stopProcess.isPending && stopProcess.variables?.name === process.name
+                    : stoppingNames.includes(process.name)
                 }
                 isRestarting={process.managed_remotely && remotePending(process.name, 'restart')}
                 readOnly={!canControlProcesses}
@@ -557,12 +560,8 @@ export const Processes: React.FC = () => {
                       () => handleStart(instance.name, description)
                     )
                   }
-                  isStarting={
-                    startProcess.isPending && startProcess.variables?.name === instance.name
-                  }
-                  isStopping={
-                    stopProcess.isPending && stopProcess.variables?.name === instance.name
-                  }
+                  isStarting={startingNames.includes(instance.name)}
+                  isStopping={stoppingNames.includes(instance.name)}
                   readOnly={!canControlProcesses}
                 />
               )
@@ -613,10 +612,8 @@ export const Processes: React.FC = () => {
                       () => handleStart(process.name, description)
                     )
                   }
-                  isStarting={
-                    startProcess.isPending && startProcess.variables?.name === process.name
-                  }
-                  isStopping={stopProcess.isPending && stopProcess.variables?.name === process.name}
+                  isStarting={startingNames.includes(process.name)}
+                  isStopping={stoppingNames.includes(process.name)}
                 />
               )
             })}

@@ -171,4 +171,23 @@ describe('useConfirmDialog', () => {
     })
     expect(result.current.dialogProps).toMatchObject({ open: true, title: 'waiting' })
   })
+
+  it('keeps a question that is asked in the moment the pause ends', () => {
+    const { result } = renderHook(() => useConfirmDialog())
+    const options = (title: string) => ({ title, message: 'M', onConfirm: vi.fn() })
+
+    act(() => result.current.openConfirm(options('open')))
+    act(() => result.current.openConfirm(options('waiting')))
+    act(() => result.current.dialogProps.onCancel())
+    act(() => {
+      result.current.openConfirm(options('asked at the end'))
+      vi.advanceTimersByTime(NEXT_CONFIRM_DELAY_MS)
+    })
+    expect(result.current.dialogProps).toMatchObject({ open: true, title: 'asked at the end' })
+    act(() => result.current.dialogProps.onCancel())
+    act(() => {
+      vi.advanceTimersByTime(NEXT_CONFIRM_DELAY_MS)
+    })
+    expect(result.current.dialogProps).toMatchObject({ open: true, title: 'waiting' })
+  })
 })

@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
 import { ThemeSelect } from '../../components/ThemeSelect'
 import {
+  usePendingProcessNames,
   useStartProcessByName,
   useStopProcessByName,
   usePatchProcessDesiredState,
@@ -64,9 +65,8 @@ interface StrategyCardRenderParams {
   canBacktest: boolean
   readOnly: boolean
   health: HealthStatus | undefined
-  activeStrategyProcess: string | null
-  startPending: boolean
-  stopPending: boolean
+  startingNames: string[]
+  stoppingNames: string[]
   remotePending: (name: string, action: RemoteProcessAction) => boolean
   requestRemoteEnable: (name: string) => void
   requestStartStrategy: (name: string, mode: string) => void
@@ -142,7 +142,7 @@ function strategyIsStarting(params: StrategyCardRenderParams): boolean {
     return params.remotePending(params.strategy.name, 'enable')
   }
 
-  return params.startPending && params.activeStrategyProcess === params.strategy.name
+  return params.startingNames.includes(params.strategy.name)
 }
 
 function strategyIsStopping(params: StrategyCardRenderParams): boolean {
@@ -150,7 +150,7 @@ function strategyIsStopping(params: StrategyCardRenderParams): boolean {
     return params.remotePending(params.strategy.name, 'disable')
   }
 
-  return params.stopPending && params.activeStrategyProcess === params.strategy.name
+  return params.stoppingNames.includes(params.strategy.name)
 }
 
 function strategyIsRestarting(params: StrategyCardRenderParams): boolean {
@@ -195,7 +195,6 @@ export const Strategies: React.FC = () => {
   const canBacktest = hasPermission(Permission.MANAGE_BACKTESTS)
   const [strategyModalOpen, setStrategyModalOpen] = useState(false)
   const [backtestStrategyClass, setBacktestStrategyClass] = useState<string | null>(null)
-  const [activeStrategyProcess, setActiveStrategyProcess] = useState<string | null>(null)
   const [healthStatuses, setHealthStatuses] = useState<Record<string, HealthStatus>>({})
   const { openConfirm, dialogProps: confirmDialogProps } = useConfirmDialog()
   const promptLiveGuard = useLiveGuardPrompt(openConfirm)
@@ -206,6 +205,8 @@ export const Strategies: React.FC = () => {
   const isTimeTraveling = useAppStore(s => s.isTimeTraveling)
   const startProcess = useStartProcessByName()
   const stopProcess = useStopProcessByName()
+  const startingNames = usePendingProcessNames('start')
+  const stoppingNames = usePendingProcessNames('stop')
   const patchDesiredState = usePatchProcessDesiredState()
   const [pendingRemote, setPendingRemote] = useState<Record<string, RemoteProcessAction>>({})
   const createProcessConfig = useCreateProcessConfig()
@@ -324,7 +325,6 @@ export const Strategies: React.FC = () => {
             mode: data.executionMode,
           })
           toast.success(t('toast.started', { name: data.processName }))
-          setActiveStrategyProcess(data.processName)
         }
 
         setStrategyModalOpen(false)
@@ -376,7 +376,6 @@ export const Strategies: React.FC = () => {
     { restartNonce, overrideLiveGuard }: RemoteMutationOptions = {}
   ): void => {
     runIfAllowed(remoteActionPermissions(action), () => {
-      setActiveStrategyProcess(name)
       setPendingRemote(prev => ({ ...prev, [name]: action }))
       patchDesiredState
         .mutateAsync({
@@ -400,7 +399,6 @@ export const Strategies: React.FC = () => {
   }
 
   const remoteEnableFailed = (error: Error): void => {
-    setActiveStrategyProcess(null)
     toast.error(t('toast.startFailed', { message: error.message }), {
       duration: 5000,
       icon: '⚠️',
@@ -426,13 +424,10 @@ export const Strategies: React.FC = () => {
   }
 
   const remoteDisableSucceeded = (): void => {
-    setActiveStrategyProcess(null)
     toast.success(t('toast.stopSuccess'), { duration: 3000, icon: '✋' })
   }
 
   const remoteDisableFailed = (processName: string, error: Error): void => {
-    setActiveStrategyProcess(null)
-
     if (
       promptLiveGuard(error, processName, () =>
         confirmRemoteDisable(processName, { overrideLiveGuard: true })
@@ -475,7 +470,6 @@ export const Strategies: React.FC = () => {
   }
 
   const remoteRestartFailed = (error: Error): void => {
-    setActiveStrategyProcess(null)
     toast.error(t('toast.restartFailed', { message: error.message }), {
       duration: 5000,
       icon: '⚠️',
@@ -509,7 +503,6 @@ export const Strategies: React.FC = () => {
 
   const handleStartStrategy = (processName: string, mode: string) => {
     runIfAllowed([Permission.START_STRATEGIES], () => {
-      setActiveStrategyProcess(processName)
       startProcess.mutate(
         {
           name: processName,
@@ -524,7 +517,6 @@ export const Strategies: React.FC = () => {
             void queryClient.invalidateQueries({ queryKey: ['strategies'] })
           },
           onError: (error: Error) => {
-            setActiveStrategyProcess(null)
             const errorMessage = error.message.toLowerCase()
 
             if (errorMessage.includes('already running')) {
@@ -556,12 +548,10 @@ export const Strategies: React.FC = () => {
 
   const handleStopStrategy = (processName: string, overrideLiveGuard?: true) => {
     runIfAllowed([Permission.STOP_STRATEGIES], () => {
-      setActiveStrategyProcess(processName)
       stopProcess.mutate(
         { name: processName, ...(overrideLiveGuard === undefined ? {} : { overrideLiveGuard }) },
         {
           onSuccess: () => {
-            setActiveStrategyProcess(null)
             toast.success(t('toast.stopSuccess'), {
               duration: 3000,
               icon: '✋',
@@ -570,8 +560,6 @@ export const Strategies: React.FC = () => {
           },
           onError: (error: Error) => {
             if (promptLiveGuard(error, processName, () => handleStopStrategy(processName, true))) {
-              setActiveStrategyProcess(null)
-
               return
             }
 
@@ -582,10 +570,6 @@ export const Strategies: React.FC = () => {
                 duration: 4000,
                 icon: '⚠️',
               })
-
-              if (activeStrategyProcess === processName) {
-                setActiveStrategyProcess(null)
-              }
             } else if (errorMessage.includes('network') || errorMessage.includes('timeout')) {
               toast.error(t('toast.networkError'), {
                 duration: 5000,
@@ -680,9 +664,8 @@ export const Strategies: React.FC = () => {
                 canBacktest,
                 readOnly,
                 health: healthStatuses[strategy.name],
-                activeStrategyProcess,
-                startPending: startProcess.isPending,
-                stopPending: stopProcess.isPending,
+                startingNames,
+                stoppingNames,
                 remotePending,
                 requestRemoteEnable,
                 requestStartStrategy,

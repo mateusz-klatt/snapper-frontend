@@ -1,5 +1,11 @@
 import React from 'react'
-import { useQuery, useMutation, useQueryClient, type QueryClient } from '@tanstack/react-query'
+import {
+  useQuery,
+  useMutation,
+  useMutationState,
+  useQueryClient,
+  type QueryClient,
+} from '@tanstack/react-query'
 import {
   getProcessSchema,
   createProcessConfig,
@@ -46,10 +52,25 @@ function invalidateProcessLifecycle(queryClient: QueryClient, variables: { name:
   invalidateProcessLists(queryClient)
 }
 
+const localProcessKey = (action: 'start' | 'stop') => ['process', action]
+
+/**
+ * Names of the processes whose own start or stop still waits for an answer.
+ *
+ * The pending state of a mutation describes only its latest request. It would
+ * free the buttons of one process as soon as another one is started or stopped.
+ */
+export const usePendingProcessNames = (action: 'start' | 'stop'): string[] =>
+  useMutationState({
+    filters: { mutationKey: localProcessKey(action), status: 'pending' },
+    select: ({ state }) => (state.variables as { name: string }).name,
+  })
+
 export const useStartProcessByName = () => {
   const queryClient = useQueryClient()
 
   return useMutation({
+    mutationKey: localProcessKey('start'),
     mutationFn: ({
       name,
       mode,
@@ -93,6 +114,7 @@ export const useStopProcessByName = () => {
   const queryClient = useQueryClient()
 
   const mutation = useMutation({
+    mutationKey: localProcessKey('stop'),
     mutationFn: ({ name, overrideLiveGuard }: StopProcessVariables) =>
       stopProcessByName(name, overrideLiveGuard),
     retry: retryUnlessGuarded,
