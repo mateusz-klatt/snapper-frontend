@@ -320,6 +320,40 @@ describe('processes queries', () => {
       }
     })
   })
+  describe('useStopProcessByName with overlapping requests', () => {
+    const refusal = new APIError('refused', 409, 'Conflict', {
+      error_code: 'live_strategy_exposed',
+    })
+
+    it('reports a refusal although another stop has started since', async () => {
+      const { result } = renderHook(() => useStopProcessByName(), { wrapper: createWrapper() })
+
+      let refuse: (error: Error) => void = () => {}
+
+      const onError = vi.fn()
+      const onSuccess = vi.fn()
+
+      vi.mocked(stopProcessByName).mockImplementationOnce(
+        () =>
+          new Promise((_resolve, reject) => {
+            refuse = reject
+          })
+      )
+      act(() => result.current.mutate({ name: 'alpha' }, { onError }))
+      await waitFor(() => expect(stopProcessByName).toHaveBeenCalledWith('alpha', undefined))
+      act(() => result.current.mutate({ name: 'beta' }, { onSuccess }))
+      await waitFor(() => expect(onSuccess).toHaveBeenCalledOnce())
+      act(() => refuse(refusal))
+      await waitFor(() => expect(onError).toHaveBeenCalledWith(refusal))
+    })
+    it('needs no callbacks', async () => {
+      const { result } = renderHook(() => useStopProcessByName(), { wrapper: createWrapper() })
+
+      vi.mocked(stopProcessByName).mockRejectedValueOnce(refusal)
+      act(() => result.current.mutate({ name: 'alpha' }))
+      await waitFor(() => expect(result.current.isError).toBe(true))
+    })
+  })
   describe('usePatchProcessDesiredState', () => {
     it('patches desired state and invalidates queries', async () => {
       const { result } = renderHook(() => usePatchProcessDesiredState(), {

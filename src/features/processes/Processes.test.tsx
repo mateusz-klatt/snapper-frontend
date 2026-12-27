@@ -2733,18 +2733,21 @@ describe('Processes', () => {
     }
   })
   describe('live guard', () => {
-    const renderStrategy = (managedRemotely: boolean) => {
+    const renderStrategy = (managedRemotely: boolean, names = ['strategy_guarded']) => {
       vi.mocked(useConfiguredProcesses).mockReturnValue({
-        data: makeListEnvelope('configured_processes', [
-          makeConfiguredProcess({
-            name: 'strategy_guarded',
-            running: true,
-            lifecycle: 'long_running',
-            role: 'core',
-            managed_remotely: managedRemotely,
-            coordinator: managedRemotely ? 'coord-1' : null,
-          }),
-        ]),
+        data: makeListEnvelope(
+          'configured_processes',
+          names.map(name =>
+            makeConfiguredProcess({
+              name,
+              running: true,
+              lifecycle: 'long_running',
+              role: 'core',
+              managed_remotely: managedRemotely,
+              coordinator: managedRemotely ? 'coord-1' : null,
+            })
+          )
+        ),
         isLoading: false,
         refetch: vi.fn(),
       } as never)
@@ -2768,6 +2771,40 @@ describe('Processes', () => {
         { name: 'strategy_guarded', overrideLiveGuard: true },
         expect.anything()
       )
+    })
+    it('keeps an open question when the refusal for another strategy arrives late', async () => {
+      let refuse: (error: Error) => void = () => {}
+
+      mockPatchDesiredStateMutateAsync
+        .mockImplementationOnce(
+          () =>
+            new Promise((_resolve, reject) => {
+              refuse = reject
+            })
+        )
+        .mockResolvedValue(undefined)
+      renderStrategy(true, ['strategy_alpha', 'strategy_beta'])
+      const [stopAlpha, stopBeta] = await screen.findAllByRole('button', { name: /^stop$/i })
+
+      fireEvent.click(stopAlpha as HTMLElement)
+      fireEvent.click(await screen.findByRole('button', { name: /confirm/i }))
+      fireEvent.click(stopBeta as HTMLElement)
+      const confirm = await screen.findByRole('button', { name: /confirm/i })
+
+      await act(async () => refuse(refusal))
+      expect(screen.queryByText('Stop strategy_alpha anyway?')).toBeNull()
+      fireEvent.click(confirm)
+      expect(mockPatchDesiredStateMutateAsync).toHaveBeenLastCalledWith({
+        name: 'strategy_beta',
+        body: { action: 'disable' },
+      })
+      expect(await screen.findByText('Stop strategy_alpha anyway?')).toBeTruthy()
+      fireEvent.click(screen.getByRole('button', { name: /confirm/i }))
+      expect(mockPatchDesiredStateMutateAsync).toHaveBeenLastCalledWith({
+        name: 'strategy_alpha',
+        body: { action: 'disable' },
+        overrideLiveGuard: true,
+      })
     })
     it('offers to disable a remote live strategy anyway after a refusal', async () => {
       mockPatchDesiredStateMutateAsync.mockRejectedValueOnce(refusal)

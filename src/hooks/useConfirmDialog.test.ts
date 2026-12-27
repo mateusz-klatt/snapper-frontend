@@ -1,8 +1,16 @@
 import { renderHook, act } from '@testing-library/react'
-import { describe, it, expect, vi } from 'vitest'
-import { useConfirmDialog } from './useConfirmDialog'
+import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest'
+import { NEXT_CONFIRM_DELAY_MS, useConfirmDialog } from './useConfirmDialog'
 
 describe('useConfirmDialog', () => {
+  beforeEach(() => {
+    vi.useFakeTimers()
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
   it('starts closed with empty title and message', () => {
     const { result } = renderHook(() => useConfirmDialog())
 
@@ -111,7 +119,7 @@ describe('useConfirmDialog', () => {
     expect(onConfirm).not.toHaveBeenCalled()
   })
 
-  it('openConfirm replaces the previous callback', () => {
+  it('openConfirm keeps an open question and asks the next one after it', () => {
     const { result } = renderHook(() => useConfirmDialog())
     const first = vi.fn()
     const second = vi.fn()
@@ -123,12 +131,44 @@ describe('useConfirmDialog', () => {
     act(() => {
       result.current.openConfirm({ title: 'T2', message: 'M2', onConfirm: second })
     })
+    expect(result.current.dialogProps.title).toBe('T')
 
     act(() => {
       result.current.dialogProps.onConfirm()
     })
 
+    expect(first).toHaveBeenCalledOnce()
+    expect(second).not.toHaveBeenCalled()
+    expect(result.current.dialogProps.open).toBe(false)
+
+    act(() => {
+      vi.advanceTimersByTime(NEXT_CONFIRM_DELAY_MS)
+    })
+    expect(result.current.dialogProps).toMatchObject({ open: true, title: 'T2', message: 'M2' })
+
+    act(() => {
+      result.current.dialogProps.onConfirm()
+    })
     expect(second).toHaveBeenCalledOnce()
-    expect(first).not.toHaveBeenCalled()
+  })
+
+  it('shows a question that is asked during the pause first', () => {
+    const { result } = renderHook(() => useConfirmDialog())
+    const ask = (title: string) =>
+      act(() => result.current.openConfirm({ title, message: 'M', onConfirm: vi.fn() }))
+
+    ask('open')
+    ask('waiting')
+    act(() => result.current.dialogProps.onCancel())
+    ask('asked in the pause')
+    act(() => {
+      vi.advanceTimersByTime(NEXT_CONFIRM_DELAY_MS)
+    })
+    expect(result.current.dialogProps.title).toBe('asked in the pause')
+    act(() => result.current.dialogProps.onCancel())
+    act(() => {
+      vi.advanceTimersByTime(NEXT_CONFIRM_DELAY_MS)
+    })
+    expect(result.current.dialogProps).toMatchObject({ open: true, title: 'waiting' })
   })
 })
