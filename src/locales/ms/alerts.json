@@ -10,12 +10,21 @@
   },
   "alertType": {
     "critical_system_error": "Ralat sistem",
+    "drift": "Penyimpangan portfolio",
+    "live_halt_latched": "Dagangan langsung dihentikan",
     "margin_warning": "Amaran margin",
     "order_fill_full": "Pesanan dilaksanakan sepenuhnya",
     "order_rejected": "Pesanan ditolak",
+    "order_unknown": "Status pesanan tidak diketahui",
     "position_stop_loss_fired": "Henti rugi dicetuskan"
   },
   "argument": {
+    "halt": {
+      "none": "tiada",
+      "none_confirmed": "tiada disahkan",
+      "pending": "menunggu",
+      "unknown": "tidak diketahui"
+    },
     "reason": {
       "ambiguous": "Respons bursa yang tidak jelas",
       "unknown": "Sebab tidak diketahui"
@@ -32,13 +41,42 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} melaporkan {{2}} selama {{3}} heartbeat berturut-turut",
+    "live_halt_kept_order_cancelled": "Pesanan pengurangan yang dikekalkan sebelum ini {{0}} {{1}} ({{2}}) telah dibatalkan semasa hentian langsung ({{3}}).",
+    "live_halt_kept_reduce_only_cancelled": "Pesanan pengurangan yang dikekalkan sebelum ini {{0}} {{1}} reduce-only ({{2}}) telah dibatalkan semasa hentian langsung ({{3}}).",
+    "live_halt_protection_incomplete": "Pesanan perlindungan dibatalkan: {{0}}. Inventori bursa atau keputusan akhir pembatalan masih tidak diketahui. Posisi terbuka: {{1}}.",
+    "live_halt_protection_incomplete_kept": "Pesanan perlindungan dibatalkan: {{0}}. Inventori bursa atau keputusan akhir pembatalan masih tidak diketahui. Posisi terbuka: {{1}}. Pesanan pengurangan dikekalkan: {{2}}.",
+    "live_halt_protection_known": "Pesanan perlindungan dibatalkan: {{0}}. Posisi terbuka: {{1}}.",
+    "live_halt_protection_known_kept": "Pesanan perlindungan dibatalkan: {{0}}. Posisi terbuka: {{1}}. Pesanan pengurangan dikekalkan: {{2}}.",
+    "live_halt_protection_partial": "Pesanan perlindungan dibatalkan: {{0}} (keputusan lain: {{1}}). Inventori bursa atau keputusan akhir pembatalan masih tidak diketahui. Posisi terbuka: {{2}}.",
+    "live_halt_protection_partial_kept": "Pesanan perlindungan dibatalkan: {{0}} (keputusan lain: {{1}}). Inventori bursa atau keputusan akhir pembatalan masih tidak diketahui. Posisi terbuka: {{2}}. Pesanan pengurangan dikekalkan: {{3}}.",
+    "live_loss_equity_unknown": "Dompet {{0}} tiada sampel ekuiti sah selama 2 minit. Pendedahan baharu disekat. Selepas 15 minit dagangan langsung berhenti jika akaun mungkin memegang pendedahan.",
+    "live_loss_funding_unconfirmed": "Catatan lejar Kraken {{0}} ({{1}}) memindahkan {{2}} {{3}}. Pendedahan baharu disekat sehingga pentadbir mengesahkan jumlah EUR. Selepas 15 minit dagangan langsung berhenti jika akaun mungkin memegang pendedahan.",
+    "live_trading_stopped": "Hentian langsung telah dikunci. Pesanan langsung yang aktif sedang dibatalkan. Keputusan pembatalan perlindungan sedang menunggu. Posisi terbuka tidak diketahui.",
+    "live_wallet_credential_changed": "Mulakan semula pelaksana Kraken untuk dompet {{0}} sebelum ia boleh berdagang atau membuat penyelesaian.",
+    "live_wallet_exits_held_back": "Kraken melaporkan {{0}} dilaksanakan untuk pesanan {{1}}, tetapi peristiwa isian menunjukkan {{2}}. Tuntutan penuh dikekalkan dan keluar aset melebihi baki menunggu penyelarasan rekod.",
+    "live_wallet_exits_held_back_stated": "Kraken melaporkan {{0}} dilaksanakan untuk pesanan {{1}}, tetapi peristiwa isian menunjukkan {{2}}. Kumulatif direkodkan ialah {{3}}. Tuntutan penuh dikekalkan dan keluar aset melebihi baki menunggu penyelarasan.",
+    "live_wallet_exits_held_back_unusable": "Pesanan {{0}} mempunyai jumlah pelaksanaan akhir yang tidak boleh digunakan. Tuntutan penuh dikekalkan dan keluar aset melebihi baki menunggu penyelarasan.",
+    "live_wallet_order_id_unstored": "Kraken menerima pesanan {{0}}, tetapi Snapper tidak dapat menyimpan ID pesanan Kraken tersebut.",
+    "live_wallet_order_not_settled": "Kraken melaporkan pesanan {{0}} {{1}} telah diisi lebih daripada 10 minit lalu. Ia masih menggunakan kapasiti dompet langsung.",
+    "live_wallet_unsent_order": "Pesanan {{0}} tidak pernah dihantar ke Kraken, tetapi selama lebih 10 minit Snapper tidak dapat menamatkannya. Bahagian dompetnya kekal disekat. Semak log pelaksana Kraken dan mulakan semula pelaksana. Jika tidak membantu, lepaskan pesanan dengan live-wallet-release.",
     "margin_warning": "{{0}} {{1}} {{2}} disekat oleh margin: {{3}}",
+    "order_cancel_unknown": "Pembatalan {{0}} ({{1}}) status tidak diketahui: {{2}} — pengesahan bursa masih menunggu, jangan anggap pesanan telah dibatalkan",
     "order_fill_full": "{{0}} {{1}} {{2}} @ {{3}} dilaksanakan di {{4}}",
     "order_fill_full_quoted": "{{0}} {{1}} {{2}} @ {{3}} dilaksanakan di {{4}}",
+    "order_manual_check": "{{0}} {{1}} {{2}}: {{3}} mempunyai pesanan ini, tetapi rekod Snapper sendiri bercanggah dengannya, jadi Snapper tidak menguruskannya. Semak pesanan di bursa.",
     "order_rejected": "{{0}} {{1}} {{2}} ditolak: {{3}}",
     "order_unknown": "{{0}} {{1}} {{2}} status tidak diketahui: {{3}} — pengesahan dengan platform masih belum selesai, jangan anggap posisi telah ditutup",
     "order_unknown_unresolved": "{{0}} {{1}} {{2}} status tidak diketahui: {{3}} — pengesahan dengan platform masih belum selesai, jangan anggap posisi telah ditutup",
-    "position_stop_loss_fired": "Henti rugi dicetuskan pada {{0}} ({{1}})"
+    "portfolio_drift_detected": "Penyimpangan portfolio dikesan pada {{0}} untuk dompet {{1}} selepas {{2}} ketidakpadanan penuh berturut-turut",
+    "portfolio_drift_resolved": "Penyimpangan portfolio diselesaikan pada {{0}} untuk dompet {{1}}: penyelarasan sepadan",
+    "portfolio_drift_resolved_reason": "Penyimpangan portfolio diselesaikan pada {{0}} untuk dompet {{1}}: {{2}}",
+    "position_stop_loss_fired": "Henti rugi dicetuskan pada {{0}} ({{1}})",
+    "strategy_close_pair_manual": "{{0}} berhenti mencuba menutup satu kaki pasangan terputus, {{1}} pada {{2}}: {{3}}. Kaki tersebut terbuka dan tiada lindung nilai. Pengendali mesti menutupnya.",
+    "strategy_close_pair_waiting": "{{0}} masih belum dapat menutup satu kaki pasangan terputus, {{1}} pada {{2}}: {{3}}. Kaki tersebut terbuka dan tiada lindung nilai. Snapper masih mencuba.",
+    "strategy_close_refused": "{{0}} tidak dapat menutup {{1}} pada {{2}}: {{3}}. Posisi mungkin masih terbuka.",
+    "strategy_stop_ended": "Pelan {{0}} untuk {{1}} pada {{2}} telah tamat tanpa menutup posisi: {{3}}. Semak posisi, kemudian tetapkan stop baharu atau tutup secara manual.",
+    "strategy_stop_ended_durable": "Pelan {{0}} untuk {{1}} pada {{2}} telah tamat tanpa menutup posisi. Semak posisi dan log pelan, kemudian tetapkan stop baharu atau tutup secara manual.",
+    "strategy_stop_waiting": "Pelan {{0}} untuk {{1}} pada {{2}} masih belum dapat menutup posisi: {{3}}. Snapper mencuba lagi selagi harga melepasi stop. Semak posisi dan had, atau tutup secara manual."
   },
   "detail": {
     "navTitle": "Butiran amaran",
@@ -71,10 +109,27 @@
   },
   "title": {
     "critical_system_error": "Sistem merosot: {{0}}",
+    "live_halt_kept_order_cancelled": "Pesanan dikekalkan semasa hentian langsung dibatalkan",
+    "live_halt_protection_update": "Kemas kini perlindungan hentian langsung",
+    "live_loss_equity_unknown": "Ekuiti akaun langsung tidak diketahui",
+    "live_loss_funding_unconfirmed": "Pembiayaan akaun langsung memerlukan pengesahan",
+    "live_trading_stopped": "Dagangan langsung dihentikan",
+    "live_wallet_credential_changed": "Kelayakan dompet Kraken berubah",
+    "live_wallet_exits_held_back": "Keluar dompet langsung ditahan",
+    "live_wallet_order_id_unstored": "ID pesanan Kraken tidak dapat disimpan",
+    "live_wallet_order_not_settled": "Pesanan dompet langsung belum dijelaskan",
+    "live_wallet_unsent_order": "Pesanan Kraken belum dihantar masih menyekat ruang dompet",
     "margin_warning": "Amaran margin",
+    "order_cancel_unknown": "Status pembatalan pesanan tidak diketahui",
     "order_fill_full": "Pesanan dilaksanakan sepenuhnya",
+    "order_manual_check": "Pesanan memerlukan semakan manual",
     "order_rejected": "Pesanan ditolak",
     "order_unknown": "Status pesanan tidak diketahui",
-    "position_stop_loss_fired": "Henti rugi dicetuskan"
+    "portfolio_drift_detected": "Penyimpangan portfolio dikesan",
+    "portfolio_drift_resolved": "Penyimpangan portfolio diselesaikan",
+    "position_stop_loss_fired": "Henti rugi dicetuskan",
+    "strategy_close_refused": "Penutupan strategi ditolak",
+    "strategy_stop_ended": "Stop tamat",
+    "strategy_stop_waiting": "Stop menunggu"
   }
 }

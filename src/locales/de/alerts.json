@@ -10,12 +10,21 @@
   },
   "alertType": {
     "critical_system_error": "Systemfehler",
+    "drift": "Portfolioabweichung",
+    "live_halt_latched": "Live-Handel gestoppt",
     "margin_warning": "Margin-Warnung",
     "order_fill_full": "Order ausgeführt",
     "order_rejected": "Order abgelehnt",
+    "order_unknown": "Orderstatus unbekannt",
     "position_stop_loss_fired": "Stop-Loss ausgelöst"
   },
   "argument": {
+    "halt": {
+      "none": "keine",
+      "none_confirmed": "keine bestätigt",
+      "pending": "ausstehend",
+      "unknown": "unbekannt"
+    },
     "reason": {
       "ambiguous": "Mehrdeutige Antwort der Börse",
       "unknown": "Unbekannter Grund"
@@ -32,13 +41,42 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} meldet {{2}} für {{3}} aufeinanderfolgende Heartbeats",
+    "live_halt_kept_order_cancelled": "Die zuvor beibehaltene reduzierende Order {{0}} {{1}} ({{2}}) wurde während des Live-Stopps storniert ({{3}}).",
+    "live_halt_kept_reduce_only_cancelled": "Die zuvor beibehaltene reduzierende Order {{0}} {{1}} reduce-only ({{2}}) wurde während des Live-Stopps storniert ({{3}}).",
+    "live_halt_protection_incomplete": "Stornierte Schutzorders: {{0}}. Börsenbestand oder endgültige Stornierungsergebnisse bleiben unbekannt. Offene Positionen: {{1}}.",
+    "live_halt_protection_incomplete_kept": "Stornierte Schutzorders: {{0}}. Börsenbestand oder endgültige Stornierungsergebnisse bleiben unbekannt. Offene Positionen: {{1}}. Beibehaltene reduzierende Orders: {{2}}.",
+    "live_halt_protection_known": "Stornierte Schutzorders: {{0}}. Offene Positionen: {{1}}.",
+    "live_halt_protection_known_kept": "Stornierte Schutzorders: {{0}}. Offene Positionen: {{1}}. Beibehaltene reduzierende Orders: {{2}}.",
+    "live_halt_protection_partial": "Stornierte Schutzorders: {{0}} (weitere Ergebnisse: {{1}}). Börsenbestand oder endgültige Stornierungsergebnisse bleiben unbekannt. Offene Positionen: {{2}}.",
+    "live_halt_protection_partial_kept": "Stornierte Schutzorders: {{0}} (weitere Ergebnisse: {{1}}). Börsenbestand oder endgültige Stornierungsergebnisse bleiben unbekannt. Offene Positionen: {{2}}. Beibehaltene reduzierende Orders: {{3}}.",
+    "live_loss_equity_unknown": "Für Wallet {{0}} liegt seit 2 Minuten kein gültiger Eigenkapitalwert vor. Neue Positionen sind blockiert. Nach 15 Minuten stoppt der Live-Handel, falls das Konto Risiko halten könnte.",
+    "live_loss_funding_unconfirmed": "Kraken-Buchungseintrag {{0}} ({{1}}) bewegte {{2}} {{3}}. Neue Positionen sind blockiert, bis ein Administrator den EUR-Betrag bestätigt. Nach 15 Minuten stoppt der Live-Handel, falls das Konto Risiko halten könnte.",
+    "live_trading_stopped": "Der Live-Handelsstopp wurde verriegelt. Aktive Live-Orders werden storniert. Die Ergebnisse der Schutzstornierungen stehen aus. Offene Positionen sind unbekannt.",
+    "live_wallet_credential_changed": "Starten Sie den Kraken-Executor für Wallet {{0}} neu, bevor gehandelt oder abgerechnet werden kann.",
+    "live_wallet_exits_held_back": "Kraken meldete {{0}} ausgeführt für Order {{1}}, aber die Ausführungsereignisse zeigen {{2}}. Der volle Anspruch bleibt bestehen, und größere Ausstiege dieses Vermögenswerts warten bis zum Abgleich.",
+    "live_wallet_exits_held_back_stated": "Kraken meldete {{0}} ausgeführt für Order {{1}}, aber die Ausführungsereignisse zeigen {{2}}. Die erfasste Summe beträgt {{3}}. Der volle Anspruch bleibt bestehen, und größere Ausstiege dieses Vermögenswerts warten bis zum Abgleich.",
+    "live_wallet_exits_held_back_unusable": "Order {{0}} hat eine unbrauchbare endgültige Ausführungssumme. Der volle Anspruch bleibt bestehen, und größere Ausstiege dieses Vermögenswerts warten bis zum Abgleich.",
+    "live_wallet_order_id_unstored": "Kraken hat Order {{0}} angenommen, aber Snapper konnte die Kraken-Order-ID nicht speichern.",
+    "live_wallet_order_not_settled": "Kraken meldete {{0}}-Order {{1}} vor mehr als 10 Minuten als ausgeführt. Sie belegt weiterhin Live-Wallet-Kapazität.",
+    "live_wallet_unsent_order": "Order {{0}} wurde nie an Kraken gesendet, konnte von Snapper aber seit über 10 Minuten nicht beendet werden. Ihr Anteil an der Wallet bleibt blockiert. Prüfen Sie das Kraken-Executor-Log für diese Order und starten Sie den Executor neu. Hilft das nicht, geben Sie die Order mit live-wallet-release frei.",
     "margin_warning": "{{0}} {{1}} {{2}} wegen Margin blockiert: {{3}}",
+    "order_cancel_unknown": "Stornierung {{0}} ({{1}}) Status unbekannt: {{2}} — Börsenprüfung ausstehend, gehen Sie nicht davon aus, dass die Order storniert ist",
     "order_fill_full": "{{0}} {{1}} {{2}} @ {{3}} ausgeführt auf {{4}}",
     "order_fill_full_quoted": "{{0}} {{1}} {{2}} @ {{3}} ausgeführt auf {{4}}",
+    "order_manual_check": "{{0}} {{1}} {{2}}: {{3}} führt diese Order, aber Snappers eigener Datensatz widerspricht ihr, sodass Snapper sie nicht verwaltet. Prüfen Sie die Order an der Börse.",
     "order_rejected": "{{0}} {{1}} {{2}} abgelehnt: {{3}}",
     "order_unknown": "{{0}} {{1}} {{2}} hat einen unbekannten Status: {{3}} — die Verifizierung durch die Handelsplattform steht noch aus; gehen Sie nicht davon aus, dass die Position geschlossen ist",
     "order_unknown_unresolved": "{{0}} {{1}} {{2}} hat einen unbekannten Status: {{3}} — die Verifizierung durch die Handelsplattform steht noch aus; gehen Sie nicht davon aus, dass die Position geschlossen ist",
-    "position_stop_loss_fired": "Stop-Loss ausgelöst für {{0}} ({{1}})"
+    "portfolio_drift_detected": "Portfolioabweichung auf {{0}} für Wallet {{1}} nach {{2}} aufeinanderfolgenden vollständigen Abweichungen erkannt",
+    "portfolio_drift_resolved": "Portfolioabweichung auf {{0}} für Wallet {{1}} behoben: Abgleich stimmt überein",
+    "portfolio_drift_resolved_reason": "Portfolioabweichung auf {{0}} für Wallet {{1}} behoben: {{2}}",
+    "position_stop_loss_fired": "Stop-Loss ausgelöst für {{0}} ({{1}})",
+    "strategy_close_pair_manual": "{{0}} hat aufgehört zu versuchen, ein Bein eines unterbrochenen Paares zu schließen, {{1}} auf {{2}}: {{3}}. Das Bein ist offen und ungesichert. Ein Operator muss es schließen.",
+    "strategy_close_pair_waiting": "{{0}} kann ein Bein eines unterbrochenen Paares noch nicht schließen, {{1}} auf {{2}}: {{3}}. Das Bein ist offen und ungesichert. Snapper versucht es weiter.",
+    "strategy_close_refused": "{{0}} konnte {{1}} auf {{2}} nicht schließen: {{3}}. Die Position ist möglicherweise noch offen.",
+    "strategy_stop_ended": "Der {{0}}-Plan für {{1}} auf {{2}} wurde beendet, ohne die Position zu schließen: {{3}}. Prüfen Sie die Position und setzen Sie einen neuen Stop oder schließen Sie manuell.",
+    "strategy_stop_ended_durable": "Der {{0}}-Plan für {{1}} auf {{2}} wurde beendet, ohne die Position zu schließen. Prüfen Sie die Position und das Plan-Log und setzen Sie einen neuen Stop oder schließen Sie manuell.",
+    "strategy_stop_waiting": "Der {{0}}-Plan für {{1}} auf {{2}} kann die Position noch nicht schließen: {{3}}. Snapper versucht es erneut, solange der Preis jenseits des Stops liegt. Prüfen Sie Position und Limits oder schließen Sie manuell."
   },
   "detail": {
     "navTitle": "Alarmdetails",
@@ -71,10 +109,27 @@
   },
   "title": {
     "critical_system_error": "System beeinträchtigt: {{0}}",
+    "live_halt_kept_order_cancelled": "Beibehaltene Live-Stopp-Order storniert",
+    "live_halt_protection_update": "Schutzstatus nach Live-Handelsstopp",
+    "live_loss_equity_unknown": "Eigenkapital des Live-Kontos unbekannt",
+    "live_loss_funding_unconfirmed": "Kontobewegung auf Live-Konto erfordert Bestätigung",
+    "live_trading_stopped": "Live-Handel gestoppt",
+    "live_wallet_credential_changed": "Zugangsdaten der Kraken-Wallet geändert",
+    "live_wallet_exits_held_back": "Ausstiege der Live-Wallet zurückgehalten",
+    "live_wallet_order_id_unstored": "Kraken-Order-ID konnte nicht gespeichert werden",
+    "live_wallet_order_not_settled": "Order der Live-Wallet nicht abgerechnet",
+    "live_wallet_unsent_order": "Nicht gesendete Kraken-Order blockiert weiterhin Wallet-Kapazität",
     "margin_warning": "Margin-Warnung",
+    "order_cancel_unknown": "Stornierungsstatus der Order unbekannt",
     "order_fill_full": "Order ausgeführt",
+    "order_manual_check": "Order erfordert manuelle Prüfung",
     "order_rejected": "Order abgelehnt",
     "order_unknown": "Orderstatus unbekannt",
-    "position_stop_loss_fired": "Stop-Loss ausgelöst"
+    "portfolio_drift_detected": "Portfolioabweichung erkannt",
+    "portfolio_drift_resolved": "Portfolioabweichung behoben",
+    "position_stop_loss_fired": "Stop-Loss ausgelöst",
+    "strategy_close_refused": "Strategie-Schließung abgelehnt",
+    "strategy_stop_ended": "Stop beendet",
+    "strategy_stop_waiting": "Stop wartet"
   }
 }

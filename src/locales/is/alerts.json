@@ -10,12 +10,21 @@
   },
   "alertType": {
     "critical_system_error": "Kerfisvilla",
+    "drift": "Frávik eignasafns",
+    "live_halt_latched": "Raunviðskipti stöðvuð",
     "margin_warning": "Viðvörun um tryggingarfé",
     "order_fill_full": "Fyrirmæli framkvæmd",
     "order_rejected": "Fyrirmælum hafnað",
+    "order_unknown": "Staða fyrirmæla óþekkt",
     "position_stop_loss_fired": "Stop-loss virkjað"
   },
   "argument": {
+    "halt": {
+      "none": "engar",
+      "none_confirmed": "ekkert staðfest",
+      "pending": "í bið",
+      "unknown": "óþekkt"
+    },
     "reason": {
       "ambiguous": "Óljóst svar kauphallar",
       "unknown": "Óþekkt ástæða"
@@ -32,13 +41,42 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} tilkynnti {{2}} í {{3}} heartbeat-merkjum í röð",
+    "live_halt_kept_order_cancelled": "Minnkandi fyrirmæli {{0}} {{1}} ({{2}}) sem áður voru varðveitt voru afturkölluð í stöðvun raunviðskipta ({{3}}).",
+    "live_halt_kept_reduce_only_cancelled": "Minnkandi fyrirmæli {{0}} {{1}} reduce-only ({{2}}) sem áður voru varðveitt voru afturkölluð í stöðvun raunviðskipta ({{3}}).",
+    "live_halt_protection_incomplete": "Afturkölluð verndarfyrirmæli: {{0}}. Eignastaða hjá kauphöll eða endanlegar niðurstöður afturköllunar eru enn óþekktar. Opnar stöður: {{1}}.",
+    "live_halt_protection_incomplete_kept": "Afturkölluð verndarfyrirmæli: {{0}}. Eignastaða hjá kauphöll eða endanlegar niðurstöður afturköllunar eru enn óþekktar. Opnar stöður: {{1}}. Varðveitt minnkandi fyrirmæli: {{2}}.",
+    "live_halt_protection_known": "Afturkölluð verndarfyrirmæli: {{0}}. Opnar stöður: {{1}}.",
+    "live_halt_protection_known_kept": "Afturkölluð verndarfyrirmæli: {{0}}. Opnar stöður: {{1}}. Varðveitt minnkandi fyrirmæli: {{2}}.",
+    "live_halt_protection_partial": "Afturkölluð verndarfyrirmæli: {{0}} (aðrar niðurstöður: {{1}}). Eignastaða hjá kauphöll eða endanlegar niðurstöður afturköllunar eru enn óþekktar. Opnar stöður: {{2}}.",
+    "live_halt_protection_partial_kept": "Afturkölluð verndarfyrirmæli: {{0}} (aðrar niðurstöður: {{1}}). Eignastaða hjá kauphöll eða endanlegar niðurstöður afturköllunar eru enn óþekktar. Opnar stöður: {{2}}. Varðveitt minnkandi fyrirmæli: {{3}}.",
+    "live_loss_equity_unknown": "Veski {{0}} hefur enga gilda eiginfjármælingu í 2 mínútur. Ný áhætta er lokuð. Eftir 15 mínútur stöðvast raunviðskipti ef reikningurinn gæti borið áhættu.",
+    "live_loss_funding_unconfirmed": "Færsla í höfuðbók Kraken {{0}} ({{1}}) færði {{2}} {{3}}. Ný áhætta er lokuð þar til stjórnandi staðfestir EUR-upphæðina. Eftir 15 mínútur stöðvast raunviðskipti ef reikningurinn gæti borið áhættu.",
+    "live_trading_stopped": "Stöðvun raunviðskipta var læst. Unnið er að afturköllun virkra raunfyrirmæla. Niðurstöður verndarafturkallana eru í bið. Opnar stöður eru óþekktar.",
+    "live_wallet_credential_changed": "Endurræstu Kraken-framkvæmdaeininguna fyrir veski {{0}} áður en hún getur átt viðskipti eða gert upp.",
+    "live_wallet_exits_held_back": "Kraken tilkynnti {{0}} framkvæmt fyrir fyrirmæli {{1}}, en uppfyllingaratburðir sýna {{2}}. Full frátekning helst og útgöngur úr eigninni umfram afganginn bíða afstemmingar.",
+    "live_wallet_exits_held_back_stated": "Kraken tilkynnti {{0}} framkvæmt fyrir fyrirmæli {{1}}, en uppfyllingaratburðir sýna {{2}}. Skráð uppsöfnuð fjárhæð er {{3}}. Full frátekning helst og útgöngur umfram afganginn bíða afstemmingar.",
+    "live_wallet_exits_held_back_unusable": "Fyrirmæli {{0}} hafa ónothæfa lokaupphæð framkvæmdar. Full frátekning helst og útgöngur umfram afganginn bíða afstemmingar.",
+    "live_wallet_order_id_unstored": "Kraken samþykkti fyrirmæli {{0}}, en Snapper gat ekki vistað auðkenni Kraken-fyrirmælanna.",
+    "live_wallet_order_not_settled": "Kraken tilkynnti {{0}}-fyrirmæli {{1}} sem uppfyllt fyrir meira en 10 mínútum. Þau binda enn rými í raunveski.",
+    "live_wallet_unsent_order": "Fyrirmæli {{0}} voru aldrei send til Kraken, en í meira en 10 mínútur gat Snapper ekki lokað þeim. Hluti þeirra í veskinu er enn bundinn. Athugaðu atburðaskrá Kraken-framkvæmdaeiningarinnar og endurræstu hana. Ef það dugar ekki skaltu losa fyrirmælin með live-wallet-release.",
     "margin_warning": "{{0}} {{1}} {{2}} lokað vegna tryggingarfjár: {{3}}",
+    "order_cancel_unknown": "Afturköllun {{0}} ({{1}}) staða óþekkt: {{2}} — staðfesting kauphallar í bið, gerðu ekki ráð fyrir að fyrirmælin séu afturkölluð",
     "order_fill_full": "{{0}} {{1}} {{2}} @ {{3}} framkvæmt á {{4}}",
     "order_fill_full_quoted": "{{0}} {{1}} {{2}} @ {{3}} framkvæmt á {{4}}",
+    "order_manual_check": "{{0}} {{1}} {{2}}: {{3}} er með þessi fyrirmæli, en eigin skráning Snapper stangast á við þau og því stýrir Snapper þeim ekki. Athugaðu fyrirmælin í kauphöllinni.",
     "order_rejected": "{{0}} {{1}} {{2}} hafnað: {{3}}",
     "order_unknown": "{{0}} {{1}} {{2}} staða óþekkt: {{3}} — staðfesting hjá vettvangi er enn í bið, ekki gera ráð fyrir að stöðunni hafi verið lokað",
     "order_unknown_unresolved": "{{0}} {{1}} {{2}} staða óþekkt: {{3}} — staðfesting hjá vettvangi er enn í bið, ekki gera ráð fyrir að stöðunni hafi verið lokað",
-    "position_stop_loss_fired": "Stop-loss virkjað fyrir {{0}} ({{1}})"
+    "portfolio_drift_detected": "Frávik í eignasafni greindist á {{0}} fyrir veski {{1}} eftir {{2}} samfelld heildarmisræmi",
+    "portfolio_drift_resolved": "Frávik í eignasafni leyst á {{0}} fyrir veski {{1}}: afstemming stemmir",
+    "portfolio_drift_resolved_reason": "Frávik í eignasafni leyst á {{0}} fyrir veski {{1}}: {{2}}",
+    "position_stop_loss_fired": "Stop-loss virkjað fyrir {{0}} ({{1}})",
+    "strategy_close_pair_manual": "{{0}} hætti tilraunum til að loka öðrum hluta rofins pars, {{1}} á {{2}}: {{3}}. Staðan er opin og óvarin. Rekstraraðili verður að loka henni.",
+    "strategy_close_pair_waiting": "{{0}} getur ekki enn lokað öðrum hluta rofins pars, {{1}} á {{2}}: {{3}}. Staðan er opin og óvarin. Snapper reynir áfram.",
+    "strategy_close_refused": "{{0}} gat ekki lokað {{1}} á {{2}}: {{3}}. Staðan gæti enn verið opin.",
+    "strategy_stop_ended": "{{0}}-áætlunin fyrir {{1}} á {{2}} lauk án þess að loka stöðunni: {{3}}. Athugaðu stöðuna og settu nýja stöðvun eða lokaðu henni handvirkt.",
+    "strategy_stop_ended_durable": "{{0}}-áætlunin fyrir {{1}} á {{2}} lauk án þess að loka stöðunni. Athugaðu stöðuna og atburðaskrá áætlunarinnar og settu nýja stöðvun eða lokaðu henni handvirkt.",
+    "strategy_stop_waiting": "{{0}}-áætlunin fyrir {{1}} á {{2}} getur ekki lokað stöðunni enn: {{3}}. Snapper reynir aftur á meðan verðið er handan stöðvunarinnar. Athugaðu stöðuna og mörkin eða lokaðu henni handvirkt."
   },
   "detail": {
     "navTitle": "Upplýsingar um viðvörun",
@@ -71,10 +109,27 @@
   },
   "title": {
     "critical_system_error": "Kerfi í skertu ástandi: {{0}}",
+    "live_halt_kept_order_cancelled": "Varðveitt fyrirmæli í stöðvun raunviðskipta afturkölluð",
+    "live_halt_protection_update": "Verndaruppfærsla við stöðvun raunviðskipta",
+    "live_loss_equity_unknown": "Eigið fé raunreiknings óþekkt",
+    "live_loss_funding_unconfirmed": "Fjármagnshreyfing á raunreikningi þarfnast staðfestingar",
+    "live_trading_stopped": "Raunviðskipti stöðvuð",
+    "live_wallet_credential_changed": "Auðkenni Kraken-veskis breyttust",
+    "live_wallet_exits_held_back": "Útgöngum úr raunveski haldið aftur",
+    "live_wallet_order_id_unstored": "Ekki tókst að vista auðkenni Kraken-fyrirmæla",
+    "live_wallet_order_not_settled": "Fyrirmæli í raunveski óuppgerð",
+    "live_wallet_unsent_order": "Ósend Kraken-fyrirmæli binda enn rými í veski",
     "margin_warning": "Viðvörun um tryggingarfé",
+    "order_cancel_unknown": "Staða afturköllunar fyrirmæla óþekkt",
     "order_fill_full": "Fyrirmæli framkvæmd",
+    "order_manual_check": "Fyrirmæli þarfnast handvirkrar athugunar",
     "order_rejected": "Fyrirmælum hafnað",
     "order_unknown": "Staða fyrirmæla óþekkt",
-    "position_stop_loss_fired": "Stop-loss virkjað"
+    "portfolio_drift_detected": "Frávik í eignasafni greindist",
+    "portfolio_drift_resolved": "Frávik í eignasafni leyst",
+    "position_stop_loss_fired": "Stop-loss virkjað",
+    "strategy_close_refused": "Lokun stefnu hafnað",
+    "strategy_stop_ended": "Stöðvun lokið",
+    "strategy_stop_waiting": "Stöðvun í bið"
   }
 }

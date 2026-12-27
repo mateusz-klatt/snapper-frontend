@@ -10,12 +10,21 @@
   },
   "alertType": {
     "critical_system_error": "Järjestelmävirhe",
+    "drift": "Salkun poikkeama",
+    "live_halt_latched": "Live-kaupankäynti pysäytetty",
     "margin_warning": "Vakuusvaroitus",
     "order_fill_full": "Toimeksianto toteutettu",
     "order_rejected": "Toimeksianto hylätty",
+    "order_unknown": "Toimeksiannon tila tuntematon",
     "position_stop_loss_fired": "Stop-loss aktivoitui"
   },
   "argument": {
+    "halt": {
+      "none": "ei yhtään",
+      "none_confirmed": "ei vahvistettuja",
+      "pending": "odottaa",
+      "unknown": "tuntematon"
+    },
     "reason": {
       "ambiguous": "Pörssin monitulkintainen vastaus",
       "unknown": "Tuntematon syy"
@@ -32,13 +41,42 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} ilmoitti tilan {{2}} {{3}} peräkkäisen heartbeatin ajan",
+    "live_halt_kept_order_cancelled": "Aiemmin säilytetty pienentävä toimeksianto {{0}} {{1}} ({{2}}) peruutettiin live-pysäytyksen aikana ({{3}}).",
+    "live_halt_kept_reduce_only_cancelled": "Aiemmin säilytetty pienentävä toimeksianto {{0}} {{1}} reduce-only ({{2}}) peruutettiin live-pysäytyksen aikana ({{3}}).",
+    "live_halt_protection_incomplete": "Peruutetut suojatoimeksiannot: {{0}}. Pörssin saldo tai lopulliset peruutustulokset ovat yhä tuntemattomia. Avoimet positiot: {{1}}.",
+    "live_halt_protection_incomplete_kept": "Peruutetut suojatoimeksiannot: {{0}}. Pörssin saldo tai lopulliset peruutustulokset ovat yhä tuntemattomia. Avoimet positiot: {{1}}. Säilytetyt pienentävät toimeksiannot: {{2}}.",
+    "live_halt_protection_known": "Peruutetut suojatoimeksiannot: {{0}}. Avoimet positiot: {{1}}.",
+    "live_halt_protection_known_kept": "Peruutetut suojatoimeksiannot: {{0}}. Avoimet positiot: {{1}}. Säilytetyt pienentävät toimeksiannot: {{2}}.",
+    "live_halt_protection_partial": "Peruutetut suojatoimeksiannot: {{0}} (muut tulokset: {{1}}). Pörssin saldo tai lopulliset peruutustulokset ovat yhä tuntemattomia. Avoimet positiot: {{2}}.",
+    "live_halt_protection_partial_kept": "Peruutetut suojatoimeksiannot: {{0}} (muut tulokset: {{1}}). Pörssin saldo tai lopulliset peruutustulokset ovat yhä tuntemattomia. Avoimet positiot: {{2}}. Säilytetyt pienentävät toimeksiannot: {{3}}.",
+    "live_loss_equity_unknown": "Lompakolla {{0}} ei ole kelvollista oman pääoman mittausta 2 minuuttiin. Uusi riski on estetty. 15 minuutin kuluttua live-kaupankäynti pysähtyy, jos tilillä voi olla positiota.",
+    "live_loss_funding_unconfirmed": "Kraken-kirjanpitomerkintä {{0}} ({{1}}) siirsi {{2}} {{3}}. Uusi riski on estetty, kunnes ylläpitäjä vahvistaa sen EUR-määrän. 15 minuutin kuluttua live-kaupankäynti pysähtyy, jos tilillä voi olla positiota.",
+    "live_trading_stopped": "Live-pysäytys lukittiin. Avoimia live-toimeksiantoja peruutetaan. Suojaavien peruutusten tulokset odottavat. Avoimet positiot ovat tuntemattomia.",
+    "live_wallet_credential_changed": "Käynnistä Kraken-suoritin uudelleen lompakolle {{0}} ennen kuin se voi käydä kauppaa tai selvittää.",
+    "live_wallet_exits_held_back": "Kraken ilmoitti toteutuneeksi {{0}} toimeksiannolle {{1}}, mutta toteutustapahtumat näyttävät {{2}}. Täysi varaus säilyy, ja jäljellä olevan määrän ylittävät sulkemiset odottavat täsmäytystä.",
+    "live_wallet_exits_held_back_stated": "Kraken ilmoitti toteutuneeksi {{0}} toimeksiannolle {{1}}, mutta toteutustapahtumat näyttävät {{2}}. Kirjattu kertymä on {{3}}. Täysi varaus säilyy, ja jäljellä olevan määrän ylittävät sulkemiset odottavat täsmäytystä.",
+    "live_wallet_exits_held_back_unusable": "Toimeksiannolla {{0}} on käyttökelvoton lopullinen toteutussumma. Täysi varaus säilyy, ja jäljellä olevan määrän ylittävät sulkemiset odottavat täsmäytystä.",
+    "live_wallet_order_id_unstored": "Kraken hyväksyi toimeksiannon {{0}}, mutta Snapper ei voinut tallentaa sen Kraken-toimeksiantotunnusta.",
+    "live_wallet_order_not_settled": "Kraken ilmoitti {{0}}-toimeksiannon {{1}} toteutuneeksi yli 10 minuuttia sitten. Se käyttää yhä live-lompakon kapasiteettia.",
+    "live_wallet_unsent_order": "Toimeksiantoa {{0}} ei koskaan lähetetty Krakeniin, mutta yli 10 minuuttiin Snapper ei pystynyt päättämään sitä. Sen osuus lompakosta pysyy varattuna. Tarkista Kraken-suorittimen loki ja käynnistä suoritin uudelleen. Jos se ei auta, vapauta toimeksianto komennolla live-wallet-release.",
     "margin_warning": "{{0}} {{1}} {{2}} estetty vakuusvaatimuksen takia: {{3}}",
+    "order_cancel_unknown": "Peruutus {{0}} ({{1}}) tila tuntematon: {{2}} — pörssin vahvistus odottaa, älä oleta toimeksiannon peruuntuneen",
     "order_fill_full": "{{0}} {{1}} {{2}} @ {{3}} toteutettu pörssissä {{4}}",
     "order_fill_full_quoted": "{{0}} {{1}} {{2}} @ {{3}} toteutettu pörssissä {{4}}",
+    "order_manual_check": "{{0}} {{1}} {{2}}: pörssillä {{3}} on tämä toimeksianto, mutta Snapperin oma tietue on ristiriidassa sen kanssa, joten Snapper ei hallinnoi sitä. Tarkista toimeksianto pörssissä.",
     "order_rejected": "{{0}} {{1}} {{2}} hylätty: {{3}}",
     "order_unknown": "{{0}} {{1}} {{2}} tila tuntematon: {{3}} — kaupankäyntialustan varmennus on kesken; älä oleta position olevan suljettu",
     "order_unknown_unresolved": "{{0}} {{1}} {{2}} tila tuntematon: {{3}} — kaupankäyntialustan varmennus on kesken; älä oleta position olevan suljettu",
-    "position_stop_loss_fired": "Stop-loss aktivoitui kohteessa {{0}} ({{1}})"
+    "portfolio_drift_detected": "Salkun poikkeama havaittu pörssissä {{0}} lompakolle {{1}} {{2}} peräkkäisen täyden täsmäytysvirheen jälkeen",
+    "portfolio_drift_resolved": "Salkun poikkeama korjaantui pörssissä {{0}} lompakolle {{1}}: täsmäytys täsmää",
+    "portfolio_drift_resolved_reason": "Salkun poikkeama korjaantui pörssissä {{0}} lompakolle {{1}}: {{2}}",
+    "position_stop_loss_fired": "Stop-loss aktivoitui kohteessa {{0}} ({{1}})",
+    "strategy_close_pair_manual": "{{0}} lopetti rikkoutuneen parin toisen osan sulkemisyritykset, {{1}} pörssissä {{2}}: {{3}}. Positio on auki ja suojaamaton. Operaattorin on suljettava se.",
+    "strategy_close_pair_waiting": "{{0}} ei voi vielä sulkea rikkoutuneen parin toista osaa, {{1}} pörssissä {{2}}: {{3}}. Positio on auki ja suojaamaton. Snapper yrittää edelleen.",
+    "strategy_close_refused": "{{0}} ei voinut sulkea kohdetta {{1}} pörssissä {{2}}: {{3}}. Positio saattaa yhä olla avoinna.",
+    "strategy_stop_ended": "{{0}}-suunnitelma kohteelle {{1}} pörssissä {{2}} päättyi sulkematta positiota: {{3}}. Tarkista positio ja aseta uusi stop tai sulje se käsin.",
+    "strategy_stop_ended_durable": "{{0}}-suunnitelma kohteelle {{1}} pörssissä {{2}} päättyi sulkematta positiota. Tarkista positio ja suunnitelmaloki ja aseta uusi stop tai sulje se käsin.",
+    "strategy_stop_waiting": "{{0}}-suunnitelma kohteelle {{1}} pörssissä {{2}} ei voi vielä sulkea positiota: {{3}}. Snapper yrittää uudelleen hinnan ollessa stop-tason ulkopuolella. Tarkista positio ja rajat tai sulje se käsin."
   },
   "detail": {
     "navTitle": "Hälytyksen tiedot",
@@ -71,10 +109,27 @@
   },
   "title": {
     "critical_system_error": "Järjestelmä heikentynyt: {{0}}",
+    "live_halt_kept_order_cancelled": "Live-pysäytyksessä säilytetty toimeksianto peruutettu",
+    "live_halt_protection_update": "Live-pysäytyksen suojauspäivitys",
+    "live_loss_equity_unknown": "Live-tilin oma pääoma tuntematon",
+    "live_loss_funding_unconfirmed": "Live-tilin rahaliikenne vaatii vahvistuksen",
+    "live_trading_stopped": "Live-kaupankäynti pysäytetty",
+    "live_wallet_credential_changed": "Kraken-lompakon tunnistetiedot muuttuivat",
+    "live_wallet_exits_held_back": "Live-lompakon sulkemiset pidätetty",
+    "live_wallet_order_id_unstored": "Kraken-toimeksiannon tunnusta ei voitu tallentaa",
+    "live_wallet_order_not_settled": "Live-lompakon toimeksiantoa ei ole selvitetty",
+    "live_wallet_unsent_order": "Lähettämätön Kraken-toimeksianto varaa yhä lompakon tilaa",
     "margin_warning": "Vakuusvaroitus",
+    "order_cancel_unknown": "Toimeksiannon peruutustila tuntematon",
     "order_fill_full": "Toimeksianto toteutettu",
+    "order_manual_check": "Toimeksianto vaatii manuaalisen tarkistuksen",
     "order_rejected": "Toimeksianto hylätty",
     "order_unknown": "Toimeksiannon tila tuntematon",
-    "position_stop_loss_fired": "Stop-loss aktivoitui"
+    "portfolio_drift_detected": "Salkun poikkeama havaittu",
+    "portfolio_drift_resolved": "Salkun poikkeama korjaantui",
+    "position_stop_loss_fired": "Stop-loss aktivoitui",
+    "strategy_close_refused": "Strategian sulkeminen hylättiin",
+    "strategy_stop_ended": "Stop päättyi",
+    "strategy_stop_waiting": "Stop odottaa"
   }
 }

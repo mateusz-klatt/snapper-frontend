@@ -10,12 +10,21 @@
   },
   "alertType": {
     "critical_system_error": "Error del sistema",
+    "drift": "Desviación de la cartera",
+    "live_halt_latched": "Operativa en vivo detenida",
     "margin_warning": "Aviso de margen",
     "order_fill_full": "Orden ejecutada",
     "order_rejected": "Orden rechazada",
+    "order_unknown": "Estado de la orden desconocido",
     "position_stop_loss_fired": "Stop loss activado"
   },
   "argument": {
+    "halt": {
+      "none": "ninguna",
+      "none_confirmed": "ninguna confirmada",
+      "pending": "pendiente",
+      "unknown": "desconocido"
+    },
     "reason": {
       "ambiguous": "Respuesta ambigua de la plataforma de intercambio",
       "unknown": "Motivo desconocido"
@@ -32,13 +41,42 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} informó {{2}} durante {{3}} heartbeats consecutivos",
+    "live_halt_kept_order_cancelled": "La orden reductora conservada previamente {{0}} {{1}} ({{2}}) fue cancelada durante la parada en vivo ({{3}}).",
+    "live_halt_kept_reduce_only_cancelled": "La orden reductora conservada previamente {{0}} {{1}} reduce-only ({{2}}) fue cancelada durante la parada en vivo ({{3}}).",
+    "live_halt_protection_incomplete": "Órdenes protectoras canceladas: {{0}}. El inventario de la plataforma o los resultados finales de cancelación siguen siendo desconocidos. Posiciones abiertas: {{1}}.",
+    "live_halt_protection_incomplete_kept": "Órdenes protectoras canceladas: {{0}}. El inventario de la plataforma o los resultados finales de cancelación siguen siendo desconocidos. Posiciones abiertas: {{1}}. Órdenes reductoras conservadas: {{2}}.",
+    "live_halt_protection_known": "Órdenes protectoras canceladas: {{0}}. Posiciones abiertas: {{1}}.",
+    "live_halt_protection_known_kept": "Órdenes protectoras canceladas: {{0}}. Posiciones abiertas: {{1}}. Órdenes reductoras conservadas: {{2}}.",
+    "live_halt_protection_partial": "Órdenes protectoras canceladas: {{0}} (otros resultados: {{1}}). El inventario de la plataforma o los resultados finales de cancelación siguen siendo desconocidos. Posiciones abiertas: {{2}}.",
+    "live_halt_protection_partial_kept": "Órdenes protectoras canceladas: {{0}} (otros resultados: {{1}}). El inventario de la plataforma o los resultados finales de cancelación siguen siendo desconocidos. Posiciones abiertas: {{2}}. Órdenes reductoras conservadas: {{3}}.",
+    "live_loss_equity_unknown": "La billetera {{0}} no tiene una muestra válida de patrimonio durante 2 minutos. La nueva exposición está bloqueada. Tras 15 minutos se detiene la operativa en vivo si la cuenta puede mantener exposición.",
+    "live_loss_funding_unconfirmed": "El asiento contable de Kraken {{0}} ({{1}}) movió {{2}} {{3}}. La nueva exposición está bloqueada hasta que un administrador confirme su importe en EUR. Tras 15 minutos se detiene la operativa en vivo si la cuenta puede mantener exposición.",
+    "live_trading_stopped": "Se activó el bloqueo de parada en vivo. Las órdenes activas en vivo se están cancelando. Los resultados de cancelación protectora están pendientes. Las posiciones abiertas se desconocen.",
+    "live_wallet_credential_changed": "Reinicie el ejecutor de Kraken para la billetera {{0}} antes de que pueda operar o liquidar.",
+    "live_wallet_exits_held_back": "Kraken informó {{0}} ejecutado para la orden {{1}}, pero sus eventos de ejecución muestran {{2}}. Conserva su reserva total y las salidas del activo mayores que el resto esperan hasta conciliar el registro.",
+    "live_wallet_exits_held_back_stated": "Kraken informó {{0}} ejecutado para la orden {{1}}, pero sus eventos de ejecución muestran {{2}}. El acumulado registrado es {{3}}. Conserva su reserva total y las salidas del activo mayores que el resto esperan hasta conciliar el registro.",
+    "live_wallet_exits_held_back_unusable": "La orden {{0}} tiene un total de ejecución final inutilizable. Conserva su reserva total y las salidas del activo mayores que el resto esperan hasta conciliar el registro.",
+    "live_wallet_order_id_unstored": "Kraken aceptó la orden {{0}}, pero Snapper no pudo guardar su ID de orden de Kraken.",
+    "live_wallet_order_not_settled": "Kraken informó la orden {{0}} {{1}} como ejecutada hace más de 10 minutos. Todavía ocupa capacidad de la billetera en vivo.",
+    "live_wallet_unsent_order": "La orden {{0}} nunca se envió a Kraken, pero durante más de 10 minutos Snapper no pudo finalizarla. Su parte de la billetera sigue bloqueada. Revise el registro del ejecutor de Kraken y reinícielo. Si eso no ayuda, libere la orden con live-wallet-release.",
     "margin_warning": "{{0}} {{1}} {{2}} bloqueada por margen: {{3}}",
+    "order_cancel_unknown": "Cancelación de {{0}} ({{1}}) estado desconocido: {{2}} — verificación de la plataforma pendiente, no asuma que la orden está cancelada",
     "order_fill_full": "{{0}} {{1}} {{2}} @ {{3}} ejecutada en {{4}}",
     "order_fill_full_quoted": "{{0}} {{1}} {{2}} @ {{3}} ejecutada en {{4}}",
+    "order_manual_check": "{{0}} {{1}} {{2}}: {{3}} tiene esta orden, pero el registro propio de Snapper la contradice, por lo que Snapper no la gestiona. Revise la orden en el exchange.",
     "order_rejected": "{{0}} {{1}} {{2}} rechazada: {{3}}",
     "order_unknown": "{{0}} {{1}} {{2}} tiene un estado desconocido: {{3}} — la verificación por parte de la plataforma está pendiente; no dé por cerrada la posición",
     "order_unknown_unresolved": "{{0}} {{1}} {{2}} tiene un estado desconocido: {{3}} — la verificación por parte de la plataforma está pendiente; no dé por cerrada la posición",
-    "position_stop_loss_fired": "Stop loss activado en {{0}} ({{1}})"
+    "portfolio_drift_detected": "Desviación de cartera detectada en {{0}} para la billetera {{1}} tras {{2}} discrepancias completas consecutivas",
+    "portfolio_drift_resolved": "Desviación de cartera resuelta en {{0}} para la billetera {{1}}: conciliación coincidente",
+    "portfolio_drift_resolved_reason": "Desviación de cartera resuelta en {{0}} para la billetera {{1}}: {{2}}",
+    "position_stop_loss_fired": "Stop loss activado en {{0}} ({{1}})",
+    "strategy_close_pair_manual": "{{0}} dejó de intentar cerrar una pata de un par roto, {{1}} en {{2}}: {{3}}. La pata sigue abierta y sin cobertura. Un operador debe cerrarla.",
+    "strategy_close_pair_waiting": "{{0}} aún no puede cerrar una pata de un par roto, {{1}} en {{2}}: {{3}}. La pata sigue abierta y sin cobertura. Snapper sigue intentándolo.",
+    "strategy_close_refused": "{{0}} no pudo cerrar {{1}} en {{2}}: {{3}}. La posición puede seguir abierta.",
+    "strategy_stop_ended": "El plan {{0}} para {{1}} en {{2}} ha finalizado sin cerrar la posición: {{3}}. Revise la posición y configure un nuevo stop o ciérrela manualmente.",
+    "strategy_stop_ended_durable": "El plan {{0}} para {{1}} en {{2}} ha finalizado sin cerrar la posición. Revise la posición y el registro del plan, y configure un nuevo stop o ciérrela manualmente.",
+    "strategy_stop_waiting": "El plan {{0}} para {{1}} en {{2}} aún no puede cerrar la posición: {{3}}. Snapper vuelve a intentarlo mientras el precio supere el stop. Revise la posición y los límites, o ciérrela manualmente."
   },
   "detail": {
     "navTitle": "Detalle de alerta",
@@ -71,10 +109,27 @@
   },
   "title": {
     "critical_system_error": "Sistema degradado: {{0}}",
+    "live_halt_kept_order_cancelled": "Orden conservada en parada en vivo cancelada",
+    "live_halt_protection_update": "Actualización de protección tras parada en vivo",
+    "live_loss_equity_unknown": "Patrimonio de la cuenta en vivo desconocido",
+    "live_loss_funding_unconfirmed": "Movimiento de fondos en cuenta en vivo requiere confirmación",
+    "live_trading_stopped": "Operativa en vivo detenida",
+    "live_wallet_credential_changed": "Credenciales de la billetera Kraken modificadas",
+    "live_wallet_exits_held_back": "Salidas de la billetera en vivo retenidas",
+    "live_wallet_order_id_unstored": "No se pudo guardar el ID de orden de Kraken",
+    "live_wallet_order_not_settled": "Orden de billetera en vivo sin liquidar",
+    "live_wallet_unsent_order": "Orden de Kraken no enviada sigue bloqueando capacidad de la billetera",
     "margin_warning": "Aviso de margen",
+    "order_cancel_unknown": "Estado de cancelación de la orden desconocido",
     "order_fill_full": "Orden ejecutada",
+    "order_manual_check": "La orden requiere revisión manual",
     "order_rejected": "Orden rechazada",
     "order_unknown": "Estado de la orden desconocido",
-    "position_stop_loss_fired": "Stop loss activado"
+    "portfolio_drift_detected": "Desviación de cartera detectada",
+    "portfolio_drift_resolved": "Desviación de cartera resuelta",
+    "position_stop_loss_fired": "Stop loss activado",
+    "strategy_close_refused": "Cierre de estrategia rechazado",
+    "strategy_stop_ended": "Stop finalizado",
+    "strategy_stop_waiting": "Stop en espera"
   }
 }

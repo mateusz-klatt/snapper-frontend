@@ -10,12 +10,21 @@
   },
   "alertType": {
     "critical_system_error": "システムエラー",
+    "drift": "ポートフォリオの乖離",
+    "live_halt_latched": "ライブ取引停止",
     "margin_warning": "証拠金警告",
     "order_fill_full": "注文約定",
     "order_rejected": "注文拒否",
+    "order_unknown": "注文状態不明",
     "position_stop_loss_fired": "ストップロス発動"
   },
   "argument": {
+    "halt": {
+      "none": "なし",
+      "none_confirmed": "確認済みなし",
+      "pending": "保留中",
+      "unknown": "不明"
+    },
     "reason": {
       "ambiguous": "取引所からの応答が曖昧",
       "unknown": "理由不明"
@@ -32,13 +41,42 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} が {{2}} を {{3}} 回連続のハートビートで報告",
+    "live_halt_kept_order_cancelled": "維持されていた縮小注文 {{0}} {{1}}（{{2}}）はライブ停止中にキャンセルされました（{{3}}）。",
+    "live_halt_kept_reduce_only_cancelled": "維持されていた縮小注文 {{0}} {{1}} reduce-only（{{2}}）はライブ停止中にキャンセルされました（{{3}}）。",
+    "live_halt_protection_incomplete": "キャンセル済みの保護注文: {{0}}。取引所の残高または最終的なキャンセル結果は不明のままです。保有ポジション: {{1}}。",
+    "live_halt_protection_incomplete_kept": "キャンセル済みの保護注文: {{0}}。取引所の残高または最終的なキャンセル結果は不明のままです。保有ポジション: {{1}}。維持された縮小注文: {{2}}。",
+    "live_halt_protection_known": "キャンセル済みの保護注文: {{0}}。保有ポジション: {{1}}。",
+    "live_halt_protection_known_kept": "キャンセル済みの保護注文: {{0}}。保有ポジション: {{1}}。維持された縮小注文: {{2}}。",
+    "live_halt_protection_partial": "キャンセル済みの保護注文: {{0}}（その他の結果: {{1}}）。取引所の残高または最終的なキャンセル結果は不明のままです。保有ポジション: {{2}}。",
+    "live_halt_protection_partial_kept": "キャンセル済みの保護注文: {{0}}（その他の結果: {{1}}）。取引所の残高または最終的なキャンセル結果は不明のままです。保有ポジション: {{2}}。維持された縮小注文: {{3}}。",
+    "live_loss_equity_unknown": "ウォレット {{0}} で 2 分間有効な純資産サンプルがありません。新規エクスポージャーはブロックされています。口座にポジションがある可能性がある場合、15 分後にライブ取引を停止します。",
+    "live_loss_funding_unconfirmed": "Kraken 元帳エントリ {{0}}（{{1}}）で {{2}} {{3}} の移動が発生しました。管理者が EUR 金額を確認するまで新規エクスポージャーはブロックされます。口座にポジションがある可能性がある場合、15 分後にライブ取引を停止します。",
+    "live_trading_stopped": "ライブ停止がラッチされました。有効なライブ注文をキャンセルしています。保護キャンセルの結果は保留中です。保有ポジションは不明です。",
+    "live_wallet_credential_changed": "取引または精算を行う前に、ウォレット {{0}} の Kraken エグゼキューターを再起動してください。",
+    "live_wallet_exits_held_back": "Kraken は執行量 {{0}}（注文 {{1}}）を報告しましたが、約定イベントは {{2}} を示しています。全額の拘束が維持され、残余を超える当該資産の決済は記録の照合完了まで待機します。",
+    "live_wallet_exits_held_back_stated": "Kraken は執行量 {{0}}（注文 {{1}}）を報告しましたが、約定イベントは {{2}} を示しています。記録上の累計は {{3}} です。全額の拘束が維持され、残余を超える当該資産の決済は記録の照合完了まで待機します。",
+    "live_wallet_exits_held_back_unusable": "注文 {{0}} の最終執行合計値が無効です。全額の拘束が維持され、残余を超える当該資産の決済は記録の照合完了まで待機します。",
+    "live_wallet_order_id_unstored": "Kraken は注文 {{0}} を受理しましたが、Snapper は Kraken 注文 ID を保存できませんでした。",
+    "live_wallet_order_not_settled": "Kraken は {{0}} の注文 {{1}} が 10 分以上前に約定したと報告しましたが、現在もライブウォレット枠を占有しています。",
+    "live_wallet_unsent_order": "注文 {{0}} は Kraken に送信されませんでしたが、10 分以上経過しても Snapper が終了できませんでした。ウォレット枠はロックされたままです。Kraken エグゼキューターのログを確認して再起動してください。解決しない場合は live-wallet-release で解放してください。",
     "margin_warning": "{{0}} {{1}} {{2}} は証拠金によりブロックされました: {{3}}",
+    "order_cancel_unknown": "{{0}}（{{1}}）のキャンセル状態が不明です: {{2}} — 取引所での確認は保留中です。注文がキャンセル済みだと判断しないでください",
     "order_fill_full": "{{0}} {{1}} {{2}} を {{3}} で {{4}} にて約定",
     "order_fill_full_quoted": "{{0}} {{1}} {{2}} を {{3}} で {{4}} にて約定",
+    "order_manual_check": "{{0}} {{1}} {{2}}: {{3}} にこの注文が存在しますが、Snapper 自身の記録と矛盾しているため管理対象外です。取引所で注文を確認してください。",
     "order_rejected": "{{0}} {{1}} {{2}} は拒否されました: {{3}}",
     "order_unknown": "{{0}} {{1}} {{2}} の状態が不明です: {{3}} — 取引プラットフォームでの確認は保留中です。ポジションが決済済みだと判断しないでください",
     "order_unknown_unresolved": "{{0}} {{1}} {{2}} の状態が不明です: {{3}} — 取引プラットフォームでの確認は保留中です。ポジションが決済済みだと判断しないでください",
-    "position_stop_loss_fired": "{{0}}（{{1}}）でストップロス発動"
+    "portfolio_drift_detected": "{{0}}（ウォレット {{1}}）で {{2}} 回連続の完全不一致によりポートフォリオの乖離を検出しました",
+    "portfolio_drift_resolved": "{{0}}（ウォレット {{1}}）のポートフォリオ乖離が解消されました: 照合一致",
+    "portfolio_drift_resolved_reason": "{{0}}（ウォレット {{1}}）のポートフォリオ乖離が解消されました: {{2}}",
+    "position_stop_loss_fired": "{{0}}（{{1}}）でストップロス発動",
+    "strategy_close_pair_manual": "{{0}} は崩れたペアの片足の決済試行を停止しました（{{1}} / {{2}}）: {{3}}。片足は未ヘッジで開いたままです。オペレーターが手動で決済する必要があります。",
+    "strategy_close_pair_waiting": "{{0}} は崩れたペアの片足をまだ決済できません（{{1}} / {{2}}）: {{3}}。片足は未ヘッジで開いたままです。Snapper は再試行を続けています。",
+    "strategy_close_refused": "{{0}} は {{1}}（{{2}}）を決済できませんでした: {{3}}。ポジションが未決済の可能性があります。",
+    "strategy_stop_ended": "{{0}} プラン（{{1}} / {{2}}）はポジションを決済せずに終了しました: {{3}}。ポジションを確認し、新しいストップを設定するか手動で決済してください。",
+    "strategy_stop_ended_durable": "{{0}} プラン（{{1}} / {{2}}）はポジションを決済せずに終了しました。ポジションとプランのログを確認し、新しいストップを設定するか手動で決済してください。",
+    "strategy_stop_waiting": "{{0}} プラン（{{1}} / {{2}}）はまだポジションを決済できません: {{3}}。価格がストップを超えている間、Snapper は再試行します。ポジションと制限を確認するか手動で決済してください。"
   },
   "detail": {
     "navTitle": "アラート詳細",
@@ -71,10 +109,27 @@
   },
   "title": {
     "critical_system_error": "システム劣化: {{0}}",
+    "live_halt_kept_order_cancelled": "ライブ停止中に維持された注文がキャンセルされました",
+    "live_halt_protection_update": "ライブ停止保護の更新",
+    "live_loss_equity_unknown": "ライブ口座の純資産が不明です",
+    "live_loss_funding_unconfirmed": "ライブ口座の資金移動の確認が必要です",
+    "live_trading_stopped": "ライブ取引停止",
+    "live_wallet_credential_changed": "Kraken ウォレットの認証情報が変更されました",
+    "live_wallet_exits_held_back": "ライブウォレットの決済保留",
+    "live_wallet_order_id_unstored": "Kraken 注文 ID を保存できませんでした",
+    "live_wallet_order_not_settled": "ライブウォレット注文が未精算です",
+    "live_wallet_unsent_order": "未送信の Kraken 注文がウォレット枠を占有しています",
     "margin_warning": "証拠金警告",
+    "order_cancel_unknown": "注文キャンセルの状態が不明です",
     "order_fill_full": "注文約定",
+    "order_manual_check": "注文の手動確認が必要です",
     "order_rejected": "注文拒否",
     "order_unknown": "注文状態不明",
-    "position_stop_loss_fired": "ストップロス発動"
+    "portfolio_drift_detected": "ポートフォリオの乖離を検出",
+    "portfolio_drift_resolved": "ポートフォリオの乖離が解消されました",
+    "position_stop_loss_fired": "ストップロス発動",
+    "strategy_close_refused": "戦略の決済が拒否されました",
+    "strategy_stop_ended": "ストップ終了",
+    "strategy_stop_waiting": "ストップ再試行待ち"
   }
 }

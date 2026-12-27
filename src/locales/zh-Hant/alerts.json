@@ -10,12 +10,21 @@
   },
   "alertType": {
     "critical_system_error": "系統錯誤",
+    "drift": "投資組合偏差",
+    "live_halt_latched": "實盤交易已停止",
     "margin_warning": "保證金警示",
     "order_fill_full": "訂單已成交",
     "order_rejected": "訂單已拒絕",
+    "order_unknown": "訂單狀態未知",
     "position_stop_loss_fired": "止損已觸發"
   },
   "argument": {
+    "halt": {
+      "none": "無",
+      "none_confirmed": "無已確認項",
+      "pending": "待處理",
+      "unknown": "未知"
+    },
     "reason": {
       "ambiguous": "交易所回應含義不明確",
       "unknown": "未知原因"
@@ -32,13 +41,42 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} 回報 {{2}}，已連續 {{3}} 次心跳",
+    "live_halt_kept_order_cancelled": "先前保留的減倉訂單 {{0}} {{1}}（{{2}}）已在實盤停機期間取消（{{3}}）。",
+    "live_halt_kept_reduce_only_cancelled": "先前保留的減倉訂單 {{0}} {{1}} reduce-only（{{2}}）已在實盤停機期間取消（{{3}}）。",
+    "live_halt_protection_incomplete": "已撤銷的保護性訂單：{{0}}。交易所持倉或最終撤單結果仍未知。目前持倉：{{1}}。",
+    "live_halt_protection_incomplete_kept": "已撤銷的保護性訂單：{{0}}。交易所持倉或最終撤單結果仍未知。目前持倉：{{1}}。保留的減倉訂單：{{2}}。",
+    "live_halt_protection_known": "已撤銷的保護性訂單：{{0}}。目前持倉：{{1}}。",
+    "live_halt_protection_known_kept": "已撤銷的保護性訂單：{{0}}。目前持倉：{{1}}。保留的減倉訂單：{{2}}。",
+    "live_halt_protection_partial": "已撤銷的保護性訂單：{{0}}（其餘結果：{{1}}）。交易所持倉或最終撤單結果仍未知。目前持倉：{{2}}。",
+    "live_halt_protection_partial_kept": "已撤銷的保護性訂單：{{0}}（其餘結果：{{1}}）。交易所持倉或最終撤單結果仍未知。目前持倉：{{2}}。保留的減倉訂單：{{3}}。",
+    "live_loss_equity_unknown": "錢包 {{0}} 已連續 2 分鐘無有效淨值取樣。新開倉已被阻止。若帳戶可能持有敞口，15 分鐘後將停止實盤交易。",
+    "live_loss_funding_unconfirmed": "Kraken 帳本條目 {{0}}（{{1}}）變動了 {{2}} {{3}}。在管理員確認其 EUR 金額前已阻止新開倉。若帳戶可能持有敞口，15 分鐘後將停止實盤交易。",
+    "live_trading_stopped": "實盤停機已鎖定。正在撤銷活躍的實盤訂單。保護性撤單結果待定。目前持倉未知。",
+    "live_wallet_credential_changed": "請先重啟錢包 {{0}} 的 Kraken 執行器，然後才能繼續交易或結算。",
+    "live_wallet_exits_held_back": "Kraken 報告已成交 {{0}}（訂單 {{1}}），但其成交事件顯示為 {{2}}。該訂單保留全部佔用額度，超出剩餘部分的資產平倉需等待記錄核對完成。",
+    "live_wallet_exits_held_back_stated": "Kraken 報告已成交 {{0}}（訂單 {{1}}），但其成交事件顯示為 {{2}}。已記錄累計成交為 {{3}}。該訂單保留全部佔用額度，超出剩餘部分的資產平倉需等待記錄核對完成。",
+    "live_wallet_exits_held_back_unusable": "訂單 {{0}} 的最終累計成交值無效。該訂單保留全部佔用額度，超出剩餘部分的資產平倉需等待記錄核對完成。",
+    "live_wallet_order_id_unstored": "Kraken 已接受訂單 {{0}}，但 Snapper 無法儲存其 Kraken 訂單 ID。",
+    "live_wallet_order_not_settled": "Kraken 在 10 分鐘前已報告 {{0}} 訂單 {{1}} 成交，但該訂單仍佔用實盤錢包額度。",
+    "live_wallet_unsent_order": "訂單 {{0}} 從未發送至 Kraken，但超過 10 分鐘 Snapper 仍無法將其結束，其佔用的錢包額度保持鎖定。請檢查該訂單的 Kraken 執行器日誌並重啟執行器；若仍未解決，請使用 live-wallet-release 釋放該訂單。",
     "margin_warning": "{{0}} {{1}} {{2}} 因保證金不足被阻止：{{3}}",
+    "order_cancel_unknown": "撤單 {{0}}（{{1}}）狀態未知：{{2}} — 交易所核驗待定，請勿假定該訂單已撤銷",
     "order_fill_full": "{{0}} {{1}} {{2}} 以 {{3}} 在 {{4}} 成交",
     "order_fill_full_quoted": "{{0}} {{1}} {{2}} 以 {{3}} 在 {{4}} 成交",
+    "order_manual_check": "{{0}} {{1}} {{2}}：{{3}} 存在該訂單，但與 Snapper 自身記錄衝突，因此 Snapper 不再託管該訂單。請前往交易所核查。",
     "order_rejected": "{{0}} {{1}} {{2}} 已拒絕：{{3}}",
     "order_unknown": "{{0}} {{1}} {{2}} 狀態未知：{{3}} — 正在等待交易平台核實；請勿假定倉位已平倉",
     "order_unknown_unresolved": "{{0}} {{1}} {{2}} 狀態未知：{{3}} — 正在等待交易平台核實；請勿假定倉位已平倉",
-    "position_stop_loss_fired": "{{0}}（{{1}}）觸發止損"
+    "portfolio_drift_detected": "在 {{0}} 上偵測到錢包 {{1}} 連續 {{2}} 次完整核對不一致，出現投資組合偏差",
+    "portfolio_drift_resolved": "{{0}} 上錢包 {{1}} 的投資組合偏差已恢復：對帳一致",
+    "portfolio_drift_resolved_reason": "{{0}} 上錢包 {{1}} 的投資組合偏差已恢復：{{2}}",
+    "position_stop_loss_fired": "{{0}}（{{1}}）觸發止損",
+    "strategy_close_pair_manual": "{{0}} 已停止嘗試平掉斷裂配對的一條腿，{{1}}（位於 {{2}}）：{{3}}。該單腿處於未對沖敞口狀態，必須由操作員手動平倉。",
+    "strategy_close_pair_waiting": "{{0}} 暫無法平掉斷裂配對的一條腿，{{1}}（位於 {{2}}）：{{3}}。該單腿處於未對沖敞口狀態，Snapper 仍在重試。",
+    "strategy_close_refused": "{{0}} 無法平倉 {{1}}（位於 {{2}}）：{{3}}。該持倉可能仍處於開啟狀態。",
+    "strategy_stop_ended": "{{0}} 計畫（針對 {{1}}，位於 {{2}}）已結束但未平倉：{{3}}。請檢查持倉，然後重新設定停損或手動平倉。",
+    "strategy_stop_ended_durable": "{{0}} 計畫（針對 {{1}}，位於 {{2}}）已結束但未平倉。請檢查持倉與計畫日誌，然後重新設定停損或手動平倉。",
+    "strategy_stop_waiting": "{{0}} 計畫（針對 {{1}}，位於 {{2}}）暫無法平倉：{{3}}。只要價格越過停損線，Snapper 會持續重試。請檢查持倉與限額，或手動平倉。"
   },
   "detail": {
     "navTitle": "警示詳情",
@@ -71,10 +109,27 @@
   },
   "title": {
     "critical_system_error": "系統降級：{{0}}",
+    "live_halt_kept_order_cancelled": "實盤停機期間保留的訂單已取消",
+    "live_halt_protection_update": "實盤停機保護更新",
+    "live_loss_equity_unknown": "實盤帳戶淨值未知",
+    "live_loss_funding_unconfirmed": "實盤帳戶資金變動需確認",
+    "live_trading_stopped": "實盤交易已停止",
+    "live_wallet_credential_changed": "Kraken 錢包憑證已變更",
+    "live_wallet_exits_held_back": "實盤錢包平倉暫緩",
+    "live_wallet_order_id_unstored": "無法儲存 Kraken 訂單 ID",
+    "live_wallet_order_not_settled": "實盤錢包訂單未結算",
+    "live_wallet_unsent_order": "未發送的 Kraken 訂單仍佔用錢包額度",
     "margin_warning": "保證金警示",
+    "order_cancel_unknown": "訂單撤單狀態未知",
     "order_fill_full": "訂單已成交",
+    "order_manual_check": "訂單需要人工核查",
     "order_rejected": "訂單已拒絕",
     "order_unknown": "訂單狀態未知",
-    "position_stop_loss_fired": "止損已觸發"
+    "portfolio_drift_detected": "偵測到投資組合偏差",
+    "portfolio_drift_resolved": "投資組合偏差已恢復",
+    "position_stop_loss_fired": "止損已觸發",
+    "strategy_close_refused": "策略平倉被拒絕",
+    "strategy_stop_ended": "停損計畫已結束",
+    "strategy_stop_waiting": "停損等待重試"
   }
 }

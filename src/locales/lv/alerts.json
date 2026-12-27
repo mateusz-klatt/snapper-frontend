@@ -10,12 +10,21 @@
   },
   "alertType": {
     "critical_system_error": "Sistēmas kļūda",
+    "drift": "Portfeļa novirze",
+    "live_halt_latched": "Tiešsaistes tirdzniecība apturēta",
     "margin_warning": "Maržas brīdinājums",
     "order_fill_full": "Rīkojums izpildīts",
     "order_rejected": "Rīkojums noraidīts",
+    "order_unknown": "Rīkojuma statuss nezināms",
     "position_stop_loss_fired": "Stop-loss aktivizēts"
   },
   "argument": {
+    "halt": {
+      "none": "nav",
+      "none_confirmed": "nav apstiprinātu",
+      "pending": "gaida",
+      "unknown": "nezināms"
+    },
     "reason": {
       "ambiguous": "Neviennozīmīga biržas atbilde",
       "unknown": "Nezināms iemesls"
@@ -32,13 +41,42 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} ziņoja {{2}} {{3}} secīgos heartbeatos",
+    "live_halt_kept_order_cancelled": "Iepriekš paturētais samazinošais rīkojums {{0}} {{1}} ({{2}}) tika atcelts apturēšanas laikā ({{3}}).",
+    "live_halt_kept_reduce_only_cancelled": "Iepriekš paturētais samazinošais rīkojums {{0}} {{1}} reduce-only ({{2}}) tika atcelts apturēšanas laikā ({{3}}).",
+    "live_halt_protection_incomplete": "Atceltie aizsardzības rīkojumi: {{0}}. Biržas atlikumi vai galīgie atcelšanas rezultāti joprojām nav zināmi. Atvērtās pozīcijas: {{1}}.",
+    "live_halt_protection_incomplete_kept": "Atceltie aizsardzības rīkojumi: {{0}}. Biržas atlikumi vai galīgie atcelšanas rezultāti joprojām nav zināmi. Atvērtās pozīcijas: {{1}}. Paturētie samazinošie rīkojumi: {{2}}.",
+    "live_halt_protection_known": "Atceltie aizsardzības rīkojumi: {{0}}. Atvērtās pozīcijas: {{1}}.",
+    "live_halt_protection_known_kept": "Atceltie aizsardzības rīkojumi: {{0}}. Atvērtās pozīcijas: {{1}}. Paturētie samazinošie rīkojumi: {{2}}.",
+    "live_halt_protection_partial": "Atceltie aizsardzības rīkojumi: {{0}} (pārējie rezultāti: {{1}}). Biržas atlikumi vai galīgie atcelšanas rezultāti joprojām nav zināmi. Atvērtās pozīcijas: {{2}}.",
+    "live_halt_protection_partial_kept": "Atceltie aizsardzības rīkojumi: {{0}} (pārējie rezultāti: {{1}}). Biržas atlikumi vai galīgie atcelšanas rezultāti joprojām nav zināmi. Atvērtās pozīcijas: {{2}}. Paturētie samazinošie rīkojumi: {{3}}.",
+    "live_loss_equity_unknown": "Makam {{0}} 2 minūtes nav derīga pašu kapitāla mērījuma. Jauna ekspozīcija ir bloķēta. Pēc 15 minūtēm tiešsaistes tirdzniecība apstājas, ja kontā var būt ekspozīcija.",
+    "live_loss_funding_unconfirmed": "Kraken virsgrāmatas ieraksts {{0}} ({{1}}) pārvietoja {{2}} {{3}}. Jauna ekspozīcija ir bloķēta, līdz administrators apstiprina EUR summu. Pēc 15 minūtēm tiešsaistes tirdzniecība apstājas, ja kontā var būt ekspozīcija.",
+    "live_trading_stopped": "Tiešsaistes apturēšana ir fiksēta. Aktīvie tiešsaistes rīkojumi tiek atcelti. Aizsardzības atcelšanas rezultāti gaida. Atvērtās pozīcijas nav zināmas.",
+    "live_wallet_credential_changed": "Pārstartējiet Kraken izpildītāju makam {{0}}, pirms tas var tirgoties vai veikt norēķinus.",
+    "live_wallet_exits_held_back": "Kraken ziņoja par izpildītu {{0}} rīkojumam {{1}}, bet izpildes notikumi rāda {{2}}. Pilna rezervācija tiek saglabāta, un šī aktīva izejas virs atlikuma gaida ieraksta saskaņošanu.",
+    "live_wallet_exits_held_back_stated": "Kraken ziņoja par izpildītu {{0}} rīkojumam {{1}}, bet izpildes notikumi rāda {{2}}. Reģistrētā kopsumma ir {{3}}. Pilna rezervācija tiek saglabāta, un izejas virs atlikuma gaida ieraksta saskaņošanu.",
+    "live_wallet_exits_held_back_unusable": "Rīkojumam {{0}} ir nederīga gala izpildes kopsumma. Pilna rezervācija tiek saglabāta, un izejas virs atlikuma gaida ieraksta saskaņošanu.",
+    "live_wallet_order_id_unstored": "Kraken pieņēma rīkojumu {{0}}, bet Snapper nevarēja saglabāt tā Kraken rīkojuma ID.",
+    "live_wallet_order_not_settled": "Kraken ziņoja, ka {{0}} rīkojums {{1}} ir izpildīts pirms vairāk nekā 10 minūtēm. Tas joprojām izmanto tiešsaistes maka limitu.",
+    "live_wallet_unsent_order": "Rīkojums {{0}} nekad netika nosūtīts uz Kraken, bet vairāk nekā 10 minūtes Snapper nevarēja to pabeigt. Tā maka limita daļa paliek bloķēta. Pārbaudiet Kraken izpildītāja žurnālu un pārstartējiet izpildītāju. Ja tas nepalīdz, atbrīvojiet rīkojumu ar live-wallet-release.",
     "margin_warning": "{{0}} {{1}} {{2}} bloķēts maržas dēļ: {{3}}",
+    "order_cancel_unknown": "Atcelšana {{0}} ({{1}}) statuss nezināms: {{2}} — gaida biržas pārbaudi, nepieņemiet, ka rīkojums ir atcelts",
     "order_fill_full": "{{0}} {{1}} {{2}} @ {{3}} izpildīts biržā {{4}}",
     "order_fill_full_quoted": "{{0}} {{1}} {{2}} @ {{3}} izpildīts biržā {{4}}",
+    "order_manual_check": "{{0}} {{1}} {{2}}: biržā {{3}} ir šis rīkojums, bet Snapper paša ieraksts ir pretrunā ar to, tāpēc Snapper to nepārvalda. Pārbaudiet rīkojumu biržā.",
     "order_rejected": "{{0}} {{1}} {{2}} noraidīts: {{3}}",
     "order_unknown": "{{0}} {{1}} {{2}} statuss nav zināms: {{3}} — platformas pārbaude vēl nav pabeigta; nepieņemiet, ka pozīcija ir slēgta",
     "order_unknown_unresolved": "{{0}} {{1}} {{2}} statuss nav zināms: {{3}} — platformas pārbaude vēl nav pabeigta; nepieņemiet, ka pozīcija ir slēgta",
-    "position_stop_loss_fired": "Stop-loss aktivizēts {{0}} ({{1}})"
+    "portfolio_drift_detected": "Konstatēta portfeļa novirze biržā {{0}} makam {{1}} pēc {{2}} secīgām pilnām neatbilstībām",
+    "portfolio_drift_resolved": "Portfeļa novirze novērsta biržā {{0}} makam {{1}}: saskaņošana sakrīt",
+    "portfolio_drift_resolved_reason": "Portfeļa novirze novērsta biržā {{0}} makam {{1}}: {{2}}",
+    "position_stop_loss_fired": "Stop-loss aktivizēts {{0}} ({{1}})",
+    "strategy_close_pair_manual": "{{0}} pārtrauca mēģināt aizvērt vienu izjukuša pāra pusi, {{1}} biržā {{2}}: {{3}}. Pozīcija ir atvērta un nehedžēta. Operatoram tā jāaizver.",
+    "strategy_close_pair_waiting": "{{0}} vēl nevar aizvērt vienu izjukuša pāra pusi, {{1}} biržā {{2}}: {{3}}. Pozīcija ir atvērta un nehedžēta. Snapper turpina mēģināt.",
+    "strategy_close_refused": "{{0}} nevarēja aizvērt {{1}} biržā {{2}}: {{3}}. Pozīcija joprojām var būt atvērta.",
+    "strategy_stop_ended": "{{0}} plāns instrumentam {{1}} biržā {{2}} ir beidzies, neaizverot pozīciju: {{3}}. Pārbaudiet pozīciju, tad iestatiet jaunu stop vai aizveriet to manuāli.",
+    "strategy_stop_ended_durable": "{{0}} plāns instrumentam {{1}} biržā {{2}} ir beidzies, neaizverot pozīciju. Pārbaudiet pozīciju un plāna žurnālu, tad iestatiet jaunu stop vai aizveriet to manuāli.",
+    "strategy_stop_waiting": "{{0}} plāns instrumentam {{1}} biržā {{2}} vēl nevar aizvērt pozīciju: {{3}}. Snapper mēģina vēlreiz, kamēr cena ir aiz stop līmeņa. Pārbaudiet pozīciju un limitus vai aizveriet to manuāli."
   },
   "detail": {
     "navTitle": "Brīdinājuma detaļas",
@@ -71,10 +109,27 @@
   },
   "title": {
     "critical_system_error": "Sistēma degradēta: {{0}}",
+    "live_halt_kept_order_cancelled": "Apturēšanas laikā paturētais rīkojums atcelts",
+    "live_halt_protection_update": "Tiešsaistes apturēšanas aizsardzības atjauninājums",
+    "live_loss_equity_unknown": "Tiešsaistes konta pašu kapitāls nav zināms",
+    "live_loss_funding_unconfirmed": "Tiešsaistes konta līdzekļu kustībai nepieciešams apstiprinājums",
+    "live_trading_stopped": "Tiešsaistes tirdzniecība apturēta",
+    "live_wallet_credential_changed": "Kraken maka akreditācijas dati mainīti",
+    "live_wallet_exits_held_back": "Tiešsaistes maka izejas aizturētas",
+    "live_wallet_order_id_unstored": "Neizdevās saglabāt Kraken rīkojuma ID",
+    "live_wallet_order_not_settled": "Tiešsaistes maka rīkojums nav norēķināts",
+    "live_wallet_unsent_order": "Nenosūtīts Kraken rīkojums joprojām bloķē maka limitu",
     "margin_warning": "Maržas brīdinājums",
+    "order_cancel_unknown": "Rīkojuma atcelšanas statuss nav zināms",
     "order_fill_full": "Rīkojums izpildīts",
+    "order_manual_check": "Rīkojumam nepieciešama manuāla pārbaude",
     "order_rejected": "Rīkojums noraidīts",
     "order_unknown": "Rīkojuma statuss nezināms",
-    "position_stop_loss_fired": "Stop-loss aktivizēts"
+    "portfolio_drift_detected": "Konstatēta portfeļa novirze",
+    "portfolio_drift_resolved": "Portfeļa novirze novērsta",
+    "position_stop_loss_fired": "Stop-loss aktivizēts",
+    "strategy_close_refused": "Stratēģijas aizvēršana atteikta",
+    "strategy_stop_ended": "Stop beidzies",
+    "strategy_stop_waiting": "Stop gaida"
   }
 }

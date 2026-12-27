@@ -10,12 +10,21 @@
   },
   "alertType": {
     "critical_system_error": "Systemfejl",
+    "drift": "Porteføljeafvigelse",
+    "live_halt_latched": "Livehandel stoppet",
     "margin_warning": "Margin-advarsel",
     "order_fill_full": "Ordre udført",
     "order_rejected": "Ordre afvist",
+    "order_unknown": "Ordrestatus ukendt",
     "position_stop_loss_fired": "Stop-loss udløst"
   },
   "argument": {
+    "halt": {
+      "none": "ingen",
+      "none_confirmed": "ingen bekræftet",
+      "pending": "afventer",
+      "unknown": "ukendt"
+    },
     "reason": {
       "ambiguous": "Tvetydigt svar fra børsen",
       "unknown": "Ukendt årsag"
@@ -32,13 +41,42 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} rapporterede {{2}} i {{3}} på hinanden følgende heartbeats",
+    "live_halt_kept_order_cancelled": "Tidligere beholdt reducerende ordre {{0}} {{1}} ({{2}}) blev annulleret under live-stoppet ({{3}}).",
+    "live_halt_kept_reduce_only_cancelled": "Tidligere beholdt reducerende ordre {{0}} {{1}} reduce-only ({{2}}) blev annulleret under live-stoppet ({{3}}).",
+    "live_halt_protection_incomplete": "Annullerede beskyttelsesordrer: {{0}}. Børsbeholdning eller endelige annulleringsresultater er fortsat ukendte. Åbne positioner: {{1}}.",
+    "live_halt_protection_incomplete_kept": "Annullerede beskyttelsesordrer: {{0}}. Børsbeholdning eller endelige annulleringsresultater er fortsat ukendte. Åbne positioner: {{1}}. Beholdte reducerende ordrer: {{2}}.",
+    "live_halt_protection_known": "Annullerede beskyttelsesordrer: {{0}}. Åbne positioner: {{1}}.",
+    "live_halt_protection_known_kept": "Annullerede beskyttelsesordrer: {{0}}. Åbne positioner: {{1}}. Beholdte reducerende ordrer: {{2}}.",
+    "live_halt_protection_partial": "Annullerede beskyttelsesordrer: {{0}} (øvrige resultater: {{1}}). Børsbeholdning eller endelige annulleringsresultater er fortsat ukendte. Åbne positioner: {{2}}.",
+    "live_halt_protection_partial_kept": "Annullerede beskyttelsesordrer: {{0}} (øvrige resultater: {{1}}). Børsbeholdning eller endelige annulleringsresultater er fortsat ukendte. Åbne positioner: {{2}}. Beholdte reducerende ordrer: {{3}}.",
+    "live_loss_equity_unknown": "Tegnebog {{0}} har ingen gyldig egenkapitalmåling i 2 minutter. Ny eksponering er blokeret. Efter 15 minutter stopper livehandel, hvis kontoen kan have eksponering.",
+    "live_loss_funding_unconfirmed": "Kraken-kontopostering {{0}} ({{1}}) flyttede {{2}} {{3}}. Ny eksponering er blokeret, indtil en administrator bekræfter EUR-beløbet. Efter 15 minutter stopper livehandel, hvis kontoen kan have eksponering.",
+    "live_trading_stopped": "Live-stoppet er låst. Aktive live-ordrer annulleres. Resultater af beskyttelsesannulleringer afventer. Åbne positioner er ukendte.",
+    "live_wallet_credential_changed": "Genstart Kraken-eksekutøren for tegnebog {{0}} før den kan handle eller afvikle.",
+    "live_wallet_exits_held_back": "Kraken rapporterede {{0}} udført for ordre {{1}}, men udførelseshændelserne viser {{2}}. Den beholder sin fulde reservation, og større udgange i aktivet afventer afstemning.",
+    "live_wallet_exits_held_back_stated": "Kraken rapporterede {{0}} udført for ordre {{1}}, men udførelseshændelserne viser {{2}}. Det registrerede kumulative beløb er {{3}}. Den beholder sin fulde reservation, og større udgange i aktivet afventer afstemning.",
+    "live_wallet_exits_held_back_unusable": "Ordre {{0}} har en ubrugelig endelig udførelsestotal. Den beholder sin fulde reservation, og større udgange i aktivet afventer afstemning.",
+    "live_wallet_order_id_unstored": "Kraken accepterede ordre {{0}}, men Snapper kunne ikke gemme dens Kraken-ordre-ID.",
+    "live_wallet_order_not_settled": "Kraken rapporterede {{0}}-ordre {{1}} som udført for mere end 10 minutter siden. Den bruger stadig kapacitet i live-tegnebogen.",
+    "live_wallet_unsent_order": "Ordre {{0}} blev aldrig sendt til Kraken, men i mere end 10 minutter kunne Snapper ikke afslutte den. Dens andel af tegnebogen forbliver blokeret. Tjek Kraken-eksekutørloggen og genstart eksekutøren. Hvis det ikke hjælper, frigiv ordren med live-wallet-release.",
     "margin_warning": "{{0}} {{1}} {{2}} blokeret af marginkrav: {{3}}",
+    "order_cancel_unknown": "Annullering {{0}} ({{1}}) status ukendt: {{2}} — verifikation hos børsen afventer, antag ikke at ordren er annulleret",
     "order_fill_full": "{{0}} {{1}} {{2}} @ {{3}} udført på {{4}}",
     "order_fill_full_quoted": "{{0}} {{1}} {{2}} @ {{3}} udført på {{4}}",
+    "order_manual_check": "{{0}} {{1}} {{2}}: {{3}} har denne ordre, men Snappers egen registrering modsiger den, så Snapper administrerer den ikke. Tjek ordren på børsen.",
     "order_rejected": "{{0}} {{1}} {{2}} afvist: {{3}}",
     "order_unknown": "{{0}} {{1}} {{2}} har ukendt status: {{3}} — verificering hos handelsplatformen afventer; antag ikke, at positionen er lukket",
     "order_unknown_unresolved": "{{0}} {{1}} {{2}} har ukendt status: {{3}} — verificering hos handelsplatformen afventer; antag ikke, at positionen er lukket",
-    "position_stop_loss_fired": "Stop-loss udløst for {{0}} ({{1}})"
+    "portfolio_drift_detected": "Porteføljeafvigelse registreret på {{0}} for tegnebog {{1}} efter {{2}} på hinanden følgende fulde uoverensstemmelser",
+    "portfolio_drift_resolved": "Porteføljeafvigelse løst på {{0}} for tegnebog {{1}}: afstemning stemmer",
+    "portfolio_drift_resolved_reason": "Porteføljeafvigelse løst på {{0}} for tegnebog {{1}}: {{2}}",
+    "position_stop_loss_fired": "Stop-loss udløst for {{0}} ({{1}})",
+    "strategy_close_pair_manual": "{{0}} stoppede med at forsøge at lukke det ene ben af et brudt par, {{1}} på {{2}}: {{3}}. Benet er åbent og uafdækket. En operatør skal lukke det.",
+    "strategy_close_pair_waiting": "{{0}} kan endnu ikke lukke det ene ben af et brudt par, {{1}} på {{2}}: {{3}}. Benet er åbent og uafdækket. Snapper forsøger stadig.",
+    "strategy_close_refused": "{{0}} kunne ikke lukke {{1}} på {{2}}: {{3}}. Positionen kan stadig være åben.",
+    "strategy_stop_ended": "{{0}}-planen for {{1}} på {{2}} er afsluttet uden at lukke positionen: {{3}}. Tjek positionen, og sæt derefter et nyt stop eller luk den manuelt.",
+    "strategy_stop_ended_durable": "{{0}}-planen for {{1}} på {{2}} er afsluttet uden at lukke positionen. Tjek positionen og planloggen, og sæt derefter et nyt stop eller luk den manuelt.",
+    "strategy_stop_waiting": "{{0}}-planen for {{1}} på {{2}} kan endnu ikke lukke positionen: {{3}}. Snapper forsøger igen, mens prisen er forbi stoppet. Tjek positionen og grænserne, eller luk den manuelt."
   },
   "detail": {
     "navTitle": "Alarmdetaljer",
@@ -71,10 +109,27 @@
   },
   "title": {
     "critical_system_error": "System degraderet: {{0}}",
+    "live_halt_kept_order_cancelled": "Beholdt ordre under live-stop annulleret",
+    "live_halt_protection_update": "Beskyttelsesopdatering ved live-stop",
+    "live_loss_equity_unknown": "Egenkapital på live-konto ukendt",
+    "live_loss_funding_unconfirmed": "Midler på live-konto kræver bekræftelse",
+    "live_trading_stopped": "Livehandel stoppet",
+    "live_wallet_credential_changed": "Legitimationsoplysninger for Kraken-tegnebog ændret",
+    "live_wallet_exits_held_back": "Udgange fra live-tegnebog tilbageholdt",
+    "live_wallet_order_id_unstored": "Kunne ikke gemme Kraken-ordre-ID",
+    "live_wallet_order_not_settled": "Ordre i live-tegnebog ikke afviklet",
+    "live_wallet_unsent_order": "Usendt Kraken-ordre blokerer stadig plads i tegnebogen",
     "margin_warning": "Margin-advarsel",
+    "order_cancel_unknown": "Annulleringsstatus for ordre ukendt",
     "order_fill_full": "Ordre udført",
+    "order_manual_check": "Ordren kræver manuel kontrol",
     "order_rejected": "Ordre afvist",
     "order_unknown": "Ordrestatus ukendt",
-    "position_stop_loss_fired": "Stop-loss udløst"
+    "portfolio_drift_detected": "Porteføljeafvigelse registreret",
+    "portfolio_drift_resolved": "Porteføljeafvigelse løst",
+    "position_stop_loss_fired": "Stop-loss udløst",
+    "strategy_close_refused": "Strategilukning afvist",
+    "strategy_stop_ended": "Stop afsluttet",
+    "strategy_stop_waiting": "Stop afventer"
   }
 }

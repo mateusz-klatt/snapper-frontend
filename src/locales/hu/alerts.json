@@ -10,12 +10,21 @@
   },
   "alertType": {
     "critical_system_error": "Rendszerhiba",
+    "drift": "Portfólióeltérés",
+    "live_halt_latched": "Élő kereskedés leállítva",
     "margin_warning": "Fedezeti figyelmeztetés",
     "order_fill_full": "Megbízás teljesült",
     "order_rejected": "Megbízás elutasítva",
+    "order_unknown": "A megbízás állapota ismeretlen",
     "position_stop_loss_fired": "Stop-loss aktiválódott"
   },
   "argument": {
+    "halt": {
+      "none": "nincs",
+      "none_confirmed": "nincs megerősített",
+      "pending": "függőben",
+      "unknown": "ismeretlen"
+    },
     "reason": {
       "ambiguous": "Nem egyértelmű tőzsdei válasz",
       "unknown": "Ismeretlen ok"
@@ -32,13 +41,42 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} {{2}} állapotot jelzett {{3}} egymást követő heartbeat során",
+    "live_halt_kept_order_cancelled": "A korábban megtartott {{0}} {{1}} ({{2}}) csökkentő megbízás az élő leállítás során törölve lett ({{3}}).",
+    "live_halt_kept_reduce_only_cancelled": "A korábban megtartott {{0}} {{1}} reduce-only ({{2}}) csökkentő megbízás az élő leállítás során törölve lett ({{3}}).",
+    "live_halt_protection_incomplete": "Törölt védelmi megbízások: {{0}}. A tőzsdei készlet vagy a végleges törlési eredmények továbbra is ismeretlenek. Nyitott pozíciók: {{1}}.",
+    "live_halt_protection_incomplete_kept": "Törölt védelmi megbízások: {{0}}. A tőzsdei készlet vagy a végleges törlési eredmények továbbra is ismeretlenek. Nyitott pozíciók: {{1}}. Megtartott csökkentő megbízások: {{2}}.",
+    "live_halt_protection_known": "Törölt védelmi megbízások: {{0}}. Nyitott pozíciók: {{1}}.",
+    "live_halt_protection_known_kept": "Törölt védelmi megbízások: {{0}}. Nyitott pozíciók: {{1}}. Megtartott csökkentő megbízások: {{2}}.",
+    "live_halt_protection_partial": "Törölt védelmi megbízások: {{0}} (további eredmények: {{1}}). A tőzsdei készlet vagy a végleges törlési eredmények továbbra is ismeretlenek. Nyitott pozíciók: {{2}}.",
+    "live_halt_protection_partial_kept": "Törölt védelmi megbízások: {{0}} (további eredmények: {{1}}). A tőzsdei készlet vagy a végleges törlési eredmények továbbra is ismeretlenek. Nyitott pozíciók: {{2}}. Megtartott csökkentő megbízások: {{3}}.",
+    "live_loss_equity_unknown": "A(z) {{0}} tárcának 2 perce nincs érvényes tőkemintája. Az új kitettség blokkolva van. 15 perc után az élő kereskedés leáll, ha a számlán lehet kitettség.",
+    "live_loss_funding_unconfirmed": "A Kraken főkönyvi bejegyzése {{0}} ({{1}}) {{2}} {{3}} összeget mozgatott. Az új kitettség blokkolva van, amíg egy adminisztrátor meg nem erősíti az EUR-összeget. 15 perc után az élő kereskedés leáll, ha a számlán lehet kitettség.",
+    "live_trading_stopped": "Az élő kereskedési leállítás reteszelve lett. A futó élő megbízások törlése folyamatban van. A védelmi törlések eredménye függőben van. A nyitott pozíciók ismeretlenek.",
+    "live_wallet_credential_changed": "Indítsa újra a Kraken végrehajtót a(z) {{0}} tárcához, mielőtt kereskedhetne vagy elszámolhatna.",
+    "live_wallet_exits_held_back": "A Kraken {{0}} teljesülést jelentett a(z) {{1}} megbízásra, de a teljesülési események {{2}} értéket mutatnak. A teljes foglalás megmarad, és a fennmaradó részt meghaladó kiszállások az egyeztetésig várnak.",
+    "live_wallet_exits_held_back_stated": "A Kraken {{0}} teljesülést jelentett a(z) {{1}} megbízásra, de a teljesülési események {{2}} értéket mutatnak. A rögzített halmozott érték {{3}}. A teljes foglalás megmarad, és a fennmaradó részt meghaladó kiszállások az egyeztetésig várnak.",
+    "live_wallet_exits_held_back_unusable": "A(z) {{0}} megbízás végső teljesülési összege használhatatlan. A teljes foglalás megmarad, és a fennmaradó részt meghaladó kiszállások az egyeztetésig várnak.",
+    "live_wallet_order_id_unstored": "A Kraken elfogadta a(z) {{0}} megbízást, de a Snapper nem tudta menteni a Kraken-megbízásazonosítót.",
+    "live_wallet_order_not_settled": "A Kraken több mint 10 perce teljesültként jelentette a(z) {{0}} {{1}} megbízást. Továbbra is foglalja az élő tárca kapacitását.",
+    "live_wallet_unsent_order": "A(z) {{0}} megbízást soha nem küldték el a Krakennek, de a Snapper több mint 10 perce nem tudta lezárni. A tárcakeret rá eső része blokkolva marad. Ellenőrizze a Kraken végrehajtó naplóját és indítsa újra a végrehajtót. Ha ez nem segít, szabadítsa fel a live-wallet-release paranccsal.",
     "margin_warning": "{{0}} {{1}} {{2}} fedezethiány miatt blokkolva: {{3}}",
+    "order_cancel_unknown": "{{0}} ({{1}}) törlési állapota ismeretlen: {{2}} — tőzsdei ellenőrzés függőben, ne feltételezze, hogy a megbízás törölve lett",
     "order_fill_full": "{{0}} {{1}} {{2}} @ {{3}} teljesült a(z) {{4}} tőzsdén",
     "order_fill_full_quoted": "{{0}} {{1}} {{2}} @ {{3}} teljesült a(z) {{4}} tőzsdén",
+    "order_manual_check": "{{0}} {{1}} {{2}}: a(z) {{3}} rendelkezik ezzel a megbízással, de a Snapper saját nyilvántartása ellentmond neki, ezért a Snapper nem kezeli. Ellenőrizze a tőzsdén.",
     "order_rejected": "{{0}} {{1}} {{2}} elutasítva: {{3}}",
     "order_unknown": "{{0}} {{1}} {{2}} állapota ismeretlen: {{3}} — a kereskedési platform ellenőrzése függőben van; ne feltételezze, hogy a pozíció le van zárva",
     "order_unknown_unresolved": "{{0}} {{1}} {{2}} állapota ismeretlen: {{3}} — a kereskedési platform ellenőrzése függőben van; ne feltételezze, hogy a pozíció le van zárva",
-    "position_stop_loss_fired": "Stop-loss aktiválódott ehhez: {{0}} ({{1}})"
+    "portfolio_drift_detected": "Portfólióeltérés észlelve itt: {{0}}, tárca: {{1}}, {{2}} egymást követő teljes eltérés után",
+    "portfolio_drift_resolved": "Portfólióeltérés megszűnt itt: {{0}}, tárca: {{1}}: az egyeztetés egyezik",
+    "portfolio_drift_resolved_reason": "Portfólióeltérés megszűnt itt: {{0}}, tárca: {{1}}: {{2}}",
+    "position_stop_loss_fired": "Stop-loss aktiválódott ehhez: {{0}} ({{1}})",
+    "strategy_close_pair_manual": "A(z) {{0}} felhagyott egy megbomlott pár egyik lábának lezárásával, {{1}} itt: {{2}}: {{3}}. A láb nyitott és fedezetlen. Egy operátornak kell lezárnia.",
+    "strategy_close_pair_waiting": "A(z) {{0}} még nem tudja lezárni egy megbomlott pár egyik lábát, {{1}} itt: {{2}}: {{3}}. A láb nyitott és fedezetlen. A Snapper tovább próbálkozik.",
+    "strategy_close_refused": "A(z) {{0}} nem tudta lezárni a(z) {{1}} pozíciót itt: {{2}}: {{3}}. A pozíció még nyitva lehet.",
+    "strategy_stop_ended": "A(z) {{0}} terv ({{1}} itt: {{2}}) a pozíció lezárása nélkül ért véget: {{3}}. Ellenőrizze a pozíciót, majd állítson be új stopot vagy zárja le kézzel.",
+    "strategy_stop_ended_durable": "A(z) {{0}} terv ({{1}} itt: {{2}}) a pozíció lezárása nélkül ért véget. Ellenőrizze a pozíciót és a tervnaplót, majd állítson be új stopot vagy zárja le kézzel.",
+    "strategy_stop_waiting": "A(z) {{0}} terv ({{1}} itt: {{2}}) még nem tudja lezárni a pozíciót: {{3}}. A Snapper újra próbálkozik, amíg az ár túl van a stopon. Ellenőrizze a pozíciót és a korlátokat, vagy zárja le kézzel."
   },
   "detail": {
     "navTitle": "Riasztás részletei",
@@ -71,10 +109,27 @@
   },
   "title": {
     "critical_system_error": "A rendszer degradált: {{0}}",
+    "live_halt_kept_order_cancelled": "Megtartott élő leállítási megbízás törölve",
+    "live_halt_protection_update": "Élő leállítás védelmi frissítése",
+    "live_loss_equity_unknown": "Élő számla tőkéje ismeretlen",
+    "live_loss_funding_unconfirmed": "Élő számla pénzmozgása megerősítést igényel",
+    "live_trading_stopped": "Élő kereskedés leállítva",
+    "live_wallet_credential_changed": "Kraken-tárca hitelesítő adatai megváltoztak",
+    "live_wallet_exits_held_back": "Élő tárca kiszállásai visszatartva",
+    "live_wallet_order_id_unstored": "A Kraken-megbízás azonosítóját nem sikerült menteni",
+    "live_wallet_order_not_settled": "Élő tárca megbízása nincs elszámolva",
+    "live_wallet_unsent_order": "El nem küldött Kraken-megbízás továbbra is foglalja a tárca keretét",
     "margin_warning": "Fedezeti figyelmeztetés",
+    "order_cancel_unknown": "Megbízás törlési állapota ismeretlen",
     "order_fill_full": "Megbízás teljesült",
+    "order_manual_check": "A megbízás kézi ellenőrzést igényel",
     "order_rejected": "Megbízás elutasítva",
     "order_unknown": "A megbízás állapota ismeretlen",
-    "position_stop_loss_fired": "Stop-loss aktiválódott"
+    "portfolio_drift_detected": "Portfólióeltérés észlelve",
+    "portfolio_drift_resolved": "Portfólióeltérés megszűnt",
+    "position_stop_loss_fired": "Stop-loss aktiválódott",
+    "strategy_close_refused": "Stratégiai pozíciózárás elutasítva",
+    "strategy_stop_ended": "Stop véget ért",
+    "strategy_stop_waiting": "Stop várakozik"
   }
 }

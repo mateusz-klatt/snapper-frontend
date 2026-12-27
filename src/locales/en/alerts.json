@@ -10,12 +10,21 @@
   },
   "alertType": {
     "critical_system_error": "System error",
+    "drift": "Portfolio drift",
+    "live_halt_latched": "Live trading stopped",
     "margin_warning": "Margin warning",
     "order_fill_full": "Order filled",
     "order_rejected": "Order rejected",
+    "order_unknown": "Order state unknown",
     "position_stop_loss_fired": "Stop-loss fired"
   },
   "argument": {
+    "halt": {
+      "none": "none",
+      "none_confirmed": "none confirmed",
+      "pending": "pending",
+      "unknown": "unknown"
+    },
     "reason": {
       "ambiguous": "Ambiguous exchange response",
       "unknown": "Unknown reason"
@@ -32,13 +41,42 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} reported {{2}} for {{3}} consecutive heartbeats",
+    "live_halt_kept_order_cancelled": "Previously kept reducing order {{0}} {{1}} ({{2}}) was cancelled during the live halt ({{3}}).",
+    "live_halt_kept_reduce_only_cancelled": "Previously kept reducing order {{0}} {{1}} reduce-only ({{2}}) was cancelled during the live halt ({{3}}).",
+    "live_halt_protection_incomplete": "Cancelled protective orders: {{0}}. Venue inventory or final cancel outcomes remain unknown. Open positions: {{1}}.",
+    "live_halt_protection_incomplete_kept": "Cancelled protective orders: {{0}}. Venue inventory or final cancel outcomes remain unknown. Open positions: {{1}}. Kept reducing orders: {{2}}.",
+    "live_halt_protection_known": "Cancelled protective orders: {{0}}. Open positions: {{1}}.",
+    "live_halt_protection_known_kept": "Cancelled protective orders: {{0}}. Open positions: {{1}}. Kept reducing orders: {{2}}.",
+    "live_halt_protection_partial": "Cancelled protective orders: {{0}} (other outcomes {{1}}). Venue inventory or final cancel outcomes remain unknown. Open positions: {{2}}.",
+    "live_halt_protection_partial_kept": "Cancelled protective orders: {{0}} (other outcomes {{1}}). Venue inventory or final cancel outcomes remain unknown. Open positions: {{2}}. Kept reducing orders: {{3}}.",
+    "live_loss_equity_unknown": "Wallet {{0}} has no valid equity sample for 2 minutes. New exposure is blocked. After 15 minutes live trading stops if the account may hold exposure.",
+    "live_loss_funding_unconfirmed": "Kraken ledger entry {{0}} ({{1}}) moved {{2}} {{3}}. New exposure is blocked until an admin confirms its EUR amount. After 15 minutes live trading stops if the account may hold exposure.",
+    "live_trading_stopped": "The live halt was latched. Working live orders are being cancelled. Protective cancel outcomes are pending. Open positions are unknown.",
+    "live_wallet_credential_changed": "Restart the Kraken executor for wallet {{0}} before it can trade or settle.",
+    "live_wallet_exits_held_back": "Kraken reported {{0}} executed for order {{1}}, but its fill events show {{2}}. It keeps its full claim, and exits of its asset larger than the rest wait until the record is reconciled.",
+    "live_wallet_exits_held_back_stated": "Kraken reported {{0}} executed for order {{1}}, but its fill events show {{2}}. The recorded cumulative is {{3}}. It keeps its full claim, and exits of its asset larger than the rest wait until the record is reconciled.",
+    "live_wallet_exits_held_back_unusable": "Order {{0}} has an unusable terminal execution total. It keeps its full claim, and exits of its asset larger than the rest wait until the record is reconciled.",
+    "live_wallet_order_id_unstored": "Kraken accepted order {{0}}, but Snapper could not store its Kraken order ID.",
+    "live_wallet_order_not_settled": "Kraken reported {{0}} order {{1}} as filled more than 10 minutes ago. It still uses live wallet capacity.",
+    "live_wallet_unsent_order": "Order {{0}} was never sent to Kraken, but for more than 10 minutes Snapper could not end it. Its share of the wallet stays blocked. Check the Kraken executor log for this order and restart the executor. If that does not help, free the order with live-wallet-release.",
     "margin_warning": "{{0}} {{1}} {{2}} blocked by margin: {{3}}",
+    "order_cancel_unknown": "Cancel {{0}} ({{1}}) state unknown: {{2}} — venue verification pending, do not assume the order is cancelled",
     "order_fill_full": "{{0}} {{1}} {{2}} @ {{3}} filled on {{4}}",
     "order_fill_full_quoted": "{{0}} {{1}} {{2}} @ {{3}} filled on {{4}}",
+    "order_manual_check": "{{0}} {{1}} {{2}}: {{3}} has this order, but Snapper's own record contradicts it, so Snapper doesn't manage it. Check the order at the exchange.",
     "order_rejected": "{{0}} {{1}} {{2}} rejected: {{3}}",
     "order_unknown": "{{0}} {{1}} {{2}} state unknown: {{3}} — venue verification pending, do not assume the position is closed",
     "order_unknown_unresolved": "{{0}} {{1}} {{2}} state unknown: {{3}} — venue verification pending, do not assume the position is closed",
-    "position_stop_loss_fired": "Stop-loss fired on {{0}} ({{1}})"
+    "portfolio_drift_detected": "Portfolio drift detected on {{0}} for wallet {{1}} after {{2}} consecutive full mismatches",
+    "portfolio_drift_resolved": "Portfolio drift resolved on {{0}} for wallet {{1}}: reconciliation matched",
+    "portfolio_drift_resolved_reason": "Portfolio drift resolved on {{0}} for wallet {{1}}: {{2}}",
+    "position_stop_loss_fired": "Stop-loss fired on {{0}} ({{1}})",
+    "strategy_close_pair_manual": "{{0}} stopped trying to close one leg of a broken pair, {{1}} on {{2}}: {{3}}. The leg is open and unhedged. An operator must close it.",
+    "strategy_close_pair_waiting": "{{0}} cannot close one leg of a broken pair yet, {{1}} on {{2}}: {{3}}. The leg is open and unhedged. Snapper is still trying.",
+    "strategy_close_refused": "{{0}} could not close {{1}} on {{2}}: {{3}}. The position may still be open.",
+    "strategy_stop_ended": "The {{0}} plan for {{1}} on {{2}} has ended without closing the position: {{3}}. Check the position, then set a new stop or close it by hand.",
+    "strategy_stop_ended_durable": "The {{0}} plan for {{1}} on {{2}} has ended without closing the position. Check the position and the plan log, then set a new stop or close it by hand.",
+    "strategy_stop_waiting": "The {{0}} plan for {{1}} on {{2}} can't close the position yet: {{3}}. Snapper tries again while the price is beyond the stop. Check the position and the limits, or close it by hand."
   },
   "detail": {
     "navTitle": "Alert detail",
@@ -71,10 +109,27 @@
   },
   "title": {
     "critical_system_error": "System degraded: {{0}}",
+    "live_halt_kept_order_cancelled": "Kept live halt order cancelled",
+    "live_halt_protection_update": "Live halt protection update",
+    "live_loss_equity_unknown": "Live account equity unknown",
+    "live_loss_funding_unconfirmed": "Live account funding needs confirmation",
+    "live_trading_stopped": "Live trading stopped",
+    "live_wallet_credential_changed": "Kraken wallet credential changed",
+    "live_wallet_exits_held_back": "Live wallet exits held back",
+    "live_wallet_order_id_unstored": "Kraken order ID could not be stored",
+    "live_wallet_order_not_settled": "Live wallet order not settled",
+    "live_wallet_unsent_order": "Unsent Kraken order still blocks wallet room",
     "margin_warning": "Margin warning",
+    "order_cancel_unknown": "Order cancel state unknown",
     "order_fill_full": "Order filled",
+    "order_manual_check": "Order needs a manual check",
     "order_rejected": "Order rejected",
     "order_unknown": "Order state unknown",
-    "position_stop_loss_fired": "Stop-loss fired"
+    "portfolio_drift_detected": "Portfolio drift detected",
+    "portfolio_drift_resolved": "Portfolio drift resolved",
+    "position_stop_loss_fired": "Stop-loss fired",
+    "strategy_close_refused": "Strategy close refused",
+    "strategy_stop_ended": "Stop ended",
+    "strategy_stop_waiting": "Stop waiting"
   }
 }

@@ -133,6 +133,40 @@ describe.each([
     expect(result).toContain('container-id')
     expect(result).toContain(expectations.health)
   })
+
+  it('localizes urgent live-halt, cancel-unknown, and manual-check alerts', () => {
+    const t = i18n.getFixedT(expectations.language, 'alerts')
+    const cancelBody = resolveAlertBody(
+      _alert({
+        body_loc_key: 'alerts.body.order_cancel_unknown',
+        body_loc_args: ['BTC-EUR', 'ex-1', 'ambiguous venue response'],
+      }),
+      t
+    )
+    const manualBody = resolveAlertBody(
+      _alert({
+        body_loc_key: 'alerts.body.order_manual_check',
+        body_loc_args: ['BUY', '0.5', 'BTC-EUR', 'kraken'],
+      }),
+      t
+    )
+    const haltTitle = resolveAlertTitle(
+      _alert({ title_loc_key: 'alerts.title.live_trading_stopped' }),
+      t
+    )
+    const haltBody = resolveAlertBody(
+      _alert({
+        body_loc_key: 'alerts.body.live_halt_protection_partial',
+        body_loc_args: ['BTC-EUR limit (o1)', 'pending', 'unknown'],
+      }),
+      t
+    )
+
+    expect(cancelBody).toContain(expectations.ambiguous)
+    expect(manualBody).toContain(`${expectations.buy} 0.5 BTC-EUR`)
+    expect(haltTitle).not.toBe('alerts.title.live_trading_stopped')
+    expect(haltBody).toContain('BTC-EUR limit (o1)')
+  })
 })
 
 describe('resolveAlertTitle', () => {

@@ -10,12 +10,21 @@
   },
   "alertType": {
     "critical_system_error": "Chyba systému",
+    "drift": "Odchylka portfolia",
+    "live_halt_latched": "Živé obchodování zastaveno",
     "margin_warning": "Upozornění na marži",
     "order_fill_full": "Pokyn proveden",
     "order_rejected": "Pokyn zamítnut",
+    "order_unknown": "Stav pokynu neznámý",
     "position_stop_loss_fired": "Stop-loss aktivován"
   },
   "argument": {
+    "halt": {
+      "none": "žádné",
+      "none_confirmed": "žádné potvrzené",
+      "pending": "čeká na vyřízení",
+      "unknown": "neznámé"
+    },
     "reason": {
       "ambiguous": "Nejednoznačná odpověď burzy",
       "unknown": "Neznámý důvod"
@@ -32,13 +41,42 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} hlásí {{2}} po {{3}} po sobě jdoucích heartbeatech",
+    "live_halt_kept_order_cancelled": "Dříve ponechaný redukční příkaz {{0}} {{1}} ({{2}}) byl během zastavení obchodování zrušen ({{3}}).",
+    "live_halt_kept_reduce_only_cancelled": "Dříve ponechaný redukční příkaz {{0}} {{1}} reduce-only ({{2}}) byl během zastavení obchodování zrušen ({{3}}).",
+    "live_halt_protection_incomplete": "Zrušené ochranné příkazy: {{0}}. Stav na burze nebo konečné výsledky rušení zůstávají neznámé. Otevřené pozice: {{1}}.",
+    "live_halt_protection_incomplete_kept": "Zrušené ochranné příkazy: {{0}}. Stav na burze nebo konečné výsledky rušení zůstávají neznámé. Otevřené pozice: {{1}}. Ponechané redukční příkazy: {{2}}.",
+    "live_halt_protection_known": "Zrušené ochranné příkazy: {{0}}. Otevřené pozice: {{1}}.",
+    "live_halt_protection_known_kept": "Zrušené ochranné příkazy: {{0}}. Otevřené pozice: {{1}}. Ponechané redukční příkazy: {{2}}.",
+    "live_halt_protection_partial": "Zrušené ochranné příkazy: {{0}} (ostatní výsledky: {{1}}). Stav na burze nebo konečné výsledky rušení zůstávají neznámé. Otevřené pozice: {{2}}.",
+    "live_halt_protection_partial_kept": "Zrušené ochranné příkazy: {{0}} (ostatní výsledky: {{1}}). Stav na burze nebo konečné výsledky rušení zůstávají neznámé. Otevřené pozice: {{2}}. Ponechané redukční příkazy: {{3}}.",
+    "live_loss_equity_unknown": "Peněženka {{0}} nemá po dobu 2 minut platný vzorek kapitálu. Nová expozice je blokována. Po 15 minutách se živé obchodování zastaví, pokud účet může držet expozici.",
+    "live_loss_funding_unconfirmed": "Položka účetní knihy Kraken {{0}} ({{1}}) přesunula {{2}} {{3}}. Nová expozice je blokována, dokud správce nepotvrdí částku v EUR. Po 15 minutách se živé obchodování zastaví, pokud účet může držet expozici.",
+    "live_trading_stopped": "Zastavení živého obchodování bylo uzamčeno. Aktivní živé příkazy se ruší. Výsledky ochranného rušení čekají na vyřízení. Otevřené pozice nejsou známy.",
+    "live_wallet_credential_changed": "Před dalším obchodováním nebo vypořádáním restartujte exekutor Kraken pro peněženku {{0}}.",
+    "live_wallet_exits_held_back": "Kraken oznámil provedení {{0}} u příkazu {{1}}, ale události plnění ukazují {{2}}. Příkaz si ponechává plnou rezervaci a větší výstupy tohoto aktiva čekají na odsouhlasení záznamu.",
+    "live_wallet_exits_held_back_stated": "Kraken oznámil provedení {{0}} u příkazu {{1}}, ale události plnění ukazují {{2}}. Zaznamenaný kumulativní objem je {{3}}. Příkaz si ponechává plnou rezervaci a větší výstupy tohoto aktiva čekají na odsouhlasení.",
+    "live_wallet_exits_held_back_unusable": "Příkaz {{0}} má nepoužitelný konečný součet plnění. Ponechává si plnou rezervaci a větší výstupy tohoto aktiva čekají na odsouhlasení záznamu.",
+    "live_wallet_order_id_unstored": "Kraken přijal příkaz {{0}}, ale Snapper nedokázal uložit jeho ID příkazu Kraken.",
+    "live_wallet_order_not_settled": "Kraken oznámil příkaz {{0}} {{1}} jako splněný před více než 10 minutami. Stále využívá kapacitu živé peněženky.",
+    "live_wallet_unsent_order": "Příkaz {{0}} nebyl nikdy odeslán na Kraken, ale déle než 10 minut jej Snapper nedokázal ukončit. Jeho podíl v peněžence zůstává blokován. Zkontrolujte protokol exekutoru Kraken a exekutor restartujte. Pokud to nepomůže, uvolněte příkaz pomocí live-wallet-release.",
     "margin_warning": "{{0}} {{1}} {{2}} zablokováno kvůli marži: {{3}}",
+    "order_cancel_unknown": "Zrušení {{0}} ({{1}}) stav neznámý: {{2}} — čeká se na ověření u burzy, nepředpokládejte, že je příkaz zrušen",
     "order_fill_full": "{{0}} {{1}} {{2}} @ {{3}} provedeno na {{4}}",
     "order_fill_full_quoted": "{{0}} {{1}} {{2}} @ {{3}} provedeno na {{4}}",
+    "order_manual_check": "{{0}} {{1}} {{2}}: {{3}} má tento příkaz, ale vlastní záznam Snapperu mu odporuje, takže jej Snapper nespravuje. Zkontrolujte příkaz na burze.",
     "order_rejected": "{{0}} {{1}} {{2}} zamítnuto: {{3}}",
     "order_unknown": "{{0}} {{1}} {{2}} má neznámý stav: {{3}} — ověření na platformě dosud nebylo dokončeno; nepředpokládejte, že je pozice uzavřená",
     "order_unknown_unresolved": "{{0}} {{1}} {{2}} má neznámý stav: {{3}} — ověření na platformě dosud nebylo dokončeno; nepředpokládejte, že je pozice uzavřená",
-    "position_stop_loss_fired": "Stop-loss aktivován pro {{0}} ({{1}})"
+    "portfolio_drift_detected": "Zjištěna odchylka portfolia na {{0}} pro peněženku {{1}} po {{2}} po sobě jdoucích úplných neshodách",
+    "portfolio_drift_resolved": "Odchylka portfolia vyřešena na {{0}} pro peněženku {{1}}: odsouhlasení souhlasí",
+    "portfolio_drift_resolved_reason": "Odchylka portfolia vyřešena na {{0}} pro peněženku {{1}}: {{2}}",
+    "position_stop_loss_fired": "Stop-loss aktivován pro {{0}} ({{1}})",
+    "strategy_close_pair_manual": "{{0}} se přestala pokoušet uzavřít jednu nohu rozpadlého páru, {{1}} na {{2}}: {{3}}. Noha je otevřená a nezajištěná. Musí ji uzavřít operátor.",
+    "strategy_close_pair_waiting": "{{0}} zatím nemůže uzavřít jednu nohu rozpadlého páru, {{1}} na {{2}}: {{3}}. Noha je otevřená a nezajištěná. Snapper to stále zkouší.",
+    "strategy_close_refused": "{{0}} nemohla uzavřít {{1}} na {{2}}: {{3}}. Pozice může být stále otevřená.",
+    "strategy_stop_ended": "Plán {{0}} pro {{1}} na {{2}} skončil bez uzavření pozice: {{3}}. Zkontrolujte pozici a nastavte nový stop, nebo ji uzavřete ručně.",
+    "strategy_stop_ended_durable": "Plán {{0}} pro {{1}} na {{2}} skončil bez uzavření pozice. Zkontrolujte pozici i protokol plánu a nastavte nový stop, nebo ji uzavřete ručně.",
+    "strategy_stop_waiting": "Plán {{0}} pro {{1}} na {{2}} zatím nemůže pozici uzavřít: {{3}}. Snapper to zkouší znovu, dokud je cena za úrovní stop. Zkontrolujte pozici a limity, nebo ji uzavřete ručně."
   },
   "detail": {
     "navTitle": "Detail upozornění",
@@ -71,10 +109,27 @@
   },
   "title": {
     "critical_system_error": "Systém je degradovaný: {{0}}",
+    "live_halt_kept_order_cancelled": "Ponechaný příkaz při zastavení obchodování zrušen",
+    "live_halt_protection_update": "Aktualizace ochrany při zastavení živého obchodování",
+    "live_loss_equity_unknown": "Kapitál živého účtu není znám",
+    "live_loss_funding_unconfirmed": "Pohyb prostředků na živém účtu vyžaduje potvrzení",
+    "live_trading_stopped": "Živé obchodování zastaveno",
+    "live_wallet_credential_changed": "Přihlašovací údaje peněženky Kraken změněny",
+    "live_wallet_exits_held_back": "Výstupy z živé peněženky pozdrženy",
+    "live_wallet_order_id_unstored": "ID příkazu Kraken se nepodařilo uložit",
+    "live_wallet_order_not_settled": "Příkaz živé peněženky nebyl vypořádán",
+    "live_wallet_unsent_order": "Neodeslaný příkaz Kraken stále blokuje kapacitu peněženky",
     "margin_warning": "Upozornění na marži",
+    "order_cancel_unknown": "Stav zrušení příkazu není znám",
     "order_fill_full": "Pokyn proveden",
+    "order_manual_check": "Příkaz vyžaduje ruční kontrolu",
     "order_rejected": "Pokyn zamítnut",
     "order_unknown": "Stav pokynu neznámý",
-    "position_stop_loss_fired": "Stop-loss aktivován"
+    "portfolio_drift_detected": "Zjištěna odchylka portfolia",
+    "portfolio_drift_resolved": "Odchylka portfolia vyřešena",
+    "position_stop_loss_fired": "Stop-loss aktivován",
+    "strategy_close_refused": "Uzavření pozice strategií odmítnuto",
+    "strategy_stop_ended": "Stop ukončen",
+    "strategy_stop_waiting": "Stop čeká"
   }
 }

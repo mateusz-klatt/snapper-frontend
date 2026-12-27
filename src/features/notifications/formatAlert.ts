@@ -18,6 +18,12 @@ const STATUS_KEYS: TokenKeys = new Map([
   ['warning', 'argument.status.warning'],
   ['error', 'argument.status.error'],
 ])
+const HALT_KEYS: TokenKeys = new Map([
+  ['none', 'argument.halt.none'],
+  ['none confirmed', 'argument.halt.none_confirmed'],
+  ['pending', 'argument.halt.pending'],
+  ['unknown', 'argument.halt.unknown'],
+])
 const ARGUMENT_KEYS: ReadonlyMap<string, ReadonlyMap<number, TokenKeys>> = new Map([
   ['body.order_fill_full', new Map([[0, SIDE_KEYS]])],
   ['body.order_fill_full_quoted', new Map([[0, SIDE_KEYS]])],
@@ -47,6 +53,50 @@ const ARGUMENT_KEYS: ReadonlyMap<string, ReadonlyMap<number, TokenKeys>> = new M
     new Map([
       [0, SIDE_KEYS],
       [3, REASON_KEYS],
+    ]),
+  ],
+  ['body.order_cancel_unknown', new Map([[2, REASON_KEYS]])],
+  ['body.order_manual_check', new Map([[0, SIDE_KEYS]])],
+  [
+    'body.live_halt_protection_known',
+    new Map([
+      [0, HALT_KEYS],
+      [1, HALT_KEYS],
+    ]),
+  ],
+  [
+    'body.live_halt_protection_known_kept',
+    new Map([
+      [0, HALT_KEYS],
+      [1, HALT_KEYS],
+    ]),
+  ],
+  [
+    'body.live_halt_protection_incomplete',
+    new Map([
+      [0, HALT_KEYS],
+      [1, HALT_KEYS],
+    ]),
+  ],
+  [
+    'body.live_halt_protection_incomplete_kept',
+    new Map([
+      [0, HALT_KEYS],
+      [1, HALT_KEYS],
+    ]),
+  ],
+  [
+    'body.live_halt_protection_partial',
+    new Map([
+      [1, HALT_KEYS],
+      [2, HALT_KEYS],
+    ]),
+  ],
+  [
+    'body.live_halt_protection_partial_kept',
+    new Map([
+      [1, HALT_KEYS],
+      [2, HALT_KEYS],
     ]),
   ],
   ['body.critical_system_error', new Map([[2, STATUS_KEYS]])],

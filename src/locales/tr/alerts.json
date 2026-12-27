@@ -10,12 +10,21 @@
   },
   "alertType": {
     "critical_system_error": "Sistem hatası",
+    "drift": "Portföy sapması",
+    "live_halt_latched": "Canlı işlem durduruldu",
     "margin_warning": "Marjin uyarısı",
     "order_fill_full": "Emir gerçekleşti",
     "order_rejected": "Emir reddedildi",
+    "order_unknown": "Emir durumu bilinmiyor",
     "position_stop_loss_fired": "Zarar durdur tetiklendi"
   },
   "argument": {
+    "halt": {
+      "none": "yok",
+      "none_confirmed": "doğrulanan yok",
+      "pending": "beklemede",
+      "unknown": "bilinmiyor"
+    },
     "reason": {
       "ambiguous": "Borsadan belirsiz yanıt",
       "unknown": "Bilinmeyen neden"
@@ -32,13 +41,42 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} {{2}} durumunu {{3}} ardışık heartbeat boyunca bildirdi",
+    "live_halt_kept_order_cancelled": "Önceden korunan azaltıcı emir {{0}} {{1}} ({{2}}) canlı durdurma sırasında iptal edildi ({{3}}).",
+    "live_halt_kept_reduce_only_cancelled": "Önceden korunan azaltıcı emir {{0}} {{1}} reduce-only ({{2}}) canlı durdurma sırasında iptal edildi ({{3}}).",
+    "live_halt_protection_incomplete": "İptal edilen koruyucu emirler: {{0}}. Borsa bakiyesi veya nihai iptal sonuçları hâlâ bilinmiyor. Açık pozisyonlar: {{1}}.",
+    "live_halt_protection_incomplete_kept": "İptal edilen koruyucu emirler: {{0}}. Borsa bakiyesi veya nihai iptal sonuçları hâlâ bilinmiyor. Açık pozisyonlar: {{1}}. Korunan azaltıcı emirler: {{2}}.",
+    "live_halt_protection_known": "İptal edilen koruyucu emirler: {{0}}. Açık pozisyonlar: {{1}}.",
+    "live_halt_protection_known_kept": "İptal edilen koruyucu emirler: {{0}}. Açık pozisyonlar: {{1}}. Korunan azaltıcı emirler: {{2}}.",
+    "live_halt_protection_partial": "İptal edilen koruyucu emirler: {{0}} (diğer sonuçlar: {{1}}). Borsa bakiyesi veya nihai iptal sonuçları hâlâ bilinmiyor. Açık pozisyonlar: {{2}}.",
+    "live_halt_protection_partial_kept": "İptal edilen koruyucu emirler: {{0}} (diğer sonuçlar: {{1}}). Borsa bakiyesi veya nihai iptal sonuçları hâlâ bilinmiyor. Açık pozisyonlar: {{2}}. Korunan azaltıcı emirler: {{3}}.",
+    "live_loss_equity_unknown": "{{0}} cüzdanı için 2 dakikadır geçerli özsermaye örneği yok. Yeni pozisyon açılması engellendi. Hesapta açık risk olabilecekse 15 dakika sonra canlı işlem durur.",
+    "live_loss_funding_unconfirmed": "Kraken defter kaydı {{0}} ({{1}}), {{2}} {{3}} taşıdı. Bir yönetici EUR tutarını onaylayana kadar yeni pozisyon açılması engellendi. Hesapta açık risk olabilecekse 15 dakika sonra canlı işlem durur.",
+    "live_trading_stopped": "Canlı işlem durdurması kilitlendi. Açık canlı emirler iptal ediliyor. Koruyucu iptal sonuçları beklemede. Açık pozisyonlar bilinmiyor.",
+    "live_wallet_credential_changed": "İşlem yapabilmesi veya mutabakat sağlayabilmesi için {{0}} cüzdanının Kraken yürütücüsünü yeniden başlatın.",
+    "live_wallet_exits_held_back": "Kraken, yürütülen {{0}} tutarını {{1}} emri için bildirdi, ancak gerçekleşme olayları {{2}} gösteriyor. Tam bloke korunur ve kalan kısmı aşan çıkışlar kayıt mutabakatını bekler.",
+    "live_wallet_exits_held_back_stated": "Kraken, yürütülen {{0}} tutarını {{1}} emri için bildirdi, ancak gerçekleşme olayları {{2}} gösteriyor. Kayıtlı kümülatif tutar: {{3}}. Tam bloke korunur ve kalan kısmı aşan çıkışlar kayıt mutabakatını bekler.",
+    "live_wallet_exits_held_back_unusable": "{{0}} emrinin nihai gerçekleşme toplamı geçersiz. Tam bloke korunur ve kalan kısmı aşan çıkışlar kayıt mutabakatını bekler.",
+    "live_wallet_order_id_unstored": "Kraken {{0}} emrini kabul etti ancak Snapper, Kraken emir kimliğini kaydedemedi.",
+    "live_wallet_order_not_settled": "Kraken, {{0}} için {{1}} emrinin 10 dakikadan uzun süre önce gerçekleştiğini bildirdi. Emir hâlâ canlı cüzdan kapasitesini kullanıyor.",
+    "live_wallet_unsent_order": "{{0}} emri Kraken'e hiç gönderilmedi ancak Snapper 10 dakikadan uzun süredir emri sonlandıramadı. Cüzdandaki payı bloke kalmaya devam ediyor. Bu emir için Kraken yürütücü günlüğünü kontrol edip yürütücüyü yeniden başlatın. İşe yaramazsa live-wallet-release ile serbest bırakın.",
     "margin_warning": "{{0}} {{1}} {{2}} marjin nedeniyle engellendi: {{3}}",
+    "order_cancel_unknown": "{{0}} ({{1}}) iptal durumu bilinmiyor: {{2}} — platform doğrulaması bekleniyor; emrin iptal edildiğini varsaymayın",
     "order_fill_full": "{{0}} {{1}} {{2}} @ {{3}} {{4}} üzerinde gerçekleşti",
     "order_fill_full_quoted": "{{0}} {{1}} {{2}} @ {{3}} {{4}} üzerinde gerçekleşti",
+    "order_manual_check": "{{0}} {{1}} {{2}}: {{3}} üzerinde bu emir var ancak Snapper'ın kendi kaydıyla çeliştiği için Snapper bu emri yönetmiyor. Emri borsada kontrol edin.",
     "order_rejected": "{{0}} {{1}} {{2}} reddedildi: {{3}}",
     "order_unknown": "{{0}} {{1}} {{2}} durumu bilinmiyor: {{3}} — platform doğrulaması bekleniyor; pozisyonun kapandığını varsaymayın",
     "order_unknown_unresolved": "{{0}} {{1}} {{2}} durumu bilinmiyor: {{3}} — platform doğrulaması bekleniyor; pozisyonun kapandığını varsaymayın",
-    "position_stop_loss_fired": "Zarar durdur {{0}} ({{1}}) için tetiklendi"
+    "portfolio_drift_detected": "{{0}} üzerinde {{1}} cüzdanı için ardışık {{2}} tam uyuşmazlık sonrasında portföy sapması tespit edildi",
+    "portfolio_drift_resolved": "{{0}} üzerinde {{1}} cüzdanı için portföy sapması giderildi: mutabakat eşleşti",
+    "portfolio_drift_resolved_reason": "{{0}} üzerinde {{1}} cüzdanı için portföy sapması giderildi: {{2}}",
+    "position_stop_loss_fired": "Zarar durdur {{0}} ({{1}}) için tetiklendi",
+    "strategy_close_pair_manual": "{{0}} bozulan bir çiftin bir ayağını kapatma denemesini durdurdu, {{1}} ({{2}}): {{3}}. Ayak açık ve korumasız. Bir operatörün kapatması gerekiyor.",
+    "strategy_close_pair_waiting": "{{0}} bozulan bir çiftin bir ayağını henüz kapatamıyor, {{1}} ({{2}}): {{3}}. Ayak açık ve korumasız. Snapper denemeye devam ediyor.",
+    "strategy_close_refused": "{{0}}, {{1}} için {{2}} üzerinde kapatma yapamadı: {{3}}. Pozisyon hâlâ açık olabilir.",
+    "strategy_stop_ended": "{{0}} planı ({{1}}, {{2}}) pozisyonu kapatmadan sona erdi: {{3}}. Pozisyonu kontrol edin, ardından yeni bir stop belirleyin veya elle kapatın.",
+    "strategy_stop_ended_durable": "{{0}} planı ({{1}}, {{2}}) pozisyonu kapatmadan sona erdi. Pozisyonu ve plan günlüğünü kontrol edin, ardından yeni bir stop belirleyin veya elle kapatın.",
+    "strategy_stop_waiting": "{{0}} için {{1}} ({{2}}) üzerindeki pozisyon henüz kapatılamıyor: {{3}}. Fiyat stop seviyesinin ötesindeyken Snapper yeniden dener. Pozisyonu ve limitleri kontrol edin veya elle kapatın."
   },
   "detail": {
     "navTitle": "Uyarı ayrıntısı",
@@ -71,10 +109,27 @@
   },
   "title": {
     "critical_system_error": "Sistem degradasyonu: {{0}}",
+    "live_halt_kept_order_cancelled": "Canlı durdurmada korunan emir iptal edildi",
+    "live_halt_protection_update": "Canlı durdurma koruma güncellemesi",
+    "live_loss_equity_unknown": "Canlı hesap özsermayesi bilinmiyor",
+    "live_loss_funding_unconfirmed": "Canlı hesap fon hareketi onay gerektiriyor",
+    "live_trading_stopped": "Canlı işlem durduruldu",
+    "live_wallet_credential_changed": "Kraken cüzdan kimlik bilgisi değişti",
+    "live_wallet_exits_held_back": "Canlı cüzdan çıkışları bekletiliyor",
+    "live_wallet_order_id_unstored": "Kraken emir kimliği kaydedilemedi",
+    "live_wallet_order_not_settled": "Canlı cüzdan emri kapatılmadı",
+    "live_wallet_unsent_order": "Gönderilmemiş Kraken emri cüzdan kapasitesini hâlâ bloke ediyor",
     "margin_warning": "Marjin uyarısı",
+    "order_cancel_unknown": "Emir iptal durumu bilinmiyor",
     "order_fill_full": "Emir gerçekleşti",
+    "order_manual_check": "Emir manuel kontrol gerektiriyor",
     "order_rejected": "Emir reddedildi",
     "order_unknown": "Emir durumu bilinmiyor",
-    "position_stop_loss_fired": "Zarar durdur tetiklendi"
+    "portfolio_drift_detected": "Portföy sapması tespit edildi",
+    "portfolio_drift_resolved": "Portföy sapması giderildi",
+    "position_stop_loss_fired": "Zarar durdur tetiklendi",
+    "strategy_close_refused": "Strateji kapatma isteği reddedildi",
+    "strategy_stop_ended": "Stop sona erdi",
+    "strategy_stop_waiting": "Stop beklemede"
   }
 }
