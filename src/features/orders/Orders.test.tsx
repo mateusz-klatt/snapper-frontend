@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import i18n from 'i18next'
@@ -635,6 +635,68 @@ describe('Orders', () => {
       expect(screen.getByText('25.00').parentElement).toHaveTextContent('25.00 USD')
     })
   })
+  it('distinguishes opposite sides on one pair and shows one order ID per fill', async () => {
+    const buy: Execution = {
+      sequenceId: 1,
+      publicId: 'buy-first',
+      timestamp: new Date('2024-01-01T12:00:00Z'),
+      sessionId: 'test-sid',
+      clientOrderId: 'client-buy',
+      instrument: 'BTC-EUR',
+      exchange: 'kraken',
+      side: 'buy',
+      size: 1,
+      price: 50000,
+      lastSize: 1,
+      lastPrice: 50000,
+      fee: 1,
+      feeAsset: 'EUR',
+      status: 'partial',
+      executedAt: new Date('2024-01-01T12:00:00Z'),
+    }
+    const executions: Execution[] = [
+      buy,
+      { ...buy, sequenceId: 2, publicId: 'buy-final', status: 'filled' },
+      {
+        ...buy,
+        sequenceId: 3,
+        publicId: 'sell-fill',
+        clientOrderId: 'client-sell',
+        side: 'sell',
+        status: 'filled',
+      },
+    ]
+    const { useExecutions } = await import('../../hooks/queries/orders')
+
+    vi.mocked(useExecutions).mockReturnValue({ data: executions, isLoading: false } as never)
+    await i18n.changeLanguage('pl')
+
+    try {
+      renderWithProviders(<Orders />)
+      await userEvent.click(screen.getByRole('button', { name: /^Realizacje/ }))
+
+      const cards = screen.getAllByRole('article')
+
+      expect(cards).toHaveLength(3)
+      cards.forEach((card, index) => {
+        const fill = within(card)
+        const isBuy = index < 2
+        const orderId = isBuy ? 'client-buy' : 'client-sell'
+        const status = index === 0 ? 'Częściowo zrealizowane' : 'ZREALIZOWANE'
+        const tone = index === 0 ? 'text-warning-700' : 'text-gain-700'
+
+        expect(fill.getByText('BTC-EUR')).toBeInTheDocument()
+        expect(fill.getByText(isBuy ? 'Kup' : 'Sprzedaj')).toHaveClass(
+          isBuy ? 'text-rising-700' : 'text-falling-700'
+        )
+        expect(fill.getByText(orderId, { exact: false })).toHaveTextContent(`Zlecenie #${orderId}`)
+        expect(fill.getByText(status)).toHaveClass(tone)
+      })
+    } finally {
+      await i18n.changeLanguage('en')
+    }
+  })
+
   it('switches back to orders tab', async () => {
     const user = userEvent.setup()
 
