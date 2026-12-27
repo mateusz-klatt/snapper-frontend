@@ -194,6 +194,11 @@
     "strategies": "Strategieën"
   },
   "view": "Bekijken",
+  "liveGuard": {
+    "title": "{{name}} toch stoppen?",
+    "exposed": "Deze live strategie heeft nog een open positie of een lopende order. Na het stoppen bewaakt niets meer de stop loss. Stoppen verkoopt niets.",
+    "unknown": "Er kon niet worden gecontroleerd of deze live strategie nog een open positie of een lopende order heeft. Na het stoppen bewaakt niets meer de stop loss. Stoppen verkoopt niets."
+  },
   "alertsList": {
     "loadMore": "Meer laden",
     "capReached": "De {{count}} meest recente meldingen worden weergegeven."

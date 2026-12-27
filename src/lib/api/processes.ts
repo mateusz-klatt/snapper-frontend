@@ -1,3 +1,4 @@
+import { liveGuardQuery } from './liveGuard'
 import { apiClient } from '../apiClient'
 import { validateResponse } from '../schemas/api'
 import {
@@ -85,18 +86,24 @@ export async function startProcessByName(
   return validateResponse(data, ProcessStartResponseSchema, '/processes/:name/start')
 }
 
-export async function stopProcessByName(name: string): Promise<ProcessStopResponse> {
-  const data = await apiClient.postJSON(`/api/processes/${encodeURIComponent(name)}/stop`)
+export async function stopProcessByName(
+  name: string,
+  overrideLiveGuard = false
+): Promise<ProcessStopResponse> {
+  const data = await apiClient.postJSON(
+    `/api/processes/${encodeURIComponent(name)}/stop${liveGuardQuery(overrideLiveGuard)}`
+  )
 
   return validateResponse(data, ProcessStopResponseSchema, '/processes/:name/stop')
 }
 
 export async function patchProcessDesiredState(
   name: string,
-  body: ProcessDesiredStateBody
+  body: ProcessDesiredStateBody,
+  overrideLiveGuard = false
 ): Promise<ProcessDesiredStateResponse> {
   const data = await apiClient.patchJSON(
-    `/api/processes/${encodeURIComponent(name)}/desired-state`,
+    `/api/processes/${encodeURIComponent(name)}/desired-state${liveGuardQuery(overrideLiveGuard)}`,
     body
   )
 

@@ -194,6 +194,11 @@
     "strategies": "Strategie"
   },
   "view": "Zobrazit",
+  "liveGuard": {
+    "title": "Přesto zastavit {{name}}?",
+    "exposed": "Tato živá strategie má stále otevřenou pozici nebo aktivní příkaz. Po zastavení už nic nehlídá její stop loss. Zastavení nic neprodá.",
+    "unknown": "Nepodařilo se ověřit, zda má tato živá strategie stále otevřenou pozici nebo aktivní příkaz. Po zastavení už nic nehlídá její stop loss. Zastavení nic neprodá."
+  },
   "alertsList": {
     "loadMore": "Načíst další",
     "capReached": "Zobrazuje se {{count}} nejnovějších upozornění."

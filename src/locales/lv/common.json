@@ -194,6 +194,11 @@
     "strategies": "Stratēģijas"
   },
   "view": "Skatīt",
+  "liveGuard": {
+    "title": "Vai tomēr apturēt {{name}}?",
+    "exposed": "Šai reāllaika stratēģijai joprojām ir atvērta pozīcija vai aktīvs rīkojums. Pēc apturēšanas nekas neuzrauga tās stop loss. Apturēšana neko nepārdod.",
+    "unknown": "Neizdevās pārbaudīt, vai šai reāllaika stratēģijai joprojām ir atvērta pozīcija vai aktīvs rīkojums. Pēc apturēšanas nekas neuzrauga tās stop loss. Apturēšana neko nepārdod."
+  },
   "alertsList": {
     "loadMore": "Ielādēt vairāk",
     "capReached": "Tiek rādīti {{count}} jaunākie brīdinājumi."

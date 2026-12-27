@@ -194,6 +194,11 @@
     "strategies": "Strategien"
   },
   "view": "Ansehen",
+  "liveGuard": {
+    "title": "{{name}} trotzdem stoppen?",
+    "exposed": "Diese Live-Strategie hält noch eine Position oder hat eine offene Order. Nach dem Stoppen überwacht nichts mehr ihren Stop-Loss. Das Stoppen verkauft nichts.",
+    "unknown": "Es konnte nicht geprüft werden, ob diese Live-Strategie noch eine Position hält oder eine offene Order hat. Nach dem Stoppen überwacht nichts mehr ihren Stop-Loss. Das Stoppen verkauft nichts."
+  },
   "alertsList": {
     "loadMore": "Mehr laden",
     "capReached": "Es werden die neuesten {{count}} Warnungen angezeigt."
