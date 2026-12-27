@@ -166,6 +166,11 @@
     "operatorPlaceholder": "Chagua opereta",
     "approve": "Ruhusu ufikiaji",
     "deny": "Kataa",
+    "stayConnected": {
+      "notice": "{{client}} inaomba muunganisho wa muda mfupi tu. Unadumu kwa dakika {{minutes}}, kisha utahitaji kuunganisha tena. Ukichagua kuendelea kuunganishwa, ufikiaji huu utaendelea hadi muda wake uishe au utakapoubatilisha.",
+      "approveShort": "Ruhusu kwa dakika {{minutes}}",
+      "approve": "Ruhusu na uendelee kuunganishwa"
+    },
     "redirecting": "Inakurudisha kwenye kiunganishi…",
     "submitFailed": "Uamuzi haukuweza kutumwa. Jaribu tena.",
     "replace": {

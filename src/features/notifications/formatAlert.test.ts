@@ -41,6 +41,10 @@ const _makeT = (
 
     if (handler === undefined) return defaultValue
 
+    if (options?.skipInterpolation === true) {
+      return typeof handler === 'string' ? handler : 'stub'
+    }
+
     if (typeof handler === 'function') {
       const opts: Record<string, string> = {}
 
@@ -125,13 +129,48 @@ describe.each([
   it('localizes the health value without translating an identically named process', () => {
     const alert = _alert({
       body_loc_key: 'alerts.body.critical_system_error',
-      body_loc_args: ['warning', 'container-id', 'WARNING'],
+      body_loc_args: ['warning', 'container-id', 'WARNING', '3'],
     })
     const result = resolveAlertBody(alert, i18n.getFixedT(expectations.language, 'alerts'))
 
     expect(result).toContain('warning')
     expect(result).toContain('container-id')
     expect(result).toContain(expectations.health)
+    expect(result).not.toContain('{{3}}')
+  })
+
+  it('localizes urgent live-halt, cancel-unknown, and manual-check alerts', () => {
+    const t = i18n.getFixedT(expectations.language, 'alerts')
+    const cancelBody = resolveAlertBody(
+      _alert({
+        body_loc_key: 'alerts.body.order_cancel_unknown',
+        body_loc_args: ['BTC-EUR', 'ex-1', 'ambiguous venue response'],
+      }),
+      t
+    )
+    const manualBody = resolveAlertBody(
+      _alert({
+        body_loc_key: 'alerts.body.order_manual_check',
+        body_loc_args: ['BUY', '0.5', 'BTC-EUR', 'kraken'],
+      }),
+      t
+    )
+    const haltTitle = resolveAlertTitle(
+      _alert({ title_loc_key: 'alerts.title.live_trading_stopped' }),
+      t
+    )
+    const haltBody = resolveAlertBody(
+      _alert({
+        body_loc_key: 'alerts.body.live_halt_protection_partial',
+        body_loc_args: ['BTC-EUR limit (o1)', 'pending', 'unknown'],
+      }),
+      t
+    )
+
+    expect(cancelBody).toContain(expectations.ambiguous)
+    expect(manualBody).toContain(`${expectations.buy} 0.5 BTC-EUR`)
+    expect(haltTitle).not.toBe('alerts.title.live_trading_stopped')
+    expect(haltBody).toContain('BTC-EUR limit (o1)')
   })
 })
 
@@ -276,6 +315,82 @@ describe('resolveAlertBody', () => {
     const alert = _alert({ body_loc_key: 'alerts.body.order_unknown', body_loc_args: [] })
 
     expect(resolveAlertBody(alert, _makeT())).toBe(alert.body)
+  })
+
+  it('falls back to server title and body when a known catalog template receives empty or short args', async () => {
+    await i18n.loadLanguages(['pl'])
+    const tPl = i18n.getFixedT('pl', 'alerts')
+    const shortTitle = _alert({
+      title: 'Critical system error: executor',
+      title_loc_key: 'alerts.title.critical_system_error',
+      title_loc_args: [],
+    })
+    const emptyBody = _alert({
+      body: 'Server safety fallback body',
+      body_loc_key: 'alerts.body.order_unknown',
+      body_loc_args: [],
+    })
+    const shortBody = _alert({
+      body: 'Server safety fallback body',
+      body_loc_key: 'alerts.body.order_unknown',
+      body_loc_args: ['BUY'],
+    })
+
+    expect(resolveAlertTitle(shortTitle, tPl)).toBe('Critical system error: executor')
+    expect(resolveAlertBody(emptyBody, tPl)).toBe('Server safety fallback body')
+    expect(resolveAlertBody(shortBody, tPl)).toBe('Server safety fallback body')
+
+    const literalBracesInDiagnostic = _alert({
+      body: 'Server English fallback',
+      body_loc_key: 'alerts.body.order_cancel_unknown',
+      body_loc_args: ['BTC-EUR', 'ex-1', 'venue echoed {{99}} verbatim'],
+    })
+    const renderedDiagnostic = resolveAlertBody(literalBracesInDiagnostic, tPl)
+
+    expect(renderedDiagnostic).not.toBe('Server English fallback')
+    expect(renderedDiagnostic).toContain('venue echoed {{99}} verbatim')
+    expect(renderedDiagnostic).toContain('BTC-EUR')
+
+    const haltStub = _makeT({ 'body.live_halt_protection_known': 'custom' })
+    const emptyHalt = _alert({
+      body_loc_key: 'alerts.body.live_halt_protection_known',
+      body_loc_args: [],
+    })
+
+    expect(resolveAlertBody(emptyHalt, haltStub)).toBe('custom')
+  })
+
+  it('localizes drift matched reason and capped halt remainder counts without leaking English', async () => {
+    await i18n.loadLanguages(['en', 'pl'])
+    const tEn = i18n.getFixedT('en', 'alerts')
+    const tPl = i18n.getFixedT('pl', 'alerts')
+    const drift = _alert({
+      body: 'Portfolio drift resolved on Kraken for wallet w-1: matched',
+      body_loc_key: 'alerts.body.portfolio_drift_resolved_reason',
+      body_loc_args: ['Kraken', 'w-1', 'matched'],
+    })
+    const halt = _alert({
+      body: 'Fallback halt',
+      body_loc_key: 'alerts.body.live_halt_protection_known_kept',
+      body_loc_args: [
+        'BTC-EUR limit (o1) (+3 more)',
+        '(+2 more)',
+        'ETH-EUR sell 1 limit (k1) (+4 more)',
+      ],
+    })
+
+    expect(resolveAlertBody(drift, tEn)).toBe(drift.body)
+    const driftPl = resolveAlertBody(drift, tPl)
+
+    expect(driftPl).toContain('zgodne')
+    expect(driftPl).not.toContain('matched')
+
+    const haltPl = resolveAlertBody(halt, tPl)
+
+    expect(haltPl).toContain('BTC-EUR limit (o1) (+3 więcej)')
+    expect(haltPl).toContain('(+2 więcej)')
+    expect(haltPl).toContain('ETH-EUR sell 1 limit (k1) (+4 więcej)')
+    expect(haltPl).not.toContain('more)')
   })
 
   it('returns the server-rendered body when no loc_key is set', () => {

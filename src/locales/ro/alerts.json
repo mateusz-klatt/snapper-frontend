@@ -10,14 +10,25 @@
   },
   "alertType": {
     "critical_system_error": "Eroare de sistem",
+    "drift": "Derivă a portofoliului",
+    "live_halt_latched": "Tranzacționarea live oprită",
     "margin_warning": "Avertisment de marjă",
     "order_fill_full": "Ordin executat",
     "order_rejected": "Ordin respins",
+    "order_unknown": "Stare ordin necunoscută",
     "position_stop_loss_fired": "Stop-loss declanșat"
   },
   "argument": {
+    "halt": {
+      "more_count": "(+{{0}} în plus)",
+      "none": "niciuna",
+      "none_confirmed": "niciunul confirmat",
+      "pending": "în așteptare",
+      "unknown": "necunoscut"
+    },
     "reason": {
       "ambiguous": "Răspuns ambiguu al bursei",
+      "matched": "concordant",
       "unknown": "Motiv necunoscut"
     },
     "side": {
@@ -32,13 +43,42 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} a raportat {{2}} timp de {{3}} heartbeaturi consecutive",
+    "live_halt_kept_order_cancelled": "Oprirea live a decis anularea ordinului de reducere păstrat anterior {{0}} {{1}} ({{2}}): {{3}}. Aceasta nu confirmă anularea. Verificați ordinul la bursă înainte de a înlocui protecția.",
+    "live_halt_kept_reduce_only_cancelled": "Oprirea live a decis anularea ordinului de reducere păstrat anterior {{0}} {{1}} reduce-only ({{2}}): {{3}}. Aceasta nu confirmă anularea. Verificați ordinul la bursă înainte de a înlocui protecția.",
+    "live_halt_protection_incomplete": "Ordine de protecție anulate: {{0}}. Soldul de la bursă sau rezultatele finale ale anulării rămân necunoscute. Poziții deschise: {{1}}.",
+    "live_halt_protection_incomplete_kept": "Ordine de protecție anulate: {{0}}. Soldul de la bursă sau rezultatele finale ale anulării rămân necunoscute. Poziții deschise: {{1}}. Ordine de reducere păstrate: {{2}}.",
+    "live_halt_protection_known": "Ordine de protecție anulate: {{0}}. Poziții deschise: {{1}}.",
+    "live_halt_protection_known_kept": "Ordine de protecție anulate: {{0}}. Poziții deschise: {{1}}. Ordine de reducere păstrate: {{2}}.",
+    "live_halt_protection_partial": "Ordine de protecție anulate: {{0}} (alte rezultate: {{1}}). Soldul de la bursă sau rezultatele finale ale anulării rămân necunoscute. Poziții deschise: {{2}}.",
+    "live_halt_protection_partial_kept": "Ordine de protecție anulate: {{0}} (alte rezultate: {{1}}). Soldul de la bursă sau rezultatele finale ale anulării rămân necunoscute. Poziții deschise: {{2}}. Ordine de reducere păstrate: {{3}}.",
+    "live_loss_equity_unknown": "Portofelul {{0}} nu are o citire validă a capitalului timp de 2 minute. Expunerea nouă este blocată. După 15 minute tranzacționarea live se oprește dacă contul poate avea expunere.",
+    "live_loss_funding_unconfirmed": "Înregistrarea din registrul Kraken {{0}} ({{1}}) a mutat {{2}} {{3}}. Expunerea nouă este blocată până când un administrator confirmă suma în EUR. După 15 minute tranzacționarea live se oprește dacă contul poate avea expunere.",
+    "live_trading_stopped": "Oprirea live a fost blocată. Ordinele live active sunt în curs de anulare. Rezultatele anulărilor de protecție sunt în așteptare. Pozițiile deschise sunt necunoscute.",
+    "live_wallet_credential_changed": "Reporniți executorul Kraken pentru portofelul {{0}} înainte de a putea tranzacționa sau deconta.",
+    "live_wallet_exits_held_back": "Kraken a raportat {{0}} executat pentru ordinul {{1}}, dar evenimentele de execuție arată {{2}}. Rezervarea completă se păstrează, iar ieșirile mai mari decât restul așteaptă reconcilierea.",
+    "live_wallet_exits_held_back_stated": "Kraken a raportat {{0}} executat pentru ordinul {{1}}, dar evenimentele de execuție arată {{2}}. Cumulul înregistrat este {{3}}. Rezervarea completă se păstrează, iar ieșirile mai mari decât restul așteaptă reconcilierea.",
+    "live_wallet_exits_held_back_unusable": "Ordinul {{0}} are un total final de execuție inutilizabil. Rezervarea completă se păstrează, iar ieșirile mai mari decât restul așteaptă reconcilierea.",
+    "live_wallet_order_id_unstored": "Kraken a acceptat ordinul {{0}}, dar Snapper nu a putut stoca ID-ul ordinului Kraken.",
+    "live_wallet_order_not_settled": "Kraken a raportat ordinul {{0}} {{1}} ca executat acum mai bine de 10 minute. Acesta ocupă încă din capacitatea portofelului live.",
+    "live_wallet_unsent_order": "Ordinul {{0}} nu a fost trimis niciodată către Kraken, dar timp de peste 10 minute Snapper nu l-a putut închide. Cota sa din portofel rămâne blocată. Verificați jurnalul executorului Kraken și reporniți executorul. Dacă nu ajută, eliberați ordinul cu live-wallet-release.",
     "margin_warning": "{{0}} {{1}} {{2}} blocat de marjă: {{3}}",
+    "order_cancel_unknown": "Anulare {{0}} ({{1}}) stare necunoscută: {{2}} — verificare la bursă în așteptare, nu presupuneți că ordinul este anulat",
     "order_fill_full": "{{0}} {{1}} {{2}} @ {{3}} executat pe {{4}}",
     "order_fill_full_quoted": "{{0}} {{1}} {{2}} @ {{3}} executat pe {{4}}",
+    "order_manual_check": "{{0}} {{1}} {{2}}: {{3}} are acest ordin, dar înregistrarea internă a Snapper îl contrazice, astfel că Snapper nu îl gestionează. Verificați ordinul la bursă.",
     "order_rejected": "{{0}} {{1}} {{2}} respins: {{3}}",
     "order_unknown": "{{0}} {{1}} {{2}} — stare necunoscută: {{3}} — verificarea platformei este în așteptare; nu presupuneți că poziția este închisă",
     "order_unknown_unresolved": "{{0}} {{1}} {{2}} — stare necunoscută: {{3}} — verificarea platformei este în așteptare; nu presupuneți că poziția este închisă",
-    "position_stop_loss_fired": "Stop-loss declanșat pe {{0}} ({{1}})"
+    "portfolio_drift_detected": "Abatere de portofoliu detectată pe {{0}} pentru portofelul {{1}} după {{2}} neconcordanțe complete consecutive",
+    "portfolio_drift_resolved": "Abaterea de portofoliu a fost rezolvată pe {{0}} pentru portofelul {{1}}: reconcilierea corespunde",
+    "portfolio_drift_resolved_reason": "Abaterea de portofoliu a fost rezolvată pe {{0}} pentru portofelul {{1}}: {{2}}",
+    "position_stop_loss_fired": "Stop-loss declanșat pe {{0}} ({{1}})",
+    "strategy_close_pair_manual": "{{0}} a încetat să mai încerce închiderea unui picior al unei perechi rupte, {{1}} pe {{2}}: {{3}}. Poziția este deschisă și neacoperită. Un operator trebuie să o închidă.",
+    "strategy_close_pair_waiting": "{{0}} nu poate închide încă un picior al unei perechi rupte, {{1}} pe {{2}}: {{3}}. Poziția este deschisă și neacoperită. Snapper încă încearcă.",
+    "strategy_close_refused": "{{0}} nu a putut închide {{1}} pe {{2}}: {{3}}. Poziția poate fi încă deschisă.",
+    "strategy_stop_ended": "Planul {{0}} pentru {{1}} pe {{2}} s-a încheiat fără a închide poziția: {{3}}. Verificați poziția, apoi setați un nou stop sau închideți manual.",
+    "strategy_stop_ended_durable": "Planul {{0}} pentru {{1}} pe {{2}} s-a încheiat fără a închide poziția. Verificați poziția și jurnalul planului, apoi setați un nou stop sau închideți manual.",
+    "strategy_stop_waiting": "Planul {{0}} pentru {{1}} pe {{2}} nu poate închide încă poziția: {{3}}. Snapper încearcă din nou cât timp prețul este dincolo de stop. Verificați poziția și limitele sau închideți manual."
   },
   "detail": {
     "navTitle": "Detalii alertă",
@@ -71,10 +111,27 @@
   },
   "title": {
     "critical_system_error": "Sistem degradat: {{0}}",
+    "live_halt_kept_order_cancelled": "Oprirea live nu mai păstrează un ordin",
+    "live_halt_protection_update": "Actualizare protecție la oprirea live",
+    "live_loss_equity_unknown": "Capitalul contului live este necunoscut",
+    "live_loss_funding_unconfirmed": "Mișcarea de fonduri din contul live necesită confirmare",
+    "live_trading_stopped": "Tranzacționarea live oprită",
+    "live_wallet_credential_changed": "Acreditările portofelului Kraken s-au schimbat",
+    "live_wallet_exits_held_back": "Ieșirile din portofelul live sunt reținute",
+    "live_wallet_order_id_unstored": "ID-ul ordinului Kraken nu a putut fi stocat",
+    "live_wallet_order_not_settled": "Ordinul din portofelul live nu este decontat",
+    "live_wallet_unsent_order": "Ordinul Kraken netrimis încă blochează capacitatea portofelului",
     "margin_warning": "Avertisment de marjă",
+    "order_cancel_unknown": "Starea anulării ordinului este necunoscută",
     "order_fill_full": "Ordin executat",
+    "order_manual_check": "Ordinul necesită verificare manuală",
     "order_rejected": "Ordin respins",
     "order_unknown": "Stare ordin necunoscută",
-    "position_stop_loss_fired": "Stop-loss declanșat"
+    "portfolio_drift_detected": "Abatere de portofoliu detectată",
+    "portfolio_drift_resolved": "Abaterea de portofoliu a fost rezolvată",
+    "position_stop_loss_fired": "Stop-loss declanșat",
+    "strategy_close_refused": "Închiderea strategiei a fost refuzată",
+    "strategy_stop_ended": "Stop încheiat",
+    "strategy_stop_waiting": "Stop în așteptare"
   }
 }

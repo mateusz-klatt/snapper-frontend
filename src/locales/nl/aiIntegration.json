@@ -166,6 +166,11 @@
     "operatorPlaceholder": "Kies een operator",
     "approve": "Toegang toestaan",
     "deny": "Weigeren",
+    "stayConnected": {
+      "notice": "{{client}} vraagt alleen om een korte verbinding. Die duurt {{minutes}} min, daarna moet u opnieuw verbinding maken. Als u verbonden blijft, geldt de toegang totdat deze verloopt of u deze intrekt.",
+      "approveShort": "{{minutes}} min toestaan",
+      "approve": "Toestaan en verbonden blijven"
+    },
     "redirecting": "U wordt teruggeleid naar de connector…",
     "submitFailed": "Uw beslissing kon niet worden verzonden. Probeer het opnieuw.",
     "replace": {

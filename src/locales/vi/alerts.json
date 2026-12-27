@@ -10,14 +10,25 @@
   },
   "alertType": {
     "critical_system_error": "Lỗi hệ thống",
+    "drift": "Sai lệch danh mục đầu tư",
+    "live_halt_latched": "Giao dịch trực tiếp đã dừng",
     "margin_warning": "Cảnh báo ký quỹ",
     "order_fill_full": "Lệnh đã khớp",
     "order_rejected": "Lệnh bị từ chối",
+    "order_unknown": "Trạng thái lệnh không xác định",
     "position_stop_loss_fired": "Cắt lỗ đã kích hoạt"
   },
   "argument": {
+    "halt": {
+      "more_count": "(+{{0}} mục nữa)",
+      "none": "không có",
+      "none_confirmed": "chưa xác nhận lệnh nào",
+      "pending": "đang chờ",
+      "unknown": "không rõ"
+    },
     "reason": {
       "ambiguous": "Phản hồi không rõ ràng từ sàn giao dịch",
+      "matched": "khớp",
       "unknown": "Không rõ lý do"
     },
     "side": {
@@ -32,13 +43,42 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} đã báo cáo {{2}} trong {{3}} heartbeat liên tiếp",
+    "live_halt_kept_order_cancelled": "Dừng giao dịch đã quyết định hủy lệnh giảm vị thế được giữ trước đó {{0}} {{1}} ({{2}}): {{3}}. Điều này không xác nhận lệnh đã bị hủy. Hãy kiểm tra lệnh trên sàn trước khi đặt lại lệnh bảo vệ.",
+    "live_halt_kept_reduce_only_cancelled": "Dừng giao dịch đã quyết định hủy lệnh giảm vị thế được giữ trước đó {{0}} {{1}} reduce-only ({{2}}): {{3}}. Điều này không xác nhận lệnh đã bị hủy. Hãy kiểm tra lệnh trên sàn trước khi đặt lại lệnh bảo vệ.",
+    "live_halt_protection_incomplete": "Lệnh bảo vệ đã hủy: {{0}}. Số dư trên sàn hoặc kết quả hủy cuối cùng vẫn chưa rõ. Vị thế đang mở: {{1}}.",
+    "live_halt_protection_incomplete_kept": "Lệnh bảo vệ đã hủy: {{0}}. Số dư trên sàn hoặc kết quả hủy cuối cùng vẫn chưa rõ. Vị thế đang mở: {{1}}. Lệnh giảm vị thế được giữ lại: {{2}}.",
+    "live_halt_protection_known": "Lệnh bảo vệ đã hủy: {{0}}. Vị thế đang mở: {{1}}.",
+    "live_halt_protection_known_kept": "Lệnh bảo vệ đã hủy: {{0}}. Vị thế đang mở: {{1}}. Lệnh giảm vị thế được giữ lại: {{2}}.",
+    "live_halt_protection_partial": "Lệnh bảo vệ đã hủy: {{0}} (kết quả khác: {{1}}). Số dư trên sàn hoặc kết quả hủy cuối cùng vẫn chưa rõ. Vị thế đang mở: {{2}}.",
+    "live_halt_protection_partial_kept": "Lệnh bảo vệ đã hủy: {{0}} (kết quả khác: {{1}}). Số dư trên sàn hoặc kết quả hủy cuối cùng vẫn chưa rõ. Vị thế đang mở: {{2}}. Lệnh giảm vị thế được giữ lại: {{3}}.",
+    "live_loss_equity_unknown": "Ví {{0}} không có mẫu vốn chủ sở hữu hợp lệ trong 2 phút. Mở vị thế mới đã bị chặn. Sau 15 phút, giao dịch trực tiếp sẽ dừng nếu tài khoản có thể đang giữ vị thế.",
+    "live_loss_funding_unconfirmed": "Bút toán sổ cái Kraken {{0}} ({{1}}) đã chuyển {{2}} {{3}}. Mở vị thế mới bị chặn cho đến khi quản trị viên xác nhận giá trị EUR. Sau 15 phút, giao dịch trực tiếp sẽ dừng nếu tài khoản có thể đang giữ vị thế.",
+    "live_trading_stopped": "Đã chốt dừng giao dịch trực tiếp. Các lệnh trực tiếp đang hoạt động đang được hủy. Kết quả hủy bảo vệ đang chờ xử lý. Chưa rõ các vị thế đang mở.",
+    "live_wallet_credential_changed": "Khởi động lại trình thực thi Kraken cho ví {{0}} trước khi có thể giao dịch hoặc quyết toán.",
+    "live_wallet_exits_held_back": "Kraken báo cáo đã khớp {{0}} cho lệnh {{1}}, nhưng các sự kiện khớp lệnh hiển thị {{2}}. Lệnh giữ nguyên toàn bộ mức giữ chỗ và các lệnh thoát vượt phần còn lại phải chờ đối soát.",
+    "live_wallet_exits_held_back_stated": "Kraken báo cáo đã khớp {{0}} cho lệnh {{1}}, nhưng các sự kiện khớp lệnh hiển thị {{2}}. Tổng lũy kế đã ghi nhận là {{3}}. Lệnh giữ nguyên toàn bộ mức giữ chỗ và các lệnh thoát vượt phần còn lại phải chờ đối soát.",
+    "live_wallet_exits_held_back_unusable": "Lệnh {{0}} có tổng khối lượng khớp cuối cùng không hợp lệ. Lệnh giữ nguyên toàn bộ mức giữ chỗ và các lệnh thoát vượt phần còn lại phải chờ đối soát.",
+    "live_wallet_order_id_unstored": "Kraken đã chấp nhận lệnh {{0}}, nhưng Snapper không thể lưu ID lệnh Kraken của lệnh đó.",
+    "live_wallet_order_not_settled": "Kraken đã báo cáo lệnh {{0}} {{1}} khớp hơn 10 phút trước nhưng lệnh vẫn đang chiếm hạn mức ví trực tiếp.",
+    "live_wallet_unsent_order": "Lệnh {{0}} chưa từng được gửi tới Kraken, nhưng hơn 10 phút qua Snapper không thể kết thúc lệnh. Phần hạn mức ví của lệnh vẫn bị khóa. Hãy kiểm tra nhật ký trình thực thi Kraken và khởi động lại; nếu không hiệu quả, giải phóng bằng live-wallet-release.",
     "margin_warning": "{{0}} {{1}} {{2}} bị chặn bởi ký quỹ: {{3}}",
+    "order_cancel_unknown": "Hủy lệnh {{0}} ({{1}}) chưa rõ trạng thái: {{2}} — đang chờ sàn xác minh, không giả định lệnh đã được hủy",
     "order_fill_full": "{{0}} {{1}} {{2}} @ {{3}} đã khớp trên {{4}}",
     "order_fill_full_quoted": "{{0}} {{1}} {{2}} @ {{3}} đã khớp trên {{4}}",
+    "order_manual_check": "{{0}} {{1}} {{2}}: {{3}} có lệnh này nhưng bản ghi của Snapper mâu thuẫn với nó nên Snapper không quản lý lệnh. Hãy kiểm tra trực tiếp trên sàn.",
     "order_rejected": "{{0}} {{1}} {{2}} bị từ chối: {{3}}",
     "order_unknown": "{{0}} {{1}} {{2}} không xác định được trạng thái: {{3}} — đang chờ nền tảng giao dịch xác minh; không được cho rằng vị thế đã đóng",
     "order_unknown_unresolved": "{{0}} {{1}} {{2}} không xác định được trạng thái: {{3}} — đang chờ nền tảng giao dịch xác minh; không được cho rằng vị thế đã đóng",
-    "position_stop_loss_fired": "Cắt lỗ đã kích hoạt cho {{0}} ({{1}})"
+    "portfolio_drift_detected": "Phát hiện sai lệch danh mục trên {{0}} cho ví {{1}} sau {{2}} lần đối soát không khớp hoàn toàn liên tiếp",
+    "portfolio_drift_resolved": "Đã khắc phục sai lệch danh mục trên {{0}} cho ví {{1}}: đối soát khớp",
+    "portfolio_drift_resolved_reason": "Đã khắc phục sai lệch danh mục trên {{0}} cho ví {{1}}: {{2}}",
+    "position_stop_loss_fired": "Cắt lỗ đã kích hoạt cho {{0}} ({{1}})",
+    "strategy_close_pair_manual": "{{0}} đã ngừng thử đóng một chân của cặp giao dịch bị lệch, {{1}} trên {{2}}: {{3}}. Chân này đang mở và chưa được phòng hộ. Vận hành viên phải đóng thủ công.",
+    "strategy_close_pair_waiting": "{{0}} chưa thể đóng một chân của cặp giao dịch bị lệch, {{1}} trên {{2}}: {{3}}. Chân này đang mở và chưa được phòng hộ. Snapper vẫn đang thử lại.",
+    "strategy_close_refused": "{{0}} không thể đóng {{1}} trên {{2}}: {{3}}. Vị thế có thể vẫn đang mở.",
+    "strategy_stop_ended": "Kế hoạch {{0}} cho {{1}} trên {{2}} đã kết thúc mà chưa đóng vị thế: {{3}}. Hãy kiểm tra vị thế, đặt lệnh dừng mới hoặc đóng thủ công.",
+    "strategy_stop_ended_durable": "Kế hoạch {{0}} cho {{1}} trên {{2}} đã kết thúc mà chưa đóng vị thế. Hãy kiểm tra vị thế và nhật ký kế hoạch, đặt lệnh dừng mới hoặc đóng thủ công.",
+    "strategy_stop_waiting": "Kế hoạch {{0}} cho {{1}} trên {{2}} chưa thể đóng vị thế: {{3}}. Snapper sẽ thử lại khi giá vẫn nằm ngoài ngưỡng dừng. Hãy kiểm tra vị thế và giới hạn, hoặc đóng thủ công."
   },
   "detail": {
     "navTitle": "Chi tiết cảnh báo",
@@ -71,10 +111,27 @@
   },
   "title": {
     "critical_system_error": "Hệ thống suy giảm: {{0}}",
+    "live_halt_kept_order_cancelled": "Dừng giao dịch không còn giữ lại lệnh",
+    "live_halt_protection_update": "Cập nhật bảo vệ khi dừng giao dịch trực tiếp",
+    "live_loss_equity_unknown": "Không rõ vốn chủ sở hữu tài khoản trực tiếp",
+    "live_loss_funding_unconfirmed": "Biến động vốn tài khoản trực tiếp cần xác nhận",
+    "live_trading_stopped": "Giao dịch trực tiếp đã dừng",
+    "live_wallet_credential_changed": "Thông tin xác thực ví Kraken đã thay đổi",
+    "live_wallet_exits_held_back": "Tạm giữ lệnh thoát của ví trực tiếp",
+    "live_wallet_order_id_unstored": "Không thể lưu ID lệnh Kraken",
+    "live_wallet_order_not_settled": "Lệnh ví trực tiếp chưa được quyết toán",
+    "live_wallet_unsent_order": "Lệnh Kraken chưa gửi vẫn chiếm hạn mức ví",
     "margin_warning": "Cảnh báo ký quỹ",
+    "order_cancel_unknown": "Không rõ trạng thái hủy lệnh",
     "order_fill_full": "Lệnh đã khớp",
+    "order_manual_check": "Lệnh cần kiểm tra thủ công",
     "order_rejected": "Lệnh bị từ chối",
     "order_unknown": "Trạng thái lệnh không xác định",
-    "position_stop_loss_fired": "Cắt lỗ đã kích hoạt"
+    "portfolio_drift_detected": "Phát hiện sai lệch danh mục",
+    "portfolio_drift_resolved": "Đã khắc phục sai lệch danh mục",
+    "position_stop_loss_fired": "Cắt lỗ đã kích hoạt",
+    "strategy_close_refused": "Từ chối đóng vị thế chiến lược",
+    "strategy_stop_ended": "Lệnh dừng đã kết thúc",
+    "strategy_stop_waiting": "Lệnh dừng đang chờ"
   }
 }

@@ -10,14 +10,25 @@
   },
   "alertType": {
     "critical_system_error": "Gabim sistemi",
+    "drift": "Zhvendosje e portofolit",
+    "live_halt_latched": "Tregtimi live u ndal",
     "margin_warning": "Paralajmërim për marzhën",
     "order_fill_full": "Urdhri u ekzekutua",
     "order_rejected": "Urdhri u refuzua",
+    "order_unknown": "Gjendja e urdhrit e panjohur",
     "position_stop_loss_fired": "Ndalimi i humbjes u aktivizua"
   },
   "argument": {
+    "halt": {
+      "more_count": "(+{{0}} të tjera)",
+      "none": "asnjë",
+      "none_confirmed": "asnjë i konfirmuar",
+      "pending": "në pritje",
+      "unknown": "e panjohur"
+    },
     "reason": {
       "ambiguous": "Përgjigje e paqartë nga bursa",
+      "matched": "përputhur",
       "unknown": "Arsye e panjohur"
     },
     "side": {
@@ -32,13 +43,42 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} raportoi {{2}} për {{3}} heartbeat-e radhazi",
+    "live_halt_kept_order_cancelled": "Ndalimi live vendosi të anulojë urdhrin reduktues të mbajtur më parë {{0}} {{1}} ({{2}}): {{3}}. Kjo nuk e konfirmon anulimin. Kontrolloni urdhrin në bursë para se të zëvendësoni mbrojtjen.",
+    "live_halt_kept_reduce_only_cancelled": "Ndalimi live vendosi të anulojë urdhrin reduktues të mbajtur më parë {{0}} {{1}} reduce-only ({{2}}): {{3}}. Kjo nuk e konfirmon anulimin. Kontrolloni urdhrin në bursë para se të zëvendësoni mbrojtjen.",
+    "live_halt_protection_incomplete": "Urdhrat mbrojtës të anuluar: {{0}}. Gjendja në bursë ose rezultatet përfundimtare të anulimit mbeten të panjohura. Pozicionet e hapura: {{1}}.",
+    "live_halt_protection_incomplete_kept": "Urdhrat mbrojtës të anuluar: {{0}}. Gjendja në bursë ose rezultatet përfundimtare të anulimit mbeten të panjohura. Pozicionet e hapura: {{1}}. Urdhrat reduktues të mbajtur: {{2}}.",
+    "live_halt_protection_known": "Urdhrat mbrojtës të anuluar: {{0}}. Pozicionet e hapura: {{1}}.",
+    "live_halt_protection_known_kept": "Urdhrat mbrojtës të anuluar: {{0}}. Pozicionet e hapura: {{1}}. Urdhrat reduktues të mbajtur: {{2}}.",
+    "live_halt_protection_partial": "Urdhrat mbrojtës të anuluar: {{0}} (rezultatet e tjera: {{1}}). Gjendja në bursë ose rezultatet përfundimtare të anulimit mbeten të panjohura. Pozicionet e hapura: {{2}}.",
+    "live_halt_protection_partial_kept": "Urdhrat mbrojtës të anuluar: {{0}} (rezultatet e tjera: {{1}}). Gjendja në bursë ose rezultatet përfundimtare të anulimit mbeten të panjohura. Pozicionet e hapura: {{2}}. Urdhrat reduktues të mbajtur: {{3}}.",
+    "live_loss_equity_unknown": "Portofoli {{0}} nuk ka kampion të vlefshëm kapitali prej 2 minutash. Ekspozimi i ri është i bllokuar. Pas 15 minutash tregtimi live ndalon nëse llogaria mund të ketë ekspozim.",
+    "live_loss_funding_unconfirmed": "Shënimi i librit Kraken {{0}} ({{1}}) lëvizi {{2}} {{3}}. Ekspozimi i ri është i bllokuar derisa një administrator të konfirmojë shumën në EUR. Pas 15 minutash tregtimi live ndalon nëse llogaria mund të ketë ekspozim.",
+    "live_trading_stopped": "Ndalimi live u bllokua. Urdhrat aktivë live po anulohen. Rezultatet e anulimeve mbrojtëse janë në pritje. Pozicionet e hapura nuk dihen.",
+    "live_wallet_credential_changed": "Rinisni ekzekutuesin Kraken për portofolin {{0}} përpara se të mund të tregtojë ose shlyejë.",
+    "live_wallet_exits_held_back": "Kraken raportoi {{0}} të ekzekutuar për urdhrin {{1}}, por ngjarjet e ekzekutimit tregojnë {{2}}. Ai ruan rezervimin e plotë dhe daljet më të mëdha se pjesa e mbetur presin rakordimin.",
+    "live_wallet_exits_held_back_stated": "Kraken raportoi {{0}} të ekzekutuar për urdhrin {{1}}, por ngjarjet e ekzekutimit tregojnë {{2}}. Shuma kumulative e regjistruar është {{3}}. Ai ruan rezervimin e plotë dhe daljet më të mëdha presin rakordimin.",
+    "live_wallet_exits_held_back_unusable": "Urdhri {{0}} ka një total përfundimtar ekzekutimi të papërdorshëm. Ai ruan rezervimin e plotë dhe daljet më të mëdha presin rakordimin.",
+    "live_wallet_order_id_unstored": "Kraken pranoi urdhrin {{0}}, por Snapper nuk mundi të ruante ID-në e tij të urdhrit në Kraken.",
+    "live_wallet_order_not_settled": "Kraken raportoi urdhrin {{0}} {{1}} si të ekzekutuar më shumë se 10 minuta më parë. Ai ende përdor kapacitetin e portofolit live.",
+    "live_wallet_unsent_order": "Urdhri {{0}} nuk u dërgua kurrë në Kraken, por për më shumë se 10 minuta Snapper nuk mundi ta mbyllte. Pjesa e tij e portofolit mbetet e bllokuar. Kontrolloni regjistrin e ekzekutuesit Kraken dhe riniseni. Nëse kjo nuk ndihmon, lirojeni me live-wallet-release.",
     "margin_warning": "{{0}} {{1}} {{2}} u bllokua nga marzhi: {{3}}",
+    "order_cancel_unknown": "Anulimi {{0}} ({{1}}) gjendja e panjohur: {{2}} — verifikimi i bursës në pritje, mos supozoni se urdhri është anuluar",
     "order_fill_full": "{{0}} {{1}} {{2}} @ {{3}} u ekzekutua në {{4}}",
     "order_fill_full_quoted": "{{0}} {{1}} {{2}} @ {{3}} u ekzekutua në {{4}}",
+    "order_manual_check": "{{0}} {{1}} {{2}}: {{3}} e ka këtë urdhër, por regjistri i vetë Snapper bie në kundërshtim me të, ndaj Snapper nuk e menaxhon. Kontrolloni urdhrin në bursë.",
     "order_rejected": "{{0}} {{1}} {{2}} u refuzua: {{3}}",
     "order_unknown": "{{0}} {{1}} {{2}} — gjendje e panjohur: {{3}} — verifikimi nga platforma është në pritje; mos supozoni se pozicioni është mbyllur",
     "order_unknown_unresolved": "{{0}} {{1}} {{2}} — gjendje e panjohur: {{3}} — verifikimi nga platforma është në pritje; mos supozoni se pozicioni është mbyllur",
-    "position_stop_loss_fired": "Ndalimi i humbjes u aktivizua për {{0}} ({{1}})"
+    "portfolio_drift_detected": "U zbulua shmangie e portofolit në {{0}} për portofolin {{1}} pas {{2}} mospërputhjeve të plota radhazi",
+    "portfolio_drift_resolved": "Shmangia e portofolit u zgjidh në {{0}} për portofolin {{1}}: rakordimi përputhet",
+    "portfolio_drift_resolved_reason": "Shmangia e portofolit u zgjidh në {{0}} për portofolin {{1}}: {{2}}",
+    "position_stop_loss_fired": "Ndalimi i humbjes u aktivizua për {{0}} ({{1}})",
+    "strategy_close_pair_manual": "{{0}} ndaloi së provuari të mbyllë njërën këmbë të një çifti të prishur, {{1}} në {{2}}: {{3}}. Këmba është e hapur dhe e pambrojtur. Një operator duhet ta mbyllë.",
+    "strategy_close_pair_waiting": "{{0}} nuk mund të mbyllë ende njërën këmbë të një çifti të prishur, {{1}} në {{2}}: {{3}}. Këmba është e hapur dhe e pambrojtur. Snapper po provon ende.",
+    "strategy_close_refused": "{{0}} nuk mundi të mbyllte {{1}} në {{2}}: {{3}}. Pozicioni mund të jetë ende i hapur.",
+    "strategy_stop_ended": "Plani {{0}} për {{1}} në {{2}} ka përfunduar pa mbyllur pozicionin: {{3}}. Kontrolloni pozicionin, pastaj vendosni një stop të ri ose mbylleni manualisht.",
+    "strategy_stop_ended_durable": "Plani {{0}} për {{1}} në {{2}} ka përfunduar pa mbyllur pozicionin. Kontrolloni pozicionin dhe regjistrin e planit, pastaj vendosni një stop të ri ose mbylleni manualisht.",
+    "strategy_stop_waiting": "Plani {{0}} për {{1}} në {{2}} nuk mund ta mbyllë ende pozicionin: {{3}}. Snapper provon përsëri ndërsa çmimi është përtej stopit. Kontrolloni pozicionin dhe kufijtë, ose mbylleni manualisht."
   },
   "detail": {
     "navTitle": "Detajet e sinjalizimit",
@@ -71,10 +111,27 @@
   },
   "title": {
     "critical_system_error": "Sistemi është degraduar: {{0}}",
+    "live_halt_kept_order_cancelled": "Ndalimi live nuk e mban më një urdhër",
+    "live_halt_protection_update": "Përditësim i mbrojtjes së ndalimit live",
+    "live_loss_equity_unknown": "Kapitali i llogarisë live i panjohur",
+    "live_loss_funding_unconfirmed": "Lëvizja e fondeve në llogarinë live kërkon konfirmim",
+    "live_trading_stopped": "Tregtimi live u ndal",
+    "live_wallet_credential_changed": "Kredencialet e portofolit Kraken ndryshuan",
+    "live_wallet_exits_held_back": "Daljet nga portofoli live janë mbajtur pezull",
+    "live_wallet_order_id_unstored": "ID-ja e urdhrit Kraken nuk mund të ruhej",
+    "live_wallet_order_not_settled": "Urdhri i portofolit live nuk është shlyer",
+    "live_wallet_unsent_order": "Urdhri i padërguar në Kraken ende bllokon hapësirën e portofolit",
     "margin_warning": "Paralajmërim për marzhën",
+    "order_cancel_unknown": "Gjendja e anulimit të urdhrit e panjohur",
     "order_fill_full": "Urdhri u ekzekutua",
+    "order_manual_check": "Urdhri kërkon kontroll manual",
     "order_rejected": "Urdhri u refuzua",
     "order_unknown": "Gjendja e urdhrit e panjohur",
-    "position_stop_loss_fired": "Ndalimi i humbjes u aktivizua"
+    "portfolio_drift_detected": "U zbulua shmangie e portofolit",
+    "portfolio_drift_resolved": "Shmangia e portofolit u zgjidh",
+    "position_stop_loss_fired": "Ndalimi i humbjes u aktivizua",
+    "strategy_close_refused": "Mbyllja e strategjisë u refuzua",
+    "strategy_stop_ended": "Stop përfundoi",
+    "strategy_stop_waiting": "Stop në pritje"
   }
 }

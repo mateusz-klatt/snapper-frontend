@@ -166,6 +166,11 @@
     "operatorPlaceholder": "Välj en operatör",
     "approve": "Tillåt åtkomst",
     "deny": "Neka",
+    "stayConnected": {
+      "notice": "{{client}} ber bara om en kort anslutning. Den varar i {{minutes}} min, och sedan måste du ansluta igen. Om du väljer att förbli ansluten gäller åtkomsten tills den går ut eller du återkallar den.",
+      "approveShort": "Tillåt i {{minutes}} min",
+      "approve": "Tillåt och förbli ansluten"
+    },
     "redirecting": "Du skickas tillbaka till kopplingen…",
     "submitFailed": "Beslutet kunde inte skickas. Försök igen.",
     "replace": {

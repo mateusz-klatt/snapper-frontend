@@ -10,14 +10,25 @@
   },
   "alertType": {
     "critical_system_error": "Earráid chórais",
+    "drift": "Diall punainne",
+    "live_halt_latched": "Trádáil bheo stoptha",
     "margin_warning": "Rabhadh corrlaigh",
     "order_fill_full": "Ordú forghníomhaithe",
     "order_rejected": "Ordú diúltaithe",
+    "order_unknown": "Stádas an ordaithe anaithnid",
     "position_stop_loss_fired": "Spreagadh stad caillteanais"
   },
   "argument": {
+    "halt": {
+      "more_count": "(+{{0}} eile)",
+      "none": "ceann ar bith",
+      "none_confirmed": "ceann ar bith deimhnithe",
+      "pending": "ar feitheamh",
+      "unknown": "anaithnid"
+    },
     "reason": {
       "ambiguous": "Freagra débhríoch ón malartán",
+      "matched": "comhoiriúnaithe",
       "unknown": "Cúis anaithnid"
     },
     "side": {
@@ -32,13 +43,42 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} thuairiscigh {{2}} ar feadh {{3}} chomhartha heartbeat as a chéile",
+    "live_halt_kept_order_cancelled": "Chinn an stopadh beo an t-ordú laghdaithe {{0}} {{1}} ({{2}}) a coinníodh roimhe seo a chur ar ceal: {{3}}. Ní dheimhníonn sé seo an cealú. Seiceáil an t-ordú ag an ionad sula gcuirtear cosaint nua ina áit.",
+    "live_halt_kept_reduce_only_cancelled": "Chinn an stopadh beo an t-ordú laghdaithe {{0}} {{1}} reduce-only ({{2}}) a coinníodh roimhe seo a chur ar ceal: {{3}}. Ní dheimhníonn sé seo an cealú. Seiceáil an t-ordú ag an ionad sula gcuirtear cosaint nua ina áit.",
+    "live_halt_protection_incomplete": "Orduithe cosanta curtha ar ceal: {{0}}. Tá fardal an ionaid nó torthaí deiridh cealaithe fós anaithnid. Suíomhanna oscailte: {{1}}.",
+    "live_halt_protection_incomplete_kept": "Orduithe cosanta curtha ar ceal: {{0}}. Tá fardal an ionaid nó torthaí deiridh cealaithe fós anaithnid. Suíomhanna oscailte: {{1}}. Orduithe laghdaithe coinnithe: {{2}}.",
+    "live_halt_protection_known": "Orduithe cosanta curtha ar ceal: {{0}}. Suíomhanna oscailte: {{1}}.",
+    "live_halt_protection_known_kept": "Orduithe cosanta curtha ar ceal: {{0}}. Suíomhanna oscailte: {{1}}. Orduithe laghdaithe coinnithe: {{2}}.",
+    "live_halt_protection_partial": "Orduithe cosanta curtha ar ceal: {{0}} (torthaí eile {{1}}). Tá fardal an ionaid nó torthaí deiridh cealaithe fós anaithnid. Suíomhanna oscailte: {{2}}.",
+    "live_halt_protection_partial_kept": "Orduithe cosanta curtha ar ceal: {{0}} (torthaí eile {{1}}). Tá fardal an ionaid nó torthaí deiridh cealaithe fós anaithnid. Suíomhanna oscailte: {{2}}. Orduithe laghdaithe coinnithe: {{3}}.",
+    "live_loss_equity_unknown": "Níl aon sampla bailí cothromais ag sparán {{0}} le 2 nóiméad. Tá nochtadh nua bactha. Tar éis 15 nóiméad stopann trádáil bheo má d'fhéadfadh nochtadh a bheith ag an gcuntas.",
+    "live_loss_funding_unconfirmed": "Bhog iontráil mhórleabhair Kraken {{0}} ({{1}}) {{2}} {{3}}. Tá nochtadh nua bactha go dtí go ndeimhníonn riarthóir a luach EUR. Tar éis 15 nóiméad stopann trádáil bheo má d'fhéadfadh nochtadh a bheith ag an gcuntas.",
+    "live_trading_stopped": "Glasáladh an stopadh beo. Tá orduithe beo atá ag obair á gcur ar ceal. Tá torthaí cealaithe cosanta ar feitheamh. Níl a fhios cad iad na suíomhanna oscailte.",
+    "live_wallet_credential_changed": "Atosaigh feidhmitheoir Kraken don sparán {{0}} sula bhféadfaidh sé trádáil nó socrú.",
+    "live_wallet_exits_held_back": "Thuairiscigh Kraken {{0}} curtha i gcrích d'ordú {{1}}, ach taispeánann a imeachtaí líonta {{2}}. Coinníonn sé a éileamh iomlán, agus fanann scoir dá shócmhainn is mó ná an chuid eile go dtí go réitítear an taifead.",
+    "live_wallet_exits_held_back_stated": "Thuairiscigh Kraken {{0}} curtha i gcrích d'ordú {{1}}, ach taispeánann a imeachtaí líonta {{2}}. Is é {{3}} an carnach taifeadta. Coinníonn sé a éileamh iomlán, agus fanann scoir dá shócmhainn is mó ná an chuid eile go dtí go réitítear an taifead.",
+    "live_wallet_exits_held_back_unusable": "Tá iomlán forghníomhaithe críochnaitheach neamh-inúsáidte ag ordú {{0}}. Coinníonn sé a éileamh iomlán, agus fanann scoir dá shócmhainn is mó ná an chuid eile go dtí go réitítear an taifead.",
+    "live_wallet_order_id_unstored": "Ghlac Kraken le hordú {{0}}, ach níorbh fhéidir le Snapper a ID ordaithe Kraken a stóráil.",
+    "live_wallet_order_not_settled": "Thuairiscigh Kraken gur líonadh ordú {{0}} {{1}} breis agus 10 nóiméad ó shin. Tá acmhainn sparáin bheo fós á húsáid aige.",
+    "live_wallet_unsent_order": "Níor seoladh ordú {{0}} chuig Kraken riamh, ach le breis agus 10 nóiméad níorbh fhéidir le Snapper críoch a chur leis. Fanann a sciar den sparán bactha. Seiceáil loga feidhmitheora Kraken don ordú seo agus atosaigh an feidhmitheoir. Mura gcabhraíonn sin, saor an t-ordú le live-wallet-release.",
     "margin_warning": "{{0}} {{1}} {{2}} blocáilte mar gheall ar chorrlach: {{3}}",
+    "order_cancel_unknown": "Cealú {{0}} ({{1}}) stádas anaithnid: {{2}} — fíorú an ionaid ar feitheamh, ná glac leis go bhfuil an t-ordú curtha ar ceal",
     "order_fill_full": "{{0}} {{1}} {{2}} @ {{3}} forghníomhaithe ar {{4}}",
     "order_fill_full_quoted": "{{0}} {{1}} {{2}} @ {{3}} forghníomhaithe ar {{4}}",
+    "order_manual_check": "{{0}} {{1}} {{2}}: tá an t-ordú seo ag {{3}}, ach tá taifead Snapper féin ag teacht salach air, mar sin ní bhainistíonn Snapper é. Seiceáil an t-ordú ag an malartán.",
     "order_rejected": "{{0}} {{1}} {{2}} diúltaithe: {{3}}",
     "order_unknown": "{{0}} {{1}} {{2}} stádas anaithnid: {{3}} — tá fíorú an ardáin ar feitheamh; ná glac leis go bhfuil an suíomh dúnta",
     "order_unknown_unresolved": "{{0}} {{1}} {{2}} stádas anaithnid: {{3}} — tá fíorú an ardáin ar feitheamh; ná glac leis go bhfuil an suíomh dúnta",
-    "position_stop_loss_fired": "Spreagadh stad caillteanais do {{0}} ({{1}})"
+    "portfolio_drift_detected": "Sreabhadh punainne braite ar {{0}} do sparán {{1}} tar éis {{2}} neamhréir iomlán as a chéile",
+    "portfolio_drift_resolved": "Sreabhadh punainne réitithe ar {{0}} do sparán {{1}}: bhí an réiteach ag teacht lena chéile",
+    "portfolio_drift_resolved_reason": "Sreabhadh punainne réitithe ar {{0}} do sparán {{1}}: {{2}}",
+    "position_stop_loss_fired": "Spreagadh stad caillteanais do {{0}} ({{1}})",
+    "strategy_close_pair_manual": "Stop {{0}} ag iarraidh cos amháin de phéire briste a dhúnadh, {{1}} ar {{2}}: {{3}}. Tá an chos oscailte agus gan fálú. Caithfidh oibreoir í a dhúnadh.",
+    "strategy_close_pair_waiting": "Ní féidir le {{0}} cos amháin de phéire briste a dhúnadh fós, {{1}} ar {{2}}: {{3}}. Tá an chos oscailte agus gan fálú. Tá Snapper fós ag iarraidh.",
+    "strategy_close_refused": "Níorbh fhéidir le {{0}} {{1}} ar {{2}} a dhúnadh: {{3}}. D'fhéadfadh an suíomh a bheith fós oscailte.",
+    "strategy_stop_ended": "Chríochnaigh an plean {{0}} do {{1}} ar {{2}} gan an suíomh a dhúnadh: {{3}}. Seiceáil an suíomh, ansin socraigh stop nua nó dún de láimh é.",
+    "strategy_stop_ended_durable": "Chríochnaigh an plean {{0}} do {{1}} ar {{2}} gan an suíomh a dhúnadh. Seiceáil an suíomh agus loga an phlean, ansin socraigh stop nua nó dún de láimh é.",
+    "strategy_stop_waiting": "Ní féidir leis an bplean {{0}} do {{1}} ar {{2}} an suíomh a dhúnadh fós: {{3}}. Baineann Snapper triail eile as fad a bhíonn an praghas thar an stop. Seiceáil an suíomh agus na teorainneacha, nó dún de láimh é."
   },
   "detail": {
     "navTitle": "Sonraí an fholáirimh",
@@ -71,10 +111,27 @@
   },
   "title": {
     "critical_system_error": "Díghrádú córais: {{0}}",
+    "live_halt_kept_order_cancelled": "Ní choinníonn an stopadh beo ordú a thuilleadh",
+    "live_halt_protection_update": "Nuashonrú cosanta ar stopadh beo",
+    "live_loss_equity_unknown": "Cothromas cuntais bheo anaithnid",
+    "live_loss_funding_unconfirmed": "Teastaíonn deimhniú maidir le maoiniú cuntais bheo",
+    "live_trading_stopped": "Trádáil bheo stoptha",
+    "live_wallet_credential_changed": "Athraíodh dintiúr sparáin Kraken",
+    "live_wallet_exits_held_back": "Scoir sparáin bheo coinnithe siar",
+    "live_wallet_order_id_unstored": "Níorbh fhéidir ID ordaithe Kraken a stóráil",
+    "live_wallet_order_not_settled": "Ordú sparáin bheo gan socrú",
+    "live_wallet_unsent_order": "Tá spás sparáin fós bactha ag ordú Kraken nár seoladh",
     "margin_warning": "Rabhadh corrlaigh",
+    "order_cancel_unknown": "Stádas cealaithe ordaithe anaithnid",
     "order_fill_full": "Ordú forghníomhaithe",
+    "order_manual_check": "Teastaíonn seiceáil láimhe ar an ordú",
     "order_rejected": "Ordú diúltaithe",
     "order_unknown": "Stádas an ordaithe anaithnid",
-    "position_stop_loss_fired": "Spreagadh stad caillteanais"
+    "portfolio_drift_detected": "Sreabhadh punainne braite",
+    "portfolio_drift_resolved": "Sreabhadh punainne réitithe",
+    "position_stop_loss_fired": "Spreagadh stad caillteanais",
+    "strategy_close_refused": "Diúltaíodh dúnadh straitéise",
+    "strategy_stop_ended": "Stop críochnaithe",
+    "strategy_stop_waiting": "Stop ag fanacht"
   }
 }
