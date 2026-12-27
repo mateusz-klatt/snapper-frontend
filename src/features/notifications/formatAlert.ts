@@ -13,11 +13,28 @@ const REASON_KEYS: TokenKeys = new Map([
   ['unknown reason', 'argument.reason.unknown'],
   ['ambiguous venue response', 'argument.reason.ambiguous'],
 ])
+const DRIFT_REASON_KEYS: TokenKeys = new Map([['matched', 'argument.reason.matched']])
 const STATUS_KEYS: TokenKeys = new Map([
   ['healthy', 'argument.status.healthy'],
   ['warning', 'argument.status.warning'],
   ['error', 'argument.status.error'],
 ])
+const HALT_KEYS: TokenKeys = new Map([
+  ['none', 'argument.halt.none'],
+  ['none confirmed', 'argument.halt.none_confirmed'],
+  ['pending', 'argument.halt.pending'],
+  ['unknown', 'argument.halt.unknown'],
+])
+const HALT_LIST_SLOTS: ReadonlyMap<string, ReadonlySet<number>> = new Map([
+  ['body.live_halt_protection_known', new Set([0, 1])],
+  ['body.live_halt_protection_known_kept', new Set([0, 1, 2])],
+  ['body.live_halt_protection_incomplete', new Set([1])],
+  ['body.live_halt_protection_incomplete_kept', new Set([1, 2])],
+  ['body.live_halt_protection_partial', new Set([0, 2])],
+  ['body.live_halt_protection_partial_kept', new Set([0, 2, 3])],
+])
+const HALT_REMAINDER_PATTERN = /^(?:([\s\S]*) )?\(\+(\d+) more\)$/
+const UNRESOLVED_SLOT_PATTERN = /\{\{(\d+)\}\}/g
 const ARGUMENT_KEYS: ReadonlyMap<string, ReadonlyMap<number, TokenKeys>> = new Map([
   ['body.order_fill_full', new Map([[0, SIDE_KEYS]])],
   ['body.order_fill_full_quoted', new Map([[0, SIDE_KEYS]])],
@@ -49,6 +66,51 @@ const ARGUMENT_KEYS: ReadonlyMap<string, ReadonlyMap<number, TokenKeys>> = new M
       [3, REASON_KEYS],
     ]),
   ],
+  ['body.order_cancel_unknown', new Map([[2, REASON_KEYS]])],
+  ['body.order_manual_check', new Map([[0, SIDE_KEYS]])],
+  ['body.portfolio_drift_resolved_reason', new Map([[2, DRIFT_REASON_KEYS]])],
+  [
+    'body.live_halt_protection_known',
+    new Map([
+      [0, HALT_KEYS],
+      [1, HALT_KEYS],
+    ]),
+  ],
+  [
+    'body.live_halt_protection_known_kept',
+    new Map([
+      [0, HALT_KEYS],
+      [1, HALT_KEYS],
+    ]),
+  ],
+  [
+    'body.live_halt_protection_incomplete',
+    new Map([
+      [0, HALT_KEYS],
+      [1, HALT_KEYS],
+    ]),
+  ],
+  [
+    'body.live_halt_protection_incomplete_kept',
+    new Map([
+      [0, HALT_KEYS],
+      [1, HALT_KEYS],
+    ]),
+  ],
+  [
+    'body.live_halt_protection_partial',
+    new Map([
+      [1, HALT_KEYS],
+      [2, HALT_KEYS],
+    ]),
+  ],
+  [
+    'body.live_halt_protection_partial_kept',
+    new Map([
+      [1, HALT_KEYS],
+      [2, HALT_KEYS],
+    ]),
+  ],
   ['body.critical_system_error', new Map([[2, STATUS_KEYS]])],
 ])
 
@@ -71,6 +133,34 @@ function argsToObject(args: readonly string[] | null | undefined): Record<string
   return out
 }
 
+function localizeHaltRemainder(value: string, t: TFunction<'alerts'>): string {
+  const match = HALT_REMAINDER_PATTERN.exec(value)
+
+  if (!match) return value
+  const prefix = match[1]
+  const count = match[2] as string
+  const more = t('argument.halt.more_count' as never, {
+    '0': count,
+    defaultValue: `(+${count} more)`,
+  })
+
+  return prefix !== undefined ? `${prefix} ${more}` : more
+}
+
+function templateAcceptsArgCount(template: string, argCount: number): boolean {
+  for (const match of template.matchAll(UNRESOLVED_SLOT_PATTERN)) {
+    if (Number(match[1]) >= argCount) {
+      return false
+    }
+  }
+
+  return true
+}
+
+function argLength(args: readonly string[] | null | undefined): number {
+  return args ? args.length : 0
+}
+
 /** Translate recognized semantic tokens while leaving the wire arguments intact. */
 function localizedBodyArgs(
   key: string,
@@ -78,6 +168,14 @@ function localizedBodyArgs(
   t: TFunction<'alerts'>
 ): Record<string, string> {
   const out = argsToObject(args)
+
+  for (const index of HALT_LIST_SLOTS.get(key) ?? []) {
+    const value = out[index.toString()]
+
+    if (value !== undefined) {
+      out[index.toString()] = localizeHaltRemainder(value, t)
+    }
+  }
 
   for (const [index, tokenKeys] of ARGUMENT_KEYS.get(key) ?? []) {
     const value = out[index.toString()]
@@ -127,8 +225,15 @@ export function resolveAlertTitle(alert: AlertEventInfo, t: TFunction<'alerts'>)
     return alert.title
   }
 
-  const argsMap = argsToObject(alert.title_loc_args)
+  const argCount = argLength(alert.title_loc_args)
   const namespacedKey = stripAlertsNamespace(alert.title_loc_key)
+  const template = t(namespacedKey as never, { defaultValue: '', skipInterpolation: true })
+
+  if (template === '' || !templateAcceptsArgCount(template, argCount)) {
+    return alert.title
+  }
+
+  const argsMap = argsToObject(alert.title_loc_args)
 
   return t(namespacedKey as never, { ...argsMap, defaultValue: alert.title })
 }
@@ -141,7 +246,14 @@ export function resolveAlertBody(alert: AlertEventInfo, t: TFunction<'alerts'>):
     return alert.body
   }
 
+  const argCount = argLength(alert.body_loc_args)
   const namespacedKey = stripAlertsNamespace(alert.body_loc_key)
+  const template = t(namespacedKey as never, { defaultValue: '', skipInterpolation: true })
+
+  if (template === '' || !templateAcceptsArgCount(template, argCount)) {
+    return alert.body
+  }
+
   const argsMap = localizedBodyArgs(namespacedKey, alert.body_loc_args, t)
 
   return t(namespacedKey as never, { ...argsMap, defaultValue: alert.body })

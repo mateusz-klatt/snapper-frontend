@@ -10,14 +10,25 @@
   },
   "alertType": {
     "critical_system_error": "Hitilafu ya mfumo",
+    "drift": "Mchepuko wa jalada la uwekezaji",
+    "live_halt_latched": "Biashara ya moja kwa moja imesimamishwa",
     "margin_warning": "Onyo la dhamana",
     "order_fill_full": "Oda imetekelezwa",
     "order_rejected": "Oda imekataliwa",
+    "order_unknown": "Hali ya oda haijulikani",
     "position_stop_loss_fired": "Kusitisha hasara kumetekelezwa"
   },
   "argument": {
+    "halt": {
+      "more_count": "(+{{0}} zaidi)",
+      "none": "hakuna",
+      "none_confirmed": "hakuna iliyothibitishwa",
+      "pending": "inasubiri",
+      "unknown": "haijulikani"
+    },
     "reason": {
       "ambiguous": "Jibu lisiloeleweka kutoka soko la ubadilishaji",
+      "matched": "inalingana",
       "unknown": "Sababu haijulikani"
     },
     "side": {
@@ -32,13 +43,42 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} iliripoti {{2}} kwa heartbeat {{3}} mfululizo",
+    "live_halt_kept_order_cancelled": "Kusimamishwa kwa biashara kumeamua kughairi agizo la kupunguza lililohifadhiwa awali {{0}} {{1}} ({{2}}): {{3}}. Hii haithibitishi kughairiwa. Angalia agizo kwenye soko kabla ya kubadilisha ulinzi.",
+    "live_halt_kept_reduce_only_cancelled": "Kusimamishwa kwa biashara kumeamua kughairi agizo la kupunguza lililohifadhiwa awali {{0}} {{1}} reduce-only ({{2}}): {{3}}. Hii haithibitishi kughairiwa. Angalia agizo kwenye soko kabla ya kubadilisha ulinzi.",
+    "live_halt_protection_incomplete": "Maagizo ya kinga yaliyoghairiwa: {{0}}. Salio la soko au matokeo ya mwisho ya kughairi bado hayajulikani. Nafasi zilizo wazi: {{1}}.",
+    "live_halt_protection_incomplete_kept": "Maagizo ya kinga yaliyoghairiwa: {{0}}. Salio la soko au matokeo ya mwisho ya kughairi bado hayajulikani. Nafasi zilizo wazi: {{1}}. Maagizo ya kupunguza yaliyohifadhiwa: {{2}}.",
+    "live_halt_protection_known": "Maagizo ya kinga yaliyoghairiwa: {{0}}. Nafasi zilizo wazi: {{1}}.",
+    "live_halt_protection_known_kept": "Maagizo ya kinga yaliyoghairiwa: {{0}}. Nafasi zilizo wazi: {{1}}. Maagizo ya kupunguza yaliyohifadhiwa: {{2}}.",
+    "live_halt_protection_partial": "Maagizo ya kinga yaliyoghairiwa: {{0}} (matokeo mengine: {{1}}). Salio la soko au matokeo ya mwisho ya kughairi bado hayajulikani. Nafasi zilizo wazi: {{2}}.",
+    "live_halt_protection_partial_kept": "Maagizo ya kinga yaliyoghairiwa: {{0}} (matokeo mengine: {{1}}). Salio la soko au matokeo ya mwisho ya kughairi bado hayajulikani. Nafasi zilizo wazi: {{2}}. Maagizo ya kupunguza yaliyohifadhiwa: {{3}}.",
+    "live_loss_equity_unknown": "Pochi {{0}} haina sampuli halali ya mtaji kwa dakika 2. Mfiduo mpya umezuiwa. Baada ya dakika 15 biashara ya moja kwa moja inasimama ikiwa akaunti inaweza kuwa na mfiduo.",
+    "live_loss_funding_unconfirmed": "Ingizo la leja ya Kraken {{0}} ({{1}}) limehamisha {{2}} {{3}}. Mfiduo mpya umezuiwa hadi msimamizi athibitishe kiasi chake cha EUR. Baada ya dakika 15 biashara inasimama ikiwa akaunti inaweza kuwa na mfiduo.",
+    "live_trading_stopped": "Kusimamishwa kwa biashara mubashara kumefungwa. Maagizo yanayoendelea yanaghairiwa. Matokeo ya ughairi wa kinga yanasubiri. Nafasi zilizo wazi hazijulikani.",
+    "live_wallet_credential_changed": "Anzisha upya kitekelezaji cha Kraken kwa pochi {{0}} kabla hakijaweza kufanya biashara au kukamilisha malipo.",
+    "live_wallet_exits_held_back": "Kraken iliripoti {{0}} imetekelezwa kwa agizo {{1}}, lakini matukio ya utekelezaji yanaonyesha {{2}}. Inahifadhi dai lake kamili na kutoka kuzidi salio kunasubiri upatanisho.",
+    "live_wallet_exits_held_back_stated": "Kraken iliripoti {{0}} imetekelezwa kwa agizo {{1}}, lakini matukio ya utekelezaji yanaonyesha {{2}}. Jumla iliyorekodiwa ni {{3}}. Inahifadhi dai lake kamili na kutoka kuzidi salio kunasubiri upatanisho.",
+    "live_wallet_exits_held_back_unusable": "Agizo {{0}} lina jumla ya mwisho ya utekelezaji isiyotumika. Inahifadhi dai lake kamili na kutoka kuzidi salio kunasubiri upatanisho.",
+    "live_wallet_order_id_unstored": "Kraken ilikubali agizo {{0}}, lakini Snapper haikuweza kuhifadhi kitambulisho chake cha agizo la Kraken.",
+    "live_wallet_order_not_settled": "Kraken iliripoti agizo la {{0}} {{1}} limetekelezwa zaidi ya dakika 10 zilizopita. Bado linatumia uwezo wa pochi ya moja kwa moja.",
+    "live_wallet_unsent_order": "Agizo {{0}} halikutumwa kamwe kwa Kraken, lakini kwa zaidi ya dakika 10 Snapper haikuweza kulimaliza. Sehemu yake ya pochi inabaki imezuiwa. Angalia kumbukumbu ya kitekelezaji cha Kraken na uanze upya. Ikiwa haisaidii, achilia agizo kwa live-wallet-release.",
     "margin_warning": "{{0}} {{1}} {{2}} limezuiwa na dhamana: {{3}}",
+    "order_cancel_unknown": "Kughairi {{0}} ({{1}}) hali haijulikani: {{2}} — uthibitisho wa soko unasubiri, usidhani agizo limeghairiwa",
     "order_fill_full": "{{0}} {{1}} {{2}} @ {{3}} limetekelezwa kwenye {{4}}",
     "order_fill_full_quoted": "{{0}} {{1}} {{2}} @ {{3}} limetekelezwa kwenye {{4}}",
+    "order_manual_check": "{{0}} {{1}} {{2}}: {{3}} ina agizo hili, lakini kumbukumbu ya Snapper inapingana nalo, kwa hivyo Snapper hailisimamii. Angalia agizo kwenye soko.",
     "order_rejected": "{{0}} {{1}} {{2}} limekataliwa: {{3}}",
     "order_unknown": "{{0}} {{1}} {{2}} hali haijulikani: {{3}} — uthibitishaji kutoka jukwaa la biashara unasubiriwa; usidhani kuwa nafasi imefungwa",
     "order_unknown_unresolved": "{{0}} {{1}} {{2}} hali haijulikani: {{3}} — uthibitishaji kutoka jukwaa la biashara unasubiriwa; usidhani kuwa nafasi imefungwa",
-    "position_stop_loss_fired": "Kusitisha hasara kumetekelezwa kwa {{0}} ({{1}})"
+    "portfolio_drift_detected": "Mkengeuko wa kwingineko umegunduliwa kwenye {{0}} kwa pochi {{1}} baada ya kutolingana kamili {{2}} mfululizo",
+    "portfolio_drift_resolved": "Mkengeuko wa kwingineko umetatuliwa kwenye {{0}} kwa pochi {{1}}: upatanisho umelingana",
+    "portfolio_drift_resolved_reason": "Mkengeuko wa kwingineko umetatuliwa kwenye {{0}} kwa pochi {{1}}: {{2}}",
+    "position_stop_loss_fired": "Kusitisha hasara kumetekelezwa kwa {{0}} ({{1}})",
+    "strategy_close_pair_manual": "{{0}} imeacha kujaribu kufunga upande mmoja wa jozi iliyovunjika, {{1}} kwenye {{2}}: {{3}}. Upande uko wazi bila kinga. Opereta lazima aufunge.",
+    "strategy_close_pair_waiting": "{{0}} bado haiwezi kufunga upande mmoja wa jozi iliyovunjika, {{1}} kwenye {{2}}: {{3}}. Upande uko wazi bila kinga. Snapper bado inajaribu.",
+    "strategy_close_refused": "{{0}} haikuweza kufunga {{1}} kwenye {{2}}: {{3}}. Nafasi inaweza bado kuwa wazi.",
+    "strategy_stop_ended": "Mpango wa {{0}} kwa {{1}} kwenye {{2}} umemalizika bila kufunga nafasi: {{3}}. Angalia nafasi, kisha weka stop mpya au ufunge kwa mkono.",
+    "strategy_stop_ended_durable": "Mpango wa {{0}} kwa {{1}} kwenye {{2}} umemalizika bila kufunga nafasi. Angalia nafasi na kumbukumbu ya mpango, kisha weka stop mpya au ufunge kwa mkono.",
+    "strategy_stop_waiting": "Mpango wa {{0}} kwa {{1}} kwenye {{2}} bado hauwezi kufunga nafasi: {{3}}. Snapper inajaribu tena wakati bei iko nje ya stop. Angalia nafasi na vikomo, au ufunge kwa mkono."
   },
   "detail": {
     "navTitle": "Maelezo ya arifa",
@@ -71,10 +111,27 @@
   },
   "title": {
     "critical_system_error": "Mfumo umezorota: {{0}}",
+    "live_halt_kept_order_cancelled": "Kusimamishwa hakuhifadhi tena agizo",
+    "live_halt_protection_update": "Sasisho la ulinzi wa kusimamisha biashara mubashara",
+    "live_loss_equity_unknown": "Mtaji wa akaunti ya moja kwa moja haujulikani",
+    "live_loss_funding_unconfirmed": "Ufadhili wa akaunti ya moja kwa moja unahitaji uthibitisho",
+    "live_trading_stopped": "Biashara ya moja kwa moja imesimamishwa",
+    "live_wallet_credential_changed": "Kitambulisho cha pochi ya Kraken kimebadilika",
+    "live_wallet_exits_held_back": "Kutoka kwenye pochi ya moja kwa moja kumezuiliwa",
+    "live_wallet_order_id_unstored": "Kitambulisho cha agizo la Kraken hakikuweza kuhifadhiwa",
+    "live_wallet_order_not_settled": "Agizo la pochi ya moja kwa moja halijakamilishwa",
+    "live_wallet_unsent_order": "Agizo la Kraken ambalo halijatumwa bado linazuia nafasi ya pochi",
     "margin_warning": "Onyo la dhamana",
+    "order_cancel_unknown": "Hali ya kughairi agizo haijulikani",
     "order_fill_full": "Oda imetekelezwa",
+    "order_manual_check": "Agizo linahitaji ukaguzi wa mkono",
     "order_rejected": "Oda imekataliwa",
     "order_unknown": "Hali ya oda haijulikani",
-    "position_stop_loss_fired": "Kusitisha hasara kumetekelezwa"
+    "portfolio_drift_detected": "Mkengeuko wa kwingineko umegunduliwa",
+    "portfolio_drift_resolved": "Mkengeuko wa kwingineko umetatuliwa",
+    "position_stop_loss_fired": "Kusitisha hasara kumetekelezwa",
+    "strategy_close_refused": "Kufunga mkakati kumekataliwa",
+    "strategy_stop_ended": "Stop imekamilika",
+    "strategy_stop_waiting": "Stop inasubiri"
   }
 }

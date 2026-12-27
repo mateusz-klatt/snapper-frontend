@@ -10,14 +10,25 @@
   },
   "alertType": {
     "critical_system_error": "Systeemfout",
+    "drift": "Portefeuilleafwijking",
+    "live_halt_latched": "Live handelen gestopt",
     "margin_warning": "Marginwaarschuwing",
     "order_fill_full": "Order uitgevoerd",
     "order_rejected": "Order geweigerd",
+    "order_unknown": "Orderstatus onbekend",
     "position_stop_loss_fired": "Stop-loss geactiveerd"
   },
   "argument": {
+    "halt": {
+      "more_count": "(+{{0}} meer)",
+      "none": "geen",
+      "none_confirmed": "geen bevestigd",
+      "pending": "in behandeling",
+      "unknown": "onbekend"
+    },
     "reason": {
       "ambiguous": "Dubbelzinnig antwoord van de beurs",
+      "matched": "overeenkomend",
       "unknown": "Onbekende reden"
     },
     "side": {
@@ -32,13 +43,42 @@
   },
   "body": {
     "critical_system_error": "{{0}}/{{1}} meldde {{2}} gedurende {{3}} opeenvolgende heartbeats",
+    "live_halt_kept_order_cancelled": "De live-stop heeft besloten de eerder behouden reducerende order {{0}} {{1}} ({{2}}) te annuleren: {{3}}. Dit bevestigt de annulering niet. Controleer de order op de beurs voordat u de bescherming vervangt.",
+    "live_halt_kept_reduce_only_cancelled": "De live-stop heeft besloten de eerder behouden reducerende order {{0}} {{1}} reduce-only ({{2}}) te annuleren: {{3}}. Dit bevestigt de annulering niet. Controleer de order op de beurs voordat u de bescherming vervangt.",
+    "live_halt_protection_incomplete": "Geannuleerde beschermende orders: {{0}}. Beursvoorraad of definitieve annuleringsuitkomsten blijven onbekend. Open posities: {{1}}.",
+    "live_halt_protection_incomplete_kept": "Geannuleerde beschermende orders: {{0}}. Beursvoorraad of definitieve annuleringsuitkomsten blijven onbekend. Open posities: {{1}}. Behouden reducerende orders: {{2}}.",
+    "live_halt_protection_known": "Geannuleerde beschermende orders: {{0}}. Open posities: {{1}}.",
+    "live_halt_protection_known_kept": "Geannuleerde beschermende orders: {{0}}. Open posities: {{1}}. Behouden reducerende orders: {{2}}.",
+    "live_halt_protection_partial": "Geannuleerde beschermende orders: {{0}} (overige uitkomsten: {{1}}). Beursvoorraad of definitieve annuleringsuitkomsten blijven onbekend. Open posities: {{2}}.",
+    "live_halt_protection_partial_kept": "Geannuleerde beschermende orders: {{0}} (overige uitkomsten: {{1}}). Beursvoorraad of definitieve annuleringsuitkomsten blijven onbekend. Open posities: {{2}}. Behouden reducerende orders: {{3}}.",
+    "live_loss_equity_unknown": "Wallet {{0}} heeft al 2 minuten geen geldige vermogensmeting. Nieuwe blootstelling is geblokkeerd. Na 15 minuten stopt live handelen als het account blootstelling kan hebben.",
+    "live_loss_funding_unconfirmed": "Kraken-grootboekregel {{0}} ({{1}}) verplaatste {{2}} {{3}}. Nieuwe blootstelling is geblokkeerd totdat een beheerder het EUR-bedrag bevestigt. Na 15 minuten stopt live handelen als het account blootstelling kan hebben.",
+    "live_trading_stopped": "De live-handelsstop is vergrendeld. Actieve live-orders worden geannuleerd. Uitkomsten van beschermende annuleringen zijn in behandeling. Open posities zijn onbekend.",
+    "live_wallet_credential_changed": "Herstart de Kraken-executor voor wallet {{0}} voordat deze kan handelen of afwikkelen.",
+    "live_wallet_exits_held_back": "Kraken meldde {{0}} uitgevoerd voor order {{1}}, maar de uitvoeringsgebeurtenissen tonen {{2}}. De volledige reservering blijft staan en grotere uitstappen van dit activum wachten op afstemming.",
+    "live_wallet_exits_held_back_stated": "Kraken meldde {{0}} uitgevoerd voor order {{1}}, maar de uitvoeringsgebeurtenissen tonen {{2}}. Het geregistreerde cumulatief is {{3}}. De volledige reservering blijft staan en grotere uitstappen van dit activum wachten op afstemming.",
+    "live_wallet_exits_held_back_unusable": "Order {{0}} heeft een onbruikbaar eindtotaal van uitvoering. De volledige reservering blijft staan en grotere uitstappen van dit activum wachten op afstemming.",
+    "live_wallet_order_id_unstored": "Kraken heeft order {{0}} geaccepteerd, maar Snapper kon het Kraken-order-ID niet opslaan.",
+    "live_wallet_order_not_settled": "Kraken meldde {{0}}-order {{1}} meer dan 10 minuten geleden als uitgevoerd. Deze gebruikt nog steeds live-walletcapaciteit.",
+    "live_wallet_unsent_order": "Order {{0}} is nooit naar Kraken verzonden, maar Snapper kon deze al meer dan 10 minuten niet beëindigen. Het gereserveerde deel van de wallet blijft geblokkeerd. Controleer het Kraken-executorlogboek en herstart de executor. Als dat niet helpt, geef de order vrij met live-wallet-release.",
     "margin_warning": "{{0}} {{1}} {{2}} geblokkeerd door margin: {{3}}",
+    "order_cancel_unknown": "Annulering {{0}} ({{1}}) status onbekend: {{2}} — beursverificatie in behandeling, ga er niet vanuit dat de order is geannuleerd",
     "order_fill_full": "{{0}} {{1}} {{2}} @ {{3}} uitgevoerd op {{4}}",
     "order_fill_full_quoted": "{{0}} {{1}} {{2}} @ {{3}} uitgevoerd op {{4}}",
+    "order_manual_check": "{{0}} {{1}} {{2}}: {{3}} heeft deze order, maar de eigen registratie van Snapper spreekt deze tegen, dus Snapper beheert deze niet. Controleer de order op de beurs.",
     "order_rejected": "{{0}} {{1}} {{2}} geweigerd: {{3}}",
     "order_unknown": "{{0}} {{1}} {{2}} heeft een onbekende status: {{3}} — verificatie bij het handelsplatform is nog in afwachting; neem niet aan dat de positie gesloten is",
     "order_unknown_unresolved": "{{0}} {{1}} {{2}} heeft een onbekende status: {{3}} — verificatie bij het handelsplatform is nog in afwachting; neem niet aan dat de positie gesloten is",
-    "position_stop_loss_fired": "Stop-loss geactiveerd voor {{0}} ({{1}})"
+    "portfolio_drift_detected": "Portefeuilleafwijking gedetecteerd op {{0}} voor wallet {{1}} na {{2}} opeenvolgende volledige verschillen",
+    "portfolio_drift_resolved": "Portefeuilleafwijking opgelost op {{0}} voor wallet {{1}}: afstemming komt overeen",
+    "portfolio_drift_resolved_reason": "Portefeuilleafwijking opgelost op {{0}} voor wallet {{1}}: {{2}}",
+    "position_stop_loss_fired": "Stop-loss geactiveerd voor {{0}} ({{1}})",
+    "strategy_close_pair_manual": "{{0}} is gestopt met proberen één poot van een verbroken paar te sluiten, {{1}} op {{2}}: {{3}}. De poot staat open en is niet afgedekt. Een operator moet deze sluiten.",
+    "strategy_close_pair_waiting": "{{0}} kan één poot van een verbroken paar nog niet sluiten, {{1}} op {{2}}: {{3}}. De poot staat open en is niet afgedekt. Snapper blijft het proberen.",
+    "strategy_close_refused": "{{0}} kon {{1}} op {{2}} niet sluiten: {{3}}. De positie is mogelijk nog open.",
+    "strategy_stop_ended": "Het {{0}}-plan voor {{1}} op {{2}} is beëindigd zonder de positie te sluiten: {{3}}. Controleer de positie en stel een nieuwe stop in of sluit handmatig.",
+    "strategy_stop_ended_durable": "Het {{0}}-plan voor {{1}} op {{2}} is beëindigd zonder de positie te sluiten. Controleer de positie en het planlogboek en stel een nieuwe stop in of sluit handmatig.",
+    "strategy_stop_waiting": "Het {{0}}-plan voor {{1}} op {{2}} kan de positie nog niet sluiten: {{3}}. Snapper probeert het opnieuw zolang de prijs voorbij de stop ligt. Controleer de positie en limieten, of sluit handmatig."
   },
   "detail": {
     "navTitle": "Alertdetails",
@@ -71,10 +111,27 @@
   },
   "title": {
     "critical_system_error": "Systeem gedegradeerd: {{0}}",
+    "live_halt_kept_order_cancelled": "Live-stop behoudt een order niet langer",
+    "live_halt_protection_update": "Beveiligingsupdate na live-handelsstop",
+    "live_loss_equity_unknown": "Eigen vermogen van live-account onbekend",
+    "live_loss_funding_unconfirmed": "Fondsenbeweging op live-account vereist bevestiging",
+    "live_trading_stopped": "Live handelen gestopt",
+    "live_wallet_credential_changed": "Inloggegevens van Kraken-wallet gewijzigd",
+    "live_wallet_exits_held_back": "Uitstappen uit live-wallet tegengehouden",
+    "live_wallet_order_id_unstored": "Kraken-order-ID kon niet worden opgeslagen",
+    "live_wallet_order_not_settled": "Order van live-wallet niet afgewikkeld",
+    "live_wallet_unsent_order": "Niet-verzonden Kraken-order blokkeert nog steeds walletruimte",
     "margin_warning": "Marginwaarschuwing",
+    "order_cancel_unknown": "Annuleringsstatus van order onbekend",
     "order_fill_full": "Order uitgevoerd",
+    "order_manual_check": "Order vereist handmatige controle",
     "order_rejected": "Order geweigerd",
     "order_unknown": "Orderstatus onbekend",
-    "position_stop_loss_fired": "Stop-loss geactiveerd"
+    "portfolio_drift_detected": "Portefeuilleafwijking gedetecteerd",
+    "portfolio_drift_resolved": "Portefeuilleafwijking opgelost",
+    "position_stop_loss_fired": "Stop-loss geactiveerd",
+    "strategy_close_refused": "Sluiten door strategie geweigerd",
+    "strategy_stop_ended": "Stop beëindigd",
+    "strategy_stop_waiting": "Stop wacht"
   }
 }
