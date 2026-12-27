@@ -1,5 +1,12 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
-import i18n, { detectInitialLocale, LOCALE_STORAGE_KEY, loadCatalog } from './config'
+import i18n, {
+  adoptAccountLanguage,
+  detectInitialLocale,
+  LOCALE_STORAGE_KEY,
+  loadCatalog,
+  subscribeAccountLocale,
+} from './config'
+import type { AppLocale } from './types'
 import { DEFAULT_LOCALE } from './types'
 
 describe('i18n config', () => {
@@ -145,5 +152,93 @@ describe('loadCatalog', () => {
     const result = await loadCatalog('pl', 'auth')
 
     expect(result).toBeDefined()
+  })
+})
+
+describe('adoptAccountLanguage', () => {
+  beforeEach(async () => {
+    localStorage.clear()
+    await i18n.changeLanguage('en')
+  })
+
+  afterEach(async () => {
+    vi.restoreAllMocks()
+    localStorage.clear()
+    await i18n.changeLanguage('en')
+  })
+
+  it.each([
+    ['pl', 'pl', 'pl'],
+    ['pt-BR', 'br', 'pt'],
+    ['nb', 'no', 'no'],
+    ['zh-Hans', 'cn', 'zh'],
+    ['sr-Latn', 'rs', 'sr'],
+    ['my', 'mm', 'my-MM'],
+  ] as const)(
+    'maps %s to AppLocale %s and switches i18n to %s',
+    (defaultLanguage, expectedLocale, expectedCatalog) => {
+      const seen: AppLocale[] = []
+      const unsubscribe = subscribeAccountLocale(locale => seen.push(locale))
+      const changeSpy = vi.spyOn(i18n, 'changeLanguage').mockResolvedValue(i18n.t)
+
+      adoptAccountLanguage(defaultLanguage)
+      unsubscribe()
+
+      expect(localStorage.getItem(LOCALE_STORAGE_KEY)).toBe(expectedLocale)
+      expect(seen).toEqual([expectedLocale])
+      expect(changeSpy).toHaveBeenCalledWith(expectedCatalog)
+    }
+  )
+
+  it('syncs storage and listeners without calling changeLanguage when catalog already matches', async () => {
+    await i18n.changeLanguage('pl')
+    const seen: AppLocale[] = []
+    const unsubscribe = subscribeAccountLocale(locale => seen.push(locale))
+    const changeSpy = vi.spyOn(i18n, 'changeLanguage')
+
+    adoptAccountLanguage('pl')
+    unsubscribe()
+    adoptAccountLanguage('de')
+
+    expect(localStorage.getItem(LOCALE_STORAGE_KEY)).toBe('de')
+    expect(seen).toEqual(['pl'])
+    expect(changeSpy).toHaveBeenCalledTimes(1)
+    expect(changeSpy).toHaveBeenCalledWith('de')
+  })
+
+  it('supersedes an in-flight language change even when active i18n.language still matches', () => {
+    const instance = i18n as typeof i18n & { isLanguageChangingTo?: string | undefined }
+    const changeSpy = vi.spyOn(i18n, 'changeLanguage').mockResolvedValue(i18n.t)
+
+    instance.isLanguageChangingTo = 'fr'
+
+    try {
+      adoptAccountLanguage('en')
+      expect(localStorage.getItem(LOCALE_STORAGE_KEY)).toBe('us')
+      expect(changeSpy).toHaveBeenCalledWith('en')
+    } finally {
+      instance.isLanguageChangingTo = undefined
+    }
+  })
+
+  it('ignores unrecognized language tags and tolerates localStorage failures', () => {
+    const seen: AppLocale[] = []
+    const unsubscribe = subscribeAccountLocale(locale => seen.push(locale))
+
+    adoptAccountLanguage('!!!')
+    expect(localStorage.getItem(LOCALE_STORAGE_KEY)).toBeNull()
+    expect(seen).toEqual([])
+
+    const setItemSpy = vi.spyOn(window.localStorage, 'setItem').mockImplementation(() => {
+      throw new Error('quota exceeded')
+    })
+
+    try {
+      adoptAccountLanguage('pl')
+      expect(seen).toEqual(['pl'])
+    } finally {
+      setItemSpy.mockRestore()
+      unsubscribe()
+    }
   })
 })
