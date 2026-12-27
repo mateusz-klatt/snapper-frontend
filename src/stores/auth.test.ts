@@ -442,12 +442,15 @@ describe('auth store', () => {
       expect(updatedState.isAuthenticated).toBe(false)
       expect(updatedState.error).toBe('Invalid credentials')
     })
-    it('applies user.default_language to i18n on login when it differs from current', async () => {
+    it('applies user.default_language to i18n and app locale on login when it differs from current', async () => {
       const i18nModule = await import('../i18n/config')
+      const { useAppStore } = await import('./app')
       const changeSpy = vi
         .spyOn(i18nModule.default, 'changeLanguage')
         .mockResolvedValue(i18nModule.default.t)
       const defaultLanguage = i18nModule.default.language === 'pl' ? 'de' : 'pl'
+
+      useAppStore.setState({ locale: 'us' })
       const mockUser = {
         type: 'user_profile' as const,
         sequence_id: 0,
@@ -470,6 +473,10 @@ describe('auth store', () => {
 
       await state.login({ username: 'testuser', password: 'password', remember_me: false })
       expect(changeSpy).toHaveBeenCalledWith(defaultLanguage)
+      expect(useAppStore.getState().locale).toBe(defaultLanguage)
+      expect(localStorage.getItem(i18nModule.LOCALE_STORAGE_KEY)).toBe(defaultLanguage)
+      useAppStore.setState({ locale: 'us' })
+      localStorage.removeItem(i18nModule.LOCALE_STORAGE_KEY)
       changeSpy.mockRestore()
     })
     it.each(['auditor', 'unchanged', 'unset'] as const)(
@@ -729,6 +736,88 @@ describe('auth store', () => {
 
       await state.refreshToken()
       expect(apiClient.get).toHaveBeenCalledWith('/api/auth/me')
+    })
+    it('adopts user.default_language into app locale on initial unauthenticated session restore only', async () => {
+      const i18nModule = await import('../i18n/config')
+      const { useAppStore } = await import('./app')
+      const changeSpy = vi
+        .spyOn(i18nModule.default, 'changeLanguage')
+        .mockResolvedValue(i18nModule.default.t)
+
+      useAuthStore.setState({ user: null, isAuthenticated: false })
+      useAppStore.setState({ locale: 'us' })
+      const polishAdmin = makeUserProfile({
+        username: 'admin',
+        default_language: 'pl',
+        effective_permissions: [Permission.MANAGE_SELF_ACCOUNT],
+      })
+
+      vi.mocked(apiClient.refreshSession).mockResolvedValueOnce(
+        refreshResponse({
+          payload: {
+            ws_token: 'token',
+            ws_token_exp: new Date(Date.now() + 3600000).toISOString(),
+            csrf_token: 'csrf',
+            user: polishAdmin,
+          },
+        })
+      )
+
+      await useAuthStore.getState().refreshToken()
+      expect(useAppStore.getState().locale).toBe('pl')
+      expect(changeSpy).toHaveBeenCalledWith('pl')
+
+      changeSpy.mockClear()
+      useAppStore.setState({ locale: 'de' })
+      vi.mocked(apiClient.refreshSession).mockResolvedValueOnce(
+        refreshResponse({
+          payload: {
+            ws_token: 'token-2',
+            ws_token_exp: new Date(Date.now() + 3600000).toISOString(),
+            csrf_token: 'csrf-2',
+            user: polishAdmin,
+          },
+        })
+      )
+
+      await useAuthStore.getState().refreshToken()
+      expect(useAppStore.getState().locale).toBe('de')
+      expect(changeSpy).not.toHaveBeenCalled()
+
+      useAppStore.setState({ locale: 'us' })
+      localStorage.removeItem(i18nModule.LOCALE_STORAGE_KEY)
+      changeSpy.mockRestore()
+    })
+    it('does not adopt stale cached user language when boot refresh omits payload.user', async () => {
+      const i18nModule = await import('../i18n/config')
+      const { useAppStore } = await import('./app')
+      const changeSpy = vi
+        .spyOn(i18nModule.default, 'changeLanguage')
+        .mockResolvedValue(i18nModule.default.t)
+
+      useAuthStore.setState({
+        user: makeUserProfile({
+          username: 'cached-admin',
+          default_language: 'pl',
+          effective_permissions: [Permission.MANAGE_SELF_ACCOUNT],
+        }),
+        isAuthenticated: false,
+      })
+      useAppStore.setState({ locale: 'us' })
+      vi.mocked(apiClient.refreshSession).mockResolvedValueOnce(
+        refreshResponse({
+          payload: {
+            ws_token: 'token',
+            ws_token_exp: new Date(Date.now() + 3600000).toISOString(),
+            csrf_token: 'csrf',
+          },
+        })
+      )
+
+      await useAuthStore.getState().refreshToken()
+      expect(useAppStore.getState().locale).toBe('us')
+      expect(changeSpy).not.toHaveBeenCalled()
+      changeSpy.mockRestore()
     })
     it('handles refresh failure by silently logging out (no server logout POST)', async () => {
       vi.mocked(apiClient.refreshSession).mockRejectedValueOnce(new Error('Refresh failed'))
