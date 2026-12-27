@@ -69,6 +69,24 @@ const GRANULARITIES: readonly {
   { value: '1d', labelKey: 'timeline.controls.granularityOptions.oneDay' },
 ]
 
+const FINEST_WINDOW_GRANULARITY: Record<TimelineWindow, PortfolioPnlGranularity> = {
+  '24h': '1m',
+  '7d': '5m',
+  '30d': '1h',
+  '90d': '1h',
+}
+
+const coarsenForWindow = (
+  window: TimelineWindow,
+  current: PortfolioPnlGranularity
+): PortfolioPnlGranularity => {
+  const rank = (granularity: PortfolioPnlGranularity) =>
+    GRANULARITIES.findIndex(({ value }) => value === granularity)
+  const finest = FINEST_WINDOW_GRANULARITY[window]
+
+  return rank(current) >= rank(finest) ? current : finest
+}
+
 const VALUATION_CURRENCIES: readonly {
   value: TimelineValuationCurrency
   labelKey:
@@ -199,7 +217,10 @@ export const PortfolioTimeline: React.FC = () => {
           id='pnl-window'
           value={window}
           onChange={value => {
-            setWindow(value as TimelineWindow)
+            const nextWindow = value as TimelineWindow
+
+            setWindow(nextWindow)
+            setGranularity(current => coarsenForWindow(nextWindow, current))
           }}
           options={windowOptions}
           ariaLabel={t('timeline.controls.windowAriaLabel')}

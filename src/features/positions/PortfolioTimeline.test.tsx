@@ -629,6 +629,37 @@ describe('PortfolioTimeline', () => {
     )
   })
 
+  it.each([
+    ['7d', '5m'],
+    ['30d', '1h'],
+    ['90d', '1h'],
+  ])('coarsens the default granularity for the %s window to %s', (window, granularity) => {
+    render(<PortfolioTimeline />)
+
+    fireEvent.change(screen.getByLabelText('Select timeline window'), { target: { value: window } })
+
+    expect(screen.getByLabelText('Select timeline granularity')).toHaveValue(granularity)
+    expect(usePortfolioPnlTimeline).toHaveBeenLastCalledWith(
+      expect.objectContaining({ granularity }),
+      true
+    )
+  })
+
+  it('keeps a coarser choice across windows and still allows a finer one afterwards', () => {
+    render(<PortfolioTimeline />)
+    const window = screen.getByLabelText('Select timeline window')
+    const granularity = screen.getByLabelText('Select timeline granularity')
+
+    fireEvent.change(granularity, { target: { value: '1d' } })
+    fireEvent.change(window, { target: { value: '30d' } })
+    expect(granularity).toHaveValue('1d')
+
+    fireEvent.change(granularity, { target: { value: '5m' } })
+    expect(granularity).toHaveValue('5m')
+    fireEvent.change(window, { target: { value: '24h' } })
+    expect(granularity).toHaveValue('5m')
+  })
+
   it('anchors the default window to the point-in-time scope', () => {
     scope.asOf = '2026-07-10T08:30:00Z'
 
