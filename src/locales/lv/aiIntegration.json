@@ -155,6 +155,7 @@
       "offlineAccess": "Savienojuma uzturēšana, nelūdzot jums atkārtoti pierakstīties.",
       "propose": "Ierosināt rīkojumus. Nekas netiek iesniegts, kamēr to neapstiprināt Snapper.",
       "trade": "Tieši iesniegt un atcelt rīkojumus bez apstiprinājuma pieprasīšanas Snapper.",
+      "futures": "Simulēt izmēģinājuma pozīcijas nākotnes līgumos. Biržai netiek nosūtīts neviens rīkojums.",
       "reviewWrite": "Parādīt gaidāmos MI pārskatus un iesniegt lēmumus.",
       "researchWrite": "Parādīt gaidāmās izpētes kārtas un iesniegt tirgus skatījumus."
     },

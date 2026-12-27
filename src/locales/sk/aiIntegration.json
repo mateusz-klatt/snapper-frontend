@@ -155,6 +155,7 @@
       "offlineAccess": "Zachovanie pripojenia bez potreby opätovného prihlásenia.",
       "propose": "Navrhovať príkazy. Nič sa nezadá, kým to v Snapperi nepotvrdíte.",
       "trade": "Priamo zadávať a rušiť príkazy bez žiadosti o potvrdenie v Snapperi.",
+      "futures": "Skúšať cvičné pozície vo futures. Na burzu sa neodošle žiadny príkaz.",
       "reviewWrite": "Zobraziť čakajúce AI revízie a odosielať rozhodnutia.",
       "researchWrite": "Zobraziť čakajúce kolá výskumu a odosielať pohľady na trh."
     },

@@ -155,6 +155,7 @@
       "offlineAccess": "Tetap terhubung tanpa meminta Anda masuk lagi.",
       "propose": "Mengusulkan order. Tidak ada yang dipesan sampai Anda mengonfirmasinya di Snapper.",
       "trade": "Pasang dan batalkan pesanan secara langsung tanpa meminta konfirmasi di Snapper.",
+      "futures": "Menyimulasikan posisi uji di futures. Tidak ada order yang dikirim ke bursa.",
       "reviewWrite": "Tampilkan tinjauan AI yang tertunda dan kirim keputusan.",
       "researchWrite": "Tampilkan putaran riset yang tertunda dan kirim pandangan pasar."
     },

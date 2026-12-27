@@ -155,6 +155,7 @@
       "offlineAccess": "Yhteyden säilyttäminen ilman uutta kirjautumista.",
       "propose": "Toimeksiantojen ehdottaminen. Mitään ei tehdä, ennen kuin vahvistat sen Snapperissa.",
       "trade": "Tee ja peruuta toimeksiantoja suoraan pyytämättä vahvistusta Snapperissa.",
+      "futures": "Harjoittele futuuripositioita simuloidusti. Pörssiin ei lähetetä yhtään toimeksiantoa.",
       "reviewWrite": "Listaa odottavat tekoälyarvioinnit ja lähetä päätöksiä.",
       "researchWrite": "Listaa odottavat tutkimuskierrokset ja lähetä markkinanäkemyksiä."
     },

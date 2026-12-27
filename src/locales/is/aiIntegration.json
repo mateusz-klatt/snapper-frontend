@@ -155,6 +155,7 @@
       "offlineAccess": "Halda tengingu án þess að biðja þig um að skrá þig inn aftur.",
       "propose": "Leggja til pantanir. Ekkert er pantað fyrr en þú staðfestir það í Snapper.",
       "trade": "Leggja inn og hætta við pantanir beint án þess að biðja um staðfestingu í Snapper.",
+      "futures": "Herma eftir prufustöðum í framvirkum samningum. Engin pöntun er send til kauphallarinnar.",
       "reviewWrite": "Sýna gervigreindarmöt í bið og senda inn ákvarðanir.",
       "researchWrite": "Sýna rannsóknarlotur í bið og senda inn markaðssýn."
     },

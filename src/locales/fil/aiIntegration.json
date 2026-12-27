@@ -155,6 +155,7 @@
       "offlineAccess": "Manatiling nakakonekta nang hindi ka kailangang mag-sign in muli.",
       "propose": "Magmungkahi ng mga order. Walang io-order hangga't hindi mo ito kinukumpirma sa Snapper.",
       "trade": "Direktang maglagay at magkansela ng mga order nang hindi humihingi ng kumpirmasyon sa Snapper.",
+      "futures": "Magpatakbo ng mga kunwaring posisyon sa futures. Walang order na ipinapadala sa exchange.",
       "reviewWrite": "Ilista ang mga nakabinbing AI review at magsumite ng mga desisyon.",
       "researchWrite": "Ilista ang mga nakabinbing research round at magsumite ng mga pananaw sa merkado."
     },

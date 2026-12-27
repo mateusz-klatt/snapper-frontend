@@ -155,6 +155,7 @@
       "offlineAccess": "Tekrar oturum açmanızı istemeden bağlı kalma.",
       "propose": "Emir önerme. Siz Snapper’da onaylayana kadar hiçbir emir verilmez.",
       "trade": "Snapper'da onay istemeden doğrudan emir ver ve iptal et.",
+      "futures": "Vadeli işlemlerde deneme pozisyonlarını canlandırma. Borsaya hiçbir emir gönderilmez.",
       "reviewWrite": "Bekleyen AI incelemelerini listele ve karar gönder.",
       "researchWrite": "Bekleyen araştırma turlarını listele ve piyasa görüşü gönder."
     },

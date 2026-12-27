@@ -155,6 +155,7 @@
       "offlineAccess": "Ryšio palaikymas neprašant prisijungti iš naujo.",
       "propose": "Siūlyti pavedimus. Niekas nepateikiama, kol to nepatvirtinate „Snapper“.",
       "trade": "Tiesiogiai pateikti ir atšaukti pavedimus neprašant patvirtinimo „Snapper“.",
+      "futures": "Imituoti bandomąsias ateities sandorių pozicijas. Į biržą nesiunčiamas joks pavedimas.",
       "reviewWrite": "Rodyti laukiančias DI peržiūras ir teikti sprendimus.",
       "researchWrite": "Rodyti laukiančius tyrimo etapus ir teikti rinkos įžvalgas."
     },

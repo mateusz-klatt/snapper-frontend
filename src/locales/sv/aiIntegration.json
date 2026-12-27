@@ -155,6 +155,7 @@
       "offlineAccess": "Fortsätta vara ansluten utan att be dig logga in igen.",
       "propose": "Föreslå ordrar. Inget läggs förrän du bekräftar det i Snapper.",
       "trade": "Lägg och avbryt ordrar direkt utan att be om bekräftelse i Snapper.",
+      "futures": "Prova simulerade positioner i futures. Ingen order skickas till börsen.",
       "reviewWrite": "Lista väntande AI-granskningar och skicka in beslut.",
       "researchWrite": "Lista väntande analysrundor och skicka in marknadsvyer."
     },

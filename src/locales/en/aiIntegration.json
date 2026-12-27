@@ -155,6 +155,7 @@
       "offlineAccess": "Stay connected without asking you to sign in again.",
       "propose": "Propose orders. Nothing is ordered until you confirm it in Snapper.",
       "trade": "Place and cancel orders directly without asking for confirmation in Snapper.",
+      "futures": "Play test positions in futures. No order is sent to the exchange.",
       "reviewWrite": "List pending AI reviews and submit review decisions.",
       "researchWrite": "List pending research rounds and submit market views."
     },

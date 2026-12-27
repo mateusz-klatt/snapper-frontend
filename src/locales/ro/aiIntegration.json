@@ -155,6 +155,7 @@
       "offlineAccess": "Menținerea conexiunii fără a vi se cere să vă autentificați din nou.",
       "propose": "Propunerea de ordine. Nu se plasează nimic până nu confirmați în Snapper.",
       "trade": "Plasează și anulează ordine direct fără a cere confirmare în Snapper.",
+      "futures": "Simularea unor poziții de test în futures. Niciun ordin nu este trimis la bursă.",
       "reviewWrite": "Listează revizuirile AI în așteptare și trimite decizii.",
       "researchWrite": "Listează rundele de cercetare în așteptare și trimite perspective de piață."
     },

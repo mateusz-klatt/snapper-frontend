@@ -155,6 +155,7 @@
       "offlineAccess": "Ruajtja e lidhjes pa ju kërkuar të identifikoheni përsëri.",
       "propose": "Propozimi i urdhrave. Asgjë nuk urdhërohet derisa ta konfirmoni në Snapper.",
       "trade": "Vendos dhe anulo urdhra drejtpërdrejt pa kërkuar konfirmim në Snapper.",
+      "futures": "Simulimi i pozicioneve provë në futures. Asnjë urdhër nuk dërgohet në bursë.",
       "reviewWrite": "Listo rishikimet AI në pritje dhe dërgo vendime.",
       "researchWrite": "Listo raundet kërkimore në pritje dhe dërgo pamje tregu."
     },

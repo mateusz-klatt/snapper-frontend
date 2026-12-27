@@ -155,6 +155,7 @@
       "offlineAccess": "A kapcsolat fenntartása újbóli bejelentkezés kérése nélkül.",
       "propose": "Megbízások javaslása. Semmi sem kerül megbízásra, amíg Ön meg nem erősíti a Snapperben.",
       "trade": "Megbízások közvetlen leadása és törlése a Snapperben való megerősítés nélkül.",
+      "futures": "Próbapozíciók szimulálása határidős ügyletekben. Semmilyen megbízás nem kerül a tőzsdére.",
       "reviewWrite": "Függőben lévő AI-ellenőrzések listázása és döntések beküldése.",
       "researchWrite": "Függőben lévő kutatási körök listázása és piaci nézetek beküldése."
     },

@@ -155,6 +155,7 @@
       "offlineAccess": "保持連線，無需您再次登入。",
       "propose": "提出訂單建議。在您於 Snapper 中確認之前，不會下達任何訂單。",
       "trade": "在不經 Snapper 確認的情況下直接下達和取消訂單。",
+      "futures": "模擬期貨測試部位。不會向交易所發送任何訂單。",
       "reviewWrite": "列出待處理的 AI 審查並提交決定。",
       "researchWrite": "列出待處理的研究輪次並提交市場觀點。"
     },

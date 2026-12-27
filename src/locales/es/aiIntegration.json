@@ -155,6 +155,7 @@
       "offlineAccess": "Mantener la conexión sin solicitarle que vuelva a iniciar sesión.",
       "propose": "Proponer órdenes. No se ordena nada hasta que usted lo confirme en Snapper.",
       "trade": "Colocar y cancelar órdenes directamente sin pedir confirmación en Snapper.",
+      "futures": "Simular posiciones de prueba en futuros. No se envía ninguna orden al mercado.",
       "reviewWrite": "Listar revisiones de IA pendientes y enviar decisiones.",
       "researchWrite": "Listar rondas de investigación pendientes y enviar visiones de mercado."
     },

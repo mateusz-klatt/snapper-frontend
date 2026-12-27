@@ -155,6 +155,7 @@
       "offlineAccess": "Ostanite povezani bez ponovnog zahtjeva za prijavu.",
       "propose": "Predlaganje naloga. Ništa se ne nalaže dok to ne potvrdite u Snapperu.",
       "trade": "Direktno zadavanje i otkazivanje naloga bez traženja potvrde u Snapperu.",
+      "futures": "Isprobavanje probnih pozicija u fjučersima. Nijedan nalog se ne šalje na berzu.",
       "reviewWrite": "Prikaz AI pregleda na čekanju i slanje odluka.",
       "researchWrite": "Prikaz istraživačkih rundi na čekanju i slanje tržišnih pogleda."
     },
