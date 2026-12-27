@@ -47,7 +47,11 @@
     "currency": "מטבע",
     "total": "סה\"כ",
     "free": "פנוי",
-    "used": "בשימוש"
+    "used": "בשימוש",
+    "syntheticCurrency": {
+      "flexCollateralValue": "שווי בטוחה Flex",
+      "cashCollateralValue": "שווי בטוחה במזומן"
+    }
   },
   "position": {
     "symbol": "סימול",

@@ -7,7 +7,9 @@
     "strategiesActive": "Aktive strategier",
     "openOrders": "Åbne ordrer",
     "todaysExecutions": "Dagens udførsler",
-    "executionsOn": "Udførsler ({{date}})"
+    "executionsOn": "Udførsler ({{date}})",
+    "feedsStopped": "Stoppet: {{names}}",
+    "feedsDisabled": "Deaktiveret: {{names}}"
   },
   "status": {
     "stopped": "Stoppet",

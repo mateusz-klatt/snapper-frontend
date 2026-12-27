@@ -155,6 +155,7 @@
       "offlineAccess": "Fanacht ceangailte gan iarraidh ort síniú isteach arís.",
       "propose": "Orduithe a mholadh. Ní ordaítear aon rud go dtí go ndeimhníonn tú in Snapper é.",
       "trade": "Orduithe a chur agus a chealú go díreach gan deimhniú a iarraidh in Snapper.",
+      "futures": "Suíomhanna tástála a ionsamhlú i dtodhchaíochtaí. Ní sheoltar aon ordú chuig an malartán.",
       "reviewWrite": "Athbhreithnithe IS ar feitheamh a liostú agus cinntí a chur isteach.",
       "researchWrite": "Babhtaí taighde ar feitheamh a liostú agus tuairimí margaidh a chur isteach."
     },
@@ -165,6 +166,11 @@
     "operatorPlaceholder": "Roghnaigh oibreoir",
     "approve": "Ceadaigh rochtain",
     "deny": "Diúltaigh",
+    "stayConnected": {
+      "notice": "Níl {{client}} ag iarraidh ach nasc gearr. Maireann sé {{minutes}} nóim, agus ina dhiaidh sin caithfidh tú nascadh arís. Má roghnaíonn tú fanacht ceangailte, fanann an rochtain i bhfeidhm go dtí go rachaidh sí in éag nó go gcúlghairfidh tú í.",
+      "approveShort": "Ceadaigh ar feadh {{minutes}} nóim",
+      "approve": "Ceadaigh agus fan ceangailte"
+    },
     "redirecting": "Á thabhairt ar ais chuig an nascóir thú…",
     "submitFailed": "Níorbh fhéidir an cinneadh a sheoladh. Bain triail eile as.",
     "replace": {
@@ -196,7 +202,7 @@
       }
     },
     "tradingGuarantee": "Is féidir leis an gceanglóir seo orduithe a chur agus a chealú go díreach thar do cheann gan deimhniú a iarraidh in Snapper.",
-    "writeGuarantee": "Is féidir leis an gceanglóir seo an staid a athrú (cinntí athbhreithnithe IS, tuairimí margaidh, nó moltaí orduithe a chur isteach). Ní féidir leis orduithe a chur ná a chealú go díreach."
+    "writeGuarantee": "Is féidir leis an gceanglóir seo an staid a athrú. Ní féidir leis orduithe a chur ná a chealú go díreach."
   },
   "researchers": {
     "title": "Taighdeoirí IS",

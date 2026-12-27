@@ -155,6 +155,7 @@
       "offlineAccess": "Ostanite povezani bez ponovnog zahtjeva za prijavu.",
       "propose": "Predlaganje naloga. Ništa se ne zadaje dok to ne potvrdite u Snapperu.",
       "trade": "Izravno zadavanje i otkazivanje naloga bez traženja potvrde u Snapperu.",
+      "futures": "Isprobavanje probnih pozicija u futuresima. Nijedan nalog ne šalje se na burzu.",
       "reviewWrite": "Prikaz AI pregleda na čekanju i slanje odluka.",
       "researchWrite": "Prikaz istraživačkih rundi na čekanju i slanje tržišnih pogleda."
     },
@@ -165,6 +166,11 @@
     "operatorPlaceholder": "Odaberite operatera",
     "approve": "Dopusti pristup",
     "deny": "Odbij",
+    "stayConnected": {
+      "notice": "{{client}} traži samo kratku vezu. Ona traje {{minutes}} min, a zatim se morate ponovno povezati. Ako odaberete da ostanete povezani, pristup vrijedi dok ne istekne ili dok ga ne opozovete.",
+      "approveShort": "Dopusti na {{minutes}} min",
+      "approve": "Dopusti i zadrži vezu"
+    },
     "redirecting": "Povratak na konektor…",
     "submitFailed": "Odluku nije bilo moguće poslati. Pokušajte ponovno.",
     "replace": {
@@ -196,7 +202,7 @@
       }
     },
     "tradingGuarantee": "Ovaj konektor može izravno zadavati i otkazivati naloge u vaše ime bez traženja potvrde u Snapperu.",
-    "writeGuarantee": "Ovaj konektor može mijenjati stanje (slati odluke AI pregleda, tržišne poglede ili prijedloge naloga). Ne može izravno zadavati niti otkazivati naloge."
+    "writeGuarantee": "Ovaj konektor može mijenjati stanje. Ne može izravno zadavati niti otkazivati naloge."
   },
   "researchers": {
     "title": "AI istraživači",

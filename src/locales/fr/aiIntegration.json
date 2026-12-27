@@ -155,6 +155,7 @@
       "offlineAccess": "Maintenir la connexion sans vous demander de vous reconnecter.",
       "propose": "Proposer des ordres. Rien n’est passé tant que vous ne l’avez pas confirmé dans Snapper.",
       "trade": "Passer et annuler des ordres directement sans demander de confirmation dans Snapper.",
+      "futures": "Simuler des positions de test sur les contrats à terme. Aucun ordre n’est envoyé à la plateforme.",
       "reviewWrite": "Lister les revues IA en attente et soumettre des décisions.",
       "researchWrite": "Lister les cycles de recherche en attente et soumettre des vues de marché."
     },
@@ -165,6 +166,11 @@
     "operatorPlaceholder": "Choisissez un opérateur",
     "approve": "Autoriser l’accès",
     "deny": "Refuser",
+    "stayConnected": {
+      "notice": "{{client}} demande seulement une connexion courte. Elle dure {{minutes}} min, puis vous devez vous connecter à nouveau. Si vous choisissez de maintenir la connexion, l’accès reste valable jusqu’à ce qu’il expire ou que vous le révoquiez.",
+      "approveShort": "Autoriser pendant {{minutes}} min",
+      "approve": "Autoriser et maintenir la connexion"
+    },
     "redirecting": "Retour vers le connecteur…",
     "submitFailed": "Votre décision n’a pas pu être envoyée. Réessayez.",
     "replace": {
@@ -196,7 +202,7 @@
       }
     },
     "tradingGuarantee": "Ce connecteur peut passer et annuler des ordres directement en votre nom, sans demander de confirmation dans Snapper.",
-    "writeGuarantee": "Ce connecteur peut modifier l’état (soumettre des décisions de revue IA, des vues de marché ou des propositions d’ordres). Il ne peut pas passer ni annuler d’ordres directement."
+    "writeGuarantee": "Ce connecteur peut modifier l’état. Il ne peut pas passer ni annuler d’ordres directement."
   },
   "researchers": {
     "title": "Chercheurs IA",

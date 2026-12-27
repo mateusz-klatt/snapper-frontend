@@ -155,6 +155,7 @@
       "offlineAccess": "Mantenere la connessione senza chiederti di effettuare nuovamente l’accesso.",
       "propose": "Proporre ordini. Nulla viene ordinato finché non lo confermi in Snapper.",
       "trade": "Inviare e annullare ordini direttamente senza chiedere conferma in Snapper.",
+      "futures": "Simulare posizioni di prova nei futures. Nessun ordine viene inviato all’exchange.",
       "reviewWrite": "Elencare le revisioni IA in attesa e inviare decisioni.",
       "researchWrite": "Elencare i round di ricerca in attesa e inviare viste di mercato."
     },
@@ -165,6 +166,11 @@
     "operatorPlaceholder": "Seleziona un operatore",
     "approve": "Consenti accesso",
     "deny": "Rifiuta",
+    "stayConnected": {
+      "notice": "{{client}} chiede solo una connessione breve. Dura {{minutes}} min, poi dovrai collegarti di nuovo. Se scegli di mantenere la connessione, l’accesso resta valido finché non scade o non lo revochi.",
+      "approveShort": "Consenti per {{minutes}} min",
+      "approve": "Consenti e mantieni la connessione"
+    },
     "redirecting": "Ritorno al connettore…",
     "submitFailed": "Impossibile inviare la decisione. Riprova.",
     "replace": {
@@ -196,7 +202,7 @@
       }
     },
     "tradingGuarantee": "Questo connettore può inviare e annullare ordini direttamente per tuo conto, senza chiedere conferma in Snapper.",
-    "writeGuarantee": "Questo connettore può modificare lo stato (inviare decisioni di revisione IA, viste di mercato o proposte di ordini). Non può inviare o annullare ordini direttamente."
+    "writeGuarantee": "Questo connettore può modificare lo stato. Non può inviare o annullare ordini direttamente."
   },
   "researchers": {
     "title": "Ricercatori IA",

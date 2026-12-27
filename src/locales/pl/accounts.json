@@ -47,7 +47,11 @@
     "currency": "Waluta",
     "total": "Razem",
     "free": "Dostępne",
-    "used": "Użyte"
+    "used": "Użyte",
+    "syntheticCurrency": {
+      "flexCollateralValue": "Wartość zabezpieczenia Flex",
+      "cashCollateralValue": "Wartość zabezpieczenia gotówkowego"
+    }
   },
   "position": {
     "symbol": "Symbol",

@@ -19,6 +19,7 @@ vi.mock('./i18n/config', () => ({
   default: {},
   LOCALE_STORAGE_KEY: 'snapper-locale',
   detectInitialLocale: () => 'ie',
+  subscribeAccountLocale: vi.fn(() => vi.fn()),
 }))
 describe('main', () => {
   let rootElement: HTMLDivElement | null = null

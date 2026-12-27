@@ -7,7 +7,9 @@
     "strategiesActive": "Strategi Aktif",
     "openOrders": "Pesanan Terbuka",
     "todaysExecutions": "Eksekusi Hari Ini",
-    "executionsOn": "Eksekusi ({{date}})"
+    "executionsOn": "Eksekusi ({{date}})",
+    "feedsStopped": "Berhenti: {{names}}",
+    "feedsDisabled": "Dinonaktifkan: {{names}}"
   },
   "status": {
     "stopped": "Berhenti",

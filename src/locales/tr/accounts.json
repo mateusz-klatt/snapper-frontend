@@ -47,7 +47,11 @@
     "currency": "Para Birimi",
     "total": "Toplam",
     "free": "Serbest",
-    "used": "Kullanılan"
+    "used": "Kullanılan",
+    "syntheticCurrency": {
+      "flexCollateralValue": "Flex teminat değeri",
+      "cashCollateralValue": "Nakit teminat değeri"
+    }
   },
   "position": {
     "symbol": "Sembol",

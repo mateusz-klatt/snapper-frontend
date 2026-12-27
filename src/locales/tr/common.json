@@ -193,5 +193,14 @@
     "signals": "Sinyaller",
     "strategies": "Stratejiler"
   },
-  "view": "Görüntüle"
+  "view": "Görüntüle",
+  "liveGuard": {
+    "title": "{{name}} yine de durdurulsun mu?",
+    "exposed": "Bu canlı stratejinin hâlâ açık pozisyonu veya bekleyen emri var. Durdurulduktan sonra stop loss'unu hiçbir şey izlemez. Durdurmak hiçbir şey satmaz.",
+    "unknown": "Bu canlı stratejinin hâlâ açık pozisyonu veya bekleyen emri olup olmadığı kontrol edilemedi. Durdurulduktan sonra stop loss'unu hiçbir şey izlemez. Durdurmak hiçbir şey satmaz."
+  },
+  "alertsList": {
+    "loadMore": "Daha fazla yükle",
+    "capReached": "En son {{count}} uyarı gösteriliyor."
+  }
 }

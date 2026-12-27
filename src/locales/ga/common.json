@@ -193,5 +193,14 @@
     "signals": "Comharthaí",
     "strategies": "Straitéisí"
   },
-  "view": "Féach"
+  "view": "Féach",
+  "liveGuard": {
+    "title": "Stop {{name}} mar sin féin?",
+    "exposed": "Tá suíomh oscailte nó ordú gníomhach fós ag an straitéis bheo seo. Nuair a stopfar í, ní bheidh aon rud ag faire ar a stop loss. Ní dhíolann an stopadh aon rud.",
+    "unknown": "Níorbh fhéidir a sheiceáil an bhfuil suíomh oscailte nó ordú gníomhach fós ag an straitéis bheo seo. Nuair a stopfar í, ní bheidh aon rud ag faire ar a stop loss. Ní dhíolann an stopadh aon rud."
+  },
+  "alertsList": {
+    "loadMore": "Lódáil tuilleadh",
+    "capReached": "Ag taispeáint na {{count}} foláireamh is déanaí."
+  }
 }

@@ -193,5 +193,14 @@
     "signals": "Ishara",
     "strategies": "Mikakati"
   },
-  "view": "Tazama"
+  "view": "Tazama",
+  "liveGuard": {
+    "title": "Simamisha {{name}} hata hivyo?",
+    "exposed": "Mkakati huu wa moja kwa moja bado una nafasi iliyo wazi au agizo linaloendelea. Ukisimamishwa, hakuna kinachofuatilia stop loss yake. Kuusimamisha hakuuzi chochote.",
+    "unknown": "Haikuwezekana kukagua kama mkakati huu wa moja kwa moja bado una nafasi iliyo wazi au agizo linaloendelea. Ukisimamishwa, hakuna kinachofuatilia stop loss yake. Kuusimamisha hakuuzi chochote."
+  },
+  "alertsList": {
+    "loadMore": "Pakia zaidi",
+    "capReached": "Inaonyesha arifa {{count}} za hivi karibuni."
+  }
 }

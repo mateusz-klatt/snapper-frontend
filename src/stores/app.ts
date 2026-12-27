@@ -5,7 +5,12 @@ import { apiClient } from '../lib/apiClient'
 import { queryClient } from '../lib/queryClient'
 import { useAuthStore } from './auth'
 import { AppState } from '../types/ui'
-import { LOCALE_STORAGE_KEY, detectInitialLocale, switchLanguage } from '../i18n/config'
+import {
+  LOCALE_STORAGE_KEY,
+  detectInitialLocale,
+  subscribeAccountLocale,
+  switchLanguage,
+} from '../i18n/config'
 import { getCatalogLanguage } from '../i18n/countryLanguages'
 import { queryKeys } from '../hooks/queries/keys'
 import { Permission } from '../types/permissions.generated'
@@ -367,3 +372,7 @@ export const useAppStore = create<AppStore>()(
     },
   }))
 )
+
+subscribeAccountLocale(locale => {
+  useAppStore.setState({ locale })
+})

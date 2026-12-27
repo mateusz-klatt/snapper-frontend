@@ -50,6 +50,19 @@ function ignoredOrderTerms(order: Order): ReadonlySet<string> {
   return ignored
 }
 
+const TradeSideLabel: React.FC<{ side: Order['side'] }> = ({ side }) => {
+  const { t } = useTranslation('orders')
+  const tone = side === 'buy' ? 'text-rising-700' : 'text-falling-700'
+
+  return (
+    <span className={clsx('text-sm font-medium', side && tone)}>
+      {side
+        ? t(`newOrderModal.sideOptions.${side}`, { defaultValue: side.toUpperCase() })
+        : t('orderCard.sideUnknown')}
+    </span>
+  )
+}
+
 const OrderCard: React.FC<{
   order: Order
   canCancel: boolean
@@ -93,15 +106,6 @@ const OrderCard: React.FC<{
     }
   }
 
-  const getSideColor = (side: string) => {
-    /**
-     * Order side BUY/SELL IS financial direction — flips per the
-     * user's color convention (cn/hk/jp/kr default to red-up, others
-     * green-up; explicit Settings override always wins).
-     */
-    return side === 'buy' ? 'text-rising-700' : 'text-falling-700'
-  }
-
   const locale = intlLocaleFromLanguage(i18n.language)
   const quote = quoteCurrency(order.instrument)
   const quantity = formatQuantity(order.size, {
@@ -121,13 +125,7 @@ const OrderCard: React.FC<{
       <div className='flex items-center justify-between mb-3'>
         <div className='flex items-center space-x-3'>
           <span className='font-semibold text-alpine-900'>{order.instrument}</span>
-          <span className={clsx('text-sm font-medium', order.side ? getSideColor(order.side) : '')}>
-            {order.side
-              ? t(`newOrderModal.sideOptions.${order.side}`, {
-                  defaultValue: order.side.toUpperCase(),
-                })
-              : t('orderCard.sideUnknown')}
-          </span>
+          <TradeSideLabel side={order.side} />
           <span className='text-sm text-muted-500'>
             {t(`newOrderModal.orderTypeOptions.${order.orderType}`, {
               defaultValue: order.orderType,
@@ -248,23 +246,28 @@ const ExecutionCard: React.FC<{ execution: Execution }> = ({ execution }) => {
   })
   const total = formatMoney(totalCost, { locale, currency: quote })
   const fee = formatMoney(fees, { locale, currency: execution.feeAsset || quote })
+  const isPartial = execution.status === 'partial'
 
   return (
-    <div className='rounded-2xl border border-dark-600 bg-alpine-50 p-5 transition-colors hover:border-muted-400'>
-      <div className='flex items-center justify-between mb-3'>
-        <div className='flex items-center space-x-3'>
-          <span className='font-semibold text-alpine-900'>
-            {t('executionCard.orderNumber', { orderId: execution.clientOrderId })}
-          </span>
-          <span className='rounded-full bg-gain-50 px-2 py-1 text-xs text-gain-600'>
-            {t('executionCard.filled')}
+    <article className='min-w-0 rounded-2xl border border-dark-600 bg-alpine-50 p-5 [overflow-wrap:anywhere] transition-colors hover:border-muted-400'>
+      <div className='mb-3 flex flex-wrap items-center justify-between gap-2'>
+        <div className='flex flex-wrap items-center gap-x-3 gap-y-1'>
+          <span className='font-semibold text-alpine-900'>{execution.instrument}</span>
+          <TradeSideLabel side={execution.side} />
+          <span
+            className={clsx(
+              'rounded-full px-2 py-1 text-xs font-medium',
+              isPartial ? LABEL_TONES.warning : LABEL_TONES.success
+            )}
+          >
+            {isPartial ? t('filters.options.partially_filled') : t('executionCard.filled')}
           </span>
         </div>
-        <div className='text-sm text-muted-500'>
-          {t('executionCard.orderLabel', { orderId: execution.clientOrderId })}
+        <div className='min-w-0 text-sm text-muted-500'>
+          {t('executionCard.orderNumber', { orderId: execution.clientOrderId })}
         </div>
       </div>
-      <div className='grid grid-cols-3 gap-4 text-sm'>
+      <div className='grid grid-cols-1 gap-4 text-sm sm:grid-cols-3'>
         <div>
           <div className='text-muted-500'>{t('executionCard.size')}</div>
           <div className='font-mono text-alpine-900'>
@@ -285,7 +288,7 @@ const ExecutionCard: React.FC<{ execution: Execution }> = ({ execution }) => {
             {quote === '' ? null : ` ${quote}`}
           </div>
         </div>
-        <div className='col-span-2'>
+        <div className='sm:col-span-2'>
           <div className='text-muted-500'>{t('executionCard.executed')}</div>
           <div className='text-xs text-alpine-900'>
             {formatDateTime(execution.executedAt, i18n.language as AppLocale)}
@@ -301,7 +304,7 @@ const ExecutionCard: React.FC<{ execution: Execution }> = ({ execution }) => {
           </div>
         )}
       </div>
-    </div>
+    </article>
   )
 }
 
@@ -557,7 +560,7 @@ export const Orders: React.FC = () => {
             {!executionsLoading && executions.length > 0 && (
               <div className='grid gap-4'>
                 {executions.map((execution: Execution) => (
-                  <ExecutionCard key={execution.clientOrderId} execution={execution} />
+                  <ExecutionCard key={execution.publicId} execution={execution} />
                 ))}
               </div>
             )}

@@ -155,6 +155,7 @@
       "offlineAccess": "다시 로그인하라는 요청 없이 연결을 유지합니다.",
       "propose": "주문 제안. Snapper에서 확인하기 전에는 아무것도 주문되지 않습니다.",
       "trade": "Snapper에서 확인을 요청하지 않고 직접 주문을 넣고 취소합니다.",
+      "futures": "선물 테스트 포지션을 모의로 실행합니다. 거래소로 주문이 전송되지 않습니다.",
       "reviewWrite": "대기 중인 AI 검토를 나열하고 결정을 제출합니다.",
       "researchWrite": "대기 중인 리서치 라운드를 나열하고 시장 견해를 제출합니다."
     },
@@ -165,6 +166,11 @@
     "operatorPlaceholder": "운영자 선택",
     "approve": "접근 허용",
     "deny": "거부",
+    "stayConnected": {
+      "notice": "{{client}}에서 짧은 연결만 요청했습니다. 이 연결은 {{minutes}}분 동안 유지되며, 그 후에는 다시 연결해야 합니다. 연결 유지를 선택하면 만료되거나 철회할 때까지 접근 권한이 유지됩니다.",
+      "approveShort": "{{minutes}}분 동안 허용",
+      "approve": "허용하고 연결 유지"
+    },
     "redirecting": "커넥터로 돌아가는 중…",
     "submitFailed": "선택한 내용을 전송하지 못했습니다. 다시 시도하세요.",
     "replace": {
@@ -196,7 +202,7 @@
       }
     },
     "tradingGuarantee": "이 커넥터는 Snapper에서 확인을 요청하지 않고 사용자를 대신해 직접 주문을 넣고 취소할 수 있습니다.",
-    "writeGuarantee": "이 커넥터는 상태를 변경할 수 있습니다(AI 검토 결정, 시장 견해 또는 주문 제안 제출). 직접 주문을 넣거나 취소할 수는 없습니다."
+    "writeGuarantee": "이 커넥터는 상태를 변경할 수 있습니다. 직접 주문을 넣거나 취소할 수는 없습니다."
   },
   "researchers": {
     "title": "AI 연구원",

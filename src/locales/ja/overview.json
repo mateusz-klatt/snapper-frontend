@@ -7,7 +7,9 @@
     "strategiesActive": "アクティブな戦略",
     "openOrders": "未決注文",
     "todaysExecutions": "本日の約定",
-    "executionsOn": "約定 ({{date}})"
+    "executionsOn": "約定 ({{date}})",
+    "feedsStopped": "停止中: {{names}}",
+    "feedsDisabled": "無効: {{names}}"
   },
   "status": {
     "stopped": "停止中",

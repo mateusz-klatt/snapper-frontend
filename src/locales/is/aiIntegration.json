@@ -155,6 +155,7 @@
       "offlineAccess": "Halda tengingu án þess að biðja þig um að skrá þig inn aftur.",
       "propose": "Leggja til pantanir. Ekkert er pantað fyrr en þú staðfestir það í Snapper.",
       "trade": "Leggja inn og hætta við pantanir beint án þess að biðja um staðfestingu í Snapper.",
+      "futures": "Herma eftir prufustöðum í framvirkum samningum. Engin pöntun er send til kauphallarinnar.",
       "reviewWrite": "Sýna gervigreindarmöt í bið og senda inn ákvarðanir.",
       "researchWrite": "Sýna rannsóknarlotur í bið og senda inn markaðssýn."
     },
@@ -165,6 +166,11 @@
     "operatorPlaceholder": "Veldu rekstraraðila",
     "approve": "Heimila aðgang",
     "deny": "Hafna",
+    "stayConnected": {
+      "notice": "{{client}} biður aðeins um stutta tengingu. Hún varir í {{minutes}} mín. og eftir það þarftu að tengjast aftur. Ef þú velur að halda tengingunni gildir aðgangurinn þar til hann rennur út eða þú afturkallar hann.",
+      "approveShort": "Heimila í {{minutes}} mín.",
+      "approve": "Heimila og halda tengingu"
+    },
     "redirecting": "Fer aftur í tengið…",
     "submitFailed": "Ekki tókst að senda ákvörðunina. Reyndu aftur.",
     "replace": {
@@ -196,7 +202,7 @@
       }
     },
     "tradingGuarantee": "Þessi tenging getur lagt inn og hætt við pantanir beint fyrir þína hönd án þess að biðja um staðfestingu í Snapper.",
-    "writeGuarantee": "Þessi tenging getur breytt stöðu (sent inn gervigreindarákvarðanir, markaðssýn eða pöntunartillögur). Hún getur ekki lagt inn eða hætt við pantanir beint."
+    "writeGuarantee": "Þessi tenging getur breytt stöðu. Hún getur ekki lagt inn eða hætt við pantanir beint."
   },
   "researchers": {
     "title": "Gervigreindarrannsakendur",

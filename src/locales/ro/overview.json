@@ -7,7 +7,9 @@
     "strategiesActive": "Strategii active",
     "openOrders": "Ordine deschise",
     "todaysExecutions": "Execuțiile de azi",
-    "executionsOn": "Execuții ({{date}})"
+    "executionsOn": "Execuții ({{date}})",
+    "feedsStopped": "Oprite: {{names}}",
+    "feedsDisabled": "Dezactivate: {{names}}"
   },
   "status": {
     "stopped": "Oprit",

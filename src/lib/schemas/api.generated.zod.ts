@@ -2552,6 +2552,7 @@ const _ConsentApproveBodyRawSchema = z
       .refine(hasAtMostUnicodeCodePoints(512)),
     operator_public_id: z.string().nullable().optional(),
     replace_existing_grant: z.boolean().optional(),
+    stay_connected: z.boolean().optional(),
   })
   .strict()
 
@@ -3001,6 +3002,8 @@ const _ConsentRequestDetailRawSchema = z
     operators: z.array(ConsentOperatorOptionSchema),
     read_only: z.boolean(),
     expires_in: z.number().int(),
+    can_stay_connected: z.boolean(),
+    access_expires_in: z.number().int(),
   })
   .strict()
 

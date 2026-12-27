@@ -155,6 +155,7 @@
       "offlineAccess": "Duy trì kết nối mà không yêu cầu bạn đăng nhập lại.",
       "propose": "Đề xuất lệnh. Không có lệnh nào được đặt cho đến khi bạn xác nhận trong Snapper.",
       "trade": "Đặt và hủy lệnh trực tiếp mà không cần hỏi xác nhận trong Snapper.",
+      "futures": "Mô phỏng vị thế thử nghiệm trong hợp đồng tương lai. Không có lệnh nào được gửi đến sàn.",
       "reviewWrite": "Liệt kê các đánh giá AI đang chờ và gửi quyết định.",
       "researchWrite": "Liệt kê các vòng nghiên cứu đang chờ và gửi quan điểm thị trường."
     },
@@ -165,6 +166,11 @@
     "operatorPlaceholder": "Chọn người vận hành",
     "approve": "Cho phép truy cập",
     "deny": "Từ chối",
+    "stayConnected": {
+      "notice": "{{client}} chỉ yêu cầu một kết nối ngắn. Kết nối kéo dài {{minutes}} phút, sau đó bạn phải kết nối lại. Nếu bạn chọn duy trì kết nối, quyền truy cập sẽ có hiệu lực cho đến khi hết hạn hoặc bạn thu hồi.",
+      "approveShort": "Cho phép trong {{minutes}} phút",
+      "approve": "Cho phép và duy trì kết nối"
+    },
     "redirecting": "Đang đưa bạn trở lại trình kết nối…",
     "submitFailed": "Không thể gửi quyết định. Vui lòng thử lại.",
     "replace": {
@@ -196,7 +202,7 @@
       }
     },
     "tradingGuarantee": "Trình kết nối này có thể đặt và hủy lệnh trực tiếp thay mặt bạn mà không cần hỏi xác nhận trong Snapper.",
-    "writeGuarantee": "Trình kết nối này có thể thay đổi trạng thái (gửi quyết định đánh giá AI, quan điểm thị trường hoặc đề xuất lệnh). Nó không thể đặt hoặc hủy lệnh trực tiếp."
+    "writeGuarantee": "Trình kết nối này có thể thay đổi trạng thái. Nó không thể đặt hoặc hủy lệnh trực tiếp."
   },
   "researchers": {
     "title": "Nhà nghiên cứu AI",

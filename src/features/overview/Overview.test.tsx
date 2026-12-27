@@ -650,4 +650,111 @@ describe('Overview', () => {
       selector: (s: Record<string, unknown>) => unknown
     ) => selector({ asOf: null, isTimeTraveling: false })) as never)
   })
+
+  it('names stopped and disabled feed_publisher processes beneath Feeds Running with negative tone', async () => {
+    const { useProcessSummary } = await import('../../hooks/queries/processes')
+
+    vi.mocked(useProcessSummary).mockReturnValue({
+      isLoading: false,
+      data: {
+        payload: {
+          coordinator: 'alpha',
+          timestamp: '2026-12-27T12:00:00Z',
+          feeds: { running: 1, total: 3 },
+          strategies: { running: 0, total: 0 },
+          executors: { running: 0, total: 0 },
+          brokers: { running: 0, total: 0 },
+          processes: [
+            {
+              name: 'kraken_spot_feed_publisher',
+              role: 'core',
+              running: true,
+              enabled: true,
+              owned: true,
+              lifecycle: 'long_running',
+            },
+            {
+              name: 'kraken_futures_feed_publisher',
+              role: 'core',
+              running: false,
+              enabled: true,
+              owned: true,
+              lifecycle: 'long_running',
+            },
+            {
+              name: 'polygon_feed_publisher',
+              role: 'core',
+              running: false,
+              enabled: false,
+              owned: true,
+              lifecycle: 'long_running',
+            },
+            {
+              name: 'zmq_broker',
+              role: 'core',
+              running: false,
+              enabled: true,
+              owned: true,
+              lifecycle: 'long_running',
+            },
+          ],
+        },
+      },
+    } as never)
+    renderWithMocks(<Overview />)
+
+    expect(screen.getByText('1/3')).toHaveClass('text-loss-700')
+    const detail = screen.getByTestId('metric-card-detail')
+
+    expect(detail).toHaveTextContent(
+      'Stopped: kraken_futures_feed_publisher · Disabled: polygon_feed_publisher'
+    )
+    expect(detail).not.toHaveTextContent('zmq_broker')
+    expect(detail).toHaveClass('text-loss-700', '[overflow-wrap:anywhere]')
+  })
+
+  it('keeps calm muted detail tone when non-running feed_publisher processes are disabled only', async () => {
+    const { useProcessSummary } = await import('../../hooks/queries/processes')
+
+    vi.mocked(useProcessSummary).mockReturnValue({
+      isLoading: false,
+      data: {
+        payload: {
+          coordinator: 'alpha',
+          timestamp: '2026-12-27T12:00:00Z',
+          feeds: { running: 1, total: 2 },
+          strategies: { running: 0, total: 0 },
+          executors: { running: 0, total: 0 },
+          brokers: { running: 0, total: 0 },
+          processes: [
+            {
+              name: 'kraken_spot_feed_publisher',
+              role: 'core',
+              running: true,
+              enabled: true,
+              owned: true,
+              lifecycle: 'long_running',
+            },
+            {
+              name: 'polygon_feed_publisher',
+              role: 'core',
+              running: false,
+              enabled: false,
+              owned: true,
+              lifecycle: 'long_running',
+            },
+          ],
+        },
+      },
+    } as never)
+    renderWithMocks(<Overview />)
+
+    expect(screen.getByText('1/2')).toHaveClass('text-alpine-900')
+    expect(screen.getByText('1/2')).not.toHaveClass('text-loss-700')
+    const detail = screen.getByTestId('metric-card-detail')
+
+    expect(detail).toHaveTextContent('Disabled: polygon_feed_publisher')
+    expect(detail).toHaveClass('text-muted-600', '[overflow-wrap:anywhere]')
+    expect(detail).not.toHaveClass('text-loss-700')
+  })
 })

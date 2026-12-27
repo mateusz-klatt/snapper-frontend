@@ -7,7 +7,9 @@
     "strategiesActive": "Aktyvios strategijos",
     "openOrders": "Atviri pavedimai",
     "todaysExecutions": "Šiandienos vykdymai",
-    "executionsOn": "Vykdymai ({{date}})"
+    "executionsOn": "Vykdymai ({{date}})",
+    "feedsStopped": "Sustabdyta: {{names}}",
+    "feedsDisabled": "Išjungta: {{names}}"
   },
   "status": {
     "stopped": "Sustabdyta",

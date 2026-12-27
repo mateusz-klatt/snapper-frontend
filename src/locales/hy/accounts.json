@@ -47,7 +47,11 @@
     "currency": "Արժույթ",
     "total": "Ընդամենը",
     "free": "Հասանելի",
-    "used": "Օգտագործված"
+    "used": "Օգտագործված",
+    "syntheticCurrency": {
+      "flexCollateralValue": "Flex գրավի արժեք",
+      "cashCollateralValue": "Կանխիկ գրավի արժեք"
+    }
   },
   "position": {
     "symbol": "Սիմվոլ",

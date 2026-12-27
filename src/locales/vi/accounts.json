@@ -47,7 +47,11 @@
     "currency": "Tiền tệ",
     "total": "Tổng cộng",
     "free": "Khả dụng",
-    "used": "Đã dùng"
+    "used": "Đã dùng",
+    "syntheticCurrency": {
+      "flexCollateralValue": "Giá trị tài sản thế chấp Flex",
+      "cashCollateralValue": "Giá trị tài sản thế chấp tiền mặt"
+    }
   },
   "position": {
     "symbol": "Mã",

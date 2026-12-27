@@ -47,7 +47,11 @@
     "currency": "Valuta",
     "total": "Ukupno",
     "free": "Slobodno",
-    "used": "Korišćeno"
+    "used": "Korišćeno",
+    "syntheticCurrency": {
+      "flexCollateralValue": "Vrednost Flex kolaterala",
+      "cashCollateralValue": "Vrednost gotovinskog kolaterala"
+    }
   },
   "position": {
     "symbol": "Simbol",

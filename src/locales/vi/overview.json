@@ -7,7 +7,9 @@
     "strategiesActive": "Chiến lược đang hoạt động",
     "openOrders": "Lệnh đang mở",
     "todaysExecutions": "Khớp lệnh hôm nay",
-    "executionsOn": "Khớp lệnh ({{date}})"
+    "executionsOn": "Khớp lệnh ({{date}})",
+    "feedsStopped": "Đã dừng: {{names}}",
+    "feedsDisabled": "Đã tắt: {{names}}"
   },
   "status": {
     "stopped": "Đã dừng",

@@ -155,6 +155,7 @@
       "offlineAccess": "Menținerea conexiunii fără a vi se cere să vă autentificați din nou.",
       "propose": "Propunerea de ordine. Nu se plasează nimic până nu confirmați în Snapper.",
       "trade": "Plasează și anulează ordine direct fără a cere confirmare în Snapper.",
+      "futures": "Simularea unor poziții de test în futures. Niciun ordin nu este trimis la bursă.",
       "reviewWrite": "Listează revizuirile AI în așteptare și trimite decizii.",
       "researchWrite": "Listează rundele de cercetare în așteptare și trimite perspective de piață."
     },
@@ -165,6 +166,11 @@
     "operatorPlaceholder": "Alegeți un operator",
     "approve": "Permiteți accesul",
     "deny": "Respingeți",
+    "stayConnected": {
+      "notice": "{{client}} cere doar o conexiune scurtă. Aceasta durează {{minutes}} min., apoi trebuie să vă conectați din nou. Dacă alegeți să mențineți conexiunea, accesul rămâne valabil până când expiră sau îl revocați.",
+      "approveShort": "Permiteți timp de {{minutes}} min.",
+      "approve": "Permiteți și mențineți conexiunea"
+    },
     "redirecting": "Revenire la conector…",
     "submitFailed": "Decizia nu a putut fi trimisă. Încercați din nou.",
     "replace": {
@@ -196,7 +202,7 @@
       }
     },
     "tradingGuarantee": "Acest conector poate plasa și anula ordine direct în numele dvs., fără a cere confirmare în Snapper.",
-    "writeGuarantee": "Acest conector poate modifica starea (trimite decizii de revizuire AI, perspective de piață sau propuneri de ordine). Nu poate plasa sau anula ordine direct."
+    "writeGuarantee": "Acest conector poate modifica starea. Nu poate plasa sau anula ordine direct."
   },
   "researchers": {
     "title": "Cercetători AI",

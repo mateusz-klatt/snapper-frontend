@@ -3,8 +3,7 @@ import { persist } from 'zustand/middleware'
 import type { Components } from '../types/api.generated'
 import type { LoginBody } from '../types/api'
 import { Permission, RESOURCE_PERMISSIONS } from '../types/permissions.generated'
-import i18n, { switchLanguage } from '../i18n/config'
-import type { CatalogLanguage } from '../i18n/types'
+import { adoptAccountLanguage } from '../i18n/config'
 import { apiClient } from '../lib/apiClient'
 import { APIError, RefreshBodyReadError, isTransientRefreshError } from '../lib/api/error'
 import { getCookie } from '../lib/utils'
@@ -31,6 +30,15 @@ const adoptCsrfToken = (token: string | null | undefined): string | null => {
   const cookie = getCookie('csrf_token')
 
   return cookie === '' ? null : cookie
+}
+
+const syncUserAccountLanguage = (user: User): void => {
+  if (
+    user.effective_permissions?.includes(Permission.MANAGE_SELF_ACCOUNT) &&
+    user.default_language
+  ) {
+    adoptAccountLanguage(user.default_language)
+  }
 }
 
 /**
@@ -115,13 +123,7 @@ export const useAuthStore = create<AuthState>()(
 
             const csrfToken = adoptCsrfToken(data.csrf_token)
 
-            if (
-              data.user.effective_permissions?.includes(Permission.MANAGE_SELF_ACCOUNT) &&
-              data.user.default_language &&
-              data.user.default_language !== i18n.language
-            ) {
-              switchLanguage(data.user.default_language as CatalogLanguage)
-            }
+            syncUserAccountLanguage(data.user)
 
             apiClient.advanceSessionEpoch()
             storeWsTicket(null)
@@ -194,6 +196,7 @@ export const useAuthStore = create<AuthState>()(
         },
         refreshToken: async (nextWallet?: RefreshWalletHint) => {
           const generation = apiClient.getSessionEpoch()
+          const wasAuthenticated = get().isAuthenticated
 
           try {
             const body = buildRefreshBody(nextWallet)
@@ -238,7 +241,8 @@ export const useAuthStore = create<AuthState>()(
             }
 
             const csrfToken = adoptCsrfToken(data.csrf_token)
-            let userData = data.user ?? get().user
+            let freshUser = data.user
+            let userData = freshUser ?? get().user
 
             if (!userData) {
               const userResponse = await apiClient.get('/api/auth/me')
@@ -249,7 +253,8 @@ export const useAuthStore = create<AuthState>()(
 
               const meEnvelope: { payload: User } = await userResponse.json()
 
-              userData = meEnvelope.payload
+              freshUser = meEnvelope.payload
+              userData = freshUser
             }
 
             if (generation !== apiClient.getSessionEpoch()) {
@@ -263,6 +268,10 @@ export const useAuthStore = create<AuthState>()(
                   ('clear' in nextWallet ? null : nextWallet.walletId))
             ) {
               throw new Error('Session wallet context was not confirmed')
+            }
+
+            if (!wasAuthenticated && freshUser) {
+              syncUserAccountLanguage(freshUser)
             }
 
             set({

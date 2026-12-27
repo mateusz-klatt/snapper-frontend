@@ -155,6 +155,7 @@
       "offlineAccess": "Kekal bersambung tanpa meminta anda log masuk semula.",
       "propose": "Mencadangkan pesanan. Tiada apa-apa dipesan sehingga anda mengesahkannya dalam Snapper.",
       "trade": "Buat dan batalkan pesanan secara terus tanpa meminta pengesahan dalam Snapper.",
+      "futures": "Mensimulasikan posisi ujian dalam niaga hadapan. Tiada pesanan dihantar ke bursa.",
       "reviewWrite": "Senaraikan semakan AI yang menunggu dan hantar keputusan.",
       "researchWrite": "Senaraikan pusingan penyelidikan yang menunggu dan hantar pandangan pasaran."
     },
@@ -165,6 +166,11 @@
     "operatorPlaceholder": "Pilih operator",
     "approve": "Benarkan akses",
     "deny": "Tolak",
+    "stayConnected": {
+      "notice": "{{client}} hanya meminta sambungan singkat. Sambungan ini bertahan selama {{minutes}} minit, kemudian anda perlu menyambung semula. Jika anda memilih untuk kekal bersambung, akses ini sah sehingga tamat tempoh atau anda membatalkannya.",
+      "approveShort": "Benarkan selama {{minutes}} minit",
+      "approve": "Benarkan dan kekal bersambung"
+    },
     "redirecting": "Mengembalikan anda ke penyambung…",
     "submitFailed": "Keputusan tidak dapat dihantar. Cuba lagi.",
     "replace": {
@@ -196,7 +202,7 @@
       }
     },
     "tradingGuarantee": "Penyambung ini boleh membuat dan membatalkan pesanan secara terus bagi pihak anda tanpa meminta pengesahan dalam Snapper.",
-    "writeGuarantee": "Penyambung ini boleh menukar keadaan (menghantar keputusan semakan AI, pandangan pasaran atau cadangan pesanan). Ia tidak boleh membuat atau membatalkan pesanan secara terus."
+    "writeGuarantee": "Penyambung ini boleh menukar keadaan. Ia tidak boleh membuat atau membatalkan pesanan secara terus."
   },
   "researchers": {
     "title": "Penyelidik AI",

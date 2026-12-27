@@ -155,6 +155,7 @@
       "offlineAccess": "Mantener la conexión sin solicitarle que vuelva a iniciar sesión.",
       "propose": "Proponer órdenes. No se ordena nada hasta que usted lo confirme en Snapper.",
       "trade": "Colocar y cancelar órdenes directamente sin pedir confirmación en Snapper.",
+      "futures": "Simular posiciones de prueba en futuros. No se envía ninguna orden al mercado.",
       "reviewWrite": "Listar revisiones de IA pendientes y enviar decisiones.",
       "researchWrite": "Listar rondas de investigación pendientes y enviar visiones de mercado."
     },
@@ -165,6 +166,11 @@
     "operatorPlaceholder": "Seleccione un operador",
     "approve": "Permitir acceso",
     "deny": "Rechazar",
+    "stayConnected": {
+      "notice": "{{client}} solo pide una conexión breve. Dura {{minutes}} min y después tendrá que volver a conectarse. Si elige mantener la conexión, el acceso sigue vigente hasta que caduque o usted lo revoque.",
+      "approveShort": "Permitir durante {{minutes}} min",
+      "approve": "Permitir y mantener la conexión"
+    },
     "redirecting": "Redirigiendo al conector…",
     "submitFailed": "No se pudo enviar la decisión. Inténtelo de nuevo.",
     "replace": {
@@ -196,7 +202,7 @@
       }
     },
     "tradingGuarantee": "Este conector puede colocar y cancelar órdenes directamente en su nombre, sin pedir confirmación en Snapper.",
-    "writeGuarantee": "Este conector puede cambiar el estado (enviar decisiones de revisión de IA, visiones de mercado o propuestas de órdenes). No puede colocar ni cancelar órdenes directamente."
+    "writeGuarantee": "Este conector puede cambiar el estado. No puede colocar ni cancelar órdenes directamente."
   },
   "researchers": {
     "title": "Investigadores de IA",

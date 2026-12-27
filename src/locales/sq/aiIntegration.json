@@ -155,6 +155,7 @@
       "offlineAccess": "Ruajtja e lidhjes pa ju kërkuar të identifikoheni përsëri.",
       "propose": "Propozimi i urdhrave. Asgjë nuk urdhërohet derisa ta konfirmoni në Snapper.",
       "trade": "Vendos dhe anulo urdhra drejtpërdrejt pa kërkuar konfirmim në Snapper.",
+      "futures": "Simulimi i pozicioneve provë në futures. Asnjë urdhër nuk dërgohet në bursë.",
       "reviewWrite": "Listo rishikimet AI në pritje dhe dërgo vendime.",
       "researchWrite": "Listo raundet kërkimore në pritje dhe dërgo pamje tregu."
     },
@@ -165,6 +166,11 @@
     "operatorPlaceholder": "Zgjidhni një operator",
     "approve": "Lejo qasjen",
     "deny": "Refuzo",
+    "stayConnected": {
+      "notice": "{{client}} kërkon vetëm një lidhje të shkurtër. Ajo zgjat {{minutes}} min., pastaj duhet të lidheni përsëri. Nëse zgjidhni ta ruani lidhjen, qasja vlen derisa të skadojë ose ta revokoni.",
+      "approveShort": "Lejo për {{minutes}} min.",
+      "approve": "Lejo dhe ruaj lidhjen"
+    },
     "redirecting": "Duke ju kthyer te konektori…",
     "submitFailed": "Vendimi nuk mund të dërgohej. Provoni përsëri.",
     "replace": {
@@ -196,7 +202,7 @@
       }
     },
     "tradingGuarantee": "Ky lidhës mund të vendosë dhe anulojë urdhra drejtpërdrejt në emrin tuaj, pa kërkuar konfirmim në Snapper.",
-    "writeGuarantee": "Ky lidhës mund të ndryshojë gjendjen (të dërgojë vendime rishikimi AI, pamje tregu ose propozime urdhrash). Nuk mund të vendosë apo anulojë urdhra drejtpërdrejt."
+    "writeGuarantee": "Ky lidhës mund të ndryshojë gjendjen. Nuk mund të vendosë apo anulojë urdhra drejtpërdrejt."
   },
   "researchers": {
     "title": "Studiues të IA-së",

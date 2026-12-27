@@ -7,7 +7,9 @@
     "strategiesActive": "Aktiva strategier",
     "openOrders": "Öppna ordrar",
     "todaysExecutions": "Dagens utföranden",
-    "executionsOn": "Utföranden ({{date}})"
+    "executionsOn": "Utföranden ({{date}})",
+    "feedsStopped": "Stoppade: {{names}}",
+    "feedsDisabled": "Inaktiverade: {{names}}"
   },
   "status": {
     "stopped": "Stoppad",

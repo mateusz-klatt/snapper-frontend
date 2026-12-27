@@ -193,5 +193,14 @@
     "signals": "Señales",
     "strategies": "Estrategias"
   },
-  "view": "Ver"
+  "view": "Ver",
+  "liveGuard": {
+    "title": "¿Detener {{name}} de todos modos?",
+    "exposed": "Esta estrategia en vivo aún mantiene una posición o tiene una orden activa. Una vez detenida, nada vigila su stop loss. Detenerla no vende nada.",
+    "unknown": "No se pudo comprobar si esta estrategia en vivo aún mantiene una posición o tiene una orden activa. Una vez detenida, nada vigila su stop loss. Detenerla no vende nada."
+  },
+  "alertsList": {
+    "loadMore": "Cargar más",
+    "capReached": "Mostrando las {{count}} alertas más recientes."
+  }
 }

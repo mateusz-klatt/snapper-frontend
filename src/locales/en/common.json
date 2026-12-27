@@ -193,5 +193,14 @@
     "signals": "Signals",
     "strategies": "Strategies"
   },
-  "view": "View"
+  "view": "View",
+  "liveGuard": {
+    "title": "Stop {{name}} anyway?",
+    "exposed": "This live strategy still holds a position or has a working order. Once it is stopped, nothing watches its stop loss. Stopping it doesn't sell anything.",
+    "unknown": "It could not be checked whether this live strategy still holds a position or has a working order. Once it is stopped, nothing watches its stop loss. Stopping it doesn't sell anything."
+  },
+  "alertsList": {
+    "loadMore": "Load more",
+    "capReached": "Showing the most recent {{count}} alerts."
+  }
 }

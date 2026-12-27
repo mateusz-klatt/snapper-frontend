@@ -3,6 +3,9 @@ import { act, render, screen, waitFor, fireEvent } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
 import { Strategies } from './Strategies'
+import { APIError } from '../../lib/api/error'
+import * as processApi from '../../lib/api/processes'
+import * as processHooks from '../../hooks/queries/processes'
 import type { HeartbeatData } from '../../types/ws'
 import {
   makeStrategyProcess,
@@ -60,6 +63,7 @@ vi.mock('../../hooks/queries/processes', () => ({
     data: null,
     isLoading: false,
   })),
+  usePendingProcessNames: vi.fn((): string[] => []),
   useStartProcessByName: vi.fn(() => mockStartProcess),
   useStopProcessByName: vi.fn(() => mockStopProcess),
   usePatchProcessDesiredState: vi.fn(() => ({
@@ -134,6 +138,11 @@ vi.mock('../backtests/BacktestCreateForm', () => ({
       </div>
     ) : null,
 }))
+const mockPendingProcess = (action: 'start' | 'stop', name: string) =>
+  vi
+    .mocked(processHooks.usePendingProcessNames)
+    .mockImplementation(asked => (asked === action ? [name] : []))
+
 const createQueryClient = () =>
   new QueryClient({
     defaultOptions: {
@@ -155,6 +164,8 @@ describe('Strategies', () => {
     mockPatchDesiredStateAsync.mockReturnValue(new Promise(() => {}))
     storedHeartbeatCallback = null
     storedConnectionCallback = null
+    vi.mocked(processHooks.usePendingProcessNames).mockReturnValue([])
+    vi.mocked(processHooks.useStopProcessByName).mockReturnValue(mockStopProcess as never)
   })
   it('renders strategies page', () => {
     renderWithProviders(<Strategies />)
@@ -888,56 +899,20 @@ describe('Strategies', () => {
       expect.any(Object)
     )
   })
-  it('shows starting state while start mutation is pending', async () => {
-    const mockStrategies = [makeStrategyProcess({ name: 'strategy_test' })]
-    const { useStartProcessByName, useStopProcessByName } =
-      await import('../../hooks/queries/processes')
+  it('shows starting state while its own start is pending', async () => {
     const { useStrategies } = await import('../../hooks/queries/strategies')
 
     vi.mocked(useStrategies).mockReturnValue({
-      data: makeListEnvelope('strategy_list', mockStrategies),
+      data: makeListEnvelope('strategy_list', [
+        makeStrategyProcess({ name: 'strategy_test' }),
+        makeStrategyProcess({ name: 'strategy_other' }),
+      ]),
       isLoading: false,
       refetch: vi.fn(),
     } as never)
-    let startPending = false
-    const mockStartMutate = vi.fn()
-
-    vi.mocked(useStartProcessByName).mockImplementation(
-      () =>
-        ({
-          mutate: mockStartMutate,
-          isPending: startPending,
-        }) as never
-    )
-    vi.mocked(useStopProcessByName).mockReturnValue({
-      mutate: vi.fn(),
-      isPending: false,
-    } as never)
-    const user = (await import('@testing-library/user-event')).default.setup()
-    const queryClient = createQueryClient()
-    const { rerender } = render(
-      <QueryClientProvider client={queryClient}>
-        <Strategies />
-      </QueryClientProvider>
-    )
-
-    await waitFor(() => {
-      expect(screen.getByText('TEST')).toBeTruthy()
-    })
-    const startButton = screen.getByLabelText('Start TEST strategy')
-
-    await user.click(startButton)
-    await waitFor(() => {
-      expect(screen.getByText('Confirm')).toBeTruthy()
-    })
-    await user.click(screen.getByText('Confirm'))
-    startPending = true
-    rerender(
-      <QueryClientProvider client={queryClient}>
-        <Strategies />
-      </QueryClientProvider>
-    )
-    expect(screen.getByLabelText('Status: starting')).toBeTruthy()
+    mockPendingProcess('start', 'strategy_test')
+    renderWithProviders(<Strategies />)
+    expect(await screen.findAllByLabelText('Status: starting')).toHaveLength(1)
   })
   it.each([
     ['handles start strategy error - already running', 'Strategy is already running'],
@@ -1042,57 +1017,21 @@ describe('Strategies', () => {
 
     expect(mockMutate).toHaveBeenCalled()
   })
-  it('disables stop button while stop mutation is pending for active strategy', async () => {
-    const mockStrategies = [makeStrategyProcess({ name: 'strategy_test' })]
-    const { useStartProcessByName, useStopProcessByName } =
-      await import('../../hooks/queries/processes')
+  it('disables the stop button while its own stop is pending', async () => {
     const { useStrategies } = await import('../../hooks/queries/strategies')
 
     vi.mocked(useStrategies).mockReturnValue({
-      data: makeListEnvelope('strategy_list', mockStrategies),
+      data: makeListEnvelope('strategy_list', [
+        makeStrategyProcess({ name: 'strategy_test', running: true }),
+        makeStrategyProcess({ name: 'strategy_other', running: true }),
+      ]),
       isLoading: false,
       refetch: vi.fn(),
     } as never)
-    const mockStartMutate = vi.fn()
-
-    vi.mocked(useStartProcessByName).mockReturnValue({
-      mutate: mockStartMutate,
-      isPending: false,
-    } as never)
-    let stopPending = false
-
-    vi.mocked(useStopProcessByName).mockImplementation(
-      () =>
-        ({
-          mutate: vi.fn(),
-          isPending: stopPending,
-        }) as never
-    )
-    const user = (await import('@testing-library/user-event')).default.setup()
-    const queryClient = createQueryClient()
-    const { rerender } = render(
-      <QueryClientProvider client={queryClient}>
-        <Strategies />
-      </QueryClientProvider>
-    )
-
-    await waitFor(() => {
-      expect(screen.getByText('TEST')).toBeTruthy()
-    })
-    const startButton = screen.getByLabelText('Start TEST strategy')
-
-    await user.click(startButton)
-    await waitFor(() => {
-      expect(screen.getByText('Confirm')).toBeTruthy()
-    })
-    await user.click(screen.getByText('Confirm'))
-    stopPending = true
-    rerender(
-      <QueryClientProvider client={queryClient}>
-        <Strategies />
-      </QueryClientProvider>
-    )
-    expect(screen.getByLabelText('Stop TEST strategy')).toBeDisabled()
+    mockPendingProcess('stop', 'strategy_test')
+    renderWithProviders(<Strategies />)
+    expect(await screen.findByLabelText('Stop TEST strategy')).toBeDisabled()
+    expect(screen.getByLabelText('Stop OTHER strategy')).toBeEnabled()
   })
   it('handles opening and closing strategy launch modal', async () => {
     const user = (await import('@testing-library/user-event')).default.setup()
@@ -1647,89 +1586,40 @@ describe('Strategies', () => {
       }
     }
   )
-  it('clears activeStrategyProcess when stopping process that is not running', async () => {
-    let mockStrategies = [makeStrategyProcess({ name: 'strategy_test' })]
-    const { useStartProcessByName, useStopProcessByName } =
-      await import('../../hooks/queries/processes')
+  it('keeps a stop pending when the stop of another strategy ends', async () => {
     const { useStrategies } = await import('../../hooks/queries/strategies')
-
-    vi.mocked(useStrategies).mockImplementation(
-      () =>
-        ({
-          data: makeListEnvelope('strategy_list', mockStrategies),
-          isLoading: false,
-          refetch: vi.fn(),
-        }) as never
+    const actual = await vi.importActual<typeof processHooks>('../../hooks/queries/processes')
+    const answers: Record<string, () => void> = {}
+    const stop = vi.spyOn(processApi, 'stopProcessByName').mockImplementation(
+      name =>
+        new Promise(resolve => {
+          answers[name] = () => resolve({} as never)
+        })
     )
-    const mockStartMutate = vi.fn()
 
-    vi.mocked(useStartProcessByName).mockReturnValue({
-      mutate: mockStartMutate,
-      isPending: false,
+    vi.mocked(useStrategies).mockReturnValue({
+      data: makeListEnvelope('strategy_list', [
+        makeStrategyProcess({ name: 'strategy_alpha', running: true }),
+        makeStrategyProcess({ name: 'strategy_beta', running: true }),
+      ]),
+      isLoading: false,
+      refetch: vi.fn(),
     } as never)
-    let stopPending = false
-    const mockStopMutate = vi.fn().mockImplementation((_data, options) => {
-      options?.onError?.(new Error('Strategy is not running'))
-    })
+    vi.mocked(processHooks.useStopProcessByName).mockImplementation(actual.useStopProcessByName)
+    vi.mocked(processHooks.usePendingProcessNames).mockImplementation(actual.usePendingProcessNames)
+    renderWithProviders(<Strategies />)
 
-    vi.mocked(useStopProcessByName).mockImplementation(
-      () =>
-        ({
-          mutate: mockStopMutate,
-          isPending: stopPending,
-        }) as never
-    )
-    const user = (await import('@testing-library/user-event')).default.setup()
-    const queryClient = createQueryClient()
-    const { rerender } = render(
-      <QueryClientProvider client={queryClient}>
-        <Strategies />
-      </QueryClientProvider>
-    )
-
-    await waitFor(() => {
-      expect(screen.getByText('TEST')).toBeTruthy()
-    })
-    const startButton = screen.getByLabelText('Start TEST strategy')
-
-    await user.click(startButton)
-    await waitFor(() => {
-      expect(screen.getByText('Confirm')).toBeTruthy()
-    })
-    await user.click(screen.getByText('Confirm'))
-    const head0 = mockStrategies[0]
-
-    if (head0 !== undefined) {
-      mockStrategies = [
-        {
-          ...head0,
-          running: true,
-        },
-      ]
+    for (const name of ['ALPHA', 'BETA']) {
+      fireEvent.click(await screen.findByLabelText(`Stop ${name} strategy`))
+      fireEvent.click(await screen.findByRole('button', { name: /confirm/i }))
+      await waitFor(() => expect(screen.getByLabelText(`Stop ${name} strategy`)).toBeDisabled())
     }
 
-    rerender(
-      <QueryClientProvider client={queryClient}>
-        <Strategies />
-      </QueryClientProvider>
-    )
-    const stopButton = await screen.findByLabelText('Stop TEST strategy')
-
-    await user.click(stopButton)
-    await waitFor(() => {
-      expect(screen.getByText('Confirm')).toBeTruthy()
-    })
-    await user.click(screen.getByText('Confirm'))
-    expect(mockStopMutate).toHaveBeenCalled()
-    stopPending = true
-    rerender(
-      <QueryClientProvider client={queryClient}>
-        <Strategies />
-      </QueryClientProvider>
-    )
-    await waitFor(() => {
-      expect(screen.queryByText('Stopping...')).toBeNull()
-    })
+    expect(screen.getByLabelText('Stop ALPHA strategy')).toBeDisabled()
+    answers['strategy_alpha']?.()
+    await waitFor(() => expect(screen.getByLabelText('Stop ALPHA strategy')).toBeEnabled())
+    expect(screen.getByLabelText('Stop BETA strategy')).toBeDisabled()
+    expect(stop.mock.calls.map(([name]) => name)).toEqual(['strategy_alpha', 'strategy_beta'])
   })
   it('handles wsClient being null', async () => {
     const { useWebSocketStore } = await import('../../stores/websocket')
@@ -2237,5 +2127,59 @@ describe('Strategies', () => {
     vi.mocked(useAppStore).mockImplementation(((
       selector: (s: Record<string, unknown>) => unknown
     ) => selector({ asOf: null, isTimeTraveling: false })) as never)
+  })
+  describe('live guard', () => {
+    const refusal = new APIError('refused', 409, 'Conflict', {
+      error_code: 'live_strategy_exposed',
+    })
+
+    const renderStrategy = async (managedRemotely: boolean) => {
+      const { useStrategies } = await import('../../hooks/queries/strategies')
+
+      vi.mocked(useStrategies).mockReturnValue({
+        data: makeListEnvelope('strategy_list', [
+          makeStrategyProcess({
+            name: 'strategy_guarded',
+            running: true,
+            managed_remotely: managedRemotely,
+            coordinator: managedRemotely ? 'coord-2' : null,
+          }),
+        ]),
+        isLoading: false,
+        refetch: vi.fn(),
+      } as never)
+      renderWithProviders(<Strategies />)
+      fireEvent.click(await screen.findByRole('button', { name: /^stop guarded strategy/i }))
+      fireEvent.click(await screen.findByRole('button', { name: /confirm/i }))
+      await act(() => Promise.resolve())
+      expect(screen.queryByRole('button', { name: /confirm/i })).toBeNull()
+      expect(await screen.findByText('Stop strategy_guarded anyway?')).toBeTruthy()
+      fireEvent.click(screen.getByRole('button', { name: /confirm/i }))
+    }
+
+    it('offers to stop a local live strategy anyway after a refusal', async () => {
+      const mutate = vi
+        .fn()
+        .mockImplementationOnce((_args: unknown, options: { onError: (error: Error) => void }) =>
+          options.onError(refusal)
+        )
+      const { useStopProcessByName } = await import('../../hooks/queries/processes')
+
+      vi.mocked(useStopProcessByName).mockReturnValue({ mutate, isPending: false } as never)
+      await renderStrategy(false)
+      expect(mutate).toHaveBeenLastCalledWith(
+        { name: 'strategy_guarded', overrideLiveGuard: true },
+        expect.anything()
+      )
+    })
+    it('offers to disable a remote live strategy anyway after a refusal', async () => {
+      mockPatchDesiredStateAsync.mockRejectedValueOnce(refusal).mockResolvedValue(undefined)
+      await renderStrategy(true)
+      expect(mockPatchDesiredStateAsync).toHaveBeenLastCalledWith({
+        name: 'strategy_guarded',
+        body: { action: 'disable' },
+        overrideLiveGuard: true,
+      })
+    })
   })
 })

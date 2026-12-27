@@ -184,6 +184,7 @@ interface MetricCardProps {
   change?: number
   changeType?: 'positive' | 'negative' | 'neutral'
   suffix?: string
+  detail?: React.ReactNode | undefined
 }
 
 export const MetricCard: React.FC<Readonly<MetricCardProps>> = ({
@@ -192,18 +193,25 @@ export const MetricCard: React.FC<Readonly<MetricCardProps>> = ({
   change,
   changeType = 'neutral',
   suffix,
+  detail,
 }) => {
   const changeColors = {
     positive: 'text-gain-600',
     negative: 'text-loss-700',
     neutral: 'text-muted-600',
   }
+  const negativeWithoutChange = change === undefined && changeType === 'negative'
 
   return (
-    <div className='bg-alpine-50 border border-dark-600 rounded-2xl p-4'>
+    <div className='min-w-0 bg-alpine-50 border border-dark-600 rounded-2xl p-4'>
       <div className='text-sm text-muted-600 mb-1'>{label}</div>
       <div className='flex items-baseline gap-2'>
-        <span className='text-2xl font-bold text-alpine-900'>
+        <span
+          className={clsx(
+            'text-2xl font-bold',
+            negativeWithoutChange ? 'text-loss-700' : 'text-alpine-900'
+          )}
+        >
           {value}
           {suffix && <span className='text-lg text-muted-600'>{suffix}</span>}
         </span>
@@ -214,6 +222,17 @@ export const MetricCard: React.FC<Readonly<MetricCardProps>> = ({
           </span>
         )}
       </div>
+      {detail !== undefined && (
+        <div
+          className={clsx(
+            'mt-1 min-w-0 text-xs [overflow-wrap:anywhere]',
+            negativeWithoutChange ? 'text-loss-700' : 'text-muted-600'
+          )}
+          data-testid='metric-card-detail'
+        >
+          {detail}
+        </div>
+      )}
     </div>
   )
 }

@@ -7,7 +7,9 @@
     "strategiesActive": "Aktív stratégiák",
     "openOrders": "Nyitott megbízások",
     "todaysExecutions": "Mai teljesítések",
-    "executionsOn": "Teljesítések ({{date}})"
+    "executionsOn": "Teljesítések ({{date}})",
+    "feedsStopped": "Leállítva: {{names}}",
+    "feedsDisabled": "Letiltva: {{names}}"
   },
   "status": {
     "stopped": "Leállítva",

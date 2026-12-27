@@ -1463,6 +1463,8 @@ export type Components = {
             operators: Components["schemas"]["ConsentOperatorOption"][];
             read_only: boolean;
             expires_in: number;
+            can_stay_connected: boolean;
+            access_expires_in: number;
         };
         ConsentRequestResponse: {
             type: "mcp_oauth_consent_request";
@@ -4581,6 +4583,7 @@ export type Components = {
             oauth_request: string;
             operator_public_id?: string | null;
             replace_existing_grant?: boolean;
+            stay_connected?: boolean;
         };
         ConsentDenyRequest: {
             type?: "mcp_oauth_consent_deny_request";
@@ -6110,7 +6113,9 @@ export interface Operations {
     };
     stop_process_api_processes__name__stop_post: {
         parameters: {
-            query?: never;
+            query?: {
+                override_live_guard?: boolean;
+            };
             header?: never;
             path: {
                 name: string;
@@ -6139,7 +6144,9 @@ export interface Operations {
     };
     set_process_desired_state_api_processes__name__desired_state_patch: {
         parameters: {
-            query?: never;
+            query?: {
+                override_live_guard?: boolean;
+            };
             header?: never;
             path: {
                 name: string;
