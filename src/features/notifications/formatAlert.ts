@@ -147,14 +147,18 @@ function localizeHaltRemainder(value: string, t: TFunction<'alerts'>): string {
   return prefix !== undefined ? `${prefix} ${more}` : more
 }
 
-function hasMissingPositionalPlaceholder(rendered: string, argCount: number): boolean {
-  for (const match of rendered.matchAll(UNRESOLVED_SLOT_PATTERN)) {
+function templateAcceptsArgCount(template: string, argCount: number): boolean {
+  for (const match of template.matchAll(UNRESOLVED_SLOT_PATTERN)) {
     if (Number(match[1]) >= argCount) {
-      return true
+      return false
     }
   }
 
-  return false
+  return true
+}
+
+function argLength(args: readonly string[] | null | undefined): number {
+  return args ? args.length : 0
 }
 
 /** Translate recognized semantic tokens while leaving the wire arguments intact. */
@@ -221,12 +225,17 @@ export function resolveAlertTitle(alert: AlertEventInfo, t: TFunction<'alerts'>)
     return alert.title
   }
 
-  const argCount = alert.title_loc_args?.length ?? 0
-  const argsMap = argsToObject(alert.title_loc_args)
+  const argCount = argLength(alert.title_loc_args)
   const namespacedKey = stripAlertsNamespace(alert.title_loc_key)
-  const rendered = t(namespacedKey as never, { ...argsMap, defaultValue: alert.title })
+  const template = t(namespacedKey as never, { defaultValue: '', skipInterpolation: true })
 
-  return hasMissingPositionalPlaceholder(rendered, argCount) ? alert.title : rendered
+  if (template === '' || !templateAcceptsArgCount(template, argCount)) {
+    return alert.title
+  }
+
+  const argsMap = argsToObject(alert.title_loc_args)
+
+  return t(namespacedKey as never, { ...argsMap, defaultValue: alert.title })
 }
 
 /**
@@ -237,10 +246,15 @@ export function resolveAlertBody(alert: AlertEventInfo, t: TFunction<'alerts'>):
     return alert.body
   }
 
-  const argCount = alert.body_loc_args?.length ?? 0
+  const argCount = argLength(alert.body_loc_args)
   const namespacedKey = stripAlertsNamespace(alert.body_loc_key)
-  const argsMap = localizedBodyArgs(namespacedKey, alert.body_loc_args, t)
-  const rendered = t(namespacedKey as never, { ...argsMap, defaultValue: alert.body })
+  const template = t(namespacedKey as never, { defaultValue: '', skipInterpolation: true })
 
-  return hasMissingPositionalPlaceholder(rendered, argCount) ? alert.body : rendered
+  if (template === '' || !templateAcceptsArgCount(template, argCount)) {
+    return alert.body
+  }
+
+  const argsMap = localizedBodyArgs(namespacedKey, alert.body_loc_args, t)
+
+  return t(namespacedKey as never, { ...argsMap, defaultValue: alert.body })
 }

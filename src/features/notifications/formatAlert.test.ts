@@ -41,6 +41,10 @@ const _makeT = (
 
     if (handler === undefined) return defaultValue
 
+    if (options?.skipInterpolation === true) {
+      return typeof handler === 'string' ? handler : 'stub'
+    }
+
     if (typeof handler === 'function') {
       const opts: Record<string, string> = {}
 
@@ -335,6 +339,25 @@ describe('resolveAlertBody', () => {
     expect(resolveAlertTitle(shortTitle, tPl)).toBe('Critical system error: executor')
     expect(resolveAlertBody(emptyBody, tPl)).toBe('Server safety fallback body')
     expect(resolveAlertBody(shortBody, tPl)).toBe('Server safety fallback body')
+
+    const literalBracesInDiagnostic = _alert({
+      body: 'Server English fallback',
+      body_loc_key: 'alerts.body.order_cancel_unknown',
+      body_loc_args: ['BTC-EUR', 'ex-1', 'venue echoed {{99}} verbatim'],
+    })
+    const renderedDiagnostic = resolveAlertBody(literalBracesInDiagnostic, tPl)
+
+    expect(renderedDiagnostic).not.toBe('Server English fallback')
+    expect(renderedDiagnostic).toContain('venue echoed {{99}} verbatim')
+    expect(renderedDiagnostic).toContain('BTC-EUR')
+
+    const haltStub = _makeT({ 'body.live_halt_protection_known': 'custom' })
+    const emptyHalt = _alert({
+      body_loc_key: 'alerts.body.live_halt_protection_known',
+      body_loc_args: [],
+    })
+
+    expect(resolveAlertBody(emptyHalt, haltStub)).toBe('custom')
   })
 
   it('localizes drift matched reason and capped halt remainder counts without leaking English', async () => {
