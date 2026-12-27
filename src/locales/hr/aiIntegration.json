@@ -167,7 +167,7 @@
     "approve": "Dopusti pristup",
     "deny": "Odbij",
     "stayConnected": {
-      "notice": "{{client}} traži samo kratku vezu. Ona traje {{minutes}} min, a zatim se morate ponovno povezati. Ako odaberete da ostanete povezani, pristup vrijedi dok ga ne opozovete.",
+      "notice": "{{client}} traži samo kratku vezu. Ona traje {{minutes}} min, a zatim se morate ponovno povezati. Ako odaberete da ostanete povezani, pristup vrijedi dok ne istekne ili dok ga ne opozovete.",
       "approveShort": "Dopusti na {{minutes}} min",
       "approve": "Dopusti i zadrži vezu"
     },

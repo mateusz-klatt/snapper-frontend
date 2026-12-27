@@ -167,7 +167,7 @@
     "approve": "Tillad adgang",
     "deny": "Afvis",
     "stayConnected": {
-      "notice": "{{client}} beder kun om en kort forbindelse. Den varer {{minutes}} min., og derefter skal du oprette forbindelse igen. Hvis du vælger at bevare forbindelsen, gælder adgangen, indtil du tilbagekalder den.",
+      "notice": "{{client}} beder kun om en kort forbindelse. Den varer {{minutes}} min., og derefter skal du oprette forbindelse igen. Hvis du vælger at bevare forbindelsen, gælder adgangen, indtil den udløber, eller du tilbagekalder den.",
       "approveShort": "Tillad i {{minutes}} min.",
       "approve": "Tillad og bevar forbindelsen"
     },

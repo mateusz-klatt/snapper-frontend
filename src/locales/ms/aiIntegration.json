@@ -167,7 +167,7 @@
     "approve": "Benarkan akses",
     "deny": "Tolak",
     "stayConnected": {
-      "notice": "{{client}} hanya meminta sambungan singkat. Sambungan ini bertahan selama {{minutes}} minit, kemudian anda perlu menyambung semula. Jika anda memilih untuk kekal bersambung, akses ini sah sehingga anda membatalkannya.",
+      "notice": "{{client}} hanya meminta sambungan singkat. Sambungan ini bertahan selama {{minutes}} minit, kemudian anda perlu menyambung semula. Jika anda memilih untuk kekal bersambung, akses ini sah sehingga tamat tempoh atau anda membatalkannya.",
       "approveShort": "Benarkan selama {{minutes}} minit",
       "approve": "Benarkan dan kekal bersambung"
     },

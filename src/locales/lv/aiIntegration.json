@@ -167,7 +167,7 @@
     "approve": "Atļaut piekļuvi",
     "deny": "Noraidīt",
     "stayConnected": {
-      "notice": "{{client}} lūdz tikai īsu savienojumu. Tas ilgst {{minutes}} min, un pēc tam savienojums jāizveido no jauna. Ja izvēlaties uzturēt savienojumu, piekļuve ir spēkā, līdz to atsaucat.",
+      "notice": "{{client}} lūdz tikai īsu savienojumu. Tas ilgst {{minutes}} min, un pēc tam savienojums jāizveido no jauna. Ja izvēlaties uzturēt savienojumu, piekļuve ir spēkā, līdz beidzas tās termiņš vai jūs to atsaucat.",
       "approveShort": "Atļaut uz {{minutes}} min",
       "approve": "Atļaut un uzturēt savienojumu"
     },

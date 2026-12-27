@@ -167,7 +167,7 @@
     "approve": "Leisti prieigą",
     "deny": "Atmesti",
     "stayConnected": {
-      "notice": "{{client}} prašo tik trumpo ryšio. Jis trunka {{minutes}} min., o paskui reikia prisijungti iš naujo. Jei pasirinksite palaikyti ryšį, prieiga galios, kol ją atšauksite.",
+      "notice": "{{client}} prašo tik trumpo ryšio. Jis trunka {{minutes}} min., o paskui reikia prisijungti iš naujo. Jei pasirinksite palaikyti ryšį, prieiga galios, kol baigsis jos galiojimas arba kol ją atšauksite.",
       "approveShort": "Leisti {{minutes}} min.",
       "approve": "Leisti ir palaikyti ryšį"
     },

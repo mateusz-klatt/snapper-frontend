@@ -167,7 +167,7 @@
     "approve": "Lejo qasjen",
     "deny": "Refuzo",
     "stayConnected": {
-      "notice": "{{client}} kërkon vetëm një lidhje të shkurtër. Ajo zgjat {{minutes}} min., pastaj duhet të lidheni përsëri. Nëse zgjidhni ta ruani lidhjen, qasja vlen derisa ta revokoni.",
+      "notice": "{{client}} kërkon vetëm një lidhje të shkurtër. Ajo zgjat {{minutes}} min., pastaj duhet të lidheni përsëri. Nëse zgjidhni ta ruani lidhjen, qasja vlen derisa të skadojë ose ta revokoni.",
       "approveShort": "Lejo për {{minutes}} min.",
       "approve": "Lejo dhe ruaj lidhjen"
     },

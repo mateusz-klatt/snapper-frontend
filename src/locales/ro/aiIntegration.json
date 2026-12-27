@@ -167,7 +167,7 @@
     "approve": "Permiteți accesul",
     "deny": "Respingeți",
     "stayConnected": {
-      "notice": "{{client}} cere doar o conexiune scurtă. Aceasta durează {{minutes}} min., apoi trebuie să vă conectați din nou. Dacă alegeți să mențineți conexiunea, accesul rămâne valabil până când îl revocați.",
+      "notice": "{{client}} cere doar o conexiune scurtă. Aceasta durează {{minutes}} min., apoi trebuie să vă conectați din nou. Dacă alegeți să mențineți conexiunea, accesul rămâne valabil până când expiră sau îl revocați.",
       "approveShort": "Permiteți timp de {{minutes}} min.",
       "approve": "Permiteți și mențineți conexiunea"
     },

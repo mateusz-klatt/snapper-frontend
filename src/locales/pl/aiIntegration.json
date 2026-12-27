@@ -167,7 +167,7 @@
     "approve": "Zezwól na dostęp",
     "deny": "Odrzuć",
     "stayConnected": {
-      "notice": "{{client}} prosi tylko o krótkie połączenie. Trwa ono {{minutes}} min, a potem trzeba połączyć się ponownie. Jeśli wybierzesz stałe połączenie, dostęp będzie ważny, dopóki go nie odwołasz.",
+      "notice": "{{client}} prosi tylko o krótkie połączenie. Trwa ono {{minutes}} min, a potem trzeba połączyć się ponownie. Jeśli wybierzesz stałe połączenie, dostęp będzie ważny, dopóki nie wygaśnie albo go nie odwołasz.",
       "approveShort": "Zezwól na {{minutes}} min",
       "approve": "Zezwól i utrzymaj połączenie"
     },

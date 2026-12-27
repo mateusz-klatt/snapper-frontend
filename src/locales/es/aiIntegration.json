@@ -167,7 +167,7 @@
     "approve": "Permitir acceso",
     "deny": "Rechazar",
     "stayConnected": {
-      "notice": "{{client}} solo pide una conexión breve. Dura {{minutes}} min y después tendrá que volver a conectarse. Si elige mantener la conexión, el acceso sigue vigente hasta que lo revoque.",
+      "notice": "{{client}} solo pide una conexión breve. Dura {{minutes}} min y después tendrá que volver a conectarse. Si elige mantener la conexión, el acceso sigue vigente hasta que caduque o usted lo revoque.",
       "approveShort": "Permitir durante {{minutes}} min",
       "approve": "Permitir y mantener la conexión"
     },

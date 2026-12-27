@@ -167,7 +167,7 @@
     "approve": "Povolit přístup",
     "deny": "Zamítnout",
     "stayConnected": {
-      "notice": "{{client}} žádá jen o krátké připojení. To trvá {{minutes}} min a potom se musíte připojit znovu. Pokud zvolíte trvalé připojení, přístup platí, dokud jej neodvoláte.",
+      "notice": "{{client}} žádá jen o krátké připojení. To trvá {{minutes}} min a potom se musíte připojit znovu. Pokud zvolíte trvalé připojení, přístup platí, dokud nevyprší nebo dokud jej neodvoláte.",
       "approveShort": "Povolit na {{minutes}} min",
       "approve": "Povolit a zachovat připojení"
     },

@@ -167,7 +167,7 @@
     "approve": "Salli pääsy",
     "deny": "Hylkää",
     "stayConnected": {
-      "notice": "{{client}} pyytää vain lyhyttä yhteyttä. Se kestää {{minutes}} min, ja sen jälkeen yhteys on muodostettava uudelleen. Jos valitset yhteyden säilyttämisen, käyttöoikeus on voimassa, kunnes perut sen.",
+      "notice": "{{client}} pyytää vain lyhyttä yhteyttä. Se kestää {{minutes}} min, ja sen jälkeen yhteys on muodostettava uudelleen. Jos valitset yhteyden säilyttämisen, käyttöoikeus on voimassa, kunnes se vanhenee tai perut sen.",
       "approveShort": "Salli {{minutes}} min ajaksi",
       "approve": "Salli ja säilytä yhteys"
     },

@@ -167,7 +167,7 @@
     "approve": "Tillat tilgang",
     "deny": "Avslå",
     "stayConnected": {
-      "notice": "{{client}} ber bare om en kort tilkobling. Den varer i {{minutes}} min, og deretter må du koble til på nytt. Hvis du velger å forbli tilkoblet, gjelder tilgangen til du tilbakekaller den.",
+      "notice": "{{client}} ber bare om en kort tilkobling. Den varer i {{minutes}} min, og deretter må du koble til på nytt. Hvis du velger å forbli tilkoblet, gjelder tilgangen til den utløper eller du tilbakekaller den.",
       "approveShort": "Tillat i {{minutes}} min",
       "approve": "Tillat og forbli tilkoblet"
     },

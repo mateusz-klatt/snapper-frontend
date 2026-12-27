@@ -167,7 +167,7 @@
     "approve": "Autoriser l’accès",
     "deny": "Refuser",
     "stayConnected": {
-      "notice": "{{client}} demande seulement une connexion courte. Elle dure {{minutes}} min, puis vous devez vous connecter à nouveau. Si vous choisissez de maintenir la connexion, l’accès reste valable jusqu’à ce que vous le révoquiez.",
+      "notice": "{{client}} demande seulement une connexion courte. Elle dure {{minutes}} min, puis vous devez vous connecter à nouveau. Si vous choisissez de maintenir la connexion, l’accès reste valable jusqu’à ce qu’il expire ou que vous le révoquiez.",
       "approveShort": "Autoriser pendant {{minutes}} min",
       "approve": "Autoriser et maintenir la connexion"
     },

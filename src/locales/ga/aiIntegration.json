@@ -167,7 +167,7 @@
     "approve": "Ceadaigh rochtain",
     "deny": "Diúltaigh",
     "stayConnected": {
-      "notice": "Níl {{client}} ag iarraidh ach nasc gearr. Maireann sé {{minutes}} nóim, agus ina dhiaidh sin caithfidh tú nascadh arís. Má roghnaíonn tú fanacht ceangailte, fanann an rochtain i bhfeidhm go dtí go gcúlghairfidh tú í.",
+      "notice": "Níl {{client}} ag iarraidh ach nasc gearr. Maireann sé {{minutes}} nóim, agus ina dhiaidh sin caithfidh tú nascadh arís. Má roghnaíonn tú fanacht ceangailte, fanann an rochtain i bhfeidhm go dtí go rachaidh sí in éag nó go gcúlghairfidh tú í.",
       "approveShort": "Ceadaigh ar feadh {{minutes}} nóim",
       "approve": "Ceadaigh agus fan ceangailte"
     },

@@ -167,7 +167,7 @@
     "approve": "Allow access",
     "deny": "Deny",
     "stayConnected": {
-      "notice": "{{client}} asked for a short connection only. It lasts {{minutes}} min, and then you have to connect again. If you choose to stay connected, the access remains until you revoke it.",
+      "notice": "{{client}} asked for a short connection only. It lasts {{minutes}} min, and then you have to connect again. If you choose to stay connected, the access remains until it expires or you revoke it.",
       "approveShort": "Allow for {{minutes}} min",
       "approve": "Allow and stay connected"
     },

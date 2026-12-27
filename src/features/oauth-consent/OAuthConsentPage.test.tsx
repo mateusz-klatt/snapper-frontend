@@ -511,7 +511,7 @@ describe('OAuthConsentPage', () => {
     const { navigate } = renderPage()
 
     expect(await screen.findByTestId('oauth-consent-stay-connected')).toHaveTextContent(
-      'ChatGPT asked for a short connection only. It lasts 15 min, and then you have to connect again. If you choose to stay connected, the access remains until you revoke it.'
+      'ChatGPT asked for a short connection only. It lasts 15 min, and then you have to connect again. If you choose to stay connected, the access remains until it expires or you revoke it.'
     )
     expect(screen.queryByRole('button', { name: 'Allow access' })).not.toBeInTheDocument()
 

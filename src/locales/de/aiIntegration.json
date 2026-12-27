@@ -167,7 +167,7 @@
     "approve": "Zugriff erlauben",
     "deny": "Ablehnen",
     "stayConnected": {
-      "notice": "{{client}} bittet nur um eine kurze Verbindung. Sie dauert {{minutes}} Min., danach müssen Sie die Verbindung neu herstellen. Wenn Sie verbunden bleiben, gilt der Zugriff, bis Sie ihn widerrufen.",
+      "notice": "{{client}} bittet nur um eine kurze Verbindung. Sie dauert {{minutes}} Min., danach müssen Sie die Verbindung neu herstellen. Wenn Sie verbunden bleiben, gilt der Zugriff, bis er abläuft oder Sie ihn widerrufen.",
       "approveShort": "Für {{minutes}} Min. erlauben",
       "approve": "Erlauben und verbunden bleiben"
     },
