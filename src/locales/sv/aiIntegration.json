@@ -197,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Den här anslutningen kan lägga och avbryta ordrar direkt för din räkning utan att be om bekräftelse i Snapper.",
-    "writeGuarantee": "Den här anslutningen kan ändra tillstånd (skicka in AI-granskningsbeslut, marknadsvyer eller orderförslag). Den kan inte lägga eller avbryta ordrar direkt."
+    "writeGuarantee": "Den här anslutningen kan ändra tillstånd. Den kan inte lägga eller avbryta ordrar direkt."
   },
   "researchers": {
     "title": "AI-forskare",

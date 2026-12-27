@@ -197,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Šis savienotājs var tieši iesniegt un atcelt rīkojumus jūsu vārdā, neprasot apstiprinājumu Snapper.",
-    "writeGuarantee": "Šis savienotājs var mainīt stāvokli (iesniegt MI pārskatu lēmumus, tirgus skatījumus vai rīkojumu priekšlikumus). Tas nevar tieši iesniegt vai atcelt rīkojumus."
+    "writeGuarantee": "Šis savienotājs var mainīt stāvokli. Tas nevar tieši iesniegt vai atcelt rīkojumus."
   },
   "researchers": {
     "title": "MI pētnieki",

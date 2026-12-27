@@ -197,7 +197,7 @@
       }
     },
     "tradingGuarantee": "此连接器可以在不经 Snapper 确认的情况下，直接代表您下达和取消订单。",
-    "writeGuarantee": "此连接器可以更改状态（提交 AI 评审决定、市场观点或订单建议）。它不能直接下达或取消订单。"
+    "writeGuarantee": "此连接器可以更改状态。它不能直接下达或取消订单。"
   },
   "researchers": {
     "title": "AI 研究员",

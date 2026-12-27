@@ -197,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Acest conector poate plasa și anula ordine direct în numele dvs., fără a cere confirmare în Snapper.",
-    "writeGuarantee": "Acest conector poate modifica starea (trimite decizii de revizuire AI, perspective de piață sau propuneri de ordine). Nu poate plasa sau anula ordine direct."
+    "writeGuarantee": "Acest conector poate modifica starea. Nu poate plasa sau anula ordine direct."
   },
   "researchers": {
     "title": "Cercetători AI",

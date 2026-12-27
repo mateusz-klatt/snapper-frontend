@@ -197,7 +197,7 @@
       }
     },
     "tradingGuarantee": "This connector can place and cancel orders directly on your behalf, without asking for confirmation in Snapper.",
-    "writeGuarantee": "This connector can change state (submit AI review decisions, market views, or order proposals). It cannot place or cancel orders directly."
+    "writeGuarantee": "This connector can change state. It cannot place or cancel orders directly."
   },
   "researchers": {
     "title": "AI researchers",

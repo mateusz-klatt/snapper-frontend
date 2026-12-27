@@ -197,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Tämä liitin voi tehdä ja peruuttaa toimeksiantoja suoraan puolestasi pyytämättä vahvistusta Snapperissa.",
-    "writeGuarantee": "Tämä liitin voi muuttaa tilaa (lähettää tekoälyarviointipäätöksiä, markkinanäkemyksiä tai toimeksiantoehdotuksia). Se ei voi tehdä tai peruuttaa toimeksiantoja suoraan."
+    "writeGuarantee": "Tämä liitin voi muuttaa tilaa. Se ei voi tehdä tai peruuttaa toimeksiantoja suoraan."
   },
   "researchers": {
     "title": "Tekoälytutkijat",

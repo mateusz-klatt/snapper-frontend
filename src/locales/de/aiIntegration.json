@@ -197,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Dieser Konnektor kann in Ihrem Namen direkt Aufträge erteilen und stornieren, ohne in Snapper nach einer Bestätigung zu fragen.",
-    "writeGuarantee": "Dieser Konnektor kann den Zustand ändern (KI-Prüfungsentscheidungen, Marktansichten oder Auftragsvorschläge einreichen). Er kann keine Aufträge direkt erteilen oder stornieren."
+    "writeGuarantee": "Dieser Konnektor kann den Zustand ändern. Er kann keine Aufträge direkt erteilen oder stornieren."
   },
   "researchers": {
     "title": "KI-Forschende",

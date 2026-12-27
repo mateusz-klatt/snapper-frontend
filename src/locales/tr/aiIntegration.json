@@ -197,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Bu bağlayıcı, Snapper'da onay istemeden sizin adınıza doğrudan emir verebilir ve iptal edebilir.",
-    "writeGuarantee": "Bu bağlayıcı durumu değiştirebilir (AI inceleme kararları, piyasa görüşleri veya emir önerileri gönderebilir). Doğrudan emir veremez veya iptal edemez."
+    "writeGuarantee": "Bu bağlayıcı durumu değiştirebilir. Doğrudan emir veremez veya iptal edemez."
   },
   "researchers": {
     "title": "Yapay zekâ araştırmacıları",

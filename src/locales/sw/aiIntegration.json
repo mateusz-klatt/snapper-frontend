@@ -197,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Kiunganishi hiki kinaweza kuweka na kughairi maagizo moja kwa moja kwa niaba yako bila kuomba uthibitisho katika Snapper.",
-    "writeGuarantee": "Kiunganishi hiki kinaweza kubadilisha hali (kuwasilisha maamuzi ya ukaguzi wa AI, mitazamo ya soko au mapendekezo ya maagizo). Hakiwezi kuweka au kughairi maagizo moja kwa moja."
+    "writeGuarantee": "Kiunganishi hiki kinaweza kubadilisha hali. Hakiwezi kuweka au kughairi maagizo moja kwa moja."
   },
   "researchers": {
     "title": "Watafiti wa AI",

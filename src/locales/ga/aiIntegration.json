@@ -197,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Is féidir leis an gceanglóir seo orduithe a chur agus a chealú go díreach thar do cheann gan deimhniú a iarraidh in Snapper.",
-    "writeGuarantee": "Is féidir leis an gceanglóir seo an staid a athrú (cinntí athbhreithnithe IS, tuairimí margaidh, nó moltaí orduithe a chur isteach). Ní féidir leis orduithe a chur ná a chealú go díreach."
+    "writeGuarantee": "Is féidir leis an gceanglóir seo an staid a athrú. Ní féidir leis orduithe a chur ná a chealú go díreach."
   },
   "researchers": {
     "title": "Taighdeoirí IS",

@@ -197,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Ovaj konektor može izravno zadavati i otkazivati naloge u vaše ime bez traženja potvrde u Snapperu.",
-    "writeGuarantee": "Ovaj konektor može mijenjati stanje (slati odluke AI pregleda, tržišne poglede ili prijedloge naloga). Ne može izravno zadavati niti otkazivati naloge."
+    "writeGuarantee": "Ovaj konektor može mijenjati stanje. Ne može izravno zadavati niti otkazivati naloge."
   },
   "researchers": {
     "title": "AI istraživači",

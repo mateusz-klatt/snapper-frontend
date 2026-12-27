@@ -197,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Denne forbindelse kan afgive og annullere ordrer direkte på dine vegne uden at bede om bekræftelse i Snapper.",
-    "writeGuarantee": "Denne forbindelse kan ændre tilstand (indsende AI-gennemgangsbeslutninger, markedsvurderinger eller ordreforslag). Den kan ikke afgive eller annullere ordrer direkte."
+    "writeGuarantee": "Denne forbindelse kan ændre tilstand. Den kan ikke afgive eller annullere ordrer direkte."
   },
   "researchers": {
     "title": "AI-forskere",

@@ -197,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Šis jungiklis gali tiesiogiai pateikti ir atšaukti pavedimus jūsų vardu neprašydamas patvirtinimo „Snapper“.",
-    "writeGuarantee": "Šis jungiklis gali keisti būseną (teikti DI peržiūros sprendimus, rinkos įžvalgas ar pavedimų pasiūlymus). Jis negali tiesiogiai pateikti ar atšaukti pavedimų."
+    "writeGuarantee": "Šis jungiklis gali keisti būseną. Jis negali tiesiogiai pateikti ar atšaukti pavedimų."
   },
   "researchers": {
     "title": "DI tyrėjai",

@@ -197,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Tento konektor môže priamo zadávať a rušiť príkazy vo vašom mene bez žiadosti o potvrdenie v Snapperi.",
-    "writeGuarantee": "Tento konektor môže meniť stav (odosielať rozhodnutia AI revízií, pohľady na trh alebo návrhy príkazov). Nemôže priamo zadávať ani rušiť príkazy."
+    "writeGuarantee": "Tento konektor môže meniť stav. Nemôže priamo zadávať ani rušiť príkazy."
   },
   "researchers": {
     "title": "Výskumníci AI",

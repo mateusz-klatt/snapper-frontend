@@ -197,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Ang konektor na ito ay maaaring direktang maglagay at magkansela ng mga order para sa iyo nang hindi humihingi ng kumpirmasyon sa Snapper.",
-    "writeGuarantee": "Ang konektor na ito ay maaaring magbago ng estado (magsumite ng mga desisyon sa AI review, pananaw sa merkado, o mga panukalang order). Hindi ito maaaring direktang maglagay o magkansela ng mga order."
+    "writeGuarantee": "Ang konektor na ito ay maaaring magbago ng estado. Hindi ito maaaring direktang maglagay o magkansela ng mga order."
   },
   "researchers": {
     "title": "Mga mananaliksik ng AI",

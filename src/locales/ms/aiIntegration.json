@@ -197,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Penyambung ini boleh membuat dan membatalkan pesanan secara terus bagi pihak anda tanpa meminta pengesahan dalam Snapper.",
-    "writeGuarantee": "Penyambung ini boleh menukar keadaan (menghantar keputusan semakan AI, pandangan pasaran atau cadangan pesanan). Ia tidak boleh membuat atau membatalkan pesanan secara terus."
+    "writeGuarantee": "Penyambung ini boleh menukar keadaan. Ia tidak boleh membuat atau membatalkan pesanan secara terus."
   },
   "researchers": {
     "title": "Penyelidik AI",

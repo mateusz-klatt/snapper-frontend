@@ -197,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Þessi tenging getur lagt inn og hætt við pantanir beint fyrir þína hönd án þess að biðja um staðfestingu í Snapper.",
-    "writeGuarantee": "Þessi tenging getur breytt stöðu (sent inn gervigreindarákvarðanir, markaðssýn eða pöntunartillögur). Hún getur ekki lagt inn eða hætt við pantanir beint."
+    "writeGuarantee": "Þessi tenging getur breytt stöðu. Hún getur ekki lagt inn eða hætt við pantanir beint."
   },
   "researchers": {
     "title": "Gervigreindarrannsakendur",

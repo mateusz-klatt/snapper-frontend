@@ -197,7 +197,7 @@
       }
     },
     "tradingGuarantee": "此連接器可以在不經 Snapper 確認的情況下，直接代表您下達和取消訂單。",
-    "writeGuarantee": "此連接器可以變更狀態（提交 AI 審查決定、市場觀點或訂單建議）。它不能直接下達或取消訂單。"
+    "writeGuarantee": "此連接器可以變更狀態。它不能直接下達或取消訂單。"
   },
   "researchers": {
     "title": "AI 研究員",

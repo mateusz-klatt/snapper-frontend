@@ -197,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Ky lidhës mund të vendosë dhe anulojë urdhra drejtpërdrejt në emrin tuaj, pa kërkuar konfirmim në Snapper.",
-    "writeGuarantee": "Ky lidhës mund të ndryshojë gjendjen (të dërgojë vendime rishikimi AI, pamje tregu ose propozime urdhrash). Nuk mund të vendosë apo anulojë urdhra drejtpërdrejt."
+    "writeGuarantee": "Ky lidhës mund të ndryshojë gjendjen. Nuk mund të vendosë apo anulojë urdhra drejtpërdrejt."
   },
   "researchers": {
     "title": "Studiues të IA-së",

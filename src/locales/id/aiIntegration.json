@@ -197,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Konektor ini dapat memasang dan membatalkan pesanan secara langsung atas nama Anda tanpa meminta konfirmasi di Snapper.",
-    "writeGuarantee": "Konektor ini dapat mengubah status (mengirim keputusan tinjauan AI, pandangan pasar, atau proposal pesanan). Konektor ini tidak dapat memasang atau membatalkan pesanan secara langsung."
+    "writeGuarantee": "Konektor ini dapat mengubah status. Konektor ini tidak dapat memasang atau membatalkan pesanan secara langsung."
   },
   "researchers": {
     "title": "Peneliti AI",

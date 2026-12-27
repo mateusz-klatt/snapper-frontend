@@ -197,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Este conector pode colocar e cancelar ordens diretamente em seu nome, sem pedir confirmação no Snapper.",
-    "writeGuarantee": "Este conector pode alterar o estado (enviar decisões de revisão de IA, visões de mercado ou propostas de ordens). Não pode colocar nem cancelar ordens diretamente."
+    "writeGuarantee": "Este conector pode alterar o estado. Não pode colocar nem cancelar ordens diretamente."
   },
   "researchers": {
     "title": "Pesquisadores de IA",

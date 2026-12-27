@@ -197,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Ce connecteur peut passer et annuler des ordres directement en votre nom, sans demander de confirmation dans Snapper.",
-    "writeGuarantee": "Ce connecteur peut modifier l’état (soumettre des décisions de revue IA, des vues de marché ou des propositions d’ordres). Il ne peut pas passer ni annuler d’ordres directement."
+    "writeGuarantee": "Ce connecteur peut modifier l’état. Il ne peut pas passer ni annuler d’ordres directement."
   },
   "researchers": {
     "title": "Chercheurs IA",

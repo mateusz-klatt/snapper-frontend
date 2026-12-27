@@ -197,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Questo connettore può inviare e annullare ordini direttamente per tuo conto, senza chiedere conferma in Snapper.",
-    "writeGuarantee": "Questo connettore può modificare lo stato (inviare decisioni di revisione IA, viste di mercato o proposte di ordini). Non può inviare o annullare ordini direttamente."
+    "writeGuarantee": "Questo connettore può modificare lo stato. Non può inviare o annullare ordini direttamente."
   },
   "researchers": {
     "title": "Ricercatori IA",

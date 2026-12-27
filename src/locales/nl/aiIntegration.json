@@ -197,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Deze connector kan rechtstreeks namens jou orders plaatsen en annuleren, zonder bevestiging te vragen in Snapper.",
-    "writeGuarantee": "Deze connector kan de status wijzigen (AI-reviewbeslissingen, marktvisies of ordervoorstellen indienen). Hij kan niet rechtstreeks orders plaatsen of annuleren."
+    "writeGuarantee": "Deze connector kan de status wijzigen. Hij kan niet rechtstreeks orders plaatsen of annuleren."
   },
   "researchers": {
     "title": "AI-onderzoekers",

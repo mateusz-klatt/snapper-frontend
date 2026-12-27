@@ -308,6 +308,7 @@ describe('OAuthConsentPage', () => {
     expect(screen.getByTestId('oauth-consent-read-only')).toHaveTextContent(
       'cannot place or cancel orders directly'
     )
+    expect(screen.getByTestId('oauth-consent-read-only')).not.toHaveTextContent(/review|proposal/)
     expect(approveButton()).toBeEnabled()
   })
 

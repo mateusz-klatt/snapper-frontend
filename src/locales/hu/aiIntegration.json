@@ -197,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Ez a csatlakozó közvetlenül adhat le és törölhet megbízásokat az Ön nevében anélkül, hogy megerősítést kérne a Snapperben.",
-    "writeGuarantee": "Ez a csatlakozó állapotot módosíthat (AI-ellenőrzési döntéseket, piaci nézeteket vagy megbízási javaslatokat küldhet be). Közvetlenül nem adhat le és nem törölhet megbízásokat."
+    "writeGuarantee": "Ez a csatlakozó állapotot módosíthat. Közvetlenül nem adhat le és nem törölhet megbízásokat."
   },
   "researchers": {
     "title": "AI-kutatók",

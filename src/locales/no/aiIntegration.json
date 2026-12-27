@@ -197,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Denne tilkoblingen kan legge inn og kansellere ordrer direkte på dine vegne uten å be om bekreftelse i Snapper.",
-    "writeGuarantee": "Denne tilkoblingen kan endre tilstand (sende inn AI-gjennomgangsbeslutninger, markedssyn eller ordreforslag). Den kan ikke legge inn eller kansellere ordrer direkte."
+    "writeGuarantee": "Denne tilkoblingen kan endre tilstand. Den kan ikke legge inn eller kansellere ordrer direkte."
   },
   "researchers": {
     "title": "AI-forskere",

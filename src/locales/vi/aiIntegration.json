@@ -197,7 +197,7 @@
       }
     },
     "tradingGuarantee": "Trình kết nối này có thể đặt và hủy lệnh trực tiếp thay mặt bạn mà không cần hỏi xác nhận trong Snapper.",
-    "writeGuarantee": "Trình kết nối này có thể thay đổi trạng thái (gửi quyết định đánh giá AI, quan điểm thị trường hoặc đề xuất lệnh). Nó không thể đặt hoặc hủy lệnh trực tiếp."
+    "writeGuarantee": "Trình kết nối này có thể thay đổi trạng thái. Nó không thể đặt hoặc hủy lệnh trực tiếp."
   },
   "researchers": {
     "title": "Nhà nghiên cứu AI",

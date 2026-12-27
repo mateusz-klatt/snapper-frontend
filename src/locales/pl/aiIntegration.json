@@ -197,7 +197,7 @@
       }
     },
     "tradingGuarantee": "To połączenie może bezpośrednio składać i anulować zlecenia w Twoim imieniu, bez pytania o potwierdzenie w Snapperze.",
-    "writeGuarantee": "To połączenie może zmieniać stan (przesyłać decyzje AI review, widoki rynku lub propozycje zleceń). Nie może bezpośrednio składać ani anulować zleceń."
+    "writeGuarantee": "To połączenie może zmieniać stan. Nie może bezpośrednio składać ani anulować zleceń."
   },
   "researchers": {
     "title": "Researcherzy AI",
