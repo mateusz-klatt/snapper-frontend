@@ -194,6 +194,11 @@
     "strategies": "Strategier"
   },
   "view": "Vis",
+  "liveGuard": {
+    "title": "Stoppe {{name}} likevel?",
+    "exposed": "Denne livestrategien har fortsatt en åpen posisjon eller en aktiv ordre. Når den er stoppet, overvåker ingenting stop loss-en. Å stoppe den selger ingenting.",
+    "unknown": "Det kunne ikke kontrolleres om denne livestrategien fortsatt har en åpen posisjon eller en aktiv ordre. Når den er stoppet, overvåker ingenting stop loss-en. Å stoppe den selger ingenting."
+  },
   "alertsList": {
     "loadMore": "Last inn mer",
     "capReached": "Viser de {{count}} nyeste varslene."

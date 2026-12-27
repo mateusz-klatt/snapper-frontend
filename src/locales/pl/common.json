@@ -194,6 +194,11 @@
     "strategies": "Strategie"
   },
   "view": "Wyświetl",
+  "liveGuard": {
+    "title": "Zatrzymać {{name}} mimo to?",
+    "exposed": "Ta strategia live nadal ma otwartą pozycję lub aktywne zlecenie. Po zatrzymaniu nic nie pilnuje jej stop lossa. Zatrzymanie niczego nie sprzedaje.",
+    "unknown": "Nie udało się sprawdzić, czy ta strategia live ma otwartą pozycję lub aktywne zlecenie. Po zatrzymaniu nic nie pilnuje jej stop lossa. Zatrzymanie niczego nie sprzedaje."
+  },
   "alertsList": {
     "loadMore": "Wczytaj więcej",
     "capReached": "Wyświetlono {{count}} najnowszych alertów."

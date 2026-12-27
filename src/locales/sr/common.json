@@ -194,6 +194,11 @@
     "strategies": "Strategije"
   },
   "view": "Pregledaj",
+  "liveGuard": {
+    "title": "Ипак зауставити {{name}}?",
+    "exposed": "Ова live стратегија још има отворену позицију или активан налог. Након заустављања ништа не прати њен stop loss. Заустављање ништа не продаје.",
+    "unknown": "Није било могуће проверити да ли ова live стратегија још има отворену позицију или активан налог. Након заустављања ништа не прати њен stop loss. Заустављање ништа не продаје."
+  },
   "alertsList": {
     "loadMore": "Učitaj više",
     "capReached": "Prikazuje se {{count}} najnovijih upozorenja."

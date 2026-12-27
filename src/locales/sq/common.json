@@ -194,6 +194,11 @@
     "strategies": "Strategji"
   },
   "view": "Shfaq",
+  "liveGuard": {
+    "title": "Të ndalet {{name}} gjithsesi?",
+    "exposed": "Kjo strategji live ka ende një pozicion të hapur ose një urdhër aktiv. Pasi të ndalet, asgjë nuk e mbikëqyr stop loss-in e saj. Ndalimi nuk shet asgjë.",
+    "unknown": "Nuk u arrit të kontrollohej nëse kjo strategji live ka ende një pozicion të hapur ose një urdhër aktiv. Pasi të ndalet, asgjë nuk e mbikëqyr stop loss-in e saj. Ndalimi nuk shet asgjë."
+  },
   "alertsList": {
     "loadMore": "Ngarko më shumë",
     "capReached": "Po shfaqen {{count}} sinjalizimet më të fundit."

@@ -6113,7 +6113,9 @@ export interface Operations {
     };
     stop_process_api_processes__name__stop_post: {
         parameters: {
-            query?: never;
+            query?: {
+                override_live_guard?: boolean;
+            };
             header?: never;
             path: {
                 name: string;
@@ -6142,7 +6144,9 @@ export interface Operations {
     };
     set_process_desired_state_api_processes__name__desired_state_patch: {
         parameters: {
-            query?: never;
+            query?: {
+                override_live_guard?: boolean;
+            };
             header?: never;
             path: {
                 name: string;

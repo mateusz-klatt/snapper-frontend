@@ -8,6 +8,7 @@ import {
   useProcessSummary,
   useProcessSchema,
   useProcessRuns,
+  usePendingProcessNames,
   useStartProcessByName,
   useStopProcessByName,
   usePatchProcessDesiredState,
@@ -23,6 +24,7 @@ import {
   patchProcessDesiredState,
   updateProcessConfig,
 } from '../../lib/api/processes'
+import { APIError } from '../../lib/api/error'
 
 const ENV = {
   seq: 0,
@@ -297,7 +299,7 @@ describe('processes queries', () => {
       await act(async () => {
         await result.current.mutateAsync({ name: 'collector' })
       })
-      expect(vi.mocked(stopProcessByName)).toHaveBeenCalledWith('collector')
+      expect(vi.mocked(stopProcessByName)).toHaveBeenCalledWith('collector', undefined)
     })
     it('uses exponential retryDelay', async () => {
       const { queryClient, wrapper } = createWrapperWithClient()
@@ -319,6 +321,72 @@ describe('processes queries', () => {
       }
     })
   })
+  describe('useStopProcessByName with overlapping requests', () => {
+    const refusal = new APIError('refused', 409, 'Conflict', {
+      error_code: 'live_strategy_exposed',
+    })
+
+    it('reports a refusal although another stop has started since', async () => {
+      const { result } = renderHook(() => useStopProcessByName(), { wrapper: createWrapper() })
+
+      let refuse: (error: Error) => void = () => {}
+
+      const onError = vi.fn()
+      const onSuccess = vi.fn()
+
+      vi.mocked(stopProcessByName).mockImplementationOnce(
+        () =>
+          new Promise((_resolve, reject) => {
+            refuse = reject
+          })
+      )
+      act(() => result.current.mutate({ name: 'alpha' }, { onError }))
+      await waitFor(() => expect(stopProcessByName).toHaveBeenCalledWith('alpha', undefined))
+      act(() => result.current.mutate({ name: 'beta' }, { onSuccess }))
+      await waitFor(() => expect(onSuccess).toHaveBeenCalledOnce())
+      act(() => refuse(refusal))
+      await waitFor(() => expect(onError).toHaveBeenCalledWith(refusal))
+    })
+    it('counts every process as pending until its own request ends', async () => {
+      const { result } = renderHook(
+        () => ({
+          start: useStartProcessByName(),
+          stop: useStopProcessByName(),
+          starting: usePendingProcessNames('start'),
+          stopping: usePendingProcessNames('stop'),
+        }),
+        { wrapper: createWrapper() }
+      )
+      const answers: (() => void)[] = []
+      const answerLater = () =>
+        new Promise<never>(resolve => {
+          answers.push(() => resolve({} as never))
+        })
+
+      vi.mocked(stopProcessByName)
+        .mockImplementationOnce(answerLater)
+        .mockImplementationOnce(answerLater)
+      vi.mocked(startProcessByName).mockImplementationOnce(answerLater)
+      act(() => result.current.stop.mutate({ name: 'alpha' }))
+      act(() => result.current.stop.mutate({ name: 'beta' }))
+      act(() => result.current.start.mutate({ name: 'gamma' }))
+      await waitFor(() => expect(answers).toHaveLength(3))
+      expect(result.current.stopping).toEqual(['alpha', 'beta'])
+      expect(result.current.starting).toEqual(['gamma'])
+      act(() => answers[1]?.())
+      await waitFor(() => expect(result.current.stopping).toEqual(['alpha']))
+      act(() => answers[0]?.())
+      await waitFor(() => expect(result.current.stopping).toEqual([]))
+      expect(result.current.starting).toEqual(['gamma'])
+    })
+    it('needs no callbacks', async () => {
+      const { result } = renderHook(() => useStopProcessByName(), { wrapper: createWrapper() })
+
+      vi.mocked(stopProcessByName).mockRejectedValueOnce(refusal)
+      act(() => result.current.mutate({ name: 'alpha' }))
+      await waitFor(() => expect(result.current.isError).toBe(true))
+    })
+  })
   describe('usePatchProcessDesiredState', () => {
     it('patches desired state and invalidates queries', async () => {
       const { result } = renderHook(() => usePatchProcessDesiredState(), {
@@ -331,10 +399,39 @@ describe('processes queries', () => {
           body: { action: 'restart', restart_nonce: 'n1' },
         })
       })
-      expect(vi.mocked(patchProcessDesiredState)).toHaveBeenCalledWith('collector', {
-        action: 'restart',
-        restart_nonce: 'n1',
+      expect(vi.mocked(patchProcessDesiredState)).toHaveBeenCalledWith(
+        'collector',
+        { action: 'restart', restart_nonce: 'n1' },
+        undefined
+      )
+    })
+    it('passes the override on and never retries a refusal of the live guard', async () => {
+      const { queryClient, wrapper } = createWrapperWithClient()
+      const { result } = renderHook(() => usePatchProcessDesiredState(), { wrapper })
+
+      await act(async () => {
+        await result.current.mutateAsync({
+          name: 'collector',
+          body: { action: 'disable' },
+          overrideLiveGuard: true,
+        })
       })
+      expect(vi.mocked(patchProcessDesiredState)).toHaveBeenCalledWith(
+        'collector',
+        { action: 'disable' },
+        true
+      )
+      const retry = queryClient.getMutationCache().getAll()[0]?.options.retry as (
+        failureCount: number,
+        error: Error
+      ) => boolean
+      const refusal = new APIError('refused', 409, 'Conflict', {
+        error_code: 'live_strategy_exposed',
+      })
+
+      expect(retry(0, refusal)).toBe(false)
+      expect(retry(1, new Error('test'))).toBe(true)
+      expect(retry(2, new Error('test'))).toBe(false)
     })
     it('uses exponential retryDelay', async () => {
       const { queryClient, wrapper } = createWrapperWithClient()
