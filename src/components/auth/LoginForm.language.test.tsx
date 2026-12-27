@@ -117,6 +117,7 @@ describe('choosing a language on the login screen', () => {
     await userEvent.click(screen.getByRole('button', { name: enAuth.login.submit }))
 
     await expectForm(plAuth, 'pl', 'ltr')
+    expect(screen.getByTestId('locale-switcher-trigger')).toHaveTextContent('🇵🇱')
   })
 
   it('goes on to the next choice while the first one is still on its way', async () => {
@@ -160,5 +161,6 @@ describe('choosing a language on the login screen', () => {
 
     await choose('pl')
     await expectForm(plAuth, 'pl', 'ltr')
+    expect(screen.getByTestId('locale-switcher-trigger')).toHaveTextContent('🇵🇱')
   })
 })

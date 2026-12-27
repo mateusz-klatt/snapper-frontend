@@ -9,6 +9,18 @@ import type { AppLocale, CatalogLanguage } from './types'
 const STORAGE_KEY = 'snapper-locale'
 const FALLBACK_LANGUAGE: CatalogLanguage = 'en'
 
+type AccountLocaleListener = (locale: AppLocale) => void
+
+const accountLocaleListeners = new Set<AccountLocaleListener>()
+
+export const subscribeAccountLocale = (listener: AccountLocaleListener): (() => void) => {
+  accountLocaleListeners.add(listener)
+
+  return () => {
+    accountLocaleListeners.delete(listener)
+  }
+}
+
 const parseStoredLocale = (): AppLocale | null => {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
@@ -149,6 +161,36 @@ export const switchLanguage = (language: CatalogLanguage): void => {
   i18n.options.fallbackLng = false
   void i18n.changeLanguage(language)
   i18n.options.fallbackLng = FALLBACK_LANGUAGE
+}
+
+/**
+ * Adopt the server-persisted `user.default_language` across storage, `useAppStore.locale`, and
+ * `i18n` without echoing a write back to `/api/auth/me/update`.
+ *
+ * Backend `default_language` accepts both frontend and iOS catalog tags (including `pt-BR`, `nb`,
+ * `zh-Hans`, `sr-Latn`, `my`), so tags resolve through `resolveLanguageTag` to the canonical
+ * `AppLocale` first.
+ */
+export const adoptAccountLanguage = (defaultLanguage: string): void => {
+  const locale = resolveLanguageTag(defaultLanguage)
+
+  if (locale === null) return
+
+  try {
+    localStorage.setItem(STORAGE_KEY, locale)
+  } catch {
+    void 0
+  }
+
+  for (const listener of accountLocaleListeners) {
+    listener(locale)
+  }
+
+  const language = getCatalogLanguage(locale)
+
+  if (language !== i18n.language) {
+    switchLanguage(language)
+  }
 }
 
 export { STORAGE_KEY as LOCALE_STORAGE_KEY }
