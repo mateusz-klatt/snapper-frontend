@@ -193,5 +193,10 @@
     "signals": "Sinais",
     "strategies": "Estratégias"
   },
-  "view": "Visualizar"
+  "view": "Visualizar",
+  "liveGuard": {
+    "title": "Parar {{name}} mesmo assim?",
+    "exposed": "Esta estratégia ao vivo ainda mantém uma posição ou tem uma ordem ativa. Depois de parada, nada vigia o seu stop loss. Pará-la não vende nada.",
+    "unknown": "Não foi possível verificar se esta estratégia ao vivo ainda mantém uma posição ou tem uma ordem ativa. Depois de parada, nada vigia o seu stop loss. Pará-la não vende nada."
+  }
 }

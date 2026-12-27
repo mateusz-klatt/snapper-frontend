@@ -193,5 +193,10 @@
     "signals": "Merki",
     "strategies": "Stefnur"
   },
-  "view": "Skoða"
+  "view": "Skoða",
+  "liveGuard": {
+    "title": "Stöðva {{name}} samt?",
+    "exposed": "Þessi rauntímastefna er enn með opna stöðu eða virka pöntun. Eftir stöðvun vaktar ekkert stop loss hennar. Stöðvunin selur ekkert.",
+    "unknown": "Ekki tókst að kanna hvort þessi rauntímastefna er enn með opna stöðu eða virka pöntun. Eftir stöðvun vaktar ekkert stop loss hennar. Stöðvunin selur ekkert."
+  }
 }

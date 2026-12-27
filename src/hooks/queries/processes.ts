@@ -11,6 +11,7 @@ import {
   patchProcessDesiredState,
   updateProcessConfig,
 } from '../../lib/api/processes'
+import { liveGuardMessageKey } from '../../lib/api/liveGuard'
 import { useAppStore } from '../../stores/app'
 import type {
   ConfiguredProcessesResponse,
@@ -66,12 +67,21 @@ export const useStartProcessByName = () => {
   })
 }
 
+const retryUnlessGuarded = (failureCount: number, error: Error): boolean =>
+  failureCount < 2 && liveGuardMessageKey(error) === null
+
 export const useStopProcessByName = () => {
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: ({ name }: { name: string }) => stopProcessByName(name),
-    retry: 2,
+    mutationFn: ({
+      name,
+      overrideLiveGuard,
+    }: {
+      name: string
+      overrideLiveGuard?: boolean | undefined
+    }) => stopProcessByName(name, overrideLiveGuard),
+    retry: retryUnlessGuarded,
     retryDelay: attemptIndex => Math.min(1000 * 2 ** attemptIndex, 30000),
     onSuccess: (_data, variables) => invalidateProcessLifecycle(queryClient, variables),
   })
@@ -81,9 +91,16 @@ export const usePatchProcessDesiredState = () => {
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: ({ name, body }: { name: string; body: ProcessDesiredStateBody }) =>
-      patchProcessDesiredState(name, body),
-    retry: 2,
+    mutationFn: ({
+      name,
+      body,
+      overrideLiveGuard,
+    }: {
+      name: string
+      body: ProcessDesiredStateBody
+      overrideLiveGuard?: boolean | undefined
+    }) => patchProcessDesiredState(name, body, overrideLiveGuard),
+    retry: retryUnlessGuarded,
     retryDelay: attemptIndex => Math.min(1000 * 2 ** attemptIndex, 30000),
     onSuccess: (_data, variables) => invalidateProcessLifecycle(queryClient, variables),
   })

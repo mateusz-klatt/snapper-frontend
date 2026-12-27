@@ -193,5 +193,10 @@
     "signals": "Signali",
     "strategies": "Strategije"
   },
-  "view": "Pregledaj"
+  "view": "Pregledaj",
+  "liveGuard": {
+    "title": "Svejedno zaustaviti {{name}}?",
+    "exposed": "Ova live strategija još ima otvorenu poziciju ili aktivan nalog. Nakon zaustavljanja ništa ne prati njezin stop loss. Zaustavljanje ništa ne prodaje.",
+    "unknown": "Nije bilo moguće provjeriti ima li ova live strategija još otvorenu poziciju ili aktivan nalog. Nakon zaustavljanja ništa ne prati njezin stop loss. Zaustavljanje ništa ne prodaje."
+  }
 }

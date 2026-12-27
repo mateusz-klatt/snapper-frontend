@@ -193,5 +193,10 @@
     "signals": "Signaalit",
     "strategies": "Strategiat"
   },
-  "view": "Näytä"
+  "view": "Näytä",
+  "liveGuard": {
+    "title": "Pysäytetäänkö {{name}} silti?",
+    "exposed": "Tällä live-strategialla on yhä avoin positio tai voimassa oleva toimeksianto. Pysäytyksen jälkeen mikään ei valvo sen stop lossia. Pysäyttäminen ei myy mitään.",
+    "unknown": "Ei voitu tarkistaa, onko tällä live-strategialla yhä avoin positio tai voimassa oleva toimeksianto. Pysäytyksen jälkeen mikään ei valvo sen stop lossia. Pysäyttäminen ei myy mitään."
+  }
 }

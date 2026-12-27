@@ -193,5 +193,10 @@
     "signals": "Signaler",
     "strategies": "Strategier"
   },
-  "view": "Vis"
+  "view": "Vis",
+  "liveGuard": {
+    "title": "Stop {{name}} alligevel?",
+    "exposed": "Denne livestrategi har stadig en åben position eller en aktiv ordre. Når den er stoppet, overvåger intet dens stop loss. At stoppe den sælger ikke noget.",
+    "unknown": "Det kunne ikke kontrolleres, om denne livestrategi stadig har en åben position eller en aktiv ordre. Når den er stoppet, overvåger intet dens stop loss. At stoppe den sælger ikke noget."
+  }
 }

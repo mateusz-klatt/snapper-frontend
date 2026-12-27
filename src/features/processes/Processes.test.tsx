@@ -3,6 +3,7 @@ import { render, screen, waitFor, fireEvent, act, within } from '@testing-librar
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
 import { Processes } from './Processes'
+import { APIError } from '../../lib/api/error'
 import {
   makeConfiguredProcess,
   makeAvailableProcess,
@@ -12,6 +13,7 @@ import {
 } from '../../test/factories'
 import {
   useStartProcessByName,
+  useConfiguredProcesses,
   useStopProcessByName,
   usePatchProcessDesiredState,
 } from '../../hooks/queries/processes'
@@ -1571,7 +1573,7 @@ describe('Processes', () => {
       expect(screen.getByText(/This will stop the zmq_broker process/i)).toBeTruthy()
     })
     fireEvent.click(screen.getByRole('button', { name: /confirm/i }))
-    expect(mockStopProcessMutate).toHaveBeenCalledWith({ name: 'zmq_broker' })
+    expect(mockStopProcessMutate).toHaveBeenCalledWith({ name: 'zmq_broker' }, expect.anything())
   })
   it('formats timestamp correctly', async () => {
     const items = [
@@ -2410,7 +2412,8 @@ describe('Processes', () => {
     fireEvent.click(screen.getByRole('button', { name: /confirm/i }))
     await waitFor(() => {
       expect(mockStopProcessMutate).toHaveBeenCalledWith(
-        expect.objectContaining({ name: 'executor_kraken_w000000000001' })
+        expect.objectContaining({ name: 'executor_kraken_w000000000001' }),
+        expect.anything()
       )
     })
   })
@@ -2728,5 +2731,56 @@ describe('Processes', () => {
     } finally {
       renderWithI18n(<div />, 'en').unmount()
     }
+  })
+  describe('live guard', () => {
+    const renderStrategy = (managedRemotely: boolean) => {
+      vi.mocked(useConfiguredProcesses).mockReturnValue({
+        data: makeListEnvelope('configured_processes', [
+          makeConfiguredProcess({
+            name: 'strategy_guarded',
+            running: true,
+            lifecycle: 'long_running',
+            role: 'core',
+            managed_remotely: managedRemotely,
+            coordinator: managedRemotely ? 'coord-1' : null,
+          }),
+        ]),
+        isLoading: false,
+        refetch: vi.fn(),
+      } as never)
+      renderWithProviders(<Processes />)
+    }
+
+    const refusal = new APIError('refused', 409, 'Conflict', {
+      error_code: 'live_strategy_exposed',
+    })
+
+    it('offers to stop a local live strategy anyway after a refusal', async () => {
+      mockStopProcessMutate.mockImplementationOnce(
+        (_args: unknown, options: { onError: (error: Error) => void }) => options.onError(refusal)
+      )
+      renderStrategy(false)
+      fireEvent.click(await screen.findByRole('button', { name: /^stop$/i }))
+      fireEvent.click(await screen.findByRole('button', { name: /confirm/i }))
+      expect(await screen.findByText('Stop strategy_guarded anyway?')).toBeTruthy()
+      fireEvent.click(screen.getByRole('button', { name: /confirm/i }))
+      expect(mockStopProcessMutate).toHaveBeenLastCalledWith(
+        { name: 'strategy_guarded', overrideLiveGuard: true },
+        expect.anything()
+      )
+    })
+    it('offers to disable a remote live strategy anyway after a refusal', async () => {
+      mockPatchDesiredStateMutateAsync.mockRejectedValueOnce(refusal)
+      renderStrategy(true)
+      fireEvent.click(await screen.findByRole('button', { name: /^stop$/i }))
+      fireEvent.click(await screen.findByRole('button', { name: /confirm/i }))
+      expect(await screen.findByText('Stop strategy_guarded anyway?')).toBeTruthy()
+      fireEvent.click(screen.getByRole('button', { name: /confirm/i }))
+      expect(mockPatchDesiredStateMutateAsync).toHaveBeenLastCalledWith({
+        name: 'strategy_guarded',
+        body: { action: 'disable' },
+        overrideLiveGuard: true,
+      })
+    })
   })
 })

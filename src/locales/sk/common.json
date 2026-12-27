@@ -193,5 +193,10 @@
     "signals": "Signály",
     "strategies": "Stratégie"
   },
-  "view": "Zobraziť"
+  "view": "Zobraziť",
+  "liveGuard": {
+    "title": "Napriek tomu zastaviť {{name}}?",
+    "exposed": "Táto živá stratégia má stále otvorenú pozíciu alebo aktívny príkaz. Po zastavení už nič nestráži jej stop loss. Zastavenie nič nepredá.",
+    "unknown": "Nepodarilo sa overiť, či má táto živá stratégia stále otvorenú pozíciu alebo aktívny príkaz. Po zastavení už nič nestráži jej stop loss. Zastavenie nič nepredá."
+  }
 }

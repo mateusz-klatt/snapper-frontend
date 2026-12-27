@@ -193,5 +193,10 @@
     "signals": "Tín hiệu",
     "strategies": "Chiến lược"
   },
-  "view": "Xem"
+  "view": "Xem",
+  "liveGuard": {
+    "title": "Vẫn dừng {{name}}?",
+    "exposed": "Chiến lược live này vẫn còn vị thế mở hoặc lệnh đang hoạt động. Sau khi dừng, không có gì theo dõi stop loss của nó. Việc dừng không bán gì cả.",
+    "unknown": "Không thể kiểm tra chiến lược live này còn vị thế mở hoặc lệnh đang hoạt động hay không. Sau khi dừng, không có gì theo dõi stop loss của nó. Việc dừng không bán gì cả."
+  }
 }

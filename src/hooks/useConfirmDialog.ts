@@ -51,8 +51,8 @@ export const useConfirmDialog = (): UseConfirmDialog => {
   )
 
   const handleConfirm = React.useCallback(() => {
-    onConfirmRef.current()
     close()
+    onConfirmRef.current()
   }, [close])
 
   return {

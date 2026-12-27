@@ -3,6 +3,7 @@ import { act, render, screen, waitFor, fireEvent } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
 import { Strategies } from './Strategies'
+import { APIError } from '../../lib/api/error'
 import type { HeartbeatData } from '../../types/ws'
 import {
   makeStrategyProcess,
@@ -2237,5 +2238,57 @@ describe('Strategies', () => {
     vi.mocked(useAppStore).mockImplementation(((
       selector: (s: Record<string, unknown>) => unknown
     ) => selector({ asOf: null, isTimeTraveling: false })) as never)
+  })
+  describe('live guard', () => {
+    const refusal = new APIError('refused', 409, 'Conflict', {
+      error_code: 'live_strategy_exposed',
+    })
+
+    const renderStrategy = async (managedRemotely: boolean) => {
+      const { useStrategies } = await import('../../hooks/queries/strategies')
+
+      vi.mocked(useStrategies).mockReturnValue({
+        data: makeListEnvelope('strategy_list', [
+          makeStrategyProcess({
+            name: 'strategy_guarded',
+            running: true,
+            managed_remotely: managedRemotely,
+            coordinator: managedRemotely ? 'coord-2' : null,
+          }),
+        ]),
+        isLoading: false,
+        refetch: vi.fn(),
+      } as never)
+      renderWithProviders(<Strategies />)
+      fireEvent.click(await screen.findByRole('button', { name: /^stop guarded strategy/i }))
+      fireEvent.click(await screen.findByRole('button', { name: /confirm/i }))
+      expect(await screen.findByText('Stop strategy_guarded anyway?')).toBeTruthy()
+      fireEvent.click(screen.getByRole('button', { name: /confirm/i }))
+    }
+
+    it('offers to stop a local live strategy anyway after a refusal', async () => {
+      const mutate = vi
+        .fn()
+        .mockImplementationOnce((_args: unknown, options: { onError: (error: Error) => void }) =>
+          options.onError(refusal)
+        )
+      const { useStopProcessByName } = await import('../../hooks/queries/processes')
+
+      vi.mocked(useStopProcessByName).mockReturnValue({ mutate, isPending: false } as never)
+      await renderStrategy(false)
+      expect(mutate).toHaveBeenLastCalledWith(
+        { name: 'strategy_guarded', overrideLiveGuard: true },
+        expect.anything()
+      )
+    })
+    it('offers to disable a remote live strategy anyway after a refusal', async () => {
+      mockPatchDesiredStateAsync.mockRejectedValueOnce(refusal).mockResolvedValue(undefined)
+      await renderStrategy(true)
+      expect(mockPatchDesiredStateAsync).toHaveBeenLastCalledWith({
+        name: 'strategy_guarded',
+        body: { action: 'disable' },
+        overrideLiveGuard: true,
+      })
+    })
   })
 })

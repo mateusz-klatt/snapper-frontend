@@ -23,6 +23,7 @@ import {
   patchProcessDesiredState,
   updateProcessConfig,
 } from '../../lib/api/processes'
+import { APIError } from '../../lib/api/error'
 
 const ENV = {
   seq: 0,
@@ -297,7 +298,7 @@ describe('processes queries', () => {
       await act(async () => {
         await result.current.mutateAsync({ name: 'collector' })
       })
-      expect(vi.mocked(stopProcessByName)).toHaveBeenCalledWith('collector')
+      expect(vi.mocked(stopProcessByName)).toHaveBeenCalledWith('collector', undefined)
     })
     it('uses exponential retryDelay', async () => {
       const { queryClient, wrapper } = createWrapperWithClient()
@@ -331,10 +332,39 @@ describe('processes queries', () => {
           body: { action: 'restart', restart_nonce: 'n1' },
         })
       })
-      expect(vi.mocked(patchProcessDesiredState)).toHaveBeenCalledWith('collector', {
-        action: 'restart',
-        restart_nonce: 'n1',
+      expect(vi.mocked(patchProcessDesiredState)).toHaveBeenCalledWith(
+        'collector',
+        { action: 'restart', restart_nonce: 'n1' },
+        undefined
+      )
+    })
+    it('passes the override on and never retries a refusal of the live guard', async () => {
+      const { queryClient, wrapper } = createWrapperWithClient()
+      const { result } = renderHook(() => usePatchProcessDesiredState(), { wrapper })
+
+      await act(async () => {
+        await result.current.mutateAsync({
+          name: 'collector',
+          body: { action: 'disable' },
+          overrideLiveGuard: true,
+        })
       })
+      expect(vi.mocked(patchProcessDesiredState)).toHaveBeenCalledWith(
+        'collector',
+        { action: 'disable' },
+        true
+      )
+      const retry = queryClient.getMutationCache().getAll()[0]?.options.retry as (
+        failureCount: number,
+        error: Error
+      ) => boolean
+      const refusal = new APIError('refused', 409, 'Conflict', {
+        error_code: 'live_strategy_exposed',
+      })
+
+      expect(retry(0, refusal)).toBe(false)
+      expect(retry(1, new Error('test'))).toBe(true)
+      expect(retry(2, new Error('test'))).toBe(false)
     })
     it('uses exponential retryDelay', async () => {
       const { queryClient, wrapper } = createWrapperWithClient()

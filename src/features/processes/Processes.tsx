@@ -14,6 +14,7 @@ import {
 } from '../../hooks/queries/processes'
 import { useHeartbeats, type HeartbeatData } from '../../hooks/useHeartbeats'
 import { useConfirmDialog } from '../../hooks/useConfirmDialog'
+import { useLiveGuardPrompt } from '../../hooks/useLiveGuardPrompt'
 import { useIsReadOnly } from '../../hooks/useIsReadOnly'
 import { useAuth } from '../../stores/auth'
 import { formatDateTime } from '../../lib/dateFormat'
@@ -39,6 +40,11 @@ const EXECUTOR_INSTANCE_PATTERN = /^(.+)_w([a-f0-9]{12})$/
 
 type RemoteProcessAction = 'enable' | 'disable' | 'restart'
 
+interface RemoteActionOptions {
+  restartNonce?: string
+  overrideLiveGuard?: true
+}
+
 interface ExecutionModeOptions {
   executionMode: 'thread' | 'process'
 }
@@ -57,6 +63,7 @@ export const Processes: React.FC = () => {
     [hasPermission, readOnly]
   )
   const { openConfirm, dialogProps: confirmDialogProps } = useConfirmDialog()
+  const promptLiveGuard = useLiveGuardPrompt(openConfirm)
 
   const resolveStatusBadge = (process: ConfiguredProcess): string => {
     if (process.is_one_shot) return t('badges.oneShot')
@@ -231,10 +238,20 @@ export const Processes: React.FC = () => {
   )
 
   const stopConfirmed = React.useCallback(
-    (processName: string) => {
-      runIfCanControl(() => stopProcess.mutate({ name: processName }))
+    function stop(processName: string, onStopped?: () => void, overrideLiveGuard?: true): void {
+      runIfCanControl(() =>
+        stopProcess.mutate(
+          { name: processName, ...(overrideLiveGuard === undefined ? {} : { overrideLiveGuard }) },
+          {
+            ...(onStopped === undefined ? {} : { onSuccess: onStopped }),
+            onError: (error: Error) => {
+              promptLiveGuard(error, processName, () => stop(processName, onStopped, true))
+            },
+          }
+        )
+      )
     },
-    [runIfCanControl, stopProcess]
+    [runIfCanControl, stopProcess, promptLiveGuard]
   )
 
   const handleStop = React.useCallback(
@@ -243,20 +260,11 @@ export const Processes: React.FC = () => {
         openConfirm({
           title: t('actions.stopTitle', { name: processName }),
           message,
-          onConfirm: stopConfirmed.bind(null, processName),
+          onConfirm: () => stopConfirmed(processName),
         })
       })
     },
     [runIfCanControl, stopConfirmed, openConfirm, t]
-  )
-
-  const restartConfirmed = React.useCallback(
-    (processName: string, openStartModal: () => void) => {
-      runIfCanControl(() =>
-        stopProcess.mutate({ name: processName }, { onSuccess: openStartModal })
-      )
-    },
-    [runIfCanControl, stopProcess]
   )
 
   const handleRestart = React.useCallback(
@@ -265,11 +273,11 @@ export const Processes: React.FC = () => {
         openConfirm({
           title: t('actions.restartTitle', { name: processName }),
           message: stopMessage,
-          onConfirm: restartConfirmed.bind(null, processName, openStartModal),
+          onConfirm: () => stopConfirmed(processName, openStartModal),
         })
       })
     },
-    [runIfCanControl, restartConfirmed, openConfirm, t]
+    [runIfCanControl, stopConfirmed, openConfirm, t]
   )
 
   const clearPendingRemote = React.useCallback((name: string) => {
@@ -283,7 +291,11 @@ export const Processes: React.FC = () => {
   }, [])
 
   const runRemote = React.useCallback(
-    (name: string, action: RemoteProcessAction, restartNonce?: string) => {
+    function run(
+      name: string,
+      action: RemoteProcessAction,
+      { restartNonce, overrideLiveGuard }: RemoteActionOptions = {}
+    ): void {
       runIfCanControl(() => {
         setPendingRemote(prev => ({ ...prev, [name]: action }))
         patchDesiredState
@@ -293,8 +305,15 @@ export const Processes: React.FC = () => {
               action,
               ...(restartNonce === undefined ? {} : { restart_nonce: restartNonce }),
             },
+            ...(overrideLiveGuard === undefined ? {} : { overrideLiveGuard }),
           })
           .catch((error: Error) => {
+            if (
+              promptLiveGuard(error, name, () => run(name, action, { overrideLiveGuard: true }))
+            ) {
+              return
+            }
+
             toast.error(t('toast.remoteActionFailed', { message: error.message }), {
               duration: 5000,
               icon: '⚠️',
@@ -303,7 +322,7 @@ export const Processes: React.FC = () => {
           .finally(() => clearPendingRemote(name))
       })
     },
-    [runIfCanControl, patchDesiredState, clearPendingRemote, t]
+    [runIfCanControl, patchDesiredState, clearPendingRemote, promptLiveGuard, t]
   )
 
   const remotePending = React.useCallback(
@@ -339,7 +358,7 @@ export const Processes: React.FC = () => {
         openConfirm({
           title: t('actions.restartTitle', { name }),
           message,
-          onConfirm: () => runRemote(name, 'restart', restartNonce),
+          onConfirm: () => runRemote(name, 'restart', { restartNonce }),
         })
       })
     },

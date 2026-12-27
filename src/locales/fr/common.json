@@ -193,5 +193,10 @@
     "signals": "Signaux",
     "strategies": "Stratégies"
   },
-  "view": "Voir"
+  "view": "Voir",
+  "liveGuard": {
+    "title": "Arrêter {{name}} quand même ?",
+    "exposed": "Cette stratégie live détient encore une position ou a un ordre en cours. Une fois arrêtée, plus rien ne surveille son stop loss. L'arrêt ne vend rien.",
+    "unknown": "Impossible de vérifier si cette stratégie live détient encore une position ou a un ordre en cours. Une fois arrêtée, plus rien ne surveille son stop loss. L'arrêt ne vend rien."
+  }
 }

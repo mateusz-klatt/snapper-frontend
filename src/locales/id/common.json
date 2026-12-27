@@ -193,5 +193,10 @@
     "signals": "Sinyal",
     "strategies": "Strategi"
   },
-  "view": "Lihat"
+  "view": "Lihat",
+  "liveGuard": {
+    "title": "Tetap hentikan {{name}}?",
+    "exposed": "Strategi live ini masih memiliki posisi terbuka atau order aktif. Setelah dihentikan, tidak ada yang mengawasi stop loss-nya. Menghentikannya tidak menjual apa pun.",
+    "unknown": "Tidak dapat diperiksa apakah strategi live ini masih memiliki posisi terbuka atau order aktif. Setelah dihentikan, tidak ada yang mengawasi stop loss-nya. Menghentikannya tidak menjual apa pun."
+  }
 }
