@@ -24,6 +24,7 @@ interface NotificationsListProps {
  */
 export const NotificationsList: React.FC<Readonly<NotificationsListProps>> = ({ onOpenAlert }) => {
   const { t } = useTranslation('alerts')
+  const { t: tCommon } = useTranslation('common')
   const { data, isLoading, isError, error, hasNextPage, isFetchingNextPage, fetchNextPage } =
     useAlertHistory()
   const allAlerts: AlertEventInfo[] = data?.pages.flatMap(p => p.payload) ?? []
@@ -80,15 +81,12 @@ export const NotificationsList: React.FC<Readonly<NotificationsListProps>> = ({ 
           disabled={isFetchingNextPage}
           className='self-center rounded-xl border border-dark-600 bg-alpine-50 px-4 py-2 text-sm font-medium text-alpine-900 hover:border-brand-400 disabled:opacity-60'
         >
-          {isFetchingNextPage ? t('loading') : t('loadMore', { defaultValue: 'Load more' })}
+          {isFetchingNextPage ? t('loading') : tCommon('alertsList.loadMore')}
         </button>
       )}
       {reachedCap && (
         <p className='py-2 text-center text-xs text-muted-500' role='note'>
-          {t('cap.reached', {
-            count: ALERT_HISTORY_DISPLAY_CAP,
-            defaultValue: 'Showing the most recent {{count}} alerts.',
-          })}
+          {tCommon('alertsList.capReached', { count: ALERT_HISTORY_DISPLAY_CAP })}
         </p>
       )}
     </div>

@@ -226,6 +226,20 @@ export const Overview: React.FC = () => {
   const executors = processSummary?.payload?.executors ?? zeroCounts
   const brokers = processSummary?.payload?.brokers ?? zeroCounts
   const summaryPayload = processSummary?.payload
+  const nonRunningFeeds = (summaryPayload?.processes ?? []).filter(
+    item => item.role === 'feed' && !item.running
+  )
+  const stoppedFeedNames = nonRunningFeeds.filter(item => item.enabled).map(item => item.name)
+  const disabledFeedNames = nonRunningFeeds.filter(item => !item.enabled).map(item => item.name)
+  const feedDetailParts = [
+    ...(stoppedFeedNames.length > 0
+      ? [t('metrics.feedsStopped', { names: stoppedFeedNames.join(', ') })]
+      : []),
+    ...(disabledFeedNames.length > 0
+      ? [t('metrics.feedsDisabled', { names: disabledFeedNames.join(', ') })]
+      : []),
+  ]
+  const feedsDetail = feedDetailParts.length > 0 ? feedDetailParts.join(' · ') : undefined
 
   React.useEffect(() => {
     if (summaryPayload?.processes === undefined) return
@@ -256,7 +270,8 @@ export const Overview: React.FC = () => {
         <MetricCard
           label={t('metrics.feedsRunning')}
           value={`${feeds.running}/${feeds.total}`}
-          changeType={countChangeType(feeds.running)}
+          changeType={stoppedFeedNames.length > 0 ? 'negative' : countChangeType(feeds.running)}
+          detail={feedsDetail}
         />
         <MetricCard
           label={t('metrics.strategiesActive')}

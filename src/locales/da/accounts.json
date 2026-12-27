@@ -47,7 +47,11 @@
     "currency": "Valuta",
     "total": "I alt",
     "free": "Fri",
-    "used": "Brugt"
+    "used": "Brugt",
+    "syntheticCurrency": {
+      "flexCollateralValue": "Flex-sikkerhedsværdi",
+      "cashCollateralValue": "Kontantsikkerhedsværdi"
+    }
   },
   "position": {
     "symbol": "Symbol",

@@ -7,7 +7,9 @@
     "strategiesActive": "Stratégies actives",
     "openOrders": "Ordres ouverts",
     "todaysExecutions": "Exécutions du jour",
-    "executionsOn": "Exécutions ({{date}})"
+    "executionsOn": "Exécutions ({{date}})",
+    "feedsStopped": "Arrêtés : {{names}}",
+    "feedsDisabled": "Désactivés : {{names}}"
   },
   "status": {
     "stopped": "Arrêtés",

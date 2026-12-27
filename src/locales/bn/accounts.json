@@ -47,7 +47,11 @@
     "currency": "মুদ্রা",
     "total": "মোট",
     "free": "উপলভ্য",
-    "used": "ব্যবহৃত"
+    "used": "ব্যবহৃত",
+    "syntheticCurrency": {
+      "flexCollateralValue": "ফ্লেক্স জামানত মূল্য",
+      "cashCollateralValue": "নগদ জামানত মূল্য"
+    }
   },
   "position": {
     "symbol": "প্রতীক",

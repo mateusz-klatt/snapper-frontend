@@ -7,7 +7,9 @@
     "strategiesActive": "אסטרטגיות פעילות",
     "openOrders": "פקודות פתוחות",
     "todaysExecutions": "ביצועי היום",
-    "executionsOn": "ביצועים ({{date}})"
+    "executionsOn": "ביצועים ({{date}})",
+    "feedsStopped": "עצור: {{names}}",
+    "feedsDisabled": "מושבת: {{names}}"
   },
   "status": {
     "stopped": "נעצר",

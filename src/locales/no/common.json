@@ -193,5 +193,9 @@
     "signals": "Signaler",
     "strategies": "Strategier"
   },
-  "view": "Vis"
+  "view": "Vis",
+  "alertsList": {
+    "loadMore": "Last inn mer",
+    "capReached": "Viser de {{count}} nyeste varslene."
+  }
 }

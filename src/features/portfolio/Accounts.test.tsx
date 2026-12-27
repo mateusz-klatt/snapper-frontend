@@ -451,4 +451,30 @@ describe('Accounts', () => {
     expect(screen.getByTestId('reconciliation-badge-unclassified')).toBeInTheDocument()
     expect(screen.queryByTestId('classify-action-w-1-kraken-live')).not.toBeInTheDocument()
   })
+
+  it('renders localized human labels and em-dashes for synthetic collateral valuation rows', () => {
+    mockAccounts(
+      [
+        makeState({
+          balances: [
+            { currency: 'flex_collateral_value', total: 42.5, free: null, used: null },
+            { currency: 'cash_collateral_value', total: 10, free: null, used: null },
+          ],
+        }),
+      ],
+      false,
+      FIXED_NOW
+    )
+    render(<Accounts />)
+
+    const flexRow = screen.getByTestId('account-balance-w-1-kraken-live-flex_collateral_value')
+    const cashRow = screen.getByTestId('account-balance-w-1-kraken-live-cash_collateral_value')
+
+    expect(flexRow).toHaveTextContent('Flex collateral value')
+    expect(flexRow).not.toHaveTextContent('flex_collateral_value')
+    expect(flexRow).not.toHaveTextContent('N/A')
+    expect(flexRow).toHaveTextContent('—')
+    expect(cashRow).toHaveTextContent('Cash collateral value')
+    expect(cashRow).not.toHaveTextContent('cash_collateral_value')
+  })
 })

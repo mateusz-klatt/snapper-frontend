@@ -7,7 +7,9 @@
     "strategiesActive": "Virkar stefnur",
     "openOrders": "Opin fyrirmæli",
     "todaysExecutions": "Framkvæmdir dagsins",
-    "executionsOn": "Framkvæmdir ({{date}})"
+    "executionsOn": "Framkvæmdir ({{date}})",
+    "feedsStopped": "Stöðvað: {{names}}",
+    "feedsDisabled": "Óvirkt: {{names}}"
   },
   "status": {
     "stopped": "Stöðvað",

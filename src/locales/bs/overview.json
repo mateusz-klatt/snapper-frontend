@@ -7,7 +7,9 @@
     "strategiesActive": "Aktivne strategije",
     "openOrders": "Otvoreni nalozi",
     "todaysExecutions": "Današnja izvršenja",
-    "executionsOn": "Izvršenja ({{date}})"
+    "executionsOn": "Izvršenja ({{date}})",
+    "feedsStopped": "Zaustavljeno: {{names}}",
+    "feedsDisabled": "Onemogućeno: {{names}}"
   },
   "status": {
     "stopped": "Zaustavljeno",

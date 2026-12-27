@@ -650,4 +650,53 @@ describe('Overview', () => {
       selector: (s: Record<string, unknown>) => unknown
     ) => selector({ asOf: null, isTimeTraveling: false })) as never)
   })
+
+  it('names stopped and disabled feed processes beneath Feeds Running when not all feeds run', async () => {
+    const { useProcessSummary } = await import('../../hooks/queries/processes')
+
+    vi.mocked(useProcessSummary).mockReturnValue({
+      isLoading: false,
+      data: {
+        payload: {
+          coordinator: 'alpha',
+          timestamp: '2026-12-27T12:00:00Z',
+          feeds: { running: 3, total: 5 },
+          strategies: { running: 0, total: 0 },
+          executors: { running: 0, total: 0 },
+          brokers: { running: 0, total: 0 },
+          processes: [
+            {
+              name: 'feed_kraken_spot',
+              role: 'feed',
+              running: true,
+              enabled: true,
+              owned: true,
+              lifecycle: 'running',
+            },
+            {
+              name: 'feed_kraken_futures',
+              role: 'feed',
+              running: false,
+              enabled: true,
+              owned: true,
+              lifecycle: 'stopped',
+            },
+            {
+              name: 'feed_polygon',
+              role: 'feed',
+              running: false,
+              enabled: false,
+              owned: true,
+              lifecycle: 'disabled',
+            },
+          ],
+        },
+      },
+    } as never)
+    renderWithMocks(<Overview />)
+
+    expect(screen.getByTestId('metric-card-detail')).toHaveTextContent(
+      'Stopped: feed_kraken_futures · Disabled: feed_polygon'
+    )
+  })
 })

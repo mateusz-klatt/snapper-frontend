@@ -47,7 +47,11 @@
     "currency": "Pera",
     "total": "Kabuuan",
     "free": "Magagamit",
-    "used": "Nagamit"
+    "used": "Nagamit",
+    "syntheticCurrency": {
+      "flexCollateralValue": "Halaga ng Flex collateral",
+      "cashCollateralValue": "Halaga ng cash collateral"
+    }
   },
   "position": {
     "symbol": "Simbolo",

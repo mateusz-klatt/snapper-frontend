@@ -7,7 +7,9 @@
     "strategiesActive": "Ակտիվ ռազմավարություններ",
     "openOrders": "Բաց հանձնարարականներ",
     "todaysExecutions": "Այսօրվա կատարումներ",
-    "executionsOn": "Կատարումներ ({{date}})"
+    "executionsOn": "Կատարումներ ({{date}})",
+    "feedsStopped": "Կանգնեցված՝ {{names}}",
+    "feedsDisabled": "Անջատված՝ {{names}}"
   },
   "status": {
     "stopped": "Դադարեցված",

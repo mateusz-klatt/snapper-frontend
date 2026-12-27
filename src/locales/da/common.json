@@ -193,5 +193,9 @@
     "signals": "Signaler",
     "strategies": "Strategier"
   },
-  "view": "Vis"
+  "view": "Vis",
+  "alertsList": {
+    "loadMore": "Indlæs mere",
+    "capReached": "Viser de {{count}} seneste advarsler."
+  }
 }

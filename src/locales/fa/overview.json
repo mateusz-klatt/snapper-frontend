@@ -7,7 +7,9 @@
     "strategiesActive": "استراتژی‌های فعال",
     "openOrders": "سفارش‌های باز",
     "todaysExecutions": "اجراهای امروز",
-    "executionsOn": "اجراها ({{date}})"
+    "executionsOn": "اجراها ({{date}})",
+    "feedsStopped": "متوقف‌شده: {{names}}",
+    "feedsDisabled": "غیرفعال: {{names}}"
   },
   "status": {
     "stopped": "متوقف",

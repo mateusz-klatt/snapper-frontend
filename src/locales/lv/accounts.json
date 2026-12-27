@@ -47,7 +47,11 @@
     "currency": "Valūta",
     "total": "Kopā",
     "free": "Pieejams",
-    "used": "Izmantots"
+    "used": "Izmantots",
+    "syntheticCurrency": {
+      "flexCollateralValue": "Flex nodrošinājuma vērtība",
+      "cashCollateralValue": "Skaidrās naudas nodrošinājuma vērtība"
+    }
   },
   "position": {
     "symbol": "Simbols",

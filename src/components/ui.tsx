@@ -184,6 +184,7 @@ interface MetricCardProps {
   change?: number
   changeType?: 'positive' | 'negative' | 'neutral'
   suffix?: string
+  detail?: React.ReactNode | undefined
 }
 
 export const MetricCard: React.FC<Readonly<MetricCardProps>> = ({
@@ -192,6 +193,7 @@ export const MetricCard: React.FC<Readonly<MetricCardProps>> = ({
   change,
   changeType = 'neutral',
   suffix,
+  detail,
 }) => {
   const changeColors = {
     positive: 'text-gain-600',
@@ -214,6 +216,11 @@ export const MetricCard: React.FC<Readonly<MetricCardProps>> = ({
           </span>
         )}
       </div>
+      {detail !== undefined && (
+        <div className='mt-1 text-xs text-muted-600' data-testid='metric-card-detail'>
+          {detail}
+        </div>
+      )}
     </div>
   )
 }

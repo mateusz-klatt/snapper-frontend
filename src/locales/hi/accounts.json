@@ -47,7 +47,11 @@
     "currency": "मुद्रा",
     "total": "कुल",
     "free": "उपलब्ध",
-    "used": "उपयोग किया गया"
+    "used": "उपयोग किया गया",
+    "syntheticCurrency": {
+      "flexCollateralValue": "फ़्लेक्स संपार्श्विक मूल्य",
+      "cashCollateralValue": "नकद संपार्श्विक मूल्य"
+    }
   },
   "position": {
     "symbol": "प्रतीक",

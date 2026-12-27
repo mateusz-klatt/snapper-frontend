@@ -101,7 +101,11 @@
     "currency": "Currency",
     "total": "Total",
     "free": "Free",
-    "used": "Used"
+    "used": "Used",
+    "syntheticCurrency": {
+      "flexCollateralValue": "Flex collateral value",
+      "cashCollateralValue": "Cash collateral value"
+    }
   },
   "position": {
     "symbol": "Symbol",

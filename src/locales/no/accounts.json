@@ -47,7 +47,11 @@
     "currency": "Valuta",
     "total": "Totalt",
     "free": "Tilgjengelig",
-    "used": "Brukt"
+    "used": "Brukt",
+    "syntheticCurrency": {
+      "flexCollateralValue": "Flex-sikkerhetsverdi",
+      "cashCollateralValue": "Kontantsikkerhetsverdi"
+    }
   },
   "position": {
     "symbol": "Symbol",

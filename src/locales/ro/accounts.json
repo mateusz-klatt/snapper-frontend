@@ -47,7 +47,11 @@
     "currency": "Monedă",
     "total": "Total",
     "free": "Disponibil",
-    "used": "Utilizat"
+    "used": "Utilizat",
+    "syntheticCurrency": {
+      "flexCollateralValue": "Valoare garanție Flex",
+      "cashCollateralValue": "Valoare garanție în numerar"
+    }
   },
   "position": {
     "symbol": "Simbol",

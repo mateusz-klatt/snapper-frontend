@@ -47,7 +47,11 @@
     "currency": "Valuutta",
     "total": "Yhteensä",
     "free": "Käytettävissä",
-    "used": "Sidottu"
+    "used": "Sidottu",
+    "syntheticCurrency": {
+      "flexCollateralValue": "Flex-vakuusarvo",
+      "cashCollateralValue": "Käteisvakuusarvo"
+    }
   },
   "position": {
     "symbol": "Symboli",

@@ -47,7 +47,11 @@
     "currency": "ငွေကြေး",
     "total": "စုစုပေါင်း",
     "free": "အသုံးပြုနိုင်",
-    "used": "အသုံးပြုထား"
+    "used": "အသုံးပြုထား",
+    "syntheticCurrency": {
+      "flexCollateralValue": "Flex အာမခံတန်ဖိုး",
+      "cashCollateralValue": "ငွေသား အာမခံတန်ဖိုး"
+    }
   },
   "position": {
     "symbol": "ကုန်သွယ်မှုသင်္ကေတ",

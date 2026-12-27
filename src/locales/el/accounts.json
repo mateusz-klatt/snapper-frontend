@@ -47,7 +47,11 @@
     "currency": "Νόμισμα",
     "total": "Σύνολο",
     "free": "Διαθέσιμο",
-    "used": "Χρησιμοποιημένο"
+    "used": "Χρησιμοποιημένο",
+    "syntheticCurrency": {
+      "flexCollateralValue": "Αξία εξασφάλισης Flex",
+      "cashCollateralValue": "Αξία εξασφάλισης μετρητών"
+    }
   },
   "position": {
     "symbol": "Σύμβολο",

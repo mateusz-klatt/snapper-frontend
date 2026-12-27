@@ -7,7 +7,9 @@
     "strategiesActive": "Mga aktibong strategy",
     "openOrders": "Mga bukas na order",
     "todaysExecutions": "Executions ngayon",
-    "executionsOn": "Mga execution ({{date}})"
+    "executionsOn": "Mga execution ({{date}})",
+    "feedsStopped": "Huminto: {{names}}",
+    "feedsDisabled": "Naka-disable: {{names}}"
   },
   "status": {
     "stopped": "Nakahinto",

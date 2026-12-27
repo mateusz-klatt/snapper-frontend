@@ -7,7 +7,9 @@
     "strategiesActive": "Aktīvās stratēģijas",
     "openOrders": "Atvērtie rīkojumi",
     "todaysExecutions": "Šodienas izpildes",
-    "executionsOn": "Izpildes ({{date}})"
+    "executionsOn": "Izpildes ({{date}})",
+    "feedsStopped": "Apturēti: {{names}}",
+    "feedsDisabled": "Atspējoti: {{names}}"
   },
   "status": {
     "stopped": "Apturēts",

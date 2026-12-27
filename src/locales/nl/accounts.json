@@ -47,7 +47,11 @@
     "currency": "Valuta",
     "total": "Totaal",
     "free": "Beschikbaar",
-    "used": "Gebruikt"
+    "used": "Gebruikt",
+    "syntheticCurrency": {
+      "flexCollateralValue": "Flex-onderpandwaarde",
+      "cashCollateralValue": "Contante onderpandwaarde"
+    }
   },
   "position": {
     "symbol": "Symbool",
