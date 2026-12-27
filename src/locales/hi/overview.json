@@ -7,7 +7,9 @@
     "strategiesActive": "सक्रिय रणनीतियाँ",
     "openOrders": "खुले ऑर्डर",
     "todaysExecutions": "आज के निष्पादन",
-    "executionsOn": "निष्पादन ({{date}})"
+    "executionsOn": "निष्पादन ({{date}})",
+    "feedsStopped": "रुके हुए: {{names}}",
+    "feedsDisabled": "अक्षम: {{names}}"
   },
   "status": {
     "stopped": "रुका हुआ",

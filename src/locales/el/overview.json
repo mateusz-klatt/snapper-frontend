@@ -7,7 +7,9 @@
     "strategiesActive": "Ενεργές στρατηγικές",
     "openOrders": "Ανοικτές εντολές",
     "todaysExecutions": "Σημερινές εκτελέσεις",
-    "executionsOn": "Εκτελέσεις ({{date}})"
+    "executionsOn": "Εκτελέσεις ({{date}})",
+    "feedsStopped": "Σταματημένα: {{names}}",
+    "feedsDisabled": "Απενεργοποιημένα: {{names}}"
   },
   "status": {
     "stopped": "Σταματημένο",

@@ -193,5 +193,9 @@
     "signals": "Signály",
     "strategies": "Stratégie"
   },
-  "view": "Zobraziť"
+  "view": "Zobraziť",
+  "alertsList": {
+    "loadMore": "Načítať ďalšie",
+    "capReached": "Zobrazuje sa {{count}} najnovších upozornení."
+  }
 }

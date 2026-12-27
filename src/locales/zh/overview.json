@@ -7,7 +7,9 @@
     "strategiesActive": "活跃策略",
     "openOrders": "未结订单",
     "todaysExecutions": "今日成交",
-    "executionsOn": "成交 ({{date}})"
+    "executionsOn": "成交 ({{date}})",
+    "feedsStopped": "已停止：{{names}}",
+    "feedsDisabled": "已禁用：{{names}}"
   },
   "status": {
     "stopped": "已停止",

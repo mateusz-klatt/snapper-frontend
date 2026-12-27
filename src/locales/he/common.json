@@ -193,5 +193,9 @@
     "signals": "איתותים",
     "strategies": "אסטרטגיות"
   },
-  "view": "הצג"
+  "view": "הצג",
+  "alertsList": {
+    "loadMore": "טען עוד",
+    "capReached": "מוצגות {{count}} ההתראות האחרונות."
+  }
 }

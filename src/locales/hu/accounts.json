@@ -47,7 +47,11 @@
     "currency": "Deviza",
     "total": "Összesen",
     "free": "Elérhető",
-    "used": "Felhasznált"
+    "used": "Felhasznált",
+    "syntheticCurrency": {
+      "flexCollateralValue": "Flex fedezeti érték",
+      "cashCollateralValue": "Készpénzes fedezeti érték"
+    }
   },
   "position": {
     "symbol": "Szimbólum",

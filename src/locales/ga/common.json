@@ -193,5 +193,9 @@
     "signals": "Comharthaí",
     "strategies": "Straitéisí"
   },
-  "view": "Féach"
+  "view": "Féach",
+  "alertsList": {
+    "loadMore": "Lódáil tuilleadh",
+    "capReached": "Ag taispeáint na {{count}} foláireamh is déanaí."
+  }
 }

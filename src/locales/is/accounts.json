@@ -47,7 +47,11 @@
     "currency": "Gjaldmiðill",
     "total": "Samtals",
     "free": "Laust",
-    "used": "Notað"
+    "used": "Notað",
+    "syntheticCurrency": {
+      "flexCollateralValue": "Flex-tryggingarvirði",
+      "cashCollateralValue": "Reiðufjártryggingarvirði"
+    }
   },
   "position": {
     "symbol": "Tákn",

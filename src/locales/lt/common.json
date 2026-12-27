@@ -193,5 +193,9 @@
     "signals": "Signalai",
     "strategies": "Strategijos"
   },
-  "view": "Peržiūrėti"
+  "view": "Peržiūrėti",
+  "alertsList": {
+    "loadMore": "Įkelti daugiau",
+    "capReached": "Rodoma {{count}} naujausių įspėjimų."
+  }
 }

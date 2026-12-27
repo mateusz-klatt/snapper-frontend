@@ -195,4 +195,30 @@ describe('NotificationsList', () => {
       expect(screen.getByText('Title p2')).toBeInTheDocument()
     })
   })
+
+  it('localizes Load more and the display cap notice in Polish', async () => {
+    await i18n.changeLanguage('pl')
+
+    try {
+      getAlertHistoryMock.mockResolvedValueOnce(_historyResponse([_alert('pl-1')], 'CURSOR_PL'))
+      const first = renderList()
+
+      await waitFor(() => {
+        expect(screen.getByText('Title pl-1')).toBeInTheDocument()
+      })
+      expect(screen.getByRole('button', { name: 'Wczytaj więcej' })).toBeEnabled()
+      first.unmount()
+
+      const bigPage = Array.from({ length: 500 }, (_unused, i) => _alert(`pl-cap-${i}`))
+
+      getAlertHistoryMock.mockResolvedValueOnce(_historyResponse(bigPage, 'CURSOR_BEYOND_CAP'))
+      renderList()
+
+      await waitFor(() => {
+        expect(screen.getByRole('note')).toHaveTextContent('Wyświetlono 500 najnowszych alertów.')
+      })
+    } finally {
+      await i18n.changeLanguage('en')
+    }
+  })
 })

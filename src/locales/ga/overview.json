@@ -7,7 +7,9 @@
     "strategiesActive": "Straitéisí Gníomhacha",
     "openOrders": "Orduithe Oscailte",
     "todaysExecutions": "Líonta an Lae Inniu",
-    "executionsOn": "Líonta ({{date}})"
+    "executionsOn": "Líonta ({{date}})",
+    "feedsStopped": "Stoptha: {{names}}",
+    "feedsDisabled": "Díchumasaithe: {{names}}"
   },
   "status": {
     "stopped": "Stoptha",

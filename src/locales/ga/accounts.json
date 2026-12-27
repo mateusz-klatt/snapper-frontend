@@ -47,7 +47,11 @@
     "currency": "Airgeadra",
     "total": "Iomlán",
     "free": "Ar fáil",
-    "used": "Úsáidte"
+    "used": "Úsáidte",
+    "syntheticCurrency": {
+      "flexCollateralValue": "Luach comhthaobhachta Flex",
+      "cashCollateralValue": "Luach comhthaobhachta airgid"
+    }
   },
   "position": {
     "symbol": "Siombail",

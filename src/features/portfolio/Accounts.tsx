@@ -58,6 +58,16 @@ const TONE_CLASS = {
   flat: 'text-muted-500',
 } as const
 
+const SYNTHETIC_COLLATERAL_KEYS = {
+  flex_collateral_value: 'balance.syntheticCurrency.flexCollateralValue',
+  cash_collateral_value: 'balance.syntheticCurrency.cashCollateralValue',
+} as const
+
+type SyntheticCollateralCurrency = keyof typeof SYNTHETIC_COLLATERAL_KEYS
+
+const isSyntheticCollateralCurrency = (currency: string): currency is SyntheticCollateralCurrency =>
+  Object.hasOwn(SYNTHETIC_COLLATERAL_KEYS, currency)
+
 interface BalancesTableProps {
   balances: AccountBalanceEntry[] | null | undefined
   suffix: string
@@ -94,18 +104,31 @@ const BalancesTable: React.FC<Readonly<BalancesTableProps>> = ({ balances, suffi
           const quantityDecimals = readDisplayFields(entry).quantityDecimals
           const amount = (value: number) =>
             formatMoney(value, { locale, currency: entry.currency, quantityDecimals })
+          const synthetic = isSyntheticCollateralCurrency(entry.currency)
+          const currencyLabel = isSyntheticCollateralCurrency(entry.currency)
+            ? t(SYNTHETIC_COLLATERAL_KEYS[entry.currency])
+            : entry.currency
+          const emptySubfield = synthetic ? '—' : noValue
 
           return (
             <tr key={entry.currency} data-testid={`account-balance-${suffix}-${entry.currency}`}>
-              <td className='py-1 pr-4'>{entry.currency}</td>
+              <td className={clsx('py-1 pr-4', synthetic && 'font-sans')}>{currencyLabel}</td>
               <td className='py-1 pr-4'>
                 <NumericValue formatted={amount(entry.total)} />
               </td>
               <td className='py-1 pr-4'>
-                {entry.free == null ? noValue : <NumericValue formatted={amount(entry.free)} />}
+                {entry.free == null ? (
+                  emptySubfield
+                ) : (
+                  <NumericValue formatted={amount(entry.free)} />
+                )}
               </td>
               <td className='py-1'>
-                {entry.used == null ? noValue : <NumericValue formatted={amount(entry.used)} />}
+                {entry.used == null ? (
+                  emptySubfield
+                ) : (
+                  <NumericValue formatted={amount(entry.used)} />
+                )}
               </td>
             </tr>
           )

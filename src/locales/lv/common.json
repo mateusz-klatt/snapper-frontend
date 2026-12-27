@@ -193,5 +193,9 @@
     "signals": "Signāli",
     "strategies": "Stratēģijas"
   },
-  "view": "Skatīt"
+  "view": "Skatīt",
+  "alertsList": {
+    "loadMore": "Ielādēt vairāk",
+    "capReached": "Tiek rādīti {{count}} jaunākie brīdinājumi."
+  }
 }

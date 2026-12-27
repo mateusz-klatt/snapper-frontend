@@ -193,5 +193,9 @@
     "signals": "Sinais",
     "strategies": "Estratégias"
   },
-  "view": "Visualizar"
+  "view": "Visualizar",
+  "alertsList": {
+    "loadMore": "Carregar mais",
+    "capReached": "Exibindo os {{count}} alertas mais recentes."
+  }
 }

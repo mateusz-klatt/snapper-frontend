@@ -7,7 +7,9 @@
     "strategiesActive": "استراتيجيات نشطة",
     "openOrders": "أوامر مفتوحة",
     "todaysExecutions": "تنفيذات اليوم",
-    "executionsOn": "تنفيذات ({{date}})"
+    "executionsOn": "تنفيذات ({{date}})",
+    "feedsStopped": "متوقف: {{names}}",
+    "feedsDisabled": "معطّل: {{names}}"
   },
   "status": {
     "stopped": "متوقف",
