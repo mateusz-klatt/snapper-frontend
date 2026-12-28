@@ -26,27 +26,45 @@ const MINUTE_MS = 60_000
 /** How the server ends its answer when a timeline needs too much work or too much time. */
 const SHORTER_RANGE_ADVICE = 'Shorten the window or narrow the wallet scope.'
 
-const currentClosedMinute = (): number => Math.floor(Date.now() / MINUTE_MS) * MINUTE_MS
-
-const subscribeClosedMinutes = (onChange: () => void): (() => void) => {
-  let timer: ReturnType<typeof setTimeout>
-
-  const schedule = () => {
-    timer = setTimeout(
-      () => {
-        schedule()
-        onChange()
-      },
-      MINUTE_MS - (Date.now() % MINUTE_MS)
-    )
-  }
-
-  schedule()
-
-  return () => clearTimeout(timer)
+interface LiveClock {
+  /** The end of the last closed step. */
+  closedStep: () => number
+  subscribe: (onChange: () => void) => () => void
 }
 
-const subscribeFrozenMinute = (): (() => void) => () => undefined
+const createLiveClock = (stepMs: number): LiveClock => ({
+  closedStep: () => Math.floor(Date.now() / stepMs) * stepMs,
+  subscribe: onChange => {
+    let timer: ReturnType<typeof setTimeout>
+
+    const schedule = () => {
+      timer = setTimeout(
+        () => {
+          schedule()
+          onChange()
+        },
+        stepMs - (Date.now() % stepMs)
+      )
+    }
+
+    schedule()
+
+    return () => clearTimeout(timer)
+  },
+})
+
+const MINUTE_CLOCK = createLiveClock(MINUTE_MS)
+const FIVE_MINUTE_CLOCK = createLiveClock(5 * MINUTE_MS)
+
+/** Every step reads the whole range again, so only the finest interval does it each minute. */
+const LIVE_CLOCKS: Record<PortfolioPnlGranularity, LiveClock> = {
+  '1m': MINUTE_CLOCK,
+  '5m': FIVE_MINUTE_CLOCK,
+  '1h': FIVE_MINUTE_CLOCK,
+  '1d': FIVE_MINUTE_CLOCK,
+}
+
+const subscribeFrozenClock = (): (() => void) => () => undefined
 
 const WINDOW_DURATIONS_MS: Record<TimelineWindow, number> = {
   '24h': 24 * 60 * 60 * 1_000,
@@ -107,7 +125,7 @@ export const PortfolioTimeline: React.FC = () => {
   const operatorPublicId = useAppStore(s => s.currentOperatorPublicId)
   const { isAuthenticated, user } = useAuth()
   const [window, setWindow] = useState<TimelineWindow>('24h')
-  const [granularity, setGranularity] = useState<PortfolioPnlGranularity>('1m')
+  const [granularity, setGranularity] = useState<PortfolioPnlGranularity>('5m')
   const [valuationCcy, setValuationCcy] = useState<TimelineValuationCurrency>('USD')
   const [showMarkers, setShowMarkers] = useState(true)
   const walletQuery = useWallets()
@@ -116,12 +134,13 @@ export const PortfolioTimeline: React.FC = () => {
   )
   const walletModeReady = selectedWallet !== undefined
   const mode = selectedWallet?.is_paper === true ? 'paper' : 'live'
+  const liveClock = LIVE_CLOCKS[granularity]
   const desiredLiveEnd = useSyncExternalStore(
     asOf === null && walletModeReady && walletPublicId !== null
-      ? subscribeClosedMinutes
-      : subscribeFrozenMinute,
-    currentClosedMinute,
-    currentClosedMinute
+      ? liveClock.subscribe
+      : subscribeFrozenClock,
+    liveClock.closedStep,
+    liveClock.closedStep
   )
   const clockScope = JSON.stringify([
     walletPublicId,
