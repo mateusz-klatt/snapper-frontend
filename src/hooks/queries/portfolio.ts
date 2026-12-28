@@ -138,15 +138,18 @@ export const usePortfolioPnlTimeline = (
 
   return useQuery({
     queryKey: queryKeys.portfolioPnlTimeline(keyScope),
-    queryFn: async () => {
-      const data = await getPortfolioPnlTimeline({
-        mode: params.mode,
-        granularity: params.granularity,
-        from: params.from,
-        to: params.to,
-        asOf,
-        valuationCcy: params.valuationCcy,
-      })
+    queryFn: async ({ signal }) => {
+      const data = await getPortfolioPnlTimeline(
+        {
+          mode: params.mode,
+          granularity: params.granularity,
+          from: params.from,
+          to: params.to,
+          asOf,
+          valuationCcy: params.valuationCcy,
+        },
+        signal
+      )
 
       return data.payload
     },

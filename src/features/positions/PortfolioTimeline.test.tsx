@@ -18,6 +18,9 @@ import type {
 const WORK_LIMIT_DETAIL =
   'Requested timeline requires 6,480,050 minute-instrument work units; maximum is 2,000,000. Shorten the window or narrow the wallet scope.'
 
+const TIME_LIMIT_DETAIL =
+  'Requested timeline took longer than 60 seconds. Shorten the window or narrow the wallet scope.'
+
 const scope = vi.hoisted(() => ({
   walletPublicId: 'wallet-1' as string | null,
   asOf: null as string | null,
@@ -357,7 +360,10 @@ describe('PortfolioTimeline', () => {
     expect(screen.getByText('Try again in a moment.')).toBeInTheDocument()
   })
 
-  it('suggests a shorter range after the request exceeds the work limit', () => {
+  it.each([
+    ['work', WORK_LIMIT_DETAIL],
+    ['time', TIME_LIMIT_DETAIL],
+  ])('suggests a shorter range after the request exceeds the %s limit', (_limit, detail) => {
     const earlierData = timeline(
       [point('2026-07-20T12:00:00Z', 'complete')],
       [noFillSignal],
@@ -373,13 +379,13 @@ describe('PortfolioTimeline', () => {
     fireEvent.change(window, { target: { value: '90d' } })
     fireEvent.change(currency, { target: { value: 'PLN' } })
 
-    mockQuery(earlierData, false, true, false, new APIError(WORK_LIMIT_DETAIL, 400, 'Bad Request'))
+    mockQuery(earlierData, false, true, false, new APIError(detail, 400, 'Bad Request'))
 
     rerender(<PortfolioTimeline />)
 
     expect(screen.getByText('Choose a shorter date range.')).toBeInTheDocument()
     expect(screen.queryByText('Try again in a moment.')).not.toBeInTheDocument()
-    expect(screen.queryByText(WORK_LIMIT_DETAIL)).not.toBeInTheDocument()
+    expect(screen.queryByText(detail)).not.toBeInTheDocument()
     expect(screen.queryByTestId('mock-pnl-chart')).not.toBeInTheDocument()
     expect(screen.queryByTestId('pnl-marker-truncation-warning')).not.toBeInTheDocument()
     expect(screen.queryByTestId('pnl-execution-history-banner')).not.toBeInTheDocument()

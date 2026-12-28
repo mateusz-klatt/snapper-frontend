@@ -60,12 +60,18 @@ export async function getPortfolioPnlSeries(
   return validateResponse(data, PnlSeriesResponseSchema, '/portfolio/pnl/series')
 }
 
+/**
+ * Read the P&L timeline. Aborting `signal` closes the request, and the server
+ * then stops computing its answer.
+ */
 export async function getPortfolioPnlTimeline(
-  params: Readonly<PortfolioPnlTimelineParams>
+  params: Readonly<PortfolioPnlTimelineParams>,
+  signal?: AbortSignal
 ): Promise<PnlTimelineResponse> {
   const search = buildPnlSearchParams(params)
   const data = await apiClient.getJSON(`/api/portfolio/pnl/timeline?${search.toString()}`, {
     skipAsOf: true,
+    ...(signal && { signal }),
   })
 
   return validateResponse(data, PnlTimelineResponseSchema, '/portfolio/pnl/timeline')

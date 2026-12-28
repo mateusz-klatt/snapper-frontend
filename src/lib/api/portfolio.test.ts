@@ -415,6 +415,28 @@ describe('portfolio API', () => {
     }
   )
 
+  it('getPortfolioPnlTimeline hands its abort signal to the request', async () => {
+    mockFetch.mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => pnlTimelineResponse,
+    })
+    const { signal } = new AbortController()
+
+    await getPortfolioPnlTimeline(
+      {
+        mode: 'live',
+        granularity: '1m',
+        from: '2026-07-12T12:00:00Z',
+        asOf: null,
+        valuationCcy: 'USD',
+      },
+      signal
+    )
+
+    expect((mockFetch.mock.calls[0]?.[1] as RequestInit).signal).toBe(signal)
+  })
+
   it('getPortfolioPnlTimeline validates markers and sends the timeline window', async () => {
     apiClient.setTimeTravelAsOf('2026-07-14T12:00:00Z')
     apiClient.setOperatorScope('op-1')
