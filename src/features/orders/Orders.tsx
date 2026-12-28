@@ -507,7 +507,11 @@ export const Orders: React.FC = () => {
                 message={
                   statusFilter === 'all'
                     ? t('empty.ordersStartTrading')
-                    : t('empty.ordersFilterless', { status: statusFilter })
+                    : t('empty.ordersFilterless', {
+                        status: t(`filters.options.${statusFilter}`, {
+                          defaultValue: statusFilter,
+                        }).toLocaleLowerCase(i18n.language),
+                      })
                 }
               />
             )}

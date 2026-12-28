@@ -89,7 +89,7 @@ describe('getMarketStats', () => {
 
     await getMarketStats('BTC/USD', 'kraken', null, null, signal)
 
-    const start = END - DAY
+    const start = END - DAY - 5 * MINUTE
 
     expect(getCandlesRange).toHaveBeenNthCalledWith(
       1,
@@ -109,7 +109,7 @@ describe('getMarketStats', () => {
       '1m',
       new Date(start + 999 * MINUTE).toISOString(),
       new Date(END - MINUTE).toISOString(),
-      441,
+      446,
       new Date(NOW).toISOString(),
       signal
     )
@@ -196,21 +196,81 @@ describe('getMarketStats', () => {
     })
   })
 
-  it.each([1, 720, 1440])(
-    'withholds full-day statistics when window row %i is missing',
-    async index => {
-      const rows = fullWindow().filter((_, position) => position !== index)
+  it.each([1, 720])('withholds full-day statistics when window row %i is missing', async index => {
+    const rows = fullWindow().filter((_, position) => position !== index)
 
-      serve(rows)
+    serve(rows)
 
-      const result = await getMarketStats('BTC/USD', 'kraken', null, null)
+    const result = await getMarketStats('BTC/USD', 'kraken', null, null)
 
-      expect(result).toEqual({ ...emptyStats, price: index === 1440 ? null : 1541 })
+    expect(result).toEqual({ ...emptyStats, price: 1541 })
+  })
+
+  it('never substitutes an older bar for a missing minute on an explicit anchor', async () => {
+    const rows = fullWindow().filter((_, position) => position !== 1440)
+
+    serve(rows)
+
+    await expect(getMarketStats('BTC/USD', 'kraken', END, null)).resolves.toEqual(emptyStats)
+  })
+
+  it.each([1, 2, 5])(
+    'ends a live window at the newest finished candle when %i recent minute(s) lag',
+    async lag => {
+      const shiftedEnd = END - lag * MINUTE
+      const rows = fullWindow(shiftedEnd)
+
+      vi.mocked(getCandlesRange)
+        .mockResolvedValueOnce(rows.slice(0, 1000))
+        .mockResolvedValueOnce(rows.slice(1000))
+
+      await expect(getMarketStats('BTC/USD', 'kraken', null, null)).resolves.toEqual({
+        windowEnd: new Date(shiftedEnd).toISOString(),
+        price: 1541,
+        change: 1441,
+        changePercent: 1441,
+        high24h: 1550,
+        low24h: 91,
+      })
     }
   )
 
-  it('never substitutes an older stale bar for the exact latest minute', async () => {
-    serve([candle(END - 2 * MINUTE)])
+  it('keeps the lagged latest close while withholding 24h stats across an interior gap', async () => {
+    const shiftedEnd = END - 2 * MINUTE
+    const rows = fullWindow(shiftedEnd).filter((_, position) => position !== 720)
+
+    serve(rows)
+
+    await expect(getMarketStats('BTC/USD', 'kraken', null, null)).resolves.toEqual({
+      ...emptyStats,
+      windowEnd: new Date(shiftedEnd).toISOString(),
+      price: 1541,
+    })
+  })
+
+  it('keeps only the lagged latest close when earlier history is absent', async () => {
+    const shiftedEnd = END - MINUTE
+
+    serve([candle(shiftedEnd - MINUTE, { high: 210, close: 205 })])
+
+    await expect(getMarketStats('BTC/USD', 'kraken', null, null)).resolves.toEqual({
+      ...emptyStats,
+      windowEnd: new Date(shiftedEnd).toISOString(),
+      price: 205,
+    })
+  })
+
+  it('does not fall back past an invalid or conflicting newest minute in live mode', async () => {
+    const rows = fullWindow()
+
+    rows.push({ ...windowCandle(1440), complete: false })
+    serve(rows)
+
+    await expect(getMarketStats('BTC/USD', 'kraken', null, null)).resolves.toEqual(emptyStats)
+  })
+
+  it('never substitutes a candle older than the live publication lag window', async () => {
+    serve([candle(END - 7 * MINUTE)])
 
     await expect(getMarketStats('BTC/USD', 'kraken', null, null)).resolves.toEqual(emptyStats)
   })
@@ -221,7 +281,7 @@ describe('getMarketStats', () => {
     rows.push(
       candle(END, { complete: false, high: Infinity }),
       candle(END + MINUTE, { close: NaN }),
-      candle(END - DAY - 2 * MINUTE, { low: -Infinity })
+      candle(END - DAY - 7 * MINUTE, { low: -Infinity })
     )
     serve(rows)
 
