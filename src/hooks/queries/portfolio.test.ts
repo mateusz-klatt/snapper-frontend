@@ -406,14 +406,17 @@ describe('usePortfolioPnlTimeline', () => {
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true))
 
-    expect(getPortfolioPnlTimeline).toHaveBeenCalledWith({
-      mode: 'live',
-      granularity: '5m',
-      from: '2026-07-12T12:00:00Z',
-      to: '2026-07-13T12:00:00Z',
-      asOf: '2026-07-13T12:00:00Z',
-      valuationCcy: 'EUR',
-    })
+    expect(getPortfolioPnlTimeline).toHaveBeenCalledWith(
+      {
+        mode: 'live',
+        granularity: '5m',
+        from: '2026-07-12T12:00:00Z',
+        to: '2026-07-13T12:00:00Z',
+        asOf: '2026-07-13T12:00:00Z',
+        valuationCcy: 'EUR',
+      },
+      expect.any(AbortSignal)
+    )
     expect(result.current.data?.marker_limit).toBe(500)
     expect(result.current.data?.rate_sources).toEqual([
       {
@@ -459,6 +462,37 @@ describe('usePortfolioPnlTimeline', () => {
       },
     ])
   })
+
+  it.each(['leaves the page', 'chooses another range'])(
+    'aborts a running timeline request when the user %s',
+    async action => {
+      const pending = deferred<PnlTimelineResponse>()
+      const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+
+      vi.mocked(getPortfolioPnlTimeline).mockReturnValue(pending.promise)
+      const view = renderHook(
+        ({ from }: { from: string }) => usePortfolioPnlTimeline({ ...params, from }),
+        {
+          initialProps: { from: '2026-07-12T12:00:00Z' },
+          wrapper: createWrapper(queryClient),
+        }
+      )
+
+      try {
+        await waitFor(() => expect(getPortfolioPnlTimeline).toHaveBeenCalledTimes(1))
+        const signal = vi.mocked(getPortfolioPnlTimeline).mock.calls[0]?.[1]
+
+        expect(signal?.aborted).toBe(false)
+        if (action === 'leaves the page') view.unmount()
+        else view.rerender({ from: '2026-07-06T12:00:00Z' })
+        await waitFor(() => expect(signal?.aborted).toBe(true))
+      } finally {
+        view.unmount()
+        pending.resolve(pnlTimelineResponse)
+        queryClient.clear()
+      }
+    }
+  )
 
   it('retains a successful Live response while the next same-scope minute is refreshing', async () => {
     const next = deferred<PnlTimelineResponse>()
@@ -648,7 +682,8 @@ describe('usePortfolioPnlTimeline', () => {
       })
       expect(getPortfolioPnlTimeline).toHaveBeenCalledTimes(1)
       expect(getPortfolioPnlTimeline).toHaveBeenLastCalledWith(
-        expect.objectContaining({ asOf: null, to: undefined })
+        expect.objectContaining({ asOf: null, to: undefined }),
+        expect.any(AbortSignal)
       )
       await act(async () => {
         await vi.advanceTimersByTimeAsync(180_000)
@@ -707,7 +742,8 @@ describe('usePortfolioPnlTimeline', () => {
     rerender()
     await waitFor(() => expect(getPortfolioPnlTimeline).toHaveBeenCalledTimes(3))
     expect(getPortfolioPnlTimeline).toHaveBeenLastCalledWith(
-      expect.objectContaining({ asOf: null, to: undefined })
+      expect.objectContaining({ asOf: null, to: undefined }),
+      expect.any(AbortSignal)
     )
   })
 })
