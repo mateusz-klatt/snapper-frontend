@@ -675,7 +675,7 @@ describe('PortfolioTimeline', () => {
       {
         from: '2026-07-09T08:30:00.000Z',
         to: '2026-07-10T08:30:00.000Z',
-        granularity: '1m',
+        granularity: '5m',
         mode: 'live',
         valuationCcy: 'USD',
         rollingWindowMs: 86_400_000,
@@ -698,35 +698,63 @@ describe('PortfolioTimeline', () => {
     )
   })
 
-  it('advances the live window once when the next minute closes', () => {
+  it.each([
+    ['1m', '12:01', 37_208],
+    ['5m', '12:05', 277_208],
+    ['1h', '12:05', 277_208],
+    ['1d', '12:05', 277_208],
+  ])('with %s points moves the live window once, at %s', (granularity, closes, wait) => {
     vi.setSystemTime(new Date('2026-07-20T12:00:22.792Z'))
     render(<PortfolioTimeline />)
+    fireEvent.change(screen.getByLabelText('Select timeline granularity'), {
+      target: { value: granularity },
+    })
     vi.mocked(usePortfolioPnlTimeline).mockClear()
 
-    act(() => vi.advanceTimersByTime(37_207))
+    act(() => vi.advanceTimersByTime(wait - 1))
     expect(usePortfolioPnlTimeline).not.toHaveBeenCalled()
     act(() => vi.advanceTimersByTime(1))
+
+    const from = `2026-07-19T${closes}:00.000Z`
 
     expect(
       new Set(
         vi
           .mocked(usePortfolioPnlTimeline)
           .mock.calls.map(([request]) => request.from)
-          .filter(from => from !== '2026-07-19T12:00:00.000Z')
+          .filter(start => start !== '2026-07-19T12:00:00.000Z')
       )
-    ).toEqual(new Set(['2026-07-19T12:01:00.000Z']))
+    ).toEqual(new Set([from]))
     expect(usePortfolioPnlTimeline).toHaveBeenLastCalledWith(
-      expect.objectContaining({ from: '2026-07-19T12:01:00.000Z', to: undefined }),
+      expect.objectContaining({ from, to: undefined, granularity }),
       true
     )
   })
 
-  it('coalesces minute boundaries behind a pending same-scope request before submitting the newest window', () => {
+  it('starts at the last closed minute as soon as the finest interval is chosen', () => {
+    vi.setSystemTime(new Date('2026-07-20T12:03:22.792Z'))
+    render(<PortfolioTimeline />)
+    expect(usePortfolioPnlTimeline).toHaveBeenLastCalledWith(
+      expect.objectContaining({ from: '2026-07-19T12:00:00.000Z', granularity: '5m' }),
+      true
+    )
+
+    fireEvent.change(screen.getByLabelText('Select timeline granularity'), {
+      target: { value: '1m' },
+    })
+
+    expect(usePortfolioPnlTimeline).toHaveBeenLastCalledWith(
+      expect.objectContaining({ from: '2026-07-19T12:03:00.000Z', granularity: '1m' }),
+      true
+    )
+  })
+
+  it('coalesces closed steps behind a pending same-scope request before submitting the newest window', () => {
     vi.setSystemTime(new Date('2026-07-20T12:00:59.000Z'))
     mockQuery(undefined, true, false, true)
     const view = render(<PortfolioTimeline />)
 
-    act(() => vi.advanceTimersByTime(121_000))
+    act(() => vi.advanceTimersByTime(601_000))
     expect(usePortfolioPnlTimeline).toHaveBeenLastCalledWith(
       expect.objectContaining({ from: '2026-07-19T12:00:00.000Z', to: undefined }),
       true
@@ -734,7 +762,7 @@ describe('PortfolioTimeline', () => {
     mockQuery(undefined, false, false, false)
     view.rerender(<PortfolioTimeline />)
     expect(usePortfolioPnlTimeline).toHaveBeenLastCalledWith(
-      expect.objectContaining({ from: '2026-07-19T12:03:00.000Z', to: undefined }),
+      expect.objectContaining({ from: '2026-07-19T12:10:00.000Z', to: undefined }),
       true
     )
   })
@@ -742,30 +770,30 @@ describe('PortfolioTimeline', () => {
   it('lets a different selected window start fresh while the previous window is still pending', () => {
     mockQuery(undefined, true, false, true)
     render(<PortfolioTimeline />)
-    act(() => vi.advanceTimersByTime(120_000))
+    act(() => vi.advanceTimersByTime(600_000))
     fireEvent.change(screen.getByLabelText('Select timeline window'), { target: { value: '7d' } })
 
     expect(usePortfolioPnlTimeline).toHaveBeenLastCalledWith(
-      expect.objectContaining({ from: '2026-07-13T12:02:00.000Z', to: undefined }),
+      expect.objectContaining({ from: '2026-07-13T12:10:00.000Z', to: undefined }),
       true
     )
   })
 
-  it('submits the newest pending minute after a request fails instead of freezing the old window', () => {
+  it('submits the newest closed step after a request fails instead of freezing the old window', () => {
     mockQuery(undefined, true, false, true)
     const view = render(<PortfolioTimeline />)
 
-    act(() => vi.advanceTimersByTime(120_000))
+    act(() => vi.advanceTimersByTime(600_000))
     mockQuery(undefined, false, true, false)
     view.rerender(<PortfolioTimeline />)
 
     expect(usePortfolioPnlTimeline).toHaveBeenLastCalledWith(
-      expect.objectContaining({ from: '2026-07-19T12:02:00.000Z', to: undefined }),
+      expect.objectContaining({ from: '2026-07-19T12:10:00.000Z', to: undefined }),
       true
     )
   })
 
-  it('stops the minute clock in history and returns to a fresh live window once', () => {
+  it('stops the live clock in history and returns to a fresh live window once', () => {
     vi.setSystemTime(new Date('2026-07-20T12:00:22.792Z'))
     const { rerender } = render(<PortfolioTimeline />)
 
@@ -787,13 +815,13 @@ describe('PortfolioTimeline', () => {
     )
   })
 
-  it('cancels the live minute clock when unmounted', () => {
+  it('cancels the live clock when unmounted', () => {
     const { unmount } = render(<PortfolioTimeline />)
 
     vi.mocked(usePortfolioPnlTimeline).mockClear()
     unmount()
 
-    act(() => vi.advanceTimersByTime(180_000))
+    act(() => vi.advanceTimersByTime(600_000))
 
     expect(usePortfolioPnlTimeline).not.toHaveBeenCalled()
     expect(vi.getTimerCount()).toBe(0)

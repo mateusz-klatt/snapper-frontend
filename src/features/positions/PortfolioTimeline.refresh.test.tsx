@@ -176,7 +176,7 @@ describe('PortfolioTimeline real query refresh flow', () => {
 
   beforeEach(() => {
     vi.useFakeTimers()
-    vi.setSystemTime('2026-07-20T12:00:59Z')
+    vi.setSystemTime('2026-07-20T12:04:59Z')
     vi.clearAllMocks()
     requests.length = 0
     useAuthStore.setState({
@@ -220,16 +220,16 @@ describe('PortfolioTimeline real query refresh flow', () => {
     )
   }
 
-  it('keeps one near-boundary request and coalesces the newest minute while old incomplete data stays visibly refreshing', async () => {
+  it('keeps one near-boundary request and coalesces the newest step while old incomplete data stays visibly refreshing', async () => {
     mount()
     await tick()
     expect(requests).toHaveLength(1)
     expect(requests[0]?.params.from).toBe('2026-07-19T12:00:00.000Z')
-    await tick(121_000)
+    await tick(601_000)
     expect(requests).toHaveLength(1)
     await settle(0, 12, true)
     expect(requests).toHaveLength(2)
-    expect(requests[1]?.params.from).toBe('2026-07-19T12:03:00.000Z')
+    expect(requests[1]?.params.from).toBe('2026-07-19T12:15:00.000Z')
     expect(screen.getByTestId('refresh-chart-values')).toHaveTextContent('12,withheld USD')
     expect(screen.getByTestId('pnl-refreshing')).toBeInTheDocument()
     expect(screen.getByTestId('pnl-incomplete-badge')).toHaveTextContent('Incomplete points: 1')
@@ -337,7 +337,7 @@ describe('PortfolioTimeline real query refresh flow', () => {
     expect(screen.getByTestId('refresh-chart-values')).toHaveTextContent('24 USD')
   })
 
-  it('keeps frozen knowledge time isolated and stops moving-minute requests', async () => {
+  it('keeps frozen knowledge time isolated and stops moving the window', async () => {
     mount()
     await tick()
     act(() => useAppStore.getState().setAsOf('2026-07-10T08:30:00Z'))
@@ -353,15 +353,15 @@ describe('PortfolioTimeline real query refresh flow', () => {
     await settle(0, 99)
     expect(screen.queryByTestId('refresh-chart-values')).not.toBeInTheDocument()
     await settle(1, 7)
-    await tick(180_000)
+    await tick(600_000)
     expect(requests).toHaveLength(2)
     expect(screen.getByTestId('refresh-chart-values')).toHaveTextContent('7 USD')
   })
 
-  it('unblocks the newest requested minute after an error instead of holding the old anchor forever', async () => {
+  it('unblocks the newest requested step after an error instead of holding the old anchor forever', async () => {
     mount()
     await tick()
-    await tick(121_000)
+    await tick(601_000)
     const first = requests[0]
 
     if (!first) throw new Error('Expected the initial owned request')
@@ -371,7 +371,7 @@ describe('PortfolioTimeline real query refresh flow', () => {
       await vi.advanceTimersByTimeAsync(0)
     })
     expect(requests).toHaveLength(2)
-    expect(requests[1]?.params.from).toBe('2026-07-19T12:03:00.000Z')
+    expect(requests[1]?.params.from).toBe('2026-07-19T12:15:00.000Z')
     await settle(1, 31)
     expect(screen.getByTestId('refresh-chart-values')).toHaveTextContent('31 USD')
   })
