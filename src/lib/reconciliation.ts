@@ -9,6 +9,7 @@ export type ReconciliationDisplayStatus =
   | 'openDrift'
   | 'unclassified'
   | 'notReconciled'
+  | 'missingBaseline'
   | 'stale'
   | 'clockError'
   | 'reconciliationError'
@@ -101,8 +102,14 @@ export const deriveReconciliation = (
       switch (reconciliation.method) {
         case 'unclassified':
           return { displayStatus: 'unclassified', method, openDriftMismatchCount: null }
-        case 'futures_position':
         case 'spot_execution_replay':
+          return {
+            displayStatus:
+              reconciliation.error === 'missing_anchor' ? 'missingBaseline' : 'notReconciled',
+            method,
+            openDriftMismatchCount: null,
+          }
+        case 'futures_position':
         case 'margin_ledger_replay':
         case null:
           return { displayStatus: 'notReconciled', method, openDriftMismatchCount: null }
@@ -163,6 +170,7 @@ export const reconciliationTone = (displayStatus: string): ReconciliationTone =>
     case 'clockError':
       return 'warning'
     case 'notReconciled':
+    case 'missingBaseline':
     case 'stale':
     case 'unsupported':
     case 'unverified':

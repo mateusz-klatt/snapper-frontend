@@ -96,6 +96,14 @@ const badgeCases: ReadonlyArray<BadgeCase> = [
     toneClass: 'muted',
   },
   {
+    overrides: { error: 'missing_anchor' },
+    displayStatus: 'missingBaseline',
+    label: 'Missing opening balance',
+    tooltip:
+      'Method: Spot execution replay. The comparison has not run because no verified opening balance is available.',
+    toneClass: 'muted',
+  },
+  {
     overrides: { effective_status: 'stale' },
     displayStatus: 'stale',
     label: 'Stale',
