@@ -199,6 +199,37 @@ describe('deriveReconciliation', () => {
     }
   )
 
+  it('reports the missing opening balance for incomplete spot reconciliation', () => {
+    expect(deriveReconciliation(makeReconciliation({ error: 'missing_anchor' }), true)).toEqual({
+      displayStatus: 'missingBaseline',
+      method: 'spotExecutionReplay',
+      openDriftMismatchCount: null,
+    })
+  })
+
+  it('keeps the generic evidence status for a different incomplete spot result', () => {
+    expect(
+      deriveReconciliation(makeReconciliation({ error: 'unproven_execution_prefix' }), true)
+    ).toEqual({
+      displayStatus: 'notReconciled',
+      method: 'spotExecutionReplay',
+      openDriftMismatchCount: null,
+    })
+  })
+
+  it('does not use the spot-specific reason for incomplete futures reconciliation', () => {
+    expect(
+      deriveReconciliation(
+        makeReconciliation({ method: 'futures_position', error: 'missing_anchor' }),
+        true
+      )
+    ).toEqual({
+      displayStatus: 'notReconciled',
+      method: 'futuresPosition',
+      openDriftMismatchCount: null,
+    })
+  })
+
   it('derives incomplete reconciliation without an assigned method as not yet reconciled', () => {
     expect(
       deriveReconciliation(
@@ -264,6 +295,7 @@ describe('reconciliationTone', () => {
     ['openDrift', 'danger'],
     ['unclassified', 'warning'],
     ['notReconciled', 'neutral'],
+    ['missingBaseline', 'neutral'],
     ['stale', 'neutral'],
     ['clockError', 'warning'],
     ['reconciliationError', 'danger'],
