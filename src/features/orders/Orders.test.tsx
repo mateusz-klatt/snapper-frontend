@@ -829,6 +829,32 @@ describe('Orders', () => {
       expect(screen.getByText('No filled orders')).toBeInTheDocument()
     })
   })
+  it('translates the status in the Polish filtered empty state', async () => {
+    const user = userEvent.setup()
+    const { useOrders, useExecutions } = await import('../../hooks/queries/orders')
+
+    vi.mocked(useOrders).mockReturnValue({
+      data: [],
+      isLoading: false,
+      refetch: vi.fn(),
+    } as never)
+    vi.mocked(useExecutions).mockReturnValue({
+      data: [],
+      isLoading: false,
+      refetch: vi.fn(),
+    } as never)
+    await i18n.changeLanguage('pl')
+
+    try {
+      renderWithProviders(<Orders />)
+      await user.selectOptions(screen.getByRole('combobox'), 'open')
+      await waitFor(() => {
+        expect(screen.getByText('Brak zleceń o statusie otwarte')).toBeInTheDocument()
+      })
+    } finally {
+      await i18n.changeLanguage('en')
+    }
+  })
   it('displays order with rejected status', async () => {
     const mockOrders: Order[] = [
       {
