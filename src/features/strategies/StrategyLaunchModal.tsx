@@ -63,6 +63,7 @@ export const StrategyLaunchModal: React.FC<Readonly<StrategyLaunchModalProps>> =
     [templates]
   )
   const [selectedTemplate, setSelectedTemplate] = useState<string>('')
+  const [templateSelectionCleared, setTemplateSelectionCleared] = useState(false)
   const [processName, setProcessName] = useState<string>('')
   const [strategyName, setStrategyName] = useState<string>('')
   const [executionMode, setExecutionMode] = useState<'thread' | 'process'>('thread')
@@ -115,6 +116,7 @@ export const StrategyLaunchModal: React.FC<Readonly<StrategyLaunchModalProps>> =
   useEffect(() => {
     if (!open) {
       setSelectedTemplate('')
+      setTemplateSelectionCleared(false)
       setProcessName('')
       setStrategyName('')
       setExecutionMode('thread')
@@ -133,17 +135,23 @@ export const StrategyLaunchModal: React.FC<Readonly<StrategyLaunchModalProps>> =
       selectedTemplate !== '' && templates.some(template => template.name === selectedTemplate)
 
     if (selectedTemplate && !stillAvailable) {
-      setSelectedTemplate(head?.name ?? '')
+      setSelectedTemplate('')
+      setTemplateSelectionCleared(true)
       setProcessName('')
       setStrategyName('')
+      setAutostart(false)
+      setStartImmediately(false)
+      setOperatorId('')
+      setWalletId('')
+      setReferenceValues({})
 
       return
     }
 
-    if (!selectedTemplate && head !== undefined) {
+    if (!selectedTemplate && !templateSelectionCleared && head !== undefined) {
       setSelectedTemplate(head.name)
     }
-  }, [open, selectedTemplate, templates])
+  }, [open, selectedTemplate, templateSelectionCleared, templates])
   useEffect(() => {
     if (!selectedTemplate) {
       return
@@ -251,6 +259,7 @@ export const StrategyLaunchModal: React.FC<Readonly<StrategyLaunchModalProps>> =
               id='strategy-template'
               value={selectedTemplate}
               onChange={e => {
+                setTemplateSelectionCleared(false)
                 setSelectedTemplate(e.target.value)
                 setProcessName('')
                 setStrategyName('')
