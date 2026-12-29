@@ -8,7 +8,8 @@
     "running": "Prebieha",
     "completed": "Dokončené",
     "failed": "Zlyhalo",
-    "cancelled": "Zrušené"
+    "cancelled": "Zrušené",
+    "cancel_requested": "Požiadavka na zrušenie"
   },
   "list": {
     "title": "Backtesty",
@@ -37,7 +38,7 @@
     },
     "empty": {
       "title": "Žiadne backtesty",
-      "message": "Spustite backtest cez CLI alebo API a výsledky sa zobrazia tu."
+      "message": "Použite Nový backtest alebo spustite backtest cez CLI alebo API a výsledky sa zobrazia tu."
     },
     "noWallet": {
       "title": "Vyberte peňaženku"
@@ -58,6 +59,39 @@
       "invalidRunId": "Neplatné ID behu — musí byť UUID7 (zadané \"{{id}}\").",
       "loadFailed": "Beh sa nepodarilo načítať: {{message}}",
       "notFound": "nenájdené"
+    },
+    "results": {
+      "title": "Výsledky",
+      "missing": "Pre toto spustenie neboli zaznamenané žiadne metriky výsledkov.",
+      "noTrades": "Počas tohto spustenia neboli uzavreté žiadne obchody.",
+      "incompleteMetrics": "Niektoré metriky nie sú pre toto spustenie dostupné.",
+      "metrics": {
+        "totalPnl": "Realizovaný PnL",
+        "finalEquity": "Konečný kapitál",
+        "maxEquity": "Maximálny kapitál",
+        "maxDrawdown": "Maximálny pokles",
+        "totalTrades": "Uzavreté obchody",
+        "winningTrades": "Ziskové obchody",
+        "losingTrades": "Stratové obchody",
+        "winRate": "Úspešnosť",
+        "sharpeRatio": "Sharpeho pomer",
+        "profitFactor": "Faktor zisku",
+        "sortinoRatio": "Sortinov pomer",
+        "cagr": "CAGR",
+        "calmarRatio": "Calmarov pomer"
+      }
+    },
+    "failure": {
+      "title": "Backtest zlyhal",
+      "unknownReason": "Nebola zaznamenaná žiadna príčina zlyhania."
+    },
+    "cancelled": {
+      "title": "Backtest zrušený",
+      "message": "Tento backtest bol zrušený pred dokončením."
+    },
+    "actions": {
+      "refresh": "Obnoviť",
+      "refreshHint": "Počas behu sa aktualizuje automaticky; ak stav vyzerá zastaralo, obnovte ho ručne."
     }
   },
   "compare": {

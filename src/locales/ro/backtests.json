@@ -8,7 +8,8 @@
     "running": "În rulare",
     "completed": "Finalizat",
     "failed": "Eșuat",
-    "cancelled": "Anulat"
+    "cancelled": "Anulat",
+    "cancel_requested": "Anulare solicitată"
   },
   "list": {
     "title": "Backtesturi",
@@ -37,7 +38,7 @@
     },
     "empty": {
       "title": "Nu există backtesturi",
-      "message": "Rulați un backtest prin CLI sau API pentru a vedea rezultatele aici."
+      "message": "Folosiți Backtest nou sau rulați un backtest prin CLI sau API pentru a vedea rezultatele aici."
     },
     "noWallet": {
       "title": "Selectați un portofel"
@@ -58,6 +59,39 @@
       "invalidRunId": "ID rulare invalid — trebuie să fie UUID7 (primit \"{{id}}\").",
       "loadFailed": "Încărcarea rulării a eșuat: {{message}}",
       "notFound": "nu a fost găsit"
+    },
+    "results": {
+      "title": "Rezultate",
+      "missing": "Nu au fost înregistrate metrici de rezultat pentru această rulare.",
+      "noTrades": "Nu a fost închisă nicio tranzacție în timpul acestei rulări.",
+      "incompleteMetrics": "Unele metrici nu sunt disponibile pentru această rulare.",
+      "metrics": {
+        "totalPnl": "PnL realizat",
+        "finalEquity": "Capital final",
+        "maxEquity": "Capital maxim",
+        "maxDrawdown": "Scădere maximă",
+        "totalTrades": "Tranzacții închise",
+        "winningTrades": "Tranzacții câștigătoare",
+        "losingTrades": "Tranzacții pierzătoare",
+        "winRate": "Rată de succes",
+        "sharpeRatio": "Raport Sharpe",
+        "profitFactor": "Factor de profit",
+        "sortinoRatio": "Raport Sortino",
+        "cagr": "CAGR",
+        "calmarRatio": "Raport Calmar"
+      }
+    },
+    "failure": {
+      "title": "Backtest eșuat",
+      "unknownReason": "Nu a fost înregistrat niciun motiv al eșecului."
+    },
+    "cancelled": {
+      "title": "Backtest anulat",
+      "message": "Acest backtest a fost anulat înainte de finalizare."
+    },
+    "actions": {
+      "refresh": "Reîmprospătează",
+      "refreshHint": "Se actualizează automat cât timp rulează; reîmprospătează manual dacă starea pare învechită."
     }
   },
   "compare": {
