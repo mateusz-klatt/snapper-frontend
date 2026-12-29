@@ -333,7 +333,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose, ini
 
         if (first !== undefined) setInstrument(first)
       }
-    } else if (instrument !== null && selectedInstrument === undefined) {
+    } else if (!isClosingPosition && instrument !== null && selectedInstrument === undefined) {
       clearInvalidInstrument()
     }
   }, [
@@ -485,19 +485,11 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose, ini
       setPostOnly(false)
     }
 
-    if (
-      !isClosingPosition &&
-      leverage !== null &&
-      (!modeExchangeSupportsLeverage || selectedIsMarketDataOnly)
-    ) {
+    if (!isClosingPosition && leverage !== null && !modeExchangeSupportsLeverage) {
       setLeverage(null)
     }
 
-    if (
-      !isClosingPosition &&
-      reduceOnly &&
-      (!modeExchangeSupportsReduceOnly || selectedIsMarketDataOnly)
-    ) {
+    if (!isClosingPosition && reduceOnly && !modeExchangeSupportsReduceOnly) {
       setReduceOnly(false)
     }
   }, [
@@ -511,7 +503,6 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose, ini
     modeExchangeSupportsReduceOnly,
     postOnly,
     reduceOnly,
-    selectedIsMarketDataOnly,
   ])
 
   const handleExchangeChange = (value: string) => {
@@ -690,8 +681,6 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose, ini
   }
 
   const handleBack = () => {
-    if (review?.instrumentValid === false) clearInvalidInstrument()
-
     setReview(null)
   }
 

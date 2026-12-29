@@ -509,8 +509,10 @@ export const Positions: React.FC = () => {
       ? null
       : (positions.find(
           position =>
-            position.publicId === closeTarget.publicId &&
-            position.positionCyclePublicId === closeTarget.positionCyclePublicId &&
+            (closeTarget.positionCyclePublicId != null
+              ? position.positionCyclePublicId === closeTarget.positionCyclePublicId
+              : position.positionCyclePublicId == null &&
+                position.publicId === closeTarget.publicId) &&
             position.exchange === closeTarget.exchange &&
             position.mode === closeTarget.mode &&
             position.instrument === closeTarget.instrument &&

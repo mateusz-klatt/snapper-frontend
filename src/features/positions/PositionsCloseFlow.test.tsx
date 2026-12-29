@@ -392,4 +392,82 @@ describe('Positions short close end-to-end flow (real positionFromAPI + real New
     expect(screen.getByRole('button', { name: 'Review Order' })).toBeDisabled()
     expect(mockMutateAsync).not.toHaveBeenCalled()
   })
+
+  it('tracks the same position cycle across server row public_id updates without invalidating an unchanged review', async () => {
+    mockMutateAsync.mockResolvedValueOnce({})
+    const initialPosition = positionFromAPI(
+      apiShortPosition({
+        public_id: 'pos-row-1',
+        position_cycle_public_id: 'cycle-1',
+        quantity: -0.75,
+        average_price: 3200,
+      })
+    )
+
+    mockUsePositions.mockReturnValue({ data: [initialPosition], isLoading: false, isError: false })
+
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    })
+    const { rerender } = render(
+      <QueryClientProvider client={queryClient}>
+        <Positions />
+      </QueryClientProvider>
+    )
+
+    fireEvent.click(screen.getByTestId('close-position-ETH-USD-kraken-live'))
+    await userEvent.click(screen.getByRole('button', { name: 'Review Order' }))
+    expect(screen.getByRole('button', { name: 'Confirm Order' })).toBeEnabled()
+
+    const rekeyedSameSize = positionFromAPI(
+      apiShortPosition({
+        public_id: 'pos-row-2',
+        position_cycle_public_id: 'cycle-1',
+        quantity: -0.75,
+        average_price: 3215,
+      })
+    )
+
+    mockUsePositions.mockReturnValue({ data: [rekeyedSameSize], isLoading: false, isError: false })
+    rerender(
+      <QueryClientProvider client={queryClient}>
+        <Positions />
+      </QueryClientProvider>
+    )
+
+    expect(screen.queryByTestId('close-position-unavailable')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('close-size-changed')).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Confirm Order' })).toBeEnabled()
+
+    const rekeyedResized = positionFromAPI(
+      apiShortPosition({
+        public_id: 'pos-row-3',
+        position_cycle_public_id: 'cycle-1',
+        quantity: -0.4,
+        average_price: 3215,
+      })
+    )
+
+    mockUsePositions.mockReturnValue({ data: [rekeyedResized], isLoading: false, isError: false })
+    rerender(
+      <QueryClientProvider client={queryClient}>
+        <Positions />
+      </QueryClientProvider>
+    )
+
+    expect(screen.queryByTestId('close-position-unavailable')).not.toBeInTheDocument()
+    expect(screen.getByTestId('close-size-changed')).toBeInTheDocument()
+    expect(screen.getByLabelText('Quantity')).toHaveValue(0.4)
+
+    await userEvent.click(screen.getByRole('button', { name: 'Review Order' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Confirm Order' }))
+    expect(mockMutateAsync).toHaveBeenCalledWith(
+      expect.objectContaining({
+        wallet_public_id: 'wallet-live-2',
+        quantity: 0.4,
+        leverage: 2,
+        reduce_only: true,
+      })
+    )
+  })
 })

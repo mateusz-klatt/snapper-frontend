@@ -1517,8 +1517,13 @@ describe('NewOrderModal', () => {
         expect(screen.getByRole('button', { name: 'Confirm Order' })).toBeDisabled()
 
         await userEvent.click(screen.getByRole('button', { name: 'Back' }))
-        expect(screen.getByRole('button', { name: 'Review Order' })).toBeDisabled()
-        expect(screen.getByLabelText('Instrument')).toHaveValue('')
+        expect(screen.getByLabelText('Instrument')).toHaveValue('BTC-USD')
+        expect(screen.getByLabelText('Quantity')).toHaveValue(0.5)
+        expect(screen.getByLabelText('Price')).toHaveValue(50000)
+        expect(screen.getByRole('button', { name: 'Review Order' })).toBeEnabled()
+
+        await userEvent.click(screen.getByRole('button', { name: 'Review Order' }))
+        expect(screen.getByRole('button', { name: 'Confirm Order' })).toBeEnabled()
       } finally {
         mockHookState.instruments = previous
       }
@@ -2233,6 +2238,107 @@ describe('NewOrderModal', () => {
             reduce_only: true,
             quantity: 0.5,
             price: 50000,
+          })
+        )
+      } finally {
+        mockHookState.instruments = previous
+      }
+    })
+
+    it('keeps 2x leverage and Reduce Only when the catalog temporarily marks the instrument non-tradable', async () => {
+      const previous = mockHookState.instruments
+
+      mockMutateAsync.mockResolvedValueOnce({})
+
+      try {
+        const { rerender } = render(<NewOrderModal open={true} onClose={vi.fn()} />, {
+          wrapper: createWrapper(),
+        })
+
+        fireEvent.change(screen.getByLabelText('Wallet'), { target: { value: 'wallet-1' } })
+        fillLimitOrder()
+        fireEvent.change(screen.getByLabelText('Leverage'), { target: { value: '2' } })
+        await userEvent.click(screen.getByRole('checkbox', { name: 'Reduce Only' }))
+
+        mockHookState.instruments = { payload: [{ symbol: 'BTC-USD', can_trade: false }] }
+        rerender(<NewOrderModal open={true} onClose={vi.fn()} />)
+        expect(screen.queryByLabelText('Leverage')).not.toBeInTheDocument()
+        expect(screen.getByRole('button', { name: 'Review Order' })).toBeDisabled()
+
+        mockHookState.instruments = previous
+        rerender(<NewOrderModal open={true} onClose={vi.fn()} />)
+        expect(screen.getByLabelText('Leverage')).toHaveValue('2')
+        expect(screen.getByRole('checkbox', { name: 'Reduce Only' })).toBeChecked()
+        expect(screen.getByLabelText('Quantity')).toHaveValue(0.5)
+        expect(screen.getByLabelText('Price')).toHaveValue(50000)
+
+        await userEvent.click(screen.getByRole('button', { name: 'Review Order' }))
+        await userEvent.click(screen.getByRole('button', { name: 'Confirm Order' }))
+        expect(mockMutateAsync).toHaveBeenCalledWith(
+          expect.objectContaining({
+            leverage: 2,
+            reduce_only: true,
+            quantity: 0.5,
+            price: 50000,
+          })
+        )
+      } finally {
+        mockHookState.instruments = previous
+      }
+    })
+
+    it('keeps the locked close draft when clicking Back after a failed catalog load and lets the user re-review once it recovers', async () => {
+      const previous = mockHookState.instruments
+
+      mockMutateAsync.mockResolvedValueOnce({})
+
+      try {
+        const closePrefill = {
+          exchange: 'kraken',
+          instrumentSymbol: 'BTC-USD',
+          instrumentPublicId: 'BTC-USD',
+          walletPublicId: 'wallet-1',
+          side: 'buy' as const,
+          orderType: 'market' as const,
+          quantity: '0.75',
+          maxQuantity: 0.75,
+          positionIdentity: 'cycle-1',
+          leverage: 2 as const,
+          reduceOnly: true,
+          closingPosition: true,
+        }
+        const { rerender } = render(
+          <NewOrderModal open={true} onClose={vi.fn()} initialValues={closePrefill} />,
+          { wrapper: createWrapper() }
+        )
+
+        await userEvent.click(screen.getByRole('button', { name: 'Review Order' }))
+        expect(screen.getByRole('button', { name: 'Confirm Order' })).toBeEnabled()
+
+        mockHookState.instruments = { payload: [], isError: true }
+        rerender(<NewOrderModal open={true} onClose={vi.fn()} initialValues={closePrefill} />)
+        expect(screen.getByRole('button', { name: 'Confirm Order' })).toBeDisabled()
+
+        await userEvent.click(screen.getByRole('button', { name: 'Back' }))
+        expect(screen.getByLabelText('Quantity')).toHaveValue(0.75)
+        expect(screen.getByRole('button', { name: 'Review Order' })).toBeDisabled()
+
+        mockHookState.instruments = previous
+        rerender(<NewOrderModal open={true} onClose={vi.fn()} initialValues={closePrefill} />)
+        expect(screen.getByLabelText('Instrument')).toHaveValue('BTC-USD')
+        expect(screen.getByLabelText('Quantity')).toHaveValue(0.75)
+        expect(screen.getByLabelText('Leverage')).toHaveValue('2')
+        expect(screen.getByRole('checkbox', { name: 'Reduce Only' })).toBeChecked()
+        expect(screen.getByRole('button', { name: 'Review Order' })).toBeEnabled()
+
+        await userEvent.click(screen.getByRole('button', { name: 'Review Order' }))
+        await userEvent.click(screen.getByRole('button', { name: 'Confirm Order' }))
+        expect(mockMutateAsync).toHaveBeenCalledWith(
+          expect.objectContaining({
+            instrument: 'BTC-USD',
+            quantity: 0.75,
+            leverage: 2,
+            reduce_only: true,
           })
         )
       } finally {
