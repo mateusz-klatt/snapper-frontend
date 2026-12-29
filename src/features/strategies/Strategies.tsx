@@ -618,13 +618,9 @@ export const Strategies: React.FC = () => {
     return nameMatch && statusMatch
   })
 
-  const handleToggleShowBuiltin = (): void => {
-    if (showBuiltin === null) {
-      return
-    }
-
+  const handleToggleShowBuiltin = (currentShowBuiltin: boolean): void => {
     runIfAllowed([Permission.CONFIGURE_STRATEGIES], () => {
-      setStrategyVisibility.mutate(!showBuiltin, {
+      setStrategyVisibility.mutate(!currentShowBuiltin, {
         onError: (error: Error) => {
           toast.error(t('page.visibilityUpdateFailed', { message: error.message }), {
             duration: 5000,
@@ -686,7 +682,7 @@ export const Strategies: React.FC = () => {
             role='switch'
             aria-checked={showBuiltin}
             data-testid='toggle-show-builtin-strategies'
-            onClick={handleToggleShowBuiltin}
+            onClick={() => handleToggleShowBuiltin(showBuiltin)}
             disabled={readOnly || setStrategyVisibility.isPending}
             className='flex shrink-0 items-center gap-2 rounded-lg border border-dark-600 bg-alpine-50 px-3 py-2 text-xs font-medium text-alpine-900 transition-colors hover:bg-dark-700 disabled:cursor-not-allowed disabled:opacity-50'
           >
