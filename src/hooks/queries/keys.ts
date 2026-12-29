@@ -131,6 +131,11 @@ export const queryKeys = {
   liveTradingModeForEpoch: (epoch: number) => ['live-trading-mode', epoch] as const,
   liveHaltStatus: ['live-halt', 'status'] as const,
   liveHaltStatusForEpoch: (epoch: number) => ['live-halt', 'status', epoch] as const,
+  futuresKeeperOwnerState: (walletPublicId?: string | null) =>
+    ['futures-keeper', 'owner-state', walletPublicId ?? null] as const,
+  futuresKeeperOwnerStateAll: ['futures-keeper', 'owner-state'] as const,
+  futuresKeeperRequest: (requestPublicId: string | null) =>
+    ['futures-keeper', 'request', requestPublicId] as const,
   settingCategories: (asOf: string | null) => ['settings', 'categories', asOf] as const,
   users: (includeInactive: boolean, asOf: string | null) =>
     ['users', includeInactive, asOf] as const,
