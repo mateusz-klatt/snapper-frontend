@@ -37,7 +37,7 @@
     },
     "empty": {
       "title": "Engar bakprófanir",
-      "message": "Keyrðu bakprófun í gegnum CLI eða API til að sjá niðurstöður hér."
+      "message": "Notaðu Ný bakprófun eða keyrðu bakprófun í gegnum CLI eða API til að sjá niðurstöður hér."
     },
     "noWallet": {
       "title": "Veldu veski"
@@ -58,6 +58,35 @@
       "invalidRunId": "Ógilt keyrslu-ID — verður að vera UUID7 (fékk „{{id}}“).",
       "loadFailed": "Mistókst að hlaða keyrslu: {{message}}",
       "notFound": "fannst ekki"
+    },
+    "results": {
+      "title": "Niðurstöður",
+      "missing": "Engar niðurstöðumælingar voru skráðar fyrir þessa keyrslu.",
+      "noTrades": "Engin viðskipti voru framkvæmd í þessari keyrslu.",
+      "incompleteMetrics": "Sumar mælingar voru ekki skráðar fyrir þessa keyrslu.",
+      "metrics": {
+        "totalPnl": "Heildar-PnL",
+        "finalEquity": "Lokaeigið fé",
+        "maxEquity": "Hámarkseigið fé",
+        "maxDrawdown": "Hámarkslækkun",
+        "totalTrades": "Heildarviðskipti",
+        "winningTrades": "Vinningsviðskipti",
+        "losingTrades": "Tapviðskipti",
+        "winRate": "Vinningshlutfall",
+        "sharpeRatio": "Sharpe-hlutfall",
+        "profitFactor": "Hagnaðarstuðull",
+        "sortinoRatio": "Sortino-hlutfall",
+        "cagr": "CAGR",
+        "calmarRatio": "Calmar-hlutfall"
+      }
+    },
+    "failure": {
+      "title": "Bakprófun mistókst",
+      "unknownReason": "Engin ástæða bilunar var skráð."
+    },
+    "cancelled": {
+      "title": "Bakprófun hætt við",
+      "message": "Hætt var við þessa bakprófun áður en henni lauk."
     }
   },
   "compare": {

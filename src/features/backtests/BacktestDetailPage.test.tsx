@@ -5,27 +5,12 @@ import type { ReactNode } from 'react'
 import { BacktestDetailPage } from './BacktestDetailPage'
 import { getBacktest } from '../../lib/api/backtests'
 
-vi.mock('./hooks/useBacktestProgressSubscription', () => ({
-  useBacktestProgressSubscription: (runId: string | null) => {
-    if (!runId) return null
+const progressMock = vi.hoisted(() => ({
+  useSnapshot: vi.fn(),
+}))
 
-    return {
-      type: 'backtest_progress',
-      sequence_id: 1,
-      public_id: 'p1',
-      timestamp: '2026-01-01T00:00:00Z',
-      session_id: 's1',
-      run_public_id: runId,
-      wallet_public_id: 'w1',
-      event: 'progress',
-      candles_done: 1,
-      total_candles: 10,
-      signals_count: 0,
-      trades_count: 0,
-      equity: 100,
-      progress_pct: 0.1,
-    }
-  },
+vi.mock('./hooks/useBacktestProgressSubscription', () => ({
+  useBacktestProgressSubscription: (runId: string | null) => progressMock.useSnapshot(runId),
 }))
 
 vi.mock('../../lib/api/backtests', () => ({
@@ -41,6 +26,46 @@ vi.mock('./CompareLauncher', () => ({
 }))
 
 const VALID_RUN = '01948f94-1234-7abc-8def-1234567890ab'
+
+const makeProgressSnapshot = (runId: string) => ({
+  type: 'backtest_progress',
+  sequence_id: 1,
+  public_id: 'p1',
+  timestamp: '2026-01-01T00:00:00Z',
+  session_id: 's1',
+  run_public_id: runId,
+  wallet_public_id: 'w1',
+  event: 'progress',
+  candles_done: 1,
+  total_candles: 10,
+  signals_count: 0,
+  trades_count: 0,
+  equity: 100,
+  progress_pct: 0.1,
+})
+
+const makeResult = (overrides: Record<string, unknown> = {}) => ({
+  total_trades: 9,
+  winning_trades: 6,
+  losing_trades: 3,
+  total_pnl: 1250.5,
+  max_drawdown: 0.125,
+  sharpe_ratio: 1.85,
+  win_rate: 0.6667,
+  profit_factor: 2.4,
+  final_equity: 11250.5,
+  max_equity: 11800,
+  sortino_ratio: 2.3,
+  cagr: 0.345,
+  calmar_ratio: 2.76,
+  expectancy: 138.94,
+  avg_trade_pnl: 138.94,
+  max_drawdown_duration_seconds: 86400,
+  exposure_ratio: 0.45,
+  turnover_ratio: 3.1,
+  extra_metrics: {},
+  ...overrides,
+})
 
 const makeRunPayload = (overrides: Record<string, unknown> = {}) => ({
   type: 'backtest_run' as const,
@@ -75,6 +100,9 @@ const renderWithQuery = (ui: ReactNode) => {
 describe('BacktestDetailPage', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    progressMock.useSnapshot.mockImplementation((runId: string | null) =>
+      runId ? makeProgressSnapshot(runId) : null
+    )
   })
   it('shows error when runPublicId is not a UUID7 + suppresses the fetch', () => {
     renderWithQuery(<BacktestDetailPage runPublicId='not-a-uuid' />)
@@ -160,5 +188,174 @@ describe('BacktestDetailPage', () => {
     renderWithQuery(<BacktestDetailPage runPublicId={VALID_RUN} />)
     expect(await screen.findByTestId('compare-launcher-mount')).toBeTruthy()
     expect(screen.queryByText('Cross-asset attribution')).toBeNull()
+  })
+  it('shows inline results without socket events on a completed run and hides progress placeholder', async () => {
+    progressMock.useSnapshot.mockReturnValue(null)
+    ;(getBacktest as ReturnType<typeof vi.fn>).mockResolvedValue({
+      type: 'backtest_run_response',
+      payload: makeRunPayload({ status: 'completed', result: makeResult() }),
+    })
+    renderWithQuery(<BacktestDetailPage runPublicId={VALID_RUN} />)
+
+    expect(await screen.findByTestId('backtest-results-panel')).toBeDefined()
+    expect(screen.queryByText(/Waiting for progress/i)).toBeNull()
+    expect(screen.queryByTestId('backtest-zero-trades-notice')).toBeNull()
+    expect(screen.queryByTestId('backtest-incomplete-metrics-notice')).toBeNull()
+    expect(screen.getByTestId('bt-metric-totalPnl').textContent).toContain('1,250.50')
+    expect(screen.getByTestId('bt-metric-totalPnl').querySelector('.text-gain-700')).not.toBeNull()
+    expect(screen.getByTestId('bt-metric-finalEquity').textContent).toContain('11,250.50')
+    expect(screen.getByTestId('bt-metric-maxDrawdown').textContent).toContain('12.50 %')
+    expect(screen.getByTestId('bt-metric-totalTrades').textContent).toContain('9')
+    expect(screen.getByTestId('bt-metric-winRate').textContent).toContain('66.67 %')
+    expect(screen.getByTestId('bt-metric-sharpeRatio').textContent).toContain('1.85')
+    expect(screen.getByTestId('bt-metric-profitFactor').textContent).toContain('2.40')
+    expect(screen.getByTestId('bt-metric-cagr').textContent).toContain('34.50 %')
+  })
+  it('tones negative total PnL as a loss', async () => {
+    progressMock.useSnapshot.mockReturnValue(null)
+    ;(getBacktest as ReturnType<typeof vi.fn>).mockResolvedValue({
+      type: 'backtest_run_response',
+      payload: makeRunPayload({
+        status: 'completed',
+        result: makeResult({ total_pnl: -300.25, final_equity: 9699.75 }),
+      }),
+    })
+    renderWithQuery(<BacktestDetailPage runPublicId={VALID_RUN} />)
+
+    const pnlCard = await screen.findByTestId('bt-metric-totalPnl')
+
+    expect(pnlCard.textContent).toContain('-300.25')
+    expect(pnlCard.querySelector('.text-loss-700')).not.toBeNull()
+  })
+  it('renders completed zero-trade results with explicit notice and no progress placeholder', async () => {
+    progressMock.useSnapshot.mockReturnValue(null)
+    ;(getBacktest as ReturnType<typeof vi.fn>).mockResolvedValue({
+      type: 'backtest_run_response',
+      payload: makeRunPayload({
+        status: 'completed',
+        result: makeResult({
+          total_trades: 0,
+          winning_trades: 0,
+          losing_trades: 0,
+          total_pnl: 0,
+          max_drawdown: 0,
+          final_equity: 10000,
+          max_equity: 10000,
+          sharpe_ratio: null,
+          win_rate: null,
+          profit_factor: null,
+          sortino_ratio: null,
+          cagr: null,
+          calmar_ratio: null,
+        }),
+      }),
+    })
+    renderWithQuery(<BacktestDetailPage runPublicId={VALID_RUN} />)
+
+    expect(await screen.findByTestId('backtest-zero-trades-notice')).toBeDefined()
+    expect(screen.getByTestId('backtest-incomplete-metrics-notice')).toBeDefined()
+    expect(screen.queryByText(/Waiting for progress/i)).toBeNull()
+    expect(screen.getByTestId('bt-metric-totalTrades').textContent).toContain('0')
+    expect(screen.getByTestId('bt-metric-winRate').textContent).toContain('—')
+    expect(screen.getByTestId('bt-metric-sharpeRatio').textContent).toContain('—')
+    expect(
+      screen.getByTestId('bt-metric-totalPnl').querySelector('.text-alpine-900')
+    ).not.toBeNull()
+  })
+  it('renders incomplete-metrics notice for non-finite or missing optional metrics', async () => {
+    progressMock.useSnapshot.mockReturnValue(null)
+    ;(getBacktest as ReturnType<typeof vi.fn>).mockResolvedValue({
+      type: 'backtest_run_response',
+      payload: makeRunPayload({
+        status: 'completed',
+        result: makeResult({
+          total_trades: 5,
+          profit_factor: Number.POSITIVE_INFINITY,
+          win_rate: null,
+          sortino_ratio: undefined,
+        }),
+      }),
+    })
+    renderWithQuery(<BacktestDetailPage runPublicId={VALID_RUN} />)
+
+    expect(await screen.findByTestId('backtest-incomplete-metrics-notice')).toBeDefined()
+    expect(screen.queryByTestId('backtest-zero-trades-notice')).toBeNull()
+    expect(screen.getByTestId('bt-metric-profitFactor').textContent).toContain('—')
+    expect(screen.getByTestId('bt-metric-winRate').textContent).toContain('—')
+    expect(screen.getByTestId('bt-metric-sortinoRatio').textContent).toContain('—')
+  })
+  it('renders missing-result notice on a completed run without inline result', async () => {
+    progressMock.useSnapshot.mockReturnValue(null)
+    ;(getBacktest as ReturnType<typeof vi.fn>).mockResolvedValue({
+      type: 'backtest_run_response',
+      payload: makeRunPayload({ status: 'completed', result: null }),
+    })
+    renderWithQuery(<BacktestDetailPage runPublicId={VALID_RUN} />)
+
+    expect(await screen.findByTestId('backtest-results-missing')).toBeDefined()
+    expect(screen.queryByText(/Waiting for progress/i)).toBeNull()
+  })
+  it('renders recorded failure reason without progress placeholder on a fresh failed page', async () => {
+    progressMock.useSnapshot.mockReturnValue(null)
+    ;(getBacktest as ReturnType<typeof vi.fn>).mockResolvedValue({
+      type: 'backtest_run_response',
+      payload: makeRunPayload({ status: 'failed', error: 'No candle data in range' }),
+    })
+    renderWithQuery(<BacktestDetailPage runPublicId={VALID_RUN} />)
+
+    const alert = await screen.findByTestId('backtest-failure-panel')
+
+    expect(alert.getAttribute('role')).toBe('alert')
+    expect(alert.textContent).toContain('Backtest failed')
+    expect(alert.textContent).toContain('No candle data in range')
+    expect(screen.queryByText(/Waiting for progress/i)).toBeNull()
+  })
+  it('renders fallback failure message when error is blank or missing', async () => {
+    progressMock.useSnapshot.mockReturnValue(null)
+    ;(getBacktest as ReturnType<typeof vi.fn>).mockResolvedValue({
+      type: 'backtest_run_response',
+      payload: makeRunPayload({ status: 'failed', error: '   ' }),
+    })
+    renderWithQuery(<BacktestDetailPage runPublicId={VALID_RUN} />)
+
+    const alert = await screen.findByTestId('backtest-failure-panel')
+
+    expect(alert.textContent).toContain('No failure reason was recorded.')
+  })
+  it('renders cancelled panel with and without reason and hides progress placeholder', async () => {
+    progressMock.useSnapshot.mockReturnValue(null)
+    ;(getBacktest as ReturnType<typeof vi.fn>).mockResolvedValueOnce({
+      type: 'backtest_run_response',
+      payload: makeRunPayload({ status: 'cancelled', error: 'Stopped by operator' }),
+    })
+    const { unmount } = renderWithQuery(<BacktestDetailPage runPublicId={VALID_RUN} />)
+
+    const panel = await screen.findByTestId('backtest-cancelled-panel')
+
+    expect(panel.textContent).toContain('Backtest cancelled')
+    expect(panel.textContent).toContain('Stopped by operator')
+    expect(screen.queryByText(/Waiting for progress/i)).toBeNull()
+    unmount()
+    ;(getBacktest as ReturnType<typeof vi.fn>).mockResolvedValueOnce({
+      type: 'backtest_run_response',
+      payload: makeRunPayload({ status: 'cancelled', error: null }),
+    })
+    renderWithQuery(<BacktestDetailPage runPublicId={VALID_RUN} />)
+
+    const defaultPanel = await screen.findByTestId('backtest-cancelled-panel')
+
+    expect(defaultPanel.textContent).toContain('This backtest was cancelled before completion.')
+  })
+  it('keeps the progress bar visible for active running runs without socket events', async () => {
+    progressMock.useSnapshot.mockReturnValue(null)
+    ;(getBacktest as ReturnType<typeof vi.fn>).mockResolvedValue({
+      type: 'backtest_run_response',
+      payload: makeRunPayload({ status: 'running' }),
+    })
+    renderWithQuery(<BacktestDetailPage runPublicId={VALID_RUN} />)
+
+    expect(await screen.findByText(/Waiting for progress/i)).toBeDefined()
+    expect(screen.queryByTestId('backtest-results-panel')).toBeNull()
+    expect(screen.queryByTestId('backtest-failure-panel')).toBeNull()
   })
 })

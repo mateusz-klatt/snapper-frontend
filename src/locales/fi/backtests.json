@@ -37,7 +37,7 @@
     },
     "empty": {
       "title": "Ei backtestejä",
-      "message": "Aja backtest CLI:llä tai API:n kautta nähdäksesi tulokset täällä."
+      "message": "Käytä Uusi backtest tai aja backtest CLI:llä tai API:n kautta nähdäksesi tulokset täällä."
     },
     "noWallet": {
       "title": "Valitse lompakko"
@@ -58,6 +58,35 @@
       "invalidRunId": "Virheellinen ajon ID — oltava UUID7 (saatu \"{{id}}\").",
       "loadFailed": "Ajon lataus epäonnistui: {{message}}",
       "notFound": "ei löytynyt"
+    },
+    "results": {
+      "title": "Tulokset",
+      "missing": "Tälle ajolle ei tallennettu tulosmittareita.",
+      "noTrades": "Tässä ajossa ei tehty yhtään kauppaa.",
+      "incompleteMetrics": "Kaikkia mittareita ei tallennettu tälle ajolle.",
+      "metrics": {
+        "totalPnl": "Kokonais-PnL",
+        "finalEquity": "Loppupääoma",
+        "maxEquity": "Enimmäispääoma",
+        "maxDrawdown": "Suurin lasku",
+        "totalTrades": "Kauppoja yhteensä",
+        "winningTrades": "Voittavat kaupat",
+        "losingTrades": "Tappiolliset kaupat",
+        "winRate": "Voittoaste",
+        "sharpeRatio": "Sharpe-luku",
+        "profitFactor": "Tuottokerroin",
+        "sortinoRatio": "Sortino-luku",
+        "cagr": "CAGR",
+        "calmarRatio": "Calmar-luku"
+      }
+    },
+    "failure": {
+      "title": "Backtest epäonnistui",
+      "unknownReason": "Epäonnistumisen syytä ei tallennettu."
+    },
+    "cancelled": {
+      "title": "Backtest peruutettiin",
+      "message": "Tämä backtest peruutettiin ennen valmistumista."
     }
   },
   "compare": {

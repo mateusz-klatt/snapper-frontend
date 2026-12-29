@@ -37,7 +37,7 @@
     },
     "empty": {
       "title": "Keine Backtestläufe",
-      "message": "Führen Sie einen Backtestlauf über die CLI oder API aus, um hier Ergebnisse zu sehen."
+      "message": "Verwenden Sie Neuer Backtest oder führen Sie einen Backtestlauf über die CLI oder API aus, um hier Ergebnisse zu sehen."
     },
     "noWallet": {
       "title": "Wallet auswählen"
@@ -58,6 +58,35 @@
       "invalidRunId": "Ungültige Lauf-ID — muss eine UUID7 sein (erhalten \"{{id}}\").",
       "loadFailed": "Lauf konnte nicht geladen werden: {{message}}",
       "notFound": "nicht gefunden"
+    },
+    "results": {
+      "title": "Ergebnisse",
+      "missing": "Für diesen Lauf wurden keine Ergebniskennzahlen aufgezeichnet.",
+      "noTrades": "In diesem Lauf wurden keine Trades ausgeführt.",
+      "incompleteMetrics": "Einige Kennzahlen wurden für diesen Lauf nicht aufgezeichnet.",
+      "metrics": {
+        "totalPnl": "Gesamt-PnL",
+        "finalEquity": "Endkapital",
+        "maxEquity": "Höchstkapital",
+        "maxDrawdown": "Max. Drawdown",
+        "totalTrades": "Trades gesamt",
+        "winningTrades": "Gewinn-Trades",
+        "losingTrades": "Verlust-Trades",
+        "winRate": "Trefferquote",
+        "sharpeRatio": "Sharpe-Ratio",
+        "profitFactor": "Profitfaktor",
+        "sortinoRatio": "Sortino-Ratio",
+        "cagr": "CAGR",
+        "calmarRatio": "Calmar-Ratio"
+      }
+    },
+    "failure": {
+      "title": "Backtest fehlgeschlagen",
+      "unknownReason": "Es wurde kein Fehlergrund aufgezeichnet."
+    },
+    "cancelled": {
+      "title": "Backtest abgebrochen",
+      "message": "Dieser Backtest wurde vor Abschluss abgebrochen."
     }
   },
   "compare": {

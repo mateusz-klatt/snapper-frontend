@@ -37,7 +37,7 @@
     },
     "empty": {
       "title": "Tidak ada backtest",
-      "message": "Jalankan backtest melalui CLI atau API untuk melihat hasilnya di sini."
+      "message": "Gunakan Backtest baru atau jalankan backtest melalui CLI atau API untuk melihat hasilnya di sini."
     },
     "noWallet": {
       "title": "Pilih dompet"
@@ -58,6 +58,35 @@
       "invalidRunId": "ID sesi tidak valid — harus berupa UUID7 (menerima \"{{id}}\").",
       "loadFailed": "Gagal memuat sesi: {{message}}",
       "notFound": "tidak ditemukan"
+    },
+    "results": {
+      "title": "Hasil",
+      "missing": "Tidak ada metrik hasil yang dicatat untuk pengujian ini.",
+      "noTrades": "Tidak ada transaksi yang dieksekusi dalam pengujian ini.",
+      "incompleteMetrics": "Beberapa metrik tidak dicatat untuk pengujian ini.",
+      "metrics": {
+        "totalPnl": "Total PnL",
+        "finalEquity": "Ekuitas akhir",
+        "maxEquity": "Ekuitas maks.",
+        "maxDrawdown": "Drawdown maks.",
+        "totalTrades": "Total transaksi",
+        "winningTrades": "Transaksi untung",
+        "losingTrades": "Transaksi rugi",
+        "winRate": "Rasio menang",
+        "sharpeRatio": "Rasio Sharpe",
+        "profitFactor": "Faktor profit",
+        "sortinoRatio": "Rasio Sortino",
+        "cagr": "CAGR",
+        "calmarRatio": "Rasio Calmar"
+      }
+    },
+    "failure": {
+      "title": "Backtest gagal",
+      "unknownReason": "Tidak ada alasan kegagalan yang dicatat."
+    },
+    "cancelled": {
+      "title": "Backtest dibatalkan",
+      "message": "Backtest ini dibatalkan sebelum selesai."
     }
   },
   "compare": {

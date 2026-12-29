@@ -37,7 +37,7 @@
     },
     "empty": {
       "title": "Nema backtestova",
-      "message": "Pokrenite backtest preko CLI-ja ili API-ja za prikaz rezultata ovdje."
+      "message": "Upotrijebite Novi backtest ili pokrenite backtest preko CLI-ja ili API-ja za prikaz rezultata ovdje."
     },
     "noWallet": {
       "title": "Odaberite novčanik"
@@ -58,6 +58,35 @@
       "invalidRunId": "Nevaljan run id — mora biti UUID7 (dobiveno \"{{id}}\").",
       "loadFailed": "Učitavanje runa nije uspjelo: {{message}}",
       "notFound": "nije pronađeno"
+    },
+    "results": {
+      "title": "Rezultati",
+      "missing": "Za ovo pokretanje nisu zabilježene metrike rezultata.",
+      "noTrades": "U ovom pokretanju nisu izvršene trgovine.",
+      "incompleteMetrics": "Neke metrike nisu zabilježene za ovo pokretanje.",
+      "metrics": {
+        "totalPnl": "Ukupni PnL",
+        "finalEquity": "Konačni kapital",
+        "maxEquity": "Najveći kapital",
+        "maxDrawdown": "Najveći pad",
+        "totalTrades": "Ukupno trgovina",
+        "winningTrades": "Dobitne trgovine",
+        "losingTrades": "Gubitne trgovine",
+        "winRate": "Stopa dobitka",
+        "sharpeRatio": "Sharpeov omjer",
+        "profitFactor": "Faktor profita",
+        "sortinoRatio": "Sortinov omjer",
+        "cagr": "CAGR",
+        "calmarRatio": "Calmarov omjer"
+      }
+    },
+    "failure": {
+      "title": "Backtest nije uspio",
+      "unknownReason": "Razlog neuspjeha nije zabilježen."
+    },
+    "cancelled": {
+      "title": "Backtest je otkazan",
+      "message": "Ovaj backtest je otkazan prije dovršetka."
     }
   },
   "compare": {

@@ -37,7 +37,7 @@
     },
     "empty": {
       "title": "Backtestu nav",
-      "message": "Palaidiet backtestu caur CLI vai API, lai šeit redzētu rezultātus."
+      "message": "Izmantojiet Jauns backtests vai palaidiet backtestu caur CLI vai API, lai šeit redzētu rezultātus."
     },
     "noWallet": {
       "title": "Izvēlieties maku"
@@ -58,6 +58,35 @@
       "invalidRunId": "Nederīgs izpildes ID — jābūt UUID7 (saņemts “{{id}}”).",
       "loadFailed": "Neizdevās ielādēt izpildi: {{message}}",
       "notFound": "nav atrasts"
+    },
+    "results": {
+      "title": "Rezultāti",
+      "missing": "Šai izpildei netika reģistrēti rezultātu rādītāji.",
+      "noTrades": "Šajā izpildē netika veikts neviens darījums.",
+      "incompleteMetrics": "Daži rādītāji šai izpildei netika reģistrēti.",
+      "metrics": {
+        "totalPnl": "Kopējais PnL",
+        "finalEquity": "Beigu kapitāls",
+        "maxEquity": "Maks. kapitāls",
+        "maxDrawdown": "Maks. kritums",
+        "totalTrades": "Kopējais darījumu skaits",
+        "winningTrades": "Pelnoši darījumi",
+        "losingTrades": "Zaudējoši darījumi",
+        "winRate": "Uzvaras koeficients",
+        "sharpeRatio": "Šārpa attiecība",
+        "profitFactor": "Peļņas faktors",
+        "sortinoRatio": "Sortino attiecība",
+        "cagr": "CAGR",
+        "calmarRatio": "Kalmara attiecība"
+      }
+    },
+    "failure": {
+      "title": "Backtests neizdevās",
+      "unknownReason": "Kļūmes iemesls netika reģistrēts."
+    },
+    "cancelled": {
+      "title": "Backtests atcelts",
+      "message": "Šis backtests tika atcelts pirms pabeigšanas."
     }
   },
   "compare": {

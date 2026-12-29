@@ -37,7 +37,7 @@
     },
     "empty": {
       "title": "Backtestų nėra",
-      "message": "Paleiskite backtestą per CLI arba API, kad rezultatai būtų rodomi čia."
+      "message": "Naudokite Naujas backtestas arba paleiskite backtestą per CLI arba API, kad rezultatai būtų rodomi čia."
     },
     "noWallet": {
       "title": "Pasirinkite piniginę"
@@ -58,6 +58,35 @@
       "invalidRunId": "Netinkamas vykdymo ID — turi būti UUID7 (gauta „{{id}}“).",
       "loadFailed": "Nepavyko įkelti vykdymo: {{message}}",
       "notFound": "nerasta"
+    },
+    "results": {
+      "title": "Rezultatai",
+      "missing": "Šiam vykdymui nebuvo užfiksuoti rezultatų rodikliai.",
+      "noTrades": "Šiame vykdyme nebuvo įvykdyta jokių sandorių.",
+      "incompleteMetrics": "Kai kurie rodikliai šiam vykdymui nebuvo užfiksuoti.",
+      "metrics": {
+        "totalPnl": "Bendras PnL",
+        "finalEquity": "Galutinis kapitalas",
+        "maxEquity": "Didžiausias kapitalas",
+        "maxDrawdown": "Didžiausias nuosmukis",
+        "totalTrades": "Iš viso sandorių",
+        "winningTrades": "Pelningi sandoriai",
+        "losingTrades": "Nuostolingi sandoriai",
+        "winRate": "Sėkmės rodiklis",
+        "sharpeRatio": "Sharpe santykis",
+        "profitFactor": "Pelno koeficientas",
+        "sortinoRatio": "Sortino santykis",
+        "cagr": "CAGR",
+        "calmarRatio": "Calmar santykis"
+      }
+    },
+    "failure": {
+      "title": "Backtestas nepavyko",
+      "unknownReason": "Klaidos priežastis nebuvo užfiksuota."
+    },
+    "cancelled": {
+      "title": "Backtestas atšauktas",
+      "message": "Šis backtestas buvo atšauktas prieš jį užbaigiant."
     }
   },
   "compare": {

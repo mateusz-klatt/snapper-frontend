@@ -37,7 +37,7 @@
     },
     "empty": {
       "title": "没有回测",
-      "message": "通过 CLI 或 API 运行回测后，可在这里查看结果。"
+      "message": "使用新建回测，或通过 CLI 或 API 运行回测后，可在这里查看结果。"
     },
     "noWallet": {
       "title": "选择钱包"
@@ -58,6 +58,35 @@
       "invalidRunId": "无效 run id — 必须是 UUID7 (收到 \"{{id}}\")。",
       "loadFailed": "加载运行失败: {{message}}",
       "notFound": "未找到"
+    },
+    "results": {
+      "title": "结果",
+      "missing": "本次运行未记录结果指标。",
+      "noTrades": "本次运行未执行任何交易。",
+      "incompleteMetrics": "本次运行有部分指标未记录。",
+      "metrics": {
+        "totalPnl": "总盈亏",
+        "finalEquity": "最终权益",
+        "maxEquity": "最高权益",
+        "maxDrawdown": "最大回撤",
+        "totalTrades": "总交易次数",
+        "winningTrades": "盈利交易",
+        "losingTrades": "亏损交易",
+        "winRate": "胜率",
+        "sharpeRatio": "夏普比率",
+        "profitFactor": "盈亏比",
+        "sortinoRatio": "索提诺比率",
+        "cagr": "CAGR",
+        "calmarRatio": "卡尔玛比率"
+      }
+    },
+    "failure": {
+      "title": "回测失败",
+      "unknownReason": "未记录失败原因。"
+    },
+    "cancelled": {
+      "title": "回测已取消",
+      "message": "此回测在完成前已取消。"
     }
   },
   "compare": {

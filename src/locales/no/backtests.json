@@ -37,7 +37,7 @@
     },
     "empty": {
       "title": "Ingen backtests",
-      "message": "Kjør en backtest via CLI eller API for å se resultater her."
+      "message": "Bruk Ny backtest eller kjør en backtest via CLI eller API for å se resultater her."
     },
     "noWallet": {
       "title": "Velg en lommebok"
@@ -58,6 +58,35 @@
       "invalidRunId": "Ugyldig run-ID — må være en UUID7 (fikk \"{{id}}\").",
       "loadFailed": "Kunne ikke laste kjøring: {{message}}",
       "notFound": "ikke funnet"
+    },
+    "results": {
+      "title": "Resultater",
+      "missing": "Ingen resultatmålinger ble registrert for denne kjøringen.",
+      "noTrades": "Ingen handler ble utført i denne kjøringen.",
+      "incompleteMetrics": "Noen målinger ble ikke registrert for denne kjøringen.",
+      "metrics": {
+        "totalPnl": "Total PnL",
+        "finalEquity": "Sluttegenkapital",
+        "maxEquity": "Maks egenkapital",
+        "maxDrawdown": "Maks nedgang",
+        "totalTrades": "Totalt antall handler",
+        "winningTrades": "Vinnende handler",
+        "losingTrades": "Tapende handler",
+        "winRate": "Gevinstrate",
+        "sharpeRatio": "Sharpe-ratio",
+        "profitFactor": "Profittfaktor",
+        "sortinoRatio": "Sortino-ratio",
+        "cagr": "CAGR",
+        "calmarRatio": "Calmar-ratio"
+      }
+    },
+    "failure": {
+      "title": "Backtest mislyktes",
+      "unknownReason": "Ingen feilårsak ble registrert."
+    },
+    "cancelled": {
+      "title": "Backtest avbrutt",
+      "message": "Denne backtesten ble avbrutt før den var ferdig."
     }
   },
   "compare": {

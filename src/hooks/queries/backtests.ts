@@ -62,6 +62,28 @@ export const useBacktestRunsByConfigHash = (configHash: string | null, limit: nu
   })
 }
 
+const ACTIVE_BACKTEST_STATUSES = new Set(['pending', 'running'])
+const ACTIVE_BACKTEST_REFRESH_INTERVAL_MS = 3_000
+const MAX_ACTIVE_BACKTEST_REFRESHES = 40
+
+const getActiveBacktestRefetchInterval = (query: {
+  state: {
+    data?: { payload?: { status?: string } | null } | undefined
+    dataUpdateCount: number
+    status: string
+  }
+}): number | false => {
+  if (query.state.status !== 'success') return false
+
+  const status = query.state.data?.payload?.status
+
+  if (!status || !ACTIVE_BACKTEST_STATUSES.has(status)) return false
+
+  if (query.state.dataUpdateCount >= MAX_ACTIVE_BACKTEST_REFRESHES) return false
+
+  return ACTIVE_BACKTEST_REFRESH_INTERVAL_MS
+}
+
 export const useBacktest = (runId: string | undefined) => {
   const scope = useBacktestReadScope()
 
@@ -69,6 +91,7 @@ export const useBacktest = (runId: string | undefined) => {
     queryKey: queryKeys.backtest(runId, scope),
     queryFn: () => getBacktest(runId as string),
     enabled: !!runId,
+    refetchInterval: getActiveBacktestRefetchInterval,
   })
 }
 

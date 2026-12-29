@@ -37,7 +37,7 @@
     },
     "empty": {
       "title": "Aucun backtest",
-      "message": "Lancez un backtest via la CLI ou l'API pour voir les résultats ici."
+      "message": "Utilisez Nouveau backtest ou lancez un backtest via la CLI ou l'API pour voir les résultats ici."
     },
     "noWallet": {
       "title": "Sélectionner un portefeuille"
@@ -58,6 +58,35 @@
       "invalidRunId": "Identifiant d'exécution invalide — un UUID7 est requis (reçu \"{{id}}\").",
       "loadFailed": "Échec du chargement de l'exécution : {{message}}",
       "notFound": "introuvable"
+    },
+    "results": {
+      "title": "Résultats",
+      "missing": "Aucune métrique de résultat n'a été enregistrée pour cette exécution.",
+      "noTrades": "Aucune transaction n'a été exécutée lors de cette exécution.",
+      "incompleteMetrics": "Certaines métriques n'ont pas été enregistrées pour cette exécution.",
+      "metrics": {
+        "totalPnl": "PnL total",
+        "finalEquity": "Capital final",
+        "maxEquity": "Capital maximal",
+        "maxDrawdown": "Drawdown maximal",
+        "totalTrades": "Transactions totales",
+        "winningTrades": "Transactions gagnantes",
+        "losingTrades": "Transactions perdantes",
+        "winRate": "Taux de réussite",
+        "sharpeRatio": "Ratio de Sharpe",
+        "profitFactor": "Facteur de profit",
+        "sortinoRatio": "Ratio de Sortino",
+        "cagr": "CAGR",
+        "calmarRatio": "Ratio de Calmar"
+      }
+    },
+    "failure": {
+      "title": "Échec du backtest",
+      "unknownReason": "Aucune raison d'échec n'a été enregistrée."
+    },
+    "cancelled": {
+      "title": "Backtest annulé",
+      "message": "Ce backtest a été annulé avant la fin."
     }
   },
   "compare": {

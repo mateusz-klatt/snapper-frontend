@@ -37,7 +37,7 @@
     },
     "empty": {
       "title": "Nessun backtest",
-      "message": "Esegui un backtest tramite CLI o API per visualizzare i risultati qui."
+      "message": "Usa Nuovo backtest oppure esegui un backtest tramite CLI o API per visualizzare i risultati qui."
     },
     "noWallet": {
       "title": "Seleziona un wallet"
@@ -58,6 +58,35 @@
       "invalidRunId": "ID esecuzione non valido — è richiesto un UUID7 (ricevuto \"{{id}}\").",
       "loadFailed": "Caricamento dell'esecuzione non riuscito: {{message}}",
       "notFound": "non trovato"
+    },
+    "results": {
+      "title": "Risultati",
+      "missing": "Nessuna metrica di risultato registrata per questa esecuzione.",
+      "noTrades": "Nessuna operazione eseguita in questa esecuzione.",
+      "incompleteMetrics": "Alcune metriche non sono state registrate per questa esecuzione.",
+      "metrics": {
+        "totalPnl": "PnL totale",
+        "finalEquity": "Capitale finale",
+        "maxEquity": "Capitale massimo",
+        "maxDrawdown": "Drawdown massimo",
+        "totalTrades": "Operazioni totali",
+        "winningTrades": "Operazioni vincenti",
+        "losingTrades": "Operazioni perdenti",
+        "winRate": "Tasso di successo",
+        "sharpeRatio": "Indice di Sharpe",
+        "profitFactor": "Fattore di profitto",
+        "sortinoRatio": "Indice di Sortino",
+        "cagr": "CAGR",
+        "calmarRatio": "Indice di Calmar"
+      }
+    },
+    "failure": {
+      "title": "Backtest non riuscito",
+      "unknownReason": "Nessun motivo di errore registrato."
+    },
+    "cancelled": {
+      "title": "Backtest annullato",
+      "message": "Questo backtest è stato annullato prima del completamento."
     }
   },
   "compare": {

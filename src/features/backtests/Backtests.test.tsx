@@ -113,6 +113,9 @@ describe('Backtests', () => {
 
     renderWithQuery(<Backtests />)
     expect(await screen.findByText('No backtests')).toBeInTheDocument()
+    expect(
+      screen.getByText('Use New backtest or run a backtest via the CLI or API to see results here.')
+    ).toBeInTheDocument()
   })
 
   it('asks for a wallet and sends no request while all wallets are selected', () => {

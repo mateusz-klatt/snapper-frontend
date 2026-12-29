@@ -37,7 +37,7 @@
     },
     "empty": {
       "title": "Inga backtester",
-      "message": "Kör en backtest via CLI eller API för att se resultat här."
+      "message": "Använd Ny backtest eller kör en backtest via CLI eller API för att se resultat här."
     },
     "noWallet": {
       "title": "Välj en plånbok"
@@ -58,6 +58,35 @@
       "invalidRunId": "Ogiltigt körnings-ID — måste vara en UUID7 (fick \"{{id}}\").",
       "loadFailed": "Det gick inte att ladda körning: {{message}}",
       "notFound": "hittades inte"
+    },
+    "results": {
+      "title": "Resultat",
+      "missing": "Inga resultatmått registrerades för denna körning.",
+      "noTrades": "Inga affärer genomfördes i denna körning.",
+      "incompleteMetrics": "Vissa mått registrerades inte för denna körning.",
+      "metrics": {
+        "totalPnl": "Total PnL",
+        "finalEquity": "Slutligt kapital",
+        "maxEquity": "Maxkapital",
+        "maxDrawdown": "Maximal nedgång",
+        "totalTrades": "Totalt antal affärer",
+        "winningTrades": "Vinnande affärer",
+        "losingTrades": "Förlorande affärer",
+        "winRate": "Vinstfrekvens",
+        "sharpeRatio": "Sharpekvot",
+        "profitFactor": "Vinstfaktor",
+        "sortinoRatio": "Sortinokvot",
+        "cagr": "CAGR",
+        "calmarRatio": "Calmarkvot"
+      }
+    },
+    "failure": {
+      "title": "Backtest misslyckades",
+      "unknownReason": "Ingen felorsak registrerades."
+    },
+    "cancelled": {
+      "title": "Backtest avbröts",
+      "message": "Detta backtest avbröts innan det slutfördes."
     }
   },
   "compare": {

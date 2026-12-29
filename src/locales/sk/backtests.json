@@ -37,7 +37,7 @@
     },
     "empty": {
       "title": "Žiadne backtesty",
-      "message": "Spustite backtest cez CLI alebo API a výsledky sa zobrazia tu."
+      "message": "Použite Nový backtest alebo spustite backtest cez CLI alebo API a výsledky sa zobrazia tu."
     },
     "noWallet": {
       "title": "Vyberte peňaženku"
@@ -58,6 +58,35 @@
       "invalidRunId": "Neplatné ID behu — musí byť UUID7 (zadané \"{{id}}\").",
       "loadFailed": "Beh sa nepodarilo načítať: {{message}}",
       "notFound": "nenájdené"
+    },
+    "results": {
+      "title": "Výsledky",
+      "missing": "Pre toto spustenie neboli zaznamenané žiadne metriky výsledkov.",
+      "noTrades": "V tomto spustení neboli vykonané žiadne obchody.",
+      "incompleteMetrics": "Niektoré metriky pre toto spustenie neboli zaznamenané.",
+      "metrics": {
+        "totalPnl": "Celkový PnL",
+        "finalEquity": "Konečný kapitál",
+        "maxEquity": "Maximálny kapitál",
+        "maxDrawdown": "Maximálny pokles",
+        "totalTrades": "Celkom obchodov",
+        "winningTrades": "Ziskové obchody",
+        "losingTrades": "Stratové obchody",
+        "winRate": "Úspešnosť",
+        "sharpeRatio": "Sharpeho pomer",
+        "profitFactor": "Faktor zisku",
+        "sortinoRatio": "Sortinov pomer",
+        "cagr": "CAGR",
+        "calmarRatio": "Calmarov pomer"
+      }
+    },
+    "failure": {
+      "title": "Backtest zlyhal",
+      "unknownReason": "Nebola zaznamenaná žiadna príčina zlyhania."
+    },
+    "cancelled": {
+      "title": "Backtest zrušený",
+      "message": "Tento backtest bol zrušený pred dokončením."
     }
   },
   "compare": {
