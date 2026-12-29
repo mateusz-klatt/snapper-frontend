@@ -100,11 +100,16 @@
       "unknown": "Nežinomas metodas"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Pirmasis nuskaitymas baigtas. Rezultatas bus per kitą nuskaitymą",
+      "awaitingClosingCapture": "Laukiama kito paskyros nuskaitymo",
       "borrowingVerification": "Pirmiausia reikia patikrinti „Kraken“ paskolų puslapį",
       "leveragedActivity": "Sandoriai su finansiniu svertu dar nelyginami",
       "unsupportedLedgerEntry": "Vienas „Kraken“ įrašas dar neįtrauktas",
-      "incompleteLedgerHistory": "„Kraken“ istorija dar neišsami"
+      "incompleteLedgerHistory": "„Kraken“ istorija dar neišsami",
+      "creditOrLoanActivity": "Paskyros kredito ar paskolų veikla dar neįtraukta",
+      "openActivityNotFlat": "Dar nepavyko atmesti atvirų pavedimų ar pozicijų",
+      "ledgerEvidenceConflict": "Kraken apskaitos knygos ir likučių duomenys dar nesutampa",
+      "startingPointMismatch": "Įrašytas pradžios taškas neatitinka šios paskyros patikros",
+      "checkIncomplete": "Patikros nepavyko užbaigti pagal dabartinius duomenis"
     },
     "statusTooltip": {
       "reconciled": "Metodas: {{method}}. Patikimi suderinimo įrodymai sutapo.",

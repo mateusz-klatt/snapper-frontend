@@ -235,7 +235,9 @@
     "realizedPnl": "P&L تحقق‌یافته",
     "updated": "به‌روزرسانی شد {{timestamp}}",
     "mark": "قیمت مبنا",
-    "noValue": "ناموجود"
+    "noValue": "ناموجود",
+    "closePositionButton": "بستن موقعیت",
+    "leveragedLongCloseHint": "برای بستن موقعیت خرید اهرم‌دار در Kraken Spot، «سفارش دستی جدید» را با فروش، اهرم 2x و «فقط کاهش» باز کنید."
   },
   "empty": {
     "title": "موقعیت باز وجود ندارد",

@@ -100,11 +100,16 @@
       "unknown": "Tuntematon menetelmä"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Ensimmäinen lukema on saatu. Tulos selviää seuraavasta lukemasta",
+      "awaitingClosingCapture": "Odotetaan seuraavaa tililukemaa",
       "borrowingVerification": "Krakenin lainasivu on tarkistettava ensin",
       "leveragedActivity": "Vivutettuja kauppoja ei vielä verrata",
       "unsupportedLedgerEntry": "Yksi Krakenin kirjaus ei vielä kuulu vertailuun",
-      "incompleteLedgerHistory": "Krakenin historia ei ole vielä täydellinen"
+      "incompleteLedgerHistory": "Krakenin historia ei ole vielä täydellinen",
+      "creditOrLoanActivity": "Tilin luotto- tai lainatapahtumia ei vielä tueta",
+      "openActivityNotFlat": "Avoimia toimeksiantoja tai positioita ei voitu vielä sulkea pois",
+      "ledgerEvidenceConflict": "Krakenin pääkirja ja saldolukemat eivät vielä täsmää",
+      "startingPointMismatch": "Tallennettu lähtökohta ei vastaa tätä tilitarkistusta",
+      "checkIncomplete": "Tarkistusta ei voitu viimeistellä nykyisillä lukemilla"
     },
     "statusTooltip": {
       "reconciled": "Menetelmä: {{method}}. Luotettavat täsmäytystodisteet täsmäsivät.",

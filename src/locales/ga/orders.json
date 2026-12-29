@@ -163,13 +163,27 @@
       "pricePositive": "Caithfidh an praghas a bheith ina uimhir dhearfach",
       "stopPriceRequired": "Tá praghas stop riachtanach don chineál ordaithe seo",
       "stopPricePositive": "Caithfidh an praghas stop a bheith ina uimhir dhearfach",
-      "createFailed": "Theip ar chruthú an ordaithe"
+      "createFailed": "Theip ar chruthú an ordaithe",
+      "closeWalletUnavailable": "Níl sparán beo an tsuímh ar fáil. Athlódáil na sparáin sula ndúntar é.",
+      "closePositionUnavailable": "Níl an suíomh seo ar oscailt a thuilleadh le dúnadh.",
+      "closeSizeChanged": "D'athraigh méid an tsuímh. Athbhreithnigh an chainníocht nuashonraithe sula ndeimhníonn tú.",
+      "closeExceedsPosition": "Ní féidir le cainníocht dúnta a bheith níos mó ná méid an tsuímh oscailte."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Is ionstraim breathnóireachta amháin í seo — cuir orduithe ar ionstraim a thacaíonn le horduithe.",
       "unknownInstrument": "Ní aithnítear an ionstraim seo. Athlódáil an liosta agus bain triail eile as.",
       "capsViolation": "Sháródh an t-ordú seo teorainneacha sábháilteachta do chuntais. Athbhreithnigh do shocruithe riosca agus bain triail eile as.",
-      "idempotencyKeyReused": "Seoladh an t-ordú seo cheana féin. Seiceáil Orduithe sula ndéanfaidh tú iarracht arís."
-    }
+      "idempotencyKeyReused": "Seoladh an t-ordú seo cheana féin. Seiceáil Orduithe sula ndéanfaidh tú iarracht arís.",
+      "orderFlagsUnsupported": "Ní sheolann Snapper an modhnóir ordaithe sin chuig an malartán seo. Bain an modhnóir nó athraigh go malartán tacaithe.",
+      "leverageNotAnOrderParameter": "Ní ghlacann Kraken Futures le giaráil ar orduithe aonair. Seol arís gan ghiaráil chun rogha giarála an tsiombail sa chuntas a úsáid.",
+      "postOnlyOrderTypeUnsupported": "Ní bhaineann «Orduithe maker amháin» ach le horduithe sa leabhar ar an malartán seo. Athraigh go hordú teorann nó múch «Orduithe maker amháin».",
+      "reduceOnlyRequiresMargin": "Ní bhaineann «Laghdú Amháin» ar Kraken Spot ach le horduithe corrlaigh giaráilte. Roghnaigh giaráil 2x nó múch «Laghdú Amháin».",
+      "tokenizedCashOrderOnly": "Ní thacaíonn sócmhainní spot tocanaithe ach le horduithe airgid thirim. Bain giaráil agus «Laghdú Amháin» chun an t-ordú seo a chur."
+    },
+    "leverageOptions": {
+      "none": "Gan ghiaráil"
+    },
+    "fullValueLimitNote": "Áiríonn teorainneacha sparáin luach iomlán an ordaithe.",
+    "fullCloseNote": "Réamhlíonta do mhéid iomlán an tsuímh oscailte."
   }
 }

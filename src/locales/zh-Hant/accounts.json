@@ -100,11 +100,16 @@
       "unknown": "未知方法"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "已完成首次讀取，下次讀取時會顯示結果",
+      "awaitingClosingCapture": "正在等待下一次帳戶讀取",
       "borrowingVerification": "須先查看 Kraken 的借款頁面",
       "leveragedActivity": "槓桿交易尚未納入比對",
       "unsupportedLedgerEntry": "Kraken 有一筆記錄尚未納入對帳",
-      "incompleteLedgerHistory": "Kraken 的歷史記錄尚不完整"
+      "incompleteLedgerHistory": "Kraken 的歷史記錄尚不完整",
+      "creditOrLoanActivity": "帳戶的信用或借貸活動尚未納入核對範圍",
+      "openActivityNotFlat": "尚無法排除存在未成交訂單或持倉",
+      "ledgerEvidenceConflict": "Kraken 帳本紀錄與餘額讀數目前尚未對齊",
+      "startingPointMismatch": "記錄的起始點與此次帳戶核對不相符",
+      "checkIncomplete": "使用目前讀取資料尚無法完成核對"
     },
     "statusTooltip": {
       "reconciled": "方法：{{method}}。權威對帳證據相符。",

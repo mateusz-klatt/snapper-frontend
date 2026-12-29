@@ -13,6 +13,7 @@ import { LABEL_TONES } from '../../lib/labelTones'
 import { AttachBracketModal } from './AttachBracketModal'
 import { AttachTrailingStopModal } from './AttachTrailingStopModal'
 import { PortfolioTimeline } from './PortfolioTimeline'
+import { NewOrderModal, type NewOrderPrefill } from '../orders/NewOrderModal'
 import { NumericValue } from '../../components/NumericValue'
 import { StaleMarkBadge } from '../../components/StaleMarkBadge'
 import { readDisplayFields } from '../../lib/displayFields'
@@ -20,6 +21,7 @@ import {
   formatMoney,
   formatPrice,
   formatQuantity,
+  formatRawDecimal,
   intlLocaleFromLanguage,
   isDustPosition,
   maxFractionDigits,
@@ -96,12 +98,16 @@ const sectionPriceDigits = (rows: readonly Position[]): number =>
 const positionIdSuffix = (position: Position): string =>
   `${position.instrument}-${position.exchange}-${position.mode ?? 'live'}`
 
+const isLiveKrakenSpot = (position: Position): boolean =>
+  position.exchange === 'kraken' && (position.mode ?? 'live') === 'live'
+
 interface PositionRowProps {
   position: Position
   quantityDigits: number
   priceDigits: number
   onAttachBracket: (position: Position) => void
   onAttachTrailingStop: (position: Position) => void
+  onClosePosition: (position: Position) => void
   isTimeTraveling: boolean
   canCreateOrders: boolean
 }
@@ -148,6 +154,7 @@ const PositionRow: React.FC<PositionRowProps> = ({
   priceDigits,
   onAttachBracket,
   onAttachTrailingStop,
+  onClosePosition,
   isTimeTraveling,
   canCreateOrders,
 }) => {
@@ -190,6 +197,11 @@ const PositionRow: React.FC<PositionRowProps> = ({
   const showLiveProtectiveState = hasCycle && side !== 'FLAT' && !isTimeTraveling
   const canAttach = showLiveProtectiveState && canCreateOrders
   const attachable = position.averagePrice != null
+  const liveKrakenSpot = isLiveKrakenSpot(position)
+  const canCloseShortSpot =
+    canCreateOrders && !isTimeTraveling && liveKrakenSpot && side === 'SHORT'
+  const showLeveragedLongHint =
+    canCreateOrders && !isTimeTraveling && liveKrakenSpot && side === 'LONG'
 
   return (
     <div
@@ -217,6 +229,16 @@ const PositionRow: React.FC<PositionRowProps> = ({
           )}
         </div>
         <div className='flex items-center gap-2'>
+          {canCloseShortSpot && (
+            <button
+              type='button'
+              onClick={() => onClosePosition(position)}
+              className='rounded-lg border border-loss-500 px-2.5 py-1 text-xs font-medium text-loss-700 transition-colors hover:bg-loss-900/20'
+              data-testid={`close-position-${suffix}`}
+            >
+              {t('row.closePositionButton')}
+            </button>
+          )}
           {canAttach && (
             <button
               type='button'
@@ -324,6 +346,11 @@ const PositionRow: React.FC<PositionRowProps> = ({
           </div>
         </div>
       </div>
+      {showLeveragedLongHint && (
+        <p className='mt-3 text-xs text-muted-500' data-testid={`leveraged-long-note-${suffix}`}>
+          {t('row.leveragedLongCloseHint')}
+        </p>
+      )}
       {position.timestamp && (
         <div className='mt-3 text-xs text-muted-500'>
           {t('row.updated', {
@@ -339,6 +366,7 @@ interface PositionListProps {
   positions: Position[]
   onAttachBracket: (position: Position) => void
   onAttachTrailingStop: (position: Position) => void
+  onClosePosition: (position: Position) => void
   isTimeTraveling: boolean
   canCreateOrders: boolean
 }
@@ -347,6 +375,7 @@ const PositionList: React.FC<PositionListProps> = ({
   positions,
   onAttachBracket,
   onAttachTrailingStop,
+  onClosePosition,
   isTimeTraveling,
   canCreateOrders,
 }) => {
@@ -363,6 +392,7 @@ const PositionList: React.FC<PositionListProps> = ({
           priceDigits={priceDigits}
           onAttachBracket={onAttachBracket}
           onAttachTrailingStop={onAttachTrailingStop}
+          onClosePosition={onClosePosition}
           isTimeTraveling={isTimeTraveling}
           canCreateOrders={canCreateOrders}
         />
@@ -395,14 +425,25 @@ const DustPositions: React.FC<PositionListProps> = props => {
   )
 }
 
+interface CloseTargetIdentity {
+  readonly publicId: string
+  readonly positionCyclePublicId?: string | null | undefined
+  readonly exchange: Position['exchange']
+  readonly mode: Position['mode']
+  readonly instrument: string
+  readonly instrumentPublicId?: string | undefined
+  readonly walletPublicId?: string | undefined
+}
+
 export const Positions: React.FC = () => {
   const { t } = useTranslation('positions')
   const { hasPermission } = useAuth()
-  const { data: positions = [], isLoading } = usePositions()
+  const { data: positions = [], isLoading, isError: positionsFailed } = usePositions()
   const isTimeTraveling = useAppStore(s => s.isTimeTraveling)
   const canCreateOrders = hasPermission(Permission.CREATE_ORDERS) && !isTimeTraveling
   const [bracketTarget, setBracketTarget] = useState<Position | null>(null)
   const [trailingStopTarget, setTrailingStopTarget] = useState<Position | null>(null)
+  const [closeTarget, setCloseTarget] = useState<CloseTargetIdentity | null>(null)
   const [activeView, setActiveView] = useState<'current' | 'timeline'>('current')
   const activePositions: Position[] = []
   const dustPositions: Position[] = []
@@ -447,6 +488,71 @@ export const Positions: React.FC = () => {
     setTrailingStopTarget(position)
   }
 
+  const handleClosePosition = (position: Position) => {
+    if (!hasPermission(Permission.CREATE_ORDERS) || isTimeTraveling) {
+      return
+    }
+
+    setCloseTarget({
+      publicId: position.publicId,
+      positionCyclePublicId: position.positionCyclePublicId,
+      exchange: position.exchange,
+      mode: position.mode,
+      instrument: position.instrument,
+      instrumentPublicId: position.instrumentPublicId,
+      walletPublicId: position.walletPublicId,
+    })
+  }
+
+  const liveClosePosition =
+    closeTarget === null || positionsFailed
+      ? null
+      : (positions.find(
+          position =>
+            (closeTarget.positionCyclePublicId != null
+              ? position.positionCyclePublicId === closeTarget.positionCyclePublicId
+              : position.positionCyclePublicId == null &&
+                position.publicId === closeTarget.publicId) &&
+            position.exchange === closeTarget.exchange &&
+            position.mode === closeTarget.mode &&
+            position.instrument === closeTarget.instrument &&
+            position.instrumentPublicId === closeTarget.instrumentPublicId &&
+            position.walletPublicId === closeTarget.walletPublicId
+        ) ?? null)
+
+  const closePrefill: NewOrderPrefill | null =
+    closeTarget === null
+      ? null
+      : liveClosePosition !== null && liveClosePosition.quantity < 0
+        ? {
+            exchange: 'kraken',
+            instrumentSymbol: liveClosePosition.instrument,
+            instrumentPublicId: liveClosePosition.instrumentPublicId,
+            walletPublicId: liveClosePosition.walletPublicId,
+            side: 'buy',
+            orderType: 'market',
+            quantity: formatRawDecimal(Math.abs(liveClosePosition.quantity)),
+            maxQuantity: Math.abs(liveClosePosition.quantity),
+            positionIdentity: liveClosePosition.positionCyclePublicId ?? liveClosePosition.publicId,
+            leverage: 2,
+            reduceOnly: true,
+            closingPosition: true,
+          }
+        : {
+            exchange: 'kraken',
+            instrumentSymbol: closeTarget.instrument,
+            instrumentPublicId: closeTarget.instrumentPublicId,
+            walletPublicId: closeTarget.walletPublicId,
+            side: 'buy',
+            orderType: 'market',
+            quantity: '',
+            positionIdentity: closeTarget.positionCyclePublicId ?? closeTarget.publicId,
+            leverage: 2,
+            reduceOnly: true,
+            closingPosition: true,
+            positionUnavailable: true,
+          }
+
   const bracketSide =
     bracketTarget && bracketTarget.quantity > 0 ? ('LONG' as const) : ('SHORT' as const)
   const trailingStopSide =
@@ -454,6 +560,13 @@ export const Positions: React.FC = () => {
 
   return (
     <div className='space-y-6'>
+      {canCreateOrders && closePrefill !== null && (
+        <NewOrderModal
+          open={true}
+          onClose={() => setCloseTarget(null)}
+          initialValues={closePrefill}
+        />
+      )}
       {canCreateOrders &&
         bracketTarget?.positionCyclePublicId &&
         bracketTarget.averagePrice != null && (
@@ -536,6 +649,7 @@ export const Positions: React.FC = () => {
               positions={activePositions}
               onAttachBracket={handleAttachBracket}
               onAttachTrailingStop={handleAttachTrailingStop}
+              onClosePosition={handleClosePosition}
               isTimeTraveling={isTimeTraveling}
               canCreateOrders={canCreateOrders}
             />
@@ -545,6 +659,7 @@ export const Positions: React.FC = () => {
               positions={dustPositions}
               onAttachBracket={handleAttachBracket}
               onAttachTrailingStop={handleAttachTrailingStop}
+              onClosePosition={handleClosePosition}
               isTimeTraveling={isTimeTraveling}
               canCreateOrders={canCreateOrders}
             />

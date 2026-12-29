@@ -235,7 +235,9 @@
     "realizedPnl": "Realiserad P&L",
     "updated": "Uppdaterad {{timestamp}}",
     "mark": "Markpris",
-    "noValue": "saknas"
+    "noValue": "saknas",
+    "closePositionButton": "Stäng position",
+    "leveragedLongCloseHint": "För att stänga en belånad lång Kraken Spot-position öppnar du Ny manuell order med Sälj, 2x hävstång och «Reduce-only»."
   },
   "empty": {
     "title": "Inga öppna positioner",

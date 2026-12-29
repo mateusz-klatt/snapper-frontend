@@ -163,13 +163,27 @@
       "pricePositive": "Cijena mora biti pozitivan broj",
       "stopPriceRequired": "Stop cijena je obvezna za ovu vrstu naloga",
       "stopPricePositive": "Stop cijena mora biti pozitivan broj",
-      "createFailed": "Stvaranje naloga nije uspjelo"
+      "createFailed": "Stvaranje naloga nije uspjelo",
+      "closeWalletUnavailable": "Live novčanik ove pozicije nije dostupan. Ponovno učitajte novčanike prije zatvaranja.",
+      "closePositionUnavailable": "Ova pozicija više nije otvorena za zatvaranje.",
+      "closeSizeChanged": "Veličina pozicije se promijenila. Provjerite ažuriranu količinu prije potvrde.",
+      "closeExceedsPosition": "Količina zatvaranja ne može premašiti veličinu otvorene pozicije."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Ovaj instrument služi samo za promatranje — naloge šaljite na instrument koji podržava izvršenje.",
       "unknownInstrument": "Ovaj instrument nije prepoznat. Ponovno učitajte popis i pokušajte ponovno.",
       "capsViolation": "Ovaj nalog premašio bi sigurnosne limite računa. Pregledajte postavke rizika i pokušajte ponovno.",
-      "idempotencyKeyReused": "Ovaj nalog je već poslan. Provjerite Naloge prije ponovnog pokušaja."
-    }
+      "idempotencyKeyReused": "Ovaj nalog je već poslan. Provjerite Naloge prije ponovnog pokušaja.",
+      "orderFlagsUnsupported": "Snapper ne šalje taj modifikator naloga na ovu burzu. Uklonite modifikator ili prijeđite na podržanu burzu.",
+      "leverageNotAnOrderParameter": "Kraken Futures ne prima polugu na pojedinačnim nalozima. Pošaljite ponovno bez poluge kako biste koristili postavku poluge simbola na računu.",
+      "postOnlyOrderTypeUnsupported": "«Samo maker» odnosi se samo na naloge u knjizi na ovoj burzi. Prebacite na limit nalog ili isključite «Samo maker».",
+      "reduceOnlyRequiresMargin": "«Samo smanjenje» na Kraken Spotu vrijedi samo za margin naloge s polugom. Odaberite polugu 2x ili isključite «Samo smanjenje».",
+      "tokenizedCashOrderOnly": "Tokenizirana spot imovina podržava samo gotovinske naloge. Uklonite polugu i «Samo smanjenje» za slanje ovog naloga."
+    },
+    "leverageOptions": {
+      "none": "Bez poluge"
+    },
+    "fullValueLimitNote": "Ograničenja novčanika računaju punu vrijednost naloga.",
+    "fullCloseNote": "Unaprijed ispunjeno za punu veličinu otvorene pozicije."
   }
 }

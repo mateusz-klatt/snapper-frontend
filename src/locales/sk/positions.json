@@ -235,7 +235,9 @@
     "realizedPnl": "Realizovaný P&L",
     "updated": "Aktualizované {{timestamp}}",
     "mark": "Referenčná cena",
-    "noValue": "Nie je k dispozícii"
+    "noValue": "Nie je k dispozícii",
+    "closePositionButton": "Uzavrieť pozíciu",
+    "leveragedLongCloseHint": "Na uzavretie dlhej pozície s pákou na Kraken Spot otvorte Nový manuálny pokyn so stranou Predaj, pákou 2x a «Iba redukcia»."
   },
   "empty": {
     "title": "Žiadne otvorené pozície",

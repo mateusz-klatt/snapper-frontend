@@ -100,11 +100,16 @@
       "unknown": "অজানা পদ্ধতি"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "প্রথমবারের তথ্য নেওয়া হয়েছে, পরেরবার ফল মিলবে",
+      "awaitingClosingCapture": "পরবর্তী অ্যাকাউন্ট রিডিংয়ের অপেক্ষায়",
       "borrowingVerification": "আগে Kraken-এর ঋণের পৃষ্ঠাটি দেখতে হবে",
       "leveragedActivity": "লিভারেজসহ লেনদেন এখনও তুলনা করা হয় না",
       "unsupportedLedgerEntry": "Kraken-এর একটি এন্ট্রি এখনও অন্তর্ভুক্ত নয়",
-      "incompleteLedgerHistory": "Kraken-এর ইতিহাস এখনও সম্পূর্ণ নয়"
+      "incompleteLedgerHistory": "Kraken-এর ইতিহাস এখনও সম্পূর্ণ নয়",
+      "creditOrLoanActivity": "অ্যাকাউন্টের ক্রেডিট বা ঋণ কার্যক্রম এখনও অন্তর্ভুক্ত নয়",
+      "openActivityNotFlat": "খোলা অর্ডার বা পজিশন এখনও বাদ দেওয়া যায়নি",
+      "ledgerEvidenceConflict": "Kraken-এর লেজার ও ব্যালেন্সের তথ্য এখনও মিলছে না",
+      "startingPointMismatch": "সংরক্ষিত শুরুর বিন্দু এই অ্যাকাউন্ট যাচাইয়ের সাথে মিলছে না",
+      "checkIncomplete": "বর্তমান রিডিং দিয়ে যাচাই সম্পূর্ণ করা যায়নি"
     },
     "statusTooltip": {
       "reconciled": "পদ্ধতি: {{method}}। প্রামাণিক সমন্বয় প্রমাণ মিলেছে।",

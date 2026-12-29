@@ -235,7 +235,9 @@
     "realizedPnl": "실현 P&L",
     "updated": "{{timestamp}} 업데이트",
     "mark": "마크 가격",
-    "noValue": "없음"
+    "noValue": "없음",
+    "closePositionButton": "포지션 청산",
+    "leveragedLongCloseHint": "레버리지 Kraken Spot 롱 포지션을 청산하려면 새 수동 주문에서 매도, 2x 레버리지, «리듀스 온리»를 선택하세요."
   },
   "empty": {
     "title": "오픈 포지션 없음",

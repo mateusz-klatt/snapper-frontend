@@ -235,7 +235,9 @@
     "realizedPnl": "P&L ממומש",
     "updated": "עודכן {{timestamp}}",
     "mark": "מחיר ייחוס",
-    "noValue": "לא זמין"
+    "noValue": "לא זמין",
+    "closePositionButton": "סגור פוזיציה",
+    "leveragedLongCloseHint": "כדי לסגור פוזיציית לונג ממונפת ב-Kraken Spot, פתח פקודה ידנית חדשה עם מכירה, מינוף 2x ו«הפחתה בלבד»."
   },
   "empty": {
     "title": "אין פוזיציות פתוחות",

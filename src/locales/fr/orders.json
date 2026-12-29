@@ -163,13 +163,27 @@
       "pricePositive": "Le prix doit être un nombre positif",
       "stopPriceRequired": "Le prix stop est requis pour ce type d'ordre",
       "stopPricePositive": "Le prix stop doit être un nombre positif",
-      "createFailed": "Échec de la création de l'ordre"
+      "createFailed": "Échec de la création de l'ordre",
+      "closeWalletUnavailable": "Le portefeuille réel de la position est indisponible. Rechargez les portefeuilles avant de clôturer.",
+      "closePositionUnavailable": "Cette position n'est plus ouverte pour être clôturée.",
+      "closeSizeChanged": "La taille de la position a changé. Vérifiez la quantité mise à jour avant de confirmer.",
+      "closeExceedsPosition": "La quantité de clôture ne peut pas dépasser la taille de la position ouverte."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Cet instrument est en observation uniquement — passez vos ordres sur un instrument capable d'exécution.",
       "unknownInstrument": "Cet instrument n'est pas reconnu. Rechargez la liste et réessayez.",
       "capsViolation": "Cet ordre dépasserait les plafonds de sécurité de votre compte. Vérifiez vos paramètres de risque et réessayez.",
-      "idempotencyKeyReused": "Cet ordre a déjà été soumis. Vérifiez vos ordres avant de réessayer."
-    }
+      "idempotencyKeyReused": "Cet ordre a déjà été soumis. Vérifiez vos ordres avant de réessayer.",
+      "orderFlagsUnsupported": "Snapper n'envoie pas ce modificateur d'ordre à cette plateforme. Supprimez le modificateur ou passez sur une plateforme prise en charge.",
+      "leverageNotAnOrderParameter": "Kraken Futures n'accepte pas de levier par ordre individuel. Renvoyez sans levier pour utiliser le réglage de levier du symbole sur le compte.",
+      "postOnlyOrderTypeUnsupported": "«Maker uniquement» s'applique seulement aux ordres passifs sur cette plateforme. Passez à un ordre limite ou désactivez «Maker uniquement».",
+      "reduceOnlyRequiresMargin": "«Réduction seule» sur Kraken Spot s'applique uniquement aux ordres sur marge avec levier. Sélectionnez un levier 2x ou désactivez «Réduction seule».",
+      "tokenizedCashOrderOnly": "Les actifs spot tokenisés ne prennent en charge que les ordres au comptant. Retirez le levier et «Réduction seule» pour passer cet ordre."
+    },
+    "leverageOptions": {
+      "none": "Sans levier"
+    },
+    "fullValueLimitNote": "Les limites du portefeuille comptent la valeur totale de l'ordre.",
+    "fullCloseNote": "Prérempli pour toute la taille de la position ouverte."
   }
 }

@@ -163,13 +163,27 @@
       "pricePositive": "Dapat positive number ang presyo",
       "stopPriceRequired": "Kailangan ang stop price para sa order type na ito",
       "stopPricePositive": "Dapat positive number ang stop price",
-      "createFailed": "Hindi nagawa ang order"
+      "createFailed": "Hindi nagawa ang order",
+      "closeWalletUnavailable": "Hindi magagamit ang live wallet ng posisyon. I-reload ang mga wallet bago isara.",
+      "closePositionUnavailable": "Hindi na bukas ang posisyong ito upang isara.",
+      "closeSizeChanged": "Nagbago ang laki ng posisyon. Suriin ang na-update na dami bago kumpirmahin.",
+      "closeExceedsPosition": "Hindi maaaring lumampas ang dami ng pagsasara sa laki ng bukas na posisyon."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Observation-only ang instrument na ito — mag-place ng orders sa instrument na execution-capable.",
       "unknownInstrument": "Hindi nakilala ang instrument na ito. I-reload ang list at subukan ulit.",
       "capsViolation": "Lalampas ang order na ito sa account safety caps mo. I-review ang risk settings at subukan ulit.",
-      "idempotencyKeyReused": "Naisumite na ang order na ito. Tingnan ang Mga Order bago subukang muli."
-    }
+      "idempotencyKeyReused": "Naisumite na ang order na ito. Tingnan ang Mga Order bago subukang muli.",
+      "orderFlagsUnsupported": "Hindi ipinapadala ng Snapper ang order modifier na iyon sa exchange na ito. Alisin ang modifier o lumipat sa sinusuportahang venue.",
+      "leverageNotAnOrderParameter": "Hindi tumatanggap ang Kraken Futures ng leverage sa bawat indibidwal na order. Isumite muli nang walang leverage upang gamitin ang setting ng leverage ng simbolo sa account.",
+      "postOnlyOrderTypeUnsupported": "Ang «Maker lamang» ay para lamang sa mga resting order sa exchange na ito. Lumipat sa limit order o patayin ang «Maker lamang».",
+      "reduceOnlyRequiresMargin": "Ang «Reduce-only» sa Kraken Spot ay para lamang sa mga leveraged margin order. Pumili ng 2x leverage o patayin ang «Reduce-only».",
+      "tokenizedCashOrderOnly": "Cash order lamang ang sinusuportahan ng mga tokenized spot asset. Alisin ang leverage at «Reduce-only» upang ilagay ang order na ito."
+    },
+    "leverageOptions": {
+      "none": "Walang leverage"
+    },
+    "fullValueLimitNote": "Binibilang ng mga limitasyon ng wallet ang buong halaga ng order.",
+    "fullCloseNote": "Naka-prefill para sa buong laki ng bukas na posisyon."
   }
 }

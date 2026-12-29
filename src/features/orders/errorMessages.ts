@@ -17,6 +17,11 @@ export const ORDER_ERROR_CODE_KEYS = {
   unknown_instrument: 'unknownInstrument',
   caps_violation: 'capsViolation',
   idempotency_key_reused: 'idempotencyKeyReused',
+  order_flags_unsupported: 'orderFlagsUnsupported',
+  leverage_not_an_order_parameter: 'leverageNotAnOrderParameter',
+  post_only_order_type_unsupported: 'postOnlyOrderTypeUnsupported',
+  reduce_only_requires_margin: 'reduceOnlyRequiresMargin',
+  tokenized_cash_order_only: 'tokenizedCashOrderOnly',
 } as const
 
 type OrderErrorCode = keyof typeof ORDER_ERROR_CODE_KEYS

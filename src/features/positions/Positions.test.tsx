@@ -44,6 +44,22 @@ vi.mock('./PortfolioTimeline', () => ({
   PortfolioTimeline: () => <div data-testid='mock-portfolio-timeline' />,
 }))
 
+const mockNewOrderModalProps = vi.fn()
+
+vi.mock('../orders/NewOrderModal', () => ({
+  NewOrderModal: (props: { open: boolean; onClose: () => void; initialValues?: unknown }) => {
+    mockNewOrderModalProps(props)
+
+    return props.open ? (
+      <div data-testid='mock-close-position-modal'>
+        <button type='button' onClick={props.onClose}>
+          Close modal
+        </button>
+      </div>
+    ) : null
+  },
+}))
+
 const createQueryClient = () =>
   new QueryClient({
     defaultOptions: {
@@ -944,5 +960,134 @@ describe('Positions', () => {
     renderWithProviders(<Positions />)
     expect(screen.getByTestId('dust-toggle')).toHaveTextContent('Pył (1)')
     expect(screen.getByTestId('dust-toggle')).toHaveAttribute('title', 'Pokaż pozycje pyłu')
+  })
+
+  it('offers Close position only on live Kraken Spot short positions and prefills full 2x reduce-only buy', async () => {
+    const spotShort = makePosition({
+      instrument: 'BTC-USD',
+      instrumentPublicId: 'inst-btc',
+      walletPublicId: 'wallet-live',
+      exchange: 'kraken',
+      mode: 'live',
+      quantity: -0.0025,
+    })
+    const spotLong = makePosition({
+      publicId: 'pos-long',
+      instrument: 'ETH-USD',
+      exchange: 'kraken',
+      mode: 'live',
+      quantity: 0.5,
+    })
+    const paperShort = makePosition({
+      publicId: 'pos-paper',
+      instrument: 'SOL-USD',
+      exchange: 'kraken',
+      mode: 'paper',
+      quantity: -2,
+    })
+    const futuresShort = makePosition({
+      publicId: 'pos-fut',
+      instrument: 'BTC-USD-PERP',
+      exchange: 'kraken_futures',
+      mode: 'live',
+      quantity: -1,
+    })
+    const { usePositions } = await import('../../hooks/queries/positions')
+
+    vi.mocked(usePositions).mockReturnValue({
+      data: [spotShort, spotLong, paperShort, futuresShort],
+      isLoading: false,
+    } as never)
+
+    renderWithProviders(<Positions />)
+
+    const closeBtn = screen.getByTestId('close-position-BTC-USD-kraken-live')
+
+    expect(closeBtn).toHaveTextContent('Close position')
+    expect(screen.queryByTestId('close-position-ETH-USD-kraken-live')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('close-position-SOL-USD-kraken-paper')).not.toBeInTheDocument()
+    expect(
+      screen.queryByTestId('close-position-BTC-USD-PERP-kraken_futures-live')
+    ).not.toBeInTheDocument()
+
+    expect(screen.getByTestId('leveraged-long-note-ETH-USD-kraken-live')).toHaveTextContent(
+      /2x leverage, and Reduce Only/i
+    )
+    expect(screen.queryByTestId('leveraged-long-note-BTC-USD-kraken-live')).not.toBeInTheDocument()
+
+    fireEvent.click(closeBtn)
+    expect(screen.getByTestId('mock-close-position-modal')).toBeInTheDocument()
+    expect(mockNewOrderModalProps).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        open: true,
+        initialValues: {
+          exchange: 'kraken',
+          instrumentSymbol: 'BTC-USD',
+          instrumentPublicId: 'inst-btc',
+          walletPublicId: 'wallet-live',
+          side: 'buy',
+          orderType: 'market',
+          quantity: '0.0025',
+          maxQuantity: 0.0025,
+          positionIdentity: 'pos-1',
+          leverage: 2,
+          reduceOnly: true,
+          closingPosition: true,
+        },
+      })
+    )
+
+    fireEvent.click(screen.getByRole('button', { name: 'Close modal' }))
+    expect(screen.queryByTestId('mock-close-position-modal')).not.toBeInTheDocument()
+  })
+
+  it('hides Close position and leveraged-long hint without CREATE_ORDERS permission or while time traveling', async () => {
+    const spotShort = makePosition({
+      instrument: 'BTC-USD',
+      exchange: 'kraken',
+      mode: 'live',
+      quantity: -0.5,
+    })
+    const spotLong = makePosition({
+      publicId: 'pos-long',
+      instrument: 'ETH-USD',
+      exchange: 'kraken',
+      mode: 'live',
+      quantity: 1,
+    })
+    const { usePositions } = await import('../../hooks/queries/positions')
+
+    vi.mocked(usePositions).mockReturnValue({
+      data: [spotShort, spotLong],
+      isLoading: false,
+    } as never)
+    mockHasPermission.mockReturnValue(false)
+
+    renderWithProviders(<Positions />)
+
+    expect(screen.queryByTestId('close-position-BTC-USD-kraken-live')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('leveraged-long-note-ETH-USD-kraken-live')).not.toBeInTheDocument()
+  })
+
+  it('ignores Close position click if CREATE_ORDERS permission is revoked before click', async () => {
+    const spotShort = makePosition({
+      instrument: 'BTC-USD',
+      exchange: 'kraken',
+      mode: 'live',
+      quantity: -0.5,
+    })
+    const { usePositions } = await import('../../hooks/queries/positions')
+
+    vi.mocked(usePositions).mockReturnValue({
+      data: [spotShort],
+      isLoading: false,
+    } as never)
+
+    renderWithProviders(<Positions />)
+    const closeBtn = screen.getByTestId('close-position-BTC-USD-kraken-live')
+
+    mockHasPermission.mockReturnValue(false)
+    fireEvent.click(closeBtn)
+    expect(screen.queryByTestId('mock-close-position-modal')).not.toBeInTheDocument()
   })
 })

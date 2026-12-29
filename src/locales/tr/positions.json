@@ -235,7 +235,9 @@
     "realizedPnl": "Gerçekleşmiş P&L",
     "updated": "Güncellendi {{timestamp}}",
     "mark": "Mark fiyatı",
-    "noValue": "yok"
+    "noValue": "yok",
+    "closePositionButton": "Pozisyonu kapat",
+    "leveragedLongCloseHint": "Kaldıraçlı bir Kraken Spot uzun pozisyonunu kapatmak için Yeni Manuel Emir'i Satım, 2x kaldıraç ve «Sadece azalt» ile açın."
   },
   "empty": {
     "title": "Açık pozisyon yok",

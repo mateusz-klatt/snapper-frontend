@@ -235,7 +235,9 @@
     "realizedPnl": "P&L Direalisasikan",
     "updated": "Dikemas kini {{timestamp}}",
     "mark": "Harga rujukan",
-    "noValue": "Tidak tersedia"
+    "noValue": "Tidak tersedia",
+    "closePositionButton": "Tutup posisi",
+    "leveragedLongCloseHint": "Untuk menutup posisi panjang berleveraj di Kraken Spot, buka Pesanan Manual Baharu dengan Jual, leveraj 2x, dan «Kurangkan Sahaja»."
   },
   "empty": {
     "title": "Tiada posisi terbuka",

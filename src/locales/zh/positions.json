@@ -235,7 +235,9 @@
     "realizedPnl": "已实现 P&L",
     "updated": "更新于 {{timestamp}}",
     "mark": "标记价格",
-    "noValue": "无"
+    "noValue": "无",
+    "closePositionButton": "平仓",
+    "leveragedLongCloseHint": "如需平掉 Kraken Spot 杠杆多头持仓，请打开新建手动订单并选择卖出、2x 杠杆和「只减仓」。"
   },
   "empty": {
     "title": "没有未平持仓",

@@ -100,11 +100,16 @@
       "unknown": "Bilinmeyen yöntem"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "İlk okuma tamamlandı. Sonuç bir sonraki okumada belli olacak",
+      "awaitingClosingCapture": "Sonraki hesap okuması bekleniyor",
       "borrowingVerification": "Önce Kraken'in borçlanma sayfası kontrol edilmeli",
       "leveragedActivity": "Kaldıraçlı işlemler henüz karşılaştırılmıyor",
       "unsupportedLedgerEntry": "Kraken'deki bir kayıt henüz kapsamda değil",
-      "incompleteLedgerHistory": "Kraken'in kayıt geçmişi henüz tam değil"
+      "incompleteLedgerHistory": "Kraken'in kayıt geçmişi henüz tam değil",
+      "creditOrLoanActivity": "Hesaptaki kredi veya borçlanma işlemleri henüz kapsanmıyor",
+      "openActivityNotFlat": "Açık emirler veya pozisyonlar henüz dışlanamadı",
+      "ledgerEvidenceConflict": "Kraken defter kayıtları ile bakiye okumaları henüz uyuşmuyor",
+      "startingPointMismatch": "Kayıtlı başlangıç noktası bu hesap kontrolüyle eşleşmiyor",
+      "checkIncomplete": "Kontrol mevcut okumalarla tamamlanamadı"
     },
     "statusTooltip": {
       "reconciled": "Yöntem: {{method}}. Yetkili mutabakat kanıtları eşleşti.",

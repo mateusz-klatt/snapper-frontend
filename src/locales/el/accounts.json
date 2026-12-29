@@ -100,11 +100,16 @@
       "unknown": "Άγνωστη μέθοδος"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Ολοκληρώθηκε η πρώτη λήψη στοιχείων. Το αποτέλεσμα θα φανεί στην επόμενη",
+      "awaitingClosingCapture": "Αναμονή για την επόμενη ανάγνωση λογαριασμού",
       "borrowingVerification": "Πρέπει πρώτα να ελεγχθεί η σελίδα δανείων του Kraken",
       "leveragedActivity": "Οι συναλλαγές με μόχλευση δεν συγκρίνονται ακόμη",
       "unsupportedLedgerEntry": "Μια εγγραφή στο Kraken δεν καλύπτεται ακόμη",
-      "incompleteLedgerHistory": "Το ιστορικό του Kraken δεν είναι ακόμη πλήρες"
+      "incompleteLedgerHistory": "Το ιστορικό του Kraken δεν είναι ακόμη πλήρες",
+      "creditOrLoanActivity": "Η δραστηριότητα πίστωσης ή δανείων λογαριασμού δεν καλύπτεται ακόμη",
+      "openActivityNotFlat": "Δεν ήταν ακόμη δυνατό να αποκλειστούν ανοιχτές εντολές ή θέσεις",
+      "ledgerEvidenceConflict": "Οι εγγραφές του καθολικού και τα υπόλοιπα του Kraken δεν συμφωνούν ακόμη",
+      "startingPointMismatch": "Το καταγεγραμμένο σημείο εκκίνησης δεν ταιριάζει με αυτόν τον έλεγχο λογαριασμού",
+      "checkIncomplete": "Ο έλεγχος δεν μπόρεσε να ολοκληρωθεί με τις τρέχουσες ενδείξεις"
     },
     "statusTooltip": {
       "reconciled": "Μέθοδος: {{method}}. Τα έγκυρα αποδεικτικά συμφωνίας ταυτίζονται.",

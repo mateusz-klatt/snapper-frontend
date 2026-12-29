@@ -235,7 +235,9 @@
     "realizedPnl": "P&L đã thực hiện",
     "updated": "Cập nhật {{timestamp}}",
     "mark": "Giá đánh dấu",
-    "noValue": "Không có dữ liệu"
+    "noValue": "Không có dữ liệu",
+    "closePositionButton": "Đóng vị thế",
+    "leveragedLongCloseHint": "Để đóng vị thế mua có đòn bẩy trên Kraken Spot, mở Lệnh thủ công mới với Bán, đòn bẩy 2x và «Chỉ giảm vị thế»."
   },
   "empty": {
     "title": "Không có vị thế đang mở",

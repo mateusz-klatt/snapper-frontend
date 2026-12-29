@@ -235,7 +235,9 @@
     "realizedPnl": "Realizovani P&L",
     "updated": "Ažurirano {{timestamp}}",
     "mark": "Referentna cijena",
-    "noValue": "Nije dostupno"
+    "noValue": "Nije dostupno",
+    "closePositionButton": "Zatvori poziciju",
+    "leveragedLongCloseHint": "Za zatvaranje duge pozicije s polugom na Kraken Spotu otvorite Novi ručni nalog sa Prodaja, polugom 2x i «Samo smanjenje»."
   },
   "empty": {
     "title": "Nema otvorenih pozicija",

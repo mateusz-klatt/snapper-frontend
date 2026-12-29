@@ -100,11 +100,16 @@
       "unknown": "Método desconhecido"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Primeira leitura concluída, resultado na próxima",
+      "awaitingClosingCapture": "Aguardando a próxima leitura da conta",
       "borrowingVerification": "Primeiro, é preciso verificar a página de empréstimos da Kraken",
       "leveragedActivity": "As operações com alavancagem ainda não são comparadas",
       "unsupportedLedgerEntry": "Um lançamento na Kraken ainda não entra na conciliação",
-      "incompleteLedgerHistory": "O histórico da Kraken ainda está incompleto"
+      "incompleteLedgerHistory": "O histórico da Kraken ainda está incompleto",
+      "creditOrLoanActivity": "Atividade de crédito ou empréstimo na conta ainda não está coberta",
+      "openActivityNotFlat": "Ainda não foi possível descartar ordens ou posições abertas",
+      "ledgerEvidenceConflict": "O livro-razão e as leituras de saldo da Kraken ainda não batem",
+      "startingPointMismatch": "O ponto de partida registrado não corresponde a esta verificação da conta",
+      "checkIncomplete": "Não foi possível concluir a verificação com as leituras atuais"
     },
     "statusTooltip": {
       "reconciled": "Método: {{method}}. As evidências oficiais de conciliação coincidem.",

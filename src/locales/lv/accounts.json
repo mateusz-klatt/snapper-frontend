@@ -100,11 +100,16 @@
       "unknown": "Nezināma metode"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Pirmais nolasījums saņemts. Rezultāts būs nākamajā nolasījumā",
+      "awaitingClosingCapture": "Gaida nākamo konta nolasījumu",
       "borrowingVerification": "Vispirms jāpārbauda Kraken aizdevumu lapa",
       "leveragedActivity": "Darījumi ar finanšu sviru vēl netiek salīdzināti",
       "unsupportedLedgerEntry": "Viens Kraken ieraksts vēl nav ietverts saskaņošanā",
-      "incompleteLedgerHistory": "Kraken vēsture vēl nav pilnīga"
+      "incompleteLedgerHistory": "Kraken vēsture vēl nav pilnīga",
+      "creditOrLoanActivity": "Konta kredīta vai aizdevuma darbības vēl nav ietvertas",
+      "openActivityNotFlat": "Atvērtus rīkojumus vai pozīcijas vēl nevarēja izslēgt",
+      "ledgerEvidenceConflict": "Kraken virsgrāmatas un atlikumu dati vēl nesakrīt",
+      "startingPointMismatch": "Reģistrētais sākumpunkts neatbilst šai konta pārbaudei",
+      "checkIncomplete": "Pārbaudi nevarēja pabeigt ar pašreizējiem nolasījumiem"
     },
     "statusTooltip": {
       "reconciled": "Metode: {{method}}. Autitatīvi saskaņošanas pierādījumi sakrita.",

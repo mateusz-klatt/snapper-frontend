@@ -235,7 +235,9 @@
     "realizedPnl": "Realiseret P&L",
     "updated": "Opdateret {{timestamp}}",
     "mark": "Markpris",
-    "noValue": "mangler"
+    "noValue": "mangler",
+    "closePositionButton": "Luk position",
+    "leveragedLongCloseHint": "For at lukke en gearet lang position på Kraken Spot skal du åbne Ny manuel ordre med Salg, 2x gearing og «Kun reduktion»."
   },
   "empty": {
     "title": "Ingen åbne positioner",

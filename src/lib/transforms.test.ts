@@ -594,6 +594,8 @@ describe('Position Transformers', () => {
 
     expect(result.publicId).toBe('pos-uuid-1')
     expect(result.instrument).toBe('BTC/USD')
+    expect(result.instrumentPublicId).toBe('inst-uuid-1')
+    expect(result.walletPublicId).toBe('wal-uuid-1')
 
     expect(result.exchange).toBe('kraken')
     expect(result.mode).toBe('live')

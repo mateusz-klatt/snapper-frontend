@@ -163,13 +163,27 @@
       "pricePositive": "Hinnan on oltava positiivinen luku",
       "stopPriceRequired": "Stop-hinta vaaditaan tälle toimeksiantotyypille",
       "stopPricePositive": "Stop-hinnan on oltava positiivinen luku",
-      "createFailed": "Toimeksiannon luonti epäonnistui"
+      "createFailed": "Toimeksiannon luonti epäonnistui",
+      "closeWalletUnavailable": "Position live-lompakko ei ole saatavilla. Lataa lompakot uudelleen ennen sulkemista.",
+      "closePositionUnavailable": "Tämä positio ei ole enää auki suljettavaksi.",
+      "closeSizeChanged": "Position koko muuttui. Tarkista päivitetty määrä ennen vahvistamista.",
+      "closeExceedsPosition": "Sulkemismäärä ei voi ylittää avoimen position kokoa."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Tämä instrumentti on vain havainnointiin — tee toimeksianto toteutuksia tukevalla instrumentilla.",
       "unknownInstrument": "Tätä instrumenttia ei tunnisteta. Lataa lista uudelleen ja yritä uudestaan.",
       "capsViolation": "Tämä toimeksianto ylittäisi tilisi turvarajat. Tarkista riskiasetukset ja yritä uudestaan.",
-      "idempotencyKeyReused": "Tämä toimeksianto on jo lähetetty. Tarkista Toimeksiannot ennen kuin yrität uudelleen."
-    }
+      "idempotencyKeyReused": "Tämä toimeksianto on jo lähetetty. Tarkista Toimeksiannot ennen kuin yrität uudelleen.",
+      "orderFlagsUnsupported": "Snapper ei lähetä tätä toimeksiannon määrettä tähän pörssiin. Poista määre tai vaihda tuettuun kauppapaikkaan.",
+      "leverageNotAnOrderParameter": "Kraken Futures ei hyväksy vipuvaikutusta yksittäisissä toimeksiannoissa. Lähetä ilman vipuvaikutusta käyttääksesi tilin symbolikohtaista vipuvaikutusta.",
+      "postOnlyOrderTypeUnsupported": "«Vain maker» koskee tässä pörssissä vain tarjouskirjaan jääviä toimeksiantotyyppejä. Vaihda rajahintatoimeksiantoon tai poista «Vain maker» käytöstä.",
+      "reduceOnlyRequiresMargin": "«Vain pienennys» koskee Kraken Spotissa vain vivutettuja marginaalitoimeksiantoja. Valitse 2x vipuvaikutus tai poista «Vain pienennys» käytöstä.",
+      "tokenizedCashOrderOnly": "Tokenisoidut spot-varat tukevat vain käteistoimeksiantoja. Poista vipuvaikutus ja «Vain pienennys» lähettääksesi toimeksiannon."
+    },
+    "leverageOptions": {
+      "none": "Ei vipuvaikutusta"
+    },
+    "fullValueLimitNote": "Lompakkorajat laskevat toimeksiannon koko arvon.",
+    "fullCloseNote": "Esitäytetty koko avoimen position määrälle."
   }
 }

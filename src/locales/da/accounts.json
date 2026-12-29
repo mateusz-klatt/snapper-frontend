@@ -100,11 +100,16 @@
       "unknown": "Ukendt metode"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Første aflæsning er færdig. Resultatet kommer ved næste aflæsning",
+      "awaitingClosingCapture": "Afventer næste kontoaflæsning",
       "borrowingVerification": "Krakens låneside skal tjekkes først",
       "leveragedActivity": "Handler med gearing sammenlignes endnu ikke",
       "unsupportedLedgerEntry": "En post hos Kraken er endnu ikke omfattet",
-      "incompleteLedgerHistory": "Krakens historik er endnu ikke komplet"
+      "incompleteLedgerHistory": "Krakens historik er endnu ikke komplet",
+      "creditOrLoanActivity": "Kredit- eller låneaktivitet på kontoen er endnu ikke dækket",
+      "openActivityNotFlat": "Åbne ordrer eller positioner kunne endnu ikke udelukkes",
+      "ledgerEvidenceConflict": "Krakens hovedbog og saldoaflæsninger stemmer endnu ikke overens",
+      "startingPointMismatch": "Det registrerede udgangspunkt passer ikke til denne kontokontrol",
+      "checkIncomplete": "Kontrollen kunne ikke afsluttes med de aktuelle aflæsninger"
     },
     "statusTooltip": {
       "reconciled": "Metode: {{method}}. Autoritativ afstemningsdokumentation stemte overens.",

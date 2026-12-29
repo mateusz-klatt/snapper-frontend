@@ -100,11 +100,16 @@
       "unknown": "طريقة غير معروفة"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "تمت القراءة الأولى، وستظهر النتيجة مع القراءة التالية",
+      "awaitingClosingCapture": "بانتظار قراءة الحساب التالية",
       "borrowingVerification": "يجب أولًا مراجعة صفحة القروض في Kraken",
       "leveragedActivity": "لا تُقارن صفقات الرافعة المالية بعد",
       "unsupportedLedgerEntry": "أحد قيود Kraken لم يُشمل بعد",
-      "incompleteLedgerHistory": "سجل Kraken غير مكتمل بعد"
+      "incompleteLedgerHistory": "سجل Kraken غير مكتمل بعد",
+      "creditOrLoanActivity": "نشاط الائتمان أو القروض في الحساب غير مشمول بعد",
+      "openActivityNotFlat": "لم نتمكن بعد من استبعاد وجود أوامر أو صفقات مفتوحة",
+      "ledgerEvidenceConflict": "سجل Kraken وقراءات الرصيد غير متطابقين بعد",
+      "startingPointMismatch": "نقطة البداية المسجّلة لا تطابق فحص هذا الحساب",
+      "checkIncomplete": "تعذر إتمام الفحص بناءً على القراءات الحالية"
     },
     "statusTooltip": {
       "reconciled": "الطريقة: {{method}}. تطابقت أدلة المطابقة الموثوقة.",

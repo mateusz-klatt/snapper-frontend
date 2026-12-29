@@ -235,7 +235,9 @@
     "realizedPnl": "Gerealiseerde P&L",
     "updated": "Bijgewerkt {{timestamp}}",
     "mark": "Markprijs",
-    "noValue": "n.v.t."
+    "noValue": "n.v.t.",
+    "closePositionButton": "Positie sluiten",
+    "leveragedLongCloseHint": "Open Nieuwe handmatige order met Verkopen, 2x hefboom en «Alleen reduceren» om een Kraken Spot-longpositie met hefboom te sluiten."
   },
   "empty": {
     "title": "Geen open posities",

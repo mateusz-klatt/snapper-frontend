@@ -235,7 +235,9 @@
     "realizedPnl": "実現P&L",
     "updated": "更新 {{timestamp}}",
     "mark": "マーク価格",
-    "noValue": "なし"
+    "noValue": "なし",
+    "closePositionButton": "ポジションを決済",
+    "leveragedLongCloseHint": "Kraken Spot のレバレッジ付きロングを決済するには、新規手動注文で「売り」、2x レバレッジ、「決済専用」を指定してください。"
   },
   "empty": {
     "title": "オープンポジションはありません",

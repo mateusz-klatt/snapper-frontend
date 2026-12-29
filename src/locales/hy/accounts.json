@@ -100,11 +100,16 @@
       "unknown": "Անհայտ մեթոդ"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Առաջին ընթերցումն ավարտվել է։ Արդյունքը կհայտնվի հաջորդ ընթերցման ժամանակ",
+      "awaitingClosingCapture": "Սպասվում է հաշվի հաջորդ ընթերցումը",
       "borrowingVerification": "Նախ պետք է ստուգել Kraken-ի վարկերի էջը",
       "leveragedActivity": "Լծակով գործարքները դեռ չեն համեմատվում",
       "unsupportedLedgerEntry": "Kraken-ի գրառումներից մեկը դեռ չի ընդգրկվել",
-      "incompleteLedgerHistory": "Kraken-ի հաշվի պատմությունը դեռ ամբողջական չէ"
+      "incompleteLedgerHistory": "Kraken-ի հաշվի պատմությունը դեռ ամբողջական չէ",
+      "creditOrLoanActivity": "Հաշվի վարկային կամ փոխառության գործողությունները դեռ ծածկված չեն",
+      "openActivityNotFlat": "Դեռ հնարավոր չի եղել բացառել բաց պատվերները կամ դիրքերը",
+      "ledgerEvidenceConflict": "Kraken-ի մատյանը և մնացորդների ցուցմունքները դեռ չեն համընկնում",
+      "startingPointMismatch": "Գրանցված մեկնակետը չի համապատասխանում հաշվի այս ստուգմանը",
+      "checkIncomplete": "Ստուգումը հնարավոր չի եղել ավարտել ընթացիկ տվյալներով"
     },
     "statusTooltip": {
       "reconciled": "Մեթոդ՝ {{method}}։ Հեղինակավոր համաձայնեցման ապացույցները համապատասխանում են։",

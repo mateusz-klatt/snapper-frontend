@@ -163,13 +163,27 @@
       "pricePositive": "価格は正の数である必要があります",
       "stopPriceRequired": "この注文種別では逆指値価格が必須です",
       "stopPricePositive": "逆指値価格は正の数である必要があります",
-      "createFailed": "注文の作成に失敗しました"
+      "createFailed": "注文の作成に失敗しました",
+      "closeWalletUnavailable": "このポジションのライブウォレットが利用できません。決済前にウォレットを再読み込みしてください。",
+      "closePositionUnavailable": "このポジションはすでに決済可能なオープン状態ではありません。",
+      "closeSizeChanged": "ポジションサイズが変更されました。確定前に更新後の数量を確認してください。",
+      "closeExceedsPosition": "決済数量は保有中のポジション数量を超えることはできません。"
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "この銘柄は観測専用です — 発注可能な銘柄で注文してください。",
       "unknownInstrument": "この銘柄は認識されていません。一覧を再読み込みしてから再試行してください。",
       "capsViolation": "この注文はアカウントの安全上限を超過します。リスク設定を確認してから再試行してください。",
-      "idempotencyKeyReused": "この注文はすでに送信されています。再試行する前に注文一覧を確認してください。"
-    }
+      "idempotencyKeyReused": "この注文はすでに送信されています。再試行する前に注文一覧を確認してください。",
+      "orderFlagsUnsupported": "Snapper はこの取引所にその注文オプションを送信しません。オプションを外すか、対応する取引所に切り替えてください。",
+      "leverageNotAnOrderParameter": "Kraken Futures は個別注文でのレバレッジ指定に対応していません。アカウントの銘柄レバレッジ設定を使うため、レバレッジなしで再送信してください。",
+      "postOnlyOrderTypeUnsupported": "この取引所では「ポストオンリー」は板に乗る注文種別にのみ適用されます。指値注文に切り替えるか、「ポストオンリー」をオフにしてください。",
+      "reduceOnlyRequiresMargin": "Kraken Spot の「決済専用」はレバレッジ付き信用注文にのみ適用されます。2x レバレッジを選択するか、「決済専用」をオフにしてください。",
+      "tokenizedCashOrderOnly": "トークン化現物資産は現物注文のみ対応しています。この注文を出すにはレバレッジと「決済専用」を外してください。"
+    },
+    "leverageOptions": {
+      "none": "レバレッジなし"
+    },
+    "fullValueLimitNote": "ウォレット上限には注文の全額が計上されます。",
+    "fullCloseNote": "保有中のポジション全量を初期入力しています。"
   }
 }

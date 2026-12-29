@@ -100,11 +100,16 @@
       "unknown": "Nieznana metoda"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Pierwszy odczyt gotowy, wynik przy następnym",
+      "awaitingClosingCapture": "Oczekiwanie na kolejny odczyt konta",
       "borrowingVerification": "Najpierw trzeba sprawdzić stronę pożyczek w Krakenie",
       "leveragedActivity": "Transakcje z dźwignią nie są jeszcze porównywane",
       "unsupportedLedgerEntry": "Wpis w Krakenie nie jest jeszcze obsługiwany",
-      "incompleteLedgerHistory": "Historia z Krakena nie jest jeszcze pełna"
+      "incompleteLedgerHistory": "Historia z Krakena nie jest jeszcze pełna",
+      "creditOrLoanActivity": "Kredyt lub pożyczki na koncie nie są jeszcze objęte sprawdzeniem",
+      "openActivityNotFlat": "Nie udało się jeszcze wykluczyć otwartych zleceń lub pozycji",
+      "ledgerEvidenceConflict": "Zapisy księgi i salda z Kraken jeszcze się ze sobą nie zgadzają",
+      "startingPointMismatch": "Zapisany punkt początkowy nie pasuje do tego sprawdzenia konta",
+      "checkIncomplete": "Nie udało się jeszcze ukończyć sprawdzenia na podstawie bieżących odczytów"
     },
     "statusTooltip": {
       "reconciled": "Metoda: {{method}}. Miarodajne dowody uzgadniania są zgodne.",

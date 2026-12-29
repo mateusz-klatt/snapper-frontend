@@ -100,11 +100,16 @@
       "unknown": "שיטה לא ידועה"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "הקריאה הראשונה הושלמה. התוצאה תתקבל בקריאה הבאה",
+      "awaitingClosingCapture": "ממתין לקריאת החשבון הבאה",
       "borrowingVerification": "יש לבדוק תחילה את עמוד ההלוואות של Kraken",
       "leveragedActivity": "עסקאות ממונפות עדיין לא נכללות בהשוואה",
       "unsupportedLedgerEntry": "יש ב-Kraken רישום שטרם נכלל",
-      "incompleteLedgerHistory": "היסטוריית החשבון ב-Kraken עדיין אינה מלאה"
+      "incompleteLedgerHistory": "היסטוריית החשבון ב-Kraken עדיין אינה מלאה",
+      "creditOrLoanActivity": "פעילות אשראי או הלוואות בחשבון עדיין אינה מכוסה",
+      "openActivityNotFlat": "עדיין לא ניתן לשלול פקודות או פוזיציות פתוחות",
+      "ledgerEvidenceConflict": "ספר החשבונות וקריאות היתרה של Kraken עדיין אינם תואמים",
+      "startingPointMismatch": "נקודת ההתחלה הרשומה אינה תואמת לבדיקת חשבון זו",
+      "checkIncomplete": "לא ניתן היה להשלים את הבדיקה עם הנתונים הנוכחיים"
     },
     "statusTooltip": {
       "reconciled": "שיטה: {{method}}. ראיות התאמה מוסמכות תואמות.",

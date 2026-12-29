@@ -100,11 +100,16 @@
       "unknown": "Неизвестный метод"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Первое считывание завершено. Результат будет при следующем считывании",
+      "awaitingClosingCapture": "Ожидание следующего снимка аккаунта",
       "borrowingVerification": "Сначала нужно проверить страницу займов на Kraken",
       "leveragedActivity": "Сделки с кредитным плечом пока не сравниваются",
       "unsupportedLedgerEntry": "Одна запись на Kraken пока не учитывается при сверке",
-      "incompleteLedgerHistory": "История операций на Kraken пока неполная"
+      "incompleteLedgerHistory": "История операций на Kraken пока неполная",
+      "creditOrLoanActivity": "Кредитные или заёмные операции аккаунта пока не поддерживаются",
+      "openActivityNotFlat": "Пока не удалось исключить наличие открытых заявок или позиций",
+      "ledgerEvidenceConflict": "Записи книги и показания баланса Kraken пока не сходятся",
+      "startingPointMismatch": "Записанная исходная точка не соответствует этой проверке аккаунта",
+      "checkIncomplete": "Проверку не удалось завершить по текущим данным"
     },
     "statusTooltip": {
       "reconciled": "Метод: {{method}}. Достоверные данные сверки совпали.",

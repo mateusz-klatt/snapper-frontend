@@ -163,13 +163,27 @@
       "pricePositive": "Harga mesti nombor positif",
       "stopPriceRequired": "Harga stop diperlukan untuk jenis pesanan ini",
       "stopPricePositive": "Harga stop mesti nombor positif",
-      "createFailed": "Penciptaan pesanan gagal"
+      "createFailed": "Penciptaan pesanan gagal",
+      "closeWalletUnavailable": "Dompet langsung bagi posisi ini tidak tersedia. Muat semula dompet sebelum menutup.",
+      "closePositionUnavailable": "Posisi ini tidak lagi dibuka untuk ditutup.",
+      "closeSizeChanged": "Saiz posisi telah berubah. Semak kuantiti terkini sebelum mengesahkan.",
+      "closeExceedsPosition": "Kuantiti penutupan tidak boleh melebihi saiz posisi terbuka."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Instrumen ini untuk pemerhatian sahaja — buat pesanan pada instrumen yang boleh melaksanakan pesanan.",
       "unknownInstrument": "Instrumen ini tidak dikenal pasti. Muat semula senarai dan cuba lagi.",
       "capsViolation": "Pesanan ini akan melebihi had keselamatan akaun anda. Semak tetapan risiko dan cuba lagi.",
-      "idempotencyKeyReused": "Pesanan ini telah pun dihantar. Semak Pesanan sebelum mencuba lagi."
-    }
+      "idempotencyKeyReused": "Pesanan ini telah pun dihantar. Semak Pesanan sebelum mencuba lagi.",
+      "orderFlagsUnsupported": "Snapper tidak menghantar pengubah suai pesanan itu ke bursa ini. Buang pengubah suai atau tukar ke bursa yang disokong.",
+      "leverageNotAnOrderParameter": "Kraken Futures tidak menerima leveraj pada pesanan individu. Hantar semula tanpa leveraj untuk menggunakan tetapan leveraj akaun simbol tersebut.",
+      "postOnlyOrderTypeUnsupported": "«Maker sahaja» hanya terpakai untuk jenis pesanan menunggu di bursa ini. Tukar kepada pesanan had atau matikan «Maker sahaja».",
+      "reduceOnlyRequiresMargin": "«Kurangkan Sahaja» di Kraken Spot hanya terpakai untuk pesanan margin berleveraj. Pilih leveraj 2x atau matikan «Kurangkan Sahaja».",
+      "tokenizedCashOrderOnly": "Aset spot bertoken hanya menyokong pesanan tunai. Buang leveraj dan «Kurangkan Sahaja» untuk membuat pesanan ini."
+    },
+    "leverageOptions": {
+      "none": "Tiada leveraj"
+    },
+    "fullValueLimitNote": "Had dompet mengira nilai penuh pesanan.",
+    "fullCloseNote": "Dipraisi untuk keseluruhan saiz posisi terbuka."
   }
 }
