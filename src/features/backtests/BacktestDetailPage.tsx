@@ -216,7 +216,7 @@ export const BacktestDetailPage: React.FC<Props> = ({ runPublicId }) => {
     void refetch()
   }, [asOf, refetch])
   const snapshot = useBacktestProgressSubscription(
-    validRun ? runPublicId : null,
+    validRun && asOf === null ? runPublicId : null,
     handleTerminalProgress
   )
 

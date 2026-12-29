@@ -77,5 +77,15 @@ export function useBacktestProgressSubscription(
     }
   }, [wsClient, runPublicId, walletId])
 
+  if (
+    !snapshot ||
+    !runPublicId ||
+    !walletId ||
+    snapshot.run_public_id !== runPublicId ||
+    snapshot.wallet_public_id !== walletId
+  ) {
+    return null
+  }
+
   return snapshot
 }

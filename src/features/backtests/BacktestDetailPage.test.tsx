@@ -10,10 +10,12 @@ import { useAppStore } from '../../stores/app'
 const progressMock = vi.hoisted(() => ({
   useSnapshot: vi.fn(),
   onTerminalEvent: undefined as (() => void) | undefined,
+  lastRunId: undefined as string | null | undefined,
 }))
 
 vi.mock('./hooks/useBacktestProgressSubscription', () => ({
   useBacktestProgressSubscription: (runId: string | null, onTerminalEvent?: () => void) => {
+    progressMock.lastRunId = runId
     progressMock.onTerminalEvent = onTerminalEvent
 
     return progressMock.useSnapshot(runId)
@@ -108,6 +110,7 @@ describe('BacktestDetailPage', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     progressMock.onTerminalEvent = undefined
+    progressMock.lastRunId = undefined
     progressMock.useSnapshot.mockImplementation((runId: string | null) =>
       runId ? makeProgressSnapshot(runId) : null
     )
@@ -490,6 +493,7 @@ describe('BacktestDetailPage', () => {
       renderWithQuery(<BacktestDetailPage runPublicId={VALID_RUN} />)
 
       expect(await screen.findByTestId('backtest-refresh-button')).toBeDefined()
+      expect(progressMock.lastRunId).toBeNull()
       await act(async () => {
         progressMock.onTerminalEvent?.()
       })

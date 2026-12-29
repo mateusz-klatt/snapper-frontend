@@ -234,4 +234,45 @@ describe('useBacktestProgressSubscription', () => {
     unmount()
     expect(mockUnsubscribe).toHaveBeenCalledWith(['backtest.w-1.r-1.'])
   })
+  it('clears returned snapshot synchronously when run, wallet, or enabled state changes', () => {
+    let activeWallet: string | null = 'w-1'
+
+    vi.mocked(useWebSocketStore).mockReturnValue({ wsClient: createMockWsClient() } as never)
+    vi.mocked(useAuthStore).mockImplementation((selector: (s: never) => unknown) =>
+      selector({ user: { active_wallet_public_id: activeWallet } } as never)
+    )
+    const { result, rerender } = renderHook(
+      ({ runId }: { runId: string | null }) => useBacktestProgressSubscription(runId),
+      { initialProps: { runId: 'r-1' as string | null } }
+    )
+
+    act(() => {
+      const handlers = messageHandlers.get('backtest_progress') ?? []
+
+      handlers.forEach(h =>
+        h({
+          type: 'backtest_progress',
+          run_public_id: 'r-1',
+          wallet_public_id: 'w-1',
+          event: 'progress',
+          equity: 42,
+        })
+      )
+    })
+    expect(result.current?.equity).toBe(42)
+
+    rerender({ runId: 'r-2' })
+    expect(result.current).toBeNull()
+
+    rerender({ runId: null })
+    expect(result.current).toBeNull()
+
+    activeWallet = 'w-2'
+    rerender({ runId: 'r-1' })
+    expect(result.current).toBeNull()
+
+    activeWallet = null
+    rerender({ runId: 'r-1' })
+    expect(result.current).toBeNull()
+  })
 })
