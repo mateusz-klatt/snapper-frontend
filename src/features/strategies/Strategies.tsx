@@ -15,7 +15,11 @@ import {
   useCreateProcessConfig,
   useConfiguredProcesses,
 } from '../../hooks/queries/processes'
-import { useStrategies } from '../../hooks/queries/strategies'
+import {
+  useStrategies,
+  useStrategyVisibility,
+  useSetStrategyVisibility,
+} from '../../hooks/queries/strategies'
 import { useWebSocketStore } from '../../stores/websocket'
 import { useAppStore } from '../../stores/app'
 import { useAuth } from '../../stores/auth'
@@ -211,6 +215,17 @@ export const Strategies: React.FC = () => {
   const [pendingRemote, setPendingRemote] = useState<Record<string, RemoteProcessAction>>({})
   const createProcessConfig = useCreateProcessConfig()
   const { data: strategiesData, isLoading } = useStrategies()
+  const { data: visibilityData } = useStrategyVisibility()
+  const setStrategyVisibility = useSetStrategyVisibility()
+  const showBuiltin = visibilityData?.payload.show_builtin ?? true
+  const hiddenBuiltinCount = useMemo(
+    () =>
+      new Set([
+        ...(visibilityData?.payload.hidden_strategy_names ?? []),
+        ...(visibilityData?.payload.hidden_template_names ?? []),
+      ]).size,
+    [visibilityData?.payload.hidden_strategy_names, visibilityData?.payload.hidden_template_names]
+  )
   const { data: availableProcesses } = useAvailableProcesses()
   const strategyTemplates = useMemo(() => {
     return availableProcesses?.payload.filter(process => process.role === 'strategy') ?? []
@@ -603,6 +618,18 @@ export const Strategies: React.FC = () => {
     return nameMatch && statusMatch
   })
 
+  const handleToggleShowBuiltin = (): void => {
+    runIfAllowed([Permission.CONFIGURE_STRATEGIES], () => {
+      setStrategyVisibility.mutate(!showBuiltin, {
+        onError: (error: Error) => {
+          toast.error(t('page.visibilityUpdateFailed', { message: error.message }), {
+            duration: 5000,
+          })
+        },
+      })
+    })
+  }
+
   return (
     <div className='space-y-6'>
       <LiveOnlyNotice />
@@ -649,6 +676,35 @@ export const Strategies: React.FC = () => {
           ]}
           className='max-w-48'
         />
+        {canConfigure && (
+          <button
+            type='button'
+            role='switch'
+            aria-checked={showBuiltin}
+            data-testid='toggle-show-builtin-strategies'
+            onClick={handleToggleShowBuiltin}
+            disabled={readOnly || setStrategyVisibility.isPending}
+            className='flex shrink-0 items-center gap-2 rounded-lg border border-dark-600 bg-alpine-50 px-3 py-2 text-xs font-medium text-alpine-900 transition-colors hover:bg-dark-700 disabled:cursor-not-allowed disabled:opacity-50'
+          >
+            <span
+              aria-hidden='true'
+              className={`relative inline-flex h-4 w-7 items-center rounded-full transition-colors ${
+                showBuiltin ? 'bg-primary-600' : 'bg-dark-600'
+              }`}
+            >
+              <span
+                className={`inline-block h-3 w-3 rounded-full bg-white transition-transform ${
+                  showBuiltin ? 'translate-x-3.5' : 'translate-x-0.5'
+                }`}
+              />
+            </span>
+            <span>
+              {!showBuiltin && hiddenBuiltinCount > 0
+                ? t('page.showBuiltinHiddenCount', { count: hiddenBuiltinCount })
+                : t('page.showBuiltin')}
+            </span>
+          </button>
+        )}
       </div>
       {}
       <div className='space-y-4'>

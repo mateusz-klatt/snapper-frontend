@@ -16,7 +16,10 @@
     "clearFilters": "ফিল্টার পরিষ্কার করুন",
     "emptyTitle": "কোনো কৌশল কনফিগার করা নেই",
     "emptyCanManage": "অ্যালগরিদমিক ট্রেডিং শুরু করতে একটি কৌশল নিবন্ধন করুন",
-    "emptyViewer": "এখনও কোনো কৌশল কনফিগার করা হয়নি"
+    "emptyViewer": "এখনও কোনো কৌশল কনফিগার করা হয়নি",
+    "showBuiltin": "বিল্ট-ইন কৌশল দেখান",
+    "showBuiltinHiddenCount": "বিল্ট-ইন কৌশল দেখান ({{count}} লুকানো)",
+    "visibilityUpdateFailed": "কৌশলের দৃশ্যমানতা আপডেট করা যায়নি: {{message}}"
   },
   "confirm": {
     "startTitle": "{{name}} শুরু করুন",

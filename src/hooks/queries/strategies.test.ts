@@ -2,7 +2,7 @@ import { createElement, type ReactNode } from 'react'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { renderHook, waitFor } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { useStrategies } from './strategies'
+import { useSetStrategyVisibility, useStrategies, useStrategyVisibility } from './strategies'
 
 const ENV = {
   seq: 0,
@@ -35,6 +35,28 @@ vi.mock('../../lib/api/strategies', () => ({
           }),
         ],
         count: 1,
+      })
+    )
+  ),
+  getStrategyVisibility: vi.fn(() =>
+    Promise.resolve(
+      envelope('strategy_visibility_response', {
+        payload: envelope('strategy_visibility', {
+          show_builtin: false,
+          hidden_strategy_names: ['strategy_rsi'],
+          hidden_template_names: ['strategy_rsi'],
+        }),
+      })
+    )
+  ),
+  setStrategyVisibility: vi.fn(() =>
+    Promise.resolve(
+      envelope('strategy_visibility_response', {
+        payload: envelope('strategy_visibility', {
+          show_builtin: true,
+          hidden_strategy_names: [],
+          hidden_template_names: [],
+        }),
       })
     )
   ),
@@ -87,6 +109,21 @@ describe('strategies queries', () => {
       const { result } = renderHook(() => useStrategies(), { wrapper: createWrapper() })
 
       await waitFor(() => expect(result.current.isLoading).toBe(false))
+    })
+  })
+
+  describe('strategy visibility hooks', () => {
+    it('loads visibility and updates cache plus invalidations on toggle', async () => {
+      const wrapper = createWrapper()
+      const { result: readResult } = renderHook(() => useStrategyVisibility(), { wrapper })
+
+      await waitFor(() => expect(readResult.current.isLoading).toBe(false))
+      expect(readResult.current.data?.payload.show_builtin).toBe(false)
+
+      const { result: writeResult } = renderHook(() => useSetStrategyVisibility(), { wrapper })
+      const updated = await writeResult.current.mutateAsync(true)
+
+      expect(updated.payload.show_builtin).toBe(true)
     })
   })
 })

@@ -16,7 +16,10 @@
     "clearFilters": "Filtreleri temizle",
     "emptyTitle": "Yapılandırılmış strateji yok",
     "emptyCanManage": "Algoritmik trading başlatmak için bir strateji kaydedin",
-    "emptyViewer": "Henüz strateji yapılandırılmadı"
+    "emptyViewer": "Henüz strateji yapılandırılmadı",
+    "showBuiltin": "Yerleşik stratejileri göster",
+    "showBuiltinHiddenCount": "Yerleşik stratejileri göster ({{count}} gizli)",
+    "visibilityUpdateFailed": "Strateji görünürlüğü güncellenemedi: {{message}}"
   },
   "confirm": {
     "startTitle": "{{name}} başlat",

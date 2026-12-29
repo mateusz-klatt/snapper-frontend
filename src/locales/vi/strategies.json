@@ -16,7 +16,10 @@
     "clearFilters": "Xóa bộ lọc",
     "emptyTitle": "Chưa cấu hình chiến lược",
     "emptyCanManage": "Đăng ký một chiến lược để bắt đầu giao dịch thuật toán",
-    "emptyViewer": "Chưa có chiến lược nào được cấu hình"
+    "emptyViewer": "Chưa có chiến lược nào được cấu hình",
+    "showBuiltin": "Hiển thị chiến lược tích hợp",
+    "showBuiltinHiddenCount": "Hiển thị chiến lược tích hợp ({{count}} đã ẩn)",
+    "visibilityUpdateFailed": "Không thể cập nhật khả năng hiển thị chiến lược: {{message}}"
   },
   "confirm": {
     "startTitle": "Bắt đầu {{name}}",

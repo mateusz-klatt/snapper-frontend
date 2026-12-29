@@ -16,7 +16,10 @@
     "clearFilters": "Rensa filter",
     "emptyTitle": "Inga strategier konfigurerade",
     "emptyCanManage": "Registrera en strategi för att starta algoritmisk trading",
-    "emptyViewer": "Inga strategier har konfigurerats än"
+    "emptyViewer": "Inga strategier har konfigurerats än",
+    "showBuiltin": "Visa inbyggda strategier",
+    "showBuiltinHiddenCount": "Visa inbyggda strategier ({{count}} dolda)",
+    "visibilityUpdateFailed": "Det gick inte att uppdatera strategiernas synlighet: {{message}}"
   },
   "confirm": {
     "startTitle": "Starta {{name}}",

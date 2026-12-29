@@ -1,7 +1,11 @@
-import { useQuery } from '@tanstack/react-query'
-import { getStrategies } from '../../lib/api/strategies'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import {
+  getStrategies,
+  getStrategyVisibility,
+  setStrategyVisibility,
+} from '../../lib/api/strategies'
 import { useAppStore } from '../../stores/app'
-import type { StrategyListResponse } from '../../types/api'
+import type { StrategyListResponse, StrategyVisibilityResponse } from '../../types/api'
 import { queryKeys } from './keys'
 
 export const useStrategies = () => {
@@ -13,5 +17,29 @@ export const useStrategies = () => {
     staleTime: Infinity,
     refetchOnWindowFocus: false,
     refetchOnReconnect: false,
+  })
+}
+
+export const useStrategyVisibility = () => {
+  return useQuery<StrategyVisibilityResponse>({
+    queryKey: queryKeys.strategyVisibility,
+    queryFn: () => getStrategyVisibility(),
+    staleTime: Infinity,
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
+  })
+}
+
+export const useSetStrategyVisibility = () => {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: (showBuiltin: boolean) => setStrategyVisibility({ show_builtin: showBuiltin }),
+    onSuccess: data => {
+      queryClient.setQueryData(queryKeys.strategyVisibility, data)
+      void queryClient.invalidateQueries({ queryKey: queryKeys.strategiesAll })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.availableProcesses })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.configuredProcessesAll })
+    },
   })
 }

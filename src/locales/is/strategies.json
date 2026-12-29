@@ -16,7 +16,10 @@
     "clearFilters": "Hreinsa síur",
     "emptyTitle": "Engar stefnur stilltar",
     "emptyCanManage": "Skráðu stefnu til að hefja reikniritaviðskipti",
-    "emptyViewer": "Engar stefnur hafa verið stilltar enn"
+    "emptyViewer": "Engar stefnur hafa verið stilltar enn",
+    "showBuiltin": "Sýna innbyggðar aðferðir",
+    "showBuiltinHiddenCount": "Sýna innbyggðar aðferðir ({{count}} faldar)",
+    "visibilityUpdateFailed": "Mistókst að uppfæra sýnileika aðferða: {{message}}"
   },
   "confirm": {
     "startTitle": "Ræsa {{name}}",

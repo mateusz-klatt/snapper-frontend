@@ -16,7 +16,10 @@
     "clearFilters": "清除筛选",
     "emptyTitle": "未配置策略",
     "emptyCanManage": "注册策略以开始算法交易",
-    "emptyViewer": "尚未配置策略"
+    "emptyViewer": "尚未配置策略",
+    "showBuiltin": "显示内置策略",
+    "showBuiltinHiddenCount": "显示内置策略（已隐藏 {{count}} 个）",
+    "visibilityUpdateFailed": "无法更新策略可见性：{{message}}"
   },
   "confirm": {
     "startTitle": "启动 {{name}}",
