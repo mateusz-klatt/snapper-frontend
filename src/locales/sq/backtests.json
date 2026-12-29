@@ -8,7 +8,8 @@
     "running": "Në ekzekutim",
     "completed": "Përfunduar",
     "failed": "Dështoi",
-    "cancelled": "Anuluar"
+    "cancelled": "Anuluar",
+    "cancel_requested": "Kërkohet anulimi"
   },
   "list": {
     "title": "Testet historike",
@@ -87,6 +88,10 @@
     "cancelled": {
       "title": "Testi historik u anulua",
       "message": "Ky test historik u anulua para përfundimit."
+    },
+    "actions": {
+      "refresh": "Rifresko",
+      "refreshHint": "Përditësohet automatikisht gjatë ekzekutimit; rifreskoni manualisht nëse statusi duket i vjetruar."
     }
   },
   "compare": {

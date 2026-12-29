@@ -1,16 +1,23 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
 import { BacktestDetailPage } from './BacktestDetailPage'
 import { getBacktest } from '../../lib/api/backtests'
+import { APIError } from '../../lib/api/error'
+import { useAppStore } from '../../stores/app'
 
 const progressMock = vi.hoisted(() => ({
   useSnapshot: vi.fn(),
+  onTerminalEvent: undefined as (() => void) | undefined,
 }))
 
 vi.mock('./hooks/useBacktestProgressSubscription', () => ({
-  useBacktestProgressSubscription: (runId: string | null) => progressMock.useSnapshot(runId),
+  useBacktestProgressSubscription: (runId: string | null, onTerminalEvent?: () => void) => {
+    progressMock.onTerminalEvent = onTerminalEvent
+
+    return progressMock.useSnapshot(runId)
+  },
 }))
 
 vi.mock('../../lib/api/backtests', () => ({
@@ -100,6 +107,7 @@ const renderWithQuery = (ui: ReactNode) => {
 describe('BacktestDetailPage', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    progressMock.onTerminalEvent = undefined
     progressMock.useSnapshot.mockImplementation((runId: string | null) =>
       runId ? makeProgressSnapshot(runId) : null
     )
@@ -360,8 +368,135 @@ describe('BacktestDetailPage', () => {
     })
     renderWithQuery(<BacktestDetailPage runPublicId={VALID_RUN} />)
 
-    expect(await screen.findByText(/Waiting for progress/i)).toBeDefined()
+    expect(await screen.findByTestId('backtest-refresh-button')).toBeDefined()
+    expect(screen.getByText(/Waiting for progress/i)).toBeDefined()
     expect(screen.queryByTestId('backtest-results-panel')).toBeNull()
     expect(screen.queryByTestId('backtest-failure-panel')).toBeNull()
+  })
+  it('refetches run detail and displays results when a scoped terminal socket event arrives', async () => {
+    progressMock.useSnapshot.mockReturnValue(null)
+    ;(getBacktest as ReturnType<typeof vi.fn>)
+      .mockResolvedValueOnce({
+        type: 'backtest_run_response',
+        payload: makeRunPayload({ status: 'running' }),
+      })
+      .mockResolvedValueOnce({
+        type: 'backtest_run_response',
+        payload: makeRunPayload({ status: 'completed', result: makeResult() }),
+      })
+    renderWithQuery(<BacktestDetailPage runPublicId={VALID_RUN} />)
+
+    expect(await screen.findByTestId('backtest-refresh-button')).toBeDefined()
+    expect(progressMock.onTerminalEvent).toBeDefined()
+    await act(async () => {
+      progressMock.onTerminalEvent?.()
+    })
+
+    expect(await screen.findByTestId('backtest-results-panel')).toBeDefined()
+    expect(screen.queryByTestId('backtest-refresh-button')).toBeNull()
+    expect(getBacktest).toHaveBeenCalledTimes(2)
+  })
+  it('shows cancel_requested status and manual refresh transitions to cancelled without socket events', async () => {
+    progressMock.useSnapshot.mockReturnValue(null)
+    let resolveRefresh: ((value: unknown) => void) | undefined
+    const refreshPromise = new Promise(resolve => {
+      resolveRefresh = resolve
+    })
+
+    ;(getBacktest as ReturnType<typeof vi.fn>)
+      .mockResolvedValueOnce({
+        type: 'backtest_run_response',
+        payload: makeRunPayload({ status: 'cancel_requested' }),
+      })
+      .mockReturnValueOnce(refreshPromise)
+    renderWithQuery(<BacktestDetailPage runPublicId={VALID_RUN} />)
+
+    expect(await screen.findByText('Cancel requested')).toBeDefined()
+    const refreshButton = screen.getByTestId('backtest-refresh-button') as HTMLButtonElement
+
+    fireEvent.click(refreshButton)
+    await waitFor(() => expect(refreshButton.disabled).toBe(true))
+    await act(async () => {
+      resolveRefresh?.({
+        type: 'backtest_run_response',
+        payload: makeRunPayload({ status: 'cancelled', error: null }),
+      })
+    })
+
+    expect(await screen.findByTestId('backtest-cancelled-panel')).toBeDefined()
+    expect(screen.queryByTestId('backtest-refresh-button')).toBeNull()
+    expect(getBacktest).toHaveBeenCalledTimes(2)
+  })
+  it('preserves cached run data on transient refetch failure and offers manual retry', async () => {
+    progressMock.useSnapshot.mockReturnValue(null)
+    ;(getBacktest as ReturnType<typeof vi.fn>)
+      .mockResolvedValueOnce({
+        type: 'backtest_run_response',
+        payload: makeRunPayload({ status: 'running' }),
+      })
+      .mockRejectedValueOnce(new APIError('Temporary error', 500, 'Internal Server Error'))
+      .mockResolvedValueOnce({
+        type: 'backtest_run_response',
+        payload: makeRunPayload({ status: 'completed', result: makeResult() }),
+      })
+    renderWithQuery(<BacktestDetailPage runPublicId={VALID_RUN} />)
+
+    expect(await screen.findByTestId('backtest-refresh-button')).toBeDefined()
+    await act(async () => {
+      progressMock.onTerminalEvent?.()
+    })
+
+    expect(await screen.findByTestId('backtest-refresh-error')).toBeDefined()
+    expect(screen.getByText('sma')).toBeDefined()
+    expect(screen.getByTestId('backtest-retry-button')).toBeDefined()
+
+    fireEvent.click(screen.getByTestId('backtest-retry-button'))
+    expect(await screen.findByTestId('backtest-results-panel')).toBeDefined()
+    expect(screen.queryByTestId('backtest-refresh-error')).toBeNull()
+  })
+  it.each([401, 403, 404])(
+    'fails closed on %i refetch errors even when cached payload existed',
+    async status => {
+      progressMock.useSnapshot.mockReturnValue(null)
+      ;(getBacktest as ReturnType<typeof vi.fn>)
+        .mockResolvedValueOnce({
+          type: 'backtest_run_response',
+          payload: makeRunPayload({ status: 'running' }),
+        })
+        .mockRejectedValueOnce(new APIError(`Denied ${status}`, status, 'Error'))
+      renderWithQuery(<BacktestDetailPage runPublicId={VALID_RUN} />)
+
+      expect(await screen.findByText('sma')).toBeDefined()
+      await act(async () => {
+        progressMock.onTerminalEvent?.()
+      })
+
+      expect(
+        await screen.findByText(new RegExp(`Failed to load run.*Denied ${status}`))
+      ).toBeDefined()
+      expect(screen.queryByText('sma')).toBeNull()
+      expect(screen.queryByTestId('compare-launcher-mount')).toBeNull()
+    }
+  )
+  it('skips automatic terminal WebSocket refetch on a fixed asOf snapshot', async () => {
+    progressMock.useSnapshot.mockReturnValue(null)
+    useAppStore.setState({ asOf: '2026-06-01T00:00:00Z' })
+
+    try {
+      ;(getBacktest as ReturnType<typeof vi.fn>).mockResolvedValue({
+        type: 'backtest_run_response',
+        payload: makeRunPayload({ status: 'running' }),
+      })
+      renderWithQuery(<BacktestDetailPage runPublicId={VALID_RUN} />)
+
+      expect(await screen.findByTestId('backtest-refresh-button')).toBeDefined()
+      await act(async () => {
+        progressMock.onTerminalEvent?.()
+      })
+
+      expect(getBacktest).toHaveBeenCalledTimes(1)
+    } finally {
+      useAppStore.setState({ asOf: null })
+    }
   })
 })

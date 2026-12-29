@@ -8,7 +8,8 @@
     "running": "Körs",
     "completed": "Slutförd",
     "failed": "Misslyckad",
-    "cancelled": "Avbruten"
+    "cancelled": "Avbruten",
+    "cancel_requested": "Avbryt begärt"
   },
   "list": {
     "title": "Backtester",
@@ -87,6 +88,10 @@
     "cancelled": {
       "title": "Backtest avbröts",
       "message": "Detta backtest avbröts innan det slutfördes."
+    },
+    "actions": {
+      "refresh": "Uppdatera",
+      "refreshHint": "Uppdateras automatiskt under körning; uppdatera manuellt om statusen verkar gammal."
     }
   },
   "compare": {

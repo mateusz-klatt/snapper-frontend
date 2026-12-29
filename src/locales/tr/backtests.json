@@ -8,7 +8,8 @@
     "running": "Çalışıyor",
     "completed": "Tamamlandı",
     "failed": "Başarısız",
-    "cancelled": "İptal edildi"
+    "cancelled": "İptal edildi",
+    "cancel_requested": "İptal istendi"
   },
   "list": {
     "title": "Geriye dönük testler",
@@ -87,6 +88,10 @@
     "cancelled": {
       "title": "Geriye dönük test iptal edildi",
       "message": "Bu geriye dönük test tamamlanmadan önce iptal edildi."
+    },
+    "actions": {
+      "refresh": "Yenile",
+      "refreshHint": "Etkin durumdayken otomatik olarak güncellenir; durum güncel görünmüyorsa el ile yenileyin."
     }
   },
   "compare": {

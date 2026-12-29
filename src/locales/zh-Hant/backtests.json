@@ -8,7 +8,8 @@
     "running": "運行中",
     "completed": "已完成",
     "failed": "失敗",
-    "cancelled": "已取消"
+    "cancelled": "已取消",
+    "cancel_requested": "已要求取消"
   },
   "list": {
     "title": "回測",
@@ -87,6 +88,10 @@
     "cancelled": {
       "title": "回測已取消",
       "message": "此回測在完成前已取消。"
+    },
+    "actions": {
+      "refresh": "重新整理",
+      "refreshHint": "執行期間會自動更新；若狀態長時間未變化，請手動重新整理。"
     }
   },
   "compare": {

@@ -8,7 +8,8 @@
     "running": "În rulare",
     "completed": "Finalizat",
     "failed": "Eșuat",
-    "cancelled": "Anulat"
+    "cancelled": "Anulat",
+    "cancel_requested": "Anulare solicitată"
   },
   "list": {
     "title": "Backtesturi",
@@ -87,6 +88,10 @@
     "cancelled": {
       "title": "Backtest anulat",
       "message": "Acest backtest a fost anulat înainte de finalizare."
+    },
+    "actions": {
+      "refresh": "Reîmprospătează",
+      "refreshHint": "Se actualizează automat cât timp rulează; reîmprospătează manual dacă starea pare învechită."
     }
   },
   "compare": {

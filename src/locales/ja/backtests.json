@@ -8,7 +8,8 @@
     "running": "実行中",
     "completed": "完了",
     "failed": "失敗",
-    "cancelled": "キャンセル済み"
+    "cancelled": "キャンセル済み",
+    "cancel_requested": "キャンセル要求済み"
   },
   "list": {
     "title": "バックテスト",
@@ -87,6 +88,10 @@
     "cancelled": {
       "title": "バックテストはキャンセルされました",
       "message": "このバックテストは完了前にキャンセルされました。"
+    },
+    "actions": {
+      "refresh": "更新",
+      "refreshHint": "実行中は自動更新されます。状態が古い場合は手動で更新してください。"
     }
   },
   "compare": {

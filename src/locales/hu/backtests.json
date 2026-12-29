@@ -8,7 +8,8 @@
     "running": "Fut",
     "completed": "Befejezve",
     "failed": "Sikertelen",
-    "cancelled": "Visszavonva"
+    "cancelled": "Visszavonva",
+    "cancel_requested": "Megszakítás kérve"
   },
   "list": {
     "title": "Backtesztek",
@@ -87,6 +88,10 @@
     "cancelled": {
       "title": "A backteszt megszakítva",
       "message": "Ez a backteszt a befejezés előtt meg lett szakítva."
+    },
+    "actions": {
+      "refresh": "Frissítés",
+      "refreshHint": "Futás közben automatikusan frissül; ha az állapot elavultnak tűnik, frissítse kézzel."
     }
   },
   "compare": {

@@ -8,7 +8,8 @@
     "running": "Läuft",
     "completed": "Abgeschlossen",
     "failed": "Fehlgeschlagen",
-    "cancelled": "Abgebrochen"
+    "cancelled": "Abgebrochen",
+    "cancel_requested": "Abbruch angefordert"
   },
   "list": {
     "title": "Backtestläufe",
@@ -87,6 +88,10 @@
     "cancelled": {
       "title": "Backtest abgebrochen",
       "message": "Dieser Backtest wurde vor Abschluss abgebrochen."
+    },
+    "actions": {
+      "refresh": "Aktualisieren",
+      "refreshHint": "Wird während des Laufs automatisch aktualisiert; bei veraltetem Status manuell aktualisieren."
     }
   },
   "compare": {

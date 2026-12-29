@@ -8,7 +8,8 @@
     "running": "Đang chạy",
     "completed": "Đã hoàn tất",
     "failed": "Thất bại",
-    "cancelled": "Đã hủy"
+    "cancelled": "Đã hủy",
+    "cancel_requested": "Đã yêu cầu hủy"
   },
   "list": {
     "title": "Backtest",
@@ -87,6 +88,10 @@
     "cancelled": {
       "title": "Backtest đã hủy",
       "message": "Backtest này đã bị hủy trước khi hoàn tất."
+    },
+    "actions": {
+      "refresh": "Làm mới",
+      "refreshHint": "Tự động cập nhật khi đang chạy; hãy làm mới thủ công nếu trạng thái có vẻ cũ."
     }
   },
   "compare": {

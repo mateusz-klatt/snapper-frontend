@@ -8,7 +8,8 @@
     "running": "Tumatakbo",
     "completed": "Tapos na",
     "failed": "Nabigo",
-    "cancelled": "Kinansela"
+    "cancelled": "Kinansela",
+    "cancel_requested": "Hiniling ang kanselasyon"
   },
   "list": {
     "title": "Mga Backtest",
@@ -87,6 +88,10 @@
     "cancelled": {
       "title": "Kinansela ang backtest",
       "message": "Kinansela ang backtest na ito bago matapos."
+    },
+    "actions": {
+      "refresh": "I-refresh",
+      "refreshHint": "Kusang nag-a-update habang aktibo; i-refresh nang manu-mano kung luma na ang status."
     }
   },
   "compare": {

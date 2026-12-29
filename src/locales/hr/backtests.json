@@ -8,7 +8,8 @@
     "running": "Pokrenuto",
     "completed": "Dovršeno",
     "failed": "Neuspjelo",
-    "cancelled": "Otkazano"
+    "cancelled": "Otkazano",
+    "cancel_requested": "Zatraženo otkazivanje"
   },
   "list": {
     "title": "Backtestovi",
@@ -87,6 +88,10 @@
     "cancelled": {
       "title": "Backtest je otkazan",
       "message": "Ovaj backtest je otkazan prije dovršetka."
+    },
+    "actions": {
+      "refresh": "Osvježi",
+      "refreshHint": "Ažurira se automatski dok je aktivno; osvježite ručno ako status izgleda zastarjelo."
     }
   },
   "compare": {

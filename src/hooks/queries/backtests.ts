@@ -62,7 +62,7 @@ export const useBacktestRunsByConfigHash = (configHash: string | null, limit: nu
   })
 }
 
-const ACTIVE_BACKTEST_STATUSES = new Set(['pending', 'running'])
+const ACTIVE_BACKTEST_STATUSES = new Set(['pending', 'running', 'cancel_requested'])
 const ACTIVE_BACKTEST_REFRESH_INTERVAL_MS = 3_000
 const MAX_ACTIVE_BACKTEST_REFRESHES = 40
 
@@ -91,7 +91,7 @@ export const useBacktest = (runId: string | undefined) => {
     queryKey: queryKeys.backtest(runId, scope),
     queryFn: () => getBacktest(runId as string),
     enabled: !!runId,
-    refetchInterval: getActiveBacktestRefetchInterval,
+    refetchInterval: scope.asOf === null ? getActiveBacktestRefetchInterval : false,
   })
 }
 

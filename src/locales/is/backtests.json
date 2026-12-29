@@ -8,7 +8,8 @@
     "running": "Keyrir",
     "completed": "Lokið",
     "failed": "Mistókst",
-    "cancelled": "Hætt við"
+    "cancelled": "Hætt við",
+    "cancel_requested": "Hætt við beðið"
   },
   "list": {
     "title": "Bakprófanir",
@@ -87,6 +88,10 @@
     "cancelled": {
       "title": "Bakprófun hætt við",
       "message": "Hætt var við þessa bakprófun áður en henni lauk."
+    },
+    "actions": {
+      "refresh": "Endurnýja",
+      "refreshHint": "Uppfærist sjálfkrafa meðan keyrsla stendur yfir; endurnýjaðu handvirkt ef staðan virðist gömul."
     }
   },
   "compare": {

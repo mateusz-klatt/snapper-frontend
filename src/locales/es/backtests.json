@@ -8,7 +8,8 @@
     "running": "En ejecución",
     "completed": "Completado",
     "failed": "Fallido",
-    "cancelled": "Cancelado"
+    "cancelled": "Cancelado",
+    "cancel_requested": "Cancelación solicitada"
   },
   "list": {
     "title": "Backtests",
@@ -87,6 +88,10 @@
     "cancelled": {
       "title": "Backtest cancelado",
       "message": "Este backtest se canceló antes de completarse."
+    },
+    "actions": {
+      "refresh": "Actualizar",
+      "refreshHint": "Se actualiza automáticamente mientras está activo; actualice manualmente si el estado parece desactualizado."
     }
   },
   "compare": {

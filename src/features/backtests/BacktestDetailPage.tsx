@@ -1,11 +1,14 @@
-import React from 'react'
+import React, { useCallback } from 'react'
 import clsx from 'clsx'
 import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
+import { RefreshCw } from 'lucide-react'
 import { useBacktest } from '../../hooks/queries/backtests'
 import { useBacktestProgressSubscription } from './hooks/useBacktestProgressSubscription'
 import { BacktestProgressBar } from './BacktestProgressBar'
 import { CompareLauncher } from './CompareLauncher'
+import { APIError } from '../../lib/api/error'
+import { useAppStore } from '../../stores/app'
 import { isUuid7 } from '../../lib/ids'
 import { formatDate } from '../../lib/dateFormat'
 import { intlLocaleFromLanguage } from '../../lib/numberFormat'
@@ -19,6 +22,7 @@ interface Props {
 const STATUS_COLOR: Record<string, string> = {
   completed: 'text-gain-700',
   failed: 'text-loss-700',
+  cancel_requested: 'text-muted-600',
   cancelled: 'text-muted-600',
   running: 'text-brand-700',
   pending: 'text-muted-600',
@@ -200,9 +204,21 @@ const BacktestResultSummary: React.FC<ResultSummaryProps> = ({ result, locale })
  */
 export const BacktestDetailPage: React.FC<Props> = ({ runPublicId }) => {
   const { t, i18n } = useTranslation('backtests')
+  const { t: tCommon } = useTranslation('common')
+  const asOf = useAppStore(s => s.asOf)
   const validRun = isUuid7(runPublicId)
-  const snapshot = useBacktestProgressSubscription(validRun ? runPublicId : null)
-  const { data, isLoading, error } = useBacktest(validRun ? runPublicId : undefined)
+  const { data, isLoading, error, refetch, isFetching } = useBacktest(
+    validRun ? runPublicId : undefined
+  )
+  const handleTerminalProgress = useCallback(() => {
+    if (asOf !== null) return
+
+    void refetch()
+  }, [asOf, refetch])
+  const snapshot = useBacktestProgressSubscription(
+    validRun ? runPublicId : null,
+    handleTerminalProgress
+  )
 
   if (!validRun) {
     return (
@@ -222,13 +238,18 @@ export const BacktestDetailPage: React.FC<Props> = ({ runPublicId }) => {
     )
   }
 
-  if (error || !data?.payload) {
-    const message = error instanceof Error ? error.message : t('detail.errors.notFound')
+  const isAuthOrNotFoundError =
+    error instanceof APIError &&
+    (error.status === 401 || error.status === 403 || error.status === 404)
+  const errorMessage = error instanceof Error ? error.message : t('detail.errors.notFound')
 
+  if (!data?.payload || isAuthOrNotFoundError) {
     return (
       <div className='space-y-3 p-4'>
         <h2 className='text-lg font-semibold'>{t('detail.title')}</h2>
-        <div className='text-sm text-loss-700'>{t('detail.errors.loadFailed', { message })}</div>
+        <div className='text-sm text-loss-700'>
+          {t('detail.errors.loadFailed', { message: errorMessage })}
+        </div>
         <a href='#backtests' className='text-sm text-brand-700 hover:underline'>
           {t('nav.backToList')}
         </a>
@@ -273,7 +294,24 @@ export const BacktestDetailPage: React.FC<Props> = ({ runPublicId }) => {
       )
     }
 
-    return <BacktestProgressBar snapshot={snapshot} />
+    return (
+      <div className='space-y-3'>
+        <BacktestProgressBar snapshot={snapshot} />
+        <div className='flex items-center justify-between gap-2 text-xs text-muted-600'>
+          <span data-testid='backtest-refresh-hint'>{t('detail.actions.refreshHint')}</span>
+          <button
+            type='button'
+            onClick={() => void refetch()}
+            disabled={isFetching}
+            className='inline-flex items-center gap-1 rounded-lg border border-dark-600 px-3 py-1 font-medium text-alpine-900 transition-colors hover:border-muted-400 disabled:opacity-50'
+            data-testid='backtest-refresh-button'
+          >
+            <RefreshCw size={12} className={clsx(isFetching && 'animate-spin')} />
+            {t('detail.actions.refresh')}
+          </button>
+        </div>
+      </div>
+    )
   }
 
   return (
@@ -327,6 +365,24 @@ export const BacktestDetailPage: React.FC<Props> = ({ runPublicId }) => {
         )}
       </div>
       <code className='text-xs opacity-70'>{runPublicId}</code>
+      {error && (
+        <div
+          role='alert'
+          className='flex items-center justify-between gap-3 rounded-lg border border-loss-500 p-3 text-sm text-loss-700'
+          data-testid='backtest-refresh-error'
+        >
+          <span>{t('detail.errors.loadFailed', { message: errorMessage })}</span>
+          <button
+            type='button'
+            onClick={() => void refetch()}
+            disabled={isFetching}
+            className='rounded-md border border-loss-500 px-3 py-1 hover:bg-loss-900/20 disabled:opacity-50'
+            data-testid='backtest-retry-button'
+          >
+            {tCommon('retry')}
+          </button>
+        </div>
+      )}
       {renderStatusOutcome()}
       <CompareLauncher currentRun={run} />
     </div>

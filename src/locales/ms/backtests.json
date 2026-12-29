@@ -8,7 +8,8 @@
     "running": "Berjalan",
     "completed": "Selesai",
     "failed": "Gagal",
-    "cancelled": "Dibatalkan"
+    "cancelled": "Dibatalkan",
+    "cancel_requested": "Pembatalan diminta"
   },
   "list": {
     "title": "Backtest",
@@ -87,6 +88,10 @@
     "cancelled": {
       "title": "Backtest dibatalkan",
       "message": "Backtest ini dibatalkan sebelum selesai."
+    },
+    "actions": {
+      "refresh": "Muat semula",
+      "refreshHint": "Dikemas kini secara automatik semasa aktif; muat semula secara manual jika status kelihatan lapuk."
     }
   },
   "compare": {

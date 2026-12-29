@@ -8,7 +8,8 @@
     "running": "Ag rith",
     "completed": "Críochnaithe",
     "failed": "Teipthe",
-    "cancelled": "Cealaithe"
+    "cancelled": "Cealaithe",
+    "cancel_requested": "Cealú iarrtha"
   },
   "list": {
     "title": "Tástálacha stairiúla",
@@ -87,6 +88,10 @@
     "cancelled": {
       "title": "Cealaíodh an tástáil stairiúil",
       "message": "Cealaíodh an tástáil stairiúil seo sular críochnaíodh í."
+    },
+    "actions": {
+      "refresh": "Athnuaigh",
+      "refreshHint": "Nuashonraítear go huathoibríoch agus é gníomhach; athnuaigh de láimh má tá an stádas as dáta."
     }
   },
   "compare": {

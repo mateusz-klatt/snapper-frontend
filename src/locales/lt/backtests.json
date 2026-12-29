@@ -8,7 +8,8 @@
     "running": "Vykdoma",
     "completed": "Baigta",
     "failed": "Nepavyko",
-    "cancelled": "Atšaukta"
+    "cancelled": "Atšaukta",
+    "cancel_requested": "Paprašyta atšaukti"
   },
   "list": {
     "title": "Backtestai",
@@ -87,6 +88,10 @@
     "cancelled": {
       "title": "Backtestas atšauktas",
       "message": "Šis backtestas buvo atšauktas prieš jį užbaigiant."
+    },
+    "actions": {
+      "refresh": "Atnaujinti",
+      "refreshHint": "Kol vyksta, atnaujinama automatiškai; jei būsena atrodo pasenusi, atnaujinkite rankiniu būdu."
     }
   },
   "compare": {

@@ -8,7 +8,8 @@
     "running": "Prebieha",
     "completed": "Dokončené",
     "failed": "Zlyhalo",
-    "cancelled": "Zrušené"
+    "cancelled": "Zrušené",
+    "cancel_requested": "Požiadavka na zrušenie"
   },
   "list": {
     "title": "Backtesty",
@@ -87,6 +88,10 @@
     "cancelled": {
       "title": "Backtest zrušený",
       "message": "Tento backtest bol zrušený pred dokončením."
+    },
+    "actions": {
+      "refresh": "Obnoviť",
+      "refreshHint": "Počas behu sa aktualizuje automaticky; ak stav vyzerá zastaralo, obnovte ho ručne."
     }
   },
   "compare": {

@@ -89,7 +89,7 @@ describe('useBacktestProgressSubscription', () => {
     renderHook(() => useBacktestProgressSubscription('r-1'))
     expect(mockSubscribe).toHaveBeenCalledWith(['backtest.w-1.r-1.'])
   })
-  it('updates snapshot only for matching run_public_id', () => {
+  it('updates snapshot only for matching run_public_id and wallet_public_id', () => {
     vi.mocked(useWebSocketStore).mockReturnValue({ wsClient: createMockWsClient() } as never)
     vi.mocked(useAuthStore).mockImplementation((selector: (s: never) => unknown) =>
       selector({ user: { active_wallet_public_id: 'w-1' } } as never)
@@ -99,15 +99,99 @@ describe('useBacktestProgressSubscription', () => {
     act(() => {
       const handlers = messageHandlers.get('backtest_progress') ?? []
 
-      handlers.forEach(h => h({ type: 'backtest_progress', run_public_id: 'r-other', equity: 1 }))
+      handlers.forEach(h =>
+        h({
+          type: 'backtest_progress',
+          run_public_id: 'r-other',
+          wallet_public_id: 'w-1',
+          event: 'progress',
+          equity: 1,
+        })
+      )
+      handlers.forEach(h =>
+        h({
+          type: 'backtest_progress',
+          run_public_id: 'r-1',
+          wallet_public_id: 'w-other',
+          event: 'completed',
+          equity: 2,
+        })
+      )
     })
     expect(result.current).toBeNull()
     act(() => {
       const handlers = messageHandlers.get('backtest_progress') ?? []
 
-      handlers.forEach(h => h({ type: 'backtest_progress', run_public_id: 'r-1', equity: 42 }))
+      handlers.forEach(h =>
+        h({
+          type: 'backtest_progress',
+          run_public_id: 'r-1',
+          wallet_public_id: 'w-1',
+          event: 'completed',
+          equity: 42,
+        })
+      )
     })
     expect(result.current?.run_public_id).toBe('r-1')
+  })
+  it('invokes onTerminalEvent only for scoped terminal progress events without resubscribing', () => {
+    const mockClient = createMockWsClient()
+    const firstHandler = vi.fn()
+    const secondHandler = vi.fn()
+
+    vi.mocked(useWebSocketStore).mockReturnValue({ wsClient: mockClient } as never)
+    vi.mocked(useAuthStore).mockImplementation((selector: (s: never) => unknown) =>
+      selector({ user: { active_wallet_public_id: 'w-1' } } as never)
+    )
+    const { rerender } = renderHook(
+      ({ callback }: { callback: () => void }) => useBacktestProgressSubscription('r-1', callback),
+      { initialProps: { callback: firstHandler } }
+    )
+
+    expect(mockSubscribe).toHaveBeenCalledTimes(1)
+    rerender({ callback: secondHandler })
+    expect(mockSubscribe).toHaveBeenCalledTimes(1)
+
+    act(() => {
+      const handlers = messageHandlers.get('backtest_progress') ?? []
+
+      handlers.forEach(h =>
+        h({
+          type: 'backtest_progress',
+          run_public_id: 'r-1',
+          wallet_public_id: 'w-1',
+          event: 'progress',
+          equity: 10,
+        })
+      )
+      handlers.forEach(h =>
+        h({
+          type: 'backtest_progress',
+          run_public_id: 'r-1',
+          wallet_public_id: 'w-other',
+          event: 'completed',
+          equity: 11,
+        })
+      )
+    })
+    expect(firstHandler).not.toHaveBeenCalled()
+    expect(secondHandler).not.toHaveBeenCalled()
+
+    act(() => {
+      const handlers = messageHandlers.get('backtest_progress') ?? []
+
+      handlers.forEach(h =>
+        h({
+          type: 'backtest_progress',
+          run_public_id: 'r-1',
+          wallet_public_id: 'w-1',
+          event: 'completed',
+          equity: 12,
+        })
+      )
+    })
+    expect(firstHandler).not.toHaveBeenCalled()
+    expect(secondHandler).toHaveBeenCalledTimes(1)
   })
   it('ignores non backtest_progress message types', () => {
     vi.mocked(useWebSocketStore).mockReturnValue({ wsClient: createMockWsClient() } as never)

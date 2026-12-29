@@ -8,7 +8,8 @@
     "running": "Loopt",
     "completed": "Voltooid",
     "failed": "Mislukt",
-    "cancelled": "Geannuleerd"
+    "cancelled": "Geannuleerd",
+    "cancel_requested": "Annulering aangevraagd"
   },
   "list": {
     "title": "Backtestruns",
@@ -87,6 +88,10 @@
     "cancelled": {
       "title": "Backtest geannuleerd",
       "message": "Deze backtest is geannuleerd voordat deze was voltooid."
+    },
+    "actions": {
+      "refresh": "Vernieuwen",
+      "refreshHint": "Wordt automatisch bijgewerkt tijdens het uitvoeren; vernieuw handmatig als de status verouderd lijkt."
     }
   },
   "compare": {

@@ -8,7 +8,8 @@
     "running": "En cours",
     "completed": "Terminé",
     "failed": "Échoué",
-    "cancelled": "Annulé"
+    "cancelled": "Annulé",
+    "cancel_requested": "Annulation demandée"
   },
   "list": {
     "title": "Backtests",
@@ -87,6 +88,10 @@
     "cancelled": {
       "title": "Backtest annulé",
       "message": "Ce backtest a été annulé avant la fin."
+    },
+    "actions": {
+      "refresh": "Actualiser",
+      "refreshHint": "Mise à jour automatique pendant l'exécution ; actualisez manuellement si le statut semble figé."
     }
   },
   "compare": {

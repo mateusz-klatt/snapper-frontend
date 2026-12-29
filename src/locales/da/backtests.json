@@ -8,7 +8,8 @@
     "running": "Kører",
     "completed": "Fuldført",
     "failed": "Mislykket",
-    "cancelled": "Annulleret"
+    "cancelled": "Annulleret",
+    "cancel_requested": "Annullering anmodet"
   },
   "list": {
     "title": "Backtestkørsler",
@@ -87,6 +88,10 @@
     "cancelled": {
       "title": "Backtest annulleret",
       "message": "Denne backtest blev annulleret før fuldførelse."
+    },
+    "actions": {
+      "refresh": "Opdater",
+      "refreshHint": "Opdateres automatisk under kørsel; opdater manuelt, hvis status virker forældet."
     }
   },
   "compare": {
