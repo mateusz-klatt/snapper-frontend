@@ -235,7 +235,9 @@
     "realizedPnl": "P&L đã thực hiện",
     "updated": "Cập nhật {{timestamp}}",
     "mark": "Giá đánh dấu",
-    "noValue": "Không có dữ liệu"
+    "noValue": "Không có dữ liệu",
+    "closePositionButton": "Close position",
+    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
   },
   "empty": {
     "title": "Không có vị thế đang mở",

@@ -235,7 +235,9 @@
     "realizedPnl": "Zrealizowany P&L",
     "updated": "Zaktualizowano {{timestamp}}",
     "mark": "Cena referencyjna",
-    "noValue": "brak"
+    "noValue": "brak",
+    "closePositionButton": "Zamknij pozycję",
+    "leveragedLongCloseHint": "Aby zamknąć długą pozycję z dźwignią na Kraken Spot, użyj Nowego zlecenia ze stroną Sprzedaj, dźwignią 2x i opcją Tylko redukcja."
   },
   "empty": {
     "title": "Brak otwartych pozycji",

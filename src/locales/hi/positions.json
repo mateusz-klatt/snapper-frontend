@@ -235,7 +235,9 @@
     "realizedPnl": "वास्तविक P&L",
     "updated": "अपडेट किया गया {{timestamp}}",
     "mark": "मार्क प्राइस",
-    "noValue": "उपलब्ध नहीं"
+    "noValue": "उपलब्ध नहीं",
+    "closePositionButton": "Close position",
+    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
   },
   "empty": {
     "title": "कोई खुली पोजीशन नहीं",

@@ -235,7 +235,9 @@
     "realizedPnl": "Realiseret P&L",
     "updated": "Opdateret {{timestamp}}",
     "mark": "Markpris",
-    "noValue": "mangler"
+    "noValue": "mangler",
+    "closePositionButton": "Close position",
+    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
   },
   "empty": {
     "title": "Ingen åbne positioner",

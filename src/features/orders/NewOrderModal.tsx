@@ -20,22 +20,54 @@ import type { InstrumentDetailData, WalletInfo } from '../../types/api'
 import { Permission } from '../../types/permissions.generated'
 import { formatQuoted } from '../positions/instrumentQuote'
 
+export interface NewOrderPrefill {
+  readonly exchange: string
+  readonly instrumentSymbol: string
+  readonly instrumentPublicId?: string | undefined
+  readonly walletPublicId?: string | undefined
+  readonly side: 'buy' | 'sell'
+  readonly orderType: 'market' | 'limit' | 'stop' | 'stop_limit'
+  readonly quantity: string
+  readonly leverage?: 2 | null | undefined
+  readonly reduceOnly?: boolean | undefined
+  readonly closingPosition?: boolean | undefined
+}
+
 interface NewOrderModalProps {
   open: boolean
   onClose: () => void
+  initialValues?: NewOrderPrefill | null
 }
 
 function resolveDefaultWalletId(
   wallets: readonly WalletInfo[],
-  currentWalletPublicId: string | null
+  currentWalletPublicId: string | null,
+  preferredWalletPublicId: string | undefined,
+  preferLive: boolean
 ): string {
+  if (preferredWalletPublicId) {
+    const preferred = wallets.find(w => w.public_id === preferredWalletPublicId)
+
+    if (preferred !== undefined) {
+      return preferred.public_id
+    }
+  }
+
   const activeWallet =
     currentWalletPublicId === null
       ? undefined
       : wallets.find(w => w.public_id === currentWalletPublicId)
 
-  if (activeWallet !== undefined) {
+  if (activeWallet !== undefined && (!preferLive || !activeWallet.is_paper)) {
     return activeWallet.public_id
+  }
+
+  if (preferLive) {
+    const liveWallet = wallets.find(w => !w.is_paper)
+
+    if (liveWallet !== undefined) {
+      return liveWallet.public_id
+    }
   }
 
   const paperWallet = wallets.find(w => w.is_paper)
@@ -43,7 +75,7 @@ function resolveDefaultWalletId(
   return paperWallet?.public_id ?? ''
 }
 
-export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) => {
+export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose, initialValues }) => {
   const { t } = useTranslation(['orders', 'admin'])
   const { hasPermission } = useAuth()
   const readOnly = useIsReadOnly()
@@ -56,6 +88,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
   const quantityInputId = 'new-order-quantity'
   const priceInputId = 'new-order-price'
   const stopPriceInputId = 'new-order-stop-price'
+  const leverageSelectId = 'new-order-leverage'
   const walletSelectId = 'new-order-wallet'
   const { data: exchanges } = useExchanges()
   const { data: walletsResponse } = useWallets()
@@ -79,6 +112,14 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
     [t]
   )
 
+  const LEVERAGE_OPTIONS = useMemo(
+    () => [
+      { value: '', label: t('newOrderModal.leverageOptions.none') },
+      { value: '2', label: t('orderCard.leverageValue', { leverage: 2 }) },
+    ],
+    [t]
+  )
+
   const [exchange, setExchange] = useState('')
   const [instrument, setInstrument] = useState<InstrumentDetailData | null>()
   const [side, setSide] = useState('buy')
@@ -86,6 +127,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
   const [quantity, setQuantity] = useState('')
   const [price, setPrice] = useState('')
   const [stopPrice, setStopPrice] = useState('')
+  const [leverage, setLeverage] = useState<2 | null>(null)
   const [postOnly, setPostOnly] = useState(false)
   const [reduceOnly, setReduceOnly] = useState(false)
   const [walletPublicId, setWalletPublicId] = useState('')
@@ -104,6 +146,11 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
   const submissionInFlight = useRef(false)
   const ticketGeneration = useRef(0)
   const defaultsApplied = useRef(false)
+  const prefillApplied = useRef(false)
+  const pendingPrefillInstrument = useRef<{
+    symbol: string
+    publicId?: string | undefined
+  } | null>(null)
 
   const { data: instruments, isError: catalogFailed } = useExchangeInstrumentsDetail(
     exchange || null
@@ -129,6 +176,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
     setQuantity('')
     setPrice('')
     setStopPrice('')
+    setLeverage(null)
     setPostOnly(false)
     setReduceOnly(false)
   }, [])
@@ -140,12 +188,41 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
   }, [clearInstrumentTerms])
 
   useEffect(() => {
+    if (!open) {
+      prefillApplied.current = false
+      pendingPrefillInstrument.current = null
+
+      return
+    }
+
+    if (initialValues == null || prefillApplied.current) return
+
+    prefillApplied.current = true
+    pendingPrefillInstrument.current = {
+      symbol: initialValues.instrumentSymbol,
+      publicId: initialValues.instrumentPublicId,
+    }
+    setExchange(initialValues.exchange)
+    setInstrument(undefined)
+    setSide(initialValues.side)
+    setOrderType(initialValues.orderType)
+    setQuantity(initialValues.quantity)
+    setPrice('')
+    setStopPrice('')
+    setLeverage(initialValues.leverage ?? null)
+    setPostOnly(false)
+    setReduceOnly(initialValues.reduceOnly === true)
+    setError('')
+    setReview(null)
+  }, [open, initialValues])
+
+  useEffect(() => {
     const head = exchanges?.payload?.[0]
 
-    if (head !== undefined && !exchange) {
+    if (head !== undefined && !exchange && initialValues == null) {
       setExchange(head)
     }
-  }, [exchanges, exchange])
+  }, [exchanges, exchange, initialValues])
 
   const walletsPayload = walletsResponse?.payload
   const wallets = useMemo(() => walletsPayload ?? [], [walletsPayload])
@@ -154,16 +231,37 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
     if (!open || defaultsApplied.current || wallets.length === 0) return
 
     defaultsApplied.current = true
-    setWalletPublicId(resolveDefaultWalletId(wallets, currentWalletPublicId))
-  }, [open, wallets, currentWalletPublicId])
+    setWalletPublicId(
+      resolveDefaultWalletId(
+        wallets,
+        currentWalletPublicId,
+        initialValues?.walletPublicId,
+        initialValues?.leverage === 2
+      )
+    )
+  }, [open, wallets, currentWalletPublicId, initialValues])
 
   useEffect(() => {
     if (catalogFailed || instruments === undefined || confirming || isSubmitting) return
 
     if (instrument === undefined) {
-      const first = catalog[0]
+      const pending = pendingPrefillInstrument.current
 
-      if (first !== undefined) setInstrument(first)
+      if (pending !== null) {
+        const matched =
+          catalog.find(
+            row =>
+              row.symbol === pending.symbol &&
+              (pending.publicId === undefined || row.instrument_public_id === pending.publicId)
+          ) ?? catalog.find(row => row.symbol === pending.symbol)
+
+        pendingPrefillInstrument.current = null
+        setInstrument(matched ?? null)
+      } else {
+        const first = catalog[0]
+
+        if (first !== undefined) setInstrument(first)
+      }
     } else if (instrument !== null && selectedInstrument === undefined) {
       clearInvalidInstrument()
     }
@@ -221,11 +319,17 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
   const needsStopPrice = orderType === 'stop' || orderType === 'stop_limit'
   const pricedBy = needsPrice ? price : stopPrice
   const orderPrice = orderType === 'market' ? null : Number.parseFloat(pricedBy)
+  const supportsLeverage = mode === 'live' && exchange === 'kraken' && !selectedIsMarketDataOnly
+  const effectiveLeverage = supportsLeverage && leverage === 2 ? 2 : null
   const supportsPostOnly =
     mode === 'live' &&
+    !selectedIsMarketDataOnly &&
     ((exchange === 'kraken' && needsPrice) ||
       (exchange === 'kraken_futures' && orderType === 'limit'))
-  const supportsReduceOnly = mode === 'live' && exchange === 'kraken_futures'
+  const supportsReduceOnly =
+    mode === 'live' &&
+    !selectedIsMarketDataOnly &&
+    (exchange === 'kraken_futures' || (supportsLeverage && effectiveLeverage === 2))
   const effectivePostOnly = supportsPostOnly && postOnly
   const effectiveReduceOnly = supportsReduceOnly && reduceOnly
   const quote = parseInstrument(instrument?.symbol ?? '', exchange).quote ?? ''
@@ -240,6 +344,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
     price: needsPrice ? Number.parseFloat(price) : null,
     stop_price: needsStopPrice ? Number.parseFloat(stopPrice) : null,
     wallet_public_id: walletPublicId,
+    ...(effectiveLeverage !== null ? { leverage: effectiveLeverage } : {}),
     ...(effectivePostOnly ? { post_only: true } : {}),
     ...(effectiveReduceOnly ? { reduce_only: true } : {}),
   }
@@ -283,20 +388,48 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
   }, [open])
 
   useEffect(() => {
-    if ((postOnly && !supportsPostOnly) || (reduceOnly && !supportsReduceOnly)) {
+    if (pendingPrefillInstrument.current !== null) return
+    if (initialValues != null && !defaultsApplied.current) return
+
+    if (
+      (postOnly && !supportsPostOnly) ||
+      (reduceOnly && !supportsReduceOnly) ||
+      (leverage !== null && !supportsLeverage)
+    ) {
       clearInstrumentTerms()
     }
-  }, [clearInstrumentTerms, postOnly, reduceOnly, supportsPostOnly, supportsReduceOnly])
+  }, [
+    clearInstrumentTerms,
+    initialValues,
+    leverage,
+    postOnly,
+    reduceOnly,
+    supportsLeverage,
+    supportsPostOnly,
+    supportsReduceOnly,
+  ])
 
   const handleExchangeChange = (value: string) => {
+    pendingPrefillInstrument.current = null
     setExchange(value)
     setInstrument(undefined)
     clearInstrumentTerms()
   }
 
   const handleInstrumentChange = (value: string) => {
+    pendingPrefillInstrument.current = null
     setInstrument(catalog.find(row => row.symbol === value) ?? null)
     clearInstrumentTerms()
+  }
+
+  const handleLeverageChange = (value: string) => {
+    const nextLeverage = value === '2' ? 2 : null
+
+    setLeverage(nextLeverage)
+
+    if (nextLeverage !== 2 && exchange === 'kraken') {
+      setReduceOnly(false)
+    }
   }
 
   const translateErrorCode = (details: unknown): string | null => {
@@ -409,6 +542,8 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
     ticketGeneration.current += 1
     submissionInFlight.current = false
     defaultsApplied.current = false
+    prefillApplied.current = false
+    pendingPrefillInstrument.current = null
     setIsSubmitting(false)
     setExchange('')
     setInstrument(undefined)
@@ -417,6 +552,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
     setQuantity('')
     setPrice('')
     setStopPrice('')
+    setLeverage(null)
     setPostOnly(false)
     setReduceOnly(false)
     setWalletPublicId('')
@@ -509,6 +645,22 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
                 quote={quote}
                 instrumentKind={instrument?.instrument_kind}
               />
+              {effectiveLeverage !== null && (
+                <>
+                  <div className='flex justify-between'>
+                    <span className='text-muted-500'>{t('orderCard.leverage')}</span>
+                    <span
+                      className='text-alpine-900 font-medium'
+                      data-testid='review-order-leverage'
+                    >
+                      {t('orderCard.leverageValue', { leverage: effectiveLeverage })}
+                    </span>
+                  </div>
+                  <p className='text-xs text-muted-500' data-testid='review-order-full-value-note'>
+                    {t('newOrderModal.fullValueLimitNote')}
+                  </p>
+                </>
+              )}
               {effectivePostOnly && (
                 <div className='text-alpine-900'>{t('newOrderModal.fields.postOnly')}</div>
               )}
@@ -689,6 +841,27 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose }) =
                 </output>
               </div>
             </div>
+            {initialValues?.closingPosition === true && (
+              <p
+                className='rounded-lg border border-dark-600 bg-dark-700/60 px-3 py-2 text-xs text-muted-500'
+                data-testid='new-order-full-close-note'
+              >
+                {t('newOrderModal.fullCloseNote')}
+              </p>
+            )}
+            {supportsLeverage && (
+              <div>
+                <label htmlFor={leverageSelectId} className='block text-xs text-muted-500 mb-1'>
+                  {t('orderCard.leverage')}
+                </label>
+                <NativeSelect
+                  id={leverageSelectId}
+                  value={leverage === 2 ? '2' : ''}
+                  onChange={handleLeverageChange}
+                  options={LEVERAGE_OPTIONS}
+                />
+              </div>
+            )}
             {supportsPostOnly && (
               <label className='flex items-center gap-2 text-sm text-alpine-900'>
                 <input

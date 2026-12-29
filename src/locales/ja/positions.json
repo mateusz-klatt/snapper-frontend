@@ -235,7 +235,9 @@
     "realizedPnl": "実現P&L",
     "updated": "更新 {{timestamp}}",
     "mark": "マーク価格",
-    "noValue": "なし"
+    "noValue": "なし",
+    "closePositionButton": "Close position",
+    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
   },
   "empty": {
     "title": "オープンポジションはありません",

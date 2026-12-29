@@ -169,7 +169,17 @@
       "instrumentMarketDataOnly": "Instrument นี้ใช้สังเกตการณ์เท่านั้น — ส่งคำสั่งบน instrument ที่รองรับการดำเนินการ",
       "unknownInstrument": "ไม่รู้จัก instrument นี้ โหลดรายการใหม่แล้วลองอีกครั้ง",
       "capsViolation": "คำสั่งนี้จะเกินเพดานความปลอดภัยของบัญชี ตรวจทานการตั้งค่าความเสี่ยงแล้วลองอีกครั้ง",
-      "idempotencyKeyReused": "คำสั่งนี้ถูกส่งไปแล้ว โปรดตรวจสอบคำสั่งซื้อขายก่อนลองอีกครั้ง"
-    }
+      "idempotencyKeyReused": "คำสั่งนี้ถูกส่งไปแล้ว โปรดตรวจสอบคำสั่งซื้อขายก่อนลองอีกครั้ง",
+      "orderFlagsUnsupported": "Snapper does not send that order modifier to this exchange. Remove the modifier or switch to a supported venue.",
+      "leverageNotAnOrderParameter": "Kraken Futures does not take leverage on individual orders. Resubmit without leverage to use the symbol's account leverage preference.",
+      "postOnlyOrderTypeUnsupported": "Maker-only applies only to resting order types on this exchange. Switch to a limit order or turn off Maker only.",
+      "reduceOnlyRequiresMargin": "Reduce Only on Kraken Spot applies only to leveraged margin orders. Select 2x leverage or turn off Reduce Only.",
+      "tokenizedCashOrderOnly": "Tokenized spot assets support cash orders only. Remove leverage and Reduce Only to place this order."
+    },
+    "leverageOptions": {
+      "none": "No leverage"
+    },
+    "fullValueLimitNote": "Wallet limits count the full value of the order.",
+    "fullCloseNote": "Closing the full position at once keeps P&L complete."
   }
 }

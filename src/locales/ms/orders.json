@@ -169,7 +169,17 @@
       "instrumentMarketDataOnly": "Instrumen ini untuk pemerhatian sahaja — buat pesanan pada instrumen yang boleh melaksanakan pesanan.",
       "unknownInstrument": "Instrumen ini tidak dikenal pasti. Muat semula senarai dan cuba lagi.",
       "capsViolation": "Pesanan ini akan melebihi had keselamatan akaun anda. Semak tetapan risiko dan cuba lagi.",
-      "idempotencyKeyReused": "Pesanan ini telah pun dihantar. Semak Pesanan sebelum mencuba lagi."
-    }
+      "idempotencyKeyReused": "Pesanan ini telah pun dihantar. Semak Pesanan sebelum mencuba lagi.",
+      "orderFlagsUnsupported": "Snapper does not send that order modifier to this exchange. Remove the modifier or switch to a supported venue.",
+      "leverageNotAnOrderParameter": "Kraken Futures does not take leverage on individual orders. Resubmit without leverage to use the symbol's account leverage preference.",
+      "postOnlyOrderTypeUnsupported": "Maker-only applies only to resting order types on this exchange. Switch to a limit order or turn off Maker only.",
+      "reduceOnlyRequiresMargin": "Reduce Only on Kraken Spot applies only to leveraged margin orders. Select 2x leverage or turn off Reduce Only.",
+      "tokenizedCashOrderOnly": "Tokenized spot assets support cash orders only. Remove leverage and Reduce Only to place this order."
+    },
+    "leverageOptions": {
+      "none": "No leverage"
+    },
+    "fullValueLimitNote": "Wallet limits count the full value of the order.",
+    "fullCloseNote": "Closing the full position at once keeps P&L complete."
   }
 }

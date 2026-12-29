@@ -169,7 +169,17 @@
       "instrumentMarketDataOnly": "Chombo hiki cha kifedha ni cha kuangalia pekee — weka oda kwenye chombo cha kifedha kinachoweza kutekeleza oda.",
       "unknownInstrument": "Chombo hiki cha kifedha hakitambuliki. Pakia upya orodha na ujaribu tena.",
       "capsViolation": "Oda hii ingezidisha mipaka ya usalama ya akaunti yako. Kagua mipangilio yako ya hatari na ujaribu tena.",
-      "idempotencyKeyReused": "Agizo hili tayari limetumwa. Angalia Maagizo kabla ya kujaribu tena."
-    }
+      "idempotencyKeyReused": "Agizo hili tayari limetumwa. Angalia Maagizo kabla ya kujaribu tena.",
+      "orderFlagsUnsupported": "Snapper does not send that order modifier to this exchange. Remove the modifier or switch to a supported venue.",
+      "leverageNotAnOrderParameter": "Kraken Futures does not take leverage on individual orders. Resubmit without leverage to use the symbol's account leverage preference.",
+      "postOnlyOrderTypeUnsupported": "Maker-only applies only to resting order types on this exchange. Switch to a limit order or turn off Maker only.",
+      "reduceOnlyRequiresMargin": "Reduce Only on Kraken Spot applies only to leveraged margin orders. Select 2x leverage or turn off Reduce Only.",
+      "tokenizedCashOrderOnly": "Tokenized spot assets support cash orders only. Remove leverage and Reduce Only to place this order."
+    },
+    "leverageOptions": {
+      "none": "No leverage"
+    },
+    "fullValueLimitNote": "Wallet limits count the full value of the order.",
+    "fullCloseNote": "Closing the full position at once keeps P&L complete."
   }
 }

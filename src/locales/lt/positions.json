@@ -235,7 +235,9 @@
     "realizedPnl": "Realizuotas P&L",
     "updated": "Atnaujinta {{timestamp}}",
     "mark": "Orientacinė kaina",
-    "noValue": "Nėra duomenų"
+    "noValue": "Nėra duomenų",
+    "closePositionButton": "Close position",
+    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
   },
   "empty": {
     "title": "Atvirų pozicijų nėra",

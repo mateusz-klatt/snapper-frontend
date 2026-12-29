@@ -235,7 +235,9 @@
     "realizedPnl": "Innleyst P&L",
     "updated": "Uppfært {{timestamp}}",
     "mark": "Viðmiðunarverð",
-    "noValue": "Ekki tiltækt"
+    "noValue": "Ekki tiltækt",
+    "closePositionButton": "Close position",
+    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
   },
   "empty": {
     "title": "Engar opnar stöður",

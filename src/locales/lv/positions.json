@@ -235,7 +235,9 @@
     "realizedPnl": "Realizētais P&L",
     "updated": "Atjaunināts {{timestamp}}",
     "mark": "Atsauces cena",
-    "noValue": "Nav datu"
+    "noValue": "Nav datu",
+    "closePositionButton": "Close position",
+    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
   },
   "empty": {
     "title": "Atvērtu pozīciju nav",

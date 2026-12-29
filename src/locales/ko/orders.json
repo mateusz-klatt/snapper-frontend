@@ -169,7 +169,17 @@
       "instrumentMarketDataOnly": "이 종목은 관측 전용입니다 — 체결 가능한 종목에서 주문하세요.",
       "unknownInstrument": "이 종목을 인식할 수 없습니다. 목록을 새로고침한 뒤 다시 시도하세요.",
       "capsViolation": "이 주문은 계정 안전 한도를 초과합니다. 리스크 설정을 확인한 뒤 다시 시도하세요.",
-      "idempotencyKeyReused": "이 주문은 이미 제출되었습니다. 다시 시도하기 전에 주문 목록을 확인하세요."
-    }
+      "idempotencyKeyReused": "이 주문은 이미 제출되었습니다. 다시 시도하기 전에 주문 목록을 확인하세요.",
+      "orderFlagsUnsupported": "Snapper does not send that order modifier to this exchange. Remove the modifier or switch to a supported venue.",
+      "leverageNotAnOrderParameter": "Kraken Futures does not take leverage on individual orders. Resubmit without leverage to use the symbol's account leverage preference.",
+      "postOnlyOrderTypeUnsupported": "Maker-only applies only to resting order types on this exchange. Switch to a limit order or turn off Maker only.",
+      "reduceOnlyRequiresMargin": "Reduce Only on Kraken Spot applies only to leveraged margin orders. Select 2x leverage or turn off Reduce Only.",
+      "tokenizedCashOrderOnly": "Tokenized spot assets support cash orders only. Remove leverage and Reduce Only to place this order."
+    },
+    "leverageOptions": {
+      "none": "No leverage"
+    },
+    "fullValueLimitNote": "Wallet limits count the full value of the order.",
+    "fullCloseNote": "Closing the full position at once keeps P&L complete."
   }
 }

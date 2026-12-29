@@ -235,7 +235,9 @@
     "realizedPnl": "အကောင်အထည်ပေါ်ပြီးသော P&L",
     "updated": "ပြင်ဆင်ချိန် {{timestamp}}",
     "mark": "ရည်ညွှန်းဈေး",
-    "noValue": "မရရှိနိုင်ပါ"
+    "noValue": "မရရှိနိုင်ပါ",
+    "closePositionButton": "Close position",
+    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
   },
   "empty": {
     "title": "ဖွင့်ထားသော ပိုဇစ်ရှင် မရှိပါ",

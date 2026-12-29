@@ -235,7 +235,9 @@
     "realizedPnl": "Realizált P&L",
     "updated": "Frissítve: {{timestamp}}",
     "mark": "Referenciaár",
-    "noValue": "Nem érhető el"
+    "noValue": "Nem érhető el",
+    "closePositionButton": "Close position",
+    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
   },
   "empty": {
     "title": "Nincsenek nyitott pozíciók",

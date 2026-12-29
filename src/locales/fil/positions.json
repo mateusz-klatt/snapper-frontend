@@ -235,7 +235,9 @@
     "realizedPnl": "Na-realize na P&L",
     "updated": "Na-update {{timestamp}}",
     "mark": "Presyong batayan",
-    "noValue": "Hindi available"
+    "noValue": "Hindi available",
+    "closePositionButton": "Close position",
+    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
   },
   "empty": {
     "title": "Walang open posisyon",

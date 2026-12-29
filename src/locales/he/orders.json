@@ -169,7 +169,17 @@
       "instrumentMarketDataOnly": "מכשיר זה לתצפית בלבד — שלח פקודות על מכשיר שתומך בביצוע.",
       "unknownInstrument": "מכשיר זה אינו מזוהה. טען מחדש את הרשימה ונסה שוב.",
       "capsViolation": "פקודה זו תחרוג ממגבלות הבטיחות של החשבון. בדוק את הגדרות הסיכון ונסה שוב.",
-      "idempotencyKeyReused": "ההוראה הזו כבר נשלחה. בדקו את ההוראות לפני שתנסו שוב."
-    }
+      "idempotencyKeyReused": "ההוראה הזו כבר נשלחה. בדקו את ההוראות לפני שתנסו שוב.",
+      "orderFlagsUnsupported": "Snapper does not send that order modifier to this exchange. Remove the modifier or switch to a supported venue.",
+      "leverageNotAnOrderParameter": "Kraken Futures does not take leverage on individual orders. Resubmit without leverage to use the symbol's account leverage preference.",
+      "postOnlyOrderTypeUnsupported": "Maker-only applies only to resting order types on this exchange. Switch to a limit order or turn off Maker only.",
+      "reduceOnlyRequiresMargin": "Reduce Only on Kraken Spot applies only to leveraged margin orders. Select 2x leverage or turn off Reduce Only.",
+      "tokenizedCashOrderOnly": "Tokenized spot assets support cash orders only. Remove leverage and Reduce Only to place this order."
+    },
+    "leverageOptions": {
+      "none": "No leverage"
+    },
+    "fullValueLimitNote": "Wallet limits count the full value of the order.",
+    "fullCloseNote": "Closing the full position at once keeps P&L complete."
   }
 }

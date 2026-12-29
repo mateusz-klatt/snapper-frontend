@@ -235,7 +235,9 @@
     "realizedPnl": "বাস্তবায়িত P&L",
     "updated": "{{timestamp}} আপডেট হয়েছে",
     "mark": "মার্ক মূল্য",
-    "noValue": "উপলভ্য নয়"
+    "noValue": "উপলভ্য নয়",
+    "closePositionButton": "Close position",
+    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
   },
   "empty": {
     "title": "কোনো খোলা পজিশন নেই",
