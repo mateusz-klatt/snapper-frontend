@@ -23,6 +23,9 @@ vi.mock('../../lib/csvExport', () => ({
   exportToCSV: vi.fn(),
 }))
 
+vi.mock('./FuturesKeeperLivePanel', () => ({
+  FuturesKeeperLivePanel: () => <div data-testid='futures-keeper-live-panel' />,
+}))
 vi.mock('./OrderProposals', () => ({
   OrderProposals: () => <div data-testid='order-proposals' />,
 }))
@@ -114,9 +117,11 @@ describe('Orders', () => {
   })
   it('shows the orders that were not placed only on the orders tab', async () => {
     renderWithProviders(<Orders />)
+    expect(screen.getByTestId('futures-keeper-live-panel')).toBeInTheDocument()
     expect(screen.getByTestId('unplaced-orders')).toBeInTheDocument()
     expect(screen.getByTestId('order-proposals')).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: /^Executions/ }))
+    expect(screen.queryByTestId('futures-keeper-live-panel')).not.toBeInTheDocument()
     expect(screen.queryByTestId('unplaced-orders')).not.toBeInTheDocument()
     expect(screen.queryByTestId('order-proposals')).not.toBeInTheDocument()
   })

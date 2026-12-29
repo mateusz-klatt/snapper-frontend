@@ -212,3 +212,13 @@ export type EgressRouteStatusSnapshot = Components['schemas']['EgressRouteStatus
 
 export type LiveHaltState = Components['schemas']['LiveHaltState']
 export type LiveHaltSweepReport = Components['schemas']['LiveHaltSweepReport']
+
+export type FuturesKeeperBindingView = Components['schemas']['FuturesKeeperBindingView']
+export type FuturesKeeperContractPreview = Components['schemas']['FuturesKeeperContractPreview']
+export type FuturesKeeperRequestView = Components['schemas']['FuturesKeeperRequestView']
+export type FuturesKeeperOwnerStateResponse =
+  Components['schemas']['FuturesKeeperOwnerStateResponse']
+export type FuturesKeeperLiveOpenBody = Components['schemas']['FuturesKeeperLiveOpenBody']
+export type FuturesKeeperLiveCloseBody = Components['schemas']['FuturesKeeperLiveCloseBody']
+export type FuturesKeeperRequestReceiptResponse =
+  Components['schemas']['FuturesKeeperRequestReceiptResponse']

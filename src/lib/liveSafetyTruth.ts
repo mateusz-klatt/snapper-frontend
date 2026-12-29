@@ -312,6 +312,18 @@ export const canReleaseLiveStop = (
   user: Readonly<UserProfile> | null
 ): boolean => isActiveHumanWith(Permission.RESET_LIVE_HALT, isAuthenticated, user)
 
+/**
+ * Determine whether the active authenticated principal is an active human
+ * owner holding ``operate:futures_keeper_live``. Delegates and non-admin roles
+ * never qualify.
+ */
+export const canOperateFuturesKeeperLive = (
+  isAuthenticated: boolean,
+  user: Readonly<UserProfile> | null
+): boolean =>
+  user?.role === 'admin' &&
+  isActiveHumanWith(Permission.OPERATE_FUTURES_KEEPER_LIVE, isAuthenticated, user)
+
 export type StopLiveTradingErrorKind = 'offline' | 'denied' | 'invalid_reason' | 'unknown_outcome'
 
 /**

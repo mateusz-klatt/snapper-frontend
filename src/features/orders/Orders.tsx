@@ -3,6 +3,7 @@ import { Download, Plus, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useOrders, useExecutions, useCancelOrder } from '../../hooks/queries/orders'
 import { NewOrderModal } from './NewOrderModal'
+import { FuturesKeeperLivePanel } from './FuturesKeeperLivePanel'
 import { OrderProposals } from './OrderProposals'
 import { UnplacedOrders } from './UnplacedOrders'
 import { canonicalOrderStatus } from './orderStatus'
@@ -475,6 +476,7 @@ export const Orders: React.FC = () => {
       <div className='space-y-4'>
         {activeTab === 'orders' && (
           <>
+            <FuturesKeeperLivePanel />
             <OrderProposals />
             <UnplacedOrders />
             {ordersLoading && (
