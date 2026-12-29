@@ -99,6 +99,13 @@
       "notAssigned": "Метод не призначено",
       "unknown": "Невідомий метод"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Очікується залишок на кінець періоду",
+      "borrowingVerification": "Очікується перевірка поточного стану запозичень",
+      "leveragedActivity": "Операції з кредитним плечем у цьому періоді",
+      "unsupportedLedgerEntry": "Запис облікової книги ще не охоплено звіркою",
+      "incompleteLedgerHistory": "Історія облікової книги неповна"
+    },
     "statusTooltip": {
       "reconciled": "Метод: {{method}}. Достовірні дані звірки збіглися.",
       "driftDetected": "Метод: {{method}}. У достовірних даних звірки виявлено розбіжність.",

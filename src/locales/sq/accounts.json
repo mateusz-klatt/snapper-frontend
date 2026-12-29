@@ -99,6 +99,13 @@
       "notAssigned": "Metoda nuk është caktuar",
       "unknown": "Metodë e panjohur"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Në pritje të gjendjes në fund të periudhës",
+      "borrowingVerification": "Në pritje të verifikimit të gjendjes aktuale të huamarrjes",
+      "leveragedActivity": "Aktivitet me levë financiare në këtë periudhë",
+      "unsupportedLedgerEntry": "Regjistrimi në librin kontabël nuk mbulohet ende",
+      "incompleteLedgerHistory": "Historiku i librit kontabël është i paplotë"
+    },
     "statusTooltip": {
       "reconciled": "Metoda: {{method}}. Dëshmitë autoritare të rakordimit përputhen.",
       "driftDetected": "Metoda: {{method}}. Dëshmitë autoritare të rakordimit gjetën një mospërputhje.",

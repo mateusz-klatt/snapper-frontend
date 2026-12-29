@@ -99,6 +99,13 @@
       "notAssigned": "Metode belum ditentukan",
       "unknown": "Metode tidak diketahui"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Menunggu saldo akhir periode",
+      "borrowingVerification": "Menunggu verifikasi status pinjaman saat ini",
+      "leveragedActivity": "Aktivitas dengan leverage pada periode ini",
+      "unsupportedLedgerEntry": "Entri buku besar belum tercakup",
+      "incompleteLedgerHistory": "Riwayat buku besar belum lengkap"
+    },
     "statusTooltip": {
       "reconciled": "Metode: {{method}}. Bukti rekonsiliasi yang otoritatif cocok.",
       "driftDetected": "Metode: {{method}}. Bukti rekonsiliasi yang otoritatif menemukan ketidakcocokan.",

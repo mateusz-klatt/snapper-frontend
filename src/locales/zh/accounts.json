@@ -99,6 +99,13 @@
       "notAssigned": "未分配方法",
       "unknown": "未知方法"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "等待期末余额",
+      "borrowingVerification": "等待核实当前借款状态",
+      "leveragedActivity": "本期有杠杆活动",
+      "unsupportedLedgerEntry": "该分类账条目尚未纳入对账范围",
+      "incompleteLedgerHistory": "分类账历史记录不完整"
+    },
     "statusTooltip": {
       "reconciled": "方法：{{method}}。权威对账证据相符。",
       "driftDetected": "方法：{{method}}。权威对账证据发现不一致。",

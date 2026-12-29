@@ -57,6 +57,13 @@
       "notAssigned": "Method not assigned",
       "unknown": "Unknown method"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Waiting for the closing balance",
+      "borrowingVerification": "Waiting for current borrowing verification",
+      "leveragedActivity": "Leveraged activity in this period",
+      "unsupportedLedgerEntry": "Ledger entry not covered yet",
+      "incompleteLedgerHistory": "Ledger history incomplete"
+    },
     "statusTooltip": {
       "reconciled": "Method: {{method}}. Authoritative reconciliation evidence matched.",
       "driftDetected": "Method: {{method}}. Authoritative reconciliation evidence found a mismatch.",

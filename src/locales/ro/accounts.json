@@ -99,6 +99,13 @@
       "notAssigned": "Metodă nealocată",
       "unknown": "Metodă necunoscută"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Se așteaptă soldul de la sfârșitul perioadei",
+      "borrowingVerification": "Se așteaptă verificarea situației actuale a împrumuturilor",
+      "leveragedActivity": "Activitate cu efect de levier în această perioadă",
+      "unsupportedLedgerEntry": "Înregistrarea contabilă nu este încă inclusă în reconciliere",
+      "incompleteLedgerHistory": "Istoric incomplet al registrului contabil"
+    },
     "statusTooltip": {
       "reconciled": "Metodă: {{method}}. Dovezile de reconciliere cu caracter de autoritate s-au potrivit.",
       "driftDetected": "Metodă: {{method}}. Dovezile de reconciliere cu caracter de autoritate au găsit o neconcordanță.",

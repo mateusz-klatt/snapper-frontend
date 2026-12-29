@@ -99,6 +99,13 @@
       "notAssigned": "روشی اختصاص داده نشده است",
       "unknown": "روش نامشخص"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "در انتظار ماندهٔ پایان دوره",
+      "borrowingVerification": "در انتظار بررسی وضعیت فعلی استقراض",
+      "leveragedActivity": "فعالیت اهرمی در این دوره",
+      "unsupportedLedgerEntry": "ثبت دفتر کل هنوز تحت پوشش نیست",
+      "incompleteLedgerHistory": "سابقهٔ دفتر کل ناقص است"
+    },
     "statusTooltip": {
       "reconciled": "روش: {{method}}. شواهد معتبر مغایرت‌گیری مطابقت داشت.",
       "driftDetected": "روش: {{method}}. شواهد معتبر مغایرت‌گیری عدم تطابق پیدا کرد.",

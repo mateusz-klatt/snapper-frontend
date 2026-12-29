@@ -99,6 +99,13 @@
       "notAssigned": "পদ্ধতি বরাদ্দ করা হয়নি",
       "unknown": "অজানা পদ্ধতি"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "সমাপনী স্থিতির অপেক্ষায়",
+      "borrowingVerification": "ঋণ নেওয়ার বর্তমান অবস্থা যাচাইয়ের অপেক্ষায়",
+      "leveragedActivity": "এই সময়ে লিভারেজভিত্তিক কার্যক্রম",
+      "unsupportedLedgerEntry": "লেজারের এই এন্ট্রি এখনও অন্তর্ভুক্ত নয়",
+      "incompleteLedgerHistory": "লেজারের ইতিহাস অসম্পূর্ণ"
+    },
     "statusTooltip": {
       "reconciled": "পদ্ধতি: {{method}}। প্রামাণিক সমন্বয় প্রমাণ মিলেছে।",
       "driftDetected": "পদ্ধতি: {{method}}। প্রামাণিক সমন্বয় প্রমাণে অমিল পাওয়া গেছে।",

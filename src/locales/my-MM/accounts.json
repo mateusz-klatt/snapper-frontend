@@ -99,6 +99,13 @@
       "notAssigned": "နည်းလမ်း သတ်မှတ်မထားပါ",
       "unknown": "အမည်မသိ နည်းလမ်း"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "ကာလအဆုံး လက်ကျန်ကို စောင့်နေသည်",
+      "borrowingVerification": "လက်ရှိ ချေးယူမှုအခြေအနေ အတည်ပြုချက်ကို စောင့်နေသည်",
+      "leveragedActivity": "ဤကာလအတွင်း လီဗာရေ့ချ် အသုံးပြုထားသည်",
+      "unsupportedLedgerEntry": "ဤစာရင်းသွင်းချက်ကို မပံ့ပိုးရသေးပါ",
+      "incompleteLedgerHistory": "စာရင်းမှတ်တမ်း မပြည့်စုံပါ"
+    },
     "statusTooltip": {
       "reconciled": "နည်းလမ်း- {{method}}။ ခိုင်လုံသော စာရင်းရှင်းလင်းမှု အထောက်အထား ကိုက်ညီပါသည်။",
       "driftDetected": "နည်းလမ်း- {{method}}။ ခိုင်လုံသော စာရင်းရှင်းလင်းမှု အထောက်အထားတွင် မကိုက်ညီမှု တွေ့ရသည်။",

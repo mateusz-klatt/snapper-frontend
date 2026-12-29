@@ -99,6 +99,13 @@
       "notAssigned": "ยังไม่กำหนดวิธีการ",
       "unknown": "ไม่ทราบวิธีการ"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "รอยอดคงเหลือ ณ สิ้นงวด",
+      "borrowingVerification": "รอการตรวจสอบสถานะการกู้ยืมปัจจุบัน",
+      "leveragedActivity": "มีกิจกรรมที่ใช้เลเวอเรจในงวดนี้",
+      "unsupportedLedgerEntry": "รายการบัญชีแยกประเภทที่ยังไม่รองรับ",
+      "incompleteLedgerHistory": "ประวัติบัญชีแยกประเภทไม่ครบถ้วน"
+    },
     "statusTooltip": {
       "reconciled": "วิธี: {{method}} ข้อมูลหลักฐานการกระทบยอดที่เชื่อถือได้ตรงกัน",
       "driftDetected": "วิธี: {{method}} ข้อมูลหลักฐานการกระทบยอดที่เชื่อถือได้พบความไม่ตรงกัน",

@@ -99,6 +99,13 @@
       "notAssigned": "Metode nav piešķirta",
       "unknown": "Nezināma metode"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Gaida perioda beigu atlikumu",
+      "borrowingVerification": "Gaida pašreizējā aizņēmumu statusa pārbaudi",
+      "leveragedActivity": "Aktivitāte ar finanšu sviru šajā periodā",
+      "unsupportedLedgerEntry": "Virsgrāmatas ieraksts vēl nav ietverts saskaņošanā",
+      "incompleteLedgerHistory": "Nepilnīga virsgrāmatas vēsture"
+    },
     "statusTooltip": {
       "reconciled": "Metode: {{method}}. Autitatīvi saskaņošanas pierādījumi sakrita.",
       "driftDetected": "Metode: {{method}}. Autitatīvi saskaņošanas pierādījumi atklāja neatbilstību.",

@@ -99,6 +99,13 @@
       "notAssigned": "Methode niet toegewezen",
       "unknown": "Onbekende methode"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Wacht op het eindsaldo",
+      "borrowingVerification": "Wacht op controle van de leenstatus",
+      "leveragedActivity": "Activiteit met hefboom in deze periode",
+      "unsupportedLedgerEntry": "Boeking valt nog buiten bereik",
+      "incompleteLedgerHistory": "Boekingsgeschiedenis onvolledig"
+    },
     "statusTooltip": {
       "reconciled": "Methode: {{method}}. Gezaghebbend afstemmingsbewijs kwam overeen.",
       "driftDetected": "Methode: {{method}}. Gezaghebbend afstemmingsbewijs vond een mismatch.",

@@ -99,6 +99,13 @@
       "notAssigned": "Metóda nepriradená",
       "unknown": "Neznáma metóda"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Čaká sa na zostatok na konci obdobia",
+      "borrowingVerification": "Čaká sa na overenie aktuálneho stavu pôžičiek",
+      "leveragedActivity": "Aktivita s finančnou pákou v tomto období",
+      "unsupportedLedgerEntry": "Položka účtovnej knihy zatiaľ nie je zahrnutá",
+      "incompleteLedgerHistory": "Neúplná história účtovnej knihy"
+    },
     "statusTooltip": {
       "reconciled": "Metóda: {{method}}. Smerodajné dôkazy odsúhlasenia sa zhodujú.",
       "driftDetected": "Metóda: {{method}}. Smerodajné dôkazy odsúhlasenia našli nezhodu.",

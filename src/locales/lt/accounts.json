@@ -99,6 +99,13 @@
       "notAssigned": "Metodas nepriskirtas",
       "unknown": "Nežinomas metodas"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Laukiama laikotarpio pabaigos likučio",
+      "borrowingVerification": "Laukiama dabartinės skolinimosi būklės patikros",
+      "leveragedActivity": "Veikla naudojant finansinį svertą šiuo laikotarpiu",
+      "unsupportedLedgerEntry": "Didžiosios knygos įrašas dar neįtrauktas",
+      "incompleteLedgerHistory": "Neišsami didžiosios knygos istorija"
+    },
     "statusTooltip": {
       "reconciled": "Metodas: {{method}}. Patikimi suderinimo įrodymai sutapo.",
       "driftDetected": "Metodas: {{method}}. Patikimi suderinimo įrodymai atskleidė neatitikimą.",

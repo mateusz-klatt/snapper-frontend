@@ -99,6 +99,13 @@
       "notAssigned": "Módszer nincs hozzárendelve",
       "unknown": "Ismeretlen módszer"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Az időszak végi egyenlegre vár",
+      "borrowingVerification": "A kölcsönök aktuális állapotának ellenőrzésére vár",
+      "leveragedActivity": "Tőkeáttételes tevékenység ebben az időszakban",
+      "unsupportedLedgerEntry": "A főkönyvi tétel még nem szerepel az egyeztetésben",
+      "incompleteLedgerHistory": "Hiányos főkönyvi előzmények"
+    },
     "statusTooltip": {
       "reconciled": "Módszer: {{method}}. A hiteles egyeztetési bizonyítékok egyeznek.",
       "driftDetected": "Módszer: {{method}}. A hiteles egyeztetési bizonyítékok eltérést találtak.",

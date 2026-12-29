@@ -99,6 +99,13 @@
       "notAssigned": "Metode ikke tildelt",
       "unknown": "Ukendt metode"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Afventer saldo ved periodens afslutning",
+      "borrowingVerification": "Afventer kontrol af den aktuelle lånestatus",
+      "leveragedActivity": "Aktivitet med gearing i denne periode",
+      "unsupportedLedgerEntry": "Posten i hovedbogen er endnu ikke omfattet",
+      "incompleteLedgerHistory": "Ufuldstændig historik i hovedbogen"
+    },
     "statusTooltip": {
       "reconciled": "Metode: {{method}}. Autoritativ afstemningsdokumentation stemte overens.",
       "driftDetected": "Metode: {{method}}. Autoritativ afstemningsdokumentation fandt en uoverensstemmelse.",

@@ -28,11 +28,29 @@ type ReconciliationMethod =
 /** Visual tone families shared by reconciliation badge states. */
 export type ReconciliationTone = 'success' | 'danger' | 'warning' | 'neutral'
 
+type MarginIncompleteReason =
+  | 'awaitingClosingCapture'
+  | 'borrowingVerification'
+  | 'leveragedActivity'
+  | 'unsupportedLedgerEntry'
+  | 'incompleteLedgerHistory'
+
+const marginIncompleteReasons = new Map<string, MarginIncompleteReason>([
+  ['awaiting_closing_capture', 'awaitingClosingCapture'],
+  ['cash_loan_baseline_missing', 'borrowingVerification'],
+  ['cash_loan_observation_expired', 'borrowingVerification'],
+  ['margin_execution', 'leveragedActivity'],
+  ['unsupported_posting', 'unsupportedLedgerEntry'],
+  ['ledger_backlog', 'incompleteLedgerHistory'],
+  ['ledger_cursor_gap', 'incompleteLedgerHistory'],
+])
+
 /** Fail-closed presentation derived from the server reconciliation view. */
 export interface ReconciliationPresentation {
   displayStatus: ReconciliationDisplayStatus
   method: ReconciliationMethod
   openDriftMismatchCount: number | null
+  incompleteReason?: MarginIncompleteReason
 }
 
 export const reconciliationMethod = (
@@ -109,8 +127,19 @@ export const deriveReconciliation = (
             method,
             openDriftMismatchCount: null,
           }
+
+        case 'margin_ledger_replay': {
+          const incompleteReason = marginIncompleteReasons.get(reconciliation.error ?? '')
+
+          return {
+            displayStatus: 'notReconciled',
+            method,
+            openDriftMismatchCount: null,
+            ...(incompleteReason === undefined ? {} : { incompleteReason }),
+          }
+        }
+
         case 'futures_position':
-        case 'margin_ledger_replay':
         case null:
           return { displayStatus: 'notReconciled', method, openDriftMismatchCount: null }
         default:

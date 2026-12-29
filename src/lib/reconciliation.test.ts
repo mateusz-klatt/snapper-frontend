@@ -230,6 +230,66 @@ describe('deriveReconciliation', () => {
     })
   })
 
+  it.each([
+    ['awaiting_closing_capture', 'awaitingClosingCapture'],
+    ['cash_loan_baseline_missing', 'borrowingVerification'],
+    ['cash_loan_observation_expired', 'borrowingVerification'],
+    ['margin_execution', 'leveragedActivity'],
+    ['unsupported_posting', 'unsupportedLedgerEntry'],
+    ['ledger_backlog', 'incompleteLedgerHistory'],
+    ['ledger_cursor_gap', 'incompleteLedgerHistory'],
+  ])(
+    'derives incomplete margin reason %s without changing its status',
+    (error, incompleteReason) => {
+      expect(
+        deriveReconciliation(makeReconciliation({ method: 'margin_ledger_replay', error }), true)
+      ).toEqual({
+        displayStatus: 'notReconciled',
+        method: 'marginLedgerReplay',
+        openDriftMismatchCount: null,
+        incompleteReason,
+      })
+    }
+  )
+
+  it.each([null, 'missing_anchor', 'future_margin_reason', '__proto__'])(
+    'keeps the neutral fallback for unrecognised margin reason %s',
+    error => {
+      expect(
+        deriveReconciliation(makeReconciliation({ method: 'margin_ledger_replay', error }), true)
+      ).toEqual({
+        displayStatus: 'notReconciled',
+        method: 'marginLedgerReplay',
+        openDriftMismatchCount: null,
+      })
+    }
+  )
+
+  it.each(['futures_position', 'spot_execution_replay'] as const)(
+    'does not use a margin reason for incomplete %s reconciliation',
+    method => {
+      expect(
+        deriveReconciliation(makeReconciliation({ method, error: 'ledger_cursor_gap' }), true)
+      ).not.toHaveProperty('incompleteReason')
+    }
+  )
+
+  it.each(['stale', 'unsupported', 'error'] as const)(
+    'does not use an incomplete margin reason for a %s verdict',
+    effective_status => {
+      expect(
+        deriveReconciliation(
+          makeReconciliation({
+            method: 'margin_ledger_replay',
+            effective_status,
+            error: 'ledger_cursor_gap',
+          }),
+          true
+        )
+      ).not.toHaveProperty('incompleteReason')
+    }
+  )
+
   it('derives incomplete reconciliation without an assigned method as not yet reconciled', () => {
     expect(
       deriveReconciliation(

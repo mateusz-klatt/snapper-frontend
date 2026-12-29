@@ -99,6 +99,13 @@
       "notAssigned": "Njia haijatolewa",
       "unknown": "Njia isiyojulikana"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Inasubiri salio la mwisho wa kipindi",
+      "borrowingVerification": "Inasubiri uthibitisho wa hali ya sasa ya ukopaji",
+      "leveragedActivity": "Shughuli zenye kiinua mtaji katika kipindi hiki",
+      "unsupportedLedgerEntry": "Ingizo la leja bado halijashughulikiwa",
+      "incompleteLedgerHistory": "Historia ya leja haijakamilika"
+    },
     "statusTooltip": {
       "reconciled": "Njia: {{method}}. Uthibitisho rasmi wa upatanisho ulingana.",
       "driftDetected": "Njia: {{method}}. Uthibitisho rasmi wa upatanisho ulipata hitilafu ya kutolingana.",

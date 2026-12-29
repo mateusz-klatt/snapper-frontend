@@ -99,6 +99,13 @@
       "notAssigned": "لم يتم تعيين طريقة",
       "unknown": "طريقة غير معروفة"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "بانتظار رصيد نهاية الفترة",
+      "borrowingVerification": "بانتظار التحقق من وضع الاقتراض الحالي",
+      "leveragedActivity": "نشاط برافعة مالية خلال هذه الفترة",
+      "unsupportedLedgerEntry": "قيد في سجل الحسابات غير مشمول بعد",
+      "incompleteLedgerHistory": "سجل الحسابات غير مكتمل"
+    },
     "statusTooltip": {
       "reconciled": "الطريقة: {{method}}. تطابقت أدلة المطابقة الموثوقة.",
       "driftDetected": "الطريقة: {{method}}. وجدت أدلة المطابقة الموثوقة عدم تطابق.",

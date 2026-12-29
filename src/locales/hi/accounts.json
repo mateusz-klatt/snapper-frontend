@@ -99,6 +99,13 @@
       "notAssigned": "तरीका असाइन नहीं किया गया",
       "unknown": "अज्ञात तरीका"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "अवधि के अंतिम शेष की प्रतीक्षा",
+      "borrowingVerification": "उधारी की मौजूदा स्थिति के सत्यापन की प्रतीक्षा",
+      "leveragedActivity": "इस अवधि में लीवरेज वाली गतिविधि",
+      "unsupportedLedgerEntry": "बहीखाते की प्रविष्टि अभी शामिल नहीं है",
+      "incompleteLedgerHistory": "बहीखाते का इतिहास अधूरा है"
+    },
     "statusTooltip": {
       "reconciled": "तरीका: {{method}}. प्रामाणिक मिलान साक्ष्य मेल खाते हैं।",
       "driftDetected": "तरीका: {{method}}. प्रामाणिक मिलान साक्ष्य में बेमेल पाया गया।",

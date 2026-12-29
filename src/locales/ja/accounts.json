@@ -99,6 +99,13 @@
       "notAssigned": "メソッド未割り当て",
       "unknown": "不明なメソッド"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "期末残高の取得待ち",
+      "borrowingVerification": "現在の借入状況の確認待ち",
+      "leveragedActivity": "この期間にレバレッジの利用あり",
+      "unsupportedLedgerEntry": "未対応の元帳項目",
+      "incompleteLedgerHistory": "元帳の履歴が不完全"
+    },
     "statusTooltip": {
       "reconciled": "メソッド: {{method}}。信頼できる照合エビデンスが一致しました。",
       "driftDetected": "メソッド: {{method}}。信頼できる照合エビデンスに不一致が見つかりました。",

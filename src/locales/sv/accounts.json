@@ -99,6 +99,13 @@
       "notAssigned": "Metod ej tilldelad",
       "unknown": "Okänd metod"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Inväntar saldo vid periodens slut",
+      "borrowingVerification": "Inväntar verifiering av aktuell lånestatus",
+      "leveragedActivity": "Aktivitet med hävstång under perioden",
+      "unsupportedLedgerEntry": "Huvudboksposten omfattas ännu inte",
+      "incompleteLedgerHistory": "Ofullständig huvudbokshistorik"
+    },
     "statusTooltip": {
       "reconciled": "Metod: {{method}}. Auktoritativa avstämningsbevis stämde överens.",
       "driftDetected": "Metod: {{method}}. Auktoritativa avstämningsbevis hittade en bristande överensstämmelse.",

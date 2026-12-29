@@ -99,6 +99,13 @@
       "notAssigned": "Chưa chỉ định phương pháp",
       "unknown": "Phương pháp không xác định"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Đang chờ số dư cuối kỳ",
+      "borrowingVerification": "Đang chờ xác minh tình trạng vay hiện tại",
+      "leveragedActivity": "Có hoạt động dùng đòn bẩy trong kỳ này",
+      "unsupportedLedgerEntry": "Bút toán trên sổ cái chưa được hỗ trợ",
+      "incompleteLedgerHistory": "Lịch sử sổ cái chưa đầy đủ"
+    },
     "statusTooltip": {
       "reconciled": "Phương pháp: {{method}}. Bằng chứng đối soát đáng tin cậy đã khớp.",
       "driftDetected": "Phương pháp: {{method}}. Bằng chứng đối soát đáng tin cậy đã phát hiện sự không khớp.",

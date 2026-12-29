@@ -99,6 +99,13 @@
       "notAssigned": "Walang nakatalagang paraan",
       "unknown": "Hindi kilalang paraan"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Hinihintay ang balanse sa katapusan ng panahon",
+      "borrowingVerification": "Hinihintay ang beripikasyon ng kasalukuyang katayuan ng paghiram",
+      "leveragedActivity": "Aktibidad na may leverage sa panahong ito",
+      "unsupportedLedgerEntry": "Hindi pa sakop ang tala sa ledger",
+      "incompleteLedgerHistory": "Hindi kumpleto ang kasaysayan ng ledger"
+    },
     "statusTooltip": {
       "reconciled": "Paraan: {{method}}. Tumugma ang mapagkakatiwalaang ebidensya ng reconciliation.",
       "driftDetected": "Paraan: {{method}}. Nakahanap ng hindi pagkakatugma sa mapagkakatiwalaang ebidensya ng reconciliation.",

@@ -99,6 +99,13 @@
       "notAssigned": "Metode ikke tildelt",
       "unknown": "Ukjent metode"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Venter på saldo ved periodens slutt",
+      "borrowingVerification": "Venter på verifisering av gjeldende lånestatus",
+      "leveragedActivity": "Aktivitet med giring i denne perioden",
+      "unsupportedLedgerEntry": "Hovedboksposten omfattes ennå ikke",
+      "incompleteLedgerHistory": "Ufullstendig hovedbokshistorikk"
+    },
     "statusTooltip": {
       "reconciled": "Metode: {{method}}. Autoritativt avstemmingsbevis stemte overens.",
       "driftDetected": "Metode: {{method}}. Autoritativt avstemmingsbevis fant et avvik.",

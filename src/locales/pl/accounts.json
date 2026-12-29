@@ -99,6 +99,13 @@
       "notAssigned": "Metoda nieprzypisana",
       "unknown": "Nieznana metoda"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Oczekiwanie na saldo końcowe",
+      "borrowingVerification": "Oczekiwanie na aktualną weryfikację zadłużenia",
+      "leveragedActivity": "Operacje z dźwignią w tym okresie",
+      "unsupportedLedgerEntry": "Wpis w księdze jeszcze poza zakresem",
+      "incompleteLedgerHistory": "Niekompletna historia księgi"
+    },
     "statusTooltip": {
       "reconciled": "Metoda: {{method}}. Miarodajne dowody uzgadniania są zgodne.",
       "driftDetected": "Metoda: {{method}}. Miarodajne dowody uzgadniania wykazały niezgodność.",

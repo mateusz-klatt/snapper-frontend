@@ -99,6 +99,13 @@
       "notAssigned": "未指派方法",
       "unknown": "未知方法"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "等待期末餘額",
+      "borrowingVerification": "等待驗證目前的借款狀態",
+      "leveragedActivity": "本期有槓桿活動",
+      "unsupportedLedgerEntry": "此分類帳項目尚未納入對帳範圍",
+      "incompleteLedgerHistory": "分類帳歷史記錄不完整"
+    },
     "statusTooltip": {
       "reconciled": "方法：{{method}}。權威對帳證據相符。",
       "driftDetected": "方法：{{method}}。權威對帳證據發現不一致。",

@@ -99,6 +99,13 @@
       "notAssigned": "Méthode non assignée",
       "unknown": "Méthode inconnue"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "En attente du solde de clôture",
+      "borrowingVerification": "Vérification des emprunts en attente",
+      "leveragedActivity": "Activité avec effet de levier sur cette période",
+      "unsupportedLedgerEntry": "Écriture comptable pas encore couverte",
+      "incompleteLedgerHistory": "Historique comptable incomplet"
+    },
     "statusTooltip": {
       "reconciled": "Méthode : {{method}}. Les preuves de rapprochement faisant autorité correspondent.",
       "driftDetected": "Méthode : {{method}}. Les preuves de rapprochement faisant autorité ont révélé une incohérence.",

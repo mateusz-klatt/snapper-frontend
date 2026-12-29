@@ -99,6 +99,13 @@
       "notAssigned": "Método não atribuído",
       "unknown": "Método desconhecido"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "A aguardar o saldo de fecho",
+      "borrowingVerification": "Verificação de empréstimos pendente",
+      "leveragedActivity": "Atividade com alavancagem neste período",
+      "unsupportedLedgerEntry": "Movimento contabilístico ainda não abrangido",
+      "incompleteLedgerHistory": "Histórico contabilístico incompleto"
+    },
     "statusTooltip": {
       "reconciled": "Método: {{method}}. As evidências oficiais de conciliação coincidem.",
       "driftDetected": "Método: {{method}}. As evidências oficiais de conciliação detetaram uma discrepância.",

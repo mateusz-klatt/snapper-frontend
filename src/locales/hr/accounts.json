@@ -99,6 +99,13 @@
       "notAssigned": "Metoda nije dodijeljena",
       "unknown": "Nepoznata metoda"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Čeka se stanje na kraju razdoblja",
+      "borrowingVerification": "Čeka se provjera trenutačnog stanja zaduženosti",
+      "leveragedActivity": "Aktivnost s financijskom polugom u ovom razdoblju",
+      "unsupportedLedgerEntry": "Stavka glavne knjige još nije obuhvaćena",
+      "incompleteLedgerHistory": "Povijest glavne knjige nije potpuna"
+    },
     "statusTooltip": {
       "reconciled": "Metoda: {{method}}. Autoritativni dokazi o usklađivanju podudaraju se.",
       "driftDetected": "Metoda: {{method}}. Autoritativni dokazi o usklađivanju pronašli su nepodudaranje.",

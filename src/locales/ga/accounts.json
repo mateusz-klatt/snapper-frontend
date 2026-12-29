@@ -99,6 +99,13 @@
       "notAssigned": "Modh gan sannadh",
       "unknown": "Modh anaithnid"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Ag feitheamh le hiarmhéid deiridh na tréimhse",
+      "borrowingVerification": "Ag feitheamh le fíorú ar stádas reatha na hiasachtaíochta",
+      "leveragedActivity": "Gníomhaíocht le giaráil sa tréimhse seo",
+      "unsupportedLedgerEntry": "Níl an iontráil sa mhórleabhar clúdaithe fós",
+      "incompleteLedgerHistory": "Stair neamhiomlán sa mhórleabhar"
+    },
     "statusTooltip": {
       "reconciled": "Modh: {{method}}. Meaitseáil fianaise údarásach réitigh.",
       "driftDetected": "Modh: {{method}}. Fuair fianaise údarásach réitigh neamhréir.",

@@ -99,6 +99,13 @@
       "notAssigned": "Aðferð ekki úthlutað",
       "unknown": "Óþekkt aðferð"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Beðið eftir lokastöðu tímabilsins",
+      "borrowingVerification": "Beðið eftir staðfestingu á núverandi lánastöðu",
+      "leveragedActivity": "Aðgerðir með gírun á þessu tímabili",
+      "unsupportedLedgerEntry": "Færslan í höfuðbókinni fellur ekki enn undir afstemminguna",
+      "incompleteLedgerHistory": "Ófullkomin færslusaga höfuðbókar"
+    },
     "statusTooltip": {
       "reconciled": "Aðferð: {{method}}. Áreiðanleg afstemmingargögn stemmdu.",
       "driftDetected": "Aðferð: {{method}}. Áreiðanleg afstemmingargögn sýndu misræmi.",

@@ -99,6 +99,13 @@
       "notAssigned": "Metodo non assegnato",
       "unknown": "Metodo sconosciuto"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "In attesa del saldo finale",
+      "borrowingVerification": "In attesa della verifica dei prestiti",
+      "leveragedActivity": "Operazioni con leva in questo periodo",
+      "unsupportedLedgerEntry": "Registrazione contabile ancora fuori ambito",
+      "incompleteLedgerHistory": "Storico contabile incompleto"
+    },
     "statusTooltip": {
       "reconciled": "Metodo: {{method}}. Le prove di riconciliazione autorevoli corrispondono.",
       "driftDetected": "Metodo: {{method}}. Le prove di riconciliazione autorevoli hanno rilevato una discrepanza.",

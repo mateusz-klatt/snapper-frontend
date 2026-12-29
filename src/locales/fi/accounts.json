@@ -99,6 +99,13 @@
       "notAssigned": "Menetelmää ei määritetty",
       "unknown": "Tuntematon menetelmä"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Odotetaan täsmäytysjakson loppusaldoa",
+      "borrowingVerification": "Odotetaan ajantasaisen lainatilanteen tarkistusta",
+      "leveragedActivity": "Vivutettua toimintaa tällä ajanjaksolla",
+      "unsupportedLedgerEntry": "Pääkirjan kirjaus ei vielä kuulu täsmäytykseen",
+      "incompleteLedgerHistory": "Pääkirjan historia on puutteellinen"
+    },
     "statusTooltip": {
       "reconciled": "Menetelmä: {{method}}. Luotettavat täsmäytystodisteet täsmäsivät.",
       "driftDetected": "Menetelmä: {{method}}. Luotettavissa täsmäytystodisteissa havaittiin epäsuhta.",

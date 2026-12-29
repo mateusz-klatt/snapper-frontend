@@ -99,6 +99,13 @@
       "notAssigned": "Methode nicht zugewiesen",
       "unknown": "Unbekannte Methode"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Warten auf den Endsaldo",
+      "borrowingVerification": "Nachweis zum aktuellen Kreditstand ausstehend",
+      "leveragedActivity": "Hebelgeschäfte in diesem Zeitraum",
+      "unsupportedLedgerEntry": "Buchung noch nicht abgedeckt",
+      "incompleteLedgerHistory": "Buchungsverlauf unvollständig"
+    },
     "statusTooltip": {
       "reconciled": "Methode: {{method}}. Maßgebliche Abgleichsnachweise stimmten überein.",
       "driftDetected": "Methode: {{method}}. Maßgebliche Abgleichsnachweise ergaben eine Unstimmigkeit.",

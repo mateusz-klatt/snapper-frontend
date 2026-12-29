@@ -99,6 +99,13 @@
       "notAssigned": "Метод не назначен",
       "unknown": "Неизвестный метод"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Ожидается остаток на конец периода",
+      "borrowingVerification": "Ожидается проверка текущего статуса заимствований",
+      "leveragedActivity": "Операции с кредитным плечом в этом периоде",
+      "unsupportedLedgerEntry": "Запись книги учёта пока не охвачена сверкой",
+      "incompleteLedgerHistory": "История книги учёта неполная"
+    },
     "statusTooltip": {
       "reconciled": "Метод: {{method}}. Достоверные данные сверки совпали.",
       "driftDetected": "Метод: {{method}}. В достоверных данных сверки обнаружено несовпадение.",

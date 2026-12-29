@@ -99,6 +99,13 @@
       "notAssigned": "Yöntem atanmadı",
       "unknown": "Bilinmeyen yöntem"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Dönem sonu bakiyesi bekleniyor",
+      "borrowingVerification": "Güncel borçlanma durumunun doğrulanması bekleniyor",
+      "leveragedActivity": "Bu dönemde kaldıraçlı faaliyet",
+      "unsupportedLedgerEntry": "Defter kaydı henüz kapsamda değil",
+      "incompleteLedgerHistory": "Defter geçmişi eksik"
+    },
     "statusTooltip": {
       "reconciled": "Yöntem: {{method}}. Yetkili mutabakat kanıtları eşleşti.",
       "driftDetected": "Yöntem: {{method}}. Yetkili mutabakat kanıtlarında eşleşmezlik bulundu.",

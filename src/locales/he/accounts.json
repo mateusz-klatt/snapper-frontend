@@ -99,6 +99,13 @@
       "notAssigned": "לא הוקצתה שיטה",
       "unknown": "שיטה לא ידועה"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "בהמתנה ליתרת סוף התקופה",
+      "borrowingVerification": "בהמתנה לאימות מצב ההלוואות הנוכחי",
+      "leveragedActivity": "פעילות ממונפת בתקופה זו",
+      "unsupportedLedgerEntry": "רישום בספר החשבונות טרם נכלל",
+      "incompleteLedgerHistory": "היסטוריית ספר החשבונות אינה מלאה"
+    },
     "statusTooltip": {
       "reconciled": "שיטה: {{method}}. ראיות התאמה מוסמכות תואמות.",
       "driftDetected": "שיטה: {{method}}. ראיות התאמה מוסמכות מצאו אי-התאמה.",
