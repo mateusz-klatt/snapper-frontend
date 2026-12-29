@@ -274,8 +274,27 @@ describe('Positions', () => {
     expect(screen.getByTestId('position-side-BTC-USD-kraken-live')).toHaveTextContent('LONG')
     expect(screen.getByText('2.5')).toBeInTheDocument()
     expect(screen.getByText('Unrealized P&L (vs. average entry price)')).toBeInTheDocument()
+    expect(screen.getByText('Realized P&L (cumulative)')).toBeInTheDocument()
     expect(screen.getByTestId('position-unrealized-BTC-USD-kraken-live')).toHaveTextContent(
       '+1,000.00 USD'
+    )
+  })
+
+  it.each([
+    ['en', 'Realized P&L (cumulative)'],
+    ['pl', 'Zrealizowany P&L (skumulowany)'],
+  ])('labels realized P&L as cumulative on position cards in %s', async (locale, label) => {
+    const { usePositions } = await import('../../hooks/queries/positions')
+
+    await i18n.changeLanguage(locale)
+    vi.mocked(usePositions).mockReturnValue({
+      data: [makePosition({ instrument: 'ETH-USD', realizedPnl: 17.6 })],
+      isLoading: false,
+    } as never)
+    renderWithProviders(<Positions />)
+    expect(screen.getByText(label)).toBeInTheDocument()
+    expect(screen.getByTestId('position-realized-ETH-USD-kraken-live')).toHaveTextContent(
+      /^\+17[.,]60 USD$/
     )
   })
 

@@ -232,7 +232,7 @@
     "quantity": "Määrä",
     "averageEntry": "Keskim. avaushinta",
     "unrealizedPnl": "Realisoitumaton voitto tai tappio (suhteessa keskimääräiseen avaushintaan)",
-    "realizedPnl": "Realisoitunut P&L",
+    "realizedPnl": "Realisoitunut P&L (kumulatiivinen)",
     "updated": "Päivitetty {{timestamp}}",
     "mark": "Mark-hinta",
     "noValue": "ei tietoa",

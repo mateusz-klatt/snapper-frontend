@@ -232,7 +232,7 @@
     "quantity": "Ilość",
     "averageEntry": "Średnia cena wejścia",
     "unrealizedPnl": "Niezrealizowany P&L (względem średniej ceny wejścia)",
-    "realizedPnl": "Zrealizowany P&L",
+    "realizedPnl": "Zrealizowany P&L (skumulowany)",
     "updated": "Zaktualizowano {{timestamp}}",
     "mark": "Cena referencyjna",
     "noValue": "brak",

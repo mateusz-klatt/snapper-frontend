@@ -232,7 +232,7 @@
     "quantity": "數量",
     "averageEntry": "平均開倉價",
     "unrealizedPnl": "未實現損益（相對於平均建倉價格）",
-    "realizedPnl": "已實現 P&L",
+    "realizedPnl": "已實現 P&L（累計）",
     "updated": "更新於 {{timestamp}}",
     "mark": "標記價格",
     "noValue": "無",

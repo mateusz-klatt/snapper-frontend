@@ -232,7 +232,7 @@
     "quantity": "Miktar",
     "averageEntry": "Ort. Giriş",
     "unrealizedPnl": "Gerçekleşmemiş kâr veya zarar (ortalama giriş fiyatına göre)",
-    "realizedPnl": "Gerçekleşmiş P&L",
+    "realizedPnl": "Gerçekleşmiş P&L (kümülatif)",
     "updated": "Güncellendi {{timestamp}}",
     "mark": "Mark fiyatı",
     "noValue": "yok",

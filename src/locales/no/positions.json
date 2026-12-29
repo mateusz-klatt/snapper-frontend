@@ -232,7 +232,7 @@
     "quantity": "Antall",
     "averageEntry": "Snitt inngang",
     "unrealizedPnl": "Urealisert gevinst eller tap (mot gjennomsnittlig inngangspris)",
-    "realizedPnl": "Realisert P&L",
+    "realizedPnl": "Realisert P&L (akkumulert)",
     "updated": "Oppdatert {{timestamp}}",
     "mark": "Markpris",
     "noValue": "mangler",

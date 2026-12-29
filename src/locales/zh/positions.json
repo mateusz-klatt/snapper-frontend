@@ -232,7 +232,7 @@
     "quantity": "数量",
     "averageEntry": "平均开仓价",
     "unrealizedPnl": "未实现盈亏（相对于平均建仓价）",
-    "realizedPnl": "已实现 P&L",
+    "realizedPnl": "已实现 P&L（累计）",
     "updated": "更新于 {{timestamp}}",
     "mark": "标记价格",
     "noValue": "无",

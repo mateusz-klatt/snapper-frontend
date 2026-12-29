@@ -232,7 +232,7 @@
     "quantity": "数量",
     "averageEntry": "平均建値",
     "unrealizedPnl": "含み損益（平均取得価格との差）",
-    "realizedPnl": "実現P&L",
+    "realizedPnl": "実現P&L（累計）",
     "updated": "更新 {{timestamp}}",
     "mark": "マーク価格",
     "noValue": "なし",

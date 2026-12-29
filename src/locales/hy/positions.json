@@ -232,7 +232,7 @@
     "quantity": "Քանակ",
     "averageEntry": "Միջ. մուտք",
     "unrealizedPnl": "Չիրացված շահույթ կամ վնաս (մուտքի միջին գնի համեմատ)",
-    "realizedPnl": "Իրացված P&L",
+    "realizedPnl": "Իրացված P&L (կուտակային)",
     "updated": "Թարմացվել է {{timestamp}}",
     "mark": "Հաշվարկային գին",
     "noValue": "Հասանելի չէ",

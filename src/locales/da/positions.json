@@ -232,7 +232,7 @@
     "quantity": "Mængde",
     "averageEntry": "Gns. indgang",
     "unrealizedPnl": "Urealiseret P&L (i forhold til den gennemsnitlige indgangspris)",
-    "realizedPnl": "Realiseret P&L",
+    "realizedPnl": "Realiseret P&L (akkumuleret)",
     "updated": "Opdateret {{timestamp}}",
     "mark": "Markpris",
     "noValue": "mangler",

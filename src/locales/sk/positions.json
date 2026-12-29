@@ -232,7 +232,7 @@
     "quantity": "Množstvo",
     "averageEntry": "Priemerný vstup",
     "unrealizedPnl": "Nerealizovaný zisk alebo strata (oproti priemernej vstupnej cene)",
-    "realizedPnl": "Realizovaný P&L",
+    "realizedPnl": "Realizovaný P&L (kumulatívny)",
     "updated": "Aktualizované {{timestamp}}",
     "mark": "Referenčná cena",
     "noValue": "Nie je k dispozícii",

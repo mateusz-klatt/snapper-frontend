@@ -232,7 +232,7 @@
     "quantity": "مقدار",
     "averageEntry": "میانگین ورود",
     "unrealizedPnl": "سود و زیان تحقق‌نیافته (نسبت به میانگین قیمت ورود)",
-    "realizedPnl": "P&L تحقق‌یافته",
+    "realizedPnl": "P&L تحقق‌یافته (تجمعی)",
     "updated": "به‌روزرسانی شد {{timestamp}}",
     "mark": "قیمت مبنا",
     "noValue": "ناموجود",

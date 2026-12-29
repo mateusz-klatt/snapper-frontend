@@ -232,7 +232,7 @@
     "quantity": "Cantitate",
     "averageEntry": "Intrare medie",
     "unrealizedPnl": "Profit sau pierdere nerealizată (față de prețul mediu de intrare)",
-    "realizedPnl": "P&L realizat",
+    "realizedPnl": "P&L realizat (cumulat)",
     "updated": "Actualizat {{timestamp}}",
     "mark": "Preț de referință",
     "noValue": "Indisponibil",
