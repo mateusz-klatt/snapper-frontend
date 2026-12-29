@@ -236,8 +236,8 @@
     "updated": "Oppdatert {{timestamp}}",
     "mark": "Markpris",
     "noValue": "mangler",
-    "closePositionButton": "Close position",
-    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
+    "closePositionButton": "Lukk posisjon",
+    "leveragedLongCloseHint": "For å lukke en giret Kraken Spot long-posisjon åpner du Ny manuell ordre med Salg, 2x giring og «Kun posisjonsreduksjon»."
   },
   "empty": {
     "title": "Ingen åpne posisjoner",

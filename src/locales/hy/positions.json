@@ -236,8 +236,8 @@
     "updated": "Թարմացվել է {{timestamp}}",
     "mark": "Հաշվարկային գին",
     "noValue": "Հասանելի չէ",
-    "closePositionButton": "Close position",
-    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
+    "closePositionButton": "Փակել դիրքը",
+    "leveragedLongCloseHint": "Kraken Spot-ում լծակով long դիրք փակելու համար բացեք Նոր ձեռքով հանձնարարական՝ Վաճառք, 2x լծակ և «Միայն նվազեցնել» ընտրանքով։"
   },
   "empty": {
     "title": "Բաց դիրքեր չկան",

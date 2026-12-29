@@ -104,7 +104,10 @@
       "borrowingVerification": "Najprv treba skontrolovať stránku pôžičiek na Krakene",
       "leveragedActivity": "Obchody s finančnou pákou sa zatiaľ neporovnávajú",
       "unsupportedLedgerEntry": "Jedna položka na Krakene zatiaľ nie je zahrnutá",
-      "incompleteLedgerHistory": "História na Krakene zatiaľ nie je úplná"
+      "incompleteLedgerHistory": "História na Krakene zatiaľ nie je úplná",
+      "creditOrLoanActivity": "Úverová alebo pôžičková aktivita účtu zatiaľ nie je pokrytá",
+      "openActivityNotFlat": "Otvorené pokyny alebo pozície bránia čistej kontrole hotovosti",
+      "ledgerEvidenceConflict": "Záznamy účtovnej knihy a zostatkov z Krakenu si zatiaľ nezodpovedajú"
     },
     "statusTooltip": {
       "reconciled": "Metóda: {{method}}. Smerodajné dôkazy odsúhlasenia sa zhodujú.",

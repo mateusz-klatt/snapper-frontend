@@ -163,23 +163,26 @@
       "pricePositive": "Çmimi duhet të jetë numër pozitiv",
       "stopPriceRequired": "Çmimi i ndalimit është i detyrueshëm për këtë lloj urdhri",
       "stopPricePositive": "Çmimi i ndalimit duhet të jetë numër pozitiv",
-      "createFailed": "Krijimi i urdhrit dështoi"
+      "createFailed": "Krijimi i urdhrit dështoi",
+      "closeWalletUnavailable": "Portofoli live i pozicionit nuk është i disponueshëm. Ringarko portofolët para mbylljes.",
+      "closePositionUnavailable": "Ky pozicion nuk është më i hapur për t'u mbyllur.",
+      "closeSizeChanged": "Madhësia e pozicionit ndryshoi. Rishiko sasinë e përditësuar para konfirmimit."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Ky instrument është vetëm për vëzhgim — vendosni urdhra në një instrument të aftë për ekzekutim.",
       "unknownInstrument": "Ky instrument nuk njihet. Ringarkoni listën dhe provoni përsëri.",
       "capsViolation": "Ky urdhër do të tejkalonte kufijtë e sigurisë së llogarisë. Rishikoni cilësimet e rrezikut dhe riprovoni.",
       "idempotencyKeyReused": "Ky urdhër është dërguar tashmë. Kontrolloni Urdhrat përpara se të provoni sërish.",
-      "orderFlagsUnsupported": "Snapper does not send that order modifier to this exchange. Remove the modifier or switch to a supported venue.",
-      "leverageNotAnOrderParameter": "Kraken Futures does not take leverage on individual orders. Resubmit without leverage to use the symbol's account leverage preference.",
-      "postOnlyOrderTypeUnsupported": "Maker-only applies only to resting order types on this exchange. Switch to a limit order or turn off Maker only.",
-      "reduceOnlyRequiresMargin": "Reduce Only on Kraken Spot applies only to leveraged margin orders. Select 2x leverage or turn off Reduce Only.",
-      "tokenizedCashOrderOnly": "Tokenized spot assets support cash orders only. Remove leverage and Reduce Only to place this order."
+      "orderFlagsUnsupported": "Snapper nuk e dërgon atë modifikues urdhri në këtë bursë. Hiq modifikuesin ose kalo në një bursë të mbështetur.",
+      "leverageNotAnOrderParameter": "Kraken Futures nuk pranon levë në urdhra individualë. Ridërgo pa levë për të përdorur preferencën e levës së simbolit në llogari.",
+      "postOnlyOrderTypeUnsupported": "«Vetëm maker» vlen vetëm për urdhra pasivë në këtë bursë. Kalo në urdhër limit ose çaktivizo «Vetëm maker».",
+      "reduceOnlyRequiresMargin": "«Vetëm reduktim» në Kraken Spot vlen vetëm për urdhra marzhi me levë. Zgjidh levë 2x ose çaktivizo «Vetëm reduktim».",
+      "tokenizedCashOrderOnly": "Asetet spot të tokenizuara mbështesin vetëm urdhra me para. Hiq levën dhe «Vetëm reduktim» për të vendosur këtë urdhër."
     },
     "leverageOptions": {
-      "none": "No leverage"
+      "none": "Pa levë"
     },
-    "fullValueLimitNote": "Wallet limits count the full value of the order.",
-    "fullCloseNote": "Closing the full position at once keeps P&L complete."
+    "fullValueLimitNote": "Kufijtë e portofolit llogarisin vlerën e plotë të urdhrit.",
+    "fullCloseNote": "Mbyllja e të gjithë pozicionit menjëherë e mban P&L të plotë."
   }
 }

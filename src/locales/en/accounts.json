@@ -62,7 +62,10 @@
       "borrowingVerification": "Kraken's loan page has to be checked first",
       "leveragedActivity": "Trades with leverage aren't compared yet",
       "unsupportedLedgerEntry": "An entry at Kraken isn't covered yet",
-      "incompleteLedgerHistory": "Kraken's history isn't complete yet"
+      "incompleteLedgerHistory": "Kraken's history isn't complete yet",
+      "creditOrLoanActivity": "Account credit or loan activity isn't covered yet",
+      "openActivityNotFlat": "Open orders or positions prevent a clean cash check",
+      "ledgerEvidenceConflict": "Kraken's ledger and balance readings don't line up yet"
     },
     "statusTooltip": {
       "reconciled": "Method: {{method}}. Authoritative reconciliation evidence matched.",

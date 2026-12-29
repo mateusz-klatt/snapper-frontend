@@ -104,7 +104,10 @@
       "borrowingVerification": "יש לבדוק תחילה את עמוד ההלוואות של Kraken",
       "leveragedActivity": "עסקאות ממונפות עדיין לא נכללות בהשוואה",
       "unsupportedLedgerEntry": "יש ב-Kraken רישום שטרם נכלל",
-      "incompleteLedgerHistory": "היסטוריית החשבון ב-Kraken עדיין אינה מלאה"
+      "incompleteLedgerHistory": "היסטוריית החשבון ב-Kraken עדיין אינה מלאה",
+      "creditOrLoanActivity": "פעילות אשראי או הלוואות בחשבון עדיין אינה מכוסה",
+      "openActivityNotFlat": "פקודות או פוזיציות פתוחות מונעות בדיקת מזומן נקייה",
+      "ledgerEvidenceConflict": "ספר החשבונות וקריאות היתרה של Kraken עדיין אינם תואמים"
     },
     "statusTooltip": {
       "reconciled": "שיטה: {{method}}. ראיות התאמה מוסמכות תואמות.",

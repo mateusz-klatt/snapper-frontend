@@ -236,8 +236,8 @@
     "updated": "Nuashonraithe {{timestamp}}",
     "mark": "Praghas marcála",
     "noValue": "Níl ar fáil",
-    "closePositionButton": "Close position",
-    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
+    "closePositionButton": "Dún suíomh",
+    "leveragedLongCloseHint": "Chun suíomh fada giaráilte Kraken Spot a dhúnadh, oscail Ordú Láimhe Nua le Díol, giaráil 2x, agus «Laghdú Amháin»."
   },
   "empty": {
     "title": "Níl aon suíomh oscailte",

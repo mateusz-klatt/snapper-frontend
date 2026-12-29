@@ -163,23 +163,26 @@
       "pricePositive": "Kaina turi būti teigiamas skaičius",
       "stopPriceRequired": "Šiam pavedimo tipui Stop kaina privaloma",
       "stopPricePositive": "Stop kaina turi būti teigiamas skaičius",
-      "createFailed": "Pavedimo sukurti nepavyko"
+      "createFailed": "Pavedimo sukurti nepavyko",
+      "closeWalletUnavailable": "Šios pozicijos tiesioginė piniginė nepasiekiama. Prieš uždarydami iš naujo įkelkite pinigines.",
+      "closePositionUnavailable": "Ši pozicija nebėra atvira uždarymui.",
+      "closeSizeChanged": "Pozicijos dydis pasikeitė. Prieš patvirtindami peržiūrėkite atnaujintą kiekį."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Šis instrumentas skirtas tik stebėjimui — pavedimus teikite instrumente, kuris palaiko vykdymą.",
       "unknownInstrument": "Šis instrumentas neatpažintas. Įkelkite sąrašą iš naujo ir bandykite dar kartą.",
       "capsViolation": "Šis pavedimas viršytų paskyros saugos limitus. Peržiūrėkite rizikos nustatymus ir bandykite dar kartą.",
       "idempotencyKeyReused": "Šis pavedimas jau pateiktas. Prieš bandydami dar kartą, patikrinkite Pavedimus.",
-      "orderFlagsUnsupported": "Snapper does not send that order modifier to this exchange. Remove the modifier or switch to a supported venue.",
-      "leverageNotAnOrderParameter": "Kraken Futures does not take leverage on individual orders. Resubmit without leverage to use the symbol's account leverage preference.",
-      "postOnlyOrderTypeUnsupported": "Maker-only applies only to resting order types on this exchange. Switch to a limit order or turn off Maker only.",
-      "reduceOnlyRequiresMargin": "Reduce Only on Kraken Spot applies only to leveraged margin orders. Select 2x leverage or turn off Reduce Only.",
-      "tokenizedCashOrderOnly": "Tokenized spot assets support cash orders only. Remove leverage and Reduce Only to place this order."
+      "orderFlagsUnsupported": "Snapper nesiunčia šio pavedimo modifikatoriaus į šią biržą. Pašalinkite modifikatorių arba pasirinkite palaikomą biržą.",
+      "leverageNotAnOrderParameter": "Kraken Futures nepriima sverto atskiruose pavedimuose. Pateikite be sverto, kad būtų taikomas paskyros simbolio sverto nustatymas.",
+      "postOnlyOrderTypeUnsupported": "«Tik maker» šioje biržoje taikoma tik knygoje laukiantiems pavedimams. Perjunkite į ribinį pavedimą arba išjunkite «Tik maker».",
+      "reduceOnlyRequiresMargin": "«Tik mažinimas» Kraken Spot taikoma tik maržos pavedimams su svertu. Pasirinkite 2x svertą arba išjunkite «Tik mažinimas».",
+      "tokenizedCashOrderOnly": "Tokenizuotas spot turtas palaiko tik grynųjų pavedimus. Norėdami pateikti šį pavedimą, pašalinkite svertą ir «Tik mažinimas»."
     },
     "leverageOptions": {
-      "none": "No leverage"
+      "none": "Be sverto"
     },
-    "fullValueLimitNote": "Wallet limits count the full value of the order.",
-    "fullCloseNote": "Closing the full position at once keeps P&L complete."
+    "fullValueLimitNote": "Piniginės limitai skaičiuoja visą pavedimo vertę.",
+    "fullCloseNote": "Uždarant visą poziciją iš karto P&L išlieka išsamus."
   }
 }

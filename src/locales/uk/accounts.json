@@ -104,7 +104,10 @@
       "borrowingVerification": "Спочатку потрібно перевірити сторінку позик на Kraken",
       "leveragedActivity": "Угоди з кредитним плечем поки що не порівнюються",
       "unsupportedLedgerEntry": "Один запис на Kraken ще не охоплено звіркою",
-      "incompleteLedgerHistory": "Історія операцій на Kraken ще неповна"
+      "incompleteLedgerHistory": "Історія операцій на Kraken ще неповна",
+      "creditOrLoanActivity": "Кредитні або позикові операції акаунта ще не охоплені",
+      "openActivityNotFlat": "Відкриті ордери або позиції заважають чистій перевірці готівки",
+      "ledgerEvidenceConflict": "Записи книги та показники балансу Kraken ще не збігаються"
     },
     "statusTooltip": {
       "reconciled": "Метод: {{method}}. Достовірні дані звірки збіглися.",

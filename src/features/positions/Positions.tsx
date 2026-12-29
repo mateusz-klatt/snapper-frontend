@@ -425,6 +425,14 @@ const DustPositions: React.FC<PositionListProps> = props => {
   )
 }
 
+interface CloseTargetIdentity {
+  readonly exchange: Position['exchange']
+  readonly mode: Position['mode']
+  readonly instrument: string
+  readonly instrumentPublicId?: string | undefined
+  readonly walletPublicId?: string | undefined
+}
+
 export const Positions: React.FC = () => {
   const { t } = useTranslation('positions')
   const { hasPermission } = useAuth()
@@ -433,7 +441,7 @@ export const Positions: React.FC = () => {
   const canCreateOrders = hasPermission(Permission.CREATE_ORDERS) && !isTimeTraveling
   const [bracketTarget, setBracketTarget] = useState<Position | null>(null)
   const [trailingStopTarget, setTrailingStopTarget] = useState<Position | null>(null)
-  const [closeTarget, setCloseTarget] = useState<Position | null>(null)
+  const [closeTarget, setCloseTarget] = useState<CloseTargetIdentity | null>(null)
   const [activeView, setActiveView] = useState<'current' | 'timeline'>('current')
   const activePositions: Position[] = []
   const dustPositions: Position[] = []
@@ -483,24 +491,56 @@ export const Positions: React.FC = () => {
       return
     }
 
-    setCloseTarget(position)
+    setCloseTarget({
+      exchange: position.exchange,
+      mode: position.mode,
+      instrument: position.instrument,
+      instrumentPublicId: position.instrumentPublicId,
+      walletPublicId: position.walletPublicId,
+    })
   }
+
+  const liveClosePosition =
+    closeTarget === null
+      ? null
+      : (positions.find(
+          position =>
+            position.exchange === closeTarget.exchange &&
+            position.mode === closeTarget.mode &&
+            position.instrument === closeTarget.instrument &&
+            position.instrumentPublicId === closeTarget.instrumentPublicId &&
+            position.walletPublicId === closeTarget.walletPublicId
+        ) ?? null)
 
   const closePrefill: NewOrderPrefill | null =
     closeTarget === null
       ? null
-      : {
-          exchange: 'kraken',
-          instrumentSymbol: closeTarget.instrument,
-          instrumentPublicId: closeTarget.instrumentPublicId,
-          walletPublicId: closeTarget.walletPublicId,
-          side: 'buy',
-          orderType: 'market',
-          quantity: formatRawDecimal(Math.abs(closeTarget.quantity)),
-          leverage: 2,
-          reduceOnly: true,
-          closingPosition: true,
-        }
+      : liveClosePosition !== null && liveClosePosition.quantity < 0
+        ? {
+            exchange: 'kraken',
+            instrumentSymbol: liveClosePosition.instrument,
+            instrumentPublicId: liveClosePosition.instrumentPublicId,
+            walletPublicId: liveClosePosition.walletPublicId,
+            side: 'buy',
+            orderType: 'market',
+            quantity: formatRawDecimal(Math.abs(liveClosePosition.quantity)),
+            leverage: 2,
+            reduceOnly: true,
+            closingPosition: true,
+          }
+        : {
+            exchange: 'kraken',
+            instrumentSymbol: closeTarget.instrument,
+            instrumentPublicId: closeTarget.instrumentPublicId,
+            walletPublicId: closeTarget.walletPublicId,
+            side: 'buy',
+            orderType: 'market',
+            quantity: '',
+            leverage: 2,
+            reduceOnly: true,
+            closingPosition: true,
+            positionUnavailable: true,
+          }
 
   const bracketSide =
     bracketTarget && bracketTarget.quantity > 0 ? ('LONG' as const) : ('SHORT' as const)

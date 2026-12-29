@@ -236,8 +236,8 @@
     "updated": "更新 {{timestamp}}",
     "mark": "マーク価格",
     "noValue": "なし",
-    "closePositionButton": "Close position",
-    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
+    "closePositionButton": "ポジションを決済",
+    "leveragedLongCloseHint": "Kraken Spot のレバレッジ付きロングを決済するには、新規手動注文で「売り」、2x レバレッジ、「決済専用」を指定してください。"
   },
   "empty": {
     "title": "オープンポジションはありません",

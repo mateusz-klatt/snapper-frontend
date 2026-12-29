@@ -104,7 +104,10 @@
       "borrowingVerification": "Vispirms jāpārbauda Kraken aizdevumu lapa",
       "leveragedActivity": "Darījumi ar finanšu sviru vēl netiek salīdzināti",
       "unsupportedLedgerEntry": "Viens Kraken ieraksts vēl nav ietverts saskaņošanā",
-      "incompleteLedgerHistory": "Kraken vēsture vēl nav pilnīga"
+      "incompleteLedgerHistory": "Kraken vēsture vēl nav pilnīga",
+      "creditOrLoanActivity": "Konta kredīta vai aizdevuma darbības vēl nav ietvertas",
+      "openActivityNotFlat": "Atvērti rīkojumi vai pozīcijas neļauj veikt tīru naudas pārbaudi",
+      "ledgerEvidenceConflict": "Kraken virsgrāmatas un atlikumu dati vēl nesakrīt"
     },
     "statusTooltip": {
       "reconciled": "Metode: {{method}}. Autitatīvi saskaņošanas pierādījumi sakrita.",

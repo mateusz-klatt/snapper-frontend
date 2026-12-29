@@ -104,7 +104,10 @@
       "borrowingVerification": "Së pari duhet kontrolluar faqja e huave në Kraken",
       "leveragedActivity": "Tregtimet me levë financiare nuk krahasohen ende",
       "unsupportedLedgerEntry": "Një regjistrim në Kraken nuk mbulohet ende",
-      "incompleteLedgerHistory": "Historiku në Kraken nuk është ende i plotë"
+      "incompleteLedgerHistory": "Historiku në Kraken nuk është ende i plotë",
+      "creditOrLoanActivity": "Aktiviteti i kredisë ose huasë në llogari nuk mbulohet ende",
+      "openActivityNotFlat": "Urdhrat ose pozicionet e hapura pengojnë një kontroll të pastër të parasë",
+      "ledgerEvidenceConflict": "Regjistri dhe leximet e bilancit të Kraken nuk përputhen ende"
     },
     "statusTooltip": {
       "reconciled": "Metoda: {{method}}. Dëshmitë autoritare të rakordimit përputhen.",

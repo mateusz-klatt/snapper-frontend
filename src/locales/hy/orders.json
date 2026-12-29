@@ -163,23 +163,26 @@
       "pricePositive": "Գինը պետք է լինի դրական թիվ",
       "stopPriceRequired": "Այս հանձնարարականի տեսակի համար Stop գինը պարտադիր է",
       "stopPricePositive": "Stop գինը պետք է լինի դրական թիվ",
-      "createFailed": "Հանձնարարականի ստեղծումը ձախողվեց"
+      "createFailed": "Հանձնարարականի ստեղծումը ձախողվեց",
+      "closeWalletUnavailable": "Դիրքի իրական դրամապանակը անհասանելի է։ Փակելուց առաջ վերաբեռնեք դրամապանակները։",
+      "closePositionUnavailable": "Այս դիրքը այլևս բաց չէ փակելու համար։",
+      "closeSizeChanged": "Դիրքի չափը փոխվել է։ Հաստատելուց առաջ ստուգեք թարմացված քանակը։"
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Այս գործիքը միայն դիտարկման համար է — հանձնարարականները տեղադրեք կատարում ապահովող գործիքի վրա։",
       "unknownInstrument": "Այս գործիքը ճանաչված չէ։ Վերբեռնեք ցուցակը և փորձեք կրկին։",
       "capsViolation": "Այս հանձնարարականը կգերազանցի հաշվի անվտանգության սահմանաչափերը։ Վերանայեք ռիսկի կարգավորումները և փորձեք կրկին։",
       "idempotencyKeyReused": "Այս հայտն արդեն ուղարկվել է։ Նորից փորձելուց առաջ ստուգեք Հայտերը։",
-      "orderFlagsUnsupported": "Snapper does not send that order modifier to this exchange. Remove the modifier or switch to a supported venue.",
-      "leverageNotAnOrderParameter": "Kraken Futures does not take leverage on individual orders. Resubmit without leverage to use the symbol's account leverage preference.",
-      "postOnlyOrderTypeUnsupported": "Maker-only applies only to resting order types on this exchange. Switch to a limit order or turn off Maker only.",
-      "reduceOnlyRequiresMargin": "Reduce Only on Kraken Spot applies only to leveraged margin orders. Select 2x leverage or turn off Reduce Only.",
-      "tokenizedCashOrderOnly": "Tokenized spot assets support cash orders only. Remove leverage and Reduce Only to place this order."
+      "orderFlagsUnsupported": "Snapper-ը այս պատվերի փոփոխիչը չի ուղարկում այս բորսա։ Հեռացրեք փոփոխիչը կամ անցեք աջակցվող բորսայի։",
+      "leverageNotAnOrderParameter": "Kraken Futures-ը չի ընդունում լծակ առանձին պատվերների վրա։ Կրկին ուղարկեք առանց լծակի՝ հաշվի լծակի կարգավորումը կիրառելու համար։",
+      "postOnlyOrderTypeUnsupported": "«Միայն մեյքեր»-ը այս բորսայում գործում է միայն սպասող պատվերների համար։ Անցեք լիմիտային պատվերի կամ անջատեք «Միայն մեյքեր»-ը։",
+      "reduceOnlyRequiresMargin": "Kraken Spot-ում «Միայն նվազեցնել»-ը գործում է միայն լծակով մարժինալ պատվերների համար։ Ընտրեք 2x լծակ կամ անջատեք «Միայն նվազեցնել»-ը։",
+      "tokenizedCashOrderOnly": "Տոկենացված սպոտ ակտիվները աջակցում են միայն կանխիկ պատվերներ։ Այս պատվերը տեղադրելու համար հեռացրեք լծակը և «Միայն նվազեցնել»-ը։"
     },
     "leverageOptions": {
-      "none": "No leverage"
+      "none": "Առանց լծակի"
     },
-    "fullValueLimitNote": "Wallet limits count the full value of the order.",
-    "fullCloseNote": "Closing the full position at once keeps P&L complete."
+    "fullValueLimitNote": "Դրամապանակի սահմանաչափերը հաշվում են պատվերի ամբողջ արժեքը։",
+    "fullCloseNote": "Ամբողջ դիրքը մեկ անգամով փակելը պահում է P&L-ը ամբողջական։"
   }
 }

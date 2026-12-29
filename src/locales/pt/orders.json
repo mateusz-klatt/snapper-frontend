@@ -163,23 +163,26 @@
       "pricePositive": "Preço deve ser um número positivo",
       "stopPriceRequired": "Preço stop é obrigatório para este tipo de ordem",
       "stopPricePositive": "Preço stop deve ser um número positivo",
-      "createFailed": "Falha ao criar ordem"
+      "createFailed": "Falha ao criar ordem",
+      "closeWalletUnavailable": "A carteira real da posição está indisponível. Recarregue as carteiras antes de fechar.",
+      "closePositionUnavailable": "Esta posição não está mais aberta para fechamento.",
+      "closeSizeChanged": "O tamanho da posição mudou. Revise a quantidade atualizada antes de confirmar."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Este instrumento é apenas para observação — envie ordens em um instrumento com capacidade de execução.",
       "unknownInstrument": "Este instrumento não é reconhecido. Recarregue a lista e tente novamente.",
       "capsViolation": "Esta ordem excederia os limites de segurança da conta. Revise as configurações de risco e tente novamente.",
       "idempotencyKeyReused": "Esta ordem já foi enviada. Verifique Ordens antes de tentar novamente.",
-      "orderFlagsUnsupported": "Snapper does not send that order modifier to this exchange. Remove the modifier or switch to a supported venue.",
-      "leverageNotAnOrderParameter": "Kraken Futures does not take leverage on individual orders. Resubmit without leverage to use the symbol's account leverage preference.",
-      "postOnlyOrderTypeUnsupported": "Maker-only applies only to resting order types on this exchange. Switch to a limit order or turn off Maker only.",
-      "reduceOnlyRequiresMargin": "Reduce Only on Kraken Spot applies only to leveraged margin orders. Select 2x leverage or turn off Reduce Only.",
-      "tokenizedCashOrderOnly": "Tokenized spot assets support cash orders only. Remove leverage and Reduce Only to place this order."
+      "orderFlagsUnsupported": "O Snapper não envia esse modificador de ordem para esta corretora. Remova o modificador ou mude para uma corretora compatível.",
+      "leverageNotAnOrderParameter": "A Kraken Futures não aceita alavancagem em ordens individuais. Reenvie sem alavancagem para usar a preferência de alavancagem do símbolo na conta.",
+      "postOnlyOrderTypeUnsupported": "«Apenas maker» aplica-se apenas a ordens passivas nesta corretora. Mude para ordem limite ou desative «Apenas maker».",
+      "reduceOnlyRequiresMargin": "«Somente redução» na Kraken Spot aplica-se apenas a ordens de margem com alavancagem. Selecione alavancagem 2x ou desative «Somente redução».",
+      "tokenizedCashOrderOnly": "Ativos spot tokenizados suportam apenas ordens à vista. Remova a alavancagem e «Somente redução» para enviar esta ordem."
     },
     "leverageOptions": {
-      "none": "No leverage"
+      "none": "Sem alavancagem"
     },
-    "fullValueLimitNote": "Wallet limits count the full value of the order.",
-    "fullCloseNote": "Closing the full position at once keeps P&L complete."
+    "fullValueLimitNote": "Os limites da carteira consideram o valor total da ordem.",
+    "fullCloseNote": "Fechar toda a posição de uma vez mantém o P&L completo."
   }
 }

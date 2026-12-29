@@ -236,8 +236,8 @@
     "updated": "{{timestamp}} আপডেট হয়েছে",
     "mark": "মার্ক মূল্য",
     "noValue": "উপলভ্য নয়",
-    "closePositionButton": "Close position",
-    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
+    "closePositionButton": "পজিশন বন্ধ করুন",
+    "leveragedLongCloseHint": "Kraken Spot-এ লিভারেজড লং পজিশন বন্ধ করতে নতুন ম্যানুয়াল অর্ডারে বিক্রি, 2x লিভারেজ এবং «রিডিউস-অনলি» নির্বাচন করুন।"
   },
   "empty": {
     "title": "কোনো খোলা পজিশন নেই",

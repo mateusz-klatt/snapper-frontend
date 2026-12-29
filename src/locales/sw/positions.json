@@ -236,8 +236,8 @@
     "updated": "Imesasishwa {{timestamp}}",
     "mark": "Bei ya marejeleo",
     "noValue": "Haipatikani",
-    "closePositionButton": "Close position",
-    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
+    "closePositionButton": "Funga nafasi",
+    "leveragedLongCloseHint": "Kufunga nafasi ndefu yenye kiinua mtaji kwenye Kraken Spot, fungua Oda Mpya ya Manual ukiwa na Uza, kiinua mtaji 2x, na «Punguza Tu»."
   },
   "empty": {
     "title": "Hakuna nafasi zilizo wazi",

@@ -104,7 +104,10 @@
       "borrowingVerification": "Először a Kraken kölcsönoldalát kell ellenőrizni",
       "leveragedActivity": "A tőkeáttételes ügyleteket még nem hasonlítjuk össze",
       "unsupportedLedgerEntry": "Egy Kraken-bejegyzés még nem szerepel az egyeztetésben",
-      "incompleteLedgerHistory": "A Kraken előzményei még hiányosak"
+      "incompleteLedgerHistory": "A Kraken előzményei még hiányosak",
+      "creditOrLoanActivity": "A számla hitel- vagy kölcsönforgalma még nincs lefedve",
+      "openActivityNotFlat": "A nyitott megbízások vagy pozíciók akadályozzák a tiszta készpénz-ellenőrzést",
+      "ledgerEvidenceConflict": "A Kraken főkönyvi és egyenlegadatai még nem egyeznek meg"
     },
     "statusTooltip": {
       "reconciled": "Módszer: {{method}}. A hiteles egyeztetési bizonyítékok egyeznek.",

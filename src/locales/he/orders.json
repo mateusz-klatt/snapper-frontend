@@ -163,23 +163,26 @@
       "pricePositive": "המחיר חייב להיות מספר חיובי",
       "stopPriceRequired": "מחיר Stop נדרש עבור סוג פקודה זה",
       "stopPricePositive": "מחיר Stop חייב להיות מספר חיובי",
-      "createFailed": "יצירת הפקודה נכשלה"
+      "createFailed": "יצירת הפקודה נכשלה",
+      "closeWalletUnavailable": "הארנק החי של הפוזיציה אינו זמין. טען מחדש את הארנקים לפני הסגירה.",
+      "closePositionUnavailable": "פוזיציה זו כבר אינה פתוחה לסגירה.",
+      "closeSizeChanged": "גודל הפוזיציה השתנה. בדוק את הכמות המעודכנת לפני האישור."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "מכשיר זה לתצפית בלבד — שלח פקודות על מכשיר שתומך בביצוע.",
       "unknownInstrument": "מכשיר זה אינו מזוהה. טען מחדש את הרשימה ונסה שוב.",
       "capsViolation": "פקודה זו תחרוג ממגבלות הבטיחות של החשבון. בדוק את הגדרות הסיכון ונסה שוב.",
       "idempotencyKeyReused": "ההוראה הזו כבר נשלחה. בדקו את ההוראות לפני שתנסו שוב.",
-      "orderFlagsUnsupported": "Snapper does not send that order modifier to this exchange. Remove the modifier or switch to a supported venue.",
-      "leverageNotAnOrderParameter": "Kraken Futures does not take leverage on individual orders. Resubmit without leverage to use the symbol's account leverage preference.",
-      "postOnlyOrderTypeUnsupported": "Maker-only applies only to resting order types on this exchange. Switch to a limit order or turn off Maker only.",
-      "reduceOnlyRequiresMargin": "Reduce Only on Kraken Spot applies only to leveraged margin orders. Select 2x leverage or turn off Reduce Only.",
-      "tokenizedCashOrderOnly": "Tokenized spot assets support cash orders only. Remove leverage and Reduce Only to place this order."
+      "orderFlagsUnsupported": "Snapper אינו שולח משנה פקודה זה לבורסה זו. הסר את המשנה או עבור לבורסה נתמכת.",
+      "leverageNotAnOrderParameter": "Kraken Futures אינה מקבלת מינוף בפקודות בודדות. שלח שוב ללא מינוף כדי להשתמש בהעדפת המינוף של הסימול בחשבון.",
+      "postOnlyOrderTypeUnsupported": "«Maker בלבד» חל בבורסה זו רק על פקודות נחות בספר. עבור לפקודת לימיט או כבה «Maker בלבד».",
+      "reduceOnlyRequiresMargin": "«הפחתה בלבד» ב-Kraken Spot חל רק על פקודות מרג'ין ממונפות. בחר מינוף 2x או כבה «הפחתה בלבד».",
+      "tokenizedCashOrderOnly": "נכסי ספוט מטוקנים תומכים בפקודות מזומן בלבד. הסר מינוף ו«הפחתה בלבד» כדי לשלוח פקודה זו."
     },
     "leverageOptions": {
-      "none": "No leverage"
+      "none": "ללא מינוף"
     },
-    "fullValueLimitNote": "Wallet limits count the full value of the order.",
-    "fullCloseNote": "Closing the full position at once keeps P&L complete."
+    "fullValueLimitNote": "מגבלות הארנק מחשבות את מלוא ערך הפקודה.",
+    "fullCloseNote": "סגירת מלוא הפוזיציה בפעם אחת שומרת על P&L מלא."
   }
 }

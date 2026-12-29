@@ -163,23 +163,26 @@
       "pricePositive": "يجب أن يكون السعر رقماً موجباً",
       "stopPriceRequired": "سعر الإيقاف مطلوب لهذا النوع من الأوامر",
       "stopPricePositive": "يجب أن يكون سعر الإيقاف رقماً موجباً",
-      "createFailed": "فشل إنشاء الأمر"
+      "createFailed": "فشل إنشاء الأمر",
+      "closeWalletUnavailable": "المحفظة الحقيقية لهذه الصفقة غير متاحة. أعد تحميل المحافظ قبل الإغلاق.",
+      "closePositionUnavailable": "لم تعد هذه الصفقة مفتوحة للإغلاق.",
+      "closeSizeChanged": "تغيّر حجم الصفقة. راجع الكمية المحدّثة قبل التأكيد."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "هذه الأداة للمراقبة فقط — ضع الأوامر على أداة قادرة على التنفيذ.",
       "unknownInstrument": "هذه الأداة غير معروفة. أعد تحميل القائمة وحاول مرة أخرى.",
       "capsViolation": "سيتجاوز هذا الأمر حدود أمان حسابك. راجع إعدادات المخاطر وحاول مجدداً.",
       "idempotencyKeyReused": "تم إرسال هذا الأمر بالفعل. تحقق من الأوامر قبل المحاولة مرة أخرى.",
-      "orderFlagsUnsupported": "Snapper does not send that order modifier to this exchange. Remove the modifier or switch to a supported venue.",
-      "leverageNotAnOrderParameter": "Kraken Futures does not take leverage on individual orders. Resubmit without leverage to use the symbol's account leverage preference.",
-      "postOnlyOrderTypeUnsupported": "Maker-only applies only to resting order types on this exchange. Switch to a limit order or turn off Maker only.",
-      "reduceOnlyRequiresMargin": "Reduce Only on Kraken Spot applies only to leveraged margin orders. Select 2x leverage or turn off Reduce Only.",
-      "tokenizedCashOrderOnly": "Tokenized spot assets support cash orders only. Remove leverage and Reduce Only to place this order."
+      "orderFlagsUnsupported": "لا يرسل Snapper معدّل الأمر هذا إلى هذه المنصة. أزل المعدّل أو انتقل إلى منصة مدعومة.",
+      "leverageNotAnOrderParameter": "لا تقبل Kraken Futures الرافعة المالية على الأوامر الفردية. أعد الإرسال بدون رافعة لاستخدام تفضيل رافعة الرمز في الحساب.",
+      "postOnlyOrderTypeUnsupported": "ينطبق خيار «صانع سيولة فقط» على الأوامر المعلّقة فقط في هذه المنصة. بدّل إلى أمر محدّد أو أوقف «صانع سيولة فقط».",
+      "reduceOnlyRequiresMargin": "ينطبق خيار «تقليل فقط» في Kraken Spot على أوامر الهامش ذات الرافعة فقط. اختر رافعة 2x أو أوقف «تقليل فقط».",
+      "tokenizedCashOrderOnly": "تدعم الأصول الفورية المرمّزة أوامر النقد فقط. أزل الرافعة وخيار «تقليل فقط» لتنفيذ هذا الأمر."
     },
     "leverageOptions": {
-      "none": "No leverage"
+      "none": "بدون رافعة"
     },
-    "fullValueLimitNote": "Wallet limits count the full value of the order.",
-    "fullCloseNote": "Closing the full position at once keeps P&L complete."
+    "fullValueLimitNote": "تُحسب حدود المحفظة على كامل قيمة الأمر.",
+    "fullCloseNote": "إغلاق الصفقة بالكامل دفعة واحدة يحافظ على اكتمال الأرباح والخسائر."
   }
 }

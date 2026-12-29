@@ -104,7 +104,10 @@
       "borrowingVerification": "Najpierw trzeba sprawdzić stronę pożyczek w Krakenie",
       "leveragedActivity": "Transakcje z dźwignią nie są jeszcze porównywane",
       "unsupportedLedgerEntry": "Wpis w Krakenie nie jest jeszcze obsługiwany",
-      "incompleteLedgerHistory": "Historia z Krakena nie jest jeszcze pełna"
+      "incompleteLedgerHistory": "Historia z Krakena nie jest jeszcze pełna",
+      "creditOrLoanActivity": "Kredyt lub pożyczki na koncie nie są jeszcze objęte sprawdzeniem",
+      "openActivityNotFlat": "Otwarte zlecenia lub pozycje uniemożliwiają czyste sprawdzenie gotówki",
+      "ledgerEvidenceConflict": "Zapisy księgi i salda z Kraken jeszcze się ze sobą nie zgadzają"
     },
     "statusTooltip": {
       "reconciled": "Metoda: {{method}}. Miarodajne dowody uzgadniania są zgodne.",

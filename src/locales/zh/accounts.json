@@ -104,7 +104,10 @@
       "borrowingVerification": "需先查看 Kraken 的借款页面",
       "leveragedActivity": "杠杆交易暂未纳入对比",
       "unsupportedLedgerEntry": "Kraken 有一条记录尚未纳入对账",
-      "incompleteLedgerHistory": "Kraken 的历史记录尚不完整"
+      "incompleteLedgerHistory": "Kraken 的历史记录尚不完整",
+      "creditOrLoanActivity": "账户的信用或借贷活动尚未纳入核对范围",
+      "openActivityNotFlat": "未成交订单或持仓导致暂时无法进行纯粹的现金核对",
+      "ledgerEvidenceConflict": "Kraken 账本记录与余额读数目前尚未对齐"
     },
     "statusTooltip": {
       "reconciled": "方法：{{method}}。权威对账证据相符。",

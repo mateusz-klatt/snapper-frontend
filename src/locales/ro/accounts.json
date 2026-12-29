@@ -104,7 +104,10 @@
       "borrowingVerification": "Trebuie verificată mai întâi pagina de împrumuturi de la Kraken",
       "leveragedActivity": "Tranzacțiile cu efect de levier nu sunt încă comparate",
       "unsupportedLedgerEntry": "O înregistrare de la Kraken nu este încă inclusă",
-      "incompleteLedgerHistory": "Istoricul Kraken nu este încă complet"
+      "incompleteLedgerHistory": "Istoricul Kraken nu este încă complet",
+      "creditOrLoanActivity": "Activitatea de credit sau împrumut a contului nu este încă acoperită",
+      "openActivityNotFlat": "Ordinele sau pozițiile deschise împiedică o verificare curată a numerarului",
+      "ledgerEvidenceConflict": "Registrul contabil și soldurile de la Kraken nu se potrivesc încă"
     },
     "statusTooltip": {
       "reconciled": "Metodă: {{method}}. Dovezile de reconciliere cu caracter de autoritate s-au potrivit.",

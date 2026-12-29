@@ -236,8 +236,8 @@
     "updated": "Päivitetty {{timestamp}}",
     "mark": "Mark-hinta",
     "noValue": "ei tietoa",
-    "closePositionButton": "Close position",
-    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
+    "closePositionButton": "Sulje positio",
+    "leveragedLongCloseHint": "Sulje vivutettu Kraken Spot -long-positio avaamalla Uusi manuaalinen toimeksianto: Myynti, 2x vipuvaikutus ja «Vain pienennys»."
   },
   "empty": {
     "title": "Ei avoimia positioita",

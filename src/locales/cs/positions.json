@@ -236,8 +236,8 @@
     "updated": "Aktualizováno {{timestamp}}",
     "mark": "Referenční cena",
     "noValue": "Není k dispozici",
-    "closePositionButton": "Close position",
-    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
+    "closePositionButton": "Uzavřít pozici",
+    "leveragedLongCloseHint": "Pro uzavření dlouhé pozice s pákou na Kraken Spot otevřete Nový ruční pokyn se stranou Prodej, pákou 2x a «Pouze redukce»."
   },
   "empty": {
     "title": "Žádné otevřené pozice",

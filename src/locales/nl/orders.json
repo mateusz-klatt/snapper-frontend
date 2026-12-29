@@ -163,23 +163,26 @@
       "pricePositive": "Prijs moet een positief getal zijn",
       "stopPriceRequired": "Stopprijs is verplicht voor dit ordertype",
       "stopPricePositive": "Stopprijs moet een positief getal zijn",
-      "createFailed": "Aanmaken order mislukt"
+      "createFailed": "Aanmaken order mislukt",
+      "closeWalletUnavailable": "De live-wallet van deze positie is niet beschikbaar. Laad wallets opnieuw voordat je sluit.",
+      "closePositionUnavailable": "Deze positie staat niet meer open om te sluiten.",
+      "closeSizeChanged": "De positiegrootte is gewijzigd. Controleer de bijgewerkte hoeveelheid voordat je bevestigt."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Dit instrument is alleen voor observatie — plaats orders op een uitvoerbaar instrument.",
       "unknownInstrument": "Dit instrument wordt niet herkend. Herlaad de lijst en probeer opnieuw.",
       "capsViolation": "Deze order zou uw account-veiligheidscaps overschrijden. Controleer uw risico-instellingen en probeer opnieuw.",
       "idempotencyKeyReused": "Deze order is al ingediend. Controleer Orders voordat je het opnieuw probeert.",
-      "orderFlagsUnsupported": "Snapper does not send that order modifier to this exchange. Remove the modifier or switch to a supported venue.",
-      "leverageNotAnOrderParameter": "Kraken Futures does not take leverage on individual orders. Resubmit without leverage to use the symbol's account leverage preference.",
-      "postOnlyOrderTypeUnsupported": "Maker-only applies only to resting order types on this exchange. Switch to a limit order or turn off Maker only.",
-      "reduceOnlyRequiresMargin": "Reduce Only on Kraken Spot applies only to leveraged margin orders. Select 2x leverage or turn off Reduce Only.",
-      "tokenizedCashOrderOnly": "Tokenized spot assets support cash orders only. Remove leverage and Reduce Only to place this order."
+      "orderFlagsUnsupported": "Snapper stuurt die ordermodifier niet naar deze beurs. Verwijder de modifier of schakel over naar een ondersteunde beurs.",
+      "leverageNotAnOrderParameter": "Kraken Futures accepteert geen hefboom op afzonderlijke orders. Dien opnieuw in zonder hefboom om de hefboomvoorkeur van het symbool op de rekening te gebruiken.",
+      "postOnlyOrderTypeUnsupported": "«Alleen maker» geldt op deze beurs alleen voor rustende ordertypes. Schakel over naar een limietorder of zet «Alleen maker» uit.",
+      "reduceOnlyRequiresMargin": "«Alleen reduceren» op Kraken Spot geldt alleen voor margeorders met hefboom. Kies 2x hefboom of zet «Alleen reduceren» uit.",
+      "tokenizedCashOrderOnly": "Getokeniseerde spot-activa ondersteunen alleen contante orders. Verwijder hefboom en «Alleen reduceren» om deze order te plaatsen."
     },
     "leverageOptions": {
-      "none": "No leverage"
+      "none": "Geen hefboom"
     },
-    "fullValueLimitNote": "Wallet limits count the full value of the order.",
-    "fullCloseNote": "Closing the full position at once keeps P&L complete."
+    "fullValueLimitNote": "Walletlimieten tellen de volledige waarde van de order mee.",
+    "fullCloseNote": "De volledige positie in één keer sluiten houdt de P&L compleet."
   }
 }

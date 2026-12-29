@@ -104,7 +104,10 @@
       "borrowingVerification": "Ukurasa wa mikopo wa Kraken lazima ukaguliwe kwanza",
       "leveragedActivity": "Miamala yenye kiinua mtaji bado hailinganishwi",
       "unsupportedLedgerEntry": "Kuna ingizo kwenye Kraken ambalo bado halijajumuishwa",
-      "incompleteLedgerHistory": "Historia ya akaunti kwenye Kraken bado haijakamilika"
+      "incompleteLedgerHistory": "Historia ya akaunti kwenye Kraken bado haijakamilika",
+      "creditOrLoanActivity": "Shughuli za mkopo au deni za akaunti bado hazijajumuishwa",
+      "openActivityNotFlat": "Oda au nafasi zilizo wazi zinazuia ukaguzi safi wa fedha taslimu",
+      "ledgerEvidenceConflict": "Leja ya Kraken na usomaji wa salio bado havilingani"
     },
     "statusTooltip": {
       "reconciled": "Njia: {{method}}. Uthibitisho rasmi wa upatanisho ulingana.",

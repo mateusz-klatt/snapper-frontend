@@ -236,8 +236,8 @@
     "updated": "Güncellendi {{timestamp}}",
     "mark": "Mark fiyatı",
     "noValue": "yok",
-    "closePositionButton": "Close position",
-    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
+    "closePositionButton": "Pozisyonu kapat",
+    "leveragedLongCloseHint": "Kaldıraçlı bir Kraken Spot uzun pozisyonunu kapatmak için Yeni Manuel Emir'i Satım, 2x kaldıraç ve «Sadece azalt» ile açın."
   },
   "empty": {
     "title": "Açık pozisyon yok",

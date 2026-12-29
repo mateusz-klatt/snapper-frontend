@@ -104,7 +104,10 @@
       "borrowingVerification": "Նախ պետք է ստուգել Kraken-ի վարկերի էջը",
       "leveragedActivity": "Լծակով գործարքները դեռ չեն համեմատվում",
       "unsupportedLedgerEntry": "Kraken-ի գրառումներից մեկը դեռ չի ընդգրկվել",
-      "incompleteLedgerHistory": "Kraken-ի հաշվի պատմությունը դեռ ամբողջական չէ"
+      "incompleteLedgerHistory": "Kraken-ի հաշվի պատմությունը դեռ ամբողջական չէ",
+      "creditOrLoanActivity": "Հաշվի վարկային կամ փոխառության գործողությունները դեռ ծածկված չեն",
+      "openActivityNotFlat": "Բաց պատվերները կամ դիրքերը խոչընդոտում են կանխիկի մաքուր ստուգմանը",
+      "ledgerEvidenceConflict": "Kraken-ի մատյանը և մնացորդների ցուցմունքները դեռ չեն համընկնում"
     },
     "statusTooltip": {
       "reconciled": "Մեթոդ՝ {{method}}։ Հեղինակավոր համաձայնեցման ապացույցները համապատասխանում են։",

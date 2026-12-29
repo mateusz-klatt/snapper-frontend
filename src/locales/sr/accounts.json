@@ -104,7 +104,10 @@
       "borrowingVerification": "Najpre treba proveriti Krakenovu stranicu za zajmove",
       "leveragedActivity": "Transakcije s finansijskom polugom još se ne porede",
       "unsupportedLedgerEntry": "Jedna stavka na Krakenu još nije obuhvaćena",
-      "incompleteLedgerHistory": "Istorija na Krakenu još nije potpuna"
+      "incompleteLedgerHistory": "Istorija na Krakenu još nije potpuna",
+      "creditOrLoanActivity": "Kreditne ili zajmovne aktivnosti na računu još nisu pokrivene",
+      "openActivityNotFlat": "Otvoreni nalozi ili pozicije sprečavaju čistu proveru gotovine",
+      "ledgerEvidenceConflict": "Krakenova glavna knjiga i očitavanja stanja se još ne poklapaju"
     },
     "statusTooltip": {
       "reconciled": "Metod: {{method}}. Autoritativni dokazi usklađivanja se podudaraju.",

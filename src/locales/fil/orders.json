@@ -163,23 +163,26 @@
       "pricePositive": "Dapat positive number ang presyo",
       "stopPriceRequired": "Kailangan ang stop price para sa order type na ito",
       "stopPricePositive": "Dapat positive number ang stop price",
-      "createFailed": "Hindi nagawa ang order"
+      "createFailed": "Hindi nagawa ang order",
+      "closeWalletUnavailable": "Hindi magagamit ang live wallet ng posisyon. I-reload ang mga wallet bago isara.",
+      "closePositionUnavailable": "Hindi na bukas ang posisyong ito upang isara.",
+      "closeSizeChanged": "Nagbago ang laki ng posisyon. Suriin ang na-update na dami bago kumpirmahin."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Observation-only ang instrument na ito — mag-place ng orders sa instrument na execution-capable.",
       "unknownInstrument": "Hindi nakilala ang instrument na ito. I-reload ang list at subukan ulit.",
       "capsViolation": "Lalampas ang order na ito sa account safety caps mo. I-review ang risk settings at subukan ulit.",
       "idempotencyKeyReused": "Naisumite na ang order na ito. Tingnan ang Mga Order bago subukang muli.",
-      "orderFlagsUnsupported": "Snapper does not send that order modifier to this exchange. Remove the modifier or switch to a supported venue.",
-      "leverageNotAnOrderParameter": "Kraken Futures does not take leverage on individual orders. Resubmit without leverage to use the symbol's account leverage preference.",
-      "postOnlyOrderTypeUnsupported": "Maker-only applies only to resting order types on this exchange. Switch to a limit order or turn off Maker only.",
-      "reduceOnlyRequiresMargin": "Reduce Only on Kraken Spot applies only to leveraged margin orders. Select 2x leverage or turn off Reduce Only.",
-      "tokenizedCashOrderOnly": "Tokenized spot assets support cash orders only. Remove leverage and Reduce Only to place this order."
+      "orderFlagsUnsupported": "Hindi ipinapadala ng Snapper ang order modifier na iyon sa exchange na ito. Alisin ang modifier o lumipat sa sinusuportahang venue.",
+      "leverageNotAnOrderParameter": "Hindi tumatanggap ang Kraken Futures ng leverage sa bawat indibidwal na order. Isumite muli nang walang leverage upang gamitin ang setting ng leverage ng simbolo sa account.",
+      "postOnlyOrderTypeUnsupported": "Ang «Maker lamang» ay para lamang sa mga resting order sa exchange na ito. Lumipat sa limit order o patayin ang «Maker lamang».",
+      "reduceOnlyRequiresMargin": "Ang «Reduce-only» sa Kraken Spot ay para lamang sa mga leveraged margin order. Pumili ng 2x leverage o patayin ang «Reduce-only».",
+      "tokenizedCashOrderOnly": "Cash order lamang ang sinusuportahan ng mga tokenized spot asset. Alisin ang leverage at «Reduce-only» upang ilagay ang order na ito."
     },
     "leverageOptions": {
-      "none": "No leverage"
+      "none": "Walang leverage"
     },
-    "fullValueLimitNote": "Wallet limits count the full value of the order.",
-    "fullCloseNote": "Closing the full position at once keeps P&L complete."
+    "fullValueLimitNote": "Binibilang ng mga limitasyon ng wallet ang buong halaga ng order.",
+    "fullCloseNote": "Pinapanatiling kumpleto ang P&L kapag isinara nang buo ang posisyon nang sabay-sabay."
   }
 }

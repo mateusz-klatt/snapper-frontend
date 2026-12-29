@@ -163,23 +163,26 @@
       "pricePositive": "Η τιμή πρέπει να είναι θετικός αριθμός",
       "stopPriceRequired": "Η τιμή stop είναι υποχρεωτική για αυτόν τον τύπο εντολής",
       "stopPricePositive": "Η τιμή stop πρέπει να είναι θετικός αριθμός",
-      "createFailed": "Η δημιουργία εντολής απέτυχε"
+      "createFailed": "Η δημιουργία εντολής απέτυχε",
+      "closeWalletUnavailable": "Το ζωντανό πορτοφόλι της θέσης δεν είναι διαθέσιμο. Επαναφορτώστε τα πορτοφόλια πριν το κλείσιμο.",
+      "closePositionUnavailable": "Αυτή η θέση δεν είναι πλέον ανοιχτή για κλείσιμο.",
+      "closeSizeChanged": "Το μέγεθος της θέσης άλλαξε. Ελέγξτε την ενημερωμένη ποσότητα πριν επιβεβαιώσετε."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Αυτό το μέσο είναι μόνο για παρατήρηση — υποβάλετε εντολές σε μέσο που υποστηρίζει εκτέλεση.",
       "unknownInstrument": "Αυτό το μέσο δεν αναγνωρίζεται. Επαναφορτώστε τη λίστα και δοκιμάστε ξανά.",
       "capsViolation": "Αυτή η εντολή θα υπερέβαινε τα όρια ασφαλείας του λογαριασμού. Ελέγξτε τις ρυθμίσεις κινδύνου και δοκιμάστε ξανά.",
       "idempotencyKeyReused": "Αυτή η εντολή έχει ήδη υποβληθεί. Ελέγξτε τις Εντολές πριν δοκιμάσετε ξανά.",
-      "orderFlagsUnsupported": "Snapper does not send that order modifier to this exchange. Remove the modifier or switch to a supported venue.",
-      "leverageNotAnOrderParameter": "Kraken Futures does not take leverage on individual orders. Resubmit without leverage to use the symbol's account leverage preference.",
-      "postOnlyOrderTypeUnsupported": "Maker-only applies only to resting order types on this exchange. Switch to a limit order or turn off Maker only.",
-      "reduceOnlyRequiresMargin": "Reduce Only on Kraken Spot applies only to leveraged margin orders. Select 2x leverage or turn off Reduce Only.",
-      "tokenizedCashOrderOnly": "Tokenized spot assets support cash orders only. Remove leverage and Reduce Only to place this order."
+      "orderFlagsUnsupported": "Το Snapper δεν στέλνει αυτόν τον τροποποιητή εντολής σε αυτό το ανταλλακτήριο. Αφαιρέστε τον ή επιλέξτε υποστηριζόμενο ανταλλακτήριο.",
+      "leverageNotAnOrderParameter": "Το Kraken Futures δεν δέχεται μόχλευση σε μεμονωμένες εντολές. Υποβάλετε ξανά χωρίς μόχλευση για χρήση της ρύθμισης μόχλευσης του συμβόλου.",
+      "postOnlyOrderTypeUnsupported": "Η επιλογή «Μόνο maker» ισχύει μόνο για εντολές που παραμένουν στο βιβλίο σε αυτό το ανταλλακτήριο. Αλλάξτε σε εντολή limit ή απενεργοποιήστε το «Μόνο maker».",
+      "reduceOnlyRequiresMargin": "Η επιλογή «Μόνο μείωση» στο Kraken Spot ισχύει μόνο για εντολές περιθωρίου με μόχλευση. Επιλέξτε μόχλευση 2x ή απενεργοποιήστε το «Μόνο μείωση».",
+      "tokenizedCashOrderOnly": "Τα tokenized spot περιουσιακά στοιχεία υποστηρίζουν μόνο εντολές μετρητών. Αφαιρέστε τη μόχλευση και το «Μόνο μείωση» για να υποβάλετε αυτή την εντολή."
     },
     "leverageOptions": {
-      "none": "No leverage"
+      "none": "Χωρίς μόχλευση"
     },
-    "fullValueLimitNote": "Wallet limits count the full value of the order.",
-    "fullCloseNote": "Closing the full position at once keeps P&L complete."
+    "fullValueLimitNote": "Τα όρια πορτοφολιού υπολογίζουν την πλήρη αξία της εντολής.",
+    "fullCloseNote": "Το κλείσιμο ολόκληρης της θέσης ταυτόχρονα διατηρεί πλήρη τα κέρδη/ζημίες (P&L)."
   }
 }

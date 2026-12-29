@@ -236,8 +236,8 @@
     "updated": "Uppfært {{timestamp}}",
     "mark": "Viðmiðunarverð",
     "noValue": "Ekki tiltækt",
-    "closePositionButton": "Close position",
-    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
+    "closePositionButton": "Loka stöðu",
+    "leveragedLongCloseHint": "Til að loka vogaðri Kraken Spot long-stöðu skaltu opna Ný handvirk fyrirmæli með Sala, 2x vogun og «Aðeins minnka»."
   },
   "empty": {
     "title": "Engar opnar stöður",

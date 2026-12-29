@@ -104,7 +104,10 @@
       "borrowingVerification": "Krakens låneside må sjekkes først",
       "leveragedActivity": "Handler med giring sammenlignes ikke ennå",
       "unsupportedLedgerEntry": "En post hos Kraken omfattes ikke ennå",
-      "incompleteLedgerHistory": "Krakens historikk er ikke komplett ennå"
+      "incompleteLedgerHistory": "Krakens historikk er ikke komplett ennå",
+      "creditOrLoanActivity": "Kreditt- eller låneaktivitet på kontoen dekkes ikke ennå",
+      "openActivityNotFlat": "Åpne ordrer eller posisjoner hindrer en ren kontantsjekk",
+      "ledgerEvidenceConflict": "Krakens hovedbok og saldoavlesninger stemmer ikke overens ennå"
     },
     "statusTooltip": {
       "reconciled": "Metode: {{method}}. Autoritativt avstemmingsbevis stemte overens.",

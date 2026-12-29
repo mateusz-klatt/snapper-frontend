@@ -236,8 +236,8 @@
     "updated": "ပြင်ဆင်ချိန် {{timestamp}}",
     "mark": "ရည်ညွှန်းဈေး",
     "noValue": "မရရှိနိုင်ပါ",
-    "closePositionButton": "Close position",
-    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
+    "closePositionButton": "ပိုဇစ်ရှင်ပိတ်ရန်",
+    "leveragedLongCloseHint": "လီဗာရေ့ချ်ပါ Kraken Spot long ပိုဇစ်ရှင်ကို ပိတ်ရန် လက်ဖြင့် အော်ဒါအသစ်တွင် ရောင်း၊ 2x လီဗာရေ့ချ်နှင့် «ပိုဇစ်ရှင် လျှော့ချရန်သာ» ကို ရွေးပါ။"
   },
   "empty": {
     "title": "ဖွင့်ထားသော ပိုဇစ်ရှင် မရှိပါ",

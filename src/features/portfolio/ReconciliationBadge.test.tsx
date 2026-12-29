@@ -112,6 +112,30 @@ const badgeCases: ReadonlyArray<BadgeCase> = [
     toneClass: 'muted',
   },
   {
+    overrides: { method: 'margin_ledger_replay', error: 'credit_used' },
+    displayStatus: 'notReconciled',
+    label: "Account credit or loan activity isn't covered yet",
+    tooltip:
+      "Method: Margin ledger replay. Reconciliation evidence is not complete yet. Account credit or loan activity isn't covered yet",
+    toneClass: 'muted',
+  },
+  {
+    overrides: { method: 'margin_ledger_replay', error: 'open_orders_not_excluded' },
+    displayStatus: 'notReconciled',
+    label: 'Open orders or positions prevent a clean cash check',
+    tooltip:
+      'Method: Margin ledger replay. Reconciliation evidence is not complete yet. Open orders or positions prevent a clean cash check',
+    toneClass: 'muted',
+  },
+  {
+    overrides: { method: 'margin_ledger_replay', error: 'cash_account_holds_disagree' },
+    displayStatus: 'notReconciled',
+    label: "Kraken's ledger and balance readings don't line up yet",
+    tooltip:
+      "Method: Margin ledger replay. Reconciliation evidence is not complete yet. Kraken's ledger and balance readings don't line up yet",
+    toneClass: 'muted',
+  },
+  {
     overrides: { method: 'margin_ledger_replay', error: 'unexpected private details' },
     displayStatus: 'notReconciled',
     label: 'Not yet reconciled',

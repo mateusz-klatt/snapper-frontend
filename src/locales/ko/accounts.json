@@ -104,7 +104,10 @@
       "borrowingVerification": "먼저 Kraken의 대출 페이지를 확인해야 합니다",
       "leveragedActivity": "레버리지 거래는 아직 대조 대상이 아닙니다",
       "unsupportedLedgerEntry": "Kraken에 아직 대조 대상이 아닌 항목이 있습니다",
-      "incompleteLedgerHistory": "Kraken의 내역이 아직 완전하지 않습니다"
+      "incompleteLedgerHistory": "Kraken의 내역이 아직 완전하지 않습니다",
+      "creditOrLoanActivity": "계정의 신용 또는 대출 내역은 아직 지원되지 않습니다",
+      "openActivityNotFlat": "미체결 주문이나 열린 포지션 때문에 깔끔한 현금 검증을 할 수 없습니다",
+      "ledgerEvidenceConflict": "Kraken 원장과 잔액 기록이 아직 일치하지 않습니다"
     },
     "statusTooltip": {
       "reconciled": "방법: {{method}}. 신뢰할 수 있는 대조 증거가 일치합니다.",

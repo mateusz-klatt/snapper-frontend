@@ -163,23 +163,26 @@
       "pricePositive": "মূল্য অবশ্যই ধনাত্মক সংখ্যা হতে হবে",
       "stopPriceRequired": "এই অর্ডার ধরনে স্টপ মূল্য আবশ্যক",
       "stopPricePositive": "স্টপ মূল্য অবশ্যই ধনাত্মক সংখ্যা হতে হবে",
-      "createFailed": "অর্ডার তৈরি ব্যর্থ হয়েছে"
+      "createFailed": "অর্ডার তৈরি ব্যর্থ হয়েছে",
+      "closeWalletUnavailable": "পজিশনটির লাইভ ওয়ালেট পাওয়া যাচ্ছে না। বন্ধ করার আগে ওয়ালেট পুনরায় লোড করুন।",
+      "closePositionUnavailable": "এই পজিশনটি বন্ধ করার জন্য আর খোলা নেই।",
+      "closeSizeChanged": "পজিশনের আকার পরিবর্তিত হয়েছে। নিশ্চিত করার আগে হালনাগাদ পরিমাণ পর্যালোচনা করুন।"
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "এই ইনস্ট্রুমেন্ট শুধু পর্যবেক্ষণের জন্য — নির্বাহ-সক্ষম ইনস্ট্রুমেন্টে অর্ডার দিন।",
       "unknownInstrument": "এই ইনস্ট্রুমেন্ট স্বীকৃত নয়। তালিকা রিলোড করে আবার চেষ্টা করুন।",
       "capsViolation": "এই অর্ডার আপনার অ্যাকাউন্টের safety cap ছাড়িয়ে যাবে। Risk settings পর্যালোচনা করে আবার চেষ্টা করুন।",
       "idempotencyKeyReused": "এই অর্ডার ইতিমধ্যে জমা দেওয়া হয়েছে। আবার চেষ্টা করার আগে অর্ডার দেখুন।",
-      "orderFlagsUnsupported": "Snapper does not send that order modifier to this exchange. Remove the modifier or switch to a supported venue.",
-      "leverageNotAnOrderParameter": "Kraken Futures does not take leverage on individual orders. Resubmit without leverage to use the symbol's account leverage preference.",
-      "postOnlyOrderTypeUnsupported": "Maker-only applies only to resting order types on this exchange. Switch to a limit order or turn off Maker only.",
-      "reduceOnlyRequiresMargin": "Reduce Only on Kraken Spot applies only to leveraged margin orders. Select 2x leverage or turn off Reduce Only.",
-      "tokenizedCashOrderOnly": "Tokenized spot assets support cash orders only. Remove leverage and Reduce Only to place this order."
+      "orderFlagsUnsupported": "Snapper এই এক্সচেঞ্জে এই অর্ডার মডিফায়ার পাঠায় না। মডিফায়ারটি সরান বা সমর্থিত ভেন্যুতে যান।",
+      "leverageNotAnOrderParameter": "Kraken Futures একক অর্ডারে লিভারেজ নেয় না। অ্যাকাউন্টের সিম্বল লিভারেজ সেটিং ব্যবহার করতে লিভারেজ ছাড়া পুনরায় জমা দিন।",
+      "postOnlyOrderTypeUnsupported": "এই এক্সচেঞ্জে «শুধুমাত্র মেকার» কেবল রেস্টিং অর্ডারের ক্ষেত্রে প্রযোজ্য। লিমিট অর্ডারে পরিবর্তন করুন বা «শুধুমাত্র মেকার» বন্ধ করুন।",
+      "reduceOnlyRequiresMargin": "Kraken Spot-এ «রিডিউস-অনলি» কেবল লিভারেজড মার্জিন অর্ডারের জন্য প্রযোজ্য। 2x লিভারেজ নির্বাচন করুন বা «রিডিউস-অনলি» বন্ধ করুন।",
+      "tokenizedCashOrderOnly": "টোকেনাইজড স্পট সম্পদ কেবল নগদ অর্ডার সমর্থন করে। এই অর্ডার দিতে লিভারেজ ও «রিডিউস-অনলি» সরান।"
     },
     "leverageOptions": {
-      "none": "No leverage"
+      "none": "লিভারেজ নেই"
     },
-    "fullValueLimitNote": "Wallet limits count the full value of the order.",
-    "fullCloseNote": "Closing the full position at once keeps P&L complete."
+    "fullValueLimitNote": "ওয়ালেট সীমায় অর্ডারের সম্পূর্ণ মূল্য গণনা করা হয়।",
+    "fullCloseNote": "একবারে সম্পূর্ণ পজিশন বন্ধ করলে P&L সম্পূর্ণ থাকে।"
   }
 }

@@ -104,7 +104,10 @@
       "borrowingVerification": "須先查看 Kraken 的借款頁面",
       "leveragedActivity": "槓桿交易尚未納入比對",
       "unsupportedLedgerEntry": "Kraken 有一筆記錄尚未納入對帳",
-      "incompleteLedgerHistory": "Kraken 的歷史記錄尚不完整"
+      "incompleteLedgerHistory": "Kraken 的歷史記錄尚不完整",
+      "creditOrLoanActivity": "帳戶的信用或借貸活動尚未納入核對範圍",
+      "openActivityNotFlat": "未成交訂單或持倉導致暫時無法進行純粹的現金核對",
+      "ledgerEvidenceConflict": "Kraken 帳本紀錄與餘額讀數目前尚未對齊"
     },
     "statusTooltip": {
       "reconciled": "方法：{{method}}。權威對帳證據相符。",

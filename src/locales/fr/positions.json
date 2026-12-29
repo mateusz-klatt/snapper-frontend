@@ -236,8 +236,8 @@
     "updated": "Mis à jour {{timestamp}}",
     "mark": "Prix de référence",
     "noValue": "N/D",
-    "closePositionButton": "Close position",
-    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
+    "closePositionButton": "Clôturer la position",
+    "leveragedLongCloseHint": "Pour clôturer une position longue avec levier sur Kraken Spot, ouvrez Nouvel ordre manuel avec Vente, levier 2x et «Réduction seule»."
   },
   "empty": {
     "title": "Aucune position ouverte",

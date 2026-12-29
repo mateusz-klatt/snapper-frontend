@@ -236,8 +236,8 @@
     "updated": "Actualizat {{timestamp}}",
     "mark": "Preț de referință",
     "noValue": "Indisponibil",
-    "closePositionButton": "Close position",
-    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
+    "closePositionButton": "Închide poziția",
+    "leveragedLongCloseHint": "Pentru a închide o poziție long cu levier pe Kraken Spot, deschide Ordin manual nou cu Vânzare, levier 2x și «Doar reducere»."
   },
   "empty": {
     "title": "Nu există poziții deschise",

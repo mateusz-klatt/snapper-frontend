@@ -163,23 +163,26 @@
       "pricePositive": "Cijena mora biti pozitivan broj",
       "stopPriceRequired": "Stop cijena je obavezna za ovu vrstu naloga",
       "stopPricePositive": "Stop cijena mora biti pozitivan broj",
-      "createFailed": "Kreiranje naloga nije uspjelo"
+      "createFailed": "Kreiranje naloga nije uspjelo",
+      "closeWalletUnavailable": "Live novčanik ove pozicije nije dostupan. Ponovo učitajte novčanike prije zatvaranja.",
+      "closePositionUnavailable": "Ova pozicija više nije otvorena za zatvaranje.",
+      "closeSizeChanged": "Veličina pozicije se promijenila. Provjerite ažuriranu količinu prije potvrde."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Ovaj instrument je samo za posmatranje — naloge postavljajte na instrumentu koji podržava izvršenje.",
       "unknownInstrument": "Ovaj instrument nije prepoznat. Ponovo učitajte listu i pokušajte opet.",
       "capsViolation": "Ovaj nalog bi premašio sigurnosne limite računa. Pregledajte postavke rizika i pokušajte ponovo.",
       "idempotencyKeyReused": "Ovaj nalog je već poslan. Provjerite Naloge prije ponovnog pokušaja.",
-      "orderFlagsUnsupported": "Snapper does not send that order modifier to this exchange. Remove the modifier or switch to a supported venue.",
-      "leverageNotAnOrderParameter": "Kraken Futures does not take leverage on individual orders. Resubmit without leverage to use the symbol's account leverage preference.",
-      "postOnlyOrderTypeUnsupported": "Maker-only applies only to resting order types on this exchange. Switch to a limit order or turn off Maker only.",
-      "reduceOnlyRequiresMargin": "Reduce Only on Kraken Spot applies only to leveraged margin orders. Select 2x leverage or turn off Reduce Only.",
-      "tokenizedCashOrderOnly": "Tokenized spot assets support cash orders only. Remove leverage and Reduce Only to place this order."
+      "orderFlagsUnsupported": "Snapper ne šalje ovaj modifikator naloga na ovu berzu. Uklonite modifikator ili pređite na podržanu berzu.",
+      "leverageNotAnOrderParameter": "Kraken Futures ne prima polugu na pojedinačnim nalozima. Pošaljite ponovo bez poluge da koristite postavku poluge simbola na računu.",
+      "postOnlyOrderTypeUnsupported": "Opcija «Samo maker» vrijedi samo za naloge koji stoje u knjizi na ovoj berzi. Prebacite na limit nalog ili isključite «Samo maker».",
+      "reduceOnlyRequiresMargin": "«Samo smanjenje» na Kraken Spotu vrijedi samo za margin naloge s polugom. Odaberite polugu 2x ili isključite «Samo smanjenje».",
+      "tokenizedCashOrderOnly": "Tokenizovana spot imovina podržava samo gotovinske naloge. Uklonite polugu i «Samo smanjenje» da pošaljete nalog."
     },
     "leverageOptions": {
-      "none": "No leverage"
+      "none": "Bez poluge"
     },
-    "fullValueLimitNote": "Wallet limits count the full value of the order.",
-    "fullCloseNote": "Closing the full position at once keeps P&L complete."
+    "fullValueLimitNote": "Limiti novčanika računaju punu vrijednost naloga.",
+    "fullCloseNote": "Zatvaranje cijele pozicije odjednom čuva potpun P&L."
   }
 }

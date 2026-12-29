@@ -163,23 +163,26 @@
       "pricePositive": "Prețul trebuie să fie un număr pozitiv",
       "stopPriceRequired": "Prețul stop este obligatoriu pentru acest tip de ordin",
       "stopPricePositive": "Prețul stop trebuie să fie un număr pozitiv",
-      "createFailed": "Crearea ordinului a eșuat"
+      "createFailed": "Crearea ordinului a eșuat",
+      "closeWalletUnavailable": "Portofelul live al poziției este indisponibil. Reîncarcă portofelele înainte de închidere.",
+      "closePositionUnavailable": "Această poziție nu mai este deschisă pentru închidere.",
+      "closeSizeChanged": "Dimensiunea poziției s-a modificat. Verifică cantitatea actualizată înainte de confirmare."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Acest instrument este doar pentru observație — plasați ordine pe un instrument care permite execuții.",
       "unknownInstrument": "Acest instrument nu este recunoscut. Reîncărcați lista și încercați din nou.",
       "capsViolation": "Acest ordin ar depăși limitele de siguranță ale contului. Revizuiți setările de risc și încercați din nou.",
       "idempotencyKeyReused": "Acest ordin a fost deja trimis. Verifică Ordinele înainte de a încerca din nou.",
-      "orderFlagsUnsupported": "Snapper does not send that order modifier to this exchange. Remove the modifier or switch to a supported venue.",
-      "leverageNotAnOrderParameter": "Kraken Futures does not take leverage on individual orders. Resubmit without leverage to use the symbol's account leverage preference.",
-      "postOnlyOrderTypeUnsupported": "Maker-only applies only to resting order types on this exchange. Switch to a limit order or turn off Maker only.",
-      "reduceOnlyRequiresMargin": "Reduce Only on Kraken Spot applies only to leveraged margin orders. Select 2x leverage or turn off Reduce Only.",
-      "tokenizedCashOrderOnly": "Tokenized spot assets support cash orders only. Remove leverage and Reduce Only to place this order."
+      "orderFlagsUnsupported": "Snapper nu trimite acel modificator de ordin către această bursă. Elimină modificatorul sau treci la o bursă compatibilă.",
+      "leverageNotAnOrderParameter": "Kraken Futures nu acceptă levier pe ordine individuale. Retrimite fără levier pentru a folosi preferința de levier a simbolului din cont.",
+      "postOnlyOrderTypeUnsupported": "«Doar maker» se aplică doar ordinelor pasive pe această bursă. Treci la un ordin limită sau dezactivează «Doar maker».",
+      "reduceOnlyRequiresMargin": "«Doar reducere» pe Kraken Spot se aplică doar ordinelor în marjă cu levier. Selectează levier 2x sau dezactivează «Doar reducere».",
+      "tokenizedCashOrderOnly": "Activele spot tokenizate suportă doar ordine cash. Elimină levierul și «Doar reducere» pentru a plasa acest ordin."
     },
     "leverageOptions": {
-      "none": "No leverage"
+      "none": "Fără levier"
     },
-    "fullValueLimitNote": "Wallet limits count the full value of the order.",
-    "fullCloseNote": "Closing the full position at once keeps P&L complete."
+    "fullValueLimitNote": "Limitele portofelului includ valoarea integrală a ordinului.",
+    "fullCloseNote": "Închiderea întregii poziții odată păstrează P&L-ul complet."
   }
 }

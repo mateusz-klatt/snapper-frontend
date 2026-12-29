@@ -104,7 +104,10 @@
       "borrowingVerification": "Kraken ၏ ချေးငွေစာမျက်နှာကို အရင်စစ်ဆေးရပါမည်",
       "leveragedActivity": "လီဗာရေ့ချ်ဖြင့် အရောင်းအဝယ်များကို မနှိုင်းယှဉ်ရသေးပါ",
       "unsupportedLedgerEntry": "Kraken ရှိ စာရင်းသွင်းချက်တစ်ခုကို မထည့်သွင်းရသေးပါ",
-      "incompleteLedgerHistory": "Kraken ၏ မှတ်တမ်း မပြည့်စုံသေးပါ"
+      "incompleteLedgerHistory": "Kraken ၏ မှတ်တမ်း မပြည့်စုံသေးပါ",
+      "creditOrLoanActivity": "အကောင့်၏ ခရက်ဒစ် သို့မဟုတ် ချေးငွေလှုပ်ရှားမှုကို မပံ့ပိုးသေးပါ",
+      "openActivityNotFlat": "ဖွင့်ထားသော အော်ဒါများ သို့မဟုတ် ပိုဇစ်ရှင်များကြောင့် ငွေသားစစ်ဆေးမှု မရှင်းလင်းနိုင်သေးပါ",
+      "ledgerEvidenceConflict": "Kraken ၏ စာရင်းစာအုပ်နှင့် လက်ကျန်ငွေဖတ်ရှုမှုများ မကိုက်ညီသေးပါ"
     },
     "statusTooltip": {
       "reconciled": "နည်းလမ်း- {{method}}။ ခိုင်လုံသော စာရင်းရှင်းလင်းမှု အထောက်အထား ကိုက်ညီပါသည်။",

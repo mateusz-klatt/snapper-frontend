@@ -104,7 +104,10 @@
       "borrowingVerification": "Eerst moet de leningenpagina van Kraken worden gecontroleerd",
       "leveragedActivity": "Transacties met hefboom worden nog niet vergeleken",
       "unsupportedLedgerEntry": "Een boeking bij Kraken valt nog buiten bereik",
-      "incompleteLedgerHistory": "De geschiedenis van Kraken is nog onvolledig"
+      "incompleteLedgerHistory": "De geschiedenis van Kraken is nog onvolledig",
+      "creditOrLoanActivity": "Krediet- of leenactiviteit op het account wordt nog niet ondersteund",
+      "openActivityNotFlat": "Openstaande orders of posities verhinderen een zuivere kascontrole",
+      "ledgerEvidenceConflict": "Het grootboek en de saldolezingen van Kraken komen nog niet overeen"
     },
     "statusTooltip": {
       "reconciled": "Methode: {{method}}. Gezaghebbend afstemmingsbewijs kwam overeen.",

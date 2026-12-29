@@ -104,7 +104,10 @@
       "borrowingVerification": "Πρέπει πρώτα να ελεγχθεί η σελίδα δανείων του Kraken",
       "leveragedActivity": "Οι συναλλαγές με μόχλευση δεν συγκρίνονται ακόμη",
       "unsupportedLedgerEntry": "Μια εγγραφή στο Kraken δεν καλύπτεται ακόμη",
-      "incompleteLedgerHistory": "Το ιστορικό του Kraken δεν είναι ακόμη πλήρες"
+      "incompleteLedgerHistory": "Το ιστορικό του Kraken δεν είναι ακόμη πλήρες",
+      "creditOrLoanActivity": "Η δραστηριότητα πίστωσης ή δανείων λογαριασμού δεν καλύπτεται ακόμη",
+      "openActivityNotFlat": "Ανοιχτές εντολές ή θέσεις εμποδίζουν έναν καθαρό έλεγχο μετρητών",
+      "ledgerEvidenceConflict": "Οι εγγραφές του καθολικού και τα υπόλοιπα του Kraken δεν συμφωνούν ακόμη"
     },
     "statusTooltip": {
       "reconciled": "Μέθοδος: {{method}}. Τα έγκυρα αποδεικτικά συμφωνίας ταυτίζονται.",

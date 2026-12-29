@@ -1970,7 +1970,62 @@ describe('NewOrderModal', () => {
       }
     })
 
-    it('prefills a full leveraged short close from initialValues, prefers live wallet, and submits on confirmation', async () => {
+    it('keeps 2x leverage and reduce-only when switching from limit to market with Maker only ticked, clears reduce-only on side change, and clears both on wallet change', async () => {
+      const previousWallets = mockHookState.wallets
+
+      mockHookState.wallets = [
+        { public_id: 'wallet-1', label: 'default', is_paper: false },
+        { public_id: 'wallet-3', label: 'secondary live', is_paper: false },
+        { public_id: 'wallet-2', label: 'paper', is_paper: true },
+      ]
+
+      try {
+        render(<NewOrderModal open={true} onClose={vi.fn()} />, { wrapper: createWrapper() })
+        fireEvent.change(screen.getByLabelText('Wallet'), { target: { value: 'wallet-1' } })
+        fireEvent.change(screen.getByLabelText('Quantity'), { target: { value: '0.5' } })
+        fireEvent.change(screen.getByLabelText('Price'), { target: { value: '50000' } })
+        fireEvent.change(screen.getByLabelText('Leverage'), { target: { value: '2' } })
+        await userEvent.click(screen.getByRole('checkbox', { name: 'Maker only' }))
+        await userEvent.click(screen.getByRole('checkbox', { name: 'Reduce Only' }))
+
+        fireEvent.change(screen.getByLabelText('Order Type'), { target: { value: 'market' } })
+        expect(screen.queryByRole('checkbox', { name: 'Maker only' })).not.toBeInTheDocument()
+        expect(screen.getByLabelText('Leverage')).toHaveValue('2')
+        expect(screen.getByRole('checkbox', { name: 'Reduce Only' })).toBeChecked()
+        expect(screen.getByLabelText('Quantity')).toHaveValue(0.5)
+
+        fireEvent.change(screen.getByLabelText('Order Type'), { target: { value: 'limit' } })
+        expect(screen.getByRole('checkbox', { name: 'Maker only' })).not.toBeChecked()
+        expect(screen.getByLabelText('Leverage')).toHaveValue('2')
+        expect(screen.getByRole('checkbox', { name: 'Reduce Only' })).toBeChecked()
+
+        fireEvent.change(screen.getByLabelText('Side'), { target: { value: 'sell' } })
+        expect(screen.getByLabelText('Leverage')).toHaveValue('2')
+        expect(screen.getByRole('checkbox', { name: 'Reduce Only' })).not.toBeChecked()
+
+        await userEvent.click(screen.getByRole('checkbox', { name: 'Reduce Only' }))
+        expect(screen.getByRole('checkbox', { name: 'Reduce Only' })).toBeChecked()
+
+        fireEvent.change(screen.getByLabelText('Wallet'), { target: { value: 'wallet-3' } })
+        expect(screen.getByLabelText('Leverage')).toHaveValue('')
+        expect(screen.queryByRole('checkbox', { name: 'Reduce Only' })).not.toBeInTheDocument()
+      } finally {
+        mockHookState.wallets = previousWallets
+      }
+    })
+
+    it('hides leverage when no tradable instrument is chosen', () => {
+      render(<NewOrderModal open={true} onClose={vi.fn()} />, { wrapper: createWrapper() })
+      fireEvent.change(screen.getByLabelText('Wallet'), { target: { value: 'wallet-1' } })
+      expect(screen.getByLabelText('Leverage')).toBeInTheDocument()
+
+      fireEvent.change(screen.getByLabelText('Instrument'), { target: { value: '' } })
+      expect(screen.queryByLabelText('Leverage')).not.toBeInTheDocument()
+      expect(screen.queryByRole('checkbox', { name: 'Maker only' })).not.toBeInTheDocument()
+      expect(screen.queryByRole('checkbox', { name: 'Reduce Only' })).not.toBeInTheDocument()
+    })
+
+    it('prefills a full leveraged short close from initialValues, locks close controls, and submits on confirmation', async () => {
       const previous = mockHookState.instruments
 
       mockHookState.instruments = {
@@ -2001,6 +2056,7 @@ describe('NewOrderModal', () => {
               exchange: 'kraken',
               instrumentSymbol: 'ETH-USD',
               instrumentPublicId: 'inst-eth',
+              walletPublicId: 'wallet-1',
               side: 'buy',
               orderType: 'market',
               quantity: '0.75',
@@ -2022,6 +2078,20 @@ describe('NewOrderModal', () => {
         expect(screen.getByLabelText('Leverage')).toHaveValue('2')
         expect(screen.getByRole('checkbox', { name: 'Reduce Only' })).toBeChecked()
         expect(screen.getByLabelText('Wallet')).toHaveValue('wallet-1')
+
+        fireEvent.change(screen.getByLabelText('Exchange'), { target: { value: 'walutomat' } })
+        fireEvent.change(screen.getByLabelText('Instrument'), { target: { value: 'BTC-USD' } })
+        fireEvent.change(screen.getByLabelText('Side'), { target: { value: 'sell' } })
+        fireEvent.change(screen.getByLabelText('Wallet'), { target: { value: 'wallet-2' } })
+        fireEvent.change(screen.getByLabelText('Leverage'), { target: { value: '' } })
+        fireEvent.click(screen.getByRole('checkbox', { name: 'Reduce Only' }))
+
+        expect(screen.getByLabelText('Exchange')).toHaveValue('kraken')
+        expect(screen.getByLabelText('Instrument')).toHaveValue('ETH-USD')
+        expect(screen.getByLabelText('Side')).toHaveValue('buy')
+        expect(screen.getByLabelText('Wallet')).toHaveValue('wallet-1')
+        expect(screen.getByLabelText('Leverage')).toHaveValue('2')
+        expect(screen.getByRole('checkbox', { name: 'Reduce Only' })).toBeChecked()
 
         await userEvent.click(screen.getByRole('button', { name: 'Review Order' }))
         expect(screen.getByTestId('review-order-leverage')).toHaveTextContent('2x')
@@ -2045,6 +2115,88 @@ describe('NewOrderModal', () => {
         )
       } finally {
         mockHookState.instruments = previous
+      }
+    })
+
+    it('refuses a closing prefill when walletPublicId or instrumentPublicId is missing or unmatched', () => {
+      const { unmount } = render(
+        <NewOrderModal
+          open={true}
+          onClose={vi.fn()}
+          initialValues={{
+            exchange: 'kraken',
+            instrumentSymbol: 'BTC-USD',
+            side: 'buy',
+            orderType: 'market',
+            quantity: '0.5',
+            leverage: 2,
+            reduceOnly: true,
+            closingPosition: true,
+          }}
+        />,
+        { wrapper: createWrapper() }
+      )
+
+      expect(screen.getByLabelText('Wallet')).toHaveValue('')
+      expect(screen.getByLabelText('Instrument')).toHaveValue('')
+      expect(screen.getByTestId('close-wallet-unavailable')).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: 'Review Order' })).toBeDisabled()
+      unmount()
+
+      render(
+        <NewOrderModal
+          open={true}
+          onClose={vi.fn()}
+          initialValues={{
+            exchange: 'kraken',
+            instrumentSymbol: 'BTC-USD',
+            instrumentPublicId: 'BTC-USD',
+            walletPublicId: 'wallet-2',
+            side: 'buy',
+            orderType: 'market',
+            quantity: '0.5',
+            leverage: 2,
+            reduceOnly: true,
+            closingPosition: true,
+          }}
+        />,
+        { wrapper: createWrapper() }
+      )
+
+      expect(screen.getByLabelText('Wallet')).toHaveValue('')
+      expect(screen.getByTestId('close-wallet-unavailable')).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: 'Review Order' })).toBeDisabled()
+    })
+
+    it('uses localized non-English copy for Kraken Spot leverage and close notes', async () => {
+      await i18n.changeLanguage('de')
+
+      try {
+        render(
+          <NewOrderModal
+            open={true}
+            onClose={vi.fn()}
+            initialValues={{
+              exchange: 'kraken',
+              instrumentSymbol: 'BTC-USD',
+              instrumentPublicId: 'BTC-USD',
+              walletPublicId: 'wallet-1',
+              side: 'buy',
+              orderType: 'market',
+              quantity: '0.25',
+              leverage: 2,
+              reduceOnly: true,
+              closingPosition: true,
+            }}
+          />,
+          { wrapper: createWrapper() }
+        )
+
+        expect(screen.getByTestId('new-order-full-close-note')).toHaveTextContent(
+          'Das vollständige Schließen der Position auf einmal hält die GuV vollständig.'
+        )
+      } finally {
+        await i18n.changeLanguage('en')
       }
     })
 
@@ -2162,6 +2314,28 @@ describe('NewOrderModal', () => {
       } finally {
         mockHookState.wallets = previousWallets
       }
+    })
+
+    it('prefers a live wallet for a non-closing leveraged prefill when active wallet is paper', () => {
+      useAppStore.setState({ currentWalletPublicId: 'wallet-2' })
+
+      render(
+        <NewOrderModal
+          open={true}
+          onClose={vi.fn()}
+          initialValues={{
+            exchange: 'kraken',
+            instrumentSymbol: 'BTC-USD',
+            side: 'buy',
+            orderType: 'limit',
+            quantity: '0.2',
+            leverage: 2,
+          }}
+        />,
+        { wrapper: createWrapper() }
+      )
+
+      expect(screen.getByLabelText('Wallet')).toHaveValue('wallet-1')
     })
   })
 })

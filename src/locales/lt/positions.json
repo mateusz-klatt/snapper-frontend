@@ -236,8 +236,8 @@
     "updated": "Atnaujinta {{timestamp}}",
     "mark": "Orientacinė kaina",
     "noValue": "Nėra duomenų",
-    "closePositionButton": "Close position",
-    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
+    "closePositionButton": "Uždaryti poziciją",
+    "leveragedLongCloseHint": "Norėdami uždaryti ilgąją Kraken Spot poziciją su svertu, atidarykite Naujas rankinis pavedimas su Pardavimas, 2x svertu ir «Tik mažinimas»."
   },
   "empty": {
     "title": "Atvirų pozicijų nėra",

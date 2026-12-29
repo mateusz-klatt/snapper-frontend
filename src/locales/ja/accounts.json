@@ -104,7 +104,10 @@
       "borrowingVerification": "先にKrakenの借入ページを確認する必要があります",
       "leveragedActivity": "レバレッジ取引はまだ照合対象外です",
       "unsupportedLedgerEntry": "Krakenの記録にまだ照合対象外の項目があります",
-      "incompleteLedgerHistory": "Krakenの履歴はまだ揃っていません"
+      "incompleteLedgerHistory": "Krakenの履歴はまだ揃っていません",
+      "creditOrLoanActivity": "口座のクレジットやローン取引はまだ対象外です",
+      "openActivityNotFlat": "未約定注文または保有ポジションがあるため現金照合を完了できません",
+      "ledgerEvidenceConflict": "Kraken の元帳と残高の読み取りがまだ一致していません"
     },
     "statusTooltip": {
       "reconciled": "メソッド: {{method}}。信頼できる照合エビデンスが一致しました。",

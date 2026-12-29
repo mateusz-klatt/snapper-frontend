@@ -104,7 +104,10 @@
       "borrowingVerification": "Krakenin lainasivu on tarkistettava ensin",
       "leveragedActivity": "Vivutettuja kauppoja ei vielä verrata",
       "unsupportedLedgerEntry": "Yksi Krakenin kirjaus ei vielä kuulu vertailuun",
-      "incompleteLedgerHistory": "Krakenin historia ei ole vielä täydellinen"
+      "incompleteLedgerHistory": "Krakenin historia ei ole vielä täydellinen",
+      "creditOrLoanActivity": "Tilin luotto- tai lainatapahtumia ei vielä tueta",
+      "openActivityNotFlat": "Avoimet toimeksiannot tai positiot estävät puhtaan käteistarkistuksen",
+      "ledgerEvidenceConflict": "Krakenin pääkirja ja saldolukemat eivät vielä täsmää"
     },
     "statusTooltip": {
       "reconciled": "Menetelmä: {{method}}. Luotettavat täsmäytystodisteet täsmäsivät.",

@@ -104,7 +104,10 @@
       "borrowingVerification": "Fyrst þarf að athuga lánasíðu Kraken",
       "leveragedActivity": "Viðskipti með gírun eru ekki borin saman enn",
       "unsupportedLedgerEntry": "Ein færsla hjá Kraken fellur ekki enn undir afstemminguna",
-      "incompleteLedgerHistory": "Færslusaga Kraken er enn ófullkomin"
+      "incompleteLedgerHistory": "Færslusaga Kraken er enn ófullkomin",
+      "creditOrLoanActivity": "Lána- eða lánalínuvirkni reikningsins er ekki studd ennþá",
+      "openActivityNotFlat": "Opnar pantanir eða stöður hindra hreina reiðufjárathugun",
+      "ledgerEvidenceConflict": "Færslubók og stöðulestrar Kraken stemma ekki saman ennþá"
     },
     "statusTooltip": {
       "reconciled": "Aðferð: {{method}}. Áreiðanleg afstemmingargögn stemmdu.",

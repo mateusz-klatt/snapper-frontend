@@ -236,8 +236,8 @@
     "updated": "Cập nhật {{timestamp}}",
     "mark": "Giá đánh dấu",
     "noValue": "Không có dữ liệu",
-    "closePositionButton": "Close position",
-    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
+    "closePositionButton": "Đóng vị thế",
+    "leveragedLongCloseHint": "Để đóng vị thế mua có đòn bẩy trên Kraken Spot, mở Lệnh thủ công mới với Bán, đòn bẩy 2x và «Chỉ giảm vị thế»."
   },
   "empty": {
     "title": "Không có vị thế đang mở",

@@ -163,23 +163,26 @@
       "pricePositive": "Pris må være et positivt tall",
       "stopPriceRequired": "Stoppris er påkrevd for denne ordretypen",
       "stopPricePositive": "Stoppris må være et positivt tall",
-      "createFailed": "Oppretting av ordre mislyktes"
+      "createFailed": "Oppretting av ordre mislyktes",
+      "closeWalletUnavailable": "Posisjonens live-lommebok er utilgjengelig. Last inn lommebøker på nytt før lukking.",
+      "closePositionUnavailable": "Denne posisjonen er ikke lenger åpen for lukking.",
+      "closeSizeChanged": "Posisjonsstørrelsen endret seg. Se over oppdatert mengde før du bekrefter."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Dette instrumentet er kun for observasjon — legg inn ordre på et instrument som støtter utførelse.",
       "unknownInstrument": "Dette instrumentet gjenkjennes ikke. Last inn listen på nytt og prøv igjen.",
       "capsViolation": "Denne ordren ville overskride kontoens sikkerhetsgrenser. Gå gjennom risikoinnstillingene og prøv igjen.",
       "idempotencyKeyReused": "Denne ordren er allerede sendt inn. Sjekk Ordrer før du prøver igjen.",
-      "orderFlagsUnsupported": "Snapper does not send that order modifier to this exchange. Remove the modifier or switch to a supported venue.",
-      "leverageNotAnOrderParameter": "Kraken Futures does not take leverage on individual orders. Resubmit without leverage to use the symbol's account leverage preference.",
-      "postOnlyOrderTypeUnsupported": "Maker-only applies only to resting order types on this exchange. Switch to a limit order or turn off Maker only.",
-      "reduceOnlyRequiresMargin": "Reduce Only on Kraken Spot applies only to leveraged margin orders. Select 2x leverage or turn off Reduce Only.",
-      "tokenizedCashOrderOnly": "Tokenized spot assets support cash orders only. Remove leverage and Reduce Only to place this order."
+      "orderFlagsUnsupported": "Snapper sender ikke denne ordremodifikatoren til denne børsen. Fjern modifikatoren eller bytt til en støttet børs.",
+      "leverageNotAnOrderParameter": "Kraken Futures godtar ikke giring på enkeltordrer. Send inn på nytt uten giring for å bruke kontoens giringsvalg for symbolet.",
+      "postOnlyOrderTypeUnsupported": "«Kun maker» gjelder bare for hvilende ordretyper på denne børsen. Bytt til en limitordre eller slå av «Kun maker».",
+      "reduceOnlyRequiresMargin": "«Kun posisjonsreduksjon» på Kraken Spot gjelder bare for girede marginordrer. Velg 2x giring eller slå av «Kun posisjonsreduksjon».",
+      "tokenizedCashOrderOnly": "Tokeniserte spot-eiendeler støtter bare kontantordrer. Fjern giring og «Kun posisjonsreduksjon» for å legge inn ordren."
     },
     "leverageOptions": {
-      "none": "No leverage"
+      "none": "Ingen giring"
     },
-    "fullValueLimitNote": "Wallet limits count the full value of the order.",
-    "fullCloseNote": "Closing the full position at once keeps P&L complete."
+    "fullValueLimitNote": "Lommebokgrenser regner med hele ordreverdien.",
+    "fullCloseNote": "Å lukke hele posisjonen på én gang holder P&L fullstendig."
   }
 }

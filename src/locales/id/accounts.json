@@ -104,7 +104,10 @@
       "borrowingVerification": "Halaman pinjaman di Kraken perlu diperiksa terlebih dahulu",
       "leveragedActivity": "Transaksi dengan leverage belum dibandingkan",
       "unsupportedLedgerEntry": "Satu entri di Kraken belum tercakup",
-      "incompleteLedgerHistory": "Riwayat di Kraken belum lengkap"
+      "incompleteLedgerHistory": "Riwayat di Kraken belum lengkap",
+      "creditOrLoanActivity": "Aktivitas kredit atau pinjaman akun belum tercakup",
+      "openActivityNotFlat": "Pesanan atau posisi terbuka menghalangi pemeriksaan kas yang bersih",
+      "ledgerEvidenceConflict": "Catatan buku besar dan saldo Kraken belum cocok"
     },
     "statusTooltip": {
       "reconciled": "Metode: {{method}}. Bukti rekonsiliasi yang otoritatif cocok.",

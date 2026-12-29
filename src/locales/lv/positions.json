@@ -236,8 +236,8 @@
     "updated": "Atjaunināts {{timestamp}}",
     "mark": "Atsauces cena",
     "noValue": "Nav datu",
-    "closePositionButton": "Close position",
-    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
+    "closePositionButton": "Slēgt pozīciju",
+    "leveragedLongCloseHint": "Lai slēgtu Kraken Spot garo pozīciju ar sviras efektu, atveriet Jauns manuāls rīkojums ar Pārdošana, 2x sviru un «Tikai samazināt»."
   },
   "empty": {
     "title": "Atvērtu pozīciju nav",

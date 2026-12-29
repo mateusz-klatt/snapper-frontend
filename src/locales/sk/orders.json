@@ -163,23 +163,26 @@
       "pricePositive": "Cena musí byť kladné číslo",
       "stopPriceRequired": "Stop cena je pre tento typ pokynu povinná",
       "stopPricePositive": "Stop cena musí byť kladné číslo",
-      "createFailed": "Vytvorenie pokynu zlyhalo"
+      "createFailed": "Vytvorenie pokynu zlyhalo",
+      "closeWalletUnavailable": "Live peňaženka tejto pozície nie je dostupná. Pred uzavretím znova načítajte peňaženky.",
+      "closePositionUnavailable": "Táto pozícia už nie je otvorená na uzavretie.",
+      "closeSizeChanged": "Veľkosť pozície sa zmenila. Pred potvrdením skontrolujte aktualizované množstvo."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Tento inštrument je iba na pozorovanie — pokyny zadávajte na inštrumente, ktorý umožňuje vykonanie pokynov.",
       "unknownInstrument": "Tento inštrument nebol rozpoznaný. Znova načítajte zoznam a skúste to znova.",
       "capsViolation": "Tento pokyn by prekročil bezpečnostné limity účtu. Skontrolujte nastavenia rizika a skúste to znova.",
       "idempotencyKeyReused": "Tento príkaz už bol odoslaný. Pred ďalším pokusom skontrolujte Príkazy.",
-      "orderFlagsUnsupported": "Snapper does not send that order modifier to this exchange. Remove the modifier or switch to a supported venue.",
-      "leverageNotAnOrderParameter": "Kraken Futures does not take leverage on individual orders. Resubmit without leverage to use the symbol's account leverage preference.",
-      "postOnlyOrderTypeUnsupported": "Maker-only applies only to resting order types on this exchange. Switch to a limit order or turn off Maker only.",
-      "reduceOnlyRequiresMargin": "Reduce Only on Kraken Spot applies only to leveraged margin orders. Select 2x leverage or turn off Reduce Only.",
-      "tokenizedCashOrderOnly": "Tokenized spot assets support cash orders only. Remove leverage and Reduce Only to place this order."
+      "orderFlagsUnsupported": "Snapper tento modifikátor pokynu na túto burzu neposiela. Odstráňte modifikátor alebo prepnite na podporovanú burzu.",
+      "leverageNotAnOrderParameter": "Kraken Futures neprijíma páku pri jednotlivých pokynoch. Odošlite bez páky, aby sa použilo nastavenie páky symbolu na účte.",
+      "postOnlyOrderTypeUnsupported": "«Iba maker» platí na tejto burze iba pre čakajúce pokyny v knihe. Prepnite na limitný pokyn alebo vypnite «Iba maker».",
+      "reduceOnlyRequiresMargin": "«Iba redukcia» na Kraken Spot platí iba pre maržové pokyny s pákou. Zvoľte páku 2x alebo vypnite «Iba redukcia».",
+      "tokenizedCashOrderOnly": "Tokenizované spotové aktíva podporujú len hotovostné pokyny. Na zadanie pokynu odstráňte páku a «Iba redukcia»."
     },
     "leverageOptions": {
-      "none": "No leverage"
+      "none": "Bez páky"
     },
-    "fullValueLimitNote": "Wallet limits count the full value of the order.",
-    "fullCloseNote": "Closing the full position at once keeps P&L complete."
+    "fullValueLimitNote": "Limity peňaženky započítavajú celú hodnotu pokynu.",
+    "fullCloseNote": "Uzavretie celej pozície naraz zachová P&L úplné."
   }
 }

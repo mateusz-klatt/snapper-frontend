@@ -163,23 +163,26 @@
       "pricePositive": "가격은 양수여야 합니다",
       "stopPriceRequired": "이 주문 유형에는 스탑 가격이 필요합니다",
       "stopPricePositive": "스탑 가격은 양수여야 합니다",
-      "createFailed": "주문 생성 실패"
+      "createFailed": "주문 생성 실패",
+      "closeWalletUnavailable": "해당 포지션의 라이브 지갑을 사용할 수 없습니다. 청산하기 전에 지갑을 다시 불러오세요.",
+      "closePositionUnavailable": "이 포지션은 더 이상 청산할 수 있는 열린 상태가 아닙니다.",
+      "closeSizeChanged": "포지션 크기가 변경되었습니다. 확인하기 전에 업데이트된 수량을 검토하세요."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "이 종목은 관측 전용입니다 — 체결 가능한 종목에서 주문하세요.",
       "unknownInstrument": "이 종목을 인식할 수 없습니다. 목록을 새로고침한 뒤 다시 시도하세요.",
       "capsViolation": "이 주문은 계정 안전 한도를 초과합니다. 리스크 설정을 확인한 뒤 다시 시도하세요.",
       "idempotencyKeyReused": "이 주문은 이미 제출되었습니다. 다시 시도하기 전에 주문 목록을 확인하세요.",
-      "orderFlagsUnsupported": "Snapper does not send that order modifier to this exchange. Remove the modifier or switch to a supported venue.",
-      "leverageNotAnOrderParameter": "Kraken Futures does not take leverage on individual orders. Resubmit without leverage to use the symbol's account leverage preference.",
-      "postOnlyOrderTypeUnsupported": "Maker-only applies only to resting order types on this exchange. Switch to a limit order or turn off Maker only.",
-      "reduceOnlyRequiresMargin": "Reduce Only on Kraken Spot applies only to leveraged margin orders. Select 2x leverage or turn off Reduce Only.",
-      "tokenizedCashOrderOnly": "Tokenized spot assets support cash orders only. Remove leverage and Reduce Only to place this order."
+      "orderFlagsUnsupported": "Snapper는 이 거래소로 해당 주문 옵션을 전송하지 않습니다. 옵션을 해제하거나 지원되는 거래소로 전환하세요.",
+      "leverageNotAnOrderParameter": "Kraken Futures는 개별 주문에서 레버리지를 받지 않습니다. 계정의 심볼 레버리지 설정을 사용하려면 레버리지 없이 다시 제출하세요.",
+      "postOnlyOrderTypeUnsupported": "이 거래소에서 «포스트 온리»는 호가창에 대기하는 주문 유형에만 적용됩니다. 지정가 주문으로 전환하거나 «포스트 온리»를 끄세요.",
+      "reduceOnlyRequiresMargin": "Kraken Spot의 «리듀스 온리»는 레버리지 마진 주문에만 적용됩니다. 2x 레버리지를 선택하거나 «리듀스 온리»를 끄세요.",
+      "tokenizedCashOrderOnly": "토큰화 현물 자산은 현물 주문만 지원합니다. 이 주문을 넣으려면 레버리지와 «리듀스 온리»를 해제하세요."
     },
     "leverageOptions": {
-      "none": "No leverage"
+      "none": "레버리지 없음"
     },
-    "fullValueLimitNote": "Wallet limits count the full value of the order.",
-    "fullCloseNote": "Closing the full position at once keeps P&L complete."
+    "fullValueLimitNote": "지갑 한도는 주문의 전체 금액을 기준으로 계산됩니다.",
+    "fullCloseNote": "전체 포지션을 한 번에 청산하면 손익(P&L)이 완전하게 유지됩니다."
   }
 }

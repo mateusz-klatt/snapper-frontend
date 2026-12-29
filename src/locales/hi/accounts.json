@@ -104,7 +104,10 @@
       "borrowingVerification": "पहले Kraken का ऋण पेज जाँचना होगा",
       "leveragedActivity": "लीवरेज वाले ट्रेडों की तुलना अभी नहीं की जाती",
       "unsupportedLedgerEntry": "Kraken की एक प्रविष्टि अभी शामिल नहीं है",
-      "incompleteLedgerHistory": "Kraken का लेनदेन इतिहास अभी पूरा नहीं है"
+      "incompleteLedgerHistory": "Kraken का लेनदेन इतिहास अभी पूरा नहीं है",
+      "creditOrLoanActivity": "खाते की क्रेडिट या ऋण गतिविधि अभी शामिल नहीं है",
+      "openActivityNotFlat": "खुले ऑर्डर या पोज़िशन स्पष्ट नकद जांच को रोकते हैं",
+      "ledgerEvidenceConflict": "Kraken के लेजर और बैलेंस रीडिंग अभी मेल नहीं खा रहे हैं"
     },
     "statusTooltip": {
       "reconciled": "तरीका: {{method}}. प्रामाणिक मिलान साक्ष्य मेल खाते हैं।",

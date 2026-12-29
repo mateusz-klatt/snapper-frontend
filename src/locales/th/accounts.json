@@ -104,7 +104,10 @@
       "borrowingVerification": "ต้องตรวจสอบหน้าสินเชื่อของ Kraken ก่อน",
       "leveragedActivity": "ยังไม่เปรียบเทียบรายการซื้อขายที่ใช้เลเวอเรจ",
       "unsupportedLedgerEntry": "มีรายการใน Kraken ที่ยังไม่อยู่ในขอบเขตการเปรียบเทียบ",
-      "incompleteLedgerHistory": "ประวัติใน Kraken ยังไม่ครบถ้วน"
+      "incompleteLedgerHistory": "ประวัติใน Kraken ยังไม่ครบถ้วน",
+      "creditOrLoanActivity": "ยังไม่ได้ครอบคลุมรายการสินเชื่อหรือเงินกู้ของบัญชี",
+      "openActivityNotFlat": "คำสั่งหรือสถานะที่เปิดอยู่ทำให้ไม่สามารถตรวจสอบเงินสดได้อย่างสมบูรณ์",
+      "ledgerEvidenceConflict": "สมุดบัญชีและยอดคงเหลือจาก Kraken ยังไม่ตรงกัน"
     },
     "statusTooltip": {
       "reconciled": "วิธี: {{method}} ข้อมูลหลักฐานการกระทบยอดที่เชื่อถือได้ตรงกัน",

@@ -236,8 +236,8 @@
     "updated": "Ενημερώθηκε {{timestamp}}",
     "mark": "Τιμή αναφοράς",
     "noValue": "Μη διαθέσιμο",
-    "closePositionButton": "Close position",
-    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
+    "closePositionButton": "Κλείσιμο θέσης",
+    "leveragedLongCloseHint": "Για να κλείσετε μια long θέση με μόχλευση στο Kraken Spot, ανοίξτε Νέα χειροκίνητη εντολή με Πώληση, μόχλευση 2x και «Μόνο μείωση»."
   },
   "empty": {
     "title": "Δεν υπάρχουν ανοικτές θέσεις",

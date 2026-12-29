@@ -236,8 +236,8 @@
     "updated": "Ažurirano {{timestamp}}",
     "mark": "Referentna cena",
     "noValue": "Nije dostupno",
-    "closePositionButton": "Close position",
-    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
+    "closePositionButton": "Zatvori poziciju",
+    "leveragedLongCloseHint": "Za zatvaranje duge pozicije sa polugom na Kraken Spotu otvorite Novi ručni nalog sa Prodaja, polugom 2x i «Samo smanjenje»."
   },
   "empty": {
     "title": "Nema otvorenih pozicija",

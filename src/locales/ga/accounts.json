@@ -104,7 +104,10 @@
       "borrowingVerification": "Caithfear leathanach iasachtaí Kraken a sheiceáil ar dtús",
       "leveragedActivity": "Ní chuirtear trádálacha le giaráil i gcomparáid go fóill",
       "unsupportedLedgerEntry": "Níl iontráil amháin ar Kraken san áireamh fós",
-      "incompleteLedgerHistory": "Níl stair Kraken iomlán fós"
+      "incompleteLedgerHistory": "Níl stair Kraken iomlán fós",
+      "creditOrLoanActivity": "Níl gníomhaíocht creidmheasa nó iasachta cuntais clúdaithe go fóill",
+      "openActivityNotFlat": "Cuireann orduithe nó suíomhanna oscailte bac ar sheiceáil ghlan airgid",
+      "ledgerEvidenceConflict": "Níl mórleabhar agus léamha iarmhéid Kraken ag teacht le chéile go fóill"
     },
     "statusTooltip": {
       "reconciled": "Modh: {{method}}. Meaitseáil fianaise údarásach réitigh.",

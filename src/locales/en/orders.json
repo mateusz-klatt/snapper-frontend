@@ -163,7 +163,10 @@
       "pricePositive": "Price must be a positive number",
       "stopPriceRequired": "Stop price is required for this order type",
       "stopPricePositive": "Stop price must be a positive number",
-      "createFailed": "Order creation failed"
+      "createFailed": "Order creation failed",
+      "closeWalletUnavailable": "The position's live wallet is unavailable. Reload wallets before closing.",
+      "closePositionUnavailable": "This position is no longer open to close.",
+      "closeSizeChanged": "Position size changed. Review the updated quantity before confirming."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "This instrument is observation-only — place orders on an execution-capable instrument.",

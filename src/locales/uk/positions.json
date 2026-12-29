@@ -236,8 +236,8 @@
     "updated": "Оновлено {{timestamp}}",
     "mark": "Маркувальна ціна",
     "noValue": "н/д",
-    "closePositionButton": "Close position",
-    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
+    "closePositionButton": "Закрити позицію",
+    "leveragedLongCloseHint": "Щоб закрити довгу позицію з плечем на Kraken Spot, відкрийте Новий ручний ордер із Продаж, плечем 2x та «Лише зменшення»."
   },
   "empty": {
     "title": "Немає відкритих позицій",

@@ -236,8 +236,8 @@
     "updated": "Na-update {{timestamp}}",
     "mark": "Presyong batayan",
     "noValue": "Hindi available",
-    "closePositionButton": "Close position",
-    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
+    "closePositionButton": "Isara ang posisyon",
+    "leveragedLongCloseHint": "Upang isara ang leveraged Kraken Spot long, buksan ang Bagong Manual Order na may Magbenta, 2x leverage, at «Reduce-only»."
   },
   "empty": {
     "title": "Walang open posisyon",

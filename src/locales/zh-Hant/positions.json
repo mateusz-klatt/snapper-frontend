@@ -236,8 +236,8 @@
     "updated": "更新於 {{timestamp}}",
     "mark": "標記價格",
     "noValue": "無",
-    "closePositionButton": "Close position",
-    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
+    "closePositionButton": "平倉",
+    "leveragedLongCloseHint": "若要平掉 Kraken Spot 槓桿多頭持倉，請開啟新增手動訂單並選擇賣出、2x 槓桿與「僅減倉」。"
   },
   "empty": {
     "title": "沒有未平倉位",

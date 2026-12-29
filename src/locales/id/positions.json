@@ -236,8 +236,8 @@
     "updated": "Diperbarui {{timestamp}}",
     "mark": "Harga mark",
     "noValue": "Tidak tersedia",
-    "closePositionButton": "Close position",
-    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
+    "closePositionButton": "Tutup posisi",
+    "leveragedLongCloseHint": "Untuk menutup posisi long ber-leverage di Kraken Spot, buka Pesanan Manual Baru dengan Jual, leverage 2x, dan «Hanya mengurangi posisi»."
   },
   "empty": {
     "title": "Tidak ada posisi terbuka",

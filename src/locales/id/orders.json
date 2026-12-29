@@ -163,23 +163,26 @@
       "pricePositive": "Harga harus berupa angka positif",
       "stopPriceRequired": "Harga stop wajib diisi untuk jenis pesanan ini",
       "stopPricePositive": "Harga stop harus berupa angka positif",
-      "createFailed": "Pembuatan pesanan gagal"
+      "createFailed": "Pembuatan pesanan gagal",
+      "closeWalletUnavailable": "Dompet live posisi tidak tersedia. Muat ulang dompet sebelum menutup posisi.",
+      "closePositionUnavailable": "Posisi ini tidak lagi terbuka untuk ditutup.",
+      "closeSizeChanged": "Ukuran posisi berubah. Tinjau jumlah terbaru sebelum mengonfirmasi."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Instrumen ini hanya untuk observasi — pasang pesanan pada instrumen yang mendukung eksekusi.",
       "unknownInstrument": "Instrumen ini tidak dikenali. Muat ulang daftar lalu coba lagi.",
       "capsViolation": "Pesanan ini akan melebihi batas keamanan akun Anda. Tinjau pengaturan risiko Anda lalu coba lagi.",
       "idempotencyKeyReused": "Order ini sudah dikirim. Periksa Order sebelum mencoba lagi.",
-      "orderFlagsUnsupported": "Snapper does not send that order modifier to this exchange. Remove the modifier or switch to a supported venue.",
-      "leverageNotAnOrderParameter": "Kraken Futures does not take leverage on individual orders. Resubmit without leverage to use the symbol's account leverage preference.",
-      "postOnlyOrderTypeUnsupported": "Maker-only applies only to resting order types on this exchange. Switch to a limit order or turn off Maker only.",
-      "reduceOnlyRequiresMargin": "Reduce Only on Kraken Spot applies only to leveraged margin orders. Select 2x leverage or turn off Reduce Only.",
-      "tokenizedCashOrderOnly": "Tokenized spot assets support cash orders only. Remove leverage and Reduce Only to place this order."
+      "orderFlagsUnsupported": "Snapper tidak mengirim pengubah pesanan tersebut ke bursa ini. Hapus pengubah atau beralih ke bursa yang didukung.",
+      "leverageNotAnOrderParameter": "Kraken Futures tidak menerima leverage pada pesanan individual. Kirim ulang tanpa leverage untuk memakai preferensi leverage akun simbol tersebut.",
+      "postOnlyOrderTypeUnsupported": "«Hanya maker» hanya berlaku untuk jenis pesanan yang menunggu di buku pesanan bursa ini. Beralih ke pesanan limit atau matikan «Hanya maker».",
+      "reduceOnlyRequiresMargin": "«Hanya mengurangi posisi» di Kraken Spot hanya berlaku untuk pesanan margin ber-leverage. Pilih leverage 2x atau matikan «Hanya mengurangi posisi».",
+      "tokenizedCashOrderOnly": "Aset spot ter-tokenisasi hanya mendukung pesanan tunai. Hapus leverage dan «Hanya mengurangi posisi» untuk menempatkan pesanan ini."
     },
     "leverageOptions": {
-      "none": "No leverage"
+      "none": "Tanpa leverage"
     },
-    "fullValueLimitNote": "Wallet limits count the full value of the order.",
-    "fullCloseNote": "Closing the full position at once keeps P&L complete."
+    "fullValueLimitNote": "Batas dompet menghitung nilai penuh pesanan.",
+    "fullCloseNote": "Menutup seluruh posisi sekaligus menjaga P&L tetap lengkap."
   }
 }

@@ -163,23 +163,26 @@
       "pricePositive": "價格必須為正數",
       "stopPriceRequired": "此訂單類型必須填寫止損價",
       "stopPricePositive": "止損價必須為正數",
-      "createFailed": "建立訂單失敗"
+      "createFailed": "建立訂單失敗",
+      "closeWalletUnavailable": "該持倉對應的實盤錢包無法使用。平倉前請重新載入錢包列表。",
+      "closePositionUnavailable": "該持倉已不再處於可平倉的開倉狀態。",
+      "closeSizeChanged": "持倉數量已變更。確認前請重新檢視更新後的數量。"
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "此品種僅可觀察 — 請在支援執行的品種上下單。",
       "unknownInstrument": "無法識別此品種。請重新載入列表後重試。",
       "capsViolation": "此訂單會超過你的帳戶安全上限。請檢查風險設定後重試。",
       "idempotencyKeyReused": "此訂單已提交。請先查看訂單，再重試。",
-      "orderFlagsUnsupported": "Snapper does not send that order modifier to this exchange. Remove the modifier or switch to a supported venue.",
-      "leverageNotAnOrderParameter": "Kraken Futures does not take leverage on individual orders. Resubmit without leverage to use the symbol's account leverage preference.",
-      "postOnlyOrderTypeUnsupported": "Maker-only applies only to resting order types on this exchange. Switch to a limit order or turn off Maker only.",
-      "reduceOnlyRequiresMargin": "Reduce Only on Kraken Spot applies only to leveraged margin orders. Select 2x leverage or turn off Reduce Only.",
-      "tokenizedCashOrderOnly": "Tokenized spot assets support cash orders only. Remove leverage and Reduce Only to place this order."
+      "orderFlagsUnsupported": "Snapper 不會將該訂單附加條件傳送到此交易所。請移除該條件或切換至支援的交易所。",
+      "leverageNotAnOrderParameter": "Kraken Futures 不支援在單一訂單上指定槓桿。請在不設定槓桿的情況下重新送出，以使用帳戶中該交易對的槓桿偏好。",
+      "postOnlyOrderTypeUnsupported": "在此交易所，「只做掛單」僅適用於掛入委託簿的訂單類型。請切換為限價單或關閉「只做掛單」。",
+      "reduceOnlyRequiresMargin": "Kraken Spot 的「僅減倉」僅適用於帶槓桿的保證金訂單。請選擇 2x 槓桿或關閉「僅減倉」。",
+      "tokenizedCashOrderOnly": "代幣化現貨資產僅支援現金訂單。請移除槓桿和「僅減倉」後再送出此訂單。"
     },
     "leverageOptions": {
-      "none": "No leverage"
+      "none": "無槓桿"
     },
-    "fullValueLimitNote": "Wallet limits count the full value of the order.",
-    "fullCloseNote": "Closing the full position at once keeps P&L complete."
+    "fullValueLimitNote": "錢包限額按訂單全額價值計算。",
+    "fullCloseNote": "一次平掉全部持倉可保持損益（P&L）完整。"
   }
 }

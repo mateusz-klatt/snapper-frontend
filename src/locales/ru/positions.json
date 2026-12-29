@@ -236,8 +236,8 @@
     "updated": "Обновлено {{timestamp}}",
     "mark": "Маркировочная цена",
     "noValue": "н/д",
-    "closePositionButton": "Close position",
-    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
+    "closePositionButton": "Закрыть позицию",
+    "leveragedLongCloseHint": "Чтобы закрыть длинную позицию с плечом на Kraken Spot, откройте Новая ручная заявка с Продажа, плечом 2x и «Только сокращение»."
   },
   "empty": {
     "title": "Открытых позиций нет",

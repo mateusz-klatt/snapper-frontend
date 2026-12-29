@@ -236,8 +236,8 @@
     "updated": "Frissítve: {{timestamp}}",
     "mark": "Referenciaár",
     "noValue": "Nem érhető el",
-    "closePositionButton": "Close position",
-    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
+    "closePositionButton": "Pozíció zárása",
+    "leveragedLongCloseHint": "Tőkeáttételes Kraken Spot long pozíció zárásához nyissa meg az Új kézi megbízást Eladás, 2x tőkeáttétel és «Csak csökkentés» opcióval."
   },
   "empty": {
     "title": "Nincsenek nyitott pozíciók",

@@ -163,7 +163,10 @@
       "pricePositive": "Cena musi być liczbą dodatnią",
       "stopPriceRequired": "Cena stop jest wymagana dla tego typu zlecenia",
       "stopPricePositive": "Cena stop musi być liczbą dodatnią",
-      "createFailed": "Utworzenie zlecenia nie powiodło się"
+      "createFailed": "Utworzenie zlecenia nie powiodło się",
+      "closeWalletUnavailable": "Portfel live tej pozycji jest niedostępny. Odśwież portfele przed zamknięciem.",
+      "closePositionUnavailable": "Ta pozycja nie jest już otwarta do zamknięcia.",
+      "closeSizeChanged": "Wielkość pozycji się zmieniła. Sprawdź zaktualizowaną ilość przed potwierdzeniem."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Ten instrument służy tylko do obserwacji — wybierz instrument, na którym można składać zlecenia.",

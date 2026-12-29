@@ -104,7 +104,10 @@
       "borrowingVerification": "ابتدا باید صفحهٔ وام‌های Kraken بررسی شود",
       "leveragedActivity": "معاملات اهرمی هنوز مقایسه نمی‌شوند",
       "unsupportedLedgerEntry": "یک ثبت در Kraken هنوز در مقایسه لحاظ نمی‌شود",
-      "incompleteLedgerHistory": "سوابق Kraken هنوز کامل نیست"
+      "incompleteLedgerHistory": "سوابق Kraken هنوز کامل نیست",
+      "creditOrLoanActivity": "فعالیت اعتبار یا وام حساب هنوز پوشش داده نشده است",
+      "openActivityNotFlat": "سفارش‌ها یا موقعیت‌های باز مانع بررسی دقیق نقدی می‌شوند",
+      "ledgerEvidenceConflict": "دفتر کل و قرائت‌های موجودی Kraken هنوز با هم هماهنگ نیستند"
     },
     "statusTooltip": {
       "reconciled": "روش: {{method}}. شواهد معتبر مغایرت‌گیری مطابقت داشت.",

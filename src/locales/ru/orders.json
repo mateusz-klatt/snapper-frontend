@@ -163,23 +163,26 @@
       "pricePositive": "Цена должна быть положительным числом",
       "stopPriceRequired": "Для этого типа заявки требуется стоп-цена",
       "stopPricePositive": "Стоп-цена должна быть положительным числом",
-      "createFailed": "Не удалось создать заявку"
+      "createFailed": "Не удалось создать заявку",
+      "closeWalletUnavailable": "Боевой кошелёк этой позиции недоступен. Обновите список кошельков перед закрытием.",
+      "closePositionUnavailable": "Эта позиция больше не открыта для закрытия.",
+      "closeSizeChanged": "Размер позиции изменился. Проверьте обновлённое количество перед подтверждением."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Этот инструмент доступен только для наблюдения — размещайте заявки на инструменте с поддержкой исполнения.",
       "unknownInstrument": "Этот инструмент не распознан. Обновите список и повторите попытку.",
       "capsViolation": "Эта заявка превысит лимиты безопасности счёта. Проверьте настройки риска и повторите попытку.",
       "idempotencyKeyReused": "Этот ордер уже отправлен. Проверьте Ордера, прежде чем повторить попытку.",
-      "orderFlagsUnsupported": "Snapper does not send that order modifier to this exchange. Remove the modifier or switch to a supported venue.",
-      "leverageNotAnOrderParameter": "Kraken Futures does not take leverage on individual orders. Resubmit without leverage to use the symbol's account leverage preference.",
-      "postOnlyOrderTypeUnsupported": "Maker-only applies only to resting order types on this exchange. Switch to a limit order or turn off Maker only.",
-      "reduceOnlyRequiresMargin": "Reduce Only on Kraken Spot applies only to leveraged margin orders. Select 2x leverage or turn off Reduce Only.",
-      "tokenizedCashOrderOnly": "Tokenized spot assets support cash orders only. Remove leverage and Reduce Only to place this order."
+      "orderFlagsUnsupported": "Snapper не отправляет этот модификатор заявки на данную биржу. Уберите модификатор или выберите поддерживаемую площадку.",
+      "leverageNotAnOrderParameter": "Kraken Futures не принимает плечо в отдельных заявках. Отправьте без плеча, чтобы использовать настройку плеча символа в аккаунте.",
+      "postOnlyOrderTypeUnsupported": "«Только мейкер» на этой бирже действует только для лимитных заявок в стакане. Переключите на лимитную заявку или отключите «Только мейкер».",
+      "reduceOnlyRequiresMargin": "«Только сокращение» на Kraken Spot действует только для маржинальных заявок с плечом. Выберите плечо 2x или отключите «Только сокращение».",
+      "tokenizedCashOrderOnly": "Токенизированные спот-активы поддерживают только наличные заявки. Уберите плечо и «Только сокращение», чтобы разместить заявку."
     },
     "leverageOptions": {
-      "none": "No leverage"
+      "none": "Без плеча"
     },
-    "fullValueLimitNote": "Wallet limits count the full value of the order.",
-    "fullCloseNote": "Closing the full position at once keeps P&L complete."
+    "fullValueLimitNote": "Лимиты кошелька учитывают полную стоимость заявки.",
+    "fullCloseNote": "Закрытие всей позиции целиком сохраняет полноту P&L."
   }
 }

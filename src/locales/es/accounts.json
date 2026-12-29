@@ -104,7 +104,10 @@
       "borrowingVerification": "Primero hay que consultar la página de préstamos de Kraken",
       "leveragedActivity": "Las operaciones con apalancamiento aún no se comparan",
       "unsupportedLedgerEntry": "Una entrada de Kraken aún no está cubierta",
-      "incompleteLedgerHistory": "El historial de Kraken aún está incompleto"
+      "incompleteLedgerHistory": "El historial de Kraken aún está incompleto",
+      "creditOrLoanActivity": "La actividad de crédito o préstamos de la cuenta aún no está cubierta",
+      "openActivityNotFlat": "Las órdenes o posiciones abiertas impiden una comprobación limpia de efectivo",
+      "ledgerEvidenceConflict": "El libro mayor y las lecturas de saldo de Kraken aún no coinciden"
     },
     "statusTooltip": {
       "reconciled": "Método: {{method}}. La evidencia de conciliación autorizada coincidió.",

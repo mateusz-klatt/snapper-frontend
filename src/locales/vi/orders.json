@@ -163,23 +163,26 @@
       "pricePositive": "Giá phải là số dương",
       "stopPriceRequired": "Loại lệnh này bắt buộc có giá dừng",
       "stopPricePositive": "Giá dừng phải là số dương",
-      "createFailed": "Tạo lệnh không thành công"
+      "createFailed": "Tạo lệnh không thành công",
+      "closeWalletUnavailable": "Ví thực của vị thế này hiện không khả dụng. Hãy tải lại danh sách ví trước khi đóng.",
+      "closePositionUnavailable": "Vị thế này không còn mở để đóng.",
+      "closeSizeChanged": "Quy mô vị thế đã thay đổi. Kiểm tra lại số lượng mới trước khi xác nhận."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Công cụ này chỉ để quan sát — hãy đặt lệnh trên công cụ có khả năng khớp lệnh.",
       "unknownInstrument": "Công cụ này không được nhận diện. Tải lại danh sách và thử lại.",
       "capsViolation": "Lệnh này sẽ vượt giới hạn an toàn của tài khoản. Kiểm tra cài đặt rủi ro rồi thử lại.",
       "idempotencyKeyReused": "Lệnh này đã được gửi. Hãy kiểm tra Lệnh trước khi thử lại.",
-      "orderFlagsUnsupported": "Snapper does not send that order modifier to this exchange. Remove the modifier or switch to a supported venue.",
-      "leverageNotAnOrderParameter": "Kraken Futures does not take leverage on individual orders. Resubmit without leverage to use the symbol's account leverage preference.",
-      "postOnlyOrderTypeUnsupported": "Maker-only applies only to resting order types on this exchange. Switch to a limit order or turn off Maker only.",
-      "reduceOnlyRequiresMargin": "Reduce Only on Kraken Spot applies only to leveraged margin orders. Select 2x leverage or turn off Reduce Only.",
-      "tokenizedCashOrderOnly": "Tokenized spot assets support cash orders only. Remove leverage and Reduce Only to place this order."
+      "orderFlagsUnsupported": "Snapper không gửi tùy chọn lệnh đó tới sàn giao dịch này. Hãy bỏ tùy chọn hoặc chuyển sang sàn được hỗ trợ.",
+      "leverageNotAnOrderParameter": "Kraken Futures không nhận đòn bẩy trên từng lệnh riêng lẻ. Gửi lại không có đòn bẩy để dùng thiết lập đòn bẩy theo tài khoản của mã đó.",
+      "postOnlyOrderTypeUnsupported": "«Chỉ maker» chỉ áp dụng cho các loại lệnh chờ trên sàn này. Chuyển sang lệnh giới hạn hoặc tắt «Chỉ maker».",
+      "reduceOnlyRequiresMargin": "«Chỉ giảm vị thế» trên Kraken Spot chỉ áp dụng cho lệnh ký quỹ có đòn bẩy. Chọn đòn bẩy 2x hoặc tắt «Chỉ giảm vị thế».",
+      "tokenizedCashOrderOnly": "Tài sản giao ngay mã hóa chỉ hỗ trợ lệnh tiền mặt. Hãy bỏ đòn bẩy và «Chỉ giảm vị thế» để đặt lệnh này."
     },
     "leverageOptions": {
-      "none": "No leverage"
+      "none": "Không đòn bẩy"
     },
-    "fullValueLimitNote": "Wallet limits count the full value of the order.",
-    "fullCloseNote": "Closing the full position at once keeps P&L complete."
+    "fullValueLimitNote": "Giới hạn ví tính toàn bộ giá trị của lệnh.",
+    "fullCloseNote": "Đóng toàn bộ vị thế một lần giúp giữ P&L đầy đủ."
   }
 }

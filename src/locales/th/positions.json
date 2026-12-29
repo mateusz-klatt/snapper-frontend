@@ -236,8 +236,8 @@
     "updated": "อัปเดตเมื่อ {{timestamp}}",
     "mark": "ราคาอ้างอิง",
     "noValue": "ไม่มีข้อมูล",
-    "closePositionButton": "Close position",
-    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
+    "closePositionButton": "ปิดสถานะ",
+    "leveragedLongCloseHint": "หากต้องการปิดสถานะซื้อที่มีเลเวอเรจบน Kraken Spot ให้เปิด คำสั่งด้วยตนเองใหม่ เลือก ขาย, เลเวอเรจ 2x และ «ลดสถานะการถือครองเท่านั้น»"
   },
   "empty": {
     "title": "ไม่มีสถานะเปิด",

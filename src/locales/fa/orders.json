@@ -163,23 +163,26 @@
       "pricePositive": "قیمت باید عددی مثبت باشد",
       "stopPriceRequired": "قیمت Stop برای این نوع سفارش الزامی است",
       "stopPricePositive": "قیمت Stop باید عددی مثبت باشد",
-      "createFailed": "ایجاد سفارش ناموفق بود"
+      "createFailed": "ایجاد سفارش ناموفق بود",
+      "closeWalletUnavailable": "کیف پول زنده این موقعیت در دسترس نیست. پیش از بستن، کیف پول‌ها را دوباره بارگیری کنید.",
+      "closePositionUnavailable": "این موقعیت دیگر برای بستن باز نیست.",
+      "closeSizeChanged": "اندازه موقعیت تغییر کرده است. پیش از تأیید، مقدار به‌روزرسانی‌شده را بررسی کنید."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "این ابزار فقط برای مشاهده است — سفارش‌ها را روی ابزاری ثبت کنید که قابلیت اجرا دارد.",
       "unknownInstrument": "این ابزار شناخته نشد. فهرست را دوباره بارگذاری کنید و دوباره تلاش کنید.",
       "capsViolation": "این سفارش از محدودیت‌های ایمنی حساب شما عبور می‌کند. تنظیمات ریسک را بازبینی کنید و دوباره تلاش کنید.",
       "idempotencyKeyReused": "این سفارش قبلاً ثبت شده است. پیش از تلاش دوباره، سفارش‌ها را بررسی کنید.",
-      "orderFlagsUnsupported": "Snapper does not send that order modifier to this exchange. Remove the modifier or switch to a supported venue.",
-      "leverageNotAnOrderParameter": "Kraken Futures does not take leverage on individual orders. Resubmit without leverage to use the symbol's account leverage preference.",
-      "postOnlyOrderTypeUnsupported": "Maker-only applies only to resting order types on this exchange. Switch to a limit order or turn off Maker only.",
-      "reduceOnlyRequiresMargin": "Reduce Only on Kraken Spot applies only to leveraged margin orders. Select 2x leverage or turn off Reduce Only.",
-      "tokenizedCashOrderOnly": "Tokenized spot assets support cash orders only. Remove leverage and Reduce Only to place this order."
+      "orderFlagsUnsupported": "Snapper این اصلاح‌گر سفارش را به این صرافی ارسال نمی‌کند. اصلاح‌گر را حذف کنید یا به صرافی پشتیبانی‌شده بروید.",
+      "leverageNotAnOrderParameter": "Kraken Futures اهرم را روی سفارش‌های منفرد نمی‌پذیرد. بدون اهرم دوباره ارسال کنید تا تنظیم اهرم نماد در حساب اعمال شود.",
+      "postOnlyOrderTypeUnsupported": "گزینه «فقط میکر» در این صرافی فقط برای سفارش‌های ماندگار در دفتر سفارش اعمال می‌شود. نوع را به محدود تغییر دهید یا «فقط میکر» را خاموش کنید.",
+      "reduceOnlyRequiresMargin": "گزینه «فقط کاهش» در Kraken Spot فقط برای سفارش‌های مارجین اهرم‌دار اعمال می‌شود. اهرم 2x را انتخاب کنید یا «فقط کاهش» را خاموش کنید.",
+      "tokenizedCashOrderOnly": "دارایی‌های اسپات توکنیزه‌شده فقط سفارش‌های نقدی را پشتیبانی می‌کنند. برای ثبت این سفارش، اهرم و «فقط کاهش» را بردارید."
     },
     "leverageOptions": {
-      "none": "No leverage"
+      "none": "بدون اهرم"
     },
-    "fullValueLimitNote": "Wallet limits count the full value of the order.",
-    "fullCloseNote": "Closing the full position at once keeps P&L complete."
+    "fullValueLimitNote": "محدودیت‌های کیف پول کل ارزش سفارش را محاسبه می‌کنند.",
+    "fullCloseNote": "بستن کامل موقعیت به‌صورت یکجا، سود و زیان را کامل نگه می‌دارد."
   }
 }

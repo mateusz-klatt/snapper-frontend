@@ -104,7 +104,10 @@
       "borrowingVerification": "Pirmiausia reikia patikrinti „Kraken“ paskolų puslapį",
       "leveragedActivity": "Sandoriai su finansiniu svertu dar nelyginami",
       "unsupportedLedgerEntry": "Vienas „Kraken“ įrašas dar neįtrauktas",
-      "incompleteLedgerHistory": "„Kraken“ istorija dar neišsami"
+      "incompleteLedgerHistory": "„Kraken“ istorija dar neišsami",
+      "creditOrLoanActivity": "Paskyros kredito ar paskolų veikla dar neįtraukta",
+      "openActivityNotFlat": "Atviri pavedimai ar pozicijos trukdo atlikti švarią grynųjų patikrą",
+      "ledgerEvidenceConflict": "Kraken apskaitos knygos ir likučių duomenys dar nesutampa"
     },
     "statusTooltip": {
       "reconciled": "Metodas: {{method}}. Patikimi suderinimo įrodymai sutapo.",
