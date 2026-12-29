@@ -16,7 +16,10 @@
     "clearFilters": "Filter များ ရှင်းပါ",
     "emptyTitle": "Configure လုပ်ထားသော ဗျူဟာ မရှိပါ",
     "emptyCanManage": "Algorithmic trading စတင်ရန် ဗျူဟာတစ်ခု မှတ်ပုံတင်ပါ",
-    "emptyViewer": "ဗျူဟာများ configure မလုပ်ထားသေးပါ"
+    "emptyViewer": "ဗျူဟာများ configure မလုပ်ထားသေးပါ",
+    "showBuiltin": "ပါဝင်ပြီးသား ဗျူဟာများကို ပြသရန်",
+    "showBuiltinHiddenCount": "ပါဝင်ပြီးသား ဗျူဟာများကို ပြသရန် ({{count}} ဖွက်ထားသည်)",
+    "visibilityUpdateFailed": "ဗျူဟာ မြင်သာမှုကို အပ်ဒိတ်မလုပ်နိုင်ပါ: {{message}}"
   },
   "confirm": {
     "startTitle": "{{name}} ကို စတင်ပါ",

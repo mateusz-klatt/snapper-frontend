@@ -2010,6 +2010,25 @@ export const StrategyProcessSchema = _StrategyProcessRawSchema as unknown as z.Z
   Components['schemas']['StrategyProcess']
 >
 
+const _StrategyVisibilityReadRawSchema = z
+  .object({
+    type: z.literal('strategy_visibility'),
+    sequence_id: z.number().int(),
+    public_id: z.string(),
+    timestamp: z.iso.datetime(),
+    session_id: z.string(),
+    topic: z.string().nullable().optional(),
+    show_builtin: z.boolean(),
+    hidden_strategy_names: z.array(z.string()).optional(),
+    hidden_template_names: z.array(z.string()).optional(),
+  })
+  .strict()
+
+export const StrategyVisibilityReadSchema =
+  _StrategyVisibilityReadRawSchema as unknown as z.ZodType<
+    Components['schemas']['StrategyVisibilityRead']
+  >
+
 const _SubscriptionsStatsRawSchema = z
   .object({
     per_topic: z.record(z.string(), z.number().int()),
@@ -2704,6 +2723,17 @@ const _RevokeScopeGrantBodyRawSchema = z
 export const RevokeScopeGrantBodySchema = _RevokeScopeGrantBodyRawSchema as unknown as z.ZodType<
   Components['schemas']['RevokeScopeGrantBody']
 >
+
+const _StrategyVisibilityBodyRawSchema = z
+  .object({
+    show_builtin: z.boolean(),
+  })
+  .strict()
+
+export const StrategyVisibilityBodySchema =
+  _StrategyVisibilityBodyRawSchema as unknown as z.ZodType<
+    Components['schemas']['StrategyVisibilityBody']
+  >
 
 const _TrailingStopCreateBodyRawSchema = z
   .object({
@@ -4170,6 +4200,23 @@ export const StrategyListResponseSchema = _StrategyListResponseRawSchema as unkn
   Components['schemas']['StrategyListResponse']
 >
 
+const _StrategyVisibilityResponseRawSchema = z
+  .object({
+    type: z.literal('strategy_visibility_response'),
+    sequence_id: z.number().int(),
+    public_id: z.string(),
+    timestamp: z.iso.datetime(),
+    session_id: z.string(),
+    topic: z.string().nullable().optional(),
+    payload: StrategyVisibilityReadSchema,
+  })
+  .strict()
+
+export const StrategyVisibilityResponseSchema =
+  _StrategyVisibilityResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['StrategyVisibilityResponse']
+  >
+
 const _DbStatsDataRawSchema = z
   .object({
     type: z.literal('db_stats'),
@@ -5009,6 +5056,23 @@ const _RevokeScopeGrantCommandRawSchema = z
 export const RevokeScopeGrantCommandSchema =
   _RevokeScopeGrantCommandRawSchema as unknown as z.ZodType<
     Components['schemas']['RevokeScopeGrantCommand']
+  >
+
+const _UpdateStrategyVisibilityCommandRawSchema = z
+  .object({
+    type: z.literal('update_strategy_visibility_command').optional(),
+    sequence_id: z.number().int(),
+    public_id: z.string(),
+    timestamp: z.iso.datetime(),
+    session_id: z.string(),
+    topic: z.string().nullable().optional(),
+    payload: StrategyVisibilityBodySchema,
+  })
+  .strict()
+
+export const UpdateStrategyVisibilityCommandSchema =
+  _UpdateStrategyVisibilityCommandRawSchema as unknown as z.ZodType<
+    Components['schemas']['UpdateStrategyVisibilityCommand']
   >
 
 const _TrailingStopCreateCommandRawSchema = z
@@ -7125,6 +7189,7 @@ export type SettingRead = Components['schemas']['SettingRead']
 export type SignalData = Components['schemas']['SignalData']
 export type SignalDiffEntry = Components['schemas']['SignalDiffEntry']
 export type StrategyProcess = Components['schemas']['StrategyProcess']
+export type StrategyVisibilityRead = Components['schemas']['StrategyVisibilityRead']
 export type SubscriptionsStats = Components['schemas']['SubscriptionsStats']
 export type TableStatsItem = Components['schemas']['TableStatsItem']
 export type TokenResponse = Components['schemas']['TokenResponse']
@@ -7176,6 +7241,7 @@ export type ProcessConfigScopeBody = Components['schemas']['ProcessConfigScopeBo
 export type CreateScopeGrantBody = Components['schemas']['CreateScopeGrantBody']
 export type HandoverScopeGrantBody = Components['schemas']['HandoverScopeGrantBody']
 export type RevokeScopeGrantBody = Components['schemas']['RevokeScopeGrantBody']
+export type StrategyVisibilityBody = Components['schemas']['StrategyVisibilityBody']
 export type TrailingStopCreateBody = Components['schemas']['TrailingStopCreateBody']
 export type TrailingStopCancelBody = Components['schemas']['TrailingStopCancelBody']
 export type CreateWalletBody = Components['schemas']['CreateWalletBody']
@@ -7273,6 +7339,7 @@ export type SettingListResponse = Components['schemas']['SettingListResponse']
 export type SettingResponse = Components['schemas']['SettingResponse']
 export type SignalListResponse = Components['schemas']['SignalListResponse']
 export type StrategyListResponse = Components['schemas']['StrategyListResponse']
+export type StrategyVisibilityResponse = Components['schemas']['StrategyVisibilityResponse']
 export type DbStatsData = Components['schemas']['DbStatsData']
 export type TracemallocStateResponse = Components['schemas']['TracemallocStateResponse']
 export type TrailingStopStateResponse = Components['schemas']['TrailingStopStateResponse']
@@ -7324,6 +7391,8 @@ export type ProcessConfigScopeRequest = Components['schemas']['ProcessConfigScop
 export type CreateScopeGrantCommand = Components['schemas']['CreateScopeGrantCommand']
 export type HandoverScopeGrantCommand = Components['schemas']['HandoverScopeGrantCommand']
 export type RevokeScopeGrantCommand = Components['schemas']['RevokeScopeGrantCommand']
+export type UpdateStrategyVisibilityCommand =
+  Components['schemas']['UpdateStrategyVisibilityCommand']
 export type TrailingStopCreateCommand = Components['schemas']['TrailingStopCreateCommand']
 export type TrailingStopCancelCommand = Components['schemas']['TrailingStopCancelCommand']
 export type CreateWalletCommand = Components['schemas']['CreateWalletCommand']

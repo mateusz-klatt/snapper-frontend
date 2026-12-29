@@ -16,7 +16,10 @@
     "clearFilters": "Очистити фільтри",
     "emptyTitle": "Стратегії не налаштовано",
     "emptyCanManage": "Зареєструйте стратегію, щоб почати алгоритмічну торгівлю",
-    "emptyViewer": "Стратегії ще не налаштовано"
+    "emptyViewer": "Стратегії ще не налаштовано",
+    "showBuiltin": "Показувати вбудовані стратегії",
+    "showBuiltinHiddenCount": "Показувати вбудовані стратегії ({{count}} приховано)",
+    "visibilityUpdateFailed": "Не вдалося оновити видимість стратегій: {{message}}"
   },
   "confirm": {
     "startTitle": "Запустити {{name}}",

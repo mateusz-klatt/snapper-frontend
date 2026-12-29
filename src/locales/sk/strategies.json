@@ -16,7 +16,10 @@
     "clearFilters": "Vymazať filtre",
     "emptyTitle": "Žiadne stratégie nie sú nakonfigurované",
     "emptyCanManage": "Registrujte stratégiu na začatie algoritmického obchodovania",
-    "emptyViewer": "Zatiaľ neboli nakonfigurované žiadne stratégie"
+    "emptyViewer": "Zatiaľ neboli nakonfigurované žiadne stratégie",
+    "showBuiltin": "Zobraziť vstavané stratégie",
+    "showBuiltinHiddenCount": "Zobraziť vstavané stratégie ({{count}} skryté)",
+    "visibilityUpdateFailed": "Nepodarilo sa aktualizovať viditeľnosť stratégií: {{message}}"
   },
   "confirm": {
     "startTitle": "Spustiť {{name}}",

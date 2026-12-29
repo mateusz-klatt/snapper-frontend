@@ -63,6 +63,7 @@ export const StrategyLaunchModal: React.FC<Readonly<StrategyLaunchModalProps>> =
     [templates]
   )
   const [selectedTemplate, setSelectedTemplate] = useState<string>('')
+  const [templateSelectionCleared, setTemplateSelectionCleared] = useState(false)
   const [processName, setProcessName] = useState<string>('')
   const [strategyName, setStrategyName] = useState<string>('')
   const [executionMode, setExecutionMode] = useState<'thread' | 'process'>('thread')
@@ -115,6 +116,7 @@ export const StrategyLaunchModal: React.FC<Readonly<StrategyLaunchModalProps>> =
   useEffect(() => {
     if (!open) {
       setSelectedTemplate('')
+      setTemplateSelectionCleared(false)
       setProcessName('')
       setStrategyName('')
       setExecutionMode('thread')
@@ -129,11 +131,27 @@ export const StrategyLaunchModal: React.FC<Readonly<StrategyLaunchModalProps>> =
     }
 
     const head = templates[0]
+    const stillAvailable =
+      selectedTemplate !== '' && templates.some(template => template.name === selectedTemplate)
 
-    if (!selectedTemplate && head !== undefined) {
+    if (selectedTemplate && !stillAvailable) {
+      setSelectedTemplate('')
+      setTemplateSelectionCleared(true)
+      setProcessName('')
+      setStrategyName('')
+      setAutostart(false)
+      setStartImmediately(false)
+      setOperatorId('')
+      setWalletId('')
+      setReferenceValues({})
+
+      return
+    }
+
+    if (!selectedTemplate && !templateSelectionCleared && head !== undefined) {
       setSelectedTemplate(head.name)
     }
-  }, [open, selectedTemplate, templates])
+  }, [open, selectedTemplate, templateSelectionCleared, templates])
   useEffect(() => {
     if (!selectedTemplate) {
       return
@@ -152,10 +170,14 @@ export const StrategyLaunchModal: React.FC<Readonly<StrategyLaunchModalProps>> =
     }
   }, [selectedTemplate, defaultStrategyName, processName, strategyName])
 
+  const selectedTemplateValid =
+    selectedTemplate !== '' && templates.some(template => template.name === selectedTemplate)
+
   const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
 
-    if (!hasPermission(Permission.CONFIGURE_STRATEGIES) || readOnly) return
+    if (!hasPermission(Permission.CONFIGURE_STRATEGIES) || readOnly || !selectedTemplateValid)
+      return
 
     const canStartNow = hasPermission(Permission.START_STRATEGIES) && !readOnly
 
@@ -237,6 +259,7 @@ export const StrategyLaunchModal: React.FC<Readonly<StrategyLaunchModalProps>> =
               id='strategy-template'
               value={selectedTemplate}
               onChange={e => {
+                setTemplateSelectionCleared(false)
                 setSelectedTemplate(e.target.value)
                 setProcessName('')
                 setStrategyName('')
@@ -408,7 +431,7 @@ export const StrategyLaunchModal: React.FC<Readonly<StrategyLaunchModalProps>> =
                 isSubmitting ||
                 processSchema.isLoading ||
                 !!processSchema.error ||
-                !selectedTemplate ||
+                !selectedTemplateValid ||
                 !processName.trim() ||
                 !strategyName.trim() ||
                 scopeBlocked ||

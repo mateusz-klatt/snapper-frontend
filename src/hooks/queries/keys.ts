@@ -45,6 +45,7 @@ export const queryKeys = {
   configuredProcesses: (asOf: string | null) => ['processes', 'configured', asOf] as const,
   processSummary: (asOf: string | null) => ['processes', 'summary', asOf] as const,
   strategies: (asOf: string | null) => ['strategies', asOf] as const,
+  strategyVisibility: ['strategies', 'visibility'] as const,
   processSchema: (name: string) => ['processes', 'schema', name] as const,
   processRuns: (name?: string, limit?: number, asOf?: string | null) =>
     ['processes', 'runs', name ?? 'all', limit ?? 50, asOf] as const,

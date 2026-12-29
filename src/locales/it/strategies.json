@@ -16,7 +16,10 @@
     "clearFilters": "Cancella filtri",
     "emptyTitle": "Nessuna strategia configurata",
     "emptyCanManage": "Registra una strategia per avviare il trading algoritmico",
-    "emptyViewer": "Nessuna strategia è ancora stata configurata"
+    "emptyViewer": "Nessuna strategia è ancora stata configurata",
+    "showBuiltin": "Mostra strategie integrate",
+    "showBuiltinHiddenCount": "Mostra strategie integrate ({{count}} nascoste)",
+    "visibilityUpdateFailed": "Impossibile aggiornare la visibilità delle strategie: {{message}}"
   },
   "confirm": {
     "startTitle": "Avvia {{name}}",

@@ -16,7 +16,10 @@
     "clearFilters": "נקה מסננים",
     "emptyTitle": "לא הוגדרו אסטרטגיות",
     "emptyCanManage": "רשום אסטרטגיה כדי להתחיל מסחר אלגוריתמי",
-    "emptyViewer": "עדיין לא הוגדרו אסטרטגיות"
+    "emptyViewer": "עדיין לא הוגדרו אסטרטגיות",
+    "showBuiltin": "הצג אסטרטגיות מובנות",
+    "showBuiltinHiddenCount": "הצג אסטרטגיות מובנות ({{count}} מוסתרות)",
+    "visibilityUpdateFailed": "עדכון תצוגת האסטרטגיות נכשל: {{message}}"
   },
   "confirm": {
     "startTitle": "התחל {{name}}",

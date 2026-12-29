@@ -16,7 +16,10 @@
     "clearFilters": "Clear filters",
     "emptyTitle": "No strategies configured",
     "emptyCanManage": "Register a strategy to start algorithmic trading",
-    "emptyViewer": "No strategies have been configured yet"
+    "emptyViewer": "No strategies have been configured yet",
+    "showBuiltin": "Show built-in strategies",
+    "showBuiltinHiddenCount": "Show built-in strategies ({{count}} hidden)",
+    "visibilityUpdateFailed": "Failed to update strategy visibility: {{message}}"
   },
   "confirm": {
     "startTitle": "Start {{name}}",

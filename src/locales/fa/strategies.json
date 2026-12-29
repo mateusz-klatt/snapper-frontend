@@ -16,7 +16,10 @@
     "clearFilters": "پاک کردن فیلترها",
     "emptyTitle": "استراتژی پیکربندی نشده است",
     "emptyCanManage": "برای شروع معاملات الگوریتمی یک استراتژی ثبت کنید",
-    "emptyViewer": "هنوز هیچ استراتژی پیکربندی نشده است"
+    "emptyViewer": "هنوز هیچ استراتژی پیکربندی نشده است",
+    "showBuiltin": "نمایش استراتژی‌های داخلی",
+    "showBuiltinHiddenCount": "نمایش استراتژی‌های داخلی ({{count}} پنهان)",
+    "visibilityUpdateFailed": "به‌روزرسانی نمایش استراتژی‌ها ناموفق بود: {{message}}"
   },
   "confirm": {
     "startTitle": "شروع {{name}}",
