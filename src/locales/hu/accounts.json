@@ -99,6 +99,13 @@
       "notAssigned": "Módszer nincs hozzárendelve",
       "unknown": "Ismeretlen módszer"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Az első adatlekérés megtörtént. Az eredmény a következő lekéréskor érkezik",
+      "borrowingVerification": "Először a Kraken kölcsönoldalát kell ellenőrizni",
+      "leveragedActivity": "A tőkeáttételes ügyleteket még nem hasonlítjuk össze",
+      "unsupportedLedgerEntry": "Egy Kraken-bejegyzés még nem szerepel az egyeztetésben",
+      "incompleteLedgerHistory": "A Kraken előzményei még hiányosak"
+    },
     "statusTooltip": {
       "reconciled": "Módszer: {{method}}. A hiteles egyeztetési bizonyítékok egyeznek.",
       "driftDetected": "Módszer: {{method}}. A hiteles egyeztetési bizonyítékok eltérést találtak.",

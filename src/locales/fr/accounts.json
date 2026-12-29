@@ -99,6 +99,13 @@
       "notAssigned": "Méthode non assignée",
       "unknown": "Méthode inconnue"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Premier relevé terminé, résultat au prochain",
+      "borrowingVerification": "La page des prêts de Kraken doit être vérifiée en premier",
+      "leveragedActivity": "Les opérations avec effet de levier ne sont pas encore comparées",
+      "unsupportedLedgerEntry": "Une écriture chez Kraken n’est pas encore prise en compte",
+      "incompleteLedgerHistory": "L’historique de Kraken est encore incomplet"
+    },
     "statusTooltip": {
       "reconciled": "Méthode : {{method}}. Les preuves de rapprochement faisant autorité correspondent.",
       "driftDetected": "Méthode : {{method}}. Les preuves de rapprochement faisant autorité ont révélé une incohérence.",

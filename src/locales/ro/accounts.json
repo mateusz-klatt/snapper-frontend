@@ -99,6 +99,13 @@
       "notAssigned": "Metodă nealocată",
       "unknown": "Metodă necunoscută"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Prima citire s-a încheiat. Rezultatul va fi disponibil la următoarea citire",
+      "borrowingVerification": "Trebuie verificată mai întâi pagina de împrumuturi de la Kraken",
+      "leveragedActivity": "Tranzacțiile cu efect de levier nu sunt încă comparate",
+      "unsupportedLedgerEntry": "O înregistrare de la Kraken nu este încă inclusă",
+      "incompleteLedgerHistory": "Istoricul Kraken nu este încă complet"
+    },
     "statusTooltip": {
       "reconciled": "Metodă: {{method}}. Dovezile de reconciliere cu caracter de autoritate s-au potrivit.",
       "driftDetected": "Metodă: {{method}}. Dovezile de reconciliere cu caracter de autoritate au găsit o neconcordanță.",

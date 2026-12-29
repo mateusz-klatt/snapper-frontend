@@ -99,6 +99,13 @@
       "notAssigned": "Метод не призначено",
       "unknown": "Невідомий метод"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Перше зчитування завершено. Результат буде під час наступного зчитування",
+      "borrowingVerification": "Спочатку потрібно перевірити сторінку позик на Kraken",
+      "leveragedActivity": "Угоди з кредитним плечем поки що не порівнюються",
+      "unsupportedLedgerEntry": "Один запис на Kraken ще не охоплено звіркою",
+      "incompleteLedgerHistory": "Історія операцій на Kraken ще неповна"
+    },
     "statusTooltip": {
       "reconciled": "Метод: {{method}}. Достовірні дані звірки збіглися.",
       "driftDetected": "Метод: {{method}}. У достовірних даних звірки виявлено розбіжність.",

@@ -99,6 +99,13 @@
       "notAssigned": "Metodas nepriskirtas",
       "unknown": "Nežinomas metodas"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Pirmasis nuskaitymas baigtas. Rezultatas bus per kitą nuskaitymą",
+      "borrowingVerification": "Pirmiausia reikia patikrinti „Kraken“ paskolų puslapį",
+      "leveragedActivity": "Sandoriai su finansiniu svertu dar nelyginami",
+      "unsupportedLedgerEntry": "Vienas „Kraken“ įrašas dar neįtrauktas",
+      "incompleteLedgerHistory": "„Kraken“ istorija dar neišsami"
+    },
     "statusTooltip": {
       "reconciled": "Metodas: {{method}}. Patikimi suderinimo įrodymai sutapo.",
       "driftDetected": "Metodas: {{method}}. Patikimi suderinimo įrodymai atskleidė neatitikimą.",

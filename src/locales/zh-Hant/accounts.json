@@ -99,6 +99,13 @@
       "notAssigned": "未指派方法",
       "unknown": "未知方法"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "已完成首次讀取，下次讀取時會顯示結果",
+      "borrowingVerification": "須先查看 Kraken 的借款頁面",
+      "leveragedActivity": "槓桿交易尚未納入比對",
+      "unsupportedLedgerEntry": "Kraken 有一筆記錄尚未納入對帳",
+      "incompleteLedgerHistory": "Kraken 的歷史記錄尚不完整"
+    },
     "statusTooltip": {
       "reconciled": "方法：{{method}}。權威對帳證據相符。",
       "driftDetected": "方法：{{method}}。權威對帳證據發現不一致。",

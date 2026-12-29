@@ -99,6 +99,13 @@
       "notAssigned": "Δεν έχει εκχωρηθεί μέθοδος",
       "unknown": "Άγνωστη μέθοδος"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Ολοκληρώθηκε η πρώτη λήψη στοιχείων. Το αποτέλεσμα θα φανεί στην επόμενη",
+      "borrowingVerification": "Πρέπει πρώτα να ελεγχθεί η σελίδα δανείων του Kraken",
+      "leveragedActivity": "Οι συναλλαγές με μόχλευση δεν συγκρίνονται ακόμη",
+      "unsupportedLedgerEntry": "Μια εγγραφή στο Kraken δεν καλύπτεται ακόμη",
+      "incompleteLedgerHistory": "Το ιστορικό του Kraken δεν είναι ακόμη πλήρες"
+    },
     "statusTooltip": {
       "reconciled": "Μέθοδος: {{method}}. Τα έγκυρα αποδεικτικά συμφωνίας ταυτίζονται.",
       "driftDetected": "Μέθοδος: {{method}}. Τα έγκυρα αποδεικτικά συμφωνίας βρήκαν αναντιστοιχία.",

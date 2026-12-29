@@ -99,6 +99,13 @@
       "notAssigned": "Njia haijatolewa",
       "unknown": "Njia isiyojulikana"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Usomaji wa kwanza umekamilika. Matokeo yatapatikana kwenye usomaji unaofuata",
+      "borrowingVerification": "Ukurasa wa mikopo wa Kraken lazima ukaguliwe kwanza",
+      "leveragedActivity": "Miamala yenye kiinua mtaji bado hailinganishwi",
+      "unsupportedLedgerEntry": "Kuna ingizo kwenye Kraken ambalo bado halijajumuishwa",
+      "incompleteLedgerHistory": "Historia ya akaunti kwenye Kraken bado haijakamilika"
+    },
     "statusTooltip": {
       "reconciled": "Njia: {{method}}. Uthibitisho rasmi wa upatanisho ulingana.",
       "driftDetected": "Njia: {{method}}. Uthibitisho rasmi wa upatanisho ulipata hitilafu ya kutolingana.",

@@ -99,6 +99,13 @@
       "notAssigned": "Kaedah tidak diperuntukkan",
       "unknown": "Kaedah tidak diketahui"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Bacaan pertama selesai, hasilnya diperoleh pada bacaan seterusnya",
+      "borrowingVerification": "Halaman pinjaman Kraken perlu disemak dahulu",
+      "leveragedActivity": "Dagangan berleveraj belum dibandingkan",
+      "unsupportedLedgerEntry": "Ada catatan di Kraken yang belum dirangkumi",
+      "incompleteLedgerHistory": "Sejarah akaun di Kraken belum lengkap"
+    },
     "statusTooltip": {
       "reconciled": "Kaedah: {{method}}. Bukti penyelarasan sahih sepadan.",
       "driftDetected": "Kaedah: {{method}}. Bukti penyelarasan sahih mendapati ketidakpadanan.",

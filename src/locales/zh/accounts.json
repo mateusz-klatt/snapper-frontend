@@ -99,6 +99,13 @@
       "notAssigned": "未分配方法",
       "unknown": "未知方法"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "已完成首次读取，下次读取时将显示结果",
+      "borrowingVerification": "需先查看 Kraken 的借款页面",
+      "leveragedActivity": "杠杆交易暂未纳入对比",
+      "unsupportedLedgerEntry": "Kraken 有一条记录尚未纳入对账",
+      "incompleteLedgerHistory": "Kraken 的历史记录尚不完整"
+    },
     "statusTooltip": {
       "reconciled": "方法：{{method}}。权威对账证据相符。",
       "driftDetected": "方法：{{method}}。权威对账证据发现不一致。",

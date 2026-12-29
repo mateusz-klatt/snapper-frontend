@@ -99,6 +99,13 @@
       "notAssigned": "Մեթոդը նշանակված չէ",
       "unknown": "Անհայտ մեթոդ"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Առաջին ընթերցումն ավարտվել է։ Արդյունքը կհայտնվի հաջորդ ընթերցման ժամանակ",
+      "borrowingVerification": "Նախ պետք է ստուգել Kraken-ի վարկերի էջը",
+      "leveragedActivity": "Լծակով գործարքները դեռ չեն համեմատվում",
+      "unsupportedLedgerEntry": "Kraken-ի գրառումներից մեկը դեռ չի ընդգրկվել",
+      "incompleteLedgerHistory": "Kraken-ի հաշվի պատմությունը դեռ ամբողջական չէ"
+    },
     "statusTooltip": {
       "reconciled": "Մեթոդ՝ {{method}}։ Հեղինակավոր համաձայնեցման ապացույցները համապատասխանում են։",
       "driftDetected": "Մեթոդ՝ {{method}}։ Հեղինակավոր համաձայնեցման ապացույցներում անհամապատասխանություն է հայտնաբերվել։",

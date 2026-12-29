@@ -99,6 +99,13 @@
       "notAssigned": "メソッド未割り当て",
       "unknown": "不明なメソッド"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "初回取得済み。結果は次回の取得時に表示されます",
+      "borrowingVerification": "先にKrakenの借入ページを確認する必要があります",
+      "leveragedActivity": "レバレッジ取引はまだ照合対象外です",
+      "unsupportedLedgerEntry": "Krakenの記録にまだ照合対象外の項目があります",
+      "incompleteLedgerHistory": "Krakenの履歴はまだ揃っていません"
+    },
     "statusTooltip": {
       "reconciled": "メソッド: {{method}}。信頼できる照合エビデンスが一致しました。",
       "driftDetected": "メソッド: {{method}}。信頼できる照合エビデンスに不一致が見つかりました。",

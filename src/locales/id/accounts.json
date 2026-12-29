@@ -99,6 +99,13 @@
       "notAssigned": "Metode belum ditentukan",
       "unknown": "Metode tidak diketahui"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Pembacaan pertama selesai, hasilnya muncul pada pembacaan berikutnya",
+      "borrowingVerification": "Halaman pinjaman di Kraken perlu diperiksa terlebih dahulu",
+      "leveragedActivity": "Transaksi dengan leverage belum dibandingkan",
+      "unsupportedLedgerEntry": "Satu entri di Kraken belum tercakup",
+      "incompleteLedgerHistory": "Riwayat di Kraken belum lengkap"
+    },
     "statusTooltip": {
       "reconciled": "Metode: {{method}}. Bukti rekonsiliasi yang otoritatif cocok.",
       "driftDetected": "Metode: {{method}}. Bukti rekonsiliasi yang otoritatif menemukan ketidakcocokan.",

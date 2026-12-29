@@ -99,6 +99,13 @@
       "notAssigned": "לא הוקצתה שיטה",
       "unknown": "שיטה לא ידועה"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "הקריאה הראשונה הושלמה. התוצאה תתקבל בקריאה הבאה",
+      "borrowingVerification": "יש לבדוק תחילה את עמוד ההלוואות של Kraken",
+      "leveragedActivity": "עסקאות ממונפות עדיין לא נכללות בהשוואה",
+      "unsupportedLedgerEntry": "יש ב-Kraken רישום שטרם נכלל",
+      "incompleteLedgerHistory": "היסטוריית החשבון ב-Kraken עדיין אינה מלאה"
+    },
     "statusTooltip": {
       "reconciled": "שיטה: {{method}}. ראיות התאמה מוסמכות תואמות.",
       "driftDetected": "שיטה: {{method}}. ראיות התאמה מוסמכות מצאו אי-התאמה.",

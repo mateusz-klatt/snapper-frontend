@@ -99,6 +99,13 @@
       "notAssigned": "Metoda nije dodijeljena",
       "unknown": "Nepoznata metoda"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Prvo očitanje je završeno. Rezultat stiže pri sljedećem očitanju",
+      "borrowingVerification": "Najprije treba provjeriti Krakenovu stranicu za zajmove",
+      "leveragedActivity": "Transakcije s finansijskom polugom još se ne porede",
+      "unsupportedLedgerEntry": "Jedna stavka na Krakenu još nije obuhvaćena",
+      "incompleteLedgerHistory": "Historija na Krakenu još nije potpuna"
+    },
     "statusTooltip": {
       "reconciled": "Metoda: {{method}}. Autoritativni dokazi o usklađivanju se podudaraju.",
       "driftDetected": "Metoda: {{method}}. Autoritativni dokazi o usklađivanju su pronašli nepodudarnost.",

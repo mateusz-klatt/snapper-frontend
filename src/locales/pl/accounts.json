@@ -99,6 +99,13 @@
       "notAssigned": "Metoda nieprzypisana",
       "unknown": "Nieznana metoda"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Pierwszy odczyt gotowy, wynik przy następnym",
+      "borrowingVerification": "Najpierw trzeba sprawdzić stronę pożyczek w Krakenie",
+      "leveragedActivity": "Transakcje z dźwignią nie są jeszcze porównywane",
+      "unsupportedLedgerEntry": "Wpis w Krakenie nie jest jeszcze obsługiwany",
+      "incompleteLedgerHistory": "Historia z Krakena nie jest jeszcze pełna"
+    },
     "statusTooltip": {
       "reconciled": "Metoda: {{method}}. Miarodajne dowody uzgadniania są zgodne.",
       "driftDetected": "Metoda: {{method}}. Miarodajne dowody uzgadniania wykazały niezgodność.",

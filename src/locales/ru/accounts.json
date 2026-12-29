@@ -99,6 +99,13 @@
       "notAssigned": "Метод не назначен",
       "unknown": "Неизвестный метод"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Первое считывание завершено. Результат будет при следующем считывании",
+      "borrowingVerification": "Сначала нужно проверить страницу займов на Kraken",
+      "leveragedActivity": "Сделки с кредитным плечом пока не сравниваются",
+      "unsupportedLedgerEntry": "Одна запись на Kraken пока не учитывается при сверке",
+      "incompleteLedgerHistory": "История операций на Kraken пока неполная"
+    },
     "statusTooltip": {
       "reconciled": "Метод: {{method}}. Достоверные данные сверки совпали.",
       "driftDetected": "Метод: {{method}}. В достоверных данных сверки обнаружено несовпадение.",

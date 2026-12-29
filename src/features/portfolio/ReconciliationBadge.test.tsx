@@ -104,6 +104,32 @@ const badgeCases: ReadonlyArray<BadgeCase> = [
     toneClass: 'muted',
   },
   {
+    overrides: { method: 'margin_ledger_replay', error: 'cash_loan_observation_expired' },
+    displayStatus: 'notReconciled',
+    label: "Kraken's loan page has to be checked first",
+    tooltip:
+      "Method: Margin ledger replay. Reconciliation evidence is not complete yet. Kraken's loan page has to be checked first",
+    toneClass: 'muted',
+  },
+  {
+    overrides: { method: 'margin_ledger_replay', error: 'unexpected private details' },
+    displayStatus: 'notReconciled',
+    label: 'Not yet reconciled',
+    tooltip: 'Method: Margin ledger replay. Reconciliation evidence is not complete yet.',
+    toneClass: 'muted',
+  },
+  {
+    overrides: {
+      method: 'margin_ledger_replay',
+      effective_status: 'unsupported',
+      error: 'margin_ledger_replay_not_implemented',
+    },
+    displayStatus: 'unsupported',
+    label: 'Not supported',
+    tooltip: 'Method: Margin ledger replay. Reconciliation is not supported for this account.',
+    toneClass: 'muted',
+  },
+  {
     overrides: { effective_status: 'stale' },
     displayStatus: 'stale',
     label: 'Stale',

@@ -99,6 +99,13 @@
       "notAssigned": "Metod ej tilldelad",
       "unknown": "Okänd metod"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Första avläsningen är klar. Resultatet kommer vid nästa avläsning",
+      "borrowingVerification": "Krakens lånesida behöver kontrolleras först",
+      "leveragedActivity": "Affärer med hävstång jämförs inte ännu",
+      "unsupportedLedgerEntry": "En post hos Kraken omfattas ännu inte",
+      "incompleteLedgerHistory": "Krakens historik är ännu inte komplett"
+    },
     "statusTooltip": {
       "reconciled": "Metod: {{method}}. Auktoritativa avstämningsbevis stämde överens.",
       "driftDetected": "Metod: {{method}}. Auktoritativa avstämningsbevis hittade en bristande överensstämmelse.",

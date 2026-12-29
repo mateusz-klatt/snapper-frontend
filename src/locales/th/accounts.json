@@ -99,6 +99,13 @@
       "notAssigned": "ยังไม่กำหนดวิธีการ",
       "unknown": "ไม่ทราบวิธีการ"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "เก็บข้อมูลครั้งแรกแล้ว ผลจะออกเมื่อเก็บข้อมูลครั้งถัดไป",
+      "borrowingVerification": "ต้องตรวจสอบหน้าสินเชื่อของ Kraken ก่อน",
+      "leveragedActivity": "ยังไม่เปรียบเทียบรายการซื้อขายที่ใช้เลเวอเรจ",
+      "unsupportedLedgerEntry": "มีรายการใน Kraken ที่ยังไม่อยู่ในขอบเขตการเปรียบเทียบ",
+      "incompleteLedgerHistory": "ประวัติใน Kraken ยังไม่ครบถ้วน"
+    },
     "statusTooltip": {
       "reconciled": "วิธี: {{method}} ข้อมูลหลักฐานการกระทบยอดที่เชื่อถือได้ตรงกัน",
       "driftDetected": "วิธี: {{method}} ข้อมูลหลักฐานการกระทบยอดที่เชื่อถือได้พบความไม่ตรงกัน",

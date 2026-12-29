@@ -99,6 +99,13 @@
       "notAssigned": "Metode nav piešķirta",
       "unknown": "Nezināma metode"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Pirmais nolasījums saņemts. Rezultāts būs nākamajā nolasījumā",
+      "borrowingVerification": "Vispirms jāpārbauda Kraken aizdevumu lapa",
+      "leveragedActivity": "Darījumi ar finanšu sviru vēl netiek salīdzināti",
+      "unsupportedLedgerEntry": "Viens Kraken ieraksts vēl nav ietverts saskaņošanā",
+      "incompleteLedgerHistory": "Kraken vēsture vēl nav pilnīga"
+    },
     "statusTooltip": {
       "reconciled": "Metode: {{method}}. Autitatīvi saskaņošanas pierādījumi sakrita.",
       "driftDetected": "Metode: {{method}}. Autitatīvi saskaņošanas pierādījumi atklāja neatbilstību.",

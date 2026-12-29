@@ -99,6 +99,13 @@
       "notAssigned": "Methode nicht zugewiesen",
       "unknown": "Unbekannte Methode"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Erste Abfrage abgeschlossen, Ergebnis bei der nächsten",
+      "borrowingVerification": "Zuerst muss die Kreditseite bei Kraken geprüft werden",
+      "leveragedActivity": "Hebelgeschäfte werden noch nicht abgeglichen",
+      "unsupportedLedgerEntry": "Ein Eintrag bei Kraken ist noch nicht abgedeckt",
+      "incompleteLedgerHistory": "Der Verlauf bei Kraken ist noch unvollständig"
+    },
     "statusTooltip": {
       "reconciled": "Methode: {{method}}. Maßgebliche Abgleichsnachweise stimmten überein.",
       "driftDetected": "Methode: {{method}}. Maßgebliche Abgleichsnachweise ergaben eine Unstimmigkeit.",

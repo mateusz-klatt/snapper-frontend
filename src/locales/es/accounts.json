@@ -99,6 +99,13 @@
       "notAssigned": "Método no asignado",
       "unknown": "Método desconocido"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Primera lectura completada, el resultado llega con la siguiente",
+      "borrowingVerification": "Primero hay que consultar la página de préstamos de Kraken",
+      "leveragedActivity": "Las operaciones con apalancamiento aún no se comparan",
+      "unsupportedLedgerEntry": "Una entrada de Kraken aún no está cubierta",
+      "incompleteLedgerHistory": "El historial de Kraken aún está incompleto"
+    },
     "statusTooltip": {
       "reconciled": "Método: {{method}}. La evidencia de conciliación autorizada coincidió.",
       "driftDetected": "Método: {{method}}. La evidencia de conciliación autorizada encontró una discrepancia.",

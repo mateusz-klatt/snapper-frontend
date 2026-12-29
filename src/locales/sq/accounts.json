@@ -99,6 +99,13 @@
       "notAssigned": "Metoda nuk është caktuar",
       "unknown": "Metodë e panjohur"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Leximi i parë përfundoi. Rezultati del në leximin tjetër",
+      "borrowingVerification": "Së pari duhet kontrolluar faqja e huave në Kraken",
+      "leveragedActivity": "Tregtimet me levë financiare nuk krahasohen ende",
+      "unsupportedLedgerEntry": "Një regjistrim në Kraken nuk mbulohet ende",
+      "incompleteLedgerHistory": "Historiku në Kraken nuk është ende i plotë"
+    },
     "statusTooltip": {
       "reconciled": "Metoda: {{method}}. Dëshmitë autoritare të rakordimit përputhen.",
       "driftDetected": "Metoda: {{method}}. Dëshmitë autoritare të rakordimit gjetën një mospërputhje.",
