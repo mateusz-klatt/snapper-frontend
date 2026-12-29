@@ -114,16 +114,137 @@ describe('loadRoute', () => {
     expect(disconnect).toHaveBeenCalledTimes(1)
   })
 
-  it('caps work even if many chunks are missing', async () => {
+  it('retains failed siblings for Retry when a dialog blocks recovery and the browser caches the import failure', async () => {
+    const chunk = (name: string) => ({
+      name: origin + '/assets/' + name,
+      startTime: 11,
+      responseStatus: 404,
+    })
+    const modal = document.createElement('dialog')
+
+    modal.open = true
+    document.body.append(modal)
+    resources.mockReturnValueOnce([chunk('shared.js'), chunk('modal.js')])
+    await expect(loadRoute(fail)).rejects.toBe(failure)
+    expect(fetchFile).not.toHaveBeenCalled()
+    modal.remove()
+    await expect(loadRoute(fail)).rejects.toBe(failure)
+    expect(fetchFile.mock.calls.map(([path]) => path)).toEqual([
+      '/',
+      '/assets/shared.js',
+      '/assets/modal.js',
+    ])
+    expect(reload).toHaveBeenCalledTimes(1)
+  })
+
+  it('retains shared dependencies across a blocked Orders import and a failed Positions import', async () => {
+    const orders = () => Promise.reject(failure)
+    const positions = () => Promise.reject(failure)
+    const missing = (file: string) => ({
+      name: origin + '/assets/' + file + '.js',
+      startTime: 11,
+      responseStatus: 404,
+    })
+
+    document.body.innerHTML = '<dialog open></dialog>'
+    resources.mockReturnValueOnce([missing('modal'), missing('nested')])
+    await expect(loadRoute(orders)).rejects.toBe(failure)
+    expect(fetchFile).not.toHaveBeenCalled()
+    document.body.replaceChildren()
+    location.href = origin + '/#positions'
+    resources.mockReturnValueOnce([missing('positions'), missing('modal')])
+    await expect(loadRoute(positions)).rejects.toBe(failure)
+    expect(fetchFile.mock.calls.map(([path]) => path)).toEqual([
+      '/',
+      '/assets/positions.js',
+      '/assets/modal.js',
+      '/assets/nested.js',
+    ])
+    expect(reload).toHaveBeenCalledTimes(1)
+  })
+
+  it('keeps new failures ahead of a full set remembered from another route', async () => {
+    const missing = (file: string) => ({
+      name: origin + '/assets/' + file + '.js',
+      startTime: 11,
+      responseStatus: 404,
+    })
+
+    document.body.innerHTML = '<dialog open></dialog>'
+    resources.mockReturnValueOnce(Array.from({ length: 44 }, (_, i) => missing(String(i))))
+    await expect(loadRoute(fail)).rejects.toBe(failure)
+    document.body.replaceChildren()
+    location.href = origin + '/#positions'
+    resources.mockReturnValueOnce([missing('positions')])
+    await expect(loadRoute(() => Promise.reject(failure))).rejects.toBe(failure)
+    expect(fetchFile).toHaveBeenCalledTimes(40)
+    expect(fetchFile).toHaveBeenNthCalledWith(2, '/assets/positions.js', expect.anything())
+    expect(reload).toHaveBeenCalledTimes(1)
+  })
+
+  it('includes a second missing script reported just after the first rejection', async () => {
+    const disconnect = vi.fn()
+
+    vi.stubGlobal(
+      'PerformanceObserver',
+      class {
+        disconnect = disconnect
+        constructor(private readonly callback: (list: { getEntries: () => unknown[] }) => void) {}
+        observe() {
+          window.setTimeout(() => {
+            if (!disconnect.mock.calls.length) {
+              this.callback({
+                getEntries: () => [
+                  { name: origin + '/assets/late.js', startTime: 11, responseStatus: 404 },
+                ],
+              })
+            }
+          }, 10)
+        }
+        takeRecords() {
+          return [{ name: origin + '/assets/immediate.js', startTime: 11, responseStatus: 404 }]
+        }
+      }
+    )
+    await expect(loadRoute(fail)).rejects.toBe(failure)
+    expect(fetchFile.mock.calls.map(([path]) => path)).toEqual([
+      '/',
+      '/assets/late.js',
+      '/assets/immediate.js',
+    ])
+    expect(disconnect).toHaveBeenCalledTimes(1)
+  })
+
+  it('rechecks safety after collecting delayed resources', async () => {
+    resources.mockImplementationOnce(() => {
+      document.body.append(document.createElement('form'))
+
+      return []
+    })
+    await expect(loadRoute(fail)).rejects.toBe(failure)
+    expect(fetchFile).not.toHaveBeenCalled()
+    expect(reload).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    [17, 18],
+    [20, 21],
+    [50, 40],
+  ])('refreshes up to the request limit for %i missing chunks', async (missing, expected) => {
     resources.mockReturnValue(
-      Array.from({ length: 20 }, (_, i) => ({
+      Array.from({ length: missing }, (_, i) => ({
         name: origin + '/assets/' + i + '.js',
         startTime: 11,
         responseStatus: 404,
       }))
     )
     await expect(loadRoute(fail)).rejects.toBe(failure)
-    expect(fetchFile).toHaveBeenCalledTimes(12)
+    expect(fetchFile).toHaveBeenCalledTimes(expected)
+    expect(fetchFile).toHaveBeenLastCalledWith(
+      '/assets/' + (expected - 2) + '.js',
+      expect.anything()
+    )
+    expect(reload).toHaveBeenCalledTimes(1)
   })
 
   it.each([
