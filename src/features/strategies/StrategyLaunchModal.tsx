@@ -129,6 +129,16 @@ export const StrategyLaunchModal: React.FC<Readonly<StrategyLaunchModalProps>> =
     }
 
     const head = templates[0]
+    const stillAvailable =
+      selectedTemplate !== '' && templates.some(template => template.name === selectedTemplate)
+
+    if (selectedTemplate && !stillAvailable) {
+      setSelectedTemplate(head?.name ?? '')
+      setProcessName('')
+      setStrategyName('')
+
+      return
+    }
 
     if (!selectedTemplate && head !== undefined) {
       setSelectedTemplate(head.name)
@@ -152,10 +162,14 @@ export const StrategyLaunchModal: React.FC<Readonly<StrategyLaunchModalProps>> =
     }
   }, [selectedTemplate, defaultStrategyName, processName, strategyName])
 
+  const selectedTemplateValid =
+    selectedTemplate !== '' && templates.some(template => template.name === selectedTemplate)
+
   const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
 
-    if (!hasPermission(Permission.CONFIGURE_STRATEGIES) || readOnly) return
+    if (!hasPermission(Permission.CONFIGURE_STRATEGIES) || readOnly || !selectedTemplateValid)
+      return
 
     const canStartNow = hasPermission(Permission.START_STRATEGIES) && !readOnly
 
@@ -408,7 +422,7 @@ export const StrategyLaunchModal: React.FC<Readonly<StrategyLaunchModalProps>> =
                 isSubmitting ||
                 processSchema.isLoading ||
                 !!processSchema.error ||
-                !selectedTemplate ||
+                !selectedTemplateValid ||
                 !processName.trim() ||
                 !strategyName.trim() ||
                 scopeBlocked ||

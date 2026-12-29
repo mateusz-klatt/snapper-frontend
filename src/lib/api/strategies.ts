@@ -10,6 +10,8 @@ import type {
   StrategyVisibilityResponse,
 } from '../../types/api'
 
+export const STRATEGIES_SHOW_BUILTIN_SETTING_KEY = 'strategies_show_builtin'
+
 export async function getStrategies(includeHidden = false): Promise<StrategyListResponse> {
   const query = includeHidden ? '?include_hidden=true' : ''
   const data = await apiClient.getJSON(`/api/strategies${query}`)

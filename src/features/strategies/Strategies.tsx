@@ -217,7 +217,7 @@ export const Strategies: React.FC = () => {
   const { data: strategiesData, isLoading } = useStrategies()
   const { data: visibilityData } = useStrategyVisibility()
   const setStrategyVisibility = useSetStrategyVisibility()
-  const showBuiltin = visibilityData?.payload.show_builtin ?? true
+  const showBuiltin = visibilityData?.payload.show_builtin ?? null
   const hiddenBuiltinCount = useMemo(
     () =>
       new Set([
@@ -619,6 +619,10 @@ export const Strategies: React.FC = () => {
   })
 
   const handleToggleShowBuiltin = (): void => {
+    if (showBuiltin === null) {
+      return
+    }
+
     runIfAllowed([Permission.CONFIGURE_STRATEGIES], () => {
       setStrategyVisibility.mutate(!showBuiltin, {
         onError: (error: Error) => {
@@ -676,7 +680,7 @@ export const Strategies: React.FC = () => {
           ]}
           className='max-w-48'
         />
-        {canConfigure && (
+        {canConfigure && showBuiltin !== null && (
           <button
             type='button'
             role='switch'

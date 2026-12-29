@@ -5998,9 +5998,7 @@ export interface Operations {
     };
     list_configured_processes_api_processes_configured_get: {
         parameters: {
-            query?: {
-                include_hidden?: boolean;
-            };
+            query?: never;
             header?: never;
             path?: never;
             cookie?: never;
@@ -6013,14 +6011,6 @@ export interface Operations {
                 };
                 content: {
                     "application/json": Components["schemas"]["ConfiguredProcessesResponse"];
-                };
-            };
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": Components["schemas"]["HTTPValidationError"];
                 };
             };
         };

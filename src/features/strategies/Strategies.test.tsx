@@ -2242,7 +2242,7 @@ describe('Strategies', () => {
       )
     })
 
-    it('shows the default label when built-in strategies are visible', async () => {
+    it('hides the switch when visibility state is pending or unavailable', async () => {
       const { useStrategies, useStrategyVisibility } =
         await import('../../hooks/queries/strategies')
 
@@ -2253,6 +2253,40 @@ describe('Strategies', () => {
       } as never)
       vi.mocked(useStrategyVisibility).mockReturnValue({
         data: null,
+        isLoading: false,
+      } as never)
+      renderWithProviders(<Strategies />)
+      expect(screen.queryByTestId('toggle-show-builtin-strategies')).not.toBeInTheDocument()
+      expect(mockSetStrategyVisibility).not.toHaveBeenCalled()
+    })
+
+    it('shows the default label when built-in strategies are visible', async () => {
+      const { useStrategies, useStrategyVisibility } =
+        await import('../../hooks/queries/strategies')
+
+      vi.mocked(useStrategies).mockReturnValue({
+        data: makeListEnvelope('strategy_list', []),
+        isLoading: false,
+        refetch: vi.fn(),
+      } as never)
+      vi.mocked(useStrategyVisibility).mockReturnValue({
+        data: {
+          type: 'strategy_visibility_response',
+          sequence_id: 1,
+          public_id: 'vis-res-on',
+          timestamp: '2026-12-29T15:00:00Z',
+          session_id: 'sid',
+          payload: {
+            type: 'strategy_visibility',
+            sequence_id: 1,
+            public_id: 'vis-on',
+            timestamp: '2026-12-29T15:00:00Z',
+            session_id: 'sid',
+            show_builtin: true,
+            hidden_strategy_names: [],
+            hidden_template_names: [],
+          },
+        },
         isLoading: false,
       } as never)
       renderWithProviders(<Strategies />)

@@ -35,11 +35,11 @@ export const useSetStrategyVisibility = () => {
 
   return useMutation({
     mutationFn: (showBuiltin: boolean) => setStrategyVisibility({ show_builtin: showBuiltin }),
-    onSuccess: data => {
-      queryClient.setQueryData(queryKeys.strategyVisibility, data)
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: queryKeys.strategyVisibility })
       void queryClient.invalidateQueries({ queryKey: queryKeys.strategiesAll })
       void queryClient.invalidateQueries({ queryKey: queryKeys.availableProcesses })
-      void queryClient.invalidateQueries({ queryKey: queryKeys.configuredProcessesAll })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.settingsAll })
     },
   })
 }

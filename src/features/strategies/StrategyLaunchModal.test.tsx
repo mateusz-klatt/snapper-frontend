@@ -995,4 +995,50 @@ describe('StrategyLaunchModal', () => {
     })
     expect(screen.queryByText('Scope')).toBeFalsy()
   })
+
+  it('clears selection and disables submit if the selected template disappears on refresh', async () => {
+    const initialTemplates = [
+      {
+        type: 'available_process' as const,
+        session_id: 'sid',
+        sequence_id: 1,
+        public_id: 't1',
+        timestamp: '2026-12-29T15:00:00Z',
+        name: 'strategy_rsi',
+        class_path: 'snapper.strategies.rsi.RSIReversion',
+        method: 'start',
+        description: 'RSI',
+        lifecycle: 'long_running' as const,
+        role: 'strategy' as const,
+        tags: ['strategy'],
+        parameters_schema: null,
+      },
+    ]
+    const { rerender } = renderWithProviders(
+      <StrategyLaunchModal
+        open={true}
+        onClose={mockOnClose}
+        templates={initialTemplates}
+        onSubmit={mockOnSubmit}
+      />
+    )
+
+    await waitFor(() => {
+      expect(screen.getByLabelText(/Strategy template/i)).toHaveValue('strategy_rsi')
+    })
+
+    rerender(
+      <StrategyLaunchModal
+        open={true}
+        onClose={mockOnClose}
+        templates={[]}
+        onSubmit={mockOnSubmit}
+      />
+    )
+
+    await waitFor(() => {
+      expect(screen.getByText(/No strategy templates registered/i)).toBeInTheDocument()
+    })
+    expect(mockOnSubmit).not.toHaveBeenCalled()
+  })
 })
