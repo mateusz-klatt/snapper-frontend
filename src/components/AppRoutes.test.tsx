@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
 import { AppRoutes } from './AppRoutes'
+import * as recovery from '../lib/recoverRoute'
 
 vi.mock('./auth/ProtectedRoute', () => ({
   default: ({ children }: { children: ReactNode }) => <>{children}</>,
@@ -78,6 +79,31 @@ const renderWithProviders = (ui: ReactNode): ReturnType<typeof render> => {
 describe('AppRoutes', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+  })
+  it.each(['retry', 'switch'])('can %s after a rejected lazy import', async action => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+    const loader = vi
+      .spyOn(recovery, 'loadRoute')
+      .mockRejectedValueOnce(new Error('Offline import'))
+
+    try {
+      const { rerender } = render(<AppRoutes activeTab='orders' />)
+
+      await screen.findByText('Offline import')
+
+      if (action === 'retry') {
+        fireEvent.click(screen.getByRole('button'))
+      } else {
+        rerender(<AppRoutes activeTab='positions' />)
+        await screen.findByTestId('positions')
+        rerender(<AppRoutes activeTab='orders' />)
+      }
+
+      expect(await screen.findByTestId('orders')).toBeTruthy()
+    } finally {
+      loader.mockRestore()
+      consoleError.mockRestore()
+    }
   })
   it.each([
     { activeTab: 'overview', testId: 'overview', label: 'Overview' },
