@@ -353,9 +353,9 @@ describe('futures-keeper API client', () => {
     ).toEqual({ kind: 'binding_stale', errorCode: 'binding_stale' })
     expect(
       classifyFuturesKeeperError(
-        new APIError('halt', 409, 'Conflict', { error_code: 'live_halt_active' })
+        new APIError('halt', 409, 'Conflict', { error_code: 'live_halt_latched' })
       )
-    ).toEqual({ kind: 'live_halt_active', errorCode: 'live_halt_active' })
+    ).toEqual({ kind: 'live_halt_active', errorCode: 'live_halt_latched' })
     expect(
       classifyFuturesKeeperError(
         new APIError('idem', 409, 'Conflict', { error_code: 'request_idempotency_conflict' })

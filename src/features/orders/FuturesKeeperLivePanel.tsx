@@ -377,6 +377,9 @@ export const FuturesKeeperLivePanel: React.FC = () => {
     parsedValidFor <= (selectedContract?.max_valid_seconds ?? 300)
   const estimatedNotional =
     parsedSize !== null && parsedPrice !== null ? parsedSize * parsedPrice : null
+  const maxSize =
+    selectedContract !== null ? Number(selectedContract.max_size) : Number.POSITIVE_INFINITY
+  const sizeExceedsMax = parsedSize !== null && parsedSize > maxSize
   const maxNotional =
     selectedContract !== null ? Number(selectedContract.max_notional_usd) : Number.POSITIVE_INFINITY
   const notionalExceedsCap = estimatedNotional !== null && estimatedNotional > maxNotional
@@ -436,6 +439,7 @@ export const FuturesKeeperLivePanel: React.FC = () => {
     binding !== null &&
     !openBlockedByContract &&
     parsedSize !== null &&
+    !sizeExceedsMax &&
     parsedPrice !== null &&
     !notionalExceedsCap &&
     validForOk &&

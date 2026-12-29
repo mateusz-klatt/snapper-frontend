@@ -296,7 +296,7 @@ export interface ClassifiedFuturesKeeperError {
 
 const CONFLICT_CODES: ReadonlyMap<string, FuturesKeeperActionErrorKind> = new Map([
   ['binding_stale', 'binding_stale'],
-  ['live_halt_active', 'live_halt_active'],
+  ['live_halt_latched', 'live_halt_active'],
   ['switch_off', 'switch_off'],
   ['live_trading_disabled', 'live_trading_disabled'],
   ['bad_settings', 'bad_settings'],

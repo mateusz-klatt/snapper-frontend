@@ -293,6 +293,10 @@ describe('FuturesKeeperLivePanel', () => {
     expect(submitButton).toBeDisabled()
     await userEvent.clear(sizeInput)
     await userEvent.type(sizeInput, '0.002')
+    await userEvent.click(confirmCheckbox)
+    expect(submitButton).toBeDisabled()
+    await userEvent.clear(sizeInput)
+    await userEvent.type(sizeInput, '0.0005')
     expect(confirmCheckbox).not.toBeChecked()
     expect(submitButton).toBeDisabled()
 
@@ -320,7 +324,7 @@ describe('FuturesKeeperLivePanel', () => {
     expect(openSpy.mock.calls[2]?.[0]).toMatchObject({
       instrument: 'ETH-USD-PERP',
       side: 'sell',
-      size: '0.002',
+      size: '0.0005',
       reference_price: '3000',
       valid_for_seconds: 120,
       confirmed_real_money: true,
