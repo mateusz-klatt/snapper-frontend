@@ -166,7 +166,8 @@
       "createFailed": "Penciptaan pesanan gagal",
       "closeWalletUnavailable": "Dompet langsung bagi posisi ini tidak tersedia. Muat semula dompet sebelum menutup.",
       "closePositionUnavailable": "Posisi ini tidak lagi dibuka untuk ditutup.",
-      "closeSizeChanged": "Saiz posisi telah berubah. Semak kuantiti terkini sebelum mengesahkan."
+      "closeSizeChanged": "Saiz posisi telah berubah. Semak kuantiti terkini sebelum mengesahkan.",
+      "closeExceedsPosition": "Kuantiti penutupan tidak boleh melebihi saiz posisi terbuka."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Instrumen ini untuk pemerhatian sahaja — buat pesanan pada instrumen yang boleh melaksanakan pesanan.",
@@ -183,6 +184,6 @@
       "none": "Tiada leveraj"
     },
     "fullValueLimitNote": "Had dompet mengira nilai penuh pesanan.",
-    "fullCloseNote": "Menutup keseluruhan posisi sekaligus mengekalkan P&L yang lengkap."
+    "fullCloseNote": "Dipraisi untuk keseluruhan saiz posisi terbuka."
   }
 }

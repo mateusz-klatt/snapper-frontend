@@ -166,7 +166,8 @@
       "createFailed": "Mistókst að búa til fyrirmæli",
       "closeWalletUnavailable": "Raunveski stöðunnar er ekki tiltækt. Endurhladdu veskjum áður en lokað er.",
       "closePositionUnavailable": "Þessi staða er ekki lengur opin til lokunar.",
-      "closeSizeChanged": "Stærð stöðunnar breyttist. Farðu yfir uppfært magn áður en þú staðfestir."
+      "closeSizeChanged": "Stærð stöðunnar breyttist. Farðu yfir uppfært magn áður en þú staðfestir.",
+      "closeExceedsPosition": "Lokunarmagn má ekki vera meira en stærð opinnar stöðu."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Þessi gerningur er aðeins til athugunar — leggðu fyrirmæli inn á gerning sem styður framkvæmd.",
@@ -183,6 +184,6 @@
       "none": "Engin vogun"
     },
     "fullValueLimitNote": "Veskismörk telja fullt virði pöntunarinnar.",
-    "fullCloseNote": "Að loka allri stöðunni í einu heldur P&L fullkomnu."
+    "fullCloseNote": "Forútfyllt fyrir fulla stærð opinnar stöðu."
   }
 }

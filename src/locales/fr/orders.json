@@ -166,7 +166,8 @@
       "createFailed": "Échec de la création de l'ordre",
       "closeWalletUnavailable": "Le portefeuille réel de la position est indisponible. Rechargez les portefeuilles avant de clôturer.",
       "closePositionUnavailable": "Cette position n'est plus ouverte pour être clôturée.",
-      "closeSizeChanged": "La taille de la position a changé. Vérifiez la quantité mise à jour avant de confirmer."
+      "closeSizeChanged": "La taille de la position a changé. Vérifiez la quantité mise à jour avant de confirmer.",
+      "closeExceedsPosition": "La quantité de clôture ne peut pas dépasser la taille de la position ouverte."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Cet instrument est en observation uniquement — passez vos ordres sur un instrument capable d'exécution.",
@@ -183,6 +184,6 @@
       "none": "Sans levier"
     },
     "fullValueLimitNote": "Les limites du portefeuille comptent la valeur totale de l'ordre.",
-    "fullCloseNote": "Clôturer toute la position en une fois conserve un P&L complet."
+    "fullCloseNote": "Prérempli pour toute la taille de la position ouverte."
   }
 }

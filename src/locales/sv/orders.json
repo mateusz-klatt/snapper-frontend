@@ -166,7 +166,8 @@
       "createFailed": "Det gick inte att skapa order",
       "closeWalletUnavailable": "Positionens live-plånbok är inte tillgänglig. Ladda om plånböcker innan stängning.",
       "closePositionUnavailable": "Den här positionen är inte längre öppen för stängning.",
-      "closeSizeChanged": "Positionsstorleken har ändrats. Granska den uppdaterade mängden innan du bekräftar."
+      "closeSizeChanged": "Positionsstorleken har ändrats. Granska den uppdaterade mängden innan du bekräftar.",
+      "closeExceedsPosition": "Stängningsmängden får inte överstiga den öppna positionens storlek."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Detta instrument är endast för observation — lägg ordrar på ett instrument med orderutförande.",
@@ -183,6 +184,6 @@
       "none": "Ingen hävstång"
     },
     "fullValueLimitNote": "Plånboksgränser räknar orderns fulla värde.",
-    "fullCloseNote": "Att stänga hela positionen på en gång håller P&L komplett."
+    "fullCloseNote": "Förifylld för hela den öppna positionens storlek."
   }
 }

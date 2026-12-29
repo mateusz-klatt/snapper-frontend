@@ -166,7 +166,8 @@
       "createFailed": "Order creation failed",
       "closeWalletUnavailable": "The position's live wallet is unavailable. Reload wallets before closing.",
       "closePositionUnavailable": "This position is no longer open to close.",
-      "closeSizeChanged": "Position size changed. Review the updated quantity before confirming."
+      "closeSizeChanged": "Position size changed. Review the updated quantity before confirming.",
+      "closeExceedsPosition": "Close quantity cannot exceed the open position size."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "This instrument is observation-only — place orders on an execution-capable instrument.",
@@ -183,6 +184,6 @@
       "none": "No leverage"
     },
     "fullValueLimitNote": "Wallet limits count the full value of the order.",
-    "fullCloseNote": "Closing the full position at once keeps P&L complete."
+    "fullCloseNote": "Prefilled for the full open position size."
   }
 }

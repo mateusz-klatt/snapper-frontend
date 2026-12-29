@@ -28,6 +28,8 @@ export interface NewOrderPrefill {
   readonly side: 'buy' | 'sell'
   readonly orderType: 'market' | 'limit' | 'stop' | 'stop_limit'
   readonly quantity: string
+  readonly maxQuantity?: number | undefined
+  readonly positionIdentity?: string | undefined
   readonly leverage?: 2 | null | undefined
   readonly reduceOnly?: boolean | undefined
   readonly closingPosition?: boolean | undefined
@@ -163,12 +165,15 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose, ini
   const defaultsApplied = useRef(false)
   const prefillApplied = useRef(false)
   const lastCloseQuantity = useRef<string | null>(null)
+  const lastClosePositionIdentity = useRef<string | undefined>(undefined)
   const pendingPrefillInstrument = useRef<{
     symbol: string
     publicId?: string | undefined
   } | null>(null)
   const isClosingPosition = initialValues?.closingPosition === true
   const closePositionUnavailable = isClosingPosition && initialValues.positionUnavailable === true
+  const closeMaxQuantity = isClosingPosition ? initialValues.maxQuantity : undefined
+  const closePositionIdentity = isClosingPosition ? initialValues.positionIdentity : undefined
 
   const { data: instruments, isError: catalogFailed } = useExchangeInstrumentsDetail(
     exchange || null
@@ -210,6 +215,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose, ini
       prefillApplied.current = false
       pendingPrefillInstrument.current = null
       lastCloseQuantity.current = null
+      lastClosePositionIdentity.current = undefined
       setCloseSizeChanged(false)
 
       return
@@ -220,6 +226,8 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose, ini
     prefillApplied.current = true
     lastCloseQuantity.current =
       initialValues.closingPosition === true ? initialValues.quantity : null
+    lastClosePositionIdentity.current =
+      initialValues.closingPosition === true ? initialValues.positionIdentity : undefined
     pendingPrefillInstrument.current = {
       symbol: initialValues.instrumentSymbol,
       publicId: initialValues.instrumentPublicId,
@@ -253,15 +261,23 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose, ini
     }
 
     const nextQuantity = initialValues.quantity
+    const identityChanged = lastClosePositionIdentity.current !== closePositionIdentity
 
-    if (lastCloseQuantity.current !== nextQuantity) {
+    if (identityChanged || lastCloseQuantity.current !== nextQuantity) {
+      lastClosePositionIdentity.current = closePositionIdentity
       lastCloseQuantity.current = nextQuantity
       setQuantity(nextQuantity)
       setReview(null)
       submissionAttempt.current = null
       setCloseSizeChanged(true)
     }
-  }, [open, isClosingPosition, closePositionUnavailable, initialValues?.quantity])
+  }, [
+    open,
+    isClosingPosition,
+    closePositionUnavailable,
+    closePositionIdentity,
+    initialValues?.quantity,
+  ])
 
   useEffect(() => {
     const head = exchanges?.payload?.[0]
@@ -375,18 +391,28 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose, ini
   const needsStopPrice = orderType === 'stop' || orderType === 'stop_limit'
   const pricedBy = needsPrice ? price : stopPrice
   const orderPrice = orderType === 'market' ? null : Number.parseFloat(pricedBy)
+  const parsedQuantity = Number.parseFloat(quantity)
+  const closeExceedsPosition =
+    isClosingPosition &&
+    closeMaxQuantity !== undefined &&
+    Number.isFinite(parsedQuantity) &&
+    parsedQuantity > closeMaxQuantity
   const closeWalletMissing =
     isClosingPosition &&
     walletsResponse !== undefined &&
     (selectedWallet === undefined || selectedWallet.is_paper)
   const canCloseSafely = !closeWalletMissing && !closePositionUnavailable
-  const supportsLeverage = mode === 'live' && exchange === 'kraken' && canUseInstrument
-  const effectiveLeverage = supportsLeverage && leverage === 2 ? 2 : null
-  const supportsPostOnly =
+  const modeExchangeSupportsLeverage = mode === 'live' && exchange === 'kraken'
+  const modeExchangeSupportsPostOnly =
     mode === 'live' &&
-    canUseInstrument &&
     ((exchange === 'kraken' && needsPrice) ||
       (exchange === 'kraken_futures' && orderType === 'limit'))
+  const modeExchangeSupportsReduceOnly =
+    mode === 'live' &&
+    (exchange === 'kraken_futures' || (modeExchangeSupportsLeverage && leverage === 2))
+  const supportsLeverage = modeExchangeSupportsLeverage && canUseInstrument
+  const effectiveLeverage = supportsLeverage && leverage === 2 ? 2 : null
+  const supportsPostOnly = modeExchangeSupportsPostOnly && canUseInstrument
   const supportsReduceOnly =
     mode === 'live' &&
     canUseInstrument &&
@@ -401,7 +427,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose, ini
     mode,
     side,
     order_type: orderType,
-    quantity: Number.parseFloat(quantity),
+    quantity: parsedQuantity,
     price: needsPrice ? Number.parseFloat(price) : null,
     stop_price: needsStopPrice ? Number.parseFloat(stopPrice) : null,
     wallet_public_id: walletPublicId,
@@ -409,7 +435,9 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose, ini
     ...(effectivePostOnly ? { post_only: true } : {}),
     ...(effectiveReduceOnly ? { reduce_only: true } : {}),
   }
-  const submissionFingerprint = JSON.stringify(orderBody)
+  const submissionFingerprint = JSON.stringify(
+    isClosingPosition ? { ...orderBody, position_identity: closePositionIdentity ?? '' } : orderBody
+  )
   const reviewMatchesCurrentOrder =
     canUseInstrument &&
     selectedWallet !== undefined &&
@@ -451,27 +479,39 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose, ini
   useEffect(() => {
     if (pendingPrefillInstrument.current !== null) return
     if (initialValues != null && !defaultsApplied.current) return
+    if (catalogFailed || instruments === undefined) return
 
-    if (postOnly && !supportsPostOnly) {
+    if (postOnly && !modeExchangeSupportsPostOnly) {
       setPostOnly(false)
     }
 
-    if (!isClosingPosition && leverage !== null && !supportsLeverage) {
+    if (
+      !isClosingPosition &&
+      leverage !== null &&
+      (!modeExchangeSupportsLeverage || selectedIsMarketDataOnly)
+    ) {
       setLeverage(null)
     }
 
-    if (!isClosingPosition && reduceOnly && !supportsReduceOnly) {
+    if (
+      !isClosingPosition &&
+      reduceOnly &&
+      (!modeExchangeSupportsReduceOnly || selectedIsMarketDataOnly)
+    ) {
       setReduceOnly(false)
     }
   }, [
+    catalogFailed,
     initialValues,
+    instruments,
     isClosingPosition,
     leverage,
+    modeExchangeSupportsLeverage,
+    modeExchangeSupportsPostOnly,
+    modeExchangeSupportsReduceOnly,
     postOnly,
     reduceOnly,
-    supportsLeverage,
-    supportsPostOnly,
-    supportsReduceOnly,
+    selectedIsMarketDataOnly,
   ])
 
   const handleExchangeChange = (value: string) => {
@@ -565,6 +605,12 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose, ini
       return
     }
 
+    if (closeExceedsPosition) {
+      setError(t('newOrderModal.errors.closeExceedsPosition'))
+
+      return
+    }
+
     if (needsPrice && !price) {
       setError(t('newOrderModal.errors.priceRequired'))
 
@@ -603,7 +649,8 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose, ini
       !hasPermission(Permission.CREATE_ORDERS) ||
       readOnly ||
       !canUseInstrument ||
-      !canCloseSafely
+      !canCloseSafely ||
+      closeExceedsPosition
     )
       return
     if (!reviewMatchesCurrentOrder || submissionInFlight.current) return
@@ -655,6 +702,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose, ini
     prefillApplied.current = false
     pendingPrefillInstrument.current = null
     lastCloseQuantity.current = null
+    lastClosePositionIdentity.current = undefined
     setIsSubmitting(false)
     setExchange('')
     setInstrument(undefined)
@@ -836,7 +884,11 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose, ini
                 type='button'
                 onClick={handleConfirm}
                 disabled={
-                  !canCreateOrders || isSubmitting || !reviewMatchesCurrentOrder || !canCloseSafely
+                  !canCreateOrders ||
+                  isSubmitting ||
+                  !reviewMatchesCurrentOrder ||
+                  !canCloseSafely ||
+                  closeExceedsPosition
                 }
                 className='px-4 py-2 text-sm font-medium rounded-lg bg-primary-600 text-white hover:bg-primary-700 disabled:opacity-50 transition-colors'
               >

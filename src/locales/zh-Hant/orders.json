@@ -166,7 +166,8 @@
       "createFailed": "建立訂單失敗",
       "closeWalletUnavailable": "該持倉對應的實盤錢包無法使用。平倉前請重新載入錢包列表。",
       "closePositionUnavailable": "該持倉已不再處於可平倉的開倉狀態。",
-      "closeSizeChanged": "持倉數量已變更。確認前請重新檢視更新後的數量。"
+      "closeSizeChanged": "持倉數量已變更。確認前請重新檢視更新後的數量。",
+      "closeExceedsPosition": "平倉數量不能超過目前開倉數量。"
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "此品種僅可觀察 — 請在支援執行的品種上下單。",
@@ -183,6 +184,6 @@
       "none": "無槓桿"
     },
     "fullValueLimitNote": "錢包限額按訂單全額價值計算。",
-    "fullCloseNote": "一次平掉全部持倉可保持損益（P&L）完整。"
+    "fullCloseNote": "已依目前全部開倉數量預填。"
   }
 }

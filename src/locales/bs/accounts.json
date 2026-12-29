@@ -100,14 +100,16 @@
       "unknown": "Nepoznata metoda"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Prvo očitanje je završeno. Rezultat stiže pri sljedećem očitanju",
+      "awaitingClosingCapture": "Čeka se sljedeće očitanje računa",
       "borrowingVerification": "Najprije treba provjeriti Krakenovu stranicu za zajmove",
       "leveragedActivity": "Transakcije s finansijskom polugom još se ne porede",
       "unsupportedLedgerEntry": "Jedna stavka na Krakenu još nije obuhvaćena",
       "incompleteLedgerHistory": "Historija na Krakenu još nije potpuna",
       "creditOrLoanActivity": "Kreditne ili zajmovne aktivnosti na računu još nisu pokrivene",
-      "openActivityNotFlat": "Otvoreni nalozi ili pozicije sprječavaju čistu provjeru gotovine",
-      "ledgerEvidenceConflict": "Krakenova knjiga i očitanja stanja se još ne poklapaju"
+      "openActivityNotFlat": "Otvoreni nalozi ili pozicije još nisu mogli biti isključeni",
+      "ledgerEvidenceConflict": "Krakenova knjiga i očitanja stanja se još ne poklapaju",
+      "startingPointMismatch": "Zabilježena početna tačka ne odgovara ovoj provjeri računa",
+      "checkIncomplete": "Provjera nije mogla biti završena s trenutnim očitanjima"
     },
     "statusTooltip": {
       "reconciled": "Metoda: {{method}}. Autoritativni dokazi o usklađivanju se podudaraju.",

@@ -100,14 +100,16 @@
       "unknown": "Unbekannte Methode"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Erste Abfrage abgeschlossen, Ergebnis bei der nächsten",
+      "awaitingClosingCapture": "Warten auf den nächsten Kontenabruf",
       "borrowingVerification": "Zuerst muss die Kreditseite bei Kraken geprüft werden",
       "leveragedActivity": "Hebelgeschäfte werden noch nicht abgeglichen",
       "unsupportedLedgerEntry": "Ein Eintrag bei Kraken ist noch nicht abgedeckt",
       "incompleteLedgerHistory": "Der Verlauf bei Kraken ist noch unvollständig",
       "creditOrLoanActivity": "Kredit- oder Darlehensaktivitäten im Konto sind noch nicht abgedeckt",
-      "openActivityNotFlat": "Offene Orders oder Positionen verhindern eine saubere Bargeldprüfung",
-      "ledgerEvidenceConflict": "Hauptbuch- und Saldowerte von Kraken stimmen noch nicht überein"
+      "openActivityNotFlat": "Offene Orders oder Positionen konnten noch nicht ausgeschlossen werden",
+      "ledgerEvidenceConflict": "Hauptbuch- und Saldowerte von Kraken stimmen noch nicht überein",
+      "startingPointMismatch": "Der gespeicherte Ausgangspunkt passt nicht zu diesem Kontenabgleich",
+      "checkIncomplete": "Der Abgleich des Guthabens konnte mit den aktuellen Daten noch nicht abgeschlossen werden"
     },
     "statusTooltip": {
       "reconciled": "Methode: {{method}}. Maßgebliche Abgleichsnachweise stimmten überein.",

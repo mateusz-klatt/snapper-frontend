@@ -1028,6 +1028,8 @@ describe('Positions', () => {
           side: 'buy',
           orderType: 'market',
           quantity: '0.0025',
+          maxQuantity: 0.0025,
+          positionIdentity: 'pos-1',
           leverage: 2,
           reduceOnly: true,
           closingPosition: true,

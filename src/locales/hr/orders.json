@@ -166,7 +166,8 @@
       "createFailed": "Stvaranje naloga nije uspjelo",
       "closeWalletUnavailable": "Live novčanik ove pozicije nije dostupan. Ponovno učitajte novčanike prije zatvaranja.",
       "closePositionUnavailable": "Ova pozicija više nije otvorena za zatvaranje.",
-      "closeSizeChanged": "Veličina pozicije se promijenila. Provjerite ažuriranu količinu prije potvrde."
+      "closeSizeChanged": "Veličina pozicije se promijenila. Provjerite ažuriranu količinu prije potvrde.",
+      "closeExceedsPosition": "Količina zatvaranja ne može premašiti veličinu otvorene pozicije."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Ovaj instrument služi samo za promatranje — naloge šaljite na instrument koji podržava izvršenje.",
@@ -183,6 +184,6 @@
       "none": "Bez poluge"
     },
     "fullValueLimitNote": "Ograničenja novčanika računaju punu vrijednost naloga.",
-    "fullCloseNote": "Zatvaranje cijele pozicije odjednom čuva cjelovit P&L."
+    "fullCloseNote": "Unaprijed ispunjeno za punu veličinu otvorene pozicije."
   }
 }

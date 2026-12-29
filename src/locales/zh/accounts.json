@@ -100,14 +100,16 @@
       "unknown": "未知方法"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "已完成首次读取，下次读取时将显示结果",
+      "awaitingClosingCapture": "正在等待下一次账户读取",
       "borrowingVerification": "需先查看 Kraken 的借款页面",
       "leveragedActivity": "杠杆交易暂未纳入对比",
       "unsupportedLedgerEntry": "Kraken 有一条记录尚未纳入对账",
       "incompleteLedgerHistory": "Kraken 的历史记录尚不完整",
       "creditOrLoanActivity": "账户的信用或借贷活动尚未纳入核对范围",
-      "openActivityNotFlat": "未成交订单或持仓导致暂时无法进行纯粹的现金核对",
-      "ledgerEvidenceConflict": "Kraken 账本记录与余额读数目前尚未对齐"
+      "openActivityNotFlat": "尚无法排除存在未成交订单或持仓",
+      "ledgerEvidenceConflict": "Kraken 账本记录与余额读数目前尚未对齐",
+      "startingPointMismatch": "记录的起始点与此次账户核对不匹配",
+      "checkIncomplete": "使用当前读取数据尚无法完成核对"
     },
     "statusTooltip": {
       "reconciled": "方法：{{method}}。权威对账证据相符。",

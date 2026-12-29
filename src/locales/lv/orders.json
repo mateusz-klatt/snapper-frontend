@@ -166,7 +166,8 @@
       "createFailed": "Rīkojuma izveide neizdevās",
       "closeWalletUnavailable": "Pozīcijas tiešais maks nav pieejams. Pirms slēgšanas pārlādējiet makus.",
       "closePositionUnavailable": "Šī pozīcija vairs nav atvērta slēgšanai.",
-      "closeSizeChanged": "Pozīcijas apjoms mainījās. Pirms apstiprināšanas pārskatiet atjaunināto daudzumu."
+      "closeSizeChanged": "Pozīcijas apjoms mainījās. Pirms apstiprināšanas pārskatiet atjaunināto daudzumu.",
+      "closeExceedsPosition": "Slēgšanas daudzums nedrīkst pārsniegt atvērtās pozīcijas apjomu."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Šis instruments ir tikai novērošanai — izvietojiet rīkojumus instrumentā, kas atbalsta izpildi.",
@@ -183,6 +184,6 @@
       "none": "Bez sviras"
     },
     "fullValueLimitNote": "Maka limiti uzskaita pilnu rīkojuma vērtību.",
-    "fullCloseNote": "Visas pozīcijas slēgšana vienā reizē saglabā pilnīgu P&L."
+    "fullCloseNote": "Iepriekš aizpildīts visam atvērtās pozīcijas apjomam."
   }
 }

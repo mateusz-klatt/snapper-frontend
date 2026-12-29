@@ -166,7 +166,8 @@
       "createFailed": "주문 생성 실패",
       "closeWalletUnavailable": "해당 포지션의 라이브 지갑을 사용할 수 없습니다. 청산하기 전에 지갑을 다시 불러오세요.",
       "closePositionUnavailable": "이 포지션은 더 이상 청산할 수 있는 열린 상태가 아닙니다.",
-      "closeSizeChanged": "포지션 크기가 변경되었습니다. 확인하기 전에 업데이트된 수량을 검토하세요."
+      "closeSizeChanged": "포지션 크기가 변경되었습니다. 확인하기 전에 업데이트된 수량을 검토하세요.",
+      "closeExceedsPosition": "청산 수량은 열린 포지션 크기를 초과할 수 없습니다."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "이 종목은 관측 전용입니다 — 체결 가능한 종목에서 주문하세요.",
@@ -183,6 +184,6 @@
       "none": "레버리지 없음"
     },
     "fullValueLimitNote": "지갑 한도는 주문의 전체 금액을 기준으로 계산됩니다.",
-    "fullCloseNote": "전체 포지션을 한 번에 청산하면 손익(P&L)이 완전하게 유지됩니다."
+    "fullCloseNote": "열린 포지션 전체 수량으로 미리 채워졌습니다."
   }
 }

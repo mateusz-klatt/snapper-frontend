@@ -237,7 +237,7 @@
     "mark": "Markpreis",
     "noValue": "k. A.",
     "closePositionButton": "Position schließen",
-    "leveragedLongCloseHint": "Um eine gehebelte Kraken-Spot-Long-Position zu schließen, öffnen Sie Neue manuelle Order mit Verkauf, 2x Hebel und «Nur Reduktion»."
+    "leveragedLongCloseHint": "Um eine gehebelte Kraken-Spot-Long-Position zu schließen, öffnen Sie Neue Order mit Verkauf, 2x Hebel und «Nur Reduktion»."
   },
   "empty": {
     "title": "Keine offenen Positionen",

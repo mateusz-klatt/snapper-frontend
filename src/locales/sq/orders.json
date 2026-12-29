@@ -166,7 +166,8 @@
       "createFailed": "Krijimi i urdhrit dështoi",
       "closeWalletUnavailable": "Portofoli live i pozicionit nuk është i disponueshëm. Ringarko portofolët para mbylljes.",
       "closePositionUnavailable": "Ky pozicion nuk është më i hapur për t'u mbyllur.",
-      "closeSizeChanged": "Madhësia e pozicionit ndryshoi. Rishiko sasinë e përditësuar para konfirmimit."
+      "closeSizeChanged": "Madhësia e pozicionit ndryshoi. Rishiko sasinë e përditësuar para konfirmimit.",
+      "closeExceedsPosition": "Sasia e mbylljes nuk mund të tejkalojë madhësinë e pozicionit të hapur."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Ky instrument është vetëm për vëzhgim — vendosni urdhra në një instrument të aftë për ekzekutim.",
@@ -183,6 +184,6 @@
       "none": "Pa levë"
     },
     "fullValueLimitNote": "Kufijtë e portofolit llogarisin vlerën e plotë të urdhrit.",
-    "fullCloseNote": "Mbyllja e të gjithë pozicionit menjëherë e mban P&L të plotë."
+    "fullCloseNote": "Paraplotësuar për të gjithë madhësinë e pozicionit të hapur."
   }
 }

@@ -166,7 +166,8 @@
       "createFailed": "Pavedimo sukurti nepavyko",
       "closeWalletUnavailable": "Šios pozicijos tiesioginė piniginė nepasiekiama. Prieš uždarydami iš naujo įkelkite pinigines.",
       "closePositionUnavailable": "Ši pozicija nebėra atvira uždarymui.",
-      "closeSizeChanged": "Pozicijos dydis pasikeitė. Prieš patvirtindami peržiūrėkite atnaujintą kiekį."
+      "closeSizeChanged": "Pozicijos dydis pasikeitė. Prieš patvirtindami peržiūrėkite atnaujintą kiekį.",
+      "closeExceedsPosition": "Uždarymo kiekis negali viršyti atviros pozicijos dydžio."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Šis instrumentas skirtas tik stebėjimui — pavedimus teikite instrumente, kuris palaiko vykdymą.",
@@ -183,6 +184,6 @@
       "none": "Be sverto"
     },
     "fullValueLimitNote": "Piniginės limitai skaičiuoja visą pavedimo vertę.",
-    "fullCloseNote": "Uždarant visą poziciją iš karto P&L išlieka išsamus."
+    "fullCloseNote": "Iš anksto užpildyta visam atviros pozicijos dydžiui."
   }
 }

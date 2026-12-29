@@ -295,4 +295,101 @@ describe('Positions short close end-to-end flow (real positionFromAPI + real New
     expect(screen.getByRole('button', { name: 'Review Order' })).toBeDisabled()
     expect(mockMutateAsync).not.toHaveBeenCalled()
   })
+
+  it('rejects a close quantity larger than the open short position', async () => {
+    const position = positionFromAPI(apiShortPosition({ quantity: -0.75 }))
+
+    mockUsePositions.mockReturnValue({ data: [position], isLoading: false, isError: false })
+
+    renderPositions()
+    fireEvent.click(screen.getByTestId('close-position-ETH-USD-kraken-live'))
+    fireEvent.change(screen.getByLabelText('Quantity'), { target: { value: '1' } })
+
+    await userEvent.click(screen.getByRole('button', { name: 'Review Order' }))
+    expect(
+      screen.getByText('Close quantity cannot exceed the open position size.')
+    ).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Confirm Order' })).not.toBeInTheDocument()
+    expect(mockMutateAsync).not.toHaveBeenCalled()
+  })
+
+  it('invalidates an open close review if a different position of the same size replaces the original', async () => {
+    const firstPosition = positionFromAPI(
+      apiShortPosition({
+        public_id: 'pos-short-1',
+        position_cycle_public_id: 'cycle-1',
+        quantity: -0.75,
+      })
+    )
+
+    mockUsePositions.mockReturnValue({ data: [firstPosition], isLoading: false, isError: false })
+
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    })
+    const { rerender } = render(
+      <QueryClientProvider client={queryClient}>
+        <Positions />
+      </QueryClientProvider>
+    )
+
+    fireEvent.click(screen.getByTestId('close-position-ETH-USD-kraken-live'))
+    await userEvent.click(screen.getByRole('button', { name: 'Review Order' }))
+    expect(screen.getByRole('button', { name: 'Confirm Order' })).toBeInTheDocument()
+
+    const replacementPosition = positionFromAPI(
+      apiShortPosition({
+        public_id: 'pos-short-2',
+        position_cycle_public_id: 'cycle-2',
+        quantity: -0.75,
+      })
+    )
+
+    mockUsePositions.mockReturnValue({
+      data: [replacementPosition],
+      isLoading: false,
+      isError: false,
+    })
+    rerender(
+      <QueryClientProvider client={queryClient}>
+        <Positions />
+      </QueryClientProvider>
+    )
+
+    expect(screen.queryByRole('button', { name: 'Confirm Order' })).not.toBeInTheDocument()
+    expect(screen.getByTestId('close-position-unavailable')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Review Order' })).toBeDisabled()
+    expect(mockMutateAsync).not.toHaveBeenCalled()
+  })
+
+  it('blocks confirmation when positions fail to load while the close modal is open', async () => {
+    const position = positionFromAPI(apiShortPosition({ quantity: -0.75 }))
+
+    mockUsePositions.mockReturnValue({ data: [position], isLoading: false, isError: false })
+
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    })
+    const { rerender } = render(
+      <QueryClientProvider client={queryClient}>
+        <Positions />
+      </QueryClientProvider>
+    )
+
+    fireEvent.click(screen.getByTestId('close-position-ETH-USD-kraken-live'))
+    await userEvent.click(screen.getByRole('button', { name: 'Review Order' }))
+    expect(screen.getByRole('button', { name: 'Confirm Order' })).toBeInTheDocument()
+
+    mockUsePositions.mockReturnValue({ data: [position], isLoading: false, isError: true })
+    rerender(
+      <QueryClientProvider client={queryClient}>
+        <Positions />
+      </QueryClientProvider>
+    )
+
+    expect(screen.queryByRole('button', { name: 'Confirm Order' })).not.toBeInTheDocument()
+    expect(screen.getByTestId('close-position-unavailable')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Review Order' })).toBeDisabled()
+    expect(mockMutateAsync).not.toHaveBeenCalled()
+  })
 })

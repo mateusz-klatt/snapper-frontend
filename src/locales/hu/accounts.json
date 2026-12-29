@@ -100,14 +100,16 @@
       "unknown": "Ismeretlen módszer"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Az első adatlekérés megtörtént. Az eredmény a következő lekéréskor érkezik",
+      "awaitingClosingCapture": "Várakozás a következő számlaleolvasásra",
       "borrowingVerification": "Először a Kraken kölcsönoldalát kell ellenőrizni",
       "leveragedActivity": "A tőkeáttételes ügyleteket még nem hasonlítjuk össze",
       "unsupportedLedgerEntry": "Egy Kraken-bejegyzés még nem szerepel az egyeztetésben",
       "incompleteLedgerHistory": "A Kraken előzményei még hiányosak",
       "creditOrLoanActivity": "A számla hitel- vagy kölcsönforgalma még nincs lefedve",
-      "openActivityNotFlat": "A nyitott megbízások vagy pozíciók akadályozzák a tiszta készpénz-ellenőrzést",
-      "ledgerEvidenceConflict": "A Kraken főkönyvi és egyenlegadatai még nem egyeznek meg"
+      "openActivityNotFlat": "A nyitott megbízások vagy pozíciók még nem zárhatók ki",
+      "ledgerEvidenceConflict": "A Kraken főkönyvi és egyenlegadatai még nem egyeznek meg",
+      "startingPointMismatch": "A rögzített kiindulópont nem egyezik ezzel a számlaellenőrzéssel",
+      "checkIncomplete": "Az ellenőrzést nem sikerült befejezni a jelenlegi adatokkal"
     },
     "statusTooltip": {
       "reconciled": "Módszer: {{method}}. A hiteles egyeztetési bizonyítékok egyeznek.",

@@ -100,14 +100,16 @@
       "unknown": "Kaedah tidak diketahui"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Bacaan pertama selesai, hasilnya diperoleh pada bacaan seterusnya",
+      "awaitingClosingCapture": "Menunggu bacaan akaun seterusnya",
       "borrowingVerification": "Halaman pinjaman Kraken perlu disemak dahulu",
       "leveragedActivity": "Dagangan berleveraj belum dibandingkan",
       "unsupportedLedgerEntry": "Ada catatan di Kraken yang belum dirangkumi",
       "incompleteLedgerHistory": "Sejarah akaun di Kraken belum lengkap",
       "creditOrLoanActivity": "Aktiviti kredit atau pinjaman akaun belum diliputi lagi",
-      "openActivityNotFlat": "Pesanan atau posisi terbuka menghalang semakan tunai yang bersih",
-      "ledgerEvidenceConflict": "Lejar dan bacaan baki Kraken belum sepadan lagi"
+      "openActivityNotFlat": "Belum dapat mengecualikan pesanan atau posisi terbuka",
+      "ledgerEvidenceConflict": "Lejar dan bacaan baki Kraken belum sepadan lagi",
+      "startingPointMismatch": "Titik permulaan yang direkodkan tidak sepadan dengan semakan akaun ini",
+      "checkIncomplete": "Semakan tidak dapat diselesaikan dengan bacaan semasa"
     },
     "statusTooltip": {
       "reconciled": "Kaedah: {{method}}. Bukti penyelarasan sahih sepadan.",

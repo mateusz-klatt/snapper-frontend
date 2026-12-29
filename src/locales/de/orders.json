@@ -166,7 +166,8 @@
       "createFailed": "Ordererstellung fehlgeschlagen",
       "closeWalletUnavailable": "Die Live-Wallet der Position ist nicht verfügbar. Laden Sie die Wallets vor dem Schließen neu.",
       "closePositionUnavailable": "Diese Position ist nicht mehr offen und kann nicht geschlossen werden.",
-      "closeSizeChanged": "Die Positionsgröße hat sich geändert. Prüfen Sie die aktualisierte Menge vor der Bestätigung."
+      "closeSizeChanged": "Die Positionsgröße hat sich geändert. Prüfen Sie die aktualisierte Menge vor der Bestätigung.",
+      "closeExceedsPosition": "Die Schließungsmenge darf die offene Positionsgröße nicht überschreiten."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Dieses Instrument dient nur zur Beobachtung — platzieren Sie Orders auf einem ausführungsfähigen Instrument.",
@@ -183,6 +184,6 @@
       "none": "Kein Hebel"
     },
     "fullValueLimitNote": "Wallet-Limits zählen den vollen Wert der Order.",
-    "fullCloseNote": "Das vollständige Schließen der Position auf einmal hält die GuV vollständig."
+    "fullCloseNote": "Für die gesamte offene Positionsgröße vorausgefüllt."
   }
 }

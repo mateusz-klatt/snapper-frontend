@@ -166,7 +166,8 @@
       "createFailed": "Toimeksiannon luonti epäonnistui",
       "closeWalletUnavailable": "Position live-lompakko ei ole saatavilla. Lataa lompakot uudelleen ennen sulkemista.",
       "closePositionUnavailable": "Tämä positio ei ole enää auki suljettavaksi.",
-      "closeSizeChanged": "Position koko muuttui. Tarkista päivitetty määrä ennen vahvistamista."
+      "closeSizeChanged": "Position koko muuttui. Tarkista päivitetty määrä ennen vahvistamista.",
+      "closeExceedsPosition": "Sulkemismäärä ei voi ylittää avoimen position kokoa."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Tämä instrumentti on vain havainnointiin — tee toimeksianto toteutuksia tukevalla instrumentilla.",
@@ -183,6 +184,6 @@
       "none": "Ei vipuvaikutusta"
     },
     "fullValueLimitNote": "Lompakkorajat laskevat toimeksiannon koko arvon.",
-    "fullCloseNote": "Koko position sulkeminen kerralla pitää P&L:n täydellisenä."
+    "fullCloseNote": "Esitäytetty koko avoimen position määrälle."
   }
 }

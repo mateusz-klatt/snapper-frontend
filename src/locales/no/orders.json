@@ -166,7 +166,8 @@
       "createFailed": "Oppretting av ordre mislyktes",
       "closeWalletUnavailable": "Posisjonens live-lommebok er utilgjengelig. Last inn lommebøker på nytt før lukking.",
       "closePositionUnavailable": "Denne posisjonen er ikke lenger åpen for lukking.",
-      "closeSizeChanged": "Posisjonsstørrelsen endret seg. Se over oppdatert mengde før du bekrefter."
+      "closeSizeChanged": "Posisjonsstørrelsen endret seg. Se over oppdatert mengde før du bekrefter.",
+      "closeExceedsPosition": "Lukkemengden kan ikke overstige størrelsen på den åpne posisjonen."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Dette instrumentet er kun for observasjon — legg inn ordre på et instrument som støtter utførelse.",
@@ -183,6 +184,6 @@
       "none": "Ingen giring"
     },
     "fullValueLimitNote": "Lommebokgrenser regner med hele ordreverdien.",
-    "fullCloseNote": "Å lukke hele posisjonen på én gang holder P&L fullstendig."
+    "fullCloseNote": "Forhåndsutfylt for hele den åpne posisjonsstørrelsen."
   }
 }

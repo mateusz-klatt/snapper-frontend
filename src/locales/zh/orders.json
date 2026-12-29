@@ -166,7 +166,8 @@
       "createFailed": "创建订单失败",
       "closeWalletUnavailable": "该持仓对应的实盘钱包不可用。平仓前请重新加载钱包列表。",
       "closePositionUnavailable": "该持仓已不再处于可平仓的持仓状态。",
-      "closeSizeChanged": "持仓数量已变化。确认前请重新核对更新后的数量。"
+      "closeSizeChanged": "持仓数量已变化。确认前请重新核对更新后的数量。",
+      "closeExceedsPosition": "平仓数量不能超过当前持仓数量。"
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "此品种仅可观察 — 请在支持执行的品种上下单。",
@@ -183,6 +184,6 @@
       "none": "无杠杆"
     },
     "fullValueLimitNote": "钱包限额按订单全额价值计算。",
-    "fullCloseNote": "一次性平掉全部持仓可保持盈亏（P&L）记录完整。"
+    "fullCloseNote": "已按当前全部持仓数量预填。"
   }
 }

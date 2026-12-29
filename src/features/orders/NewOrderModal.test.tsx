@@ -2069,7 +2069,7 @@ describe('NewOrderModal', () => {
         )
 
         expect(screen.getByTestId('new-order-full-close-note')).toHaveTextContent(
-          'Closing the full position at once keeps P&L complete.'
+          'Prefilled for the full open position size.'
         )
         expect(screen.getByLabelText('Instrument')).toHaveValue('ETH-USD')
         expect(screen.getByLabelText('Side')).toHaveValue('buy')
@@ -2193,11 +2193,95 @@ describe('NewOrderModal', () => {
         )
 
         expect(screen.getByTestId('new-order-full-close-note')).toHaveTextContent(
-          'Das vollständige Schließen der Position auf einmal hält die GuV vollständig.'
+          'Für die gesamte offene Positionsgröße vorausgefüllt.'
         )
       } finally {
         await i18n.changeLanguage('en')
       }
+    })
+
+    it('keeps 2x leverage and Reduce Only across a temporary instrument catalog load failure', async () => {
+      const previous = mockHookState.instruments
+
+      mockMutateAsync.mockResolvedValueOnce({})
+
+      try {
+        const { rerender } = render(<NewOrderModal open={true} onClose={vi.fn()} />, {
+          wrapper: createWrapper(),
+        })
+
+        fireEvent.change(screen.getByLabelText('Wallet'), { target: { value: 'wallet-1' } })
+        fillLimitOrder()
+        fireEvent.change(screen.getByLabelText('Leverage'), { target: { value: '2' } })
+        await userEvent.click(screen.getByRole('checkbox', { name: 'Reduce Only' }))
+
+        mockHookState.instruments = { payload: [], isError: true }
+        rerender(<NewOrderModal open={true} onClose={vi.fn()} />)
+        expect(screen.queryByLabelText('Leverage')).not.toBeInTheDocument()
+        expect(screen.getByRole('button', { name: 'Review Order' })).toBeDisabled()
+
+        mockHookState.instruments = previous
+        rerender(<NewOrderModal open={true} onClose={vi.fn()} />)
+        expect(screen.getByLabelText('Leverage')).toHaveValue('2')
+        expect(screen.getByRole('checkbox', { name: 'Reduce Only' })).toBeChecked()
+
+        await userEvent.click(screen.getByRole('button', { name: 'Review Order' }))
+        await userEvent.click(screen.getByRole('button', { name: 'Confirm Order' }))
+        expect(mockMutateAsync).toHaveBeenCalledWith(
+          expect.objectContaining({
+            leverage: 2,
+            reduce_only: true,
+            quantity: 0.5,
+            price: 50000,
+          })
+        )
+      } finally {
+        mockHookState.instruments = previous
+      }
+    })
+
+    it('blocks close confirmation when position maxQuantity shrinks below reviewed quantity or position identity changes', async () => {
+      const onClose = vi.fn()
+      const basePrefill = {
+        exchange: 'kraken',
+        instrumentSymbol: 'BTC-USD',
+        instrumentPublicId: 'BTC-USD',
+        walletPublicId: 'wallet-1',
+        side: 'buy' as const,
+        orderType: 'market' as const,
+        quantity: '0.75',
+        maxQuantity: 0.75,
+        positionIdentity: 'cycle-1',
+        leverage: 2 as const,
+        reduceOnly: true,
+        closingPosition: true,
+      }
+      const { rerender } = render(
+        <NewOrderModal open={true} onClose={onClose} initialValues={basePrefill} />,
+        { wrapper: createWrapper() }
+      )
+
+      await userEvent.click(screen.getByRole('button', { name: 'Review Order' }))
+      expect(screen.getByRole('button', { name: 'Confirm Order' })).toBeEnabled()
+
+      rerender(
+        <NewOrderModal
+          open={true}
+          onClose={onClose}
+          initialValues={{ ...basePrefill, maxQuantity: 0.5 }}
+        />
+      )
+      expect(screen.getByRole('button', { name: 'Confirm Order' })).toBeDisabled()
+
+      rerender(
+        <NewOrderModal
+          open={true}
+          onClose={onClose}
+          initialValues={{ ...basePrefill, positionIdentity: 'cycle-2' }}
+        />
+      )
+      expect(screen.queryByRole('button', { name: 'Confirm Order' })).not.toBeInTheDocument()
+      expect(screen.getByTestId('close-size-changed')).toBeInTheDocument()
     })
 
     it('uses explicit prefill walletPublicId and handles missing prefill instrument gracefully', () => {

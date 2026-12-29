@@ -166,7 +166,8 @@
       "createFailed": "Aanmaken order mislukt",
       "closeWalletUnavailable": "De live-wallet van deze positie is niet beschikbaar. Laad wallets opnieuw voordat je sluit.",
       "closePositionUnavailable": "Deze positie staat niet meer open om te sluiten.",
-      "closeSizeChanged": "De positiegrootte is gewijzigd. Controleer de bijgewerkte hoeveelheid voordat je bevestigt."
+      "closeSizeChanged": "De positiegrootte is gewijzigd. Controleer de bijgewerkte hoeveelheid voordat je bevestigt.",
+      "closeExceedsPosition": "De sluithoeveelheid mag niet groter zijn dan de open positie."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Dit instrument is alleen voor observatie — plaats orders op een uitvoerbaar instrument.",
@@ -183,6 +184,6 @@
       "none": "Geen hefboom"
     },
     "fullValueLimitNote": "Walletlimieten tellen de volledige waarde van de order mee.",
-    "fullCloseNote": "De volledige positie in één keer sluiten houdt de P&L compleet."
+    "fullCloseNote": "Vooraf ingevuld voor de volledige open positiegrootte."
   }
 }

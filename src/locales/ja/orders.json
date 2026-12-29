@@ -166,7 +166,8 @@
       "createFailed": "注文の作成に失敗しました",
       "closeWalletUnavailable": "このポジションのライブウォレットが利用できません。決済前にウォレットを再読み込みしてください。",
       "closePositionUnavailable": "このポジションはすでに決済可能なオープン状態ではありません。",
-      "closeSizeChanged": "ポジションサイズが変更されました。確定前に更新後の数量を確認してください。"
+      "closeSizeChanged": "ポジションサイズが変更されました。確定前に更新後の数量を確認してください。",
+      "closeExceedsPosition": "決済数量は保有中のポジション数量を超えることはできません。"
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "この銘柄は観測専用です — 発注可能な銘柄で注文してください。",
@@ -183,6 +184,6 @@
       "none": "レバレッジなし"
     },
     "fullValueLimitNote": "ウォレット上限には注文の全額が計上されます。",
-    "fullCloseNote": "ポジション全体を一度に決済すると損益（P&L）が完全に保たれます。"
+    "fullCloseNote": "保有中のポジション全量を初期入力しています。"
   }
 }

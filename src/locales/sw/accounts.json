@@ -100,14 +100,16 @@
       "unknown": "Njia isiyojulikana"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Usomaji wa kwanza umekamilika. Matokeo yatapatikana kwenye usomaji unaofuata",
+      "awaitingClosingCapture": "Inasubiri usomaji unaofuata wa akaunti",
       "borrowingVerification": "Ukurasa wa mikopo wa Kraken lazima ukaguliwe kwanza",
       "leveragedActivity": "Miamala yenye kiinua mtaji bado hailinganishwi",
       "unsupportedLedgerEntry": "Kuna ingizo kwenye Kraken ambalo bado halijajumuishwa",
       "incompleteLedgerHistory": "Historia ya akaunti kwenye Kraken bado haijakamilika",
       "creditOrLoanActivity": "Shughuli za mkopo au deni za akaunti bado hazijajumuishwa",
-      "openActivityNotFlat": "Oda au nafasi zilizo wazi zinazuia ukaguzi safi wa fedha taslimu",
-      "ledgerEvidenceConflict": "Leja ya Kraken na usomaji wa salio bado havilingani"
+      "openActivityNotFlat": "Oda au nafasi zilizo wazi bado hazijaweza kutengwa",
+      "ledgerEvidenceConflict": "Leja ya Kraken na usomaji wa salio bado havilingani",
+      "startingPointMismatch": "Hatua ya awali iliyorekodiwa hailingani na ukaguzi huu wa akaunti",
+      "checkIncomplete": "Ukaguzi haukuweza kukamilika kwa usomaji wa sasa"
     },
     "statusTooltip": {
       "reconciled": "Njia: {{method}}. Uthibitisho rasmi wa upatanisho ulingana.",

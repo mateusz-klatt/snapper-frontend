@@ -100,14 +100,16 @@
       "unknown": "Méthode inconnue"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Premier relevé terminé, résultat au prochain",
+      "awaitingClosingCapture": "En attente du prochain relevé du compte",
       "borrowingVerification": "La page des prêts de Kraken doit être vérifiée en premier",
       "leveragedActivity": "Les opérations avec effet de levier ne sont pas encore comparées",
       "unsupportedLedgerEntry": "Une écriture chez Kraken n’est pas encore prise en compte",
       "incompleteLedgerHistory": "L’historique de Kraken est encore incomplet",
       "creditOrLoanActivity": "L'activité de crédit ou de prêt du compte n'est pas encore prise en charge",
-      "openActivityNotFlat": "Des ordres ou positions ouverts empêchent une vérification nette des espèces",
-      "ledgerEvidenceConflict": "Le grand livre et les soldes de Kraken ne concordent pas encore"
+      "openActivityNotFlat": "Impossible d'écarter pour l'instant des ordres ou positions ouverts",
+      "ledgerEvidenceConflict": "Le grand livre et les soldes de Kraken ne concordent pas encore",
+      "startingPointMismatch": "Le point de départ enregistré ne correspond pas à ce contrôle du compte",
+      "checkIncomplete": "Le contrôle n'a pas pu être mené à bien avec les relevés actuels"
     },
     "statusTooltip": {
       "reconciled": "Méthode : {{method}}. Les preuves de rapprochement faisant autorité correspondent.",

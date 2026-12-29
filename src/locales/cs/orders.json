@@ -166,7 +166,8 @@
       "createFailed": "Vytvoření pokynu selhalo",
       "closeWalletUnavailable": "Live peněženka této pozice není dostupná. Před uzavřením znovu načtěte peněženky.",
       "closePositionUnavailable": "Tato pozice už není otevřená k uzavření.",
-      "closeSizeChanged": "Velikost pozice se změnila. Před potvrzením zkontrolujte aktualizované množství."
+      "closeSizeChanged": "Velikost pozice se změnila. Před potvrzením zkontrolujte aktualizované množství.",
+      "closeExceedsPosition": "Uzavírané množství nemůže překročit velikost otevřené pozice."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Tento instrument je pouze pro sledování — pokyny zadávejte na instrumentu umožňujícím provedení.",
@@ -183,6 +184,6 @@
       "none": "Bez páky"
     },
     "fullValueLimitNote": "Limity peněženky započítávají celou hodnotu pokynu.",
-    "fullCloseNote": "Uzavření celé pozice najednou udrží P&L úplné."
+    "fullCloseNote": "Předvyplněno na celou velikost otevřené pozice."
   }
 }

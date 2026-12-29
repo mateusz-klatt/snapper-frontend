@@ -166,7 +166,8 @@
       "createFailed": "Oprettelse af ordre mislykkedes",
       "closeWalletUnavailable": "Positionens live-wallet er ikke tilgængelig. Genindlæs wallets før lukning.",
       "closePositionUnavailable": "Denne position er ikke længere åben og kan ikke lukkes.",
-      "closeSizeChanged": "Positionsstørrelsen er ændret. Gennemgå den opdaterede mængde før bekræftelse."
+      "closeSizeChanged": "Positionsstørrelsen er ændret. Gennemgå den opdaterede mængde før bekræftelse.",
+      "closeExceedsPosition": "Lukkemængden må ikke overstige størrelsen på den åbne position."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Dette instrument er observation-only — placér ordrer på et instrument med ordreudførsel.",
@@ -183,6 +184,6 @@
       "none": "Ingen gearing"
     },
     "fullValueLimitNote": "Wallet-grænser medregner ordrens fulde værdi.",
-    "fullCloseNote": "At lukke hele positionen på én gang holder P&L fuldstændig."
+    "fullCloseNote": "Forudfyldt til hele den åbne positions størrelse."
   }
 }

@@ -166,7 +166,8 @@
       "createFailed": "Kuunda oda kumeshindikana",
       "closeWalletUnavailable": "Pochi hai ya nafasi hii haipatikani. Pakia upya pochi kabla ya kufunga.",
       "closePositionUnavailable": "Nafasi hii haipo wazi tena kufungwa.",
-      "closeSizeChanged": "Ukubwa wa nafasi umebadilika. Kagua kiasi kipya kabla ya kuthibitisha."
+      "closeSizeChanged": "Ukubwa wa nafasi umebadilika. Kagua kiasi kipya kabla ya kuthibitisha.",
+      "closeExceedsPosition": "Kiasi cha kufunga hakiwezi kuzidi ukubwa wa nafasi iliyo wazi."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Chombo hiki cha kifedha ni cha kuangalia pekee — weka oda kwenye chombo cha kifedha kinachoweza kutekeleza oda.",
@@ -183,6 +184,6 @@
       "none": "Hakuna kiinua mtaji"
     },
     "fullValueLimitNote": "Vikomo vya pochi huhesabu thamani kamili ya oda.",
-    "fullCloseNote": "Kufunga nafasi yote kwa mara moja huhifadhi P&L ikiwa kamili."
+    "fullCloseNote": "Imejaza awali kwa ukubwa wote wa nafasi iliyo wazi."
   }
 }

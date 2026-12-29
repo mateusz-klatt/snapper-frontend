@@ -100,14 +100,16 @@
       "unknown": "Metodë e panjohur"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Leximi i parë përfundoi. Rezultati del në leximin tjetër",
+      "awaitingClosingCapture": "Në pritje të leximit tjetër të llogarisë",
       "borrowingVerification": "Së pari duhet kontrolluar faqja e huave në Kraken",
       "leveragedActivity": "Tregtimet me levë financiare nuk krahasohen ende",
       "unsupportedLedgerEntry": "Një regjistrim në Kraken nuk mbulohet ende",
       "incompleteLedgerHistory": "Historiku në Kraken nuk është ende i plotë",
       "creditOrLoanActivity": "Aktiviteti i kredisë ose huasë në llogari nuk mbulohet ende",
-      "openActivityNotFlat": "Urdhrat ose pozicionet e hapura pengojnë një kontroll të pastër të parasë",
-      "ledgerEvidenceConflict": "Regjistri dhe leximet e bilancit të Kraken nuk përputhen ende"
+      "openActivityNotFlat": "Urdhrat ose pozicionet e hapura nuk u përjashtuan dot ende",
+      "ledgerEvidenceConflict": "Regjistri dhe leximet e bilancit të Kraken nuk përputhen ende",
+      "startingPointMismatch": "Pika e regjistruar e nisjes nuk përputhet me këtë kontroll të llogarisë",
+      "checkIncomplete": "Kontrolli nuk u përfundua dot me leximet aktuale"
     },
     "statusTooltip": {
       "reconciled": "Metoda: {{method}}. Dëshmitë autoritare të rakordimit përputhen.",

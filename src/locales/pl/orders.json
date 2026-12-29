@@ -166,7 +166,8 @@
       "createFailed": "Utworzenie zlecenia nie powiodło się",
       "closeWalletUnavailable": "Portfel live tej pozycji jest niedostępny. Odśwież portfele przed zamknięciem.",
       "closePositionUnavailable": "Ta pozycja nie jest już otwarta do zamknięcia.",
-      "closeSizeChanged": "Wielkość pozycji się zmieniła. Sprawdź zaktualizowaną ilość przed potwierdzeniem."
+      "closeSizeChanged": "Wielkość pozycji się zmieniła. Sprawdź zaktualizowaną ilość przed potwierdzeniem.",
+      "closeExceedsPosition": "Ilość zamykająca nie może przekraczać wielkości otwartej pozycji."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Ten instrument służy tylko do obserwacji — wybierz instrument, na którym można składać zlecenia.",
@@ -183,6 +184,6 @@
       "none": "Bez dźwigni"
     },
     "fullValueLimitNote": "Limity portfela liczą pełną wartość zlecenia.",
-    "fullCloseNote": "Zamknięcie całej pozycji naraz zachowuje pełny odczyt P&L."
+    "fullCloseNote": "Wypełniono na całą wielkość otwartej pozycji."
   }
 }

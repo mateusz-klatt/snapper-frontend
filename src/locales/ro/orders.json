@@ -166,7 +166,8 @@
       "createFailed": "Crearea ordinului a eșuat",
       "closeWalletUnavailable": "Portofelul live al poziției este indisponibil. Reîncarcă portofelele înainte de închidere.",
       "closePositionUnavailable": "Această poziție nu mai este deschisă pentru închidere.",
-      "closeSizeChanged": "Dimensiunea poziției s-a modificat. Verifică cantitatea actualizată înainte de confirmare."
+      "closeSizeChanged": "Dimensiunea poziției s-a modificat. Verifică cantitatea actualizată înainte de confirmare.",
+      "closeExceedsPosition": "Cantitatea de închidere nu poate depăși dimensiunea poziției deschise."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Acest instrument este doar pentru observație — plasați ordine pe un instrument care permite execuții.",
@@ -183,6 +184,6 @@
       "none": "Fără levier"
     },
     "fullValueLimitNote": "Limitele portofelului includ valoarea integrală a ordinului.",
-    "fullCloseNote": "Închiderea întregii poziții odată păstrează P&L-ul complet."
+    "fullCloseNote": "Precompletat pentru întreaga dimensiune a poziției deschise."
   }
 }

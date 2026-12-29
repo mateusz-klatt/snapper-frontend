@@ -166,7 +166,8 @@
       "createFailed": "Emir oluşturma başarısız",
       "closeWalletUnavailable": "Pozisyonun canlı cüzdanı kullanılamıyor. Kapatmadan önce cüzdanları yenileyin.",
       "closePositionUnavailable": "Bu pozisyon artık kapatılmak üzere açık değil.",
-      "closeSizeChanged": "Pozisyon büyüklüğü değişti. Onaylamadan önce güncellenen miktarı gözden geçirin."
+      "closeSizeChanged": "Pozisyon büyüklüğü değişti. Onaylamadan önce güncellenen miktarı gözden geçirin.",
+      "closeExceedsPosition": "Kapatma miktarı açık pozisyon büyüklüğünü aşamaz."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Bu enstrüman yalnızca gözlem amaçlı — emirleri gerçekleşme destekli bir enstrümanda verin.",
@@ -183,6 +184,6 @@
       "none": "Kaldıraç yok"
     },
     "fullValueLimitNote": "Cüzdan limitleri emrin tam değerini sayar.",
-    "fullCloseNote": "Tüm pozisyonu tek seferde kapatmak P&L kaydını eksiksiz tutar."
+    "fullCloseNote": "Açık pozisyonun tamamı için önceden dolduruldu."
   }
 }

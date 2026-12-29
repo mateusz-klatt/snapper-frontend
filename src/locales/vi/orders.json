@@ -166,7 +166,8 @@
       "createFailed": "Tạo lệnh không thành công",
       "closeWalletUnavailable": "Ví thực của vị thế này hiện không khả dụng. Hãy tải lại danh sách ví trước khi đóng.",
       "closePositionUnavailable": "Vị thế này không còn mở để đóng.",
-      "closeSizeChanged": "Quy mô vị thế đã thay đổi. Kiểm tra lại số lượng mới trước khi xác nhận."
+      "closeSizeChanged": "Quy mô vị thế đã thay đổi. Kiểm tra lại số lượng mới trước khi xác nhận.",
+      "closeExceedsPosition": "Khối lượng đóng không được vượt quá quy mô vị thế đang mở."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Công cụ này chỉ để quan sát — hãy đặt lệnh trên công cụ có khả năng khớp lệnh.",
@@ -183,6 +184,6 @@
       "none": "Không đòn bẩy"
     },
     "fullValueLimitNote": "Giới hạn ví tính toàn bộ giá trị của lệnh.",
-    "fullCloseNote": "Đóng toàn bộ vị thế một lần giúp giữ P&L đầy đủ."
+    "fullCloseNote": "Được điền sẵn cho toàn bộ quy mô vị thế đang mở."
   }
 }

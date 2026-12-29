@@ -426,6 +426,8 @@ const DustPositions: React.FC<PositionListProps> = props => {
 }
 
 interface CloseTargetIdentity {
+  readonly publicId: string
+  readonly positionCyclePublicId?: string | null | undefined
   readonly exchange: Position['exchange']
   readonly mode: Position['mode']
   readonly instrument: string
@@ -436,7 +438,7 @@ interface CloseTargetIdentity {
 export const Positions: React.FC = () => {
   const { t } = useTranslation('positions')
   const { hasPermission } = useAuth()
-  const { data: positions = [], isLoading } = usePositions()
+  const { data: positions = [], isLoading, isError: positionsFailed } = usePositions()
   const isTimeTraveling = useAppStore(s => s.isTimeTraveling)
   const canCreateOrders = hasPermission(Permission.CREATE_ORDERS) && !isTimeTraveling
   const [bracketTarget, setBracketTarget] = useState<Position | null>(null)
@@ -492,6 +494,8 @@ export const Positions: React.FC = () => {
     }
 
     setCloseTarget({
+      publicId: position.publicId,
+      positionCyclePublicId: position.positionCyclePublicId,
       exchange: position.exchange,
       mode: position.mode,
       instrument: position.instrument,
@@ -501,10 +505,12 @@ export const Positions: React.FC = () => {
   }
 
   const liveClosePosition =
-    closeTarget === null
+    closeTarget === null || positionsFailed
       ? null
       : (positions.find(
           position =>
+            position.publicId === closeTarget.publicId &&
+            position.positionCyclePublicId === closeTarget.positionCyclePublicId &&
             position.exchange === closeTarget.exchange &&
             position.mode === closeTarget.mode &&
             position.instrument === closeTarget.instrument &&
@@ -524,6 +530,8 @@ export const Positions: React.FC = () => {
             side: 'buy',
             orderType: 'market',
             quantity: formatRawDecimal(Math.abs(liveClosePosition.quantity)),
+            maxQuantity: Math.abs(liveClosePosition.quantity),
+            positionIdentity: liveClosePosition.positionCyclePublicId ?? liveClosePosition.publicId,
             leverage: 2,
             reduceOnly: true,
             closingPosition: true,
@@ -536,6 +544,7 @@ export const Positions: React.FC = () => {
             side: 'buy',
             orderType: 'market',
             quantity: '',
+            positionIdentity: closeTarget.positionCyclePublicId ?? closeTarget.publicId,
             leverage: 2,
             reduceOnly: true,
             closingPosition: true,

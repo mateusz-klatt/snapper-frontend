@@ -100,14 +100,16 @@
       "unknown": "Modh anaithnid"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Tá an chéad léamh déanta. Tiocfaidh an toradh leis an gcéad léamh eile",
+      "awaitingClosingCapture": "Ag fanacht leis an gcéad léamh cuntais eile",
       "borrowingVerification": "Caithfear leathanach iasachtaí Kraken a sheiceáil ar dtús",
       "leveragedActivity": "Ní chuirtear trádálacha le giaráil i gcomparáid go fóill",
       "unsupportedLedgerEntry": "Níl iontráil amháin ar Kraken san áireamh fós",
       "incompleteLedgerHistory": "Níl stair Kraken iomlán fós",
       "creditOrLoanActivity": "Níl gníomhaíocht creidmheasa nó iasachta cuntais clúdaithe go fóill",
-      "openActivityNotFlat": "Cuireann orduithe nó suíomhanna oscailte bac ar sheiceáil ghlan airgid",
-      "ledgerEvidenceConflict": "Níl mórleabhar agus léamha iarmhéid Kraken ag teacht le chéile go fóill"
+      "openActivityNotFlat": "Níorbh fhéidir orduithe nó suíomhanna oscailte a chur as an áireamh go fóill",
+      "ledgerEvidenceConflict": "Níl mórleabhar agus léamha iarmhéid Kraken ag teacht le chéile go fóill",
+      "startingPointMismatch": "Ní hionann an pointe tosaigh taifeadta agus an tseiceáil cuntais seo",
+      "checkIncomplete": "Níorbh fhéidir an tseiceáil a chríochnú leis na léamha reatha"
     },
     "statusTooltip": {
       "reconciled": "Modh: {{method}}. Meaitseáil fianaise údarásach réitigh.",

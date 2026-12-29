@@ -166,7 +166,8 @@
       "createFailed": "Error al crear la orden",
       "closeWalletUnavailable": "La cartera en vivo de la posición no está disponible. Recarga las carteras antes de cerrar.",
       "closePositionUnavailable": "Esta posición ya no está abierta para cerrarla.",
-      "closeSizeChanged": "El tamaño de la posición cambió. Revisa la cantidad actualizada antes de confirmar."
+      "closeSizeChanged": "El tamaño de la posición cambió. Revisa la cantidad actualizada antes de confirmar.",
+      "closeExceedsPosition": "La cantidad de cierre no puede superar el tamaño de la posición abierta."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Este instrumento es solo de observación — envíe órdenes en un instrumento con capacidad de ejecución.",
@@ -183,6 +184,6 @@
       "none": "Sin apalancamiento"
     },
     "fullValueLimitNote": "Los límites de la cartera cuentan el valor total de la orden.",
-    "fullCloseNote": "Cerrar la posición completa de una vez mantiene el P&L completo."
+    "fullCloseNote": "Rellenado previamente con el tamaño total de la posición abierta."
   }
 }

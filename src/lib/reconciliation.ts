@@ -31,19 +31,21 @@ export type ReconciliationTone = 'success' | 'danger' | 'warning' | 'neutral'
 type MarginIncompleteReason =
   | 'awaitingClosingCapture'
   | 'borrowingVerification'
+  | 'startingPointMismatch'
   | 'creditOrLoanActivity'
   | 'leveragedActivity'
   | 'openActivityNotFlat'
   | 'unsupportedLedgerEntry'
   | 'incompleteLedgerHistory'
+  | 'checkIncomplete'
   | 'ledgerEvidenceConflict'
 
 const marginIncompleteReasons = new Map<string, MarginIncompleteReason>([
   ['awaiting_closing_capture', 'awaitingClosingCapture'],
   ['cash_loan_baseline_missing', 'borrowingVerification'],
   ['cash_loan_observation_expired', 'borrowingVerification'],
+  ['cash_loan_baseline_scope_mismatch', 'startingPointMismatch'],
   ['account_capture_credit_not_excluded', 'creditOrLoanActivity'],
-  ['cash_loan_baseline_scope_mismatch', 'creditOrLoanActivity'],
   ['cash_loan_credit_not_excluded', 'creditOrLoanActivity'],
   ['cash_loan_posting_seen', 'creditOrLoanActivity'],
   ['credit_line_unsupported', 'creditOrLoanActivity'],
@@ -68,21 +70,21 @@ const marginIncompleteReasons = new Map<string, MarginIncompleteReason>([
   ['unsupported_result_asset', 'unsupportedLedgerEntry'],
   ['ledger_backlog', 'incompleteLedgerHistory'],
   ['ledger_cursor_gap', 'incompleteLedgerHistory'],
-  ['account_capture_checks_failed', 'ledgerEvidenceConflict'],
-  ['ambiguous_trade_legs', 'ledgerEvidenceConflict'],
+  ['account_capture_checks_failed', 'checkIncomplete'],
+  ['ambiguous_trade_legs', 'checkIncomplete'],
+  ['cash_checkpoint_source_revoked', 'checkIncomplete'],
+  ['inventory_coverage', 'checkIncomplete'],
+  ['receipt_posting_not_stored', 'checkIncomplete'],
+  ['rounding_unproven', 'checkIncomplete'],
+  ['stored_posting_missing', 'checkIncomplete'],
+  ['unattributed_trade_legs', 'checkIncomplete'],
   ['balance_scale_mismatch', 'ledgerEvidenceConflict'],
   ['cash_account_holds_disagree', 'ledgerEvidenceConflict'],
   ['cash_account_native_totals_disagree', 'ledgerEvidenceConflict'],
-  ['cash_checkpoint_source_revoked', 'ledgerEvidenceConflict'],
   ['cash_opening_ledger_balance_mismatch', 'ledgerEvidenceConflict'],
   ['duplicate_balance', 'ledgerEvidenceConflict'],
-  ['inventory_coverage', 'ledgerEvidenceConflict'],
   ['posting_scale_mismatch', 'ledgerEvidenceConflict'],
-  ['receipt_posting_not_stored', 'ledgerEvidenceConflict'],
-  ['rounding_unproven', 'ledgerEvidenceConflict'],
   ['source_version_conflict', 'ledgerEvidenceConflict'],
-  ['stored_posting_missing', 'ledgerEvidenceConflict'],
-  ['unattributed_trade_legs', 'ledgerEvidenceConflict'],
   ['window_chain_overlap_mismatch', 'ledgerEvidenceConflict'],
 ])
 

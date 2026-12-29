@@ -166,7 +166,8 @@
       "createFailed": "A megbízás létrehozása sikertelen",
       "closeWalletUnavailable": "A pozíció élő tárcája nem érhető el. Zárás előtt töltse újra a tárcákat.",
       "closePositionUnavailable": "Ez a pozíció már nincs nyitva a záráshoz.",
-      "closeSizeChanged": "A pozíció mérete megváltozott. Megerősítés előtt ellenőrizze a frissített mennyiséget."
+      "closeSizeChanged": "A pozíció mérete megváltozott. Megerősítés előtt ellenőrizze a frissített mennyiséget.",
+      "closeExceedsPosition": "A zárási mennyiség nem haladhatja meg a nyitott pozíció méretét."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Ez az instrumentum csak megfigyelésre szolgál — megbízást végrehajtásra alkalmas instrumentumon helyezzen el.",
@@ -183,6 +184,6 @@
       "none": "Tőkeáttétel nélkül"
     },
     "fullValueLimitNote": "A tárcakorlátok a megbízás teljes értékét számolják.",
-    "fullCloseNote": "A teljes pozíció egyszerre történő zárása teljesnek tartja a P&L-t."
+    "fullCloseNote": "A teljes nyitott pozíció méretére előre kitöltve."
   }
 }

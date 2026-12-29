@@ -104,11 +104,27 @@ const badgeCases: ReadonlyArray<BadgeCase> = [
     toneClass: 'muted',
   },
   {
+    overrides: { method: 'margin_ledger_replay', error: 'awaiting_closing_capture' },
+    displayStatus: 'notReconciled',
+    label: 'Waiting for the next account reading',
+    tooltip:
+      'Method: Margin ledger replay. Reconciliation evidence is not complete yet. Waiting for the next account reading',
+    toneClass: 'muted',
+  },
+  {
     overrides: { method: 'margin_ledger_replay', error: 'cash_loan_observation_expired' },
     displayStatus: 'notReconciled',
     label: "Kraken's loan page has to be checked first",
     tooltip:
       "Method: Margin ledger replay. Reconciliation evidence is not complete yet. Kraken's loan page has to be checked first",
+    toneClass: 'muted',
+  },
+  {
+    overrides: { method: 'margin_ledger_replay', error: 'cash_loan_baseline_scope_mismatch' },
+    displayStatus: 'notReconciled',
+    label: "The recorded starting point doesn't match this account check",
+    tooltip:
+      "Method: Margin ledger replay. Reconciliation evidence is not complete yet. The recorded starting point doesn't match this account check",
     toneClass: 'muted',
   },
   {
@@ -122,9 +138,17 @@ const badgeCases: ReadonlyArray<BadgeCase> = [
   {
     overrides: { method: 'margin_ledger_replay', error: 'open_orders_not_excluded' },
     displayStatus: 'notReconciled',
-    label: 'Open orders or positions prevent a clean cash check',
+    label: "Couldn't rule out open orders or positions yet",
     tooltip:
-      'Method: Margin ledger replay. Reconciliation evidence is not complete yet. Open orders or positions prevent a clean cash check',
+      "Method: Margin ledger replay. Reconciliation evidence is not complete yet. Couldn't rule out open orders or positions yet",
+    toneClass: 'muted',
+  },
+  {
+    overrides: { method: 'margin_ledger_replay', error: 'rounding_unproven' },
+    displayStatus: 'notReconciled',
+    label: "Check couldn't be finished with the current readings",
+    tooltip:
+      "Method: Margin ledger replay. Reconciliation evidence is not complete yet. Check couldn't be finished with the current readings",
     toneClass: 'muted',
   },
   {
