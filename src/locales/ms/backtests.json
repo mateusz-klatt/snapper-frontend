@@ -62,14 +62,14 @@
     "results": {
       "title": "Keputusan",
       "missing": "Tiada metrik keputusan direkodkan untuk larian ini.",
-      "noTrades": "Tiada dagangan dilaksanakan dalam larian ini.",
-      "incompleteMetrics": "Beberapa metrik tidak direkodkan untuk larian ini.",
+      "noTrades": "Tiada dagangan ditutup semasa larian ini.",
+      "incompleteMetrics": "Beberapa metrik tidak tersedia untuk larian ini.",
       "metrics": {
-        "totalPnl": "Jumlah PnL",
+        "totalPnl": "PnL direalisasikan",
         "finalEquity": "Ekuiti akhir",
         "maxEquity": "Ekuiti maks.",
         "maxDrawdown": "Penurunan maks.",
-        "totalTrades": "Jumlah dagangan",
+        "totalTrades": "Dagangan ditutup",
         "winningTrades": "Dagangan untung",
         "losingTrades": "Dagangan rugi",
         "winRate": "Kadar menang",

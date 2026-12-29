@@ -62,14 +62,14 @@
     "results": {
       "title": "Niðurstöður",
       "missing": "Engar niðurstöðumælingar voru skráðar fyrir þessa keyrslu.",
-      "noTrades": "Engin viðskipti voru framkvæmd í þessari keyrslu.",
-      "incompleteMetrics": "Sumar mælingar voru ekki skráðar fyrir þessa keyrslu.",
+      "noTrades": "Engum viðskiptum var lokað í þessari keyrslu.",
+      "incompleteMetrics": "Sumar mælingar eru ekki tiltækar fyrir þessa keyrslu.",
       "metrics": {
-        "totalPnl": "Heildar-PnL",
+        "totalPnl": "Innleystur PnL",
         "finalEquity": "Lokaeigið fé",
         "maxEquity": "Hámarkseigið fé",
         "maxDrawdown": "Hámarkslækkun",
-        "totalTrades": "Heildarviðskipti",
+        "totalTrades": "Lokuð viðskipti",
         "winningTrades": "Vinningsviðskipti",
         "losingTrades": "Tapviðskipti",
         "winRate": "Vinningshlutfall",

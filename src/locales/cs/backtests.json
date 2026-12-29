@@ -62,14 +62,14 @@
     "results": {
       "title": "Výsledky",
       "missing": "Pro toto spuštění nebyly zaznamenány žádné metriky výsledků.",
-      "noTrades": "V tomto spuštění nebyly provedeny žádné obchody.",
-      "incompleteMetrics": "Některé metriky nebyly pro toto spuštění zaznamenány.",
+      "noTrades": "Během tohoto spuštění nebyly uzavřeny žádné obchody.",
+      "incompleteMetrics": "Některé metriky nejsou pro toto spuštění k dispozici.",
       "metrics": {
-        "totalPnl": "Celkový PnL",
+        "totalPnl": "Realizovaný PnL",
         "finalEquity": "Konečný kapitál",
         "maxEquity": "Maximální kapitál",
         "maxDrawdown": "Maximální pokles",
-        "totalTrades": "Celkem obchodů",
+        "totalTrades": "Uzavřené obchody",
         "winningTrades": "Ziskové obchody",
         "losingTrades": "Ztrátové obchody",
         "winRate": "Úspěšnost",

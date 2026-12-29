@@ -62,14 +62,14 @@
     "results": {
       "title": "Matokeo",
       "missing": "Hakuna vipimo vya matokeo vilivyorekodiwa kwa jaribio hili.",
-      "noTrades": "Hakuna biashara zilizotekelezwa katika jaribio hili.",
-      "incompleteMetrics": "Baadhi ya vipimo havikurekodiwa kwa jaribio hili.",
+      "noTrades": "Hakuna biashara zilizofungwa wakati wa jaribio hili.",
+      "incompleteMetrics": "Baadhi ya vipimo havipatikani kwa jaribio hili.",
       "metrics": {
-        "totalPnl": "Jumla ya PnL",
+        "totalPnl": "PnL iliyotimizwa",
         "finalEquity": "Mtaji wa mwisho",
         "maxEquity": "Mtaji wa juu",
         "maxDrawdown": "Kushuka kwa juu",
-        "totalTrades": "Jumla ya biashara",
+        "totalTrades": "Biashara zilizofungwa",
         "winningTrades": "Biashara za faida",
         "losingTrades": "Biashara za hasara",
         "winRate": "Kiwango cha ushindi",

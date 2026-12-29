@@ -62,14 +62,14 @@
     "results": {
       "title": "Resultat",
       "missing": "Inga resultatmått registrerades för denna körning.",
-      "noTrades": "Inga affärer genomfördes i denna körning.",
-      "incompleteMetrics": "Vissa mått registrerades inte för denna körning.",
+      "noTrades": "Inga affärer stängdes under denna körning.",
+      "incompleteMetrics": "Vissa mått är inte tillgängliga för denna körning.",
       "metrics": {
-        "totalPnl": "Total PnL",
+        "totalPnl": "Realiserad PnL",
         "finalEquity": "Slutligt kapital",
         "maxEquity": "Maxkapital",
         "maxDrawdown": "Maximal nedgång",
-        "totalTrades": "Totalt antal affärer",
+        "totalTrades": "Stängda affärer",
         "winningTrades": "Vinnande affärer",
         "losingTrades": "Förlorande affärer",
         "winRate": "Vinstfrekvens",

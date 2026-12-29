@@ -62,14 +62,14 @@
     "results": {
       "title": "Results",
       "missing": "No result metrics were recorded for this run.",
-      "noTrades": "No trades were executed in this run.",
-      "incompleteMetrics": "Some metrics were not recorded for this run.",
+      "noTrades": "No trades closed during this run.",
+      "incompleteMetrics": "Some metrics are unavailable for this run.",
       "metrics": {
-        "totalPnl": "Total PnL",
+        "totalPnl": "Realized PnL",
         "finalEquity": "Final equity",
         "maxEquity": "Max equity",
         "maxDrawdown": "Max drawdown",
-        "totalTrades": "Total trades",
+        "totalTrades": "Closed trades",
         "winningTrades": "Winning trades",
         "losingTrades": "Losing trades",
         "winRate": "Win rate",

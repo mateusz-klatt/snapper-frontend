@@ -62,14 +62,14 @@
     "results": {
       "title": "Mga Resulta",
       "missing": "Walang naitalang metrics ng resulta para sa run na ito.",
-      "noTrades": "Walang trade na naisagawa sa run na ito.",
-      "incompleteMetrics": "May ilang metrics na hindi naitala para sa run na ito.",
+      "noTrades": "Walang trade na naisara sa run na ito.",
+      "incompleteMetrics": "May ilang metrics na hindi available para sa run na ito.",
       "metrics": {
-        "totalPnl": "Kabuuang PnL",
+        "totalPnl": "Natupad na PnL",
         "finalEquity": "Huling equity",
         "maxEquity": "Pinakamataas na equity",
         "maxDrawdown": "Pinakamalaking drawdown",
-        "totalTrades": "Kabuuang trades",
+        "totalTrades": "Mga isinarang trade",
         "winningTrades": "Panalong trades",
         "losingTrades": "Talong trades",
         "winRate": "Win rate",

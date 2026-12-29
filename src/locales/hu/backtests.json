@@ -62,14 +62,14 @@
     "results": {
       "title": "Eredmények",
       "missing": "Ehhez a futtatáshoz nem készültek eredménymetrikák.",
-      "noTrades": "Ebben a futtatásban nem történt kereskedés.",
-      "incompleteMetrics": "Néhány metrika nem került rögzítésre ehhez a futtatáshoz.",
+      "noTrades": "A futtatás során egyetlen ügylet sem zárult le.",
+      "incompleteMetrics": "Néhány metrika nem érhető el ehhez a futtatáshoz.",
       "metrics": {
-        "totalPnl": "Összes PnL",
+        "totalPnl": "Realizált PnL",
         "finalEquity": "Végső tőke",
         "maxEquity": "Maximális tőke",
         "maxDrawdown": "Maximális visszaesés",
-        "totalTrades": "Összes ügylet",
+        "totalTrades": "Lezárt ügyletek",
         "winningTrades": "Nyereséges ügyletek",
         "losingTrades": "Veszteséges ügyletek",
         "winRate": "Nyerési arány",

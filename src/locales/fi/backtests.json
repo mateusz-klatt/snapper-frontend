@@ -62,14 +62,14 @@
     "results": {
       "title": "Tulokset",
       "missing": "Tälle ajolle ei tallennettu tulosmittareita.",
-      "noTrades": "Tässä ajossa ei tehty yhtään kauppaa.",
-      "incompleteMetrics": "Kaikkia mittareita ei tallennettu tälle ajolle.",
+      "noTrades": "Tämän ajon aikana ei suljettu yhtään kauppaa.",
+      "incompleteMetrics": "Jotkin mittarit eivät ole saatavilla tälle ajolle.",
       "metrics": {
-        "totalPnl": "Kokonais-PnL",
+        "totalPnl": "Realisoitunut PnL",
         "finalEquity": "Loppupääoma",
         "maxEquity": "Enimmäispääoma",
         "maxDrawdown": "Suurin lasku",
-        "totalTrades": "Kauppoja yhteensä",
+        "totalTrades": "Suljetut kaupat",
         "winningTrades": "Voittavat kaupat",
         "losingTrades": "Tappiolliset kaupat",
         "winRate": "Voittoaste",

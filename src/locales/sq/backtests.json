@@ -62,14 +62,14 @@
     "results": {
       "title": "Rezultatet",
       "missing": "Nuk u regjistruan metrika rezultati për këtë ekzekutim.",
-      "noTrades": "Nuk u kryen tregti në këtë ekzekutim.",
-      "incompleteMetrics": "Disa metrika nuk u regjistruan për këtë ekzekutim.",
+      "noTrades": "Asnjë tregti nuk u mbyll gjatë këtij ekzekutimi.",
+      "incompleteMetrics": "Disa metrika nuk janë të disponueshme për këtë ekzekutim.",
       "metrics": {
-        "totalPnl": "PnL total",
+        "totalPnl": "PnL i realizuar",
         "finalEquity": "Kapitali përfundimtar",
         "maxEquity": "Kapitali maksimal",
         "maxDrawdown": "Rënia maksimale",
-        "totalTrades": "Totali i tregtive",
+        "totalTrades": "Tregti të mbyllura",
         "winningTrades": "Tregti fituese",
         "losingTrades": "Tregti humbëse",
         "winRate": "Norma e fitimit",

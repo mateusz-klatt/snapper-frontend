@@ -201,10 +201,12 @@ describe('BacktestDetailPage', () => {
     expect(screen.queryByText(/Waiting for progress/i)).toBeNull()
     expect(screen.queryByTestId('backtest-zero-trades-notice')).toBeNull()
     expect(screen.queryByTestId('backtest-incomplete-metrics-notice')).toBeNull()
+    expect(screen.getByTestId('bt-metric-totalPnl').textContent).toContain('Realized PnL')
     expect(screen.getByTestId('bt-metric-totalPnl').textContent).toContain('1,250.50')
     expect(screen.getByTestId('bt-metric-totalPnl').querySelector('.text-gain-700')).not.toBeNull()
     expect(screen.getByTestId('bt-metric-finalEquity').textContent).toContain('11,250.50')
     expect(screen.getByTestId('bt-metric-maxDrawdown').textContent).toContain('12.50 %')
+    expect(screen.getByTestId('bt-metric-totalTrades').textContent).toContain('Closed trades')
     expect(screen.getByTestId('bt-metric-totalTrades').textContent).toContain('9')
     expect(screen.getByTestId('bt-metric-winRate').textContent).toContain('66.67 %')
     expect(screen.getByTestId('bt-metric-sharpeRatio').textContent).toContain('1.85')
@@ -252,8 +254,12 @@ describe('BacktestDetailPage', () => {
     })
     renderWithQuery(<BacktestDetailPage runPublicId={VALID_RUN} />)
 
-    expect(await screen.findByTestId('backtest-zero-trades-notice')).toBeDefined()
-    expect(screen.getByTestId('backtest-incomplete-metrics-notice')).toBeDefined()
+    expect(await screen.findByTestId('backtest-zero-trades-notice')).toHaveTextContent(
+      'No trades closed during this run.'
+    )
+    expect(screen.getByTestId('backtest-incomplete-metrics-notice')).toHaveTextContent(
+      'Some metrics are unavailable for this run.'
+    )
     expect(screen.queryByText(/Waiting for progress/i)).toBeNull()
     expect(screen.getByTestId('bt-metric-totalTrades').textContent).toContain('0')
     expect(screen.getByTestId('bt-metric-winRate').textContent).toContain('—')

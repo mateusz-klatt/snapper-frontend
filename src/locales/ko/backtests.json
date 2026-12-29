@@ -62,14 +62,14 @@
     "results": {
       "title": "결과",
       "missing": "이 실행에 기록된 결과 지표가 없습니다.",
-      "noTrades": "이 실행에서는 거래가 체결되지 않았습니다.",
-      "incompleteMetrics": "이 실행의 일부 지표가 기록되지 않았습니다.",
+      "noTrades": "이 실행 중 종료된 거래가 없습니다.",
+      "incompleteMetrics": "이 실행에서는 일부 지표를 사용할 수 없습니다.",
       "metrics": {
-        "totalPnl": "총 손익",
+        "totalPnl": "실현 손익",
         "finalEquity": "최종 자산",
         "maxEquity": "최대 자산",
         "maxDrawdown": "최대 낙폭",
-        "totalTrades": "총 거래 수",
+        "totalTrades": "종료된 거래",
         "winningTrades": "수익 거래",
         "losingTrades": "손실 거래",
         "winRate": "승률",

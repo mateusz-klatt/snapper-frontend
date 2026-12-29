@@ -62,14 +62,14 @@
     "results": {
       "title": "結果",
       "missing": "この実行の結果指標は記録されていません。",
-      "noTrades": "この実行では取引は行われませんでした。",
-      "incompleteMetrics": "この実行では一部の指標が記録されていません。",
+      "noTrades": "この実行中に決済された取引はありません。",
+      "incompleteMetrics": "この実行では一部の指標を利用できません。",
       "metrics": {
-        "totalPnl": "合計損益",
+        "totalPnl": "実現損益",
         "finalEquity": "最終資産",
         "maxEquity": "最大資産",
         "maxDrawdown": "最大ドローダウン",
-        "totalTrades": "総取引数",
+        "totalTrades": "決済済み取引",
         "winningTrades": "勝ち取引",
         "losingTrades": "負け取引",
         "winRate": "勝率",

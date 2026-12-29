@@ -62,14 +62,14 @@
     "results": {
       "title": "ফলাফল",
       "missing": "এই রানের জন্য কোনো ফলাফলের মেট্রিক নথিভুক্ত হয়নি।",
-      "noTrades": "এই রানে কোনো ট্রেড সম্পন্ন হয়নি।",
-      "incompleteMetrics": "এই রানের জন্য কিছু মেট্রিক নথিভুক্ত হয়নি।",
+      "noTrades": "এই রানে কোনো ট্রেড বন্ধ হয়নি।",
+      "incompleteMetrics": "এই রানের জন্য কিছু মেট্রিক উপলব্ধ নয়।",
       "metrics": {
-        "totalPnl": "মোট PnL",
+        "totalPnl": "অর্জিত PnL",
         "finalEquity": "চূড়ান্ত ইক্যুইটি",
         "maxEquity": "সর্বোচ্চ ইক্যুইটি",
         "maxDrawdown": "সর্বোচ্চ ড্রডাউন",
-        "totalTrades": "মোট ট্রেড",
+        "totalTrades": "বন্ধ হওয়া ট্রেড",
         "winningTrades": "লাভজনক ট্রেড",
         "losingTrades": "লোকসানি ট্রেড",
         "winRate": "জয়ের হার",

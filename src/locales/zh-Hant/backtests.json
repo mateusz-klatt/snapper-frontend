@@ -62,14 +62,14 @@
     "results": {
       "title": "結果",
       "missing": "此次執行未記錄結果指標。",
-      "noTrades": "此次執行未進行任何交易。",
-      "incompleteMetrics": "此次執行有部分指標未記錄。",
+      "noTrades": "此次執行期間未平倉任何交易。",
+      "incompleteMetrics": "此次執行有部分指標無法使用。",
       "metrics": {
-        "totalPnl": "總損益",
+        "totalPnl": "已實現損益",
         "finalEquity": "最終權益",
         "maxEquity": "最高權益",
         "maxDrawdown": "最大回撤",
-        "totalTrades": "總交易次數",
+        "totalTrades": "已平倉交易",
         "winningTrades": "獲利交易",
         "losingTrades": "虧損交易",
         "winRate": "勝率",

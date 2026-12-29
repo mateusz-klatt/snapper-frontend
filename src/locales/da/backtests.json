@@ -62,14 +62,14 @@
     "results": {
       "title": "Resultater",
       "missing": "Der blev ikke registreret nogen resultatmålinger for denne kørsel.",
-      "noTrades": "Ingen handler blev udført i denne kørsel.",
-      "incompleteMetrics": "Nogle målinger blev ikke registreret for denne kørsel.",
+      "noTrades": "Ingen handler blev lukket under denne kørsel.",
+      "incompleteMetrics": "Nogle målinger er ikke tilgængelige for denne kørsel.",
       "metrics": {
-        "totalPnl": "Samlet PnL",
+        "totalPnl": "Realiseret PnL",
         "finalEquity": "Slutegenkapital",
         "maxEquity": "Maks. egenkapital",
         "maxDrawdown": "Maks. drawdown",
-        "totalTrades": "Handler i alt",
+        "totalTrades": "Lukkede handler",
         "winningTrades": "Gevinsthandler",
         "losingTrades": "Tabshandler",
         "winRate": "Gevinstsats",

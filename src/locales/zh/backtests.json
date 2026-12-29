@@ -62,14 +62,14 @@
     "results": {
       "title": "结果",
       "missing": "本次运行未记录结果指标。",
-      "noTrades": "本次运行未执行任何交易。",
-      "incompleteMetrics": "本次运行有部分指标未记录。",
+      "noTrades": "本次运行期间未平仓任何交易。",
+      "incompleteMetrics": "本次运行有部分指标不可用。",
       "metrics": {
-        "totalPnl": "总盈亏",
+        "totalPnl": "已实现盈亏",
         "finalEquity": "最终权益",
         "maxEquity": "最高权益",
         "maxDrawdown": "最大回撤",
-        "totalTrades": "总交易次数",
+        "totalTrades": "已平仓交易",
         "winningTrades": "盈利交易",
         "losingTrades": "亏损交易",
         "winRate": "胜率",

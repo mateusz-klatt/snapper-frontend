@@ -62,14 +62,14 @@
     "results": {
       "title": "Kết quả",
       "missing": "Không có chỉ số kết quả nào được ghi nhận cho lần chạy này.",
-      "noTrades": "Không có giao dịch nào được thực hiện trong lần chạy này.",
-      "incompleteMetrics": "Một số chỉ số không được ghi nhận cho lần chạy này.",
+      "noTrades": "Không có giao dịch nào được đóng trong lần chạy này.",
+      "incompleteMetrics": "Một số chỉ số không khả dụng cho lần chạy này.",
       "metrics": {
-        "totalPnl": "Tổng PnL",
+        "totalPnl": "PnL đã thực hiện",
         "finalEquity": "Vốn cuối kỳ",
         "maxEquity": "Vốn tối đa",
         "maxDrawdown": "Sụt giảm tối đa",
-        "totalTrades": "Tổng số giao dịch",
+        "totalTrades": "Giao dịch đã đóng",
         "winningTrades": "Giao dịch thắng",
         "losingTrades": "Giao dịch thua",
         "winRate": "Tỷ lệ thắng",

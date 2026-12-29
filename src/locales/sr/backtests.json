@@ -62,14 +62,14 @@
     "results": {
       "title": "Rezultati",
       "missing": "Za ovo pokretanje nisu zabeležene metrike rezultata.",
-      "noTrades": "U ovom pokretanju nisu izvršene trgovine.",
-      "incompleteMetrics": "Neke metrike nisu zabeležene za ovo pokretanje.",
+      "noTrades": "Tokom ovog pokretanja nije zatvorena nijedna trgovina.",
+      "incompleteMetrics": "Neke metrike nisu dostupne za ovo pokretanje.",
       "metrics": {
-        "totalPnl": "Ukupni PnL",
+        "totalPnl": "Ostvareni PnL",
         "finalEquity": "Završni kapital",
         "maxEquity": "Najveći kapital",
         "maxDrawdown": "Najveći pad",
-        "totalTrades": "Ukupno trgovina",
+        "totalTrades": "Zatvorene trgovine",
         "winningTrades": "Dobitne trgovine",
         "losingTrades": "Gubitne trgovine",
         "winRate": "Stopa dobitka",

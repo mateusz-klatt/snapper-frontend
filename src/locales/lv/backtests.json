@@ -62,14 +62,14 @@
     "results": {
       "title": "Rezultāti",
       "missing": "Šai izpildei netika reģistrēti rezultātu rādītāji.",
-      "noTrades": "Šajā izpildē netika veikts neviens darījums.",
-      "incompleteMetrics": "Daži rādītāji šai izpildei netika reģistrēti.",
+      "noTrades": "Šīs izpildes laikā netika aizvērts neviens darījums.",
+      "incompleteMetrics": "Daži rādītāji šai izpildei nav pieejami.",
       "metrics": {
-        "totalPnl": "Kopējais PnL",
+        "totalPnl": "Realizētais PnL",
         "finalEquity": "Beigu kapitāls",
         "maxEquity": "Maks. kapitāls",
         "maxDrawdown": "Maks. kritums",
-        "totalTrades": "Kopējais darījumu skaits",
+        "totalTrades": "Aizvērtie darījumi",
         "winningTrades": "Pelnoši darījumi",
         "losingTrades": "Zaudējoši darījumi",
         "winRate": "Uzvaras koeficients",

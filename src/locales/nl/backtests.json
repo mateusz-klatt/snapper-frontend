@@ -62,14 +62,14 @@
     "results": {
       "title": "Resultaten",
       "missing": "Er zijn geen resultaatstatistieken vastgelegd voor deze run.",
-      "noTrades": "Er zijn geen transacties uitgevoerd in deze run.",
-      "incompleteMetrics": "Sommige statistieken zijn niet vastgelegd voor deze run.",
+      "noTrades": "Er zijn geen transacties gesloten tijdens deze run.",
+      "incompleteMetrics": "Sommige statistieken zijn niet beschikbaar voor deze run.",
       "metrics": {
-        "totalPnl": "Totale PnL",
+        "totalPnl": "Gerealiseerde PnL",
         "finalEquity": "Eindkapitaal",
         "maxEquity": "Max. kapitaal",
         "maxDrawdown": "Max. drawdown",
-        "totalTrades": "Totaal transacties",
+        "totalTrades": "Gesloten transacties",
         "winningTrades": "Winstgevende transacties",
         "losingTrades": "Verliesgevende transacties",
         "winRate": "Winstpercentage",

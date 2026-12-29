@@ -62,14 +62,14 @@
     "results": {
       "title": "Torthaí",
       "missing": "Níor taifeadadh aon mhéadracht torthaí don rith seo.",
-      "noTrades": "Níor cuireadh aon cheirdeanna i gcrích sa rith seo.",
-      "incompleteMetrics": "Níor taifeadadh roinnt méadrachtaí don rith seo.",
+      "noTrades": "Níor dúnadh aon cheirdeanna le linn an rith seo.",
+      "incompleteMetrics": "Níl roinnt méadrachtaí ar fáil don rith seo.",
       "metrics": {
-        "totalPnl": "PnL iomlán",
+        "totalPnl": "PnL réadaithe",
         "finalEquity": "Cothromas deiridh",
         "maxEquity": "Cothromas uasta",
         "maxDrawdown": "Tarraingt siar uasta",
-        "totalTrades": "Ceirdeanna iomlána",
+        "totalTrades": "Ceirdeanna dúnta",
         "winningTrades": "Ceirdeanna buaiteacha",
         "losingTrades": "Ceirdeanna caillteacha",
         "winRate": "Ráta bua",

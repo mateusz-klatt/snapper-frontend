@@ -62,14 +62,14 @@
     "results": {
       "title": "Resultados",
       "missing": "No se registraron métricas de resultado para esta ejecución.",
-      "noTrades": "No se ejecutaron operaciones en esta ejecución.",
-      "incompleteMetrics": "Algunas métricas no se registraron para esta ejecución.",
+      "noTrades": "No se cerró ninguna operación durante esta ejecución.",
+      "incompleteMetrics": "Algunas métricas no están disponibles para esta ejecución.",
       "metrics": {
-        "totalPnl": "PnL total",
+        "totalPnl": "PnL realizado",
         "finalEquity": "Capital final",
         "maxEquity": "Capital máximo",
         "maxDrawdown": "Caída máxima",
-        "totalTrades": "Operaciones totales",
+        "totalTrades": "Operaciones cerradas",
         "winningTrades": "Operaciones ganadoras",
         "losingTrades": "Operaciones perdedoras",
         "winRate": "Tasa de acierto",

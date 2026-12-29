@@ -62,14 +62,14 @@
     "results": {
       "title": "Rezultate",
       "missing": "Nu au fost înregistrate metrici de rezultat pentru această rulare.",
-      "noTrades": "Nu au fost executate tranzacții în această rulare.",
-      "incompleteMetrics": "Unele metrici nu au fost înregistrate pentru această rulare.",
+      "noTrades": "Nu a fost închisă nicio tranzacție în timpul acestei rulări.",
+      "incompleteMetrics": "Unele metrici nu sunt disponibile pentru această rulare.",
       "metrics": {
-        "totalPnl": "PnL total",
+        "totalPnl": "PnL realizat",
         "finalEquity": "Capital final",
         "maxEquity": "Capital maxim",
         "maxDrawdown": "Scădere maximă",
-        "totalTrades": "Total tranzacții",
+        "totalTrades": "Tranzacții închise",
         "winningTrades": "Tranzacții câștigătoare",
         "losingTrades": "Tranzacții pierzătoare",
         "winRate": "Rată de succes",

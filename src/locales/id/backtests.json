@@ -62,14 +62,14 @@
     "results": {
       "title": "Hasil",
       "missing": "Tidak ada metrik hasil yang dicatat untuk pengujian ini.",
-      "noTrades": "Tidak ada transaksi yang dieksekusi dalam pengujian ini.",
-      "incompleteMetrics": "Beberapa metrik tidak dicatat untuk pengujian ini.",
+      "noTrades": "Tidak ada transaksi yang ditutup selama pengujian ini.",
+      "incompleteMetrics": "Beberapa metrik tidak tersedia untuk pengujian ini.",
       "metrics": {
-        "totalPnl": "Total PnL",
+        "totalPnl": "PnL terealisasi",
         "finalEquity": "Ekuitas akhir",
         "maxEquity": "Ekuitas maks.",
         "maxDrawdown": "Drawdown maks.",
-        "totalTrades": "Total transaksi",
+        "totalTrades": "Transaksi tertutup",
         "winningTrades": "Transaksi untung",
         "losingTrades": "Transaksi rugi",
         "winRate": "Rasio menang",

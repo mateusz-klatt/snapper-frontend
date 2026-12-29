@@ -62,14 +62,14 @@
     "results": {
       "title": "Rezultatai",
       "missing": "Šiam vykdymui nebuvo užfiksuoti rezultatų rodikliai.",
-      "noTrades": "Šiame vykdyme nebuvo įvykdyta jokių sandorių.",
-      "incompleteMetrics": "Kai kurie rodikliai šiam vykdymui nebuvo užfiksuoti.",
+      "noTrades": "Per šį vykdymą nebuvo uždarytas nė vienas sandoris.",
+      "incompleteMetrics": "Kai kurie rodikliai šiam vykdymui nepasiekiami.",
       "metrics": {
-        "totalPnl": "Bendras PnL",
+        "totalPnl": "Realizuotas PnL",
         "finalEquity": "Galutinis kapitalas",
         "maxEquity": "Didžiausias kapitalas",
         "maxDrawdown": "Didžiausias nuosmukis",
-        "totalTrades": "Iš viso sandorių",
+        "totalTrades": "Uždaryti sandoriai",
         "winningTrades": "Pelningi sandoriai",
         "losingTrades": "Nuostolingi sandoriai",
         "winRate": "Sėkmės rodiklis",

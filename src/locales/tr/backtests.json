@@ -62,14 +62,14 @@
     "results": {
       "title": "Sonuçlar",
       "missing": "Bu çalıştırma için sonuç metriği kaydedilmedi.",
-      "noTrades": "Bu çalıştırmada hiç işlem yapılmadı.",
-      "incompleteMetrics": "Bu çalıştırma için bazı metrikler kaydedilmedi.",
+      "noTrades": "Bu çalıştırma sırasında hiç işlem kapatılmadı.",
+      "incompleteMetrics": "Bu çalıştırma için bazı metrikler kullanılamıyor.",
       "metrics": {
-        "totalPnl": "Toplam PnL",
+        "totalPnl": "Gerçekleşen PnL",
         "finalEquity": "Son sermaye",
         "maxEquity": "Maks. sermaye",
         "maxDrawdown": "Maks. düşüş",
-        "totalTrades": "Toplam işlem",
+        "totalTrades": "Kapatılan işlemler",
         "winningTrades": "Kazanan işlemler",
         "losingTrades": "Kaybeden işlemler",
         "winRate": "Kazanma oranı",

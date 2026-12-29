@@ -62,14 +62,14 @@
     "results": {
       "title": "Wyniki",
       "missing": "Dla tego przebiegu nie zapisano metryk wyniku.",
-      "noTrades": "W tym przebiegu nie wykonano żadnych transakcji.",
-      "incompleteMetrics": "Część metryk nie została zapisana dla tego przebiegu.",
+      "noTrades": "W tym przebiegu nie zamknięto żadnych transakcji.",
+      "incompleteMetrics": "Część metryk jest niedostępna dla tego przebiegu.",
       "metrics": {
-        "totalPnl": "Łączny PnL",
+        "totalPnl": "Zrealizowany PnL",
         "finalEquity": "Kapitał końcowy",
         "maxEquity": "Maks. kapitał",
         "maxDrawdown": "Maks. obsunięcie",
-        "totalTrades": "Liczba transakcji",
+        "totalTrades": "Zamknięte transakcje",
         "winningTrades": "Transakcje zyskowne",
         "losingTrades": "Transakcje stratne",
         "winRate": "Skuteczność",

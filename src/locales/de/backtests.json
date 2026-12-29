@@ -62,14 +62,14 @@
     "results": {
       "title": "Ergebnisse",
       "missing": "Für diesen Lauf wurden keine Ergebniskennzahlen aufgezeichnet.",
-      "noTrades": "In diesem Lauf wurden keine Trades ausgeführt.",
-      "incompleteMetrics": "Einige Kennzahlen wurden für diesen Lauf nicht aufgezeichnet.",
+      "noTrades": "Während dieses Laufs wurden keine Trades geschlossen.",
+      "incompleteMetrics": "Einige Kennzahlen sind für diesen Lauf nicht verfügbar.",
       "metrics": {
-        "totalPnl": "Gesamt-PnL",
+        "totalPnl": "Realisierter PnL",
         "finalEquity": "Endkapital",
         "maxEquity": "Höchstkapital",
         "maxDrawdown": "Max. Drawdown",
-        "totalTrades": "Trades gesamt",
+        "totalTrades": "Geschlossene Trades",
         "winningTrades": "Gewinn-Trades",
         "losingTrades": "Verlust-Trades",
         "winRate": "Trefferquote",

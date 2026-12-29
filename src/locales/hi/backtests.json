@@ -62,14 +62,14 @@
     "results": {
       "title": "परिणाम",
       "missing": "इस रन के लिए कोई परिणाम मेट्रिक दर्ज नहीं किया गया।",
-      "noTrades": "इस रन में कोई ट्रेड निष्पादित नहीं हुआ।",
-      "incompleteMetrics": "इस रन के लिए कुछ मेट्रिक्स दर्ज नहीं किए गए।",
+      "noTrades": "इस रन के दौरान कोई ट्रेड बंद नहीं हुआ।",
+      "incompleteMetrics": "इस रन के लिए कुछ मेट्रिक्स उपलब्ध नहीं हैं।",
       "metrics": {
-        "totalPnl": "कुल PnL",
+        "totalPnl": "वास्तविक PnL",
         "finalEquity": "अंतिम इक्विटी",
         "maxEquity": "अधिकतम इक्विटी",
         "maxDrawdown": "अधिकतम ड्रॉडाउन",
-        "totalTrades": "कुल ट्रेड",
+        "totalTrades": "बंद ट्रेड",
         "winningTrades": "लाभ वाले ट्रेड",
         "losingTrades": "हानि वाले ट्रेड",
         "winRate": "जीत दर",

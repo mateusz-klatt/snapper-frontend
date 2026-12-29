@@ -62,14 +62,14 @@
     "results": {
       "title": "תוצאות",
       "missing": "לא נרשמו מדדי תוצאה עבור הרצה זו.",
-      "noTrades": "לא בוצעו עסקאות בהרצה זו.",
-      "incompleteMetrics": "חלק מהמדדים לא נרשמו עבור הרצה זו.",
+      "noTrades": "לא נסגרו עסקאות במהלך הרצה זו.",
+      "incompleteMetrics": "חלק מהמדדים אינם זמינים עבור הרצה זו.",
       "metrics": {
-        "totalPnl": "רווח והפסד כולל",
+        "totalPnl": "רווח והפסד ממומש",
         "finalEquity": "הון סופי",
         "maxEquity": "הון מרבי",
         "maxDrawdown": "משיכה מרבית",
-        "totalTrades": "סך עסקאות",
+        "totalTrades": "עסקאות שנסגרו",
         "winningTrades": "עסקאות מרוויחות",
         "losingTrades": "עסקאות מפסידות",
         "winRate": "שיעור הצלחה",
