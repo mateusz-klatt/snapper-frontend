@@ -100,11 +100,11 @@
       "unknown": "未知方法"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "等待期末余额",
-      "borrowingVerification": "等待核实当前借款状态",
-      "leveragedActivity": "本期有杠杆活动",
-      "unsupportedLedgerEntry": "该分类账条目尚未纳入对账范围",
-      "incompleteLedgerHistory": "分类账历史记录不完整"
+      "awaitingClosingCapture": "已完成首次读取，下次读取时将显示结果",
+      "borrowingVerification": "需先查看 Kraken 的借款页面",
+      "leveragedActivity": "杠杆交易暂未纳入对比",
+      "unsupportedLedgerEntry": "Kraken 有一条记录尚未纳入对账",
+      "incompleteLedgerHistory": "Kraken 的历史记录尚不完整"
     },
     "statusTooltip": {
       "reconciled": "方法：{{method}}。权威对账证据相符。",

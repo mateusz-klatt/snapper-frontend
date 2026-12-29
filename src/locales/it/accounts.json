@@ -100,11 +100,11 @@
       "unknown": "Metodo sconosciuto"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "In attesa del saldo finale",
-      "borrowingVerification": "In attesa della verifica dei prestiti",
-      "leveragedActivity": "Operazioni con leva in questo periodo",
-      "unsupportedLedgerEntry": "Registrazione contabile ancora fuori ambito",
-      "incompleteLedgerHistory": "Storico contabile incompleto"
+      "awaitingClosingCapture": "Prima lettura completata, il risultato arriva con la prossima",
+      "borrowingVerification": "Prima va verificata la pagina dei prestiti di Kraken",
+      "leveragedActivity": "Le operazioni con leva non vengono ancora confrontate",
+      "unsupportedLedgerEntry": "Un movimento su Kraken non è ancora gestito",
+      "incompleteLedgerHistory": "Lo storico di Kraken è ancora incompleto"
     },
     "statusTooltip": {
       "reconciled": "Metodo: {{method}}. Le prove di riconciliazione autorevoli corrispondono.",

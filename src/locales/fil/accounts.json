@@ -100,11 +100,11 @@
       "unknown": "Hindi kilalang paraan"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Hinihintay ang balanse sa katapusan ng panahon",
-      "borrowingVerification": "Hinihintay ang beripikasyon ng kasalukuyang katayuan ng paghiram",
-      "leveragedActivity": "Aktibidad na may leverage sa panahong ito",
-      "unsupportedLedgerEntry": "Hindi pa sakop ang tala sa ledger",
-      "incompleteLedgerHistory": "Hindi kumpleto ang kasaysayan ng ledger"
+      "awaitingClosingCapture": "Tapos na ang unang pagbasa. Lalabas ang resulta sa susunod na pagbasa",
+      "borrowingVerification": "Kailangang tingnan muna ang pahina ng mga loan sa Kraken",
+      "leveragedActivity": "Hindi pa pinaghahambing ang mga trade na may leverage",
+      "unsupportedLedgerEntry": "May isang tala sa Kraken na hindi pa sakop",
+      "incompleteLedgerHistory": "Hindi pa kumpleto ang mga nakaraang tala sa Kraken"
     },
     "statusTooltip": {
       "reconciled": "Paraan: {{method}}. Tumugma ang mapagkakatiwalaang ebidensya ng reconciliation.",

@@ -100,11 +100,11 @@
       "unknown": "Metodë e panjohur"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Në pritje të gjendjes në fund të periudhës",
-      "borrowingVerification": "Në pritje të verifikimit të gjendjes aktuale të huamarrjes",
-      "leveragedActivity": "Aktivitet me levë financiare në këtë periudhë",
-      "unsupportedLedgerEntry": "Regjistrimi në librin kontabël nuk mbulohet ende",
-      "incompleteLedgerHistory": "Historiku i librit kontabël është i paplotë"
+      "awaitingClosingCapture": "Leximi i parë përfundoi. Rezultati del në leximin tjetër",
+      "borrowingVerification": "Së pari duhet kontrolluar faqja e huave në Kraken",
+      "leveragedActivity": "Tregtimet me levë financiare nuk krahasohen ende",
+      "unsupportedLedgerEntry": "Një regjistrim në Kraken nuk mbulohet ende",
+      "incompleteLedgerHistory": "Historiku në Kraken nuk është ende i plotë"
     },
     "statusTooltip": {
       "reconciled": "Metoda: {{method}}. Dëshmitë autoritare të rakordimit përputhen.",

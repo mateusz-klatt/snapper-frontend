@@ -100,11 +100,11 @@
       "unknown": "Metode tidak diketahui"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Menunggu saldo akhir periode",
-      "borrowingVerification": "Menunggu verifikasi status pinjaman saat ini",
-      "leveragedActivity": "Aktivitas dengan leverage pada periode ini",
-      "unsupportedLedgerEntry": "Entri buku besar belum tercakup",
-      "incompleteLedgerHistory": "Riwayat buku besar belum lengkap"
+      "awaitingClosingCapture": "Pembacaan pertama selesai, hasilnya muncul pada pembacaan berikutnya",
+      "borrowingVerification": "Halaman pinjaman di Kraken perlu diperiksa terlebih dahulu",
+      "leveragedActivity": "Transaksi dengan leverage belum dibandingkan",
+      "unsupportedLedgerEntry": "Satu entri di Kraken belum tercakup",
+      "incompleteLedgerHistory": "Riwayat di Kraken belum lengkap"
     },
     "statusTooltip": {
       "reconciled": "Metode: {{method}}. Bukti rekonsiliasi yang otoritatif cocok.",

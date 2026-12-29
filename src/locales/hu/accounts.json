@@ -100,11 +100,11 @@
       "unknown": "Ismeretlen módszer"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Az időszak végi egyenlegre vár",
-      "borrowingVerification": "A kölcsönök aktuális állapotának ellenőrzésére vár",
-      "leveragedActivity": "Tőkeáttételes tevékenység ebben az időszakban",
-      "unsupportedLedgerEntry": "A főkönyvi tétel még nem szerepel az egyeztetésben",
-      "incompleteLedgerHistory": "Hiányos főkönyvi előzmények"
+      "awaitingClosingCapture": "Az első adatlekérés megtörtént. Az eredmény a következő lekéréskor érkezik",
+      "borrowingVerification": "Először a Kraken kölcsönoldalát kell ellenőrizni",
+      "leveragedActivity": "A tőkeáttételes ügyleteket még nem hasonlítjuk össze",
+      "unsupportedLedgerEntry": "Egy Kraken-bejegyzés még nem szerepel az egyeztetésben",
+      "incompleteLedgerHistory": "A Kraken előzményei még hiányosak"
     },
     "statusTooltip": {
       "reconciled": "Módszer: {{method}}. A hiteles egyeztetési bizonyítékok egyeznek.",

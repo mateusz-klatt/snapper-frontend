@@ -100,11 +100,11 @@
       "unknown": "Kaedah tidak diketahui"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Menunggu baki akhir tempoh",
-      "borrowingVerification": "Menunggu pengesahan status pinjaman semasa",
-      "leveragedActivity": "Aktiviti berleveraj dalam tempoh ini",
-      "unsupportedLedgerEntry": "Catatan lejar belum dirangkumi",
-      "incompleteLedgerHistory": "Sejarah lejar tidak lengkap"
+      "awaitingClosingCapture": "Bacaan pertama selesai, hasilnya diperoleh pada bacaan seterusnya",
+      "borrowingVerification": "Halaman pinjaman Kraken perlu disemak dahulu",
+      "leveragedActivity": "Dagangan berleveraj belum dibandingkan",
+      "unsupportedLedgerEntry": "Ada catatan di Kraken yang belum dirangkumi",
+      "incompleteLedgerHistory": "Sejarah akaun di Kraken belum lengkap"
     },
     "statusTooltip": {
       "reconciled": "Kaedah: {{method}}. Bukti penyelarasan sahih sepadan.",

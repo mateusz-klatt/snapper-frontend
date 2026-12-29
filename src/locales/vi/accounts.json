@@ -100,11 +100,11 @@
       "unknown": "Phương pháp không xác định"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Đang chờ số dư cuối kỳ",
-      "borrowingVerification": "Đang chờ xác minh tình trạng vay hiện tại",
-      "leveragedActivity": "Có hoạt động dùng đòn bẩy trong kỳ này",
-      "unsupportedLedgerEntry": "Bút toán trên sổ cái chưa được hỗ trợ",
-      "incompleteLedgerHistory": "Lịch sử sổ cái chưa đầy đủ"
+      "awaitingClosingCapture": "Đã lấy dữ liệu lần đầu, sẽ có kết quả ở lần lấy tiếp theo",
+      "borrowingVerification": "Cần kiểm tra trang khoản vay của Kraken trước",
+      "leveragedActivity": "Chưa đối chiếu các giao dịch dùng đòn bẩy",
+      "unsupportedLedgerEntry": "Một mục trên Kraken chưa được đưa vào đối chiếu",
+      "incompleteLedgerHistory": "Lịch sử trên Kraken chưa đầy đủ"
     },
     "statusTooltip": {
       "reconciled": "Phương pháp: {{method}}. Bằng chứng đối soát đáng tin cậy đã khớp.",

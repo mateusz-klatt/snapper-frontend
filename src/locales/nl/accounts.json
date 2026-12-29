@@ -100,11 +100,11 @@
       "unknown": "Onbekende methode"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Wacht op het eindsaldo",
-      "borrowingVerification": "Wacht op controle van de leenstatus",
-      "leveragedActivity": "Activiteit met hefboom in deze periode",
-      "unsupportedLedgerEntry": "Boeking valt nog buiten bereik",
-      "incompleteLedgerHistory": "Boekingsgeschiedenis onvolledig"
+      "awaitingClosingCapture": "Eerste meting klaar, resultaat bij de volgende",
+      "borrowingVerification": "Eerst moet de leningenpagina van Kraken worden gecontroleerd",
+      "leveragedActivity": "Transacties met hefboom worden nog niet vergeleken",
+      "unsupportedLedgerEntry": "Een boeking bij Kraken valt nog buiten bereik",
+      "incompleteLedgerHistory": "De geschiedenis van Kraken is nog onvolledig"
     },
     "statusTooltip": {
       "reconciled": "Methode: {{method}}. Gezaghebbend afstemmingsbewijs kwam overeen.",

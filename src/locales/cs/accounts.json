@@ -100,11 +100,11 @@
       "unknown": "Neznámá metoda"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Čeká se na zůstatek na konci období",
-      "borrowingVerification": "Čeká se na ověření aktuálního stavu výpůjček",
-      "leveragedActivity": "Aktivita s finanční pákou v tomto období",
-      "unsupportedLedgerEntry": "Položka účetní knihy zatím není zahrnuta",
-      "incompleteLedgerHistory": "Neúplná historie účetní knihy"
+      "awaitingClosingCapture": "První načtení proběhlo. Výsledek bude při dalším načtení",
+      "borrowingVerification": "Nejprve je třeba zkontrolovat stránku s půjčkami na Krakenu",
+      "leveragedActivity": "Obchody s finanční pákou se zatím neporovnávají",
+      "unsupportedLedgerEntry": "Jedna položka na Krakenu zatím není zahrnuta",
+      "incompleteLedgerHistory": "Historie na Krakenu zatím není úplná"
     },
     "statusTooltip": {
       "reconciled": "Metoda: {{method}}. Směrodatné důkazy odsouhlasení se shodují.",

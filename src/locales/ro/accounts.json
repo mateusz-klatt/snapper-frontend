@@ -100,11 +100,11 @@
       "unknown": "Metodă necunoscută"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Se așteaptă soldul de la sfârșitul perioadei",
-      "borrowingVerification": "Se așteaptă verificarea situației actuale a împrumuturilor",
-      "leveragedActivity": "Activitate cu efect de levier în această perioadă",
-      "unsupportedLedgerEntry": "Înregistrarea contabilă nu este încă inclusă în reconciliere",
-      "incompleteLedgerHistory": "Istoric incomplet al registrului contabil"
+      "awaitingClosingCapture": "Prima citire s-a încheiat. Rezultatul va fi disponibil la următoarea citire",
+      "borrowingVerification": "Trebuie verificată mai întâi pagina de împrumuturi de la Kraken",
+      "leveragedActivity": "Tranzacțiile cu efect de levier nu sunt încă comparate",
+      "unsupportedLedgerEntry": "O înregistrare de la Kraken nu este încă inclusă",
+      "incompleteLedgerHistory": "Istoricul Kraken nu este încă complet"
     },
     "statusTooltip": {
       "reconciled": "Metodă: {{method}}. Dovezile de reconciliere cu caracter de autoritate s-au potrivit.",

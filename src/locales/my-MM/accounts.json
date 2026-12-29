@@ -100,11 +100,11 @@
       "unknown": "အမည်မသိ နည်းလမ်း"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "ကာလအဆုံး လက်ကျန်ကို စောင့်နေသည်",
-      "borrowingVerification": "လက်ရှိ ချေးယူမှုအခြေအနေ အတည်ပြုချက်ကို စောင့်နေသည်",
-      "leveragedActivity": "ဤကာလအတွင်း လီဗာရေ့ချ် အသုံးပြုထားသည်",
-      "unsupportedLedgerEntry": "ဤစာရင်းသွင်းချက်ကို မပံ့ပိုးရသေးပါ",
-      "incompleteLedgerHistory": "စာရင်းမှတ်တမ်း မပြည့်စုံပါ"
+      "awaitingClosingCapture": "ပထမအကြိမ် ဒေတာရယူပြီးပါပြီ။ နောက်တစ်ကြိမ် ရယူသည့်အခါ ရလဒ်ကို သိရပါမည်",
+      "borrowingVerification": "Kraken ၏ ချေးငွေစာမျက်နှာကို အရင်စစ်ဆေးရပါမည်",
+      "leveragedActivity": "လီဗာရေ့ချ်ဖြင့် အရောင်းအဝယ်များကို မနှိုင်းယှဉ်ရသေးပါ",
+      "unsupportedLedgerEntry": "Kraken ရှိ စာရင်းသွင်းချက်တစ်ခုကို မထည့်သွင်းရသေးပါ",
+      "incompleteLedgerHistory": "Kraken ၏ မှတ်တမ်း မပြည့်စုံသေးပါ"
     },
     "statusTooltip": {
       "reconciled": "နည်းလမ်း- {{method}}။ ခိုင်လုံသော စာရင်းရှင်းလင်းမှု အထောက်အထား ကိုက်ညီပါသည်။",

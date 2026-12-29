@@ -100,11 +100,11 @@
       "unknown": "Nepoznat metod"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Čeka se stanje na kraju perioda",
-      "borrowingVerification": "Čeka se provera trenutnog stanja zaduženosti",
-      "leveragedActivity": "Aktivnost s finansijskom polugom u ovom periodu",
-      "unsupportedLedgerEntry": "Stavka glavne knjige još nije obuhvaćena",
-      "incompleteLedgerHistory": "Istorija glavne knjige nije potpuna"
+      "awaitingClosingCapture": "Prvo očitavanje je završeno. Rezultat stiže pri sledećem očitavanju",
+      "borrowingVerification": "Najpre treba proveriti Krakenovu stranicu za zajmove",
+      "leveragedActivity": "Transakcije s finansijskom polugom još se ne porede",
+      "unsupportedLedgerEntry": "Jedna stavka na Krakenu još nije obuhvaćena",
+      "incompleteLedgerHistory": "Istorija na Krakenu još nije potpuna"
     },
     "statusTooltip": {
       "reconciled": "Metod: {{method}}. Autoritativni dokazi usklađivanja se podudaraju.",

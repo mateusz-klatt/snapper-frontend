@@ -100,11 +100,11 @@
       "unknown": "Unbekannte Methode"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Warten auf den Endsaldo",
-      "borrowingVerification": "Nachweis zum aktuellen Kreditstand ausstehend",
-      "leveragedActivity": "Hebelgeschäfte in diesem Zeitraum",
-      "unsupportedLedgerEntry": "Buchung noch nicht abgedeckt",
-      "incompleteLedgerHistory": "Buchungsverlauf unvollständig"
+      "awaitingClosingCapture": "Erste Abfrage abgeschlossen, Ergebnis bei der nächsten",
+      "borrowingVerification": "Zuerst muss die Kreditseite bei Kraken geprüft werden",
+      "leveragedActivity": "Hebelgeschäfte werden noch nicht abgeglichen",
+      "unsupportedLedgerEntry": "Ein Eintrag bei Kraken ist noch nicht abgedeckt",
+      "incompleteLedgerHistory": "Der Verlauf bei Kraken ist noch unvollständig"
     },
     "statusTooltip": {
       "reconciled": "Methode: {{method}}. Maßgebliche Abgleichsnachweise stimmten überein.",

@@ -100,11 +100,11 @@
       "unknown": "Óþekkt aðferð"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Beðið eftir lokastöðu tímabilsins",
-      "borrowingVerification": "Beðið eftir staðfestingu á núverandi lánastöðu",
-      "leveragedActivity": "Aðgerðir með gírun á þessu tímabili",
-      "unsupportedLedgerEntry": "Færslan í höfuðbókinni fellur ekki enn undir afstemminguna",
-      "incompleteLedgerHistory": "Ófullkomin færslusaga höfuðbókar"
+      "awaitingClosingCapture": "Fyrstu aflestri er lokið. Niðurstaðan kemur við næsta aflestur",
+      "borrowingVerification": "Fyrst þarf að athuga lánasíðu Kraken",
+      "leveragedActivity": "Viðskipti með gírun eru ekki borin saman enn",
+      "unsupportedLedgerEntry": "Ein færsla hjá Kraken fellur ekki enn undir afstemminguna",
+      "incompleteLedgerHistory": "Færslusaga Kraken er enn ófullkomin"
     },
     "statusTooltip": {
       "reconciled": "Aðferð: {{method}}. Áreiðanleg afstemmingargögn stemmdu.",

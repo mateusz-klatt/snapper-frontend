@@ -100,11 +100,11 @@
       "unknown": "Okänd metod"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Inväntar saldo vid periodens slut",
-      "borrowingVerification": "Inväntar verifiering av aktuell lånestatus",
-      "leveragedActivity": "Aktivitet med hävstång under perioden",
-      "unsupportedLedgerEntry": "Huvudboksposten omfattas ännu inte",
-      "incompleteLedgerHistory": "Ofullständig huvudbokshistorik"
+      "awaitingClosingCapture": "Första avläsningen är klar. Resultatet kommer vid nästa avläsning",
+      "borrowingVerification": "Krakens lånesida behöver kontrolleras först",
+      "leveragedActivity": "Affärer med hävstång jämförs inte ännu",
+      "unsupportedLedgerEntry": "En post hos Kraken omfattas ännu inte",
+      "incompleteLedgerHistory": "Krakens historik är ännu inte komplett"
     },
     "statusTooltip": {
       "reconciled": "Metod: {{method}}. Auktoritativa avstämningsbevis stämde överens.",

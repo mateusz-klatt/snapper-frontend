@@ -100,11 +100,11 @@
       "unknown": "Tuntematon menetelmä"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Odotetaan täsmäytysjakson loppusaldoa",
-      "borrowingVerification": "Odotetaan ajantasaisen lainatilanteen tarkistusta",
-      "leveragedActivity": "Vivutettua toimintaa tällä ajanjaksolla",
-      "unsupportedLedgerEntry": "Pääkirjan kirjaus ei vielä kuulu täsmäytykseen",
-      "incompleteLedgerHistory": "Pääkirjan historia on puutteellinen"
+      "awaitingClosingCapture": "Ensimmäinen lukema on saatu. Tulos selviää seuraavasta lukemasta",
+      "borrowingVerification": "Krakenin lainasivu on tarkistettava ensin",
+      "leveragedActivity": "Vivutettuja kauppoja ei vielä verrata",
+      "unsupportedLedgerEntry": "Yksi Krakenin kirjaus ei vielä kuulu vertailuun",
+      "incompleteLedgerHistory": "Krakenin historia ei ole vielä täydellinen"
     },
     "statusTooltip": {
       "reconciled": "Menetelmä: {{method}}. Luotettavat täsmäytystodisteet täsmäsivät.",

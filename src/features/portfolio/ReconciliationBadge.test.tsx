@@ -106,9 +106,9 @@ const badgeCases: ReadonlyArray<BadgeCase> = [
   {
     overrides: { method: 'margin_ledger_replay', error: 'cash_loan_observation_expired' },
     displayStatus: 'notReconciled',
-    label: 'Waiting for current borrowing verification',
+    label: "Kraken's loan page has to be checked first",
     tooltip:
-      'Method: Margin ledger replay. Reconciliation evidence is not complete yet. Waiting for current borrowing verification',
+      "Method: Margin ledger replay. Reconciliation evidence is not complete yet. Kraken's loan page has to be checked first",
     toneClass: 'muted',
   },
   {

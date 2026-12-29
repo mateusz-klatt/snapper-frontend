@@ -58,11 +58,11 @@
       "unknown": "Unknown method"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Waiting for the closing balance",
-      "borrowingVerification": "Waiting for current borrowing verification",
-      "leveragedActivity": "Leveraged activity in this period",
-      "unsupportedLedgerEntry": "Ledger entry not covered yet",
-      "incompleteLedgerHistory": "Ledger history incomplete"
+      "awaitingClosingCapture": "First reading done, result comes with the next one",
+      "borrowingVerification": "Kraken's loan page has to be checked first",
+      "leveragedActivity": "Trades with leverage aren't compared yet",
+      "unsupportedLedgerEntry": "An entry at Kraken isn't covered yet",
+      "incompleteLedgerHistory": "Kraken's history isn't complete yet"
     },
     "statusTooltip": {
       "reconciled": "Method: {{method}}. Authoritative reconciliation evidence matched.",

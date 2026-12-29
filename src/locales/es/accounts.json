@@ -100,11 +100,11 @@
       "unknown": "Método desconocido"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "A la espera del saldo de cierre",
-      "borrowingVerification": "Verificación de préstamos pendiente",
-      "leveragedActivity": "Actividad con apalancamiento en este período",
-      "unsupportedLedgerEntry": "Asiento contable aún no cubierto",
-      "incompleteLedgerHistory": "Historial contable incompleto"
+      "awaitingClosingCapture": "Primera lectura completada, el resultado llega con la siguiente",
+      "borrowingVerification": "Primero hay que consultar la página de préstamos de Kraken",
+      "leveragedActivity": "Las operaciones con apalancamiento aún no se comparan",
+      "unsupportedLedgerEntry": "Una entrada de Kraken aún no está cubierta",
+      "incompleteLedgerHistory": "El historial de Kraken aún está incompleto"
     },
     "statusTooltip": {
       "reconciled": "Método: {{method}}. La evidencia de conciliación autorizada coincidió.",

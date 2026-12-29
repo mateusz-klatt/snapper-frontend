@@ -100,11 +100,11 @@
       "unknown": "Неизвестный метод"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Ожидается остаток на конец периода",
-      "borrowingVerification": "Ожидается проверка текущего статуса заимствований",
-      "leveragedActivity": "Операции с кредитным плечом в этом периоде",
-      "unsupportedLedgerEntry": "Запись книги учёта пока не охвачена сверкой",
-      "incompleteLedgerHistory": "История книги учёта неполная"
+      "awaitingClosingCapture": "Первое считывание завершено. Результат будет при следующем считывании",
+      "borrowingVerification": "Сначала нужно проверить страницу займов на Kraken",
+      "leveragedActivity": "Сделки с кредитным плечом пока не сравниваются",
+      "unsupportedLedgerEntry": "Одна запись на Kraken пока не учитывается при сверке",
+      "incompleteLedgerHistory": "История операций на Kraken пока неполная"
     },
     "statusTooltip": {
       "reconciled": "Метод: {{method}}. Достоверные данные сверки совпали.",

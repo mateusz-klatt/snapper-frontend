@@ -100,11 +100,11 @@
       "unknown": "Невідомий метод"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Очікується залишок на кінець періоду",
-      "borrowingVerification": "Очікується перевірка поточного стану запозичень",
-      "leveragedActivity": "Операції з кредитним плечем у цьому періоді",
-      "unsupportedLedgerEntry": "Запис облікової книги ще не охоплено звіркою",
-      "incompleteLedgerHistory": "Історія облікової книги неповна"
+      "awaitingClosingCapture": "Перше зчитування завершено. Результат буде під час наступного зчитування",
+      "borrowingVerification": "Спочатку потрібно перевірити сторінку позик на Kraken",
+      "leveragedActivity": "Угоди з кредитним плечем поки що не порівнюються",
+      "unsupportedLedgerEntry": "Один запис на Kraken ще не охоплено звіркою",
+      "incompleteLedgerHistory": "Історія операцій на Kraken ще неповна"
     },
     "statusTooltip": {
       "reconciled": "Метод: {{method}}. Достовірні дані звірки збіглися.",

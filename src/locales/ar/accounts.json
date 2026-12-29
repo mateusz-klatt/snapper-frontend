@@ -100,11 +100,11 @@
       "unknown": "طريقة غير معروفة"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "بانتظار رصيد نهاية الفترة",
-      "borrowingVerification": "بانتظار التحقق من وضع الاقتراض الحالي",
-      "leveragedActivity": "نشاط برافعة مالية خلال هذه الفترة",
-      "unsupportedLedgerEntry": "قيد في سجل الحسابات غير مشمول بعد",
-      "incompleteLedgerHistory": "سجل الحسابات غير مكتمل"
+      "awaitingClosingCapture": "تمت القراءة الأولى، وستظهر النتيجة مع القراءة التالية",
+      "borrowingVerification": "يجب أولًا مراجعة صفحة القروض في Kraken",
+      "leveragedActivity": "لا تُقارن صفقات الرافعة المالية بعد",
+      "unsupportedLedgerEntry": "أحد قيود Kraken لم يُشمل بعد",
+      "incompleteLedgerHistory": "سجل Kraken غير مكتمل بعد"
     },
     "statusTooltip": {
       "reconciled": "الطريقة: {{method}}. تطابقت أدلة المطابقة الموثوقة.",

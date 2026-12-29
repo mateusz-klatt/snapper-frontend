@@ -100,11 +100,11 @@
       "unknown": "Nieznana metoda"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Oczekiwanie na saldo końcowe",
-      "borrowingVerification": "Oczekiwanie na aktualną weryfikację zadłużenia",
-      "leveragedActivity": "Operacje z dźwignią w tym okresie",
-      "unsupportedLedgerEntry": "Wpis w księdze jeszcze poza zakresem",
-      "incompleteLedgerHistory": "Niekompletna historia księgi"
+      "awaitingClosingCapture": "Pierwszy odczyt gotowy, wynik przy następnym",
+      "borrowingVerification": "Najpierw trzeba sprawdzić stronę pożyczek w Krakenie",
+      "leveragedActivity": "Transakcje z dźwignią nie są jeszcze porównywane",
+      "unsupportedLedgerEntry": "Wpis w Krakenie nie jest jeszcze obsługiwany",
+      "incompleteLedgerHistory": "Historia z Krakena nie jest jeszcze pełna"
     },
     "statusTooltip": {
       "reconciled": "Metoda: {{method}}. Miarodajne dowody uzgadniania są zgodne.",

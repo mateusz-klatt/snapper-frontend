@@ -100,11 +100,11 @@
       "unknown": "Njia isiyojulikana"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Inasubiri salio la mwisho wa kipindi",
-      "borrowingVerification": "Inasubiri uthibitisho wa hali ya sasa ya ukopaji",
-      "leveragedActivity": "Shughuli zenye kiinua mtaji katika kipindi hiki",
-      "unsupportedLedgerEntry": "Ingizo la leja bado halijashughulikiwa",
-      "incompleteLedgerHistory": "Historia ya leja haijakamilika"
+      "awaitingClosingCapture": "Usomaji wa kwanza umekamilika. Matokeo yatapatikana kwenye usomaji unaofuata",
+      "borrowingVerification": "Ukurasa wa mikopo wa Kraken lazima ukaguliwe kwanza",
+      "leveragedActivity": "Miamala yenye kiinua mtaji bado hailinganishwi",
+      "unsupportedLedgerEntry": "Kuna ingizo kwenye Kraken ambalo bado halijajumuishwa",
+      "incompleteLedgerHistory": "Historia ya akaunti kwenye Kraken bado haijakamilika"
     },
     "statusTooltip": {
       "reconciled": "Njia: {{method}}. Uthibitisho rasmi wa upatanisho ulingana.",

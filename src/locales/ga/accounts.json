@@ -100,11 +100,11 @@
       "unknown": "Modh anaithnid"
     },
     "incompleteReasons": {
-      "awaitingClosingCapture": "Ag feitheamh le hiarmhéid deiridh na tréimhse",
-      "borrowingVerification": "Ag feitheamh le fíorú ar stádas reatha na hiasachtaíochta",
-      "leveragedActivity": "Gníomhaíocht le giaráil sa tréimhse seo",
-      "unsupportedLedgerEntry": "Níl an iontráil sa mhórleabhar clúdaithe fós",
-      "incompleteLedgerHistory": "Stair neamhiomlán sa mhórleabhar"
+      "awaitingClosingCapture": "Tá an chéad léamh déanta. Tiocfaidh an toradh leis an gcéad léamh eile",
+      "borrowingVerification": "Caithfear leathanach iasachtaí Kraken a sheiceáil ar dtús",
+      "leveragedActivity": "Ní chuirtear trádálacha le giaráil i gcomparáid go fóill",
+      "unsupportedLedgerEntry": "Níl iontráil amháin ar Kraken san áireamh fós",
+      "incompleteLedgerHistory": "Níl stair Kraken iomlán fós"
     },
     "statusTooltip": {
       "reconciled": "Modh: {{method}}. Meaitseáil fianaise údarásach réitigh.",
