@@ -232,7 +232,7 @@
     "quantity": "Quantity",
     "averageEntry": "Avg Entry",
     "unrealizedPnl": "Unrealized P&L (vs. average entry price)",
-    "realizedPnl": "Realized P&L",
+    "realizedPnl": "Realized P&L (cumulative)",
     "updated": "Updated {{timestamp}}",
     "mark": "Mark",
     "noValue": "N/A",

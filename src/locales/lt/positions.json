@@ -232,7 +232,7 @@
     "quantity": "Kiekis",
     "averageEntry": "Vid. įėjimas",
     "unrealizedPnl": "Nerealizuotas pelnas arba nuostolis (palyginti su vidutine pozicijos atidarymo kaina)",
-    "realizedPnl": "Realizuotas P&L",
+    "realizedPnl": "Realizuotas P&L (sukauptas)",
     "updated": "Atnaujinta {{timestamp}}",
     "mark": "Orientacinė kaina",
     "noValue": "Nėra duomenų",

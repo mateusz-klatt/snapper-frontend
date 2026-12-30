@@ -232,7 +232,7 @@
     "quantity": "Kuantitas",
     "averageEntry": "Entry Rata-rata",
     "unrealizedPnl": "Laba rugi belum terealisasi (dibandingkan dengan harga masuk rata-rata)",
-    "realizedPnl": "P&L Terealisasi",
+    "realizedPnl": "P&L Terealisasi (kumulatif)",
     "updated": "Diperbarui {{timestamp}}",
     "mark": "Harga mark",
     "noValue": "Tidak tersedia",

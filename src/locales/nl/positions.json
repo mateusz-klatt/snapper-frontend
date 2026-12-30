@@ -232,7 +232,7 @@
     "quantity": "Aantal",
     "averageEntry": "Gem. instap",
     "unrealizedPnl": "Ongerealiseerde winst of verlies (ten opzichte van de gemiddelde instapprijs)",
-    "realizedPnl": "Gerealiseerde P&L",
+    "realizedPnl": "Gerealiseerde P&L (cumulatief)",
     "updated": "Bijgewerkt {{timestamp}}",
     "mark": "Markprijs",
     "noValue": "n.v.t.",

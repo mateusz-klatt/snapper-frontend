@@ -232,7 +232,7 @@
     "quantity": "Menge",
     "averageEntry": "Ø Einstieg",
     "unrealizedPnl": "Nicht realisierter Gewinn oder Verlust (gegenüber dem durchschnittlichen Einstiegskurs)",
-    "realizedPnl": "Realisierter P&L",
+    "realizedPnl": "Realisierter P&L (kumuliert)",
     "updated": "Aktualisiert {{timestamp}}",
     "mark": "Markpreis",
     "noValue": "k. A.",

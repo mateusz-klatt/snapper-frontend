@@ -232,7 +232,7 @@
     "quantity": "الكمية",
     "averageEntry": "متوسط الدخول",
     "unrealizedPnl": "الأرباح أو الخسائر غير المحققة (مقارنةً بمتوسط سعر الدخول)",
-    "realizedPnl": "P&L محقق",
+    "realizedPnl": "P&L محقق (تراكمي)",
     "updated": "تم التحديث {{timestamp}}",
     "mark": "السعر المرجعي",
     "noValue": "غير متاح",

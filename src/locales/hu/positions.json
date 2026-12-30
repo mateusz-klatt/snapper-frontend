@@ -232,7 +232,7 @@
     "quantity": "Mennyiség",
     "averageEntry": "Átlagos belépő",
     "unrealizedPnl": "Nem realizált nyereség vagy veszteség (az átlagos belépési árhoz képest)",
-    "realizedPnl": "Realizált P&L",
+    "realizedPnl": "Realizált P&L (halmozott)",
     "updated": "Frissítve: {{timestamp}}",
     "mark": "Referenciaár",
     "noValue": "Nem érhető el",
