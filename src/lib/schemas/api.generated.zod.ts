@@ -165,6 +165,7 @@ const _AccountPositionEntryRawSchema = z
     entry_price: z.number(),
     mark_price: z.number().nullable().optional(),
     mark_source: z.string().nullable().optional(),
+    mark_as_of: z.iso.datetime().nullable().optional(),
     unrealized_pnl: z.number(),
     unrealized_funding: z.number().nullable().optional(),
     timestamp: z.iso.datetime(),

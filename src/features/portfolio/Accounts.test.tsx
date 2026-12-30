@@ -506,6 +506,7 @@ describe('Accounts', () => {
               entry_price: 1536.1,
               mark_price: null,
               mark_source: null,
+              mark_as_of: null,
               unrealized_pnl: -0.0012,
               unrealized_funding: null,
               timestamp: '2026-12-30T01:17:00Z',
@@ -517,6 +518,7 @@ describe('Accounts', () => {
               entry_price: 60000,
               mark_price: 60500,
               mark_source: 'futures_ticker',
+              mark_as_of: '2026-12-30T01:16:15Z',
               unrealized_pnl: 1,
               unrealized_funding: 0,
               timestamp: '2026-12-30T01:17:00Z',
@@ -540,8 +542,11 @@ describe('Accounts', () => {
     expect(ethCells[6]).toHaveTextContent('N/A')
     expect(btcCells[4]).toHaveAttribute('data-mark-source', 'futures_ticker')
     expect(btcCells[4]).toHaveTextContent('60,500')
-    expect(
-      screen.getByTestId('account-position-mark-source-w-1-kraken_futures-live-BTC-USD-PERP')
-    ).toHaveTextContent('Market Data')
+
+    const badge = screen.getByTestId(
+      'account-position-mark-source-w-1-kraken_futures-live-BTC-USD-PERP'
+    )
+    expect(badge).toHaveTextContent('Market Data')
+    expect(badge).toHaveTextContent('Mark as of')
   })
 })

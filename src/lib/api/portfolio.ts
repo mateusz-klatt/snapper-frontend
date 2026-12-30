@@ -43,7 +43,9 @@ const buildPnlSearchParams = (params: Readonly<PortfolioPnlSeriesParams>): URLSe
 }
 
 export async function getPortfolioAccounts(): Promise<PortfolioAccountStateListResponse> {
-  const data = await apiClient.getJSON('/api/portfolio/accounts')
+  const data = await apiClient.getJSON(
+    '/api/portfolio/accounts?include_optional_position_marks=true'
+  )
 
   return validateResponse(data, PortfolioAccountStateListResponseSchema, '/portfolio/accounts')
 }

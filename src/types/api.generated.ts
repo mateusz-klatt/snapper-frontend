@@ -695,6 +695,7 @@ export type Components = {
             entry_price: number;
             mark_price?: number | null | undefined;
             mark_source?: string | null | undefined;
+            mark_as_of?: string | null | undefined;
             unrealized_pnl: number;
             unrealized_funding?: number | null | undefined;
             timestamp: string;
@@ -9354,6 +9355,7 @@ export interface Operations {
             query?: {
                 operator_public_id?: string | null | undefined;
                 wallet_public_id?: string | null | undefined;
+                include_optional_position_marks?: boolean | undefined;
             };
             header?: never;
             path?: never;

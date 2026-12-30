@@ -309,7 +309,7 @@ describe('portfolio API', () => {
     expect(result.payload).toHaveLength(1)
     expect(result.payload[0]?.exchange).toBe('kraken')
     expect(mockFetch).toHaveBeenCalledWith(
-      expect.stringContaining('/api/portfolio/accounts'),
+      expect.stringContaining('/api/portfolio/accounts?include_optional_position_marks=true'),
       expect.objectContaining({ method: 'GET' })
     )
   })

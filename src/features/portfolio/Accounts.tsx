@@ -258,7 +258,11 @@ const PositionsTable: React.FC<Readonly<PositionsTableProps>> = ({
                         className='ml-1.5 rounded bg-muted-500/15 px-1.5 py-0.5 font-sans text-[11px] font-medium text-muted-600'
                         data-testid={`account-position-mark-source-${suffix}-${entry.symbol}`}
                       >
-                        {t('common:nav.market')}
+                        {entry.mark_as_of == null
+                          ? t('common:nav.market')
+                          : `${t('common:nav.market')} · ${t('positions:markStatus.asOf', {
+                              time: formatTimestamp(entry.mark_as_of, locale),
+                            })}`}
                       </span>
                     )}
                   </>
