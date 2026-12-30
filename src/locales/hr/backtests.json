@@ -8,7 +8,8 @@
     "running": "Pokrenuto",
     "completed": "Dovršeno",
     "failed": "Neuspjelo",
-    "cancelled": "Otkazano"
+    "cancelled": "Otkazano",
+    "cancel_requested": "Zatraženo otkazivanje"
   },
   "list": {
     "title": "Backtestovi",
@@ -37,7 +38,7 @@
     },
     "empty": {
       "title": "Nema backtestova",
-      "message": "Pokrenite backtest preko CLI-ja ili API-ja za prikaz rezultata ovdje."
+      "message": "Upotrijebite Novi backtest ili pokrenite backtest preko CLI-ja ili API-ja za prikaz rezultata ovdje."
     },
     "noWallet": {
       "title": "Odaberite novčanik"
@@ -58,6 +59,39 @@
       "invalidRunId": "Nevaljan run id — mora biti UUID7 (dobiveno \"{{id}}\").",
       "loadFailed": "Učitavanje runa nije uspjelo: {{message}}",
       "notFound": "nije pronađeno"
+    },
+    "results": {
+      "title": "Rezultati",
+      "missing": "Za ovo pokretanje nisu zabilježene metrike rezultata.",
+      "noTrades": "Tijekom ovog pokretanja nije zatvorena nijedna trgovina.",
+      "incompleteMetrics": "Neke metrike nisu dostupne za ovo pokretanje.",
+      "metrics": {
+        "totalPnl": "Ostvareni PnL",
+        "finalEquity": "Konačni kapital",
+        "maxEquity": "Najveći kapital",
+        "maxDrawdown": "Najveći pad",
+        "totalTrades": "Zatvorene trgovine",
+        "winningTrades": "Dobitne trgovine",
+        "losingTrades": "Gubitne trgovine",
+        "winRate": "Stopa dobitka",
+        "sharpeRatio": "Sharpeov omjer",
+        "profitFactor": "Faktor profita",
+        "sortinoRatio": "Sortinov omjer",
+        "cagr": "CAGR",
+        "calmarRatio": "Calmarov omjer"
+      }
+    },
+    "failure": {
+      "title": "Backtest nije uspio",
+      "unknownReason": "Razlog neuspjeha nije zabilježen."
+    },
+    "cancelled": {
+      "title": "Backtest je otkazan",
+      "message": "Ovaj backtest je otkazan prije dovršetka."
+    },
+    "actions": {
+      "refresh": "Osvježi",
+      "refreshHint": "Ažurira se automatski dok je aktivno; osvježite ručno ako status izgleda zastarjelo."
     }
   },
   "compare": {

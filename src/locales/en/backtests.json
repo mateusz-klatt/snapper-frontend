@@ -8,7 +8,8 @@
     "running": "Running",
     "completed": "Completed",
     "failed": "Failed",
-    "cancelled": "Cancelled"
+    "cancelled": "Cancelled",
+    "cancel_requested": "Cancel requested"
   },
   "list": {
     "title": "Backtests",
@@ -37,7 +38,7 @@
     },
     "empty": {
       "title": "No backtests",
-      "message": "Run a backtest via the CLI or API to see results here."
+      "message": "Use New backtest or run a backtest via the CLI or API to see results here."
     },
     "noWallet": {
       "title": "Select a wallet"
@@ -58,6 +59,39 @@
       "invalidRunId": "Invalid run id — must be a UUID7 (got \"{{id}}\").",
       "loadFailed": "Failed to load run: {{message}}",
       "notFound": "not found"
+    },
+    "results": {
+      "title": "Results",
+      "missing": "No result metrics were recorded for this run.",
+      "noTrades": "No trades closed during this run.",
+      "incompleteMetrics": "Some metrics are unavailable for this run.",
+      "metrics": {
+        "totalPnl": "Realized PnL",
+        "finalEquity": "Final equity",
+        "maxEquity": "Max equity",
+        "maxDrawdown": "Max drawdown",
+        "totalTrades": "Closed trades",
+        "winningTrades": "Winning trades",
+        "losingTrades": "Losing trades",
+        "winRate": "Win rate",
+        "sharpeRatio": "Sharpe ratio",
+        "profitFactor": "Profit factor",
+        "sortinoRatio": "Sortino ratio",
+        "cagr": "CAGR",
+        "calmarRatio": "Calmar ratio"
+      }
+    },
+    "failure": {
+      "title": "Backtest failed",
+      "unknownReason": "No failure reason was recorded."
+    },
+    "cancelled": {
+      "title": "Backtest cancelled",
+      "message": "This backtest was cancelled before completion."
+    },
+    "actions": {
+      "refresh": "Refresh",
+      "refreshHint": "Updates automatically while active; refresh manually if the status looks stale."
     }
   },
   "compare": {

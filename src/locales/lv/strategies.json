@@ -16,7 +16,10 @@
     "clearFilters": "Notīrīt filtrus",
     "emptyTitle": "Stratēģijas nav konfigurētas",
     "emptyCanManage": "Reģistrējiet stratēģiju, lai sāktu algoritmisko tirdzniecību",
-    "emptyViewer": "Stratēģijas vēl nav konfigurētas"
+    "emptyViewer": "Stratēģijas vēl nav konfigurētas",
+    "showBuiltin": "Rādīt iebūvētās stratēģijas",
+    "showBuiltinHiddenCount": "Rādīt iebūvētās stratēģijas ({{count}} paslēptas)",
+    "visibilityUpdateFailed": "Neizdevās atjaunināt stratēģiju redzamību: {{message}}"
   },
   "confirm": {
     "startTitle": "Palaist {{name}}",

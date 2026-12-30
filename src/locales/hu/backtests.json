@@ -8,7 +8,8 @@
     "running": "Fut",
     "completed": "Befejezve",
     "failed": "Sikertelen",
-    "cancelled": "Visszavonva"
+    "cancelled": "Visszavonva",
+    "cancel_requested": "Megszakítás kérve"
   },
   "list": {
     "title": "Backtesztek",
@@ -37,7 +38,7 @@
     },
     "empty": {
       "title": "Nincsenek Backtesztek",
-      "message": "Futtasson Backtesztet a CLI-n vagy API-n keresztül, hogy az eredmények itt megjelenjenek."
+      "message": "Használja az Új backteszt gombot, vagy futtasson Backtesztet a CLI-n vagy API-n keresztül, hogy az eredmények itt megjelenjenek."
     },
     "noWallet": {
       "title": "Válasszon pénztárcát"
@@ -58,6 +59,39 @@
       "invalidRunId": "Érvénytelen futtatási azonosító — UUID7 szükséges (kapott érték: „{{id}}”).",
       "loadFailed": "Nem sikerült betölteni a futtatást: {{message}}",
       "notFound": "nem található"
+    },
+    "results": {
+      "title": "Eredmények",
+      "missing": "Ehhez a futtatáshoz nem készültek eredménymetrikák.",
+      "noTrades": "A futtatás során egyetlen ügylet sem zárult le.",
+      "incompleteMetrics": "Néhány metrika nem érhető el ehhez a futtatáshoz.",
+      "metrics": {
+        "totalPnl": "Realizált PnL",
+        "finalEquity": "Végső tőke",
+        "maxEquity": "Maximális tőke",
+        "maxDrawdown": "Maximális visszaesés",
+        "totalTrades": "Lezárt ügyletek",
+        "winningTrades": "Nyereséges ügyletek",
+        "losingTrades": "Veszteséges ügyletek",
+        "winRate": "Nyerési arány",
+        "sharpeRatio": "Sharpe-ráta",
+        "profitFactor": "Profittényező",
+        "sortinoRatio": "Sortino-ráta",
+        "cagr": "CAGR",
+        "calmarRatio": "Calmar-ráta"
+      }
+    },
+    "failure": {
+      "title": "A backteszt sikertelen",
+      "unknownReason": "Nem került rögzítésre hibaok."
+    },
+    "cancelled": {
+      "title": "A backteszt megszakítva",
+      "message": "Ez a backteszt a befejezés előtt meg lett szakítva."
+    },
+    "actions": {
+      "refresh": "Frissítés",
+      "refreshHint": "Futás közben automatikusan frissül; ha az állapot elavultnak tűnik, frissítse kézzel."
     }
   },
   "compare": {

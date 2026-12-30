@@ -8,7 +8,8 @@
     "running": "Ag rith",
     "completed": "Críochnaithe",
     "failed": "Teipthe",
-    "cancelled": "Cealaithe"
+    "cancelled": "Cealaithe",
+    "cancel_requested": "Cealú iarrtha"
   },
   "list": {
     "title": "Tástálacha stairiúla",
@@ -37,7 +38,7 @@
     },
     "empty": {
       "title": "Níl aon tástáil stairiúil ann",
-      "message": "Rith tástáil stairiúil tríd an CLI nó API chun torthaí a fheiceáil anseo."
+      "message": "Úsáid Tástáil stairiúil nua nó rith tástáil stairiúil tríd an CLI nó API chun torthaí a fheiceáil anseo."
     },
     "noWallet": {
       "title": "Roghnaigh sparán"
@@ -58,6 +59,39 @@
       "invalidRunId": "ID rite neamhbhailí — caithfidh sé a bheith ina UUID7 (fuarthas \"{{id}}\").",
       "loadFailed": "Theip ar lódáil an rite: {{message}}",
       "notFound": "níor aimsíodh"
+    },
+    "results": {
+      "title": "Torthaí",
+      "missing": "Níor taifeadadh aon mhéadracht torthaí don rith seo.",
+      "noTrades": "Níor dúnadh aon cheirdeanna le linn an rith seo.",
+      "incompleteMetrics": "Níl roinnt méadrachtaí ar fáil don rith seo.",
+      "metrics": {
+        "totalPnl": "PnL réadaithe",
+        "finalEquity": "Cothromas deiridh",
+        "maxEquity": "Cothromas uasta",
+        "maxDrawdown": "Tarraingt siar uasta",
+        "totalTrades": "Ceirdeanna dúnta",
+        "winningTrades": "Ceirdeanna buaiteacha",
+        "losingTrades": "Ceirdeanna caillteacha",
+        "winRate": "Ráta bua",
+        "sharpeRatio": "Cóimheas Sharpe",
+        "profitFactor": "Fachtóir brabúis",
+        "sortinoRatio": "Cóimheas Sortino",
+        "cagr": "CAGR",
+        "calmarRatio": "Cóimheas Calmar"
+      }
+    },
+    "failure": {
+      "title": "Theip ar an tástáil stairiúil",
+      "unknownReason": "Níor taifeadadh cúis teipe."
+    },
+    "cancelled": {
+      "title": "Cealaíodh an tástáil stairiúil",
+      "message": "Cealaíodh an tástáil stairiúil seo sular críochnaíodh í."
+    },
+    "actions": {
+      "refresh": "Athnuaigh",
+      "refreshHint": "Nuashonraítear go huathoibríoch agus é gníomhach; athnuaigh de láimh má tá an stádas as dáta."
     }
   },
   "compare": {

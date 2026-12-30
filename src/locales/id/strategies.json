@@ -16,7 +16,10 @@
     "clearFilters": "Bersihkan filter",
     "emptyTitle": "Tidak ada strategi yang dikonfigurasi",
     "emptyCanManage": "Daftarkan strategi untuk memulai trading algoritmik",
-    "emptyViewer": "Belum ada strategi yang dikonfigurasi"
+    "emptyViewer": "Belum ada strategi yang dikonfigurasi",
+    "showBuiltin": "Tampilkan strategi bawaan",
+    "showBuiltinHiddenCount": "Tampilkan strategi bawaan ({{count}} tersembunyi)",
+    "visibilityUpdateFailed": "Gagal memperbarui visibilitas strategi: {{message}}"
   },
   "confirm": {
     "startTitle": "Mulai {{name}}",

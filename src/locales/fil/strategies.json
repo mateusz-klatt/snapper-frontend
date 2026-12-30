@@ -16,7 +16,10 @@
     "clearFilters": "I-clear ang filters",
     "emptyTitle": "Walang configured strategies",
     "emptyCanManage": "Mag-register ng strategy para magsimula ang algorithmic trading",
-    "emptyViewer": "Wala pang na-configure na strategies"
+    "emptyViewer": "Wala pang na-configure na strategies",
+    "showBuiltin": "Ipakita ang mga built-in na istratehiya",
+    "showBuiltinHiddenCount": "Ipakita ang mga built-in na istratehiya ({{count}} nakatago)",
+    "visibilityUpdateFailed": "Hindi ma-update ang visibility ng istratehiya: {{message}}"
   },
   "confirm": {
     "startTitle": "I-start ang {{name}}",

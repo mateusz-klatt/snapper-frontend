@@ -8,7 +8,8 @@
     "running": "Pokrenuto",
     "completed": "Završeno",
     "failed": "Neuspešno",
-    "cancelled": "Otkazano"
+    "cancelled": "Otkazano",
+    "cancel_requested": "Zahtevano otkazivanje"
   },
   "list": {
     "title": "Backtestovi",
@@ -37,7 +38,7 @@
     },
     "empty": {
       "title": "Nema backtestova",
-      "message": "Pokrenite backtest preko CLI-ja ili API-ja da biste ovde videli rezultate."
+      "message": "Koristite Novi backtest ili pokrenite backtest preko CLI-ja ili API-ja da biste ovde videli rezultate."
     },
     "noWallet": {
       "title": "Izaberite novčanik"
@@ -58,6 +59,39 @@
       "invalidRunId": "Neispravan run id — mora biti UUID7 (dobijeno \"{{id}}\").",
       "loadFailed": "Učitavanje runa nije uspelo: {{message}}",
       "notFound": "nije pronađeno"
+    },
+    "results": {
+      "title": "Rezultati",
+      "missing": "Za ovo pokretanje nisu zabeležene metrike rezultata.",
+      "noTrades": "Tokom ovog pokretanja nije zatvorena nijedna trgovina.",
+      "incompleteMetrics": "Neke metrike nisu dostupne za ovo pokretanje.",
+      "metrics": {
+        "totalPnl": "Ostvareni PnL",
+        "finalEquity": "Završni kapital",
+        "maxEquity": "Najveći kapital",
+        "maxDrawdown": "Najveći pad",
+        "totalTrades": "Zatvorene trgovine",
+        "winningTrades": "Dobitne trgovine",
+        "losingTrades": "Gubitne trgovine",
+        "winRate": "Stopa dobitka",
+        "sharpeRatio": "Sharpe odnos",
+        "profitFactor": "Faktor profita",
+        "sortinoRatio": "Sortino odnos",
+        "cagr": "CAGR",
+        "calmarRatio": "Calmar odnos"
+      }
+    },
+    "failure": {
+      "title": "Backtest nije uspeo",
+      "unknownReason": "Razlog neuspeha nije zabeležen."
+    },
+    "cancelled": {
+      "title": "Backtest je otkazan",
+      "message": "Ovaj backtest je otkazan pre završetka."
+    },
+    "actions": {
+      "refresh": "Osveži",
+      "refreshHint": "Ažurira se automatski dok je aktivno; osvežite ručno ako status deluje zastarelo."
     }
   },
   "compare": {

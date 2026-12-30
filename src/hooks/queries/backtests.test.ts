@@ -162,6 +162,204 @@ describe('backtests queries', () => {
 
       expect(result.current.fetchStatus).toBe('idle')
     })
+
+    it('polls active states with a bounded fallback and stops on terminal states', async () => {
+      const { queryClient, wrapper } = createWrapperWithClient()
+
+      ;(getBacktest as Mock).mockResolvedValue({
+        type: 'backtest_run_response',
+        payload: { public_id: 'run-active', status: 'running' },
+      })
+
+      const { result } = renderHook(() => useBacktest('run-active'), { wrapper })
+
+      await waitFor(() => expect(result.current.isSuccess).toBe(true))
+
+      const cachedQuery = queryClient.getQueryCache().find({
+        queryKey: queryKeys.backtest('run-active', {
+          asOf: null,
+          operatorPublicId: null,
+          walletPublicId: null,
+        }),
+      })
+
+      expect(cachedQuery).toBeDefined()
+      const refetchInterval = (
+        cachedQuery?.options as { refetchInterval: (query: unknown) => number | false }
+      ).refetchInterval
+
+      expect(
+        refetchInterval({
+          state: { status: 'pending', dataUpdateCount: 0, data: undefined },
+        })
+      ).toBe(false)
+      expect(
+        refetchInterval({
+          state: {
+            status: 'success',
+            dataUpdateCount: 1,
+            data: { payload: { status: 'pending' } },
+          },
+        })
+      ).toBe(3000)
+      expect(
+        refetchInterval({
+          state: {
+            status: 'success',
+            dataUpdateCount: 1,
+            data: { payload: { status: 'running' } },
+          },
+        })
+      ).toBe(3000)
+      expect(
+        refetchInterval({
+          state: {
+            status: 'success',
+            dataUpdateCount: 1,
+            data: { payload: { status: 'cancel_requested' } },
+          },
+        })
+      ).toBe(3000)
+      expect(
+        refetchInterval({
+          state: {
+            status: 'success',
+            dataUpdateCount: 40,
+            data: { payload: { status: 'running' } },
+          },
+        })
+      ).toBe(false)
+      expect(
+        refetchInterval({
+          state: {
+            status: 'success',
+            dataUpdateCount: 1,
+            data: { payload: { status: 'completed' } },
+          },
+        })
+      ).toBe(false)
+      expect(
+        refetchInterval({
+          state: {
+            status: 'success',
+            dataUpdateCount: 1,
+            data: { payload: { status: 'failed' } },
+          },
+        })
+      ).toBe(false)
+      expect(
+        refetchInterval({
+          state: {
+            status: 'success',
+            dataUpdateCount: 1,
+            data: { payload: null },
+          },
+        })
+      ).toBe(false)
+    })
+
+    it('stops polling automatically once a running backtest transitions to completed', async () => {
+      vi.useFakeTimers({ shouldAdvanceTime: true })
+
+      try {
+        ;(getBacktest as Mock)
+          .mockReset()
+          .mockResolvedValueOnce({
+            type: 'backtest_run_response',
+            payload: { public_id: 'run-race', status: 'running' },
+          })
+          .mockResolvedValueOnce({
+            type: 'backtest_run_response',
+            payload: { public_id: 'run-race', status: 'completed' },
+          })
+
+        const { wrapper } = createWrapperWithClient()
+        const { result } = renderHook(() => useBacktest('run-race'), {
+          wrapper,
+        })
+
+        await waitFor(() => expect(result.current.data?.payload?.status).toBe('running'))
+        expect(getBacktest).toHaveBeenCalledTimes(1)
+
+        await act(async () => {
+          await vi.advanceTimersByTimeAsync(3000)
+        })
+        await waitFor(() => expect(result.current.data?.payload?.status).toBe('completed'))
+        expect(getBacktest).toHaveBeenCalledTimes(2)
+
+        await act(async () => {
+          await vi.advanceTimersByTimeAsync(9000)
+        })
+        expect(getBacktest).toHaveBeenCalledTimes(2)
+      } finally {
+        vi.useRealTimers()
+      }
+    })
+
+    it('keeps polling cancel_requested without WebSocket until cancelled', async () => {
+      vi.useFakeTimers({ shouldAdvanceTime: true })
+
+      try {
+        ;(getBacktest as Mock)
+          .mockReset()
+          .mockResolvedValueOnce({
+            type: 'backtest_run_response',
+            payload: { public_id: 'run-cancel', status: 'cancel_requested' },
+          })
+          .mockResolvedValueOnce({
+            type: 'backtest_run_response',
+            payload: { public_id: 'run-cancel', status: 'cancelled' },
+          })
+
+        const { wrapper } = createWrapperWithClient()
+        const { result } = renderHook(() => useBacktest('run-cancel'), { wrapper })
+
+        await waitFor(() => expect(result.current.data?.payload?.status).toBe('cancel_requested'))
+        expect(getBacktest).toHaveBeenCalledTimes(1)
+
+        await act(async () => {
+          await vi.advanceTimersByTimeAsync(3000)
+        })
+        await waitFor(() => expect(result.current.data?.payload?.status).toBe('cancelled'))
+        expect(getBacktest).toHaveBeenCalledTimes(2)
+
+        await act(async () => {
+          await vi.advanceTimersByTimeAsync(9000)
+        })
+        expect(getBacktest).toHaveBeenCalledTimes(2)
+      } finally {
+        vi.useRealTimers()
+      }
+    })
+
+    it('disables automatic polling when viewing a fixed asOf snapshot', async () => {
+      const appStoreModule = await import('../../stores/app')
+
+      appStoreModule.useAppStore.setState({ asOf: '2026-06-01T00:00:00Z' })
+
+      try {
+        const { queryClient, wrapper } = createWrapperWithClient()
+
+        ;(getBacktest as Mock).mockResolvedValue({
+          type: 'backtest_run_response',
+          payload: { public_id: 'run-asof', status: 'running' },
+        })
+        const { result } = renderHook(() => useBacktest('run-asof'), { wrapper })
+
+        await waitFor(() => expect(result.current.isSuccess).toBe(true))
+        const cachedQuery = queryClient.getQueryCache().find({
+          queryKey: queryKeys.backtest('run-asof', {
+            asOf: '2026-06-01T00:00:00Z',
+            operatorPublicId: null,
+            walletPublicId: null,
+          }),
+        })
+
+        expect((cachedQuery?.options as { refetchInterval: unknown }).refetchInterval).toBe(false)
+      } finally {
+        appStoreModule.useAppStore.setState({ asOf: null })
+      }
+    })
   })
 
   describe('useBacktestTrades', () => {

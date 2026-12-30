@@ -8,7 +8,8 @@
     "running": "Läuft",
     "completed": "Abgeschlossen",
     "failed": "Fehlgeschlagen",
-    "cancelled": "Abgebrochen"
+    "cancelled": "Abgebrochen",
+    "cancel_requested": "Abbruch angefordert"
   },
   "list": {
     "title": "Backtestläufe",
@@ -37,7 +38,7 @@
     },
     "empty": {
       "title": "Keine Backtestläufe",
-      "message": "Führen Sie einen Backtestlauf über die CLI oder API aus, um hier Ergebnisse zu sehen."
+      "message": "Verwenden Sie Neuer Backtest oder führen Sie einen Backtestlauf über die CLI oder API aus, um hier Ergebnisse zu sehen."
     },
     "noWallet": {
       "title": "Wallet auswählen"
@@ -58,6 +59,39 @@
       "invalidRunId": "Ungültige Lauf-ID — muss eine UUID7 sein (erhalten \"{{id}}\").",
       "loadFailed": "Lauf konnte nicht geladen werden: {{message}}",
       "notFound": "nicht gefunden"
+    },
+    "results": {
+      "title": "Ergebnisse",
+      "missing": "Für diesen Lauf wurden keine Ergebniskennzahlen aufgezeichnet.",
+      "noTrades": "Während dieses Laufs wurden keine Trades geschlossen.",
+      "incompleteMetrics": "Einige Kennzahlen sind für diesen Lauf nicht verfügbar.",
+      "metrics": {
+        "totalPnl": "Realisierter PnL",
+        "finalEquity": "Endkapital",
+        "maxEquity": "Höchstkapital",
+        "maxDrawdown": "Max. Drawdown",
+        "totalTrades": "Geschlossene Trades",
+        "winningTrades": "Gewinn-Trades",
+        "losingTrades": "Verlust-Trades",
+        "winRate": "Trefferquote",
+        "sharpeRatio": "Sharpe-Ratio",
+        "profitFactor": "Profitfaktor",
+        "sortinoRatio": "Sortino-Ratio",
+        "cagr": "CAGR",
+        "calmarRatio": "Calmar-Ratio"
+      }
+    },
+    "failure": {
+      "title": "Backtest fehlgeschlagen",
+      "unknownReason": "Es wurde kein Fehlergrund aufgezeichnet."
+    },
+    "cancelled": {
+      "title": "Backtest abgebrochen",
+      "message": "Dieser Backtest wurde vor Abschluss abgebrochen."
+    },
+    "actions": {
+      "refresh": "Aktualisieren",
+      "refreshHint": "Wird während des Laufs automatisch aktualisiert; bei veraltetem Status manuell aktualisieren."
     }
   },
   "compare": {

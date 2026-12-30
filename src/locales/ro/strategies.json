@@ -16,7 +16,10 @@
     "clearFilters": "Ștergeți filtrele",
     "emptyTitle": "Nu există strategii configurate",
     "emptyCanManage": "Înregistrați o strategie pentru a începe tradingul algoritmic",
-    "emptyViewer": "Nu a fost configurată încă nicio strategie"
+    "emptyViewer": "Nu a fost configurată încă nicio strategie",
+    "showBuiltin": "Afișează strategiile integrate",
+    "showBuiltinHiddenCount": "Afișează strategiile integrate ({{count}} ascunse)",
+    "visibilityUpdateFailed": "Actualizarea vizibilității strategiilor a eșuat: {{message}}"
   },
   "confirm": {
     "startTitle": "Porniți {{name}}",

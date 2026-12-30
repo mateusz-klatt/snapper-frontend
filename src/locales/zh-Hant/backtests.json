@@ -8,7 +8,8 @@
     "running": "運行中",
     "completed": "已完成",
     "failed": "失敗",
-    "cancelled": "已取消"
+    "cancelled": "已取消",
+    "cancel_requested": "已要求取消"
   },
   "list": {
     "title": "回測",
@@ -37,7 +38,7 @@
     },
     "empty": {
       "title": "沒有回測",
-      "message": "透過 CLI 或 API 執行回測後，可在這裏查看結果。"
+      "message": "使用新建回測，或透過 CLI 或 API 執行回測後，可在這裡查看結果。"
     },
     "noWallet": {
       "title": "選擇錢包"
@@ -58,6 +59,39 @@
       "invalidRunId": "無效 run id — 必須是 UUID7 (收到 \"{{id}}\")。",
       "loadFailed": "載入運行失敗: {{message}}",
       "notFound": "未找到"
+    },
+    "results": {
+      "title": "結果",
+      "missing": "此次執行未記錄結果指標。",
+      "noTrades": "此次執行期間未平倉任何交易。",
+      "incompleteMetrics": "此次執行有部分指標無法使用。",
+      "metrics": {
+        "totalPnl": "已實現損益",
+        "finalEquity": "最終權益",
+        "maxEquity": "最高權益",
+        "maxDrawdown": "最大回撤",
+        "totalTrades": "已平倉交易",
+        "winningTrades": "獲利交易",
+        "losingTrades": "虧損交易",
+        "winRate": "勝率",
+        "sharpeRatio": "夏普比率",
+        "profitFactor": "獲利因子",
+        "sortinoRatio": "索提諾比率",
+        "cagr": "CAGR",
+        "calmarRatio": "卡爾瑪比率"
+      }
+    },
+    "failure": {
+      "title": "回測失敗",
+      "unknownReason": "未記錄失敗原因。"
+    },
+    "cancelled": {
+      "title": "回測已取消",
+      "message": "此回測在完成前已取消。"
+    },
+    "actions": {
+      "refresh": "重新整理",
+      "refreshHint": "執行期間會自動更新；若狀態長時間未變化，請手動重新整理。"
     }
   },
   "compare": {

@@ -16,7 +16,10 @@
     "clearFilters": "Szűrők törlése",
     "emptyTitle": "Nincsenek konfigurált stratégiák",
     "emptyCanManage": "Regisztráljon stratégiát az algoritmikus kereskedés indításához",
-    "emptyViewer": "Még nincsenek konfigurálva stratégiák"
+    "emptyViewer": "Még nincsenek konfigurálva stratégiák",
+    "showBuiltin": "Beépített stratégiák megjelenítése",
+    "showBuiltinHiddenCount": "Beépített stratégiák megjelenítése ({{count}} rejtett)",
+    "visibilityUpdateFailed": "Nem sikerült frissíteni a stratégiák láthatóságát: {{message}}"
   },
   "confirm": {
     "startTitle": "{{name}} indítása",

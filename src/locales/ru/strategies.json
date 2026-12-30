@@ -16,7 +16,10 @@
     "clearFilters": "Очистить фильтры",
     "emptyTitle": "Стратегии не настроены",
     "emptyCanManage": "Зарегистрируйте стратегию, чтобы начать алготрейдинг",
-    "emptyViewer": "Стратегии пока не настроены"
+    "emptyViewer": "Стратегии пока не настроены",
+    "showBuiltin": "Показывать встроенные стратегии",
+    "showBuiltinHiddenCount": "Показывать встроенные стратегии ({{count}} скрыто)",
+    "visibilityUpdateFailed": "Не удалось обновить видимость стратегий: {{message}}"
   },
   "confirm": {
     "startTitle": "Запустить {{name}}",

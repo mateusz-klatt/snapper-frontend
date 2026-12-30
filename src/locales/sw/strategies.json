@@ -16,7 +16,10 @@
     "clearFilters": "Futa vichujio",
     "emptyTitle": "Hakuna mikakati iliyosanidiwa",
     "emptyCanManage": "Sajili mkakati ili kuanza trading ya algorithm",
-    "emptyViewer": "Hakuna mikakati iliyosanidiwa bado"
+    "emptyViewer": "Hakuna mikakati iliyosanidiwa bado",
+    "showBuiltin": "Onyesha mikakati iliyojengewa ndani",
+    "showBuiltinHiddenCount": "Onyesha mikakati iliyojengewa ndani ({{count}} imefichwa)",
+    "visibilityUpdateFailed": "Imeshindwa kusasisha mwonekano wa mikakati: {{message}}"
   },
   "confirm": {
     "startTitle": "Anzisha {{name}}",

@@ -16,7 +16,10 @@
     "clearFilters": "Kosongkan penapis",
     "emptyTitle": "Tiada strategi dikonfigurasikan",
     "emptyCanManage": "Daftar strategi untuk memulakan dagangan algoritma",
-    "emptyViewer": "Tiada strategi dikonfigurasikan lagi"
+    "emptyViewer": "Tiada strategi dikonfigurasikan lagi",
+    "showBuiltin": "Tunjukkan strategi terbina dalam",
+    "showBuiltinHiddenCount": "Tunjukkan strategi terbina dalam ({{count}} disembunyikan)",
+    "visibilityUpdateFailed": "Gagal mengemas kini keterlihatan strategi: {{message}}"
   },
   "confirm": {
     "startTitle": "Mulakan {{name}}",

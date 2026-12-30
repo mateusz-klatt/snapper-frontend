@@ -16,7 +16,10 @@
     "clearFilters": "ล้างตัวกรอง",
     "emptyTitle": "ยังไม่ได้กำหนดค่ากลยุทธ์",
     "emptyCanManage": "ลงทะเบียนกลยุทธ์เพื่อเริ่มการเทรดแบบอัลกอริทึม",
-    "emptyViewer": "ยังไม่ได้กำหนดค่ากลยุทธ์"
+    "emptyViewer": "ยังไม่ได้กำหนดค่ากลยุทธ์",
+    "showBuiltin": "แสดงกลยุทธ์ในตัว",
+    "showBuiltinHiddenCount": "แสดงกลยุทธ์ในตัว (ซ่อนอยู่ {{count}} รายการ)",
+    "visibilityUpdateFailed": "อัปเดตการแสดงผลกลยุทธ์ไม่สำเร็จ: {{message}}"
   },
   "confirm": {
     "startTitle": "เริ่ม {{name}}",

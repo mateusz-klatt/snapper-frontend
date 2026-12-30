@@ -8,7 +8,8 @@
     "running": "Inaendelea",
     "completed": "Imekamilika",
     "failed": "Imeshindwa",
-    "cancelled": "Imeghairiwa"
+    "cancelled": "Imeghairiwa",
+    "cancel_requested": "Kughairi kumeombwa"
   },
   "list": {
     "title": "Majaribio ya nyuma",
@@ -37,7 +38,7 @@
     },
     "empty": {
       "title": "Hakuna majaribio ya nyuma",
-      "message": "Endesha jaribio la nyuma kupitia CLI au API ili kuona matokeo hapa."
+      "message": "Tumia Jaribio jipya la nyuma au endesha jaribio la nyuma kupitia CLI au API ili kuona matokeo hapa."
     },
     "noWallet": {
       "title": "Chagua pochi"
@@ -58,6 +59,39 @@
       "invalidRunId": "ID ya run si sahihi — lazima iwe UUID7 (imepokelewa \"{{id}}\").",
       "loadFailed": "Imeshindwa kupakia run: {{message}}",
       "notFound": "haijapatikana"
+    },
+    "results": {
+      "title": "Matokeo",
+      "missing": "Hakuna vipimo vya matokeo vilivyorekodiwa kwa jaribio hili.",
+      "noTrades": "Hakuna biashara zilizofungwa wakati wa jaribio hili.",
+      "incompleteMetrics": "Baadhi ya vipimo havipatikani kwa jaribio hili.",
+      "metrics": {
+        "totalPnl": "PnL iliyotimizwa",
+        "finalEquity": "Mtaji wa mwisho",
+        "maxEquity": "Mtaji wa juu",
+        "maxDrawdown": "Kushuka kwa juu",
+        "totalTrades": "Biashara zilizofungwa",
+        "winningTrades": "Biashara za faida",
+        "losingTrades": "Biashara za hasara",
+        "winRate": "Kiwango cha ushindi",
+        "sharpeRatio": "Uwiano wa Sharpe",
+        "profitFactor": "Kigezo cha faida",
+        "sortinoRatio": "Uwiano wa Sortino",
+        "cagr": "CAGR",
+        "calmarRatio": "Uwiano wa Calmar"
+      }
+    },
+    "failure": {
+      "title": "Jaribio la nyuma limeshindwa",
+      "unknownReason": "Hakuna sababu ya kushindwa iliyorekodiwa."
+    },
+    "cancelled": {
+      "title": "Jaribio la nyuma limeghairiwa",
+      "message": "Jaribio hili la nyuma lilighairiwa kabla ya kukamilika."
+    },
+    "actions": {
+      "refresh": "Onyesha upya",
+      "refreshHint": "Husasishwa kiotomatiki wakati inaendelea; onyesha upya mwenyewe ikiwa hali inaonekana ya zamani."
     }
   },
   "compare": {

@@ -1,9 +1,15 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useWebSocketStore } from '../../../stores/websocket'
 import { useAuthStore } from '../../../stores/auth'
 import type { BacktestProgressData } from '../../../types/ws'
 
 export type BacktestProgressSnapshot = BacktestProgressData
+
+const TERMINAL_PROGRESS_EVENTS = new Set<BacktestProgressData['event']>([
+  'completed',
+  'failed',
+  'cancelled',
+])
 
 /**
  * Live backtest progress subscription.
@@ -18,15 +24,25 @@ export type BacktestProgressSnapshot = BacktestProgressData
  * the hook no-ops so the subscribe call never reaches the bridge
  * (server would deny anyway).
  *
+ * Invokes `onTerminalEvent` when a scoped terminal event (`completed`,
+ * `failed`, or `cancelled`) arrives so callers can refetch persisted
+ * run details even after a bounded polling window expires.
+ *
  * Returns the latest progress snapshot or `null` when no event has
  * been received yet.
  */
 export function useBacktestProgressSubscription(
-  runPublicId: string | null
+  runPublicId: string | null,
+  onTerminalEvent?: () => void
 ): BacktestProgressSnapshot | null {
   const { wsClient } = useWebSocketStore()
   const walletId = useAuthStore(s => s.user?.active_wallet_public_id ?? null)
   const [snapshot, setSnapshot] = useState<BacktestProgressSnapshot | null>(null)
+  const onTerminalEventRef = useRef<(() => void) | undefined>(onTerminalEvent)
+
+  useEffect(() => {
+    onTerminalEventRef.current = onTerminalEvent
+  }, [onTerminalEvent])
 
   useEffect(() => {
     if (!wsClient || !runPublicId || !walletId) {
@@ -45,8 +61,12 @@ export function useBacktestProgressSubscription(
       if (message.type !== 'backtest_progress') return
       const progress: BacktestProgressData = message
 
-      if (progress.run_public_id === runPublicId) {
+      if (progress.run_public_id === runPublicId && progress.wallet_public_id === walletId) {
         setSnapshot(progress)
+
+        if (TERMINAL_PROGRESS_EVENTS.has(progress.event)) {
+          onTerminalEventRef.current?.()
+        }
       }
     })
 
@@ -56,6 +76,16 @@ export function useBacktestProgressSubscription(
       wsClient.unsubscribe([prefix])
     }
   }, [wsClient, runPublicId, walletId])
+
+  if (
+    !snapshot ||
+    !runPublicId ||
+    !walletId ||
+    snapshot.run_public_id !== runPublicId ||
+    snapshot.wallet_public_id !== walletId
+  ) {
+    return null
+  }
 
   return snapshot
 }

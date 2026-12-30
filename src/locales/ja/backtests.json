@@ -8,7 +8,8 @@
     "running": "実行中",
     "completed": "完了",
     "failed": "失敗",
-    "cancelled": "キャンセル済み"
+    "cancelled": "キャンセル済み",
+    "cancel_requested": "キャンセル要求済み"
   },
   "list": {
     "title": "バックテスト",
@@ -37,7 +38,7 @@
     },
     "empty": {
       "title": "バックテストはありません",
-      "message": "CLIまたはAPIでバックテストを実行すると、ここに結果が表示されます。"
+      "message": "新規バックテストを使うか、CLIまたはAPIでバックテストを実行すると、ここに結果が表示されます。"
     },
     "noWallet": {
       "title": "ウォレットを選択"
@@ -58,6 +59,39 @@
       "invalidRunId": "実行IDが無効です — UUID7である必要があります (受信値 \"{{id}}\").",
       "loadFailed": "実行の読み込みに失敗しました: {{message}}",
       "notFound": "見つかりません"
+    },
+    "results": {
+      "title": "結果",
+      "missing": "この実行の結果指標は記録されていません。",
+      "noTrades": "この実行中に決済された取引はありません。",
+      "incompleteMetrics": "この実行では一部の指標を利用できません。",
+      "metrics": {
+        "totalPnl": "実現損益",
+        "finalEquity": "最終資産",
+        "maxEquity": "最大資産",
+        "maxDrawdown": "最大ドローダウン",
+        "totalTrades": "決済済み取引",
+        "winningTrades": "勝ち取引",
+        "losingTrades": "負け取引",
+        "winRate": "勝率",
+        "sharpeRatio": "シャープレシオ",
+        "profitFactor": "プロフィットファクター",
+        "sortinoRatio": "ソルティノレシオ",
+        "cagr": "CAGR",
+        "calmarRatio": "カルマーレシオ"
+      }
+    },
+    "failure": {
+      "title": "バックテストに失敗しました",
+      "unknownReason": "失敗理由は記録されていません。"
+    },
+    "cancelled": {
+      "title": "バックテストはキャンセルされました",
+      "message": "このバックテストは完了前にキャンセルされました。"
+    },
+    "actions": {
+      "refresh": "更新",
+      "refreshHint": "実行中は自動更新されます。状態が古い場合は手動で更新してください。"
     }
   },
   "compare": {

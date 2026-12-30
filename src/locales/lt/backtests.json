@@ -8,7 +8,8 @@
     "running": "Vykdoma",
     "completed": "Baigta",
     "failed": "Nepavyko",
-    "cancelled": "Atšaukta"
+    "cancelled": "Atšaukta",
+    "cancel_requested": "Paprašyta atšaukti"
   },
   "list": {
     "title": "Backtestai",
@@ -37,7 +38,7 @@
     },
     "empty": {
       "title": "Backtestų nėra",
-      "message": "Paleiskite backtestą per CLI arba API, kad rezultatai būtų rodomi čia."
+      "message": "Naudokite Naujas backtestas arba paleiskite backtestą per CLI arba API, kad rezultatai būtų rodomi čia."
     },
     "noWallet": {
       "title": "Pasirinkite piniginę"
@@ -58,6 +59,39 @@
       "invalidRunId": "Netinkamas vykdymo ID — turi būti UUID7 (gauta „{{id}}“).",
       "loadFailed": "Nepavyko įkelti vykdymo: {{message}}",
       "notFound": "nerasta"
+    },
+    "results": {
+      "title": "Rezultatai",
+      "missing": "Šiam vykdymui nebuvo užfiksuoti rezultatų rodikliai.",
+      "noTrades": "Per šį vykdymą nebuvo uždarytas nė vienas sandoris.",
+      "incompleteMetrics": "Kai kurie rodikliai šiam vykdymui nepasiekiami.",
+      "metrics": {
+        "totalPnl": "Realizuotas PnL",
+        "finalEquity": "Galutinis kapitalas",
+        "maxEquity": "Didžiausias kapitalas",
+        "maxDrawdown": "Didžiausias nuosmukis",
+        "totalTrades": "Uždaryti sandoriai",
+        "winningTrades": "Pelningi sandoriai",
+        "losingTrades": "Nuostolingi sandoriai",
+        "winRate": "Sėkmės rodiklis",
+        "sharpeRatio": "Sharpe santykis",
+        "profitFactor": "Pelno koeficientas",
+        "sortinoRatio": "Sortino santykis",
+        "cagr": "CAGR",
+        "calmarRatio": "Calmar santykis"
+      }
+    },
+    "failure": {
+      "title": "Backtestas nepavyko",
+      "unknownReason": "Klaidos priežastis nebuvo užfiksuota."
+    },
+    "cancelled": {
+      "title": "Backtestas atšauktas",
+      "message": "Šis backtestas buvo atšauktas prieš jį užbaigiant."
+    },
+    "actions": {
+      "refresh": "Atnaujinti",
+      "refreshHint": "Kol vyksta, atnaujinama automatiškai; jei būsena atrodo pasenusi, atnaujinkite rankiniu būdu."
     }
   },
   "compare": {

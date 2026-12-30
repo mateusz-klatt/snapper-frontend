@@ -16,7 +16,10 @@
     "clearFilters": "फ़िल्टर साफ़ करें",
     "emptyTitle": "कोई रणनीति कॉन्फ़िगर नहीं",
     "emptyCanManage": "एल्गोरिथ्मिक ट्रेडिंग शुरू करने के लिए रणनीति पंजीकृत करें",
-    "emptyViewer": "अभी तक कोई रणनीति कॉन्फ़िगर नहीं की गई"
+    "emptyViewer": "अभी तक कोई रणनीति कॉन्फ़िगर नहीं की गई",
+    "showBuiltin": "अंतर्निहित रणनीतियाँ दिखाएँ",
+    "showBuiltinHiddenCount": "अंतर्निहित रणनीतियाँ दिखाएँ ({{count}} छिपी हुई)",
+    "visibilityUpdateFailed": "रणनीति दृश्यता अपडेट करने में विफल: {{message}}"
   },
   "confirm": {
     "startTitle": "{{name}} शुरू करें",

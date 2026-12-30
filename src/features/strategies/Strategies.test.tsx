@@ -35,6 +35,7 @@ const mockStopProcess = vi.fn()
 const mockPatchDesiredState = vi.fn()
 const mockPatchDesiredStateAsync = vi.fn()
 const mockCreateProcessConfig = vi.fn()
+const mockSetStrategyVisibility = vi.fn()
 let storedHeartbeatCallback: ((msg: unknown) => void) | null = null
 let storedConnectionCallback: ((connected: boolean) => void) | null = null
 const mockWsClient = {
@@ -91,6 +92,14 @@ vi.mock('../../hooks/queries/strategies', () => ({
   useStrategies: vi.fn(() => ({
     data: null,
     isLoading: false,
+  })),
+  useStrategyVisibility: vi.fn(() => ({
+    data: null,
+    isLoading: false,
+  })),
+  useSetStrategyVisibility: vi.fn(() => ({
+    mutate: mockSetStrategyVisibility,
+    isPending: false,
   })),
 }))
 vi.mock('../../stores/websocket', () => ({
@@ -2180,6 +2189,113 @@ describe('Strategies', () => {
         body: { action: 'disable' },
         overrideLiveGuard: true,
       })
+    })
+  })
+
+  describe('built-in strategy visibility switch (#1314)', () => {
+    it('toggles visibility setting and shows hidden count when off', async () => {
+      const { useStrategies, useStrategyVisibility } =
+        await import('../../hooks/queries/strategies')
+
+      vi.mocked(useStrategies).mockReturnValue({
+        data: makeListEnvelope('strategy_list', []),
+        isLoading: false,
+        refetch: vi.fn(),
+      } as never)
+      vi.mocked(useStrategyVisibility).mockReturnValue({
+        data: {
+          type: 'strategy_visibility_response',
+          sequence_id: 1,
+          public_id: 'vis-res',
+          timestamp: '2026-12-29T15:00:00Z',
+          session_id: 'sid',
+          payload: {
+            type: 'strategy_visibility',
+            sequence_id: 1,
+            public_id: 'vis-1',
+            timestamp: '2026-12-29T15:00:00Z',
+            session_id: 'sid',
+            show_builtin: false,
+            hidden_strategy_names: ['strategy_rsi'],
+            hidden_template_names: ['strategy_macd'],
+          },
+        },
+        isLoading: false,
+      } as never)
+      renderWithProviders(<Strategies />)
+      const toggle = await screen.findByTestId('toggle-show-builtin-strategies')
+
+      expect(toggle).toHaveAttribute('aria-checked', 'false')
+      expect(toggle).toHaveTextContent('Show built-in strategies (2 hidden)')
+      fireEvent.click(toggle)
+      expect(mockSetStrategyVisibility).toHaveBeenCalledWith(true, expect.anything())
+
+      const toast = (await import('react-hot-toast')).default
+      const options = mockSetStrategyVisibility.mock.calls[0]?.[1] as {
+        onError: (error: Error) => void
+      }
+
+      options.onError(new Error('save failed'))
+      expect(toast.error).toHaveBeenCalledWith(
+        'Failed to update strategy visibility: save failed',
+        expect.anything()
+      )
+    })
+
+    it('hides the switch when visibility state is pending or unavailable', async () => {
+      const { useStrategies, useStrategyVisibility } =
+        await import('../../hooks/queries/strategies')
+
+      vi.mocked(useStrategies).mockReturnValue({
+        data: makeListEnvelope('strategy_list', []),
+        isLoading: false,
+        refetch: vi.fn(),
+      } as never)
+      vi.mocked(useStrategyVisibility).mockReturnValue({
+        data: null,
+        isLoading: false,
+      } as never)
+      renderWithProviders(<Strategies />)
+      expect(screen.queryByTestId('toggle-show-builtin-strategies')).not.toBeInTheDocument()
+      expect(mockSetStrategyVisibility).not.toHaveBeenCalled()
+    })
+
+    it('shows the default label when built-in strategies are visible', async () => {
+      const { useStrategies, useStrategyVisibility } =
+        await import('../../hooks/queries/strategies')
+
+      vi.mocked(useStrategies).mockReturnValue({
+        data: makeListEnvelope('strategy_list', []),
+        isLoading: false,
+        refetch: vi.fn(),
+      } as never)
+      vi.mocked(useStrategyVisibility).mockReturnValue({
+        data: {
+          type: 'strategy_visibility_response',
+          sequence_id: 1,
+          public_id: 'vis-res-on',
+          timestamp: '2026-12-29T15:00:00Z',
+          session_id: 'sid',
+          payload: {
+            type: 'strategy_visibility',
+            sequence_id: 1,
+            public_id: 'vis-on',
+            timestamp: '2026-12-29T15:00:00Z',
+            session_id: 'sid',
+            show_builtin: true,
+            hidden_strategy_names: [],
+            hidden_template_names: [],
+          },
+        },
+        isLoading: false,
+      } as never)
+      renderWithProviders(<Strategies />)
+      const toggle = await screen.findByTestId('toggle-show-builtin-strategies')
+
+      expect(toggle).toHaveAttribute('aria-checked', 'true')
+      expect(toggle).toHaveTextContent('Show built-in strategies')
+      fireEvent.click(toggle)
+      expect(mockSetStrategyVisibility).toHaveBeenCalledWith(false, expect.anything())
     })
   })
 })

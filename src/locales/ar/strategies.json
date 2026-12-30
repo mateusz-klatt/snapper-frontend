@@ -16,7 +16,10 @@
     "clearFilters": "مسح عوامل التصفية",
     "emptyTitle": "لا توجد استراتيجيات مكوّنة",
     "emptyCanManage": "سجّل استراتيجية لبدء التداول الخوارزمي",
-    "emptyViewer": "لم يتم تكوين أي استراتيجيات بعد"
+    "emptyViewer": "لم يتم تكوين أي استراتيجيات بعد",
+    "showBuiltin": "إظهار الاستراتيجيات المدمجة",
+    "showBuiltinHiddenCount": "إظهار الاستراتيجيات المدمجة ({{count}} مخفية)",
+    "visibilityUpdateFailed": "تعذر تحديث ظهور الاستراتيجيات: {{message}}"
   },
   "confirm": {
     "startTitle": "بدء {{name}}",

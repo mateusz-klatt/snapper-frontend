@@ -8,7 +8,8 @@
     "running": "Në ekzekutim",
     "completed": "Përfunduar",
     "failed": "Dështoi",
-    "cancelled": "Anuluar"
+    "cancelled": "Anuluar",
+    "cancel_requested": "Kërkohet anulimi"
   },
   "list": {
     "title": "Testet historike",
@@ -37,7 +38,7 @@
     },
     "empty": {
       "title": "Nuk ka teste historike",
-      "message": "Ekzekutoni një test historik përmes CLI ose API për të parë rezultatet këtu."
+      "message": "Përdorni Test historik i ri ose ekzekutoni një test historik përmes CLI ose API për të parë rezultatet këtu."
     },
     "noWallet": {
       "title": "Zgjidhni një portofol"
@@ -58,6 +59,39 @@
       "invalidRunId": "ID e ekzekutimit është e pavlefshme — duhet të jetë UUID7 (u mor \"{{id}}\").",
       "loadFailed": "Ngarkimi i ekzekutimit dështoi: {{message}}",
       "notFound": "nuk u gjet"
+    },
+    "results": {
+      "title": "Rezultatet",
+      "missing": "Nuk u regjistruan metrika rezultati për këtë ekzekutim.",
+      "noTrades": "Asnjë tregti nuk u mbyll gjatë këtij ekzekutimi.",
+      "incompleteMetrics": "Disa metrika nuk janë të disponueshme për këtë ekzekutim.",
+      "metrics": {
+        "totalPnl": "PnL i realizuar",
+        "finalEquity": "Kapitali përfundimtar",
+        "maxEquity": "Kapitali maksimal",
+        "maxDrawdown": "Rënia maksimale",
+        "totalTrades": "Tregti të mbyllura",
+        "winningTrades": "Tregti fituese",
+        "losingTrades": "Tregti humbëse",
+        "winRate": "Norma e fitimit",
+        "sharpeRatio": "Raporti Sharpe",
+        "profitFactor": "Faktori i fitimit",
+        "sortinoRatio": "Raporti Sortino",
+        "cagr": "CAGR",
+        "calmarRatio": "Raporti Calmar"
+      }
+    },
+    "failure": {
+      "title": "Testi historik dështoi",
+      "unknownReason": "Nuk u regjistrua asnjë arsye e dështimit."
+    },
+    "cancelled": {
+      "title": "Testi historik u anulua",
+      "message": "Ky test historik u anulua para përfundimit."
+    },
+    "actions": {
+      "refresh": "Rifresko",
+      "refreshHint": "Përditësohet automatikisht gjatë ekzekutimit; rifreskoni manualisht nëse statusi duket i vjetruar."
     }
   },
   "compare": {
