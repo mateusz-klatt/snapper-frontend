@@ -412,9 +412,10 @@ const OwnerPanel: React.FC<{
   const [sizeText, setSizeText] = useState<string | null>(
     () => scopedPendingOpen?.body.size ?? null
   )
-  const [referencePriceText, setReferencePriceText] = useState<string>(
-    () => scopedPendingOpen?.body.reference_price ?? ''
-  )
+  const [referencePrice, setReferencePrice] = useState(() => ({
+    text: scopedPendingOpen?.body.reference_price ?? '',
+    enteredAt: scopedPendingOpen?.body.reference_price_at ?? null,
+  }))
   const [validForSecondsText, setValidForSecondsText] = useState<string>(() =>
     String(scopedPendingOpen?.body.valid_for_seconds ?? 300)
   )
@@ -438,7 +439,7 @@ const OwnerPanel: React.FC<{
   const binding = state?.binding ?? null
   const effectiveSize = sizeText ?? selectedContract?.step_size ?? ''
   const parsedSize = parsePositiveDecimal(effectiveSize)
-  const parsedPrice = parsePositiveDecimal(referencePriceText)
+  const parsedPrice = parsePositiveDecimal(referencePrice.text)
   const parsedValidFor = Number(validForSecondsText)
   const validForOk =
     Number.isInteger(parsedValidFor) &&
@@ -453,7 +454,7 @@ const OwnerPanel: React.FC<{
     selectedContract !== null ? Number(selectedContract.max_notional_usd) : Number.POSITIVE_INFINITY
   const notionalExceedsCap = estimatedNotional !== null && estimatedNotional > maxNotional
 
-  const openSignature = `${bindingKey(binding)}:${selectedContract?.instrument ?? selectedInstrument}:${side}:${effectiveSize.trim()}:${referencePriceText.trim()}:${validForSecondsText.trim()}`
+  const openSignature = `${bindingKey(binding)}:${selectedContract?.instrument ?? selectedInstrument}:${side}:${effectiveSize.trim()}:${referencePrice.text.trim()}:${referencePrice.enteredAt}:${validForSecondsText.trim()}`
   const confirmedRealMoney = confirmSignature === openSignature
 
   const displayedRequests = useMemo(() => {
@@ -519,10 +520,11 @@ const OwnerPanel: React.FC<{
     parsedSize !== null &&
     !sizeExceedsMax &&
     parsedPrice !== null &&
+    referencePrice.enteredAt !== null &&
     !notionalExceedsCap &&
     validForOk &&
     confirmedRealMoney
-      ? { binding, contract: selectedContract }
+      ? { binding, contract: selectedContract, priceEnteredAt: referencePrice.enteredAt }
       : null
 
   const onEditOpenPayload = (apply: () => void) => {
@@ -549,13 +551,24 @@ const OwnerPanel: React.FC<{
               instrument: activeOpenBinding.contract.instrument,
               side,
               size: effectiveSize.trim(),
-              reference_price: referencePriceText.trim(),
-              reference_price_at: new Date().toISOString(),
+              reference_price: referencePrice.text.trim(),
+              reference_price_at: activeOpenBinding.priceEnteredAt,
               idempotency_key: uuidv4(),
               valid_for_seconds: parsedValidFor,
               confirmed_real_money: true as const,
             },
           }
+
+    if (
+      newAttempt !== null &&
+      isLookupOnlyOpenReplay(newAttempt, new Date(Date.now()).toISOString())
+    ) {
+      setConfirmSignature(null)
+      setOpenFeedback({ tone: 'alert', text: t('futuresKeeper.errors.stale_reference_price') })
+
+      return
+    }
+
     const attempt = recoverableOpen ?? newAttempt
 
     if (attempt === null || !openJournal.begin(attempt)) return
@@ -793,9 +806,14 @@ const OwnerPanel: React.FC<{
                     <input
                       type='text'
                       inputMode='decimal'
-                      value={referencePriceText}
+                      value={referencePrice.text}
                       onChange={event =>
-                        onEditOpenPayload(() => setReferencePriceText(event.target.value))
+                        onEditOpenPayload(() =>
+                          setReferencePrice({
+                            text: event.target.value,
+                            enteredAt: new Date(Date.now()).toISOString(),
+                          })
+                        )
                       }
                       className='w-full rounded-lg border border-dark-600 bg-alpine-50 px-2.5 py-1.5 font-mono text-xs text-alpine-900'
                     />

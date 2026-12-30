@@ -49,6 +49,7 @@ const OWNER_USER: UserProfile = {
 
 const WALLET_ID = '01950000-0000-7000-8000-000000000001'
 const OTHER_WALLET_ID = '01950000-0000-7000-8000-000000000011'
+const OTHER_OWNER_ID = '01950000-0000-7000-8000-000000000098'
 const CREDENTIAL_ID = '01950000-0000-7000-8000-000000000002'
 const PROOF_ID = '01950000-0000-7000-8000-000000000003'
 const OPEN_ID = '01950000-0000-7000-8000-000000000004'
@@ -318,7 +319,55 @@ describe('FuturesKeeperLivePanel', () => {
     )
   })
 
-  it('keeps the original open through a remount and only checks it when replay cannot enqueue', async () => {
+  it('rejects a stale entered price and sends the new input time after a fresh edit', async () => {
+    const enteredAt = Date.parse('2026-12-29T03:00:00Z')
+    const clock = vi.spyOn(Date, 'now').mockReturnValue(enteredAt)
+
+    vi.spyOn(keeperApi, 'getFuturesKeeperOwnerState').mockResolvedValue(makeState())
+    const open = vi.spyOn(keeperApi, 'submitFuturesKeeperLiveOpen').mockResolvedValue({
+      request: makeRequest({ status: 'queued' }),
+    })
+
+    vi.spyOn(keeperApi, 'getFuturesKeeperLiveRequest').mockResolvedValue({
+      request: makeRequest({ status: 'queued' }),
+    })
+    renderPanel()
+
+    const price = await screen.findByLabelText('Reference Price (USD)')
+    const confirm = screen.getByLabelText(/real-money live Kraken Futures order/i)
+    const submit = screen.getByTestId('futures-keeper-open-submit')
+
+    fireEvent.change(price, { target: { value: '3000' } })
+    await userEvent.click(confirm)
+    expect(submit).toBeEnabled()
+
+    const freshEditAt = enteredAt + 300_001
+
+    clock.mockReturnValue(freshEditAt)
+    await userEvent.click(submit)
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      /reference price timestamp is stale/i
+    )
+    expect(open).not.toHaveBeenCalled()
+    expect(confirm).not.toBeChecked()
+
+    fireEvent.change(price, { target: { value: '3100' } })
+    clock.mockReturnValue(freshEditAt + 20_000)
+    await userEvent.click(confirm)
+    await userEvent.click(submit)
+
+    await waitFor(() =>
+      expect(open).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({
+          reference_price: '3100',
+          reference_price_at: new Date(freshEditAt).toISOString(),
+        })
+      )
+    )
+  })
+
+  it('keeps the original open through reload and owner changes, and only checks it when replay cannot enqueue', async () => {
     const stateSpy = vi
       .spyOn(keeperApi, 'getFuturesKeeperOwnerState')
       .mockResolvedValue(makeState())
@@ -404,7 +453,27 @@ describe('FuturesKeeperLivePanel', () => {
     expect(sizeInput).toHaveValue('0.0005')
 
     unmount()
-    renderPanel()
+    authState.isAuthenticated = false
+    authState.user = null
+    const reloaded = renderPanel()
+
+    expect(screen.queryByTestId('futures-keeper-live-panel')).not.toBeInTheDocument()
+
+    authState.isAuthenticated = true
+    authState.user = { ...OWNER_USER, public_id: OTHER_OWNER_ID }
+    reloaded.rerenderPanel()
+
+    const otherOwnerPrice = await screen.findByLabelText('Reference Price (USD)')
+    const otherOwnerSubmit = screen.getByTestId('futures-keeper-open-submit')
+
+    expect(otherOwnerPrice).toHaveValue('')
+    expect(otherOwnerPrice).toBeEnabled()
+    expect(otherOwnerSubmit).toBeDisabled()
+    fireEvent.submit(otherOwnerSubmit.closest('form') as HTMLFormElement)
+    expect(openSpy).toHaveBeenCalledTimes(2)
+
+    authState.user = OWNER_USER
+    reloaded.rerenderPanel()
     const recoveredOpen = await screen.findByTestId('futures-keeper-open-submit')
 
     expect(recoveredOpen).toBeDisabled()
