@@ -19,9 +19,11 @@ export const ReconciliationBadge: React.FC<Readonly<ReconciliationBadgeProps>> =
   const tone = reconciliationTone(presentation.displayStatus)
   const count = presentation.openDriftMismatchCount ?? 0
   const method = t(`reconciliation.method.${presentation.method}`)
-  const reason = presentation.incompleteReason
-    ? t(`reconciliation.incompleteReasons.${presentation.incompleteReason}`)
-    : undefined
+  const reason =
+    presentation.incompleteReason === 'tradeBalanceUnavailable'
+      ? t('meta.error', { message: 'TradeBalance' })
+      : presentation.incompleteReason &&
+        t(`reconciliation.incompleteReasons.${presentation.incompleteReason}`)
   const label = reason ?? t(`reconciliation.status.${presentation.displayStatus}`, { count })
   const statusTooltip = t(`reconciliation.statusTooltip.${presentation.displayStatus}`, {
     method,

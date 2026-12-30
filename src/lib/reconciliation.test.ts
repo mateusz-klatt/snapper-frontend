@@ -231,6 +231,7 @@ describe('deriveReconciliation', () => {
   })
 
   it.each([
+    ['trade_balance_unavailable', 'tradeBalanceUnavailable'],
     ['awaiting_closing_capture', 'awaitingClosingCapture'],
     ['cash_loan_baseline_missing', 'borrowingVerification'],
     ['cash_loan_observation_expired', 'borrowingVerification'],
@@ -290,24 +291,62 @@ describe('deriveReconciliation', () => {
     }
   )
 
-  it.each([null, 'missing_anchor', 'future_margin_reason', '__proto__'])(
-    'keeps the neutral fallback for unrecognised margin reason %s',
-    error => {
-      expect(
-        deriveReconciliation(makeReconciliation({ method: 'margin_ledger_replay', error }), true)
-      ).toEqual({
-        displayStatus: 'notReconciled',
-        method: 'marginLedgerReplay',
-        openDriftMismatchCount: null,
-      })
-    }
-  )
+  it.each([
+    null,
+    'missing_anchor',
+    'future_margin_reason',
+    '__proto__',
+    'trade_balance_unavailable: private venue details',
+  ])('keeps the neutral fallback for unrecognised margin reason %s', error => {
+    expect(
+      deriveReconciliation(makeReconciliation({ method: 'margin_ledger_replay', error }), true)
+    ).toEqual({
+      displayStatus: 'notReconciled',
+      method: 'marginLedgerReplay',
+      openDriftMismatchCount: null,
+    })
+  })
 
   it.each(['futures_position', 'spot_execution_replay'] as const)(
     'does not use a margin reason for incomplete %s reconciliation',
     method => {
       expect(
         deriveReconciliation(makeReconciliation({ method, error: 'ledger_cursor_gap' }), true)
+      ).not.toHaveProperty('incompleteReason')
+    }
+  )
+
+  it('explains unavailable TradeBalance on a stale margin result without restoring old drift', () => {
+    expect(
+      deriveReconciliation(
+        makeReconciliation({
+          method: 'margin_ledger_replay',
+          effective_status: 'stale',
+          error: 'trade_balance_unavailable',
+          open_drift_episode: makeDriftEpisode(),
+        }),
+        true
+      )
+    ).toEqual({
+      displayStatus: 'stale',
+      method: 'marginLedgerReplay',
+      openDriftMismatchCount: null,
+      incompleteReason: 'tradeBalanceUnavailable',
+    })
+  })
+
+  it.each(['futures_position', 'spot_execution_replay'] as const)(
+    'does not use the TradeBalance diagnostic for stale %s reconciliation',
+    method => {
+      expect(
+        deriveReconciliation(
+          makeReconciliation({
+            method,
+            effective_status: 'stale',
+            error: 'trade_balance_unavailable',
+          }),
+          true
+        )
       ).not.toHaveProperty('incompleteReason')
     }
   )

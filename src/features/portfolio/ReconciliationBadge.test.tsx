@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { ReconciliationBadge } from './ReconciliationBadge'
 import type { PortfolioAccountState } from '../../types/api'
@@ -101,6 +101,14 @@ const badgeCases: ReadonlyArray<BadgeCase> = [
     label: 'Missing opening balance',
     tooltip:
       'Method: Spot execution replay. The comparison has not run because no verified opening balance is available.',
+    toneClass: 'muted',
+  },
+  {
+    overrides: { method: 'margin_ledger_replay', error: 'trade_balance_unavailable' },
+    displayStatus: 'notReconciled',
+    label: 'Error: TradeBalance',
+    tooltip:
+      'Method: Margin ledger replay. Reconciliation evidence is not complete yet. Error: TradeBalance',
     toneClass: 'muted',
   },
   {
@@ -235,6 +243,40 @@ describe('ReconciliationBadge', () => {
       expect(badge.className).toContain(toneClass)
     }
   )
+
+  it('shows the TradeBalance failure on the neutral stale badge without historical numbers', (): void => {
+    using fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockRejectedValue(new Error('Unexpected request'))
+    vi.mocked(console.error).mockClear()
+    vi.mocked(console.warn).mockClear()
+
+    render(
+      <ReconciliationBadge
+        reconciliation={makeReconciliation({
+          method: 'margin_ledger_replay',
+          effective_status: 'stale',
+          error: 'trade_balance_unavailable',
+          expected: { EUR: '912.34' },
+          actual: { EUR: '671.89' },
+          difference: { EUR: '240.45' },
+          open_drift_episode: makeDriftEpisode({ latest_full_mismatch_count: 7 }),
+        })}
+        isClientAuthoritative={true}
+      />
+    )
+    const badge = screen.getByTestId('reconciliation-badge-stale')
+    const tooltip =
+      'Method: Margin ledger replay. The reconciliation verdict is too old to trust. Error: TradeBalance'
+
+    expect(badge).toHaveTextContent(/^Error: TradeBalance$/)
+    expect(badge).toHaveAttribute('title', tooltip)
+    expect(badge).toHaveAttribute('aria-label', tooltip)
+    expect(badge.className).toContain('muted')
+    expect(fetchSpy).not.toHaveBeenCalled()
+    expect(console.error).not.toHaveBeenCalled()
+    expect(console.warn).not.toHaveBeenCalled()
+  })
 
   const forgedMethod = 'future_replay' as NonNullable<Reconciliation['method']>
   const methodCases: ReadonlyArray<readonly [Reconciliation['method'], string]> = [
