@@ -232,7 +232,7 @@
     "quantity": "Daudzums",
     "averageEntry": "Vid. ieeja",
     "unrealizedPnl": "Nerealizētā peļņa vai zaudējumi (salīdzinot ar vidējo pozīcijas atvēršanas cenu)",
-    "realizedPnl": "Realizētais P&L",
+    "realizedPnl": "Realizētais P&L (uzkrātais)",
     "updated": "Atjaunināts {{timestamp}}",
     "mark": "Atsauces cena",
     "noValue": "Nav datu",

@@ -232,7 +232,7 @@
     "quantity": "Số lượng",
     "averageEntry": "Giá vào TB",
     "unrealizedPnl": "Lãi/lỗ chưa thực hiện (so với giá vào lệnh trung bình)",
-    "realizedPnl": "P&L đã thực hiện",
+    "realizedPnl": "P&L đã thực hiện (tích lũy)",
     "updated": "Cập nhật {{timestamp}}",
     "mark": "Giá đánh dấu",
     "noValue": "Không có dữ liệu",

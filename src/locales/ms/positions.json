@@ -232,7 +232,7 @@
     "quantity": "Kuantiti",
     "averageEntry": "Purata Entry",
     "unrealizedPnl": "Untung rugi belum direalisasikan (berbanding harga masuk purata)",
-    "realizedPnl": "P&L Direalisasikan",
+    "realizedPnl": "P&L Direalisasikan (kumulatif)",
     "updated": "Dikemas kini {{timestamp}}",
     "mark": "Harga rujukan",
     "noValue": "Tidak tersedia",

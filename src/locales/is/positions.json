@@ -232,7 +232,7 @@
     "quantity": "Magn",
     "averageEntry": "Meðalinnkoma",
     "unrealizedPnl": "Óinnleystur hagnaður eða tap (miðað við meðalverð við opnun)",
-    "realizedPnl": "Innleyst P&L",
+    "realizedPnl": "Innleyst P&L (uppsafnað)",
     "updated": "Uppfært {{timestamp}}",
     "mark": "Viðmiðunarverð",
     "noValue": "Ekki tiltækt",

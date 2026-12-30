@@ -232,7 +232,7 @@
     "quantity": "Sasi",
     "averageEntry": "Hyrja mes.",
     "unrealizedPnl": "Fitimi ose humbja e parealizuar (krahasuar me çmimin mesatar të hyrjes)",
-    "realizedPnl": "P&L i realizuar",
+    "realizedPnl": "P&L i realizuar (kumulativ)",
     "updated": "Përditësuar {{timestamp}}",
     "mark": "Çmim reference",
     "noValue": "Nuk ka të dhëna",

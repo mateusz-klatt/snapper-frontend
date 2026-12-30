@@ -232,7 +232,7 @@
     "quantity": "수량",
     "averageEntry": "평균 진입가",
     "unrealizedPnl": "미실현 손익 (평균 진입가 기준)",
-    "realizedPnl": "실현 P&L",
+    "realizedPnl": "실현 P&L (누적)",
     "updated": "{{timestamp}} 업데이트",
     "mark": "마크 가격",
     "noValue": "없음",

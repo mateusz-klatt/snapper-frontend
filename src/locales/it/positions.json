@@ -232,7 +232,7 @@
     "quantity": "Quantità",
     "averageEntry": "Prezzo medio di ingresso",
     "unrealizedPnl": "Profitti o perdite non realizzati (rispetto al prezzo medio di ingresso)",
-    "realizedPnl": "P&L realizzato",
+    "realizedPnl": "P&L realizzato (cumulativo)",
     "updated": "Aggiornato {{timestamp}}",
     "mark": "Prezzo di riferimento",
     "noValue": "N/D",

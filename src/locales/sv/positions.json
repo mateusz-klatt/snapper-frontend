@@ -232,7 +232,7 @@
     "quantity": "Kvantitet",
     "averageEntry": "Snittinträde",
     "unrealizedPnl": "Orealiserad vinst eller förlust (jämfört med genomsnittligt ingångspris)",
-    "realizedPnl": "Realiserad P&L",
+    "realizedPnl": "Realiserad P&L (ackumulerad)",
     "updated": "Uppdaterad {{timestamp}}",
     "mark": "Markpris",
     "noValue": "saknas",

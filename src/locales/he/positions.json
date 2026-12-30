@@ -232,7 +232,7 @@
     "quantity": "כמות",
     "averageEntry": "כניסה ממוצעת",
     "unrealizedPnl": "רווח או הפסד שטרם מומש (ביחס למחיר הכניסה הממוצע)",
-    "realizedPnl": "P&L ממומש",
+    "realizedPnl": "P&L ממומש (מצטבר)",
     "updated": "עודכן {{timestamp}}",
     "mark": "מחיר ייחוס",
     "noValue": "לא זמין",

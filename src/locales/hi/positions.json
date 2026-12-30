@@ -232,7 +232,7 @@
     "quantity": "मात्रा",
     "averageEntry": "औसत एंट्री",
     "unrealizedPnl": "अप्राप्त लाभ या हानि (औसत प्रवेश मूल्य की तुलना में)",
-    "realizedPnl": "वास्तविक P&L",
+    "realizedPnl": "प्राप्त P&L (संचयी)",
     "updated": "अपडेट किया गया {{timestamp}}",
     "mark": "मार्क प्राइस",
     "noValue": "उपलब्ध नहीं",

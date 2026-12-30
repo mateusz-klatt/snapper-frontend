@@ -232,7 +232,7 @@
     "quantity": "Količina",
     "averageEntry": "Prosj. ulaz",
     "unrealizedPnl": "Nerealizovana dobit ili gubitak (u odnosu na prosječnu ulaznu cijenu)",
-    "realizedPnl": "Realizovani P&L",
+    "realizedPnl": "Realizovani P&L (kumulativni)",
     "updated": "Ažurirano {{timestamp}}",
     "mark": "Referentna cijena",
     "noValue": "Nije dostupno",

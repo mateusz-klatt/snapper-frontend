@@ -232,7 +232,7 @@
     "quantity": "Cainníocht",
     "averageEntry": "Meániontráil",
     "unrealizedPnl": "Brabús nó caillteanas neamhréadaithe (i gcomparáid leis an meánphraghas iontrála)",
-    "realizedPnl": "P&L réadaithe",
+    "realizedPnl": "P&L réadaithe (carnach)",
     "updated": "Nuashonraithe {{timestamp}}",
     "mark": "Praghas marcála",
     "noValue": "Níl ar fáil",
