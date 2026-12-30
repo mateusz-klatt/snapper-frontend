@@ -540,5 +540,8 @@ describe('Accounts', () => {
     expect(ethCells[6]).toHaveTextContent('N/A')
     expect(btcCells[4]).toHaveAttribute('data-mark-source', 'futures_ticker')
     expect(btcCells[4]).toHaveTextContent('60,500')
+    expect(
+      screen.getByTestId('account-position-mark-source-w-1-kraken_futures-live-BTC-USD-PERP')
+    ).toHaveTextContent('Market Data')
   })
 })

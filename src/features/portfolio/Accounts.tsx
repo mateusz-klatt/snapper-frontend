@@ -149,7 +149,7 @@ const PositionsTable: React.FC<Readonly<PositionsTableProps>> = ({
   suffix,
   exchange,
 }) => {
-  const { t, i18n } = useTranslation(['accounts', 'positions'])
+  const { t, i18n } = useTranslation(['accounts', 'positions', 'common'])
   const locale = intlLocaleFromLanguage(i18n.language)
   const noValue = t('noValue')
   const markUnavailableLabel = t('positions:timeline.incompleteness.reasons.mark_unavailable')
@@ -251,7 +251,17 @@ const PositionsTable: React.FC<Readonly<PositionsTableProps>> = ({
                 {markPrice == null ? (
                   <span className='font-sans text-muted-600'>{markUnavailableLabel}</span>
                 ) : (
-                  <NumericValue formatted={markPrice} />
+                  <>
+                    <NumericValue formatted={markPrice} />
+                    {entry.mark_source === 'futures_ticker' && (
+                      <span
+                        className='ml-1.5 rounded bg-muted-500/15 px-1.5 py-0.5 font-sans text-[11px] font-medium text-muted-600'
+                        data-testid={`account-position-mark-source-${suffix}-${entry.symbol}`}
+                      >
+                        {t('common:nav.market')}
+                      </span>
+                    )}
+                  </>
                 )}
               </td>
               <td className={clsx('py-1 pr-4', TONE_CLASS[signedTone(unrealized)])}>
