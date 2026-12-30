@@ -221,6 +221,9 @@ export type FuturesKeeperContractPreview = Components['schemas']['FuturesKeeperC
 export type FuturesKeeperRequestView = Components['schemas']['FuturesKeeperRequestView']
 export type FuturesKeeperOwnerStateResponse =
   Components['schemas']['FuturesKeeperOwnerStateResponse']
+export type FuturesKeeperConfirmation = Components['schemas']['FuturesKeeperConfirmation']
+export type FuturesKeeperLiveOpenTerms = Components['schemas']['FuturesKeeperLiveOpenTerms']
+export type FuturesKeeperLiveCloseTerms = Components['schemas']['FuturesKeeperLiveCloseTerms']
 export type FuturesKeeperLiveOpenBody = Components['schemas']['FuturesKeeperLiveOpenBody']
 export type FuturesKeeperLiveCloseBody = Components['schemas']['FuturesKeeperLiveCloseBody']
 export type FuturesKeeperRequestReceiptResponse =

@@ -1,17 +1,15 @@
 import { useRef, useState } from 'react'
 import { z } from 'zod'
-import {
-  FuturesKeeperBindingViewSchema,
-  FuturesKeeperLiveCloseBodySchema,
-  FuturesKeeperLiveOpenBodySchema,
-} from './schemas/api.generated.zod'
+import { FuturesKeeperBindingViewSchema } from './schemas/api.generated.zod'
 import type {
   FuturesKeeperBindingView,
   FuturesKeeperLiveCloseBody,
   FuturesKeeperLiveOpenBody,
 } from '../types/api'
 
-type KeeperBody = FuturesKeeperLiveOpenBody | FuturesKeeperLiveCloseBody
+type OpenAttemptBody = Omit<FuturesKeeperLiveOpenBody, 'confirmation_proof'>
+type CloseAttemptBody = Omit<FuturesKeeperLiveCloseBody, 'confirmation_proof'>
+type KeeperBody = OpenAttemptBody | CloseAttemptBody
 type Attempt<Body extends KeeperBody> = Readonly<{
   binding: FuturesKeeperBindingView
   body: Body
@@ -21,50 +19,56 @@ type Journal<Body extends KeeperBody> =
   | { readonly available: false; readonly attempt: null }
 
 const STORAGE_PREFIX = 'snapper:futures-keeper:attempt:v1:'
-const SERVER_REFERENCE_MAX_AGE_MS = 5 * 60 * 1000
 const UNAVAILABLE = { available: false, attempt: null } as const
 
-const matchesPin = (body: KeeperBody, binding: FuturesKeeperBindingView): boolean =>
+const matchesPin = (body: OpenAttemptBody, binding: FuturesKeeperBindingView): boolean =>
   body.wallet_public_id === binding.wallet_public_id &&
   body.credential_public_id === binding.credential_public_id &&
   body.credential_timestamp === binding.credential_timestamp &&
   body.identity_proof_public_id === binding.identity_proof_public_id
 
 export const matchesKeeperAccount = (
-  original: FuturesKeeperBindingView,
+  original: Pick<
+    FuturesKeeperBindingView,
+    'wallet_public_id' | 'native_account_id' | 'environment'
+  >,
   current: FuturesKeeperBindingView | null
 ): boolean =>
   original.wallet_public_id === current?.wallet_public_id &&
   original.native_account_id === current.native_account_id &&
   original.environment === current.environment
 
-export const openLookupAvailableAt = (attempt: Attempt<FuturesKeeperLiveOpenBody>): Date =>
-  new Date(Date.parse(attempt.body.reference_price_at) + SERVER_REFERENCE_MAX_AGE_MS + 1)
-
-/** Match the server's stale-reference check, which follows its read-only replay lookup. */
-export const isLookupOnlyOpenReplay = (
-  attempt: Attempt<FuturesKeeperLiveOpenBody>,
-  serverTime: string
-): boolean => Date.parse(serverTime) >= openLookupAvailableAt(attempt).getTime()
-
 const openSchema = z
   .strictObject({
     binding: FuturesKeeperBindingViewSchema,
-    body: FuturesKeeperLiveOpenBodySchema,
+    body: z.strictObject({
+      wallet_public_id: z.string(),
+      credential_public_id: z.string(),
+      credential_timestamp: z.string(),
+      identity_proof_public_id: z.string(),
+      instrument: z.enum(['BTC-USD-PERP', 'ETH-USD-PERP']),
+      side: z.enum(['buy', 'sell']),
+      size: z.string(),
+      reference_price: z.string(),
+      reference_price_at: z.iso.datetime(),
+      valid_for_seconds: z.number().int(),
+      idempotency_key: z.string().min(1),
+      confirmed_real_money: z.literal(true),
+    }),
   })
-  .refine(
-    ({ body, binding }) =>
-      body.confirmed_real_money === true &&
-      matchesPin(body, binding) &&
-      z.iso.datetime().safeParse(body.reference_price_at).success
-  )
+  .refine(({ body, binding }) => matchesPin(body, binding))
 
 const closeSchema = z
   .strictObject({
     binding: FuturesKeeperBindingViewSchema,
-    body: FuturesKeeperLiveCloseBodySchema,
+    body: z.object({
+      wallet_public_id: z.string(),
+      parent_open_public_id: z.string(),
+      idempotency_key: z.string().min(1),
+      confirmed_close: z.literal(true),
+    }),
   })
-  .refine(({ body, binding }) => body.confirmed_close === true && matchesPin(body, binding))
+  .refine(({ body, binding }) => body.wallet_public_id === binding.wallet_public_id)
 
 const readJournal = <Body extends KeeperBody>(
   key: string,

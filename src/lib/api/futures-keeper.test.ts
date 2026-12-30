@@ -7,6 +7,9 @@ import {
   getFuturesKeeperLiveRequest,
   getFuturesKeeperOwnerState,
   isTerminalFuturesKeeperStatus,
+  prepareFuturesKeeperLiveOpen,
+  prepareFuturesKeeperLiveClose,
+  recoverFuturesKeeperReceipt,
   submitFuturesKeeperLiveClose,
   submitFuturesKeeperLiveOpen,
 } from './futures-keeper'
@@ -86,6 +89,7 @@ const makeReceipt = (
     round_number: null,
     status,
     refusal_code: null,
+    close_blocked: false,
     created_at: '2026-12-29T03:00:00Z',
     expires_at: action === 'open' ? '2026-12-29T03:05:00Z' : null,
     claimed_at: null,
@@ -105,17 +109,16 @@ const makeOpenBody = (): FuturesKeeperLiveOpenBody => ({
   reference_price: '100000',
   reference_price_at: '2026-12-29T03:00:00Z',
   idempotency_key: 'open-key-1',
+  confirmation_proof: 'issued-proof',
   valid_for_seconds: 300,
   confirmed_real_money: true,
 })
 
 const makeCloseBody = (): FuturesKeeperLiveCloseBody => ({
   wallet_public_id: WALLET_ID,
-  credential_public_id: CREDENTIAL_ID,
-  credential_timestamp: '2026-12-29T01:00:00Z',
-  identity_proof_public_id: PROOF_ID,
   parent_open_public_id: REQUEST_ID,
   idempotency_key: 'close-key-1',
+  confirmation_proof: 'issued-proof',
   confirmed_close: true,
 })
 
@@ -188,6 +191,48 @@ describe('futures-keeper API client', () => {
       `/api/futures-keeper/live/requests/${REQUEST_ID}`,
       expect.objectContaining({ method: 'GET', signal: expect.any(AbortSignal) })
     )
+  })
+
+  it('requests server confirmation and recovers only through the original exact receipt key', async () => {
+    const { idempotency_key, confirmation_proof, confirmed_real_money, ...open } = makeOpenBody()
+    const { parent_open_public_id, wallet_public_id } = makeCloseBody()
+    const close = { parent_open_public_id, wallet_public_id }
+    const confirmation = { idempotency_key, confirmation_proof, expires_at: '2026-12-29T03:02:00Z' }
+    const receipt = makeReceipt()
+    const request = vi
+      .spyOn(apiClient, 'request')
+      .mockResolvedValueOnce(okResponse(confirmation))
+      .mockResolvedValueOnce(okResponse(confirmation))
+      .mockResolvedValueOnce(okResponse(receipt))
+
+    expect(confirmed_real_money).toBe(true)
+    expect(await prepareFuturesKeeperLiveOpen(open)).toEqual(confirmation)
+    expect(await prepareFuturesKeeperLiveClose(close)).toEqual(confirmation)
+    expect(await recoverFuturesKeeperReceipt(WALLET_ID, idempotency_key)).toEqual(receipt)
+    expect(request).toHaveBeenNthCalledWith(
+      1,
+      '/api/futures-keeper/live/open/confirmation',
+      expect.objectContaining({ method: 'POST', skipRetry: true })
+    )
+    expect(request).toHaveBeenNthCalledWith(
+      2,
+      '/api/futures-keeper/live/close/confirmation',
+      expect.objectContaining({ method: 'POST', skipRetry: true })
+    )
+    expect(request).toHaveBeenNthCalledWith(
+      3,
+      `/api/futures-keeper/live/requests/by-idempotency-key?wallet_public_id=${WALLET_ID}`,
+      expect.objectContaining({
+        method: 'GET',
+        headers: { 'Idempotency-Key': idempotency_key },
+        skipRetry: true,
+      })
+    )
+    setNavigatorOnline(false)
+    await expect(prepareFuturesKeeperLiveOpen(open)).rejects.toBeInstanceOf(
+      OfflineFuturesKeeperError
+    )
+    expect(request).toHaveBeenCalledTimes(3)
   })
 
   it('submits validated open and close requests with skipRetry and rejects offline', async () => {

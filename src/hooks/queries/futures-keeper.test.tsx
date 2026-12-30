@@ -83,6 +83,7 @@ const makeState = (activeCount: number): FuturesKeeperOwnerStateResponse => ({
             round_number: null,
             status: 'queued',
             refusal_code: null,
+            close_blocked: false,
             created_at: '2026-12-29T03:00:00Z',
             expires_at: '2026-12-29T03:05:00Z',
             claimed_at: null,
@@ -118,6 +119,7 @@ const makeReceipt = (
     round_number: null,
     status,
     refusal_code: null,
+    close_blocked: false,
     created_at: '2026-12-29T03:00:00Z',
     expires_at: '2026-12-29T03:05:00Z',
     claimed_at: null,
@@ -278,16 +280,15 @@ describe('futures-keeper query hooks', () => {
       reference_price: '100000',
       reference_price_at: '2026-12-29T03:00:00Z',
       idempotency_key: 'k1',
+      confirmation_proof: 'proof1',
       valid_for_seconds: 300,
       confirmed_real_money: true,
     }
     const closeBody: FuturesKeeperLiveCloseBody = {
       wallet_public_id: '01950000-0000-7000-8000-000000000001',
-      credential_public_id: '01950000-0000-7000-8000-000000000002',
-      credential_timestamp: '2026-12-29T01:00:00Z',
-      identity_proof_public_id: '01950000-0000-7000-8000-000000000003',
       parent_open_public_id: REQUEST_ID,
       idempotency_key: 'k2',
+      confirmation_proof: 'proof2',
       confirmed_close: true,
     }
 

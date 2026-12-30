@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { FuturesKeeperLivePanel } from './FuturesKeeperLivePanel'
@@ -22,6 +22,7 @@ const appState: { currentWalletPublicId: string | null } = { currentWalletPublic
 
 vi.mock('../../stores/auth', () => ({
   useAuth: () => authState,
+  useAuthStore: { getState: () => authState },
 }))
 
 vi.mock('../../hooks/useIsReadOnly', () => ({
@@ -29,7 +30,9 @@ vi.mock('../../hooks/useIsReadOnly', () => ({
 }))
 
 vi.mock('../../stores/app', () => ({
-  useAppStore: (select: (state: typeof appState) => unknown) => select(appState),
+  useAppStore: Object.assign((select: (state: typeof appState) => unknown) => select(appState), {
+    getState: () => appState,
+  }),
 }))
 
 const OWNER_USER: UserProfile = {
@@ -108,6 +111,7 @@ const makeRequest = (
   round_number: null,
   status: 'open',
   refusal_code: null,
+  close_blocked: false,
   created_at: '2026-12-29T03:00:00Z',
   expires_at: '2026-12-29T03:05:00Z',
   claimed_at: '2026-12-29T03:00:01Z',
@@ -160,6 +164,15 @@ const renderPanel = () => {
 describe('FuturesKeeperLivePanel', () => {
   beforeEach(() => {
     vi.restoreAllMocks()
+    let issued = 0
+    const mint = async () => ({
+      idempotency_key: `issued-key-${++issued}`,
+      confirmation_proof: `issued-proof-${issued}`,
+      expires_at: '2099-12-29T04:00:00Z',
+    })
+
+    vi.spyOn(keeperApi, 'prepareFuturesKeeperLiveOpen').mockImplementation(mint)
+    vi.spyOn(keeperApi, 'prepareFuturesKeeperLiveClose').mockImplementation(mint)
     authState.isAuthenticated = true
     authState.user = OWNER_USER
     isReadOnlyState = false
@@ -202,7 +215,9 @@ describe('FuturesKeeperLivePanel', () => {
     renderPanel()
 
     expect(await screen.findByTestId('futures-keeper-web-disabled')).toBeInTheDocument()
-    expect(screen.getByTestId('futures-keeper-obstacle')).toHaveTextContent('the stop is set')
+    expect(screen.getByTestId('futures-keeper-obstacle')).toHaveTextContent(
+      /halt is currently latched/i
+    )
     expect(screen.getByTestId('futures-keeper-open-submit')).toBeDisabled()
     expect(screen.getByTestId(`futures-keeper-close-${OPEN_ID}`)).toBeDisabled()
   })
@@ -249,7 +264,9 @@ describe('FuturesKeeperLivePanel', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('operate:futures_keeper_live')
     await userEvent.click(screen.getByRole('button', { name: /Refresh/i }))
 
-    expect(await screen.findByText('Malformed target JSON')).toBeInTheDocument()
+    expect(
+      await screen.findByText('Contract keeper settings are missing or invalid.')
+    ).toBeInTheDocument()
     expect(screen.getByText(/Strategy priority window is active/i)).toBeInTheDocument()
     expect(screen.getByText(/loss limit has been reached/i)).toBeInTheDocument()
     expect(screen.getByText(/active manual round is already open/i)).toBeInTheDocument()
@@ -371,7 +388,7 @@ describe('FuturesKeeperLivePanel', () => {
     )
   })
 
-  it('keeps the original open through reload and owner changes, and only checks it when replay cannot enqueue', async () => {
+  it('keeps the original open through reload and owner changes, and recovers it without posting', async () => {
     const stateSpy = vi
       .spyOn(keeperApi, 'getFuturesKeeperOwnerState')
       .mockResolvedValue(makeState())
@@ -383,7 +400,10 @@ describe('FuturesKeeperLivePanel', () => {
           error_code: 'request_outcome_unknown',
         })
       )
-      .mockResolvedValueOnce({ request: makeRequest({ public_id: OPEN_ID, status: 'queued' }) })
+
+    const recover = vi.spyOn(keeperApi, 'recoverFuturesKeeperReceipt').mockResolvedValue({
+      request: makeRequest({ status: 'queued' }),
+    })
 
     vi.spyOn(keeperApi, 'getFuturesKeeperLiveRequest').mockResolvedValue({
       request: makeRequest({ public_id: OPEN_ID, status: 'claimed' }),
@@ -480,33 +500,21 @@ describe('FuturesKeeperLivePanel', () => {
     reloaded.rerenderPanel()
     const recoveredOpen = await screen.findByTestId('futures-keeper-open-submit')
 
-    expect(recoveredOpen).toBeDisabled()
+    expect(recoveredOpen).toBeEnabled()
     expect(screen.getByLabelText('Size')).toHaveValue('0.0005')
     expect(screen.getByLabelText('Size')).toBeDisabled()
-    fireEvent.submit(recoveredOpen.closest('form') as HTMLFormElement)
-    expect(openSpy).toHaveBeenCalledTimes(2)
 
-    stateSpy.mockResolvedValue(
-      makeState({
-        server_time: new Date(Date.parse(firstAttempt.reference_price_at) + 300_000).toISOString(),
-      })
-    )
+    stateSpy.mockResolvedValue(makeState({ binding: null, web_enabled: false }))
     await userEvent.click(screen.getByRole('button', { name: /Refresh/i }))
-    await waitFor(() => expect(screen.getByRole('button', { name: /Refresh/i })).toBeEnabled())
-    expect(recoveredOpen).toBeDisabled()
-
-    stateSpy.mockResolvedValue(
-      makeState({
-        binding: ROTATED_BINDING,
-        server_time: new Date(Date.parse(firstAttempt.reference_price_at) + 300_001).toISOString(),
-      })
+    await waitFor(() =>
+      expect(screen.getByTestId('futures-keeper-web-disabled')).toBeInTheDocument()
     )
-    await userEvent.click(screen.getByRole('button', { name: /Refresh/i }))
-    await waitFor(() => expect(recoveredOpen).toBeEnabled())
     await userEvent.click(recoveredOpen)
 
-    await waitFor(() => expect(openSpy).toHaveBeenCalledTimes(3))
-    expect(openSpy.mock.calls[2]?.[0]).toEqual(firstAttempt)
+    await waitFor(() =>
+      expect(recover).toHaveBeenCalledWith(WALLET_ID, firstAttempt.idempotency_key)
+    )
+    expect(openSpy).toHaveBeenCalledTimes(2)
     expect(firstAttempt).toMatchObject({
       instrument: 'ETH-USD-PERP',
       side: 'sell',
@@ -574,44 +582,150 @@ describe('FuturesKeeperLivePanel', () => {
     expect(open).toHaveBeenCalledTimes(1)
   })
 
-  it.each(['stale_reference_price', 'binding_stale'])(
-    'clears an unresolved open only after a lookup-only %s response confirms no request',
-    async errorCode => {
-      const stateSpy = vi
-        .spyOn(keeperApi, 'getFuturesKeeperOwnerState')
-        .mockResolvedValue(makeState())
-      const open = vi
-        .spyOn(keeperApi, 'submitFuturesKeeperLiveOpen')
-        .mockRejectedValueOnce(new APIError('uncertain', 503, 'Service Unavailable'))
-        .mockRejectedValueOnce(new APIError('conflict', 409, 'Conflict', { error_code: errorCode }))
+  it('keeps an unresolved attempt after a read-only lookup returns 404', async () => {
+    vi.spyOn(keeperApi, 'getFuturesKeeperOwnerState').mockResolvedValue(makeState())
+    const open = vi
+      .spyOn(keeperApi, 'submitFuturesKeeperLiveOpen')
+      .mockRejectedValueOnce(new APIError('uncertain', 503, 'Service Unavailable'))
+    const recover = vi
+      .spyOn(keeperApi, 'recoverFuturesKeeperReceipt')
+      .mockRejectedValueOnce(new APIError('absent', 404, 'Not Found'))
 
+    renderPanel()
+
+    const price = await screen.findByLabelText('Reference Price (USD)')
+    const submit = screen.getByTestId('futures-keeper-open-submit')
+
+    await userEvent.type(price, '3000')
+    await userEvent.click(screen.getByLabelText(/real-money live Kraken Futures order/i))
+    await userEvent.click(submit)
+    expect(await screen.findByRole('alert')).toHaveTextContent(/outcome is uncertain/i)
+    expect(price).toBeDisabled()
+
+    await userEvent.click(submit)
+    await waitFor(() => expect(recover).toHaveBeenCalledTimes(1))
+    expect(price).toBeDisabled()
+    expect(open).toHaveBeenCalledTimes(1)
+
+    localStorage.clear()
+    await userEvent.click(submit)
+    expect(recover).toHaveBeenCalledTimes(1)
+    expect(price).toBeEnabled()
+  })
+
+  it.each([
+    ['open', 'owner'],
+    ['open', 'wallet'],
+    ['close', 'owner'],
+    ['close', 'wallet'],
+  ])(
+    'abandons a %s confirmation if the %s changes while it is being issued',
+    async (action, change) => {
+      const state = makeState({ active_requests: action === 'close' ? [makeRequest()] : [] })
+
+      delete state.live_obstacle
+      vi.spyOn(keeperApi, 'getFuturesKeeperOwnerState').mockResolvedValue(state)
+      const prepare =
+        action === 'open' ? 'prepareFuturesKeeperLiveOpen' : 'prepareFuturesKeeperLiveClose'
+      const commit =
+        action === 'open' ? 'submitFuturesKeeperLiveOpen' : 'submitFuturesKeeperLiveClose'
+      const submit = vi.spyOn(keeperApi, commit)
+
+      vi.mocked(keeperApi[prepare]).mockImplementationOnce(async () => {
+        if (change === 'owner') authState.user = { ...OWNER_USER, public_id: OTHER_OWNER_ID }
+        else appState.currentWalletPublicId = OTHER_WALLET_ID
+
+        return {
+          idempotency_key: 'issued-key',
+          confirmation_proof: 'issued-proof',
+          expires_at: '2099-12-29T04:00:00Z',
+        }
+      })
       renderPanel()
 
-      const price = await screen.findByLabelText('Reference Price (USD)')
-      const submit = screen.getByTestId('futures-keeper-open-submit')
+      if (action === 'open') {
+        await userEvent.type(await screen.findByLabelText('Reference Price (USD)'), '3000')
+        await userEvent.click(screen.getByLabelText(/real-money live Kraken Futures order/i))
+        await userEvent.click(screen.getByTestId('futures-keeper-open-submit'))
+      } else {
+        await userEvent.click(
+          await screen.findByLabelText(new RegExp(`closing open .* ${OPEN_ID}`))
+        )
+        const button = screen.getByTestId(`futures-keeper-close-${OPEN_ID}`)
 
-      await userEvent.type(price, '3000')
-      await userEvent.click(screen.getByLabelText(/real-money live Kraken Futures order/i))
-      await userEvent.click(submit)
-      expect(await screen.findByRole('alert')).toHaveTextContent(/outcome is uncertain/i)
-      expect(price).toBeDisabled()
-      const posted = open.mock.calls[0]?.[0]
-
-      if (posted === undefined) throw new Error('Missing open attempt')
-
-      stateSpy.mockResolvedValue(
-        makeState({
-          server_time: new Date(Date.parse(posted.reference_price_at) + 300_001).toISOString(),
+        act(() => {
+          button.click()
+          button.click()
         })
-      )
-      await userEvent.click(screen.getByRole('button', { name: /Refresh/i }))
-      await waitFor(() => expect(submit).toBeEnabled())
-      await userEvent.click(submit)
-      await waitFor(() => expect(price).toBeEnabled())
-      expect(open.mock.calls[1]?.[0]).toEqual(posted)
-      expect(submit).toBeDisabled()
+      }
+
+      expect(keeperApi[prepare]).toHaveBeenCalledTimes(1)
+      expect(submit).not.toHaveBeenCalled()
+      expect(localStorage.length).toBe(0)
     }
   )
+
+  it('keeps blocked closes visible when verification is lost and explains how to restore it', async () => {
+    const close = makeRequest({
+      public_id: CLOSE_ID,
+      action: 'close',
+      parent_open_public_id: OPEN_ID,
+      close_blocked: true,
+    })
+
+    vi.spyOn(keeperApi, 'getFuturesKeeperOwnerState').mockResolvedValue(
+      makeState({
+        web_enabled: false,
+        switch: 'off',
+        live_obstacle: 'the switch is off',
+        binding: null,
+        active_requests: [makeRequest({ status: 'closing' }), close],
+      })
+    )
+    renderPanel()
+
+    expect(await screen.findByText(OPEN_ID)).toBeInTheDocument()
+    expect(screen.getByText(CLOSE_ID)).toBeInTheDocument()
+    expect(
+      screen.getAllByText(/verified credential for the original account and environment/i)
+    ).toHaveLength(2)
+    expect(screen.getByTestId('futures-keeper-obstacle')).toHaveTextContent(
+      /switch is not enabled/i
+    )
+    expect(screen.getByTestId('futures-keeper-open-submit')).toBeDisabled()
+  })
+
+  it('reports the live trading obstacle with the keeper switch still on', async () => {
+    vi.spyOn(keeperApi, 'getFuturesKeeperOwnerState').mockResolvedValue(
+      makeState({ live_obstacle: 'live trading is not enabled' })
+    )
+    renderPanel()
+
+    expect(await screen.findByTestId('futures-keeper-obstacle')).toHaveTextContent(
+      'Live trading is currently disabled.'
+    )
+  })
+
+  it('skips close recovery when another tab already cleared the attempt', async () => {
+    vi.spyOn(keeperApi, 'getFuturesKeeperOwnerState').mockResolvedValue(
+      makeState({ active_requests: [makeRequest()] })
+    )
+    vi.spyOn(keeperApi, 'submitFuturesKeeperLiveClose').mockRejectedValueOnce(
+      new APIError('uncertain', 503, 'Service Unavailable')
+    )
+    const recover = vi.spyOn(keeperApi, 'recoverFuturesKeeperReceipt')
+
+    renderPanel()
+
+    await userEvent.click(await screen.findByLabelText(new RegExp(`closing open .* ${OPEN_ID}`)))
+    await userEvent.click(screen.getByTestId(`futures-keeper-close-${OPEN_ID}`))
+    const status = await screen.findByTestId(`futures-keeper-recover-close-${OPEN_ID}`)
+
+    localStorage.clear()
+    await userEvent.click(status)
+    expect(recover).not.toHaveBeenCalled()
+    expect(await screen.findByTestId(`futures-keeper-close-${OPEN_ID}`)).toBeDisabled()
+  })
 
   it('refuses to dispatch an open when the browser cannot persist its attempt', async () => {
     vi.spyOn(keeperApi, 'getFuturesKeeperOwnerState').mockResolvedValue(makeState())
@@ -662,6 +776,7 @@ describe('FuturesKeeperLivePanel', () => {
     })
 
     const ownerState = makeState({
+      web_enabled: false,
       live_obstacle: 'the stop is set',
       active_requests: [openRow, alreadyClosingRow, closeChild],
       latest_request: makeRequest({
@@ -676,16 +791,16 @@ describe('FuturesKeeperLivePanel', () => {
         new APIError('conflict', 409, 'Conflict', { error_code: 'custom_refusal' })
       )
       .mockRejectedValueOnce(new APIError('uncertain', 503, 'Service Unavailable'))
-      .mockResolvedValueOnce({
-        request: makeRequest({
-          public_id: '01950000-0000-7000-8000-000000000008',
-          action: 'close',
-          parent_open_public_id: OPEN_ID,
-          side: null,
-          size: null,
-          status: 'closed',
-        }),
-      })
+    const recover = vi.spyOn(keeperApi, 'recoverFuturesKeeperReceipt').mockResolvedValue({
+      request: makeRequest({
+        public_id: '01950000-0000-7000-8000-000000000008',
+        action: 'close',
+        parent_open_public_id: OPEN_ID,
+        side: null,
+        size: null,
+        status: 'closed',
+      }),
+    })
     const pollSpy = vi.spyOn(keeperApi, 'getFuturesKeeperLiveRequest').mockResolvedValue({
       request: openRow,
     })
@@ -719,22 +834,11 @@ describe('FuturesKeeperLivePanel', () => {
     unmount()
     stateSpy.mockResolvedValue({ ...ownerState, binding: ROTATED_BINDING })
     renderPanel()
-    const reboundClose = await screen.findByLabelText(
-      new RegExp(`closing open BTC-USD-PERP round ${OPEN_ID}`)
-    )
+    const recoverClose = await screen.findByTestId(`futures-keeper-recover-close-${OPEN_ID}`)
 
-    expect(screen.getByTestId(`futures-keeper-close-${OPEN_ID}`)).toBeDisabled()
-    await userEvent.click(reboundClose)
-    await userEvent.click(screen.getByTestId(`futures-keeper-close-${OPEN_ID}`))
-    await waitFor(() => expect(closeSpy).toHaveBeenCalledTimes(3))
-    expect(closeSpy.mock.calls[2]?.[0].idempotency_key).toBe(keyAfter503)
-    expect(closeSpy.mock.calls[2]?.[0]).toMatchObject({
-      parent_open_public_id: OPEN_ID,
-      confirmed_close: true,
-      credential_public_id: ROTATED_BINDING.credential_public_id,
-      credential_timestamp: ROTATED_BINDING.credential_timestamp,
-      identity_proof_public_id: ROTATED_BINDING.identity_proof_public_id,
-    })
+    await userEvent.click(recoverClose)
+    await waitFor(() => expect(recover).toHaveBeenCalledWith(WALLET_ID, keyAfter503))
+    expect(closeSpy).toHaveBeenCalledTimes(2)
 
     const checkButtons = screen.getAllByRole('button', { name: 'Check status' })
 
@@ -765,7 +869,9 @@ describe('FuturesKeeperLivePanel', () => {
 
     renderPanel()
 
-    expect(await screen.findByText('No verified identity proof')).toBeInTheDocument()
+    expect(
+      await screen.findByText('Verified live Kraken Futures account binding is unavailable.')
+    ).toBeInTheDocument()
     expect(screen.getByText('Closed')).toBeInTheDocument()
 
     await userEvent.click(screen.getByRole('button', { name: /Refresh/i }))

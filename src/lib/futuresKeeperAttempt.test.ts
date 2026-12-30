@@ -12,7 +12,7 @@ const binding = {
   credential_timestamp: '2026-12-29T04:00:00Z',
   identity_proof_public_id: 'proof',
 }
-const body: FuturesKeeperLiveOpenBody = {
+const body: Omit<FuturesKeeperLiveOpenBody, 'confirmation_proof'> = {
   wallet_public_id: binding.wallet_public_id,
   credential_public_id: binding.credential_public_id,
   credential_timestamp: binding.credential_timestamp,

@@ -145,8 +145,11 @@ type OpenApiOperationLoginApiAuthLoginPost = Operations["login_api_auth_login_po
 type OpenApiOperationLogoutApiAuthLogoutPost = Operations["logout_api_auth_logout_post"];
 type OpenApiOperationPostSystemMetricsTracemallocStartApiMetricsSystemTracemallocStartPost = Operations["post_system_metrics_tracemalloc_start_api_metrics_system_tracemalloc_start_post"];
 type OpenApiOperationPostSystemMetricsTracemallocStopApiMetricsSystemTracemallocStopPost = Operations["post_system_metrics_tracemalloc_stop_api_metrics_system_tracemalloc_stop_post"];
+type OpenApiOperationPrepareFuturesKeeperLiveCloseApiFuturesKeeperLiveCloseConfirmationPost = Operations["prepare_futures_keeper_live_close_api_futures_keeper_live_close_confirmation_post"];
+type OpenApiOperationPrepareFuturesKeeperLiveOpenApiFuturesKeeperLiveOpenConfirmationPost = Operations["prepare_futures_keeper_live_open_api_futures_keeper_live_open_confirmation_post"];
 type OpenApiOperationProtectedResourceMetadataApiMcpWellKnownOauthProtectedResourceGet = Operations["protected_resource_metadata_api_mcp__well_known_oauth_protected_resource_get"];
 type OpenApiOperationProtectedResourceMetadataWellKnownOauthProtectedResourceApiMcpGet = Operations["protected_resource_metadata__well_known_oauth_protected_resource_api_mcp_get"];
+type OpenApiOperationRecoverFuturesKeeperLiveReceiptApiFuturesKeeperLiveRequestsByIdempotencyKeyGet = Operations["recover_futures_keeper_live_receipt_api_futures_keeper_live_requests_by_idempotency_key_get"];
 type OpenApiOperationRefreshTokenApiAuthRefreshPost = Operations["refresh_token_api_auth_refresh_post"];
 type OpenApiOperationRegisterAndroidDeviceApiDevicesAndroidPost = Operations["register_android_device_api_devices_android_post"];
 type OpenApiOperationRegisterDeviceApiDevicesPost = Operations["register_device_api_devices_post"];
@@ -423,11 +426,20 @@ export type Paths = {
     "/api/futures-keeper/live/state": OpenApiPathItem<{
         get: OpenApiOperationGetFuturesKeeperOwnerStateApiFuturesKeeperLiveStateGet;
     }>;
+    "/api/futures-keeper/live/open/confirmation": OpenApiPathItem<{
+        post: OpenApiOperationPrepareFuturesKeeperLiveOpenApiFuturesKeeperLiveOpenConfirmationPost;
+    }>;
+    "/api/futures-keeper/live/close/confirmation": OpenApiPathItem<{
+        post: OpenApiOperationPrepareFuturesKeeperLiveCloseApiFuturesKeeperLiveCloseConfirmationPost;
+    }>;
     "/api/futures-keeper/live/open": OpenApiPathItem<{
         post: OpenApiOperationSubmitFuturesKeeperLiveOpenApiFuturesKeeperLiveOpenPost;
     }>;
     "/api/futures-keeper/live/close": OpenApiPathItem<{
         post: OpenApiOperationSubmitFuturesKeeperLiveCloseApiFuturesKeeperLiveClosePost;
+    }>;
+    "/api/futures-keeper/live/requests/by-idempotency-key": OpenApiPathItem<{
+        get: OpenApiOperationRecoverFuturesKeeperLiveReceiptApiFuturesKeeperLiveRequestsByIdempotencyKeyGet;
     }>;
     "/api/futures-keeper/live/requests/{request_public_id}": OpenApiPathItem<{
         get: OpenApiOperationGetFuturesKeeperLiveRequestStatusApiFuturesKeeperLiveRequestsRequestPublicIdGet;
@@ -1993,6 +2005,11 @@ export type Components = {
             credential_timestamp: string;
             identity_proof_public_id: string;
         };
+        FuturesKeeperConfirmation: {
+            idempotency_key: string;
+            confirmation_proof: string;
+            expires_at: string;
+        };
         FuturesKeeperContractPreview: {
             instrument: "BTC-USD-PERP" | "ETH-USD-PERP";
             configured: boolean;
@@ -2013,12 +2030,14 @@ export type Components = {
         };
         FuturesKeeperLiveCloseBody: {
             wallet_public_id: string;
-            credential_public_id: string;
-            credential_timestamp: string;
-            identity_proof_public_id: string;
             parent_open_public_id: string;
             idempotency_key: string;
+            confirmation_proof: string;
             confirmed_close: true;
+        };
+        FuturesKeeperLiveCloseTerms: {
+            wallet_public_id: string;
+            parent_open_public_id: string;
         };
         FuturesKeeperLiveOpenBody: {
             wallet_public_id: string;
@@ -2030,9 +2049,22 @@ export type Components = {
             size: string;
             reference_price: string;
             reference_price_at: string;
-            idempotency_key: string;
             valid_for_seconds: number;
+            idempotency_key: string;
+            confirmation_proof: string;
             confirmed_real_money: true;
+        };
+        FuturesKeeperLiveOpenTerms: {
+            wallet_public_id: string;
+            credential_public_id: string;
+            credential_timestamp: string;
+            identity_proof_public_id: string;
+            instrument: "BTC-USD-PERP" | "ETH-USD-PERP";
+            side: Side;
+            size: string;
+            reference_price: string;
+            reference_price_at: string;
+            valid_for_seconds: number;
         };
         FuturesKeeperOwnerStateResponse: {
             web_enabled: boolean;
@@ -2069,6 +2101,7 @@ export type Components = {
             round_number?: number | null | undefined;
             status: "queued" | "claimed" | "venue_unknown" | "open" | "closing" | "closed" | "expired" | "refused";
             refusal_code?: string | null | undefined;
+            close_blocked: boolean;
             created_at: string;
             expires_at?: string | null | undefined;
             claimed_at?: string | null | undefined;
@@ -7296,6 +7329,68 @@ export interface Operations {
             };
         };
     };
+    prepare_futures_keeper_live_open_api_futures_keeper_live_open_confirmation_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": Components["schemas"]["FuturesKeeperLiveOpenTerms"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["FuturesKeeperConfirmation"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    prepare_futures_keeper_live_close_api_futures_keeper_live_close_confirmation_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": Components["schemas"]["FuturesKeeperLiveCloseTerms"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["FuturesKeeperConfirmation"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     submit_futures_keeper_live_open_api_futures_keeper_live_open_post: {
         parameters: {
             query?: never;
@@ -7341,6 +7436,37 @@ export interface Operations {
         };
         responses: {
             202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["FuturesKeeperRequestReceiptResponse"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    recover_futures_keeper_live_receipt_api_futures_keeper_live_requests_by_idempotency_key_get: {
+        parameters: {
+            query: {
+                wallet_public_id: string;
+            };
+            header: {
+                "Idempotency-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };

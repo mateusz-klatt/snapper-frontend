@@ -191,7 +191,7 @@
     "subtitle": "Owner-only bounded real-money open and scoped reduce-only close controls",
     "refresh": "Refresh",
     "loading": "Loading verified live binding…",
-    "webDisabledBanner": "Browser live manual futures actions are disabled until the operator drill passes (futures_keeper_owner_web_enabled).",
+    "webDisabledBanner": "Åbning af nye positioner fra browseren er slået fra.",
     "liveObstacleBanner": "Live opens are currently blocked ({{obstacle}}). Scoped reduce-only close of an already open round remains available when web controls are enabled.",
     "switch": {
       "off": "Keeper switch: Off",
@@ -235,6 +235,7 @@
       "accepted": "Request {{id}} accepted ({{status}})."
     },
     "close": {
+      "restoreBinding": "Genstart keeperen med verificerede legitimationsoplysninger til den oprindelige konto og det oprindelige miljø.",
       "alreadyClosing": "A reduce-only close request is already active for this open round.",
       "confirmLabel": "I confirm closing open {{instrument}} round {{id}} with a scoped reduce-only order.",
       "submit": "Queue Scoped Reduce-Only Close",
@@ -264,7 +265,7 @@
     },
     "errors": {
       "offline": "Cannot submit live futures keeper actions while offline.",
-      "web_disabled": "Browser live manual futures actions are disabled until the operator drill passes.",
+      "web_disabled": "Åbning af nye positioner fra browseren er slået fra.",
       "denied": "Owner browser session with operate:futures_keeper_live permission is required.",
       "validation": "Request fields failed validation. Check decimal size, price, and validity window.",
       "binding_stale": "Verified live account binding changed since preview. Refresh state and reconfirm before submitting.",

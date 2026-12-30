@@ -795,6 +795,19 @@ export const FuturesKeeperBindingViewSchema =
     Components['schemas']['FuturesKeeperBindingView']
   >
 
+const _FuturesKeeperConfirmationRawSchema = z
+  .object({
+    idempotency_key: z.string(),
+    confirmation_proof: z.string(),
+    expires_at: z.iso.datetime(),
+  })
+  .strict()
+
+export const FuturesKeeperConfirmationSchema =
+  _FuturesKeeperConfirmationRawSchema as unknown as z.ZodType<
+    Components['schemas']['FuturesKeeperConfirmation']
+  >
+
 const _FuturesKeeperContractPreviewRawSchema = z
   .object({
     instrument: z.enum(['BTC-USD-PERP', 'ETH-USD-PERP']),
@@ -824,17 +837,12 @@ export const FuturesKeeperContractPreviewSchema =
 const _FuturesKeeperLiveCloseBodyRawSchema = z
   .object({
     wallet_public_id: z.string(),
-    credential_public_id: z.string(),
-    credential_timestamp: z
-      .string()
-      .refine(hasAtLeastUnicodeCodePoints(1))
-      .refine(hasAtMostUnicodeCodePoints(64)),
-    identity_proof_public_id: z.string(),
     parent_open_public_id: z.string(),
-    idempotency_key: z
+    idempotency_key: z.string(),
+    confirmation_proof: z
       .string()
       .refine(hasAtLeastUnicodeCodePoints(1))
-      .refine(hasAtMostUnicodeCodePoints(128)),
+      .refine(hasAtMostUnicodeCodePoints(2048)),
     confirmed_close: z.boolean(),
   })
   .strict()
@@ -842,6 +850,18 @@ const _FuturesKeeperLiveCloseBodyRawSchema = z
 export const FuturesKeeperLiveCloseBodySchema =
   _FuturesKeeperLiveCloseBodyRawSchema as unknown as z.ZodType<
     Components['schemas']['FuturesKeeperLiveCloseBody']
+  >
+
+const _FuturesKeeperLiveCloseTermsRawSchema = z
+  .object({
+    wallet_public_id: z.string(),
+    parent_open_public_id: z.string(),
+  })
+  .strict()
+
+export const FuturesKeeperLiveCloseTermsSchema =
+  _FuturesKeeperLiveCloseTermsRawSchema as unknown as z.ZodType<
+    Components['schemas']['FuturesKeeperLiveCloseTerms']
   >
 
 const _FuturesKeeperLiveOpenBodyRawSchema = z
@@ -864,11 +884,12 @@ const _FuturesKeeperLiveOpenBodyRawSchema = z
       .string()
       .refine(hasAtLeastUnicodeCodePoints(1))
       .refine(hasAtMostUnicodeCodePoints(64)),
-    idempotency_key: z
+    valid_for_seconds: z.number().int(),
+    idempotency_key: z.string(),
+    confirmation_proof: z
       .string()
       .refine(hasAtLeastUnicodeCodePoints(1))
-      .refine(hasAtMostUnicodeCodePoints(128)),
-    valid_for_seconds: z.number().int(),
+      .refine(hasAtMostUnicodeCodePoints(2048)),
     confirmed_real_money: z.boolean(),
   })
   .strict()
@@ -876,6 +897,35 @@ const _FuturesKeeperLiveOpenBodyRawSchema = z
 export const FuturesKeeperLiveOpenBodySchema =
   _FuturesKeeperLiveOpenBodyRawSchema as unknown as z.ZodType<
     Components['schemas']['FuturesKeeperLiveOpenBody']
+  >
+
+const _FuturesKeeperLiveOpenTermsRawSchema = z
+  .object({
+    wallet_public_id: z.string(),
+    credential_public_id: z.string(),
+    credential_timestamp: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(64)),
+    identity_proof_public_id: z.string(),
+    instrument: z.enum(['BTC-USD-PERP', 'ETH-USD-PERP']),
+    side: z.enum(['buy', 'sell']),
+    size: z.string().refine(hasAtLeastUnicodeCodePoints(1)).refine(hasAtMostUnicodeCodePoints(80)),
+    reference_price: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(80)),
+    reference_price_at: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(64)),
+    valid_for_seconds: z.number().int(),
+  })
+  .strict()
+
+export const FuturesKeeperLiveOpenTermsSchema =
+  _FuturesKeeperLiveOpenTermsRawSchema as unknown as z.ZodType<
+    Components['schemas']['FuturesKeeperLiveOpenTerms']
   >
 
 const _FuturesKeeperRequestViewRawSchema = z
@@ -908,6 +958,7 @@ const _FuturesKeeperRequestViewRawSchema = z
       'refused',
     ]),
     refusal_code: z.string().nullable().optional(),
+    close_blocked: z.boolean(),
     created_at: z.iso.datetime(),
     expires_at: z.iso.datetime().nullable().optional(),
     claimed_at: z.iso.datetime().nullable().optional(),
@@ -7275,9 +7326,12 @@ export type FeatureFlagsPayload = Components['schemas']['FeatureFlagsPayload']
 export type FreshnessFailureReason = Components['schemas']['FreshnessFailureReason']
 export type FrontMonthData = Components['schemas']['FrontMonthData']
 export type FuturesKeeperBindingView = Components['schemas']['FuturesKeeperBindingView']
+export type FuturesKeeperConfirmation = Components['schemas']['FuturesKeeperConfirmation']
 export type FuturesKeeperContractPreview = Components['schemas']['FuturesKeeperContractPreview']
 export type FuturesKeeperLiveCloseBody = Components['schemas']['FuturesKeeperLiveCloseBody']
+export type FuturesKeeperLiveCloseTerms = Components['schemas']['FuturesKeeperLiveCloseTerms']
 export type FuturesKeeperLiveOpenBody = Components['schemas']['FuturesKeeperLiveOpenBody']
+export type FuturesKeeperLiveOpenTerms = Components['schemas']['FuturesKeeperLiveOpenTerms']
 export type FuturesKeeperRequestView = Components['schemas']['FuturesKeeperRequestView']
 export type FxExclusionReason = Components['schemas']['FxExclusionReason']
 export type FxShadowPinMetrics = Components['schemas']['FxShadowPinMetrics']

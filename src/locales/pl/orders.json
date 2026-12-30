@@ -191,7 +191,7 @@
     "subtitle": "Wyłącznie dla właściciela: ograniczone otwieranie za prawdziwe środki i zamykanie tylko-redukcja",
     "refresh": "Odśwież",
     "loading": "Ładowanie zweryfikowanego powiązania live…",
-    "webDisabledBanner": "Ręczne akcje futures w przeglądarce są wyłączone do czasu zaliczenia testu operacyjnego (futures_keeper_owner_web_enabled).",
+    "webDisabledBanner": "Otwieranie nowych pozycji w przeglądarce jest wyłączone.",
     "liveObstacleBanner": "Nowe otwarcia live są obecnie zablokowane ({{obstacle}}). Zamykanie otwartej rundy zleceniem tylko-redukcja pozostaje dostępne, gdy panel web jest włączony.",
     "switch": {
       "off": "Przełącznik keepera: Wyłączony",
@@ -235,6 +235,7 @@
       "accepted": "Zlecenie {{id}} przyjęte ({{status}})."
     },
     "close": {
+      "restoreBinding": "Uruchom ponownie moduł z poświadczeniem zweryfikowanym dla pierwotnego konta i środowiska.",
       "alreadyClosing": "Dla tej otwartej rundy działa już zlecenie zamknięcia tylko-redukcja.",
       "confirmLabel": "Potwierdzam zamknięcie otwartej rundy {{instrument}} {{id}} zleceniem tylko-redukcja.",
       "submit": "Zakolejkuj zamknięcie tylko-redukcja",
@@ -264,7 +265,7 @@
     },
     "errors": {
       "offline": "Nie można wysłać ręcznych akcji futures live w trybie offline.",
-      "web_disabled": "Ręczne akcje futures w przeglądarce są wyłączone do czasu zaliczenia testu operacyjnego.",
+      "web_disabled": "Otwieranie nowych pozycji w przeglądarce jest wyłączone.",
       "denied": "Wymagana jest sesja przeglądarki właściciela z uprawnieniem operate:futures_keeper_live.",
       "validation": "Nieprawidłowe dane formularza. Sprawdź rozmiar, cenę i okno ważności.",
       "binding_stale": "Zweryfikowane powiązanie konta live zmieniło się od podglądu. Odśwież stan i potwierdź ponownie.",

@@ -2,14 +2,20 @@ import { apiClient, APIError } from '../apiClient'
 import { isBrowserOffline } from './live-safety'
 import { validateResponse } from '../schemas/api'
 import {
+  FuturesKeeperConfirmationSchema,
   FuturesKeeperLiveCloseBodySchema,
+  FuturesKeeperLiveCloseTermsSchema,
   FuturesKeeperLiveOpenBodySchema,
+  FuturesKeeperLiveOpenTermsSchema,
   FuturesKeeperOwnerStateResponseSchema,
   FuturesKeeperRequestReceiptResponseSchema,
 } from '../schemas/api.generated.zod'
 import type {
+  FuturesKeeperConfirmation,
   FuturesKeeperLiveCloseBody,
+  FuturesKeeperLiveCloseTerms,
   FuturesKeeperLiveOpenBody,
+  FuturesKeeperLiveOpenTerms,
   FuturesKeeperOwnerStateResponse,
   FuturesKeeperRequestReceiptResponse,
   FuturesKeeperRequestView,
@@ -109,6 +115,7 @@ const extractFailure = async (
 interface BoundedKeeperRequestOptions {
   readonly method: 'GET' | 'POST'
   readonly body?: string
+  readonly headers?: Record<string, string>
   readonly skipRetry?: boolean
   readonly signal?: AbortSignal | undefined
 }
@@ -146,6 +153,7 @@ async function requestBoundedKeeperJSON(
     method: 'GET' | 'POST'
     signal: AbortSignal
     body?: string
+    headers?: Record<string, string>
     skipRetry?: boolean
   } = {
     method: options.method,
@@ -154,6 +162,10 @@ async function requestBoundedKeeperJSON(
 
   if (options.body !== undefined) {
     requestOptions.body = options.body
+  }
+
+  if (options.headers !== undefined) {
+    requestOptions.headers = options.headers
   }
 
   if (options.skipRetry !== undefined) {
@@ -220,6 +232,45 @@ export async function getFuturesKeeperLiveRequest(
     FuturesKeeperRequestReceiptResponseSchema,
     `/futures-keeper/live/requests/${requestPublicId}`
   )
+}
+
+const requestConfirmation = async (
+  action: 'open' | 'close',
+  terms: FuturesKeeperLiveOpenTerms | FuturesKeeperLiveCloseTerms
+): Promise<FuturesKeeperConfirmation> => {
+  if (isBrowserOffline()) throw new OfflineFuturesKeeperError()
+
+  const url = `/api/futures-keeper/live/${action}/confirmation`
+  const data = await requestBoundedKeeperJSON(url, {
+    method: 'POST',
+    body: JSON.stringify(terms),
+    skipRetry: true,
+  })
+
+  return validateResponse(data, FuturesKeeperConfirmationSchema, url)
+}
+
+export const prepareFuturesKeeperLiveOpen = (terms: FuturesKeeperLiveOpenTerms) =>
+  requestConfirmation('open', FuturesKeeperLiveOpenTermsSchema.parse(terms))
+
+export const prepareFuturesKeeperLiveClose = (terms: FuturesKeeperLiveCloseTerms) =>
+  requestConfirmation('close', FuturesKeeperLiveCloseTermsSchema.parse(terms))
+
+export async function recoverFuturesKeeperReceipt(
+  walletPublicId: string,
+  idempotencyKey: string
+): Promise<FuturesKeeperRequestReceiptResponse> {
+  const path = '/api/futures-keeper/live/requests/by-idempotency-key'
+  const data = await requestBoundedKeeperJSON(
+    `${path}?wallet_public_id=${encodeURIComponent(walletPublicId)}`,
+    {
+      method: 'GET',
+      headers: { 'Idempotency-Key': idempotencyKey },
+      skipRetry: true,
+    }
+  )
+
+  return validateResponse(data, FuturesKeeperRequestReceiptResponseSchema, path)
 }
 
 /**
