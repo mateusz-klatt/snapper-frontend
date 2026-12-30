@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { ReconciliationBadge } from './ReconciliationBadge'
 import type { PortfolioAccountState } from '../../types/api'
@@ -245,9 +245,13 @@ describe('ReconciliationBadge', () => {
   )
 
   it('shows the TradeBalance failure on the neutral stale badge without historical numbers', (): void => {
-    using fetchSpy = vi
+    const fetchSpy = vi
       .spyOn(globalThis, 'fetch')
       .mockRejectedValue(new Error('Unexpected request'))
+
+    onTestFinished((): void => {
+      fetchSpy.mockRestore()
+    })
     vi.mocked(console.error).mockClear()
     vi.mocked(console.warn).mockClear()
 
