@@ -163,13 +163,27 @@
       "pricePositive": "Cena musí být kladné číslo",
       "stopPriceRequired": "Stop cena je pro tento typ pokynu povinná",
       "stopPricePositive": "Stop cena musí být kladné číslo",
-      "createFailed": "Vytvoření pokynu selhalo"
+      "createFailed": "Vytvoření pokynu selhalo",
+      "closeWalletUnavailable": "Live peněženka této pozice není dostupná. Před uzavřením znovu načtěte peněženky.",
+      "closePositionUnavailable": "Tato pozice už není otevřená k uzavření.",
+      "closeSizeChanged": "Velikost pozice se změnila. Před potvrzením zkontrolujte aktualizované množství.",
+      "closeExceedsPosition": "Uzavírané množství nemůže překročit velikost otevřené pozice."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Tento instrument je pouze pro sledování — pokyny zadávejte na instrumentu umožňujícím provedení.",
       "unknownInstrument": "Tento instrument není rozpoznán. Načtěte seznam znovu a zkuste to znovu.",
       "capsViolation": "Tento pokyn by překročil bezpečnostní limity účtu. Zkontrolujte nastavení rizika a zkuste to znovu.",
-      "idempotencyKeyReused": "Tento pokyn už byl odeslán. Než to zkusíte znovu, zkontrolujte Pokyny."
-    }
+      "idempotencyKeyReused": "Tento pokyn už byl odeslán. Než to zkusíte znovu, zkontrolujte Pokyny.",
+      "orderFlagsUnsupported": "Snapper tento modifikátor pokynu na tuto burzu neposílá. Odeberte modifikátor nebo přepněte na podporovanou burzu.",
+      "leverageNotAnOrderParameter": "Kraken Futures nepřijímá páku u jednotlivých pokynů. Odešlete bez páky, aby se použilo nastavení páky symbolu na účtu.",
+      "postOnlyOrderTypeUnsupported": "«Pouze maker» platí na této burze jen pro čekající pokyny v knize. Přepněte na limitní pokyn nebo vypněte «Pouze maker».",
+      "reduceOnlyRequiresMargin": "«Pouze redukce» na Kraken Spot platí jen pro maržové pokyny s pákou. Zvolte páku 2x nebo vypněte «Pouze redukce».",
+      "tokenizedCashOrderOnly": "Tokenizovaná spotová aktiva podporují pouze hotovostní pokyny. Pro zadání pokynu odeberte páku a «Pouze redukce»."
+    },
+    "leverageOptions": {
+      "none": "Bez páky"
+    },
+    "fullValueLimitNote": "Limity peněženky započítávají celou hodnotu pokynu.",
+    "fullCloseNote": "Předvyplněno na celou velikost otevřené pozice."
   }
 }

@@ -8,7 +8,8 @@
     "running": "Keyrir",
     "completed": "Lokið",
     "failed": "Mistókst",
-    "cancelled": "Hætt við"
+    "cancelled": "Hætt við",
+    "cancel_requested": "Hætt við beðið"
   },
   "list": {
     "title": "Bakprófanir",
@@ -37,7 +38,7 @@
     },
     "empty": {
       "title": "Engar bakprófanir",
-      "message": "Keyrðu bakprófun í gegnum CLI eða API til að sjá niðurstöður hér."
+      "message": "Notaðu Ný bakprófun eða keyrðu bakprófun í gegnum CLI eða API til að sjá niðurstöður hér."
     },
     "noWallet": {
       "title": "Veldu veski"
@@ -58,6 +59,39 @@
       "invalidRunId": "Ógilt keyrslu-ID — verður að vera UUID7 (fékk „{{id}}“).",
       "loadFailed": "Mistókst að hlaða keyrslu: {{message}}",
       "notFound": "fannst ekki"
+    },
+    "results": {
+      "title": "Niðurstöður",
+      "missing": "Engar niðurstöðumælingar voru skráðar fyrir þessa keyrslu.",
+      "noTrades": "Engum viðskiptum var lokað í þessari keyrslu.",
+      "incompleteMetrics": "Sumar mælingar eru ekki tiltækar fyrir þessa keyrslu.",
+      "metrics": {
+        "totalPnl": "Innleystur PnL",
+        "finalEquity": "Lokaeigið fé",
+        "maxEquity": "Hámarkseigið fé",
+        "maxDrawdown": "Hámarkslækkun",
+        "totalTrades": "Lokuð viðskipti",
+        "winningTrades": "Vinningsviðskipti",
+        "losingTrades": "Tapviðskipti",
+        "winRate": "Vinningshlutfall",
+        "sharpeRatio": "Sharpe-hlutfall",
+        "profitFactor": "Hagnaðarstuðull",
+        "sortinoRatio": "Sortino-hlutfall",
+        "cagr": "CAGR",
+        "calmarRatio": "Calmar-hlutfall"
+      }
+    },
+    "failure": {
+      "title": "Bakprófun mistókst",
+      "unknownReason": "Engin ástæða bilunar var skráð."
+    },
+    "cancelled": {
+      "title": "Bakprófun hætt við",
+      "message": "Hætt var við þessa bakprófun áður en henni lauk."
+    },
+    "actions": {
+      "refresh": "Endurnýja",
+      "refreshHint": "Uppfærist sjálfkrafa meðan keyrsla stendur yfir; endurnýjaðu handvirkt ef staðan virðist gömul."
     }
   },
   "compare": {

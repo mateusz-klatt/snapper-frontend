@@ -57,6 +57,18 @@
       "notAssigned": "Method not assigned",
       "unknown": "Unknown method"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Waiting for the next account reading",
+      "borrowingVerification": "Kraken's loan page has to be checked first",
+      "leveragedActivity": "Trades with leverage aren't compared yet",
+      "unsupportedLedgerEntry": "An entry at Kraken isn't covered yet",
+      "incompleteLedgerHistory": "Kraken's history isn't complete yet",
+      "creditOrLoanActivity": "Account credit or loan activity isn't covered yet",
+      "openActivityNotFlat": "Couldn't rule out open orders or positions yet",
+      "ledgerEvidenceConflict": "Kraken's ledger and balance readings don't line up yet",
+      "startingPointMismatch": "The recorded starting point doesn't match this account check",
+      "checkIncomplete": "Check couldn't be finished with the current readings"
+    },
     "statusTooltip": {
       "reconciled": "Method: {{method}}. Authoritative reconciliation evidence matched.",
       "driftDetected": "Method: {{method}}. Authoritative reconciliation evidence found a mismatch.",

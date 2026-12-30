@@ -163,13 +163,27 @@
       "pricePositive": "Kaina turi būti teigiamas skaičius",
       "stopPriceRequired": "Šiam pavedimo tipui Stop kaina privaloma",
       "stopPricePositive": "Stop kaina turi būti teigiamas skaičius",
-      "createFailed": "Pavedimo sukurti nepavyko"
+      "createFailed": "Pavedimo sukurti nepavyko",
+      "closeWalletUnavailable": "Šios pozicijos tiesioginė piniginė nepasiekiama. Prieš uždarydami iš naujo įkelkite pinigines.",
+      "closePositionUnavailable": "Ši pozicija nebėra atvira uždarymui.",
+      "closeSizeChanged": "Pozicijos dydis pasikeitė. Prieš patvirtindami peržiūrėkite atnaujintą kiekį.",
+      "closeExceedsPosition": "Uždarymo kiekis negali viršyti atviros pozicijos dydžio."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Šis instrumentas skirtas tik stebėjimui — pavedimus teikite instrumente, kuris palaiko vykdymą.",
       "unknownInstrument": "Šis instrumentas neatpažintas. Įkelkite sąrašą iš naujo ir bandykite dar kartą.",
       "capsViolation": "Šis pavedimas viršytų paskyros saugos limitus. Peržiūrėkite rizikos nustatymus ir bandykite dar kartą.",
-      "idempotencyKeyReused": "Šis pavedimas jau pateiktas. Prieš bandydami dar kartą, patikrinkite Pavedimus."
-    }
+      "idempotencyKeyReused": "Šis pavedimas jau pateiktas. Prieš bandydami dar kartą, patikrinkite Pavedimus.",
+      "orderFlagsUnsupported": "Snapper nesiunčia šio pavedimo modifikatoriaus į šią biržą. Pašalinkite modifikatorių arba pasirinkite palaikomą biržą.",
+      "leverageNotAnOrderParameter": "Kraken Futures nepriima sverto atskiruose pavedimuose. Pateikite be sverto, kad būtų taikomas paskyros simbolio sverto nustatymas.",
+      "postOnlyOrderTypeUnsupported": "«Tik maker» šioje biržoje taikoma tik knygoje laukiantiems pavedimams. Perjunkite į ribinį pavedimą arba išjunkite «Tik maker».",
+      "reduceOnlyRequiresMargin": "«Tik mažinimas» Kraken Spot taikoma tik maržos pavedimams su svertu. Pasirinkite 2x svertą arba išjunkite «Tik mažinimas».",
+      "tokenizedCashOrderOnly": "Tokenizuotas spot turtas palaiko tik grynųjų pavedimus. Norėdami pateikti šį pavedimą, pašalinkite svertą ir «Tik mažinimas»."
+    },
+    "leverageOptions": {
+      "none": "Be sverto"
+    },
+    "fullValueLimitNote": "Piniginės limitai skaičiuoja visą pavedimo vertę.",
+    "fullCloseNote": "Iš anksto užpildyta visam atviros pozicijos dydžiui."
   }
 }

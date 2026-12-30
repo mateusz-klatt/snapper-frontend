@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { LIVE_TRADING_MODE_SETTING_KEY } from '../../lib/api/live-safety'
+import { STRATEGIES_SHOW_BUILTIN_SETTING_KEY } from '../../lib/api/strategies'
 import {
   getSettings,
   getSettingCategories,
@@ -37,6 +38,12 @@ export const useSettingCategories = () => {
   })
 }
 
+function invalidateStrategyVisibility(queryClient: ReturnType<typeof useQueryClient>): void {
+  void queryClient.invalidateQueries({ queryKey: queryKeys.strategyVisibility })
+  void queryClient.invalidateQueries({ queryKey: queryKeys.strategiesAll })
+  void queryClient.invalidateQueries({ queryKey: queryKeys.availableProcesses })
+}
+
 export const useUpdateSetting = () => {
   const queryClient = useQueryClient()
 
@@ -45,6 +52,10 @@ export const useUpdateSetting = () => {
     onSuccess: (_data, variables) => {
       if (variables.key === LIVE_TRADING_MODE_SETTING_KEY) {
         fenceLiveTradingModeReads(queryClient, { refetch: true })
+      }
+
+      if (variables.key === STRATEGIES_SHOW_BUILTIN_SETTING_KEY) {
+        invalidateStrategyVisibility(queryClient)
       }
 
       void queryClient.invalidateQueries({ queryKey: queryKeys.settingsAll })
@@ -60,6 +71,10 @@ export const useDeleteSetting = () => {
     onSuccess: (_data, key) => {
       if (key === LIVE_TRADING_MODE_SETTING_KEY) {
         fenceLiveTradingModeReads(queryClient, { refetch: true })
+      }
+
+      if (key === STRATEGIES_SHOW_BUILTIN_SETTING_KEY) {
+        invalidateStrategyVisibility(queryClient)
       }
 
       void queryClient.invalidateQueries({ queryKey: queryKeys.settingsAll })

@@ -99,6 +99,18 @@
       "notAssigned": "Metóda nepriradená",
       "unknown": "Neznáma metóda"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Čaká sa na ďalšie načítanie účtu",
+      "borrowingVerification": "Najprv treba skontrolovať stránku pôžičiek na Krakene",
+      "leveragedActivity": "Obchody s finančnou pákou sa zatiaľ neporovnávajú",
+      "unsupportedLedgerEntry": "Jedna položka na Krakene zatiaľ nie je zahrnutá",
+      "incompleteLedgerHistory": "História na Krakene zatiaľ nie je úplná",
+      "creditOrLoanActivity": "Úverová alebo pôžičková aktivita účtu zatiaľ nie je pokrytá",
+      "openActivityNotFlat": "Otvorené pokyny alebo pozície sa zatiaľ nepodarilo vylúčiť",
+      "ledgerEvidenceConflict": "Záznamy účtovnej knihy a zostatkov z Krakenu si zatiaľ nezodpovedajú",
+      "startingPointMismatch": "Zaznamenaný východiskový bod nezodpovedá tejto kontrole účtu",
+      "checkIncomplete": "Kontrolu sa s aktuálnymi údajmi nepodarilo dokončiť"
+    },
     "statusTooltip": {
       "reconciled": "Metóda: {{method}}. Smerodajné dôkazy odsúhlasenia sa zhodujú.",
       "driftDetected": "Metóda: {{method}}. Smerodajné dôkazy odsúhlasenia našli nezhodu.",

@@ -16,7 +16,10 @@
     "clearFilters": "Vymazat filtry",
     "emptyTitle": "Žádné strategie nejsou nakonfigurovány",
     "emptyCanManage": "Registrujte strategii pro zahájení algoritmického obchodování",
-    "emptyViewer": "Zatím nebyly nakonfigurovány žádné strategie"
+    "emptyViewer": "Zatím nebyly nakonfigurovány žádné strategie",
+    "showBuiltin": "Zobrazit vestavěné strategie",
+    "showBuiltinHiddenCount": "Zobrazit vestavěné strategie ({{count}} skryto)",
+    "visibilityUpdateFailed": "Nepodařilo se aktualizovat viditelnost strategií: {{message}}"
   },
   "confirm": {
     "startTitle": "Spustit {{name}}",

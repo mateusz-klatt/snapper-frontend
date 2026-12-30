@@ -8,7 +8,8 @@
     "running": "Em execução",
     "completed": "Concluído",
     "failed": "Falhou",
-    "cancelled": "Cancelado"
+    "cancelled": "Cancelado",
+    "cancel_requested": "Cancelamento solicitado"
   },
   "list": {
     "title": "Backtests",
@@ -37,7 +38,7 @@
     },
     "empty": {
       "title": "Nenhum backtest",
-      "message": "Execute um backtest via CLI ou API para ver os resultados aqui."
+      "message": "Use Novo backtest ou execute um backtest via CLI ou API para ver os resultados aqui."
     },
     "noWallet": {
       "title": "Selecione uma carteira"
@@ -58,6 +59,39 @@
       "invalidRunId": "ID de execução inválido — deve ser um UUID7 (recebido \"{{id}}\").",
       "loadFailed": "Falha ao carregar execução: {{message}}",
       "notFound": "não encontrado"
+    },
+    "results": {
+      "title": "Resultados",
+      "missing": "Nenhuma métrica de resultado foi registrada para esta execução.",
+      "noTrades": "Nenhuma operação foi fechada durante esta execução.",
+      "incompleteMetrics": "Algumas métricas não estão disponíveis para esta execução.",
+      "metrics": {
+        "totalPnl": "PnL realizado",
+        "finalEquity": "Capital final",
+        "maxEquity": "Capital máximo",
+        "maxDrawdown": "Drawdown máximo",
+        "totalTrades": "Operações fechadas",
+        "winningTrades": "Operações vencedoras",
+        "losingTrades": "Operações perdedoras",
+        "winRate": "Taxa de acerto",
+        "sharpeRatio": "Índice de Sharpe",
+        "profitFactor": "Fator de lucro",
+        "sortinoRatio": "Índice de Sortino",
+        "cagr": "CAGR",
+        "calmarRatio": "Índice de Calmar"
+      }
+    },
+    "failure": {
+      "title": "Backtest falhou",
+      "unknownReason": "Nenhum motivo de falha foi registrado."
+    },
+    "cancelled": {
+      "title": "Backtest cancelado",
+      "message": "Este backtest foi cancelado antes da conclusão."
+    },
+    "actions": {
+      "refresh": "Atualizar",
+      "refreshHint": "Atualiza automaticamente enquanto ativo; atualize manualmente se o status parecer desatualizado."
     }
   },
   "compare": {

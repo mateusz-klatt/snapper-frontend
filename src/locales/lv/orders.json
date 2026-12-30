@@ -163,13 +163,27 @@
       "pricePositive": "Cenai jābūt pozitīvam skaitlim",
       "stopPriceRequired": "Šim rīkojuma tipam Stop cena ir obligāta",
       "stopPricePositive": "Stop cenai jābūt pozitīvam skaitlim",
-      "createFailed": "Rīkojuma izveide neizdevās"
+      "createFailed": "Rīkojuma izveide neizdevās",
+      "closeWalletUnavailable": "Pozīcijas tiešais maks nav pieejams. Pirms slēgšanas pārlādējiet makus.",
+      "closePositionUnavailable": "Šī pozīcija vairs nav atvērta slēgšanai.",
+      "closeSizeChanged": "Pozīcijas apjoms mainījās. Pirms apstiprināšanas pārskatiet atjaunināto daudzumu.",
+      "closeExceedsPosition": "Slēgšanas daudzums nedrīkst pārsniegt atvērtās pozīcijas apjomu."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Šis instruments ir tikai novērošanai — izvietojiet rīkojumus instrumentā, kas atbalsta izpildi.",
       "unknownInstrument": "Šis instruments nav atpazīts. Pārlādējiet sarakstu un mēģiniet vēlreiz.",
       "capsViolation": "Šis rīkojums pārsniegtu konta drošības limitus. Pārskatiet riska iestatījumus un mēģiniet vēlreiz.",
-      "idempotencyKeyReused": "Šis rīkojums jau ir iesniegts. Pirms mēģināt vēlreiz, pārbaudiet Rīkojumus."
-    }
+      "idempotencyKeyReused": "Šis rīkojums jau ir iesniegts. Pirms mēģināt vēlreiz, pārbaudiet Rīkojumus.",
+      "orderFlagsUnsupported": "Snapper nenosūta šo rīkojuma modifikatoru uz šo biržu. Noņemiet modifikatoru vai pārslēdzieties uz atbalstītu biržu.",
+      "leverageNotAnOrderParameter": "Kraken Futures nepieņem sviras efektu atsevišķos rīkojumos. Iesniedziet bez sviras efekta, lai izmantotu konta simbola sviras iestatījumu.",
+      "postOnlyOrderTypeUnsupported": "«Tikai maker» šajā biržā attiecas tikai uz gaidīšanas rīkojumiem. Pārslēdzieties uz limita rīkojumu vai izslēdziet «Tikai maker».",
+      "reduceOnlyRequiresMargin": "«Tikai samazināt» Kraken Spot attiecas tikai uz maržas rīkojumiem ar sviras efektu. Izvēlieties 2x sviru vai izslēdziet «Tikai samazināt».",
+      "tokenizedCashOrderOnly": "Tokenizēti spot aktīvi atbalsta tikai naudas rīkojumus. Lai iesniegtu šo rīkojumu, noņemiet sviras efektu un «Tikai samazināt»."
+    },
+    "leverageOptions": {
+      "none": "Bez sviras"
+    },
+    "fullValueLimitNote": "Maka limiti uzskaita pilnu rīkojuma vērtību.",
+    "fullCloseNote": "Iepriekš aizpildīts visam atvērtās pozīcijas apjomam."
   }
 }

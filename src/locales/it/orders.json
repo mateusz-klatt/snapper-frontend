@@ -163,13 +163,27 @@
       "pricePositive": "Il prezzo deve essere un numero positivo",
       "stopPriceRequired": "Il prezzo stop è obbligatorio per questo tipo di ordine",
       "stopPricePositive": "Il prezzo stop deve essere un numero positivo",
-      "createFailed": "Creazione dell'ordine non riuscita"
+      "createFailed": "Creazione dell'ordine non riuscita",
+      "closeWalletUnavailable": "Il wallet live della posizione non è disponibile. Ricarica i wallet prima di chiudere.",
+      "closePositionUnavailable": "Questa posizione non è più aperta per essere chiusa.",
+      "closeSizeChanged": "La dimensione della posizione è cambiata. Ricontrolla la quantità aggiornata prima di confermare.",
+      "closeExceedsPosition": "La quantità di chiusura non può superare la dimensione della posizione aperta."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Questo strumento è di sola osservazione — invia ordini su uno strumento abilitato all'esecuzione.",
       "unknownInstrument": "Questo strumento non è riconosciuto. Ricarica la lista e riprova.",
       "capsViolation": "Questo ordine supererebbe i limiti di sicurezza del tuo account. Verifica le impostazioni di rischio e riprova.",
-      "idempotencyKeyReused": "Questo ordine è già stato inviato. Controlla Ordini prima di riprovare."
-    }
+      "idempotencyKeyReused": "Questo ordine è già stato inviato. Controlla Ordini prima di riprovare.",
+      "orderFlagsUnsupported": "Snapper non invia quel modificatore d'ordine a questo exchange. Rimuovi il modificatore o passa a una sede supportata.",
+      "leverageNotAnOrderParameter": "Kraken Futures non accetta la leva sui singoli ordini. Invia di nuovo senza leva per usare la preferenza di leva del simbolo sul conto.",
+      "postOnlyOrderTypeUnsupported": "«Solo maker» si applica solo agli ordini passivi su questo exchange. Passa a un ordine limite o disattiva «Solo maker».",
+      "reduceOnlyRequiresMargin": "«Solo riduzione» su Kraken Spot si applica solo agli ordini a margine con leva. Seleziona leva 2x o disattiva «Solo riduzione».",
+      "tokenizedCashOrderOnly": "Gli asset spot tokenizzati supportano solo ordini in contanti. Rimuovi leva e «Solo riduzione» per inserire questo ordine."
+    },
+    "leverageOptions": {
+      "none": "Senza leva"
+    },
+    "fullValueLimitNote": "I limiti del wallet calcolano l'intero valore dell'ordine.",
+    "fullCloseNote": "Precompilato per l'intera dimensione della posizione aperta."
   }
 }

@@ -235,7 +235,9 @@
     "realizedPnl": "P&L iliyopatikana",
     "updated": "Imesasishwa {{timestamp}}",
     "mark": "Bei ya marejeleo",
-    "noValue": "Haipatikani"
+    "noValue": "Haipatikani",
+    "closePositionButton": "Funga nafasi",
+    "leveragedLongCloseHint": "Kufunga nafasi ndefu yenye kiinua mtaji kwenye Kraken Spot, fungua Oda Mpya ya Manual ukiwa na Uza, kiinua mtaji 2x, na «Punguza Tu»."
   },
   "empty": {
     "title": "Hakuna nafasi zilizo wazi",

@@ -16,7 +16,10 @@
     "clearFilters": "フィルターをクリア",
     "emptyTitle": "戦略は設定されていません",
     "emptyCanManage": "戦略を登録してアルゴリズム取引を開始します",
-    "emptyViewer": "戦略はまだ設定されていません"
+    "emptyViewer": "戦略はまだ設定されていません",
+    "showBuiltin": "組み込み戦略を表示",
+    "showBuiltinHiddenCount": "組み込み戦略を表示（{{count}} 件非表示）",
+    "visibilityUpdateFailed": "戦略の表示設定を更新できませんでした: {{message}}"
   },
   "confirm": {
     "startTitle": "{{name}}を開始",

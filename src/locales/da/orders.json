@@ -163,13 +163,27 @@
       "pricePositive": "Pris skal være et positivt tal",
       "stopPriceRequired": "Stoppris er påkrævet for denne ordretype",
       "stopPricePositive": "Stoppris skal være et positivt tal",
-      "createFailed": "Oprettelse af ordre mislykkedes"
+      "createFailed": "Oprettelse af ordre mislykkedes",
+      "closeWalletUnavailable": "Positionens live-wallet er ikke tilgængelig. Genindlæs wallets før lukning.",
+      "closePositionUnavailable": "Denne position er ikke længere åben og kan ikke lukkes.",
+      "closeSizeChanged": "Positionsstørrelsen er ændret. Gennemgå den opdaterede mængde før bekræftelse.",
+      "closeExceedsPosition": "Lukkemængden må ikke overstige størrelsen på den åbne position."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Dette instrument er observation-only — placér ordrer på et instrument med ordreudførsel.",
       "unknownInstrument": "Dette instrument genkendes ikke. Genindlæs listen, og prøv igen.",
       "capsViolation": "Denne ordre vil overskride kontoens sikkerhedsgrænser. Gennemgå risikoindstillingerne, og prøv igen.",
-      "idempotencyKeyReused": "Denne ordre er allerede afgivet. Tjek Ordrer, før du prøver igen."
-    }
+      "idempotencyKeyReused": "Denne ordre er allerede afgivet. Tjek Ordrer, før du prøver igen.",
+      "orderFlagsUnsupported": "Snapper sender ikke denne ordremodifikator til denne børs. Fjern modifikatoren eller skift til en understøttet børs.",
+      "leverageNotAnOrderParameter": "Kraken Futures accepterer ikke gearing på enkelte ordrer. Send igen uden gearing for at bruge kontoens gearingsindstilling for symbolet.",
+      "postOnlyOrderTypeUnsupported": "«Kun maker» gælder kun for hvilende ordretyper på denne børs. Skift til en limitordre eller slå «Kun maker» fra.",
+      "reduceOnlyRequiresMargin": "«Kun reduktion» på Kraken Spot gælder kun for gearede marginordrer. Vælg 2x gearing eller slå «Kun reduktion» fra.",
+      "tokenizedCashOrderOnly": "Tokeniserede spotaktiver understøtter kun kontantordrer. Fjern gearing og «Kun reduktion» for at afgive ordren."
+    },
+    "leverageOptions": {
+      "none": "Ingen gearing"
+    },
+    "fullValueLimitNote": "Wallet-grænser medregner ordrens fulde værdi.",
+    "fullCloseNote": "Forudfyldt til hele den åbne positions størrelse."
   }
 }

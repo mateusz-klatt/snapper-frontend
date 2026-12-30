@@ -8,7 +8,8 @@
     "running": "W trakcie",
     "completed": "Zakończony",
     "failed": "Błąd",
-    "cancelled": "Anulowany"
+    "cancelled": "Anulowany",
+    "cancel_requested": "Żądanie anulowania"
   },
   "list": {
     "title": "Backtesty",
@@ -37,7 +38,7 @@
     },
     "empty": {
       "title": "Brak backtestów",
-      "message": "Uruchom backtest przez CLI lub API, aby zobaczyć wyniki tutaj."
+      "message": "Użyj przycisku Nowy backtest albo uruchom backtest przez CLI lub API, aby zobaczyć wyniki tutaj."
     },
     "noWallet": {
       "title": "Wybierz portfel"
@@ -58,6 +59,39 @@
       "invalidRunId": "Nieprawidłowe ID — wymagany UUID7 (otrzymano \"{{id}}\").",
       "loadFailed": "Nie udało się załadować: {{message}}",
       "notFound": "nie znaleziono"
+    },
+    "results": {
+      "title": "Wyniki",
+      "missing": "Dla tego przebiegu nie zapisano metryk wyniku.",
+      "noTrades": "W tym przebiegu nie zamknięto żadnych transakcji.",
+      "incompleteMetrics": "Część metryk jest niedostępna dla tego przebiegu.",
+      "metrics": {
+        "totalPnl": "Zrealizowany PnL",
+        "finalEquity": "Kapitał końcowy",
+        "maxEquity": "Maks. kapitał",
+        "maxDrawdown": "Maks. obsunięcie",
+        "totalTrades": "Zamknięte transakcje",
+        "winningTrades": "Transakcje zyskowne",
+        "losingTrades": "Transakcje stratne",
+        "winRate": "Skuteczność",
+        "sharpeRatio": "Wskaźnik Sharpe’a",
+        "profitFactor": "Współczynnik zysku",
+        "sortinoRatio": "Wskaźnik Sortino",
+        "cagr": "CAGR",
+        "calmarRatio": "Wskaźnik Calmara"
+      }
+    },
+    "failure": {
+      "title": "Backtest zakończył się błędem",
+      "unknownReason": "Nie zapisano powodu błędu."
+    },
+    "cancelled": {
+      "title": "Backtest anulowany",
+      "message": "Ten backtest został anulowany przed zakończeniem."
+    },
+    "actions": {
+      "refresh": "Odśwież",
+      "refreshHint": "Aktualizuje się automatycznie w trakcie działania; odśwież ręcznie, jeśli status wygląda na nieaktualny."
     }
   },
   "compare": {

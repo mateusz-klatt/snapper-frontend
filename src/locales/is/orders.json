@@ -163,13 +163,27 @@
       "pricePositive": "Verð verður að vera jákvæð tala",
       "stopPriceRequired": "Stop verð er áskilið fyrir þessa tegund fyrirmæla",
       "stopPricePositive": "Stop verð verður að vera jákvæð tala",
-      "createFailed": "Mistókst að búa til fyrirmæli"
+      "createFailed": "Mistókst að búa til fyrirmæli",
+      "closeWalletUnavailable": "Raunveski stöðunnar er ekki tiltækt. Endurhladdu veskjum áður en lokað er.",
+      "closePositionUnavailable": "Þessi staða er ekki lengur opin til lokunar.",
+      "closeSizeChanged": "Stærð stöðunnar breyttist. Farðu yfir uppfært magn áður en þú staðfestir.",
+      "closeExceedsPosition": "Lokunarmagn má ekki vera meira en stærð opinnar stöðu."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Þessi gerningur er aðeins til athugunar — leggðu fyrirmæli inn á gerning sem styður framkvæmd.",
       "unknownInstrument": "Þessi gerningur er ekki þekktur. Endurhlaðið listann og reynið aftur.",
       "capsViolation": "Þessi fyrirmæli myndu fara yfir öryggismörk reiknings. Yfirfarið áhættustillingar og reynið aftur.",
-      "idempotencyKeyReused": "Þessi pöntun hefur þegar verið send. Athugaðu Pantanir áður en þú reynir aftur."
-    }
+      "idempotencyKeyReused": "Þessi pöntun hefur þegar verið send. Athugaðu Pantanir áður en þú reynir aftur.",
+      "orderFlagsUnsupported": "Snapper sendir ekki þennan pöntunarbreyti til þessarar kauphallar. Fjarlægðu breytinn eða skiptu yfir í studda kauphöll.",
+      "leverageNotAnOrderParameter": "Kraken Futures tekur ekki við vogun á stökum pöntunum. Sendu aftur án vogunar til að nota vogunarstillingu reikningsins fyrir táknið.",
+      "postOnlyOrderTypeUnsupported": "«Aðeins maker» gildir aðeins um biðpantanir í þessari kauphöll. Skiptu yfir í takmarkapöntun eða slökktu á «Aðeins maker».",
+      "reduceOnlyRequiresMargin": "«Aðeins minnka» á Kraken Spot gildir aðeins um vogaðar framlegðarpantanir. Veldu 2x vogun eða slökktu á «Aðeins minnka».",
+      "tokenizedCashOrderOnly": "Tókenaðar spot-eignir styðja eingöngu staðgreiðslupantanir. Fjarlægðu vogun og «Aðeins minnka» til að senda þessa pöntun."
+    },
+    "leverageOptions": {
+      "none": "Engin vogun"
+    },
+    "fullValueLimitNote": "Veskismörk telja fullt virði pöntunarinnar.",
+    "fullCloseNote": "Forútfyllt fyrir fulla stærð opinnar stöðu."
   }
 }

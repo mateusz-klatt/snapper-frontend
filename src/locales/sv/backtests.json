@@ -8,7 +8,8 @@
     "running": "Körs",
     "completed": "Slutförd",
     "failed": "Misslyckad",
-    "cancelled": "Avbruten"
+    "cancelled": "Avbruten",
+    "cancel_requested": "Avbryt begärt"
   },
   "list": {
     "title": "Backtester",
@@ -37,7 +38,7 @@
     },
     "empty": {
       "title": "Inga backtester",
-      "message": "Kör en backtest via CLI eller API för att se resultat här."
+      "message": "Använd Ny backtest eller kör en backtest via CLI eller API för att se resultat här."
     },
     "noWallet": {
       "title": "Välj en plånbok"
@@ -58,6 +59,39 @@
       "invalidRunId": "Ogiltigt körnings-ID — måste vara en UUID7 (fick \"{{id}}\").",
       "loadFailed": "Det gick inte att ladda körning: {{message}}",
       "notFound": "hittades inte"
+    },
+    "results": {
+      "title": "Resultat",
+      "missing": "Inga resultatmått registrerades för denna körning.",
+      "noTrades": "Inga affärer stängdes under denna körning.",
+      "incompleteMetrics": "Vissa mått är inte tillgängliga för denna körning.",
+      "metrics": {
+        "totalPnl": "Realiserad PnL",
+        "finalEquity": "Slutligt kapital",
+        "maxEquity": "Maxkapital",
+        "maxDrawdown": "Maximal nedgång",
+        "totalTrades": "Stängda affärer",
+        "winningTrades": "Vinnande affärer",
+        "losingTrades": "Förlorande affärer",
+        "winRate": "Vinstfrekvens",
+        "sharpeRatio": "Sharpekvot",
+        "profitFactor": "Vinstfaktor",
+        "sortinoRatio": "Sortinokvot",
+        "cagr": "CAGR",
+        "calmarRatio": "Calmarkvot"
+      }
+    },
+    "failure": {
+      "title": "Backtest misslyckades",
+      "unknownReason": "Ingen felorsak registrerades."
+    },
+    "cancelled": {
+      "title": "Backtest avbröts",
+      "message": "Detta backtest avbröts innan det slutfördes."
+    },
+    "actions": {
+      "refresh": "Uppdatera",
+      "refreshHint": "Uppdateras automatiskt under körning; uppdatera manuellt om statusen verkar gammal."
     }
   },
   "compare": {

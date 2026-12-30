@@ -99,6 +99,18 @@
       "notAssigned": "ยังไม่กำหนดวิธีการ",
       "unknown": "ไม่ทราบวิธีการ"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "รอการอ่านข้อมูลบัญชีครั้งถัดไป",
+      "borrowingVerification": "ต้องตรวจสอบหน้าสินเชื่อของ Kraken ก่อน",
+      "leveragedActivity": "ยังไม่เปรียบเทียบรายการซื้อขายที่ใช้เลเวอเรจ",
+      "unsupportedLedgerEntry": "มีรายการใน Kraken ที่ยังไม่อยู่ในขอบเขตการเปรียบเทียบ",
+      "incompleteLedgerHistory": "ประวัติใน Kraken ยังไม่ครบถ้วน",
+      "creditOrLoanActivity": "ยังไม่ได้ครอบคลุมรายการสินเชื่อหรือเงินกู้ของบัญชี",
+      "openActivityNotFlat": "ยังไม่สามารถตัดความเป็นไปได้ของคำสั่งหรือสถานะที่เปิดอยู่ได้",
+      "ledgerEvidenceConflict": "สมุดบัญชีและยอดคงเหลือจาก Kraken ยังไม่ตรงกัน",
+      "startingPointMismatch": "จุดเริ่มต้นที่บันทึกไว้ไม่ตรงกับการตรวจสอบบัญชีนี้",
+      "checkIncomplete": "ไม่สามารถตรวจสอบให้เสร็จสิ้นด้วยข้อมูลปัจจุบันได้"
+    },
     "statusTooltip": {
       "reconciled": "วิธี: {{method}} ข้อมูลหลักฐานการกระทบยอดที่เชื่อถือได้ตรงกัน",
       "driftDetected": "วิธี: {{method}} ข้อมูลหลักฐานการกระทบยอดที่เชื่อถือได้พบความไม่ตรงกัน",

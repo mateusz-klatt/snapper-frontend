@@ -67,4 +67,14 @@ describe('lookupOrderErrorMessageKey', () => {
       })
     ).toBe('idempotencyKeyReused')
   })
+
+  it.each([
+    ['order_flags_unsupported', 'orderFlagsUnsupported'],
+    ['leverage_not_an_order_parameter', 'leverageNotAnOrderParameter'],
+    ['post_only_order_type_unsupported', 'postOnlyOrderTypeUnsupported'],
+    ['reduce_only_requires_margin', 'reduceOnlyRequiresMargin'],
+    ['tokenized_cash_order_only', 'tokenizedCashOrderOnly'],
+  ] as const)('maps modifier refusal code %s to %s', (code, expectedKey) => {
+    expect(lookupOrderErrorMessageKey({ error_code: code })).toBe(expectedKey)
+  })
 })

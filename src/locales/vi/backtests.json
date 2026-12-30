@@ -8,7 +8,8 @@
     "running": "Đang chạy",
     "completed": "Đã hoàn tất",
     "failed": "Thất bại",
-    "cancelled": "Đã hủy"
+    "cancelled": "Đã hủy",
+    "cancel_requested": "Đã yêu cầu hủy"
   },
   "list": {
     "title": "Backtest",
@@ -37,7 +38,7 @@
     },
     "empty": {
       "title": "Không có Backtest",
-      "message": "Chạy Backtest qua CLI hoặc API để xem kết quả tại đây."
+      "message": "Dùng Backtest mới hoặc chạy Backtest qua CLI hoặc API để xem kết quả tại đây."
     },
     "noWallet": {
       "title": "Chọn ví"
@@ -58,6 +59,39 @@
       "invalidRunId": "ID lượt chạy không hợp lệ — phải là UUID7 (nhận \"{{id}}\").",
       "loadFailed": "Không tải được lượt chạy: {{message}}",
       "notFound": "không tìm thấy"
+    },
+    "results": {
+      "title": "Kết quả",
+      "missing": "Không có chỉ số kết quả nào được ghi nhận cho lần chạy này.",
+      "noTrades": "Không có giao dịch nào được đóng trong lần chạy này.",
+      "incompleteMetrics": "Một số chỉ số không khả dụng cho lần chạy này.",
+      "metrics": {
+        "totalPnl": "PnL đã thực hiện",
+        "finalEquity": "Vốn cuối kỳ",
+        "maxEquity": "Vốn tối đa",
+        "maxDrawdown": "Sụt giảm tối đa",
+        "totalTrades": "Giao dịch đã đóng",
+        "winningTrades": "Giao dịch thắng",
+        "losingTrades": "Giao dịch thua",
+        "winRate": "Tỷ lệ thắng",
+        "sharpeRatio": "Tỷ số Sharpe",
+        "profitFactor": "Hệ số lợi nhuận",
+        "sortinoRatio": "Tỷ số Sortino",
+        "cagr": "CAGR",
+        "calmarRatio": "Tỷ số Calmar"
+      }
+    },
+    "failure": {
+      "title": "Backtest thất bại",
+      "unknownReason": "Không có lý do lỗi nào được ghi nhận."
+    },
+    "cancelled": {
+      "title": "Backtest đã hủy",
+      "message": "Backtest này đã bị hủy trước khi hoàn tất."
+    },
+    "actions": {
+      "refresh": "Làm mới",
+      "refreshHint": "Tự động cập nhật khi đang chạy; hãy làm mới thủ công nếu trạng thái có vẻ cũ."
     }
   },
   "compare": {

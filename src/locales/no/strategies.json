@@ -16,7 +16,10 @@
     "clearFilters": "Tøm filtre",
     "emptyTitle": "Ingen strategier konfigurert",
     "emptyCanManage": "Registrer en strategi for å starte algoritmisk trading",
-    "emptyViewer": "Ingen strategier er konfigurert ennå"
+    "emptyViewer": "Ingen strategier er konfigurert ennå",
+    "showBuiltin": "Vis innebygde strategier",
+    "showBuiltinHiddenCount": "Vis innebygde strategier ({{count}} skjult)",
+    "visibilityUpdateFailed": "Kunne ikke oppdatere synligheten for strategier: {{message}}"
   },
   "confirm": {
     "startTitle": "Start {{name}}",

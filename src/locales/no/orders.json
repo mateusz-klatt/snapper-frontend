@@ -163,13 +163,27 @@
       "pricePositive": "Pris må være et positivt tall",
       "stopPriceRequired": "Stoppris er påkrevd for denne ordretypen",
       "stopPricePositive": "Stoppris må være et positivt tall",
-      "createFailed": "Oppretting av ordre mislyktes"
+      "createFailed": "Oppretting av ordre mislyktes",
+      "closeWalletUnavailable": "Posisjonens live-lommebok er utilgjengelig. Last inn lommebøker på nytt før lukking.",
+      "closePositionUnavailable": "Denne posisjonen er ikke lenger åpen for lukking.",
+      "closeSizeChanged": "Posisjonsstørrelsen endret seg. Se over oppdatert mengde før du bekrefter.",
+      "closeExceedsPosition": "Lukkemengden kan ikke overstige størrelsen på den åpne posisjonen."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Dette instrumentet er kun for observasjon — legg inn ordre på et instrument som støtter utførelse.",
       "unknownInstrument": "Dette instrumentet gjenkjennes ikke. Last inn listen på nytt og prøv igjen.",
       "capsViolation": "Denne ordren ville overskride kontoens sikkerhetsgrenser. Gå gjennom risikoinnstillingene og prøv igjen.",
-      "idempotencyKeyReused": "Denne ordren er allerede sendt inn. Sjekk Ordrer før du prøver igjen."
-    }
+      "idempotencyKeyReused": "Denne ordren er allerede sendt inn. Sjekk Ordrer før du prøver igjen.",
+      "orderFlagsUnsupported": "Snapper sender ikke denne ordremodifikatoren til denne børsen. Fjern modifikatoren eller bytt til en støttet børs.",
+      "leverageNotAnOrderParameter": "Kraken Futures godtar ikke giring på enkeltordrer. Send inn på nytt uten giring for å bruke kontoens giringsvalg for symbolet.",
+      "postOnlyOrderTypeUnsupported": "«Kun maker» gjelder bare for hvilende ordretyper på denne børsen. Bytt til en limitordre eller slå av «Kun maker».",
+      "reduceOnlyRequiresMargin": "«Kun posisjonsreduksjon» på Kraken Spot gjelder bare for girede marginordrer. Velg 2x giring eller slå av «Kun posisjonsreduksjon».",
+      "tokenizedCashOrderOnly": "Tokeniserte spot-eiendeler støtter bare kontantordrer. Fjern giring og «Kun posisjonsreduksjon» for å legge inn ordren."
+    },
+    "leverageOptions": {
+      "none": "Ingen giring"
+    },
+    "fullValueLimitNote": "Lommebokgrenser regner med hele ordreverdien.",
+    "fullCloseNote": "Forhåndsutfylt for hele den åpne posisjonsstørrelsen."
   }
 }

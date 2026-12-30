@@ -163,13 +163,27 @@
       "pricePositive": "Çmimi duhet të jetë numër pozitiv",
       "stopPriceRequired": "Çmimi i ndalimit është i detyrueshëm për këtë lloj urdhri",
       "stopPricePositive": "Çmimi i ndalimit duhet të jetë numër pozitiv",
-      "createFailed": "Krijimi i urdhrit dështoi"
+      "createFailed": "Krijimi i urdhrit dështoi",
+      "closeWalletUnavailable": "Portofoli live i pozicionit nuk është i disponueshëm. Ringarko portofolët para mbylljes.",
+      "closePositionUnavailable": "Ky pozicion nuk është më i hapur për t'u mbyllur.",
+      "closeSizeChanged": "Madhësia e pozicionit ndryshoi. Rishiko sasinë e përditësuar para konfirmimit.",
+      "closeExceedsPosition": "Sasia e mbylljes nuk mund të tejkalojë madhësinë e pozicionit të hapur."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Ky instrument është vetëm për vëzhgim — vendosni urdhra në një instrument të aftë për ekzekutim.",
       "unknownInstrument": "Ky instrument nuk njihet. Ringarkoni listën dhe provoni përsëri.",
       "capsViolation": "Ky urdhër do të tejkalonte kufijtë e sigurisë së llogarisë. Rishikoni cilësimet e rrezikut dhe riprovoni.",
-      "idempotencyKeyReused": "Ky urdhër është dërguar tashmë. Kontrolloni Urdhrat përpara se të provoni sërish."
-    }
+      "idempotencyKeyReused": "Ky urdhër është dërguar tashmë. Kontrolloni Urdhrat përpara se të provoni sërish.",
+      "orderFlagsUnsupported": "Snapper nuk e dërgon atë modifikues urdhri në këtë bursë. Hiq modifikuesin ose kalo në një bursë të mbështetur.",
+      "leverageNotAnOrderParameter": "Kraken Futures nuk pranon levë në urdhra individualë. Ridërgo pa levë për të përdorur preferencën e levës së simbolit në llogari.",
+      "postOnlyOrderTypeUnsupported": "«Vetëm maker» vlen vetëm për urdhra pasivë në këtë bursë. Kalo në urdhër limit ose çaktivizo «Vetëm maker».",
+      "reduceOnlyRequiresMargin": "«Vetëm reduktim» në Kraken Spot vlen vetëm për urdhra marzhi me levë. Zgjidh levë 2x ose çaktivizo «Vetëm reduktim».",
+      "tokenizedCashOrderOnly": "Asetet spot të tokenizuara mbështesin vetëm urdhra me para. Hiq levën dhe «Vetëm reduktim» për të vendosur këtë urdhër."
+    },
+    "leverageOptions": {
+      "none": "Pa levë"
+    },
+    "fullValueLimitNote": "Kufijtë e portofolit llogarisin vlerën e plotë të urdhrit.",
+    "fullCloseNote": "Paraplotësuar për të gjithë madhësinë e pozicionit të hapur."
   }
 }

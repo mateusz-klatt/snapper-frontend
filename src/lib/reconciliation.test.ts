@@ -230,6 +230,104 @@ describe('deriveReconciliation', () => {
     })
   })
 
+  it.each([
+    ['awaiting_closing_capture', 'awaitingClosingCapture'],
+    ['cash_loan_baseline_missing', 'borrowingVerification'],
+    ['cash_loan_observation_expired', 'borrowingVerification'],
+    ['cash_loan_baseline_scope_mismatch', 'startingPointMismatch'],
+    ['account_capture_credit_not_excluded', 'creditOrLoanActivity'],
+    ['cash_loan_credit_not_excluded', 'creditOrLoanActivity'],
+    ['cash_loan_posting_seen', 'creditOrLoanActivity'],
+    ['credit_line_unsupported', 'creditOrLoanActivity'],
+    ['credit_used', 'creditOrLoanActivity'],
+    ['flexline_posting_unsupported', 'creditOrLoanActivity'],
+    ['margin_conversion_rate_unproven', 'leveragedActivity'],
+    ['margin_conversion_unproven', 'leveragedActivity'],
+    ['margin_execution', 'leveragedActivity'],
+    ['margin_fill_order_unproven', 'leveragedActivity'],
+    ['margin_not_excluded', 'leveragedActivity'],
+    ['margin_partial_close_unproven', 'leveragedActivity'],
+    ['margin_position_open', 'leveragedActivity'],
+    ['margin_rollover_unproven', 'leveragedActivity'],
+    ['margin_split_opening_unproven', 'leveragedActivity'],
+    ['margin_third_asset_conversion_unproven', 'leveragedActivity'],
+    ['account_capture_open_orders_not_excluded', 'openActivityNotFlat'],
+    ['account_capture_position_not_flat', 'openActivityNotFlat'],
+    ['open_orders_not_excluded', 'openActivityNotFlat'],
+    ['unknown_asset', 'unsupportedLedgerEntry'],
+    ['unsupported_asset_class', 'unsupportedLedgerEntry'],
+    ['unsupported_posting', 'unsupportedLedgerEntry'],
+    ['unsupported_result_asset', 'unsupportedLedgerEntry'],
+    ['ledger_backlog', 'incompleteLedgerHistory'],
+    ['ledger_cursor_gap', 'incompleteLedgerHistory'],
+    ['account_capture_checks_failed', 'checkIncomplete'],
+    ['ambiguous_trade_legs', 'checkIncomplete'],
+    ['cash_checkpoint_source_revoked', 'checkIncomplete'],
+    ['duplicate_balance', 'checkIncomplete'],
+    ['inventory_coverage', 'checkIncomplete'],
+    ['receipt_posting_not_stored', 'checkIncomplete'],
+    ['rounding_unproven', 'checkIncomplete'],
+    ['source_version_conflict', 'checkIncomplete'],
+    ['stored_posting_missing', 'checkIncomplete'],
+    ['unattributed_trade_legs', 'checkIncomplete'],
+    ['balance_scale_mismatch', 'ledgerEvidenceConflict'],
+    ['cash_account_holds_disagree', 'ledgerEvidenceConflict'],
+    ['cash_account_native_totals_disagree', 'ledgerEvidenceConflict'],
+    ['cash_opening_ledger_balance_mismatch', 'ledgerEvidenceConflict'],
+    ['posting_scale_mismatch', 'ledgerEvidenceConflict'],
+    ['window_chain_overlap_mismatch', 'ledgerEvidenceConflict'],
+  ])(
+    'derives incomplete margin reason %s without changing its status',
+    (error, incompleteReason) => {
+      expect(
+        deriveReconciliation(makeReconciliation({ method: 'margin_ledger_replay', error }), true)
+      ).toEqual({
+        displayStatus: 'notReconciled',
+        method: 'marginLedgerReplay',
+        openDriftMismatchCount: null,
+        incompleteReason,
+      })
+    }
+  )
+
+  it.each([null, 'missing_anchor', 'future_margin_reason', '__proto__'])(
+    'keeps the neutral fallback for unrecognised margin reason %s',
+    error => {
+      expect(
+        deriveReconciliation(makeReconciliation({ method: 'margin_ledger_replay', error }), true)
+      ).toEqual({
+        displayStatus: 'notReconciled',
+        method: 'marginLedgerReplay',
+        openDriftMismatchCount: null,
+      })
+    }
+  )
+
+  it.each(['futures_position', 'spot_execution_replay'] as const)(
+    'does not use a margin reason for incomplete %s reconciliation',
+    method => {
+      expect(
+        deriveReconciliation(makeReconciliation({ method, error: 'ledger_cursor_gap' }), true)
+      ).not.toHaveProperty('incompleteReason')
+    }
+  )
+
+  it.each(['stale', 'unsupported', 'error'] as const)(
+    'does not use an incomplete margin reason for a %s verdict',
+    effective_status => {
+      expect(
+        deriveReconciliation(
+          makeReconciliation({
+            method: 'margin_ledger_replay',
+            effective_status,
+            error: 'ledger_cursor_gap',
+          }),
+          true
+        )
+      ).not.toHaveProperty('incompleteReason')
+    }
+  )
+
   it('derives incomplete reconciliation without an assigned method as not yet reconciled', () => {
     expect(
       deriveReconciliation(

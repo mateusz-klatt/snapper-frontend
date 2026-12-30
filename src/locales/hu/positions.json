@@ -235,7 +235,9 @@
     "realizedPnl": "Realizált P&L",
     "updated": "Frissítve: {{timestamp}}",
     "mark": "Referenciaár",
-    "noValue": "Nem érhető el"
+    "noValue": "Nem érhető el",
+    "closePositionButton": "Pozíció zárása",
+    "leveragedLongCloseHint": "Tőkeáttételes Kraken Spot long pozíció zárásához nyissa meg az Új kézi megbízást Eladás, 2x tőkeáttétel és «Csak csökkentés» opcióval."
   },
   "empty": {
     "title": "Nincsenek nyitott pozíciók",

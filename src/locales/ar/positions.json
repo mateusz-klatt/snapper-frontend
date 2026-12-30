@@ -235,7 +235,9 @@
     "realizedPnl": "P&L محقق",
     "updated": "تم التحديث {{timestamp}}",
     "mark": "السعر المرجعي",
-    "noValue": "غير متاح"
+    "noValue": "غير متاح",
+    "closePositionButton": "إغلاق الصفقة",
+    "leveragedLongCloseHint": "لإغلاق صفقة شراء برافعة على Kraken Spot، افتح أمر يدوي جديد باختيار بيع ورافعة 2x و«تقليل فقط»."
   },
   "empty": {
     "title": "لا توجد مراكز مفتوحة",

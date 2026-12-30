@@ -235,7 +235,9 @@
     "realizedPnl": "P&L i realizuar",
     "updated": "Përditësuar {{timestamp}}",
     "mark": "Çmim reference",
-    "noValue": "Nuk ka të dhëna"
+    "noValue": "Nuk ka të dhëna",
+    "closePositionButton": "Mbyll pozicionin",
+    "leveragedLongCloseHint": "Për të mbyllur një pozicion të gjatë me levë në Kraken Spot, hap Urdhër manual i ri me Shitje, levë 2x dhe «Vetëm reduktim»."
   },
   "empty": {
     "title": "Nuk ka pozicione të hapura",

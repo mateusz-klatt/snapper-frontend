@@ -163,13 +163,27 @@
       "pricePositive": "Fiyat pozitif bir sayı olmalı",
       "stopPriceRequired": "Bu emir türü için stop fiyatı gerekli",
       "stopPricePositive": "Stop fiyatı pozitif bir sayı olmalı",
-      "createFailed": "Emir oluşturma başarısız"
+      "createFailed": "Emir oluşturma başarısız",
+      "closeWalletUnavailable": "Pozisyonun canlı cüzdanı kullanılamıyor. Kapatmadan önce cüzdanları yenileyin.",
+      "closePositionUnavailable": "Bu pozisyon artık kapatılmak üzere açık değil.",
+      "closeSizeChanged": "Pozisyon büyüklüğü değişti. Onaylamadan önce güncellenen miktarı gözden geçirin.",
+      "closeExceedsPosition": "Kapatma miktarı açık pozisyon büyüklüğünü aşamaz."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Bu enstrüman yalnızca gözlem amaçlı — emirleri gerçekleşme destekli bir enstrümanda verin.",
       "unknownInstrument": "Bu enstrüman tanınmıyor. Listeyi yenileyip tekrar deneyin.",
       "capsViolation": "Bu emir hesap güvenlik limitlerinizi aşar. Risk ayarlarınızı gözden geçirip tekrar deneyin.",
-      "idempotencyKeyReused": "Bu emir zaten gönderildi. Tekrar denemeden önce Emirler'i kontrol edin."
-    }
+      "idempotencyKeyReused": "Bu emir zaten gönderildi. Tekrar denemeden önce Emirler'i kontrol edin.",
+      "orderFlagsUnsupported": "Snapper bu emir değiştiricisini bu borsaya göndermez. Değiştiriciyi kaldırın veya desteklenen bir borsaya geçin.",
+      "leverageNotAnOrderParameter": "Kraken Futures tekil emirlerde kaldıraç kabul etmez. Sembolün hesap kaldıraç tercihini kullanmak için kaldıraç olmadan yeniden gönderin.",
+      "postOnlyOrderTypeUnsupported": "«Yalnızca maker» bu borsada yalnızca emir defterinde bekleyen emir türleri için geçerlidir. Limit emre geçin veya «Yalnızca maker» seçeneğini kapatın.",
+      "reduceOnlyRequiresMargin": "Kraken Spot'ta «Sadece azalt» yalnızca kaldıraçlı marjin emirleri için geçerlidir. 2x kaldıraç seçin veya «Sadece azalt» seçeneğini kapatın.",
+      "tokenizedCashOrderOnly": "Tokenize spot varlıklar yalnızca nakit emirleri destekler. Bu emri vermek için kaldıracı ve «Sadece azalt» seçeneğini kaldırın."
+    },
+    "leverageOptions": {
+      "none": "Kaldıraç yok"
+    },
+    "fullValueLimitNote": "Cüzdan limitleri emrin tam değerini sayar.",
+    "fullCloseNote": "Açık pozisyonun tamamı için önceden dolduruldu."
   }
 }

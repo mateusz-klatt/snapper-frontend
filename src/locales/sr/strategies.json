@@ -16,7 +16,10 @@
     "clearFilters": "Obriši filtere",
     "emptyTitle": "Nema konfigurisanih strategija",
     "emptyCanManage": "Registrujte strategiju za početak algoritamskog trgovanja",
-    "emptyViewer": "Još nije konfigurisana nijedna strategija"
+    "emptyViewer": "Još nije konfigurisana nijedna strategija",
+    "showBuiltin": "Прикажи уграђене стратегије",
+    "showBuiltinHiddenCount": "Прикажи уграђене стратегије ({{count}} скривено)",
+    "visibilityUpdateFailed": "Ажурирање видљивости стратегија није успело: {{message}}"
   },
   "confirm": {
     "startTitle": "Pokreni {{name}}",

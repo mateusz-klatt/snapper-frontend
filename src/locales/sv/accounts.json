@@ -99,6 +99,18 @@
       "notAssigned": "Metod ej tilldelad",
       "unknown": "Okänd metod"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Väntar på nästa kontoavläsning",
+      "borrowingVerification": "Krakens lånesida behöver kontrolleras först",
+      "leveragedActivity": "Affärer med hävstång jämförs inte ännu",
+      "unsupportedLedgerEntry": "En post hos Kraken omfattas ännu inte",
+      "incompleteLedgerHistory": "Krakens historik är ännu inte komplett",
+      "creditOrLoanActivity": "Kredit- eller låneaktivitet på kontot omfattas inte än",
+      "openActivityNotFlat": "Öppna ordrar eller positioner kunde ännu inte uteslutas",
+      "ledgerEvidenceConflict": "Krakens huvudbok och saldoavläsningar stämmer inte överens än",
+      "startingPointMismatch": "Den sparade startpunkten stämmer inte med den här kontokontrollen",
+      "checkIncomplete": "Kontrollen kunde inte slutföras med de nuvarande avläsningarna"
+    },
     "statusTooltip": {
       "reconciled": "Metod: {{method}}. Auktoritativa avstämningsbevis stämde överens.",
       "driftDetected": "Metod: {{method}}. Auktoritativa avstämningsbevis hittade en bristande överensstämmelse.",

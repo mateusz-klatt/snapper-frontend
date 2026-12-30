@@ -99,6 +99,18 @@
       "notAssigned": "メソッド未割り当て",
       "unknown": "不明なメソッド"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "次回の口座読み取りを待っています",
+      "borrowingVerification": "先にKrakenの借入ページを確認する必要があります",
+      "leveragedActivity": "レバレッジ取引はまだ照合対象外です",
+      "unsupportedLedgerEntry": "Krakenの記録にまだ照合対象外の項目があります",
+      "incompleteLedgerHistory": "Krakenの履歴はまだ揃っていません",
+      "creditOrLoanActivity": "口座のクレジットやローン取引はまだ対象外です",
+      "openActivityNotFlat": "未約定注文や保有ポジションがないことをまだ確認できません",
+      "ledgerEvidenceConflict": "Kraken の元帳と残高の読み取りがまだ一致していません",
+      "startingPointMismatch": "記録された開始点がこの口座照合と一致しません",
+      "checkIncomplete": "現在の読み取りデータでは照合を完了できませんでした"
+    },
     "statusTooltip": {
       "reconciled": "メソッド: {{method}}。信頼できる照合エビデンスが一致しました。",
       "driftDetected": "メソッド: {{method}}。信頼できる照合エビデンスに不一致が見つかりました。",

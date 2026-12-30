@@ -16,7 +16,10 @@
     "clearFilters": "Pastro filtrat",
     "emptyTitle": "Nuk ka strategji të konfiguruara",
     "emptyCanManage": "Regjistroni një strategji për të nisur tregtimin algoritmik",
-    "emptyViewer": "Ende nuk është konfiguruar asnjë strategji"
+    "emptyViewer": "Ende nuk është konfiguruar asnjë strategji",
+    "showBuiltin": "Shfaq strategjitë e integruara",
+    "showBuiltinHiddenCount": "Shfaq strategjitë e integruara ({{count}} të fshehura)",
+    "visibilityUpdateFailed": "Përditësimi i dukshmërisë së strategjive dështoi: {{message}}"
   },
   "confirm": {
     "startTitle": "Nis {{name}}",

@@ -8,7 +8,8 @@
     "running": "Loopt",
     "completed": "Voltooid",
     "failed": "Mislukt",
-    "cancelled": "Geannuleerd"
+    "cancelled": "Geannuleerd",
+    "cancel_requested": "Annulering aangevraagd"
   },
   "list": {
     "title": "Backtestruns",
@@ -37,7 +38,7 @@
     },
     "empty": {
       "title": "Geen backtests",
-      "message": "Voer een backtest uit via de CLI of API om hier resultaten te zien."
+      "message": "Gebruik Nieuwe backtest of voer een backtest uit via de CLI of API om hier resultaten te zien."
     },
     "noWallet": {
       "title": "Selecteer een wallet"
@@ -58,6 +59,39 @@
       "invalidRunId": "Ongeldige run-id — moet een UUID7 zijn (ontvangen \"{{id}}\").",
       "loadFailed": "Laden run mislukt: {{message}}",
       "notFound": "niet gevonden"
+    },
+    "results": {
+      "title": "Resultaten",
+      "missing": "Er zijn geen resultaatstatistieken vastgelegd voor deze run.",
+      "noTrades": "Er zijn geen transacties gesloten tijdens deze run.",
+      "incompleteMetrics": "Sommige statistieken zijn niet beschikbaar voor deze run.",
+      "metrics": {
+        "totalPnl": "Gerealiseerde PnL",
+        "finalEquity": "Eindkapitaal",
+        "maxEquity": "Max. kapitaal",
+        "maxDrawdown": "Max. drawdown",
+        "totalTrades": "Gesloten transacties",
+        "winningTrades": "Winstgevende transacties",
+        "losingTrades": "Verliesgevende transacties",
+        "winRate": "Winstpercentage",
+        "sharpeRatio": "Sharpe-ratio",
+        "profitFactor": "Winstfactor",
+        "sortinoRatio": "Sortino-ratio",
+        "cagr": "CAGR",
+        "calmarRatio": "Calmar-ratio"
+      }
+    },
+    "failure": {
+      "title": "Backtest mislukt",
+      "unknownReason": "Er is geen reden voor de fout vastgelegd."
+    },
+    "cancelled": {
+      "title": "Backtest geannuleerd",
+      "message": "Deze backtest is geannuleerd voordat deze was voltooid."
+    },
+    "actions": {
+      "refresh": "Vernieuwen",
+      "refreshHint": "Wordt automatisch bijgewerkt tijdens het uitvoeren; vernieuw handmatig als de status verouderd lijkt."
     }
   },
   "compare": {

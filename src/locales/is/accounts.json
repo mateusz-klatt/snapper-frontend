@@ -99,6 +99,18 @@
       "notAssigned": "Aðferð ekki úthlutað",
       "unknown": "Óþekkt aðferð"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Beðið eftir næstu aflestri reiknings",
+      "borrowingVerification": "Fyrst þarf að athuga lánasíðu Kraken",
+      "leveragedActivity": "Viðskipti með gírun eru ekki borin saman enn",
+      "unsupportedLedgerEntry": "Ein færsla hjá Kraken fellur ekki enn undir afstemminguna",
+      "incompleteLedgerHistory": "Færslusaga Kraken er enn ófullkomin",
+      "creditOrLoanActivity": "Lána- eða lánalínuvirkni reikningsins er ekki studd ennþá",
+      "openActivityNotFlat": "Ekki hefur enn tekist að útiloka opnar pantanir eða stöður",
+      "ledgerEvidenceConflict": "Færslubók og stöðulestrar Kraken stemma ekki saman ennþá",
+      "startingPointMismatch": "Skráður upphafspunktur passar ekki við þessa reikningsathugun",
+      "checkIncomplete": "Ekki tókst að ljúka athuguninni með núverandi aflestrum"
+    },
     "statusTooltip": {
       "reconciled": "Aðferð: {{method}}. Áreiðanleg afstemmingargögn stemmdu.",
       "driftDetected": "Aðferð: {{method}}. Áreiðanleg afstemmingargögn sýndu misræmi.",

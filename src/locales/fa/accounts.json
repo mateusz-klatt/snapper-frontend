@@ -99,6 +99,18 @@
       "notAssigned": "روشی اختصاص داده نشده است",
       "unknown": "روش نامشخص"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "در انتظار خوانش بعدی حساب",
+      "borrowingVerification": "ابتدا باید صفحهٔ وام‌های Kraken بررسی شود",
+      "leveragedActivity": "معاملات اهرمی هنوز مقایسه نمی‌شوند",
+      "unsupportedLedgerEntry": "یک ثبت در Kraken هنوز در مقایسه لحاظ نمی‌شود",
+      "incompleteLedgerHistory": "سوابق Kraken هنوز کامل نیست",
+      "creditOrLoanActivity": "فعالیت اعتبار یا وام حساب هنوز پوشش داده نشده است",
+      "openActivityNotFlat": "هنوز نتوانستیم وجود سفارش‌ها یا موقعیت‌های باز را رد کنیم",
+      "ledgerEvidenceConflict": "دفتر کل و قرائت‌های موجودی Kraken هنوز با هم هماهنگ نیستند",
+      "startingPointMismatch": "نقطه شروع ثبت‌شده با این بررسی حساب مطابقت ندارد",
+      "checkIncomplete": "بررسی با داده‌های فعلی قابل تکمیل نبود"
+    },
     "statusTooltip": {
       "reconciled": "روش: {{method}}. شواهد معتبر مغایرت‌گیری مطابقت داشت.",
       "driftDetected": "روش: {{method}}. شواهد معتبر مغایرت‌گیری عدم تطابق پیدا کرد.",

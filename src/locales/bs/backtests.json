@@ -8,7 +8,8 @@
     "running": "U toku",
     "completed": "Završeno",
     "failed": "Neuspjelo",
-    "cancelled": "Otkazano"
+    "cancelled": "Otkazano",
+    "cancel_requested": "Zahtjev za otkazivanje"
   },
   "list": {
     "title": "Backtestovi",
@@ -37,7 +38,7 @@
     },
     "empty": {
       "title": "Nema backtestova",
-      "message": "Pokrenite backtest putem CLI-ja ili API-ja da ovdje vidite rezultate."
+      "message": "Koristite Novi backtest ili pokrenite backtest putem CLI-ja ili API-ja da ovdje vidite rezultate."
     },
     "noWallet": {
       "title": "Odaberite novčanik"
@@ -58,6 +59,39 @@
       "invalidRunId": "Nevažeći ID pokretanja — mora biti UUID7 (dobijeno \"{{id}}\").",
       "loadFailed": "Učitavanje pokretanja nije uspjelo: {{message}}",
       "notFound": "nije pronađeno"
+    },
+    "results": {
+      "title": "Rezultati",
+      "missing": "Za ovo pokretanje nisu zabilježene metrike rezultata.",
+      "noTrades": "U ovom pokretanju nije zatvorena nijedna trgovina.",
+      "incompleteMetrics": "Neke metrike nisu dostupne za ovo pokretanje.",
+      "metrics": {
+        "totalPnl": "Ostvareni PnL",
+        "finalEquity": "Završni kapital",
+        "maxEquity": "Najveći kapital",
+        "maxDrawdown": "Najveći pad",
+        "totalTrades": "Zatvorene trgovine",
+        "winningTrades": "Dobitne trgovine",
+        "losingTrades": "Gubitne trgovine",
+        "winRate": "Stopa dobitka",
+        "sharpeRatio": "Sharpe omjer",
+        "profitFactor": "Faktor profita",
+        "sortinoRatio": "Sortino omjer",
+        "cagr": "CAGR",
+        "calmarRatio": "Calmar omjer"
+      }
+    },
+    "failure": {
+      "title": "Backtest nije uspio",
+      "unknownReason": "Razlog neuspjeha nije zabilježen."
+    },
+    "cancelled": {
+      "title": "Backtest je otkazan",
+      "message": "Ovaj backtest je otkazan prije završetka."
+    },
+    "actions": {
+      "refresh": "Osvježi",
+      "refreshHint": "Ažurira se automatski dok je aktivno; osvježite ručno ako status izgleda zastarjelo."
     }
   },
   "compare": {

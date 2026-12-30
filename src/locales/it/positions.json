@@ -235,7 +235,9 @@
     "realizedPnl": "P&L realizzato",
     "updated": "Aggiornato {{timestamp}}",
     "mark": "Prezzo di riferimento",
-    "noValue": "N/D"
+    "noValue": "N/D",
+    "closePositionButton": "Chiudi posizione",
+    "leveragedLongCloseHint": "Per chiudere una posizione long con leva su Kraken Spot, apri Nuovo ordine manuale con Vendita, leva 2x e «Solo riduzione»."
   },
   "empty": {
     "title": "Nessuna posizione aperta",

@@ -235,7 +235,9 @@
     "realizedPnl": "Реалізований P&L",
     "updated": "Оновлено {{timestamp}}",
     "mark": "Маркувальна ціна",
-    "noValue": "н/д"
+    "noValue": "н/д",
+    "closePositionButton": "Закрити позицію",
+    "leveragedLongCloseHint": "Щоб закрити довгу позицію з плечем на Kraken Spot, відкрийте Новий ручний ордер із Продаж, плечем 2x та «Лише зменшення»."
   },
   "empty": {
     "title": "Немає відкритих позицій",

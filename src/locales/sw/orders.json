@@ -163,13 +163,27 @@
       "pricePositive": "Bei lazima iwe nambari chanya",
       "stopPriceRequired": "Bei ya stop inahitajika kwa aina hii ya oda",
       "stopPricePositive": "Bei ya stop lazima iwe nambari chanya",
-      "createFailed": "Kuunda oda kumeshindikana"
+      "createFailed": "Kuunda oda kumeshindikana",
+      "closeWalletUnavailable": "Pochi hai ya nafasi hii haipatikani. Pakia upya pochi kabla ya kufunga.",
+      "closePositionUnavailable": "Nafasi hii haipo wazi tena kufungwa.",
+      "closeSizeChanged": "Ukubwa wa nafasi umebadilika. Kagua kiasi kipya kabla ya kuthibitisha.",
+      "closeExceedsPosition": "Kiasi cha kufunga hakiwezi kuzidi ukubwa wa nafasi iliyo wazi."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Chombo hiki cha kifedha ni cha kuangalia pekee — weka oda kwenye chombo cha kifedha kinachoweza kutekeleza oda.",
       "unknownInstrument": "Chombo hiki cha kifedha hakitambuliki. Pakia upya orodha na ujaribu tena.",
       "capsViolation": "Oda hii ingezidisha mipaka ya usalama ya akaunti yako. Kagua mipangilio yako ya hatari na ujaribu tena.",
-      "idempotencyKeyReused": "Agizo hili tayari limetumwa. Angalia Maagizo kabla ya kujaribu tena."
-    }
+      "idempotencyKeyReused": "Agizo hili tayari limetumwa. Angalia Maagizo kabla ya kujaribu tena.",
+      "orderFlagsUnsupported": "Snapper haitumi kirekebishaji hicho cha oda kwenye soko hili. Ondoa kirekebishaji au hamia soko linalotumika.",
+      "leverageNotAnOrderParameter": "Kraken Futures haikubali kiinua mtaji kwenye oda za binafsi. Tuma tena bila kiinua mtaji ili kutumia mpangilio wa kiinua mtaji wa akaunti kwa ishara hiyo.",
+      "postOnlyOrderTypeUnsupported": "«Maker pekee» inatumika tu kwa oda zinazosubiri kwenye kitabu cha soko hili. Badilisha kwenda oda ya kikomo au zima «Maker pekee».",
+      "reduceOnlyRequiresMargin": "«Punguza Tu» kwenye Kraken Spot inatumika tu kwa oda za margin zenye kiinua mtaji. Chagua kiinua mtaji 2x au zima «Punguza Tu».",
+      "tokenizedCashOrderOnly": "Mali za spot zilizotokenishwa zinakubali oda za taslimu pekee. Ondoa kiinua mtaji na «Punguza Tu» ili kuweka oda hii."
+    },
+    "leverageOptions": {
+      "none": "Hakuna kiinua mtaji"
+    },
+    "fullValueLimitNote": "Vikomo vya pochi huhesabu thamani kamili ya oda.",
+    "fullCloseNote": "Imejaza awali kwa ukubwa wote wa nafasi iliyo wazi."
   }
 }

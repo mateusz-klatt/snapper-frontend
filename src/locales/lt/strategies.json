@@ -16,7 +16,10 @@
     "clearFilters": "Išvalyti filtrus",
     "emptyTitle": "Strategijų nesukonfigūruota",
     "emptyCanManage": "Registruokite strategiją algoritminei prekybai pradėti",
-    "emptyViewer": "Strategijų dar nesukonfigūruota"
+    "emptyViewer": "Strategijų dar nesukonfigūruota",
+    "showBuiltin": "Rodyti integruotas strategijas",
+    "showBuiltinHiddenCount": "Rodyti integruotas strategijas ({{count}} paslėpta)",
+    "visibilityUpdateFailed": "Nepavyko atnaujinti strategijų matomumo: {{message}}"
   },
   "confirm": {
     "startTitle": "Paleisti {{name}}",

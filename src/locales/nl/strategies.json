@@ -16,7 +16,10 @@
     "clearFilters": "Filters wissen",
     "emptyTitle": "Geen strategieën geconfigureerd",
     "emptyCanManage": "Registreer een strategie om met algoritmisch traden te beginnen",
-    "emptyViewer": "Er zijn nog geen strategieën geconfigureerd"
+    "emptyViewer": "Er zijn nog geen strategieën geconfigureerd",
+    "showBuiltin": "Ingebouwde strategieën tonen",
+    "showBuiltinHiddenCount": "Ingebouwde strategieën tonen ({{count}} verborgen)",
+    "visibilityUpdateFailed": "Kan zichtbaarheid van strategieën niet bijwerken: {{message}}"
   },
   "confirm": {
     "startTitle": "{{name}} starten",

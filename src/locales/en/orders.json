@@ -163,13 +163,27 @@
       "pricePositive": "Price must be a positive number",
       "stopPriceRequired": "Stop price is required for this order type",
       "stopPricePositive": "Stop price must be a positive number",
-      "createFailed": "Order creation failed"
+      "createFailed": "Order creation failed",
+      "closeWalletUnavailable": "The position's live wallet is unavailable. Reload wallets before closing.",
+      "closePositionUnavailable": "This position is no longer open to close.",
+      "closeSizeChanged": "Position size changed. Review the updated quantity before confirming.",
+      "closeExceedsPosition": "Close quantity cannot exceed the open position size."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "This instrument is observation-only — place orders on an execution-capable instrument.",
       "unknownInstrument": "This instrument is not recognised. Reload the list and try again.",
       "capsViolation": "This order would exceed your account safety caps. Review your risk settings and retry.",
-      "idempotencyKeyReused": "This order was already submitted. Check Orders before trying again."
-    }
+      "idempotencyKeyReused": "This order was already submitted. Check Orders before trying again.",
+      "orderFlagsUnsupported": "Snapper does not send that order modifier to this exchange. Remove the modifier or switch to a supported venue.",
+      "leverageNotAnOrderParameter": "Kraken Futures does not take leverage on individual orders. Resubmit without leverage to use the symbol's account leverage preference.",
+      "postOnlyOrderTypeUnsupported": "Maker-only applies only to resting order types on this exchange. Switch to a limit order or turn off Maker only.",
+      "reduceOnlyRequiresMargin": "Reduce Only on Kraken Spot applies only to leveraged margin orders. Select 2x leverage or turn off Reduce Only.",
+      "tokenizedCashOrderOnly": "Tokenized spot assets support cash orders only. Remove leverage and Reduce Only to place this order."
+    },
+    "leverageOptions": {
+      "none": "No leverage"
+    },
+    "fullValueLimitNote": "Wallet limits count the full value of the order.",
+    "fullCloseNote": "Prefilled for the full open position size."
   }
 }

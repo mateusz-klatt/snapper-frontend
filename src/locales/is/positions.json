@@ -235,7 +235,9 @@
     "realizedPnl": "Innleyst P&L",
     "updated": "Uppfært {{timestamp}}",
     "mark": "Viðmiðunarverð",
-    "noValue": "Ekki tiltækt"
+    "noValue": "Ekki tiltækt",
+    "closePositionButton": "Loka stöðu",
+    "leveragedLongCloseHint": "Til að loka vogaðri Kraken Spot long-stöðu skaltu opna Ný handvirk fyrirmæli með Sala, 2x vogun og «Aðeins minnka»."
   },
   "empty": {
     "title": "Engar opnar stöður",

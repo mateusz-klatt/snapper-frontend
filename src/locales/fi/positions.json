@@ -235,7 +235,9 @@
     "realizedPnl": "Realisoitunut P&L",
     "updated": "Päivitetty {{timestamp}}",
     "mark": "Mark-hinta",
-    "noValue": "ei tietoa"
+    "noValue": "ei tietoa",
+    "closePositionButton": "Sulje positio",
+    "leveragedLongCloseHint": "Sulje vivutettu Kraken Spot -long-positio avaamalla Uusi manuaalinen toimeksianto: Myynti, 2x vipuvaikutus ja «Vain pienennys»."
   },
   "empty": {
     "title": "Ei avoimia positioita",

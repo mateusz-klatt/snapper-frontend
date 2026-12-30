@@ -235,7 +235,9 @@
     "realizedPnl": "Realisierter P&L",
     "updated": "Aktualisiert {{timestamp}}",
     "mark": "Markpreis",
-    "noValue": "k. A."
+    "noValue": "k. A.",
+    "closePositionButton": "Position schließen",
+    "leveragedLongCloseHint": "Um eine gehebelte Kraken-Spot-Long-Position zu schließen, öffnen Sie Neue Order mit Verkauf, 2x Hebel und «Nur Reduktion»."
   },
   "empty": {
     "title": "Keine offenen Positionen",

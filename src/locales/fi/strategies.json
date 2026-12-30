@@ -16,7 +16,10 @@
     "clearFilters": "Tyhjennä suodattimet",
     "emptyTitle": "Strategioita ei ole määritetty",
     "emptyCanManage": "Rekisteröi strategia aloittaaksesi algoritmisen tradingin",
-    "emptyViewer": "Strategioita ei ole vielä määritetty"
+    "emptyViewer": "Strategioita ei ole vielä määritetty",
+    "showBuiltin": "Näytä sisäänrakennetut strategiat",
+    "showBuiltinHiddenCount": "Näytä sisäänrakennetut strategiat ({{count}} piilotettu)",
+    "visibilityUpdateFailed": "Strategioiden näkyvyyden päivitys epäonnistui: {{message}}"
   },
   "confirm": {
     "startTitle": "Käynnistä {{name}}",

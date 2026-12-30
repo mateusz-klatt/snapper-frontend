@@ -16,7 +16,10 @@
     "clearFilters": "Limpiar filtros",
     "emptyTitle": "No hay estrategias configuradas",
     "emptyCanManage": "Registre una estrategia para comenzar el trading algorítmico",
-    "emptyViewer": "Aún no se ha configurado ninguna estrategia"
+    "emptyViewer": "Aún no se ha configurado ninguna estrategia",
+    "showBuiltin": "Mostrar estrategias integradas",
+    "showBuiltinHiddenCount": "Mostrar estrategias integradas ({{count}} ocultas)",
+    "visibilityUpdateFailed": "No se pudo actualizar la visibilidad de las estrategias: {{message}}"
   },
   "confirm": {
     "startTitle": "Iniciar {{name}}",

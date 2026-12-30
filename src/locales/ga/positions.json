@@ -235,7 +235,9 @@
     "realizedPnl": "P&L réadaithe",
     "updated": "Nuashonraithe {{timestamp}}",
     "mark": "Praghas marcála",
-    "noValue": "Níl ar fáil"
+    "noValue": "Níl ar fáil",
+    "closePositionButton": "Dún suíomh",
+    "leveragedLongCloseHint": "Chun suíomh fada giaráilte Kraken Spot a dhúnadh, oscail Ordú Láimhe Nua le Díol, giaráil 2x, agus «Laghdú Amháin»."
   },
   "empty": {
     "title": "Níl aon suíomh oscailte",

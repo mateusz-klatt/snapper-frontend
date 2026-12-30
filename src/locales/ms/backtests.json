@@ -8,7 +8,8 @@
     "running": "Berjalan",
     "completed": "Selesai",
     "failed": "Gagal",
-    "cancelled": "Dibatalkan"
+    "cancelled": "Dibatalkan",
+    "cancel_requested": "Pembatalan diminta"
   },
   "list": {
     "title": "Backtest",
@@ -37,7 +38,7 @@
     },
     "empty": {
       "title": "Tiada backtest",
-      "message": "Jalankan backtest melalui CLI atau API untuk melihat keputusan di sini."
+      "message": "Gunakan Backtest baharu atau jalankan backtest melalui CLI atau API untuk melihat keputusan di sini."
     },
     "noWallet": {
       "title": "Pilih dompet"
@@ -58,6 +59,39 @@
       "invalidRunId": "Run id tidak sah — mesti UUID7 (diterima \"{{id}}\").",
       "loadFailed": "Gagal memuatkan run: {{message}}",
       "notFound": "tidak ditemui"
+    },
+    "results": {
+      "title": "Keputusan",
+      "missing": "Tiada metrik keputusan direkodkan untuk larian ini.",
+      "noTrades": "Tiada dagangan ditutup semasa larian ini.",
+      "incompleteMetrics": "Beberapa metrik tidak tersedia untuk larian ini.",
+      "metrics": {
+        "totalPnl": "PnL direalisasikan",
+        "finalEquity": "Ekuiti akhir",
+        "maxEquity": "Ekuiti maks.",
+        "maxDrawdown": "Penurunan maks.",
+        "totalTrades": "Dagangan ditutup",
+        "winningTrades": "Dagangan untung",
+        "losingTrades": "Dagangan rugi",
+        "winRate": "Kadar menang",
+        "sharpeRatio": "Nisbah Sharpe",
+        "profitFactor": "Faktor keuntungan",
+        "sortinoRatio": "Nisbah Sortino",
+        "cagr": "CAGR",
+        "calmarRatio": "Nisbah Calmar"
+      }
+    },
+    "failure": {
+      "title": "Backtest gagal",
+      "unknownReason": "Tiada sebab kegagalan direkodkan."
+    },
+    "cancelled": {
+      "title": "Backtest dibatalkan",
+      "message": "Backtest ini dibatalkan sebelum selesai."
+    },
+    "actions": {
+      "refresh": "Muat semula",
+      "refreshHint": "Dikemas kini secara automatik semasa aktif; muat semula secara manual jika status kelihatan lapuk."
     }
   },
   "compare": {

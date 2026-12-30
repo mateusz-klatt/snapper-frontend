@@ -222,4 +222,37 @@ describe('settings query and mutation hooks', () => {
 
     expect(afterDeletePending.status).toBe('unknown')
   })
+
+  it('invalidates strategy visibility and lists when strategies_show_builtin changes', async () => {
+    vi.mocked(updateSetting).mockResolvedValueOnce({} as never)
+    vi.mocked(removeSetting).mockResolvedValueOnce({ payload: 'ok' })
+
+    const { wrapper, queryClient } = createHarness()
+    const spy = vi.spyOn(queryClient, 'invalidateQueries')
+    const { result } = renderHook(
+      () => ({
+        update: useUpdateSetting(),
+        remove: useDeleteSetting(),
+      }),
+      { wrapper }
+    )
+
+    await act(async () => {
+      await result.current.update.mutateAsync({
+        key: 'strategies_show_builtin',
+        data: { value: 'false', category: 'strategies', description: null },
+      })
+      await result.current.remove.mutateAsync('strategies_show_builtin')
+    })
+
+    const invalidated = spy.mock.calls.map(call => call[0]?.queryKey)
+
+    expect(
+      invalidated.filter(k => JSON.stringify(k) === '["strategies","visibility"]')
+    ).toHaveLength(2)
+    expect(invalidated.filter(k => JSON.stringify(k) === '["strategies"]')).toHaveLength(2)
+    expect(invalidated.filter(k => JSON.stringify(k) === '["processes","available"]')).toHaveLength(
+      2
+    )
+  })
 })

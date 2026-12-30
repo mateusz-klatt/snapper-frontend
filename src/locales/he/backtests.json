@@ -8,7 +8,8 @@
     "running": "פועל",
     "completed": "הושלם",
     "failed": "נכשל",
-    "cancelled": "בוטל"
+    "cancelled": "בוטל",
+    "cancel_requested": "התבקש ביטול"
   },
   "list": {
     "title": "בקטסטים",
@@ -37,7 +38,7 @@
     },
     "empty": {
       "title": "אין בקטסטים",
-      "message": "הרץ בקטסט דרך CLI או API כדי לראות כאן תוצאות."
+      "message": "השתמשו בבקטסט חדש או הריצו בקטסט דרך CLI או API כדי לראות כאן תוצאות."
     },
     "noWallet": {
       "title": "בחר ארנק"
@@ -58,6 +59,39 @@
       "invalidRunId": "מזהה הרצה לא תקין — חייב להיות UUID7 (התקבל \"{{id}}\").",
       "loadFailed": "טעינת ההרצה נכשלה: {{message}}",
       "notFound": "לא נמצא"
+    },
+    "results": {
+      "title": "תוצאות",
+      "missing": "לא נרשמו מדדי תוצאה עבור הרצה זו.",
+      "noTrades": "לא נסגרו עסקאות במהלך הרצה זו.",
+      "incompleteMetrics": "חלק מהמדדים אינם זמינים עבור הרצה זו.",
+      "metrics": {
+        "totalPnl": "רווח והפסד ממומש",
+        "finalEquity": "הון סופי",
+        "maxEquity": "הון מרבי",
+        "maxDrawdown": "משיכה מרבית",
+        "totalTrades": "עסקאות שנסגרו",
+        "winningTrades": "עסקאות מרוויחות",
+        "losingTrades": "עסקאות מפסידות",
+        "winRate": "שיעור הצלחה",
+        "sharpeRatio": "יחס שארפ",
+        "profitFactor": "מקדם רווח",
+        "sortinoRatio": "יחס סורטינו",
+        "cagr": "CAGR",
+        "calmarRatio": "יחס קלמאר"
+      }
+    },
+    "failure": {
+      "title": "הבקטסט נכשל",
+      "unknownReason": "לא נרשמה סיבת כשל."
+    },
+    "cancelled": {
+      "title": "הבקטסט בוטל",
+      "message": "בקטסט זה בוטל לפני שהסתיים."
+    },
+    "actions": {
+      "refresh": "רענן",
+      "refreshHint": "מתעדכן אוטומטית בזמן פעילות; רעננו ידנית אם הסטטוס נראה לא עדכני."
     }
   },
   "compare": {

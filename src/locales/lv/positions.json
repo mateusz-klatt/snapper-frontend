@@ -235,7 +235,9 @@
     "realizedPnl": "Realizētais P&L",
     "updated": "Atjaunināts {{timestamp}}",
     "mark": "Atsauces cena",
-    "noValue": "Nav datu"
+    "noValue": "Nav datu",
+    "closePositionButton": "Slēgt pozīciju",
+    "leveragedLongCloseHint": "Lai slēgtu Kraken Spot garo pozīciju ar sviras efektu, atveriet Jauns manuāls rīkojums ar Pārdošana, 2x sviru un «Tikai samazināt»."
   },
   "empty": {
     "title": "Atvērtu pozīciju nav",

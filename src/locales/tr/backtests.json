@@ -8,7 +8,8 @@
     "running": "Çalışıyor",
     "completed": "Tamamlandı",
     "failed": "Başarısız",
-    "cancelled": "İptal edildi"
+    "cancelled": "İptal edildi",
+    "cancel_requested": "İptal istendi"
   },
   "list": {
     "title": "Geriye dönük testler",
@@ -37,7 +38,7 @@
     },
     "empty": {
       "title": "Geriye dönük test yok",
-      "message": "Sonuçları burada görmek için CLI veya API üzerinden bir geriye dönük test çalıştırın."
+      "message": "Sonuçları burada görmek için Yeni geriye dönük test düğmesini kullanın veya CLI ya da API üzerinden bir geriye dönük test çalıştırın."
     },
     "noWallet": {
       "title": "Bir cüzdan seçin"
@@ -58,6 +59,39 @@
       "invalidRunId": "Geçersiz çalıştırma id'si — UUID7 olmalı (alınan \"{{id}}\").",
       "loadFailed": "Çalıştırma yüklenemedi: {{message}}",
       "notFound": "bulunamadı"
+    },
+    "results": {
+      "title": "Sonuçlar",
+      "missing": "Bu çalıştırma için sonuç metriği kaydedilmedi.",
+      "noTrades": "Bu çalıştırma sırasında hiç işlem kapatılmadı.",
+      "incompleteMetrics": "Bu çalıştırma için bazı metrikler kullanılamıyor.",
+      "metrics": {
+        "totalPnl": "Gerçekleşen PnL",
+        "finalEquity": "Son sermaye",
+        "maxEquity": "Maks. sermaye",
+        "maxDrawdown": "Maks. düşüş",
+        "totalTrades": "Kapatılan işlemler",
+        "winningTrades": "Kazanan işlemler",
+        "losingTrades": "Kaybeden işlemler",
+        "winRate": "Kazanma oranı",
+        "sharpeRatio": "Sharpe oranı",
+        "profitFactor": "Kâr faktörü",
+        "sortinoRatio": "Sortino oranı",
+        "cagr": "CAGR",
+        "calmarRatio": "Calmar oranı"
+      }
+    },
+    "failure": {
+      "title": "Geriye dönük test başarısız",
+      "unknownReason": "Hata nedeni kaydedilmedi."
+    },
+    "cancelled": {
+      "title": "Geriye dönük test iptal edildi",
+      "message": "Bu geriye dönük test tamamlanmadan önce iptal edildi."
+    },
+    "actions": {
+      "refresh": "Yenile",
+      "refreshHint": "Etkin durumdayken otomatik olarak güncellenir; durum güncel görünmüyorsa el ile yenileyin."
     }
   },
   "compare": {

@@ -145,6 +145,7 @@ export const useCreateOrder = () => {
     mutationFn: body => createOrder(body),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: queryKeys.ordersAll })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.positionsAll })
     },
   })
 }

@@ -8,7 +8,8 @@
     "running": "실행 중",
     "completed": "완료",
     "failed": "실패",
-    "cancelled": "취소됨"
+    "cancelled": "취소됨",
+    "cancel_requested": "취소 요청됨"
   },
   "list": {
     "title": "백테스트",
@@ -37,7 +38,7 @@
     },
     "empty": {
       "title": "백테스트 없음",
-      "message": "CLI 또는 API로 백테스트를 실행하면 결과가 여기에 표시됩니다."
+      "message": "새 백테스트를 사용하거나 CLI 또는 API로 백테스트를 실행하면 결과가 여기에 표시됩니다."
     },
     "noWallet": {
       "title": "지갑 선택"
@@ -58,6 +59,39 @@
       "invalidRunId": "유효하지 않은 실행 ID — UUID7이어야 합니다(\"{{id}}\" 입력됨).",
       "loadFailed": "실행 로드 실패: {{message}}",
       "notFound": "찾을 수 없음"
+    },
+    "results": {
+      "title": "결과",
+      "missing": "이 실행에 기록된 결과 지표가 없습니다.",
+      "noTrades": "이 실행 중 종료된 거래가 없습니다.",
+      "incompleteMetrics": "이 실행에서는 일부 지표를 사용할 수 없습니다.",
+      "metrics": {
+        "totalPnl": "실현 손익",
+        "finalEquity": "최종 자산",
+        "maxEquity": "최대 자산",
+        "maxDrawdown": "최대 낙폭",
+        "totalTrades": "종료된 거래",
+        "winningTrades": "수익 거래",
+        "losingTrades": "손실 거래",
+        "winRate": "승률",
+        "sharpeRatio": "샤프 비율",
+        "profitFactor": "수익 팩터",
+        "sortinoRatio": "소르티노 비율",
+        "cagr": "CAGR",
+        "calmarRatio": "칼마 비율"
+      }
+    },
+    "failure": {
+      "title": "백테스트 실패",
+      "unknownReason": "실패 사유가 기록되지 않았습니다."
+    },
+    "cancelled": {
+      "title": "백테스트 취소됨",
+      "message": "이 백테스트는 완료 전에 취소되었습니다."
+    },
+    "actions": {
+      "refresh": "새로고침",
+      "refreshHint": "실행 중에는 자동으로 갱신됩니다. 상태가 오래된 것처럼 보이면 수동으로 새로고침하세요."
     }
   },
   "compare": {

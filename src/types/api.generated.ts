@@ -103,6 +103,7 @@ type OpenApiOperationGetResearcherApiAiResearchersResearcherPublicIdGet = Operat
 type OpenApiOperationGetRetentionMetricsApiMetricsRetentionGet = Operations["get_retention_metrics_api_metrics_retention_get"];
 type OpenApiOperationGetSettingCategoriesApiSettingsCategoriesGet = Operations["get_setting_categories_api_settings_categories_get"];
 type OpenApiOperationGetSignalsApiSignalsGet = Operations["get_signals_api_signals_get"];
+type OpenApiOperationGetStrategyVisibilityApiStrategiesVisibilityGet = Operations["get_strategy_visibility_api_strategies_visibility_get"];
 type OpenApiOperationGetSystemMetricsApiMetricsSystemGet = Operations["get_system_metrics_api_metrics_system_get"];
 type OpenApiOperationGetSystemMetricsHistoryApiMetricsSystemHistoryGet = Operations["get_system_metrics_history_api_metrics_system_history_get"];
 type OpenApiOperationGetSystemStatusApiStatusGet = Operations["get_system_status_api_status_get"];
@@ -167,6 +168,7 @@ type OpenApiOperationSetCredentialReconciliationMethodApiWalletsWalletPublicIdCr
 type OpenApiOperationSetProcessDesiredStateApiProcessesNameDesiredStatePatch = Operations["set_process_desired_state_api_processes__name__desired_state_patch"];
 type OpenApiOperationSetPushBetaUsersApiSettingsPushBetaUsersPost = Operations["set_push_beta_users_api_settings_push_beta_users_post"];
 type OpenApiOperationSetSettingApiSettingsKeySetPost = Operations["set_setting_api_settings__key__set_post"];
+type OpenApiOperationSetStrategyVisibilityApiStrategiesVisibilityPost = Operations["set_strategy_visibility_api_strategies_visibility_post"];
 type OpenApiOperationStartProcessApiProcessesNameStartPost = Operations["start_process_api_processes__name__start_post"];
 type OpenApiOperationStopLiveOrdersApiLiveHaltStopPost = Operations["stop_live_orders_api_live_halt_stop_post"];
 type OpenApiOperationStopProcessApiProcessesNameStopPost = Operations["stop_process_api_processes__name__stop_post"];
@@ -350,6 +352,10 @@ export type Paths = {
     }>;
     "/api/strategies": OpenApiPathItem<{
         get: OpenApiOperationListStrategiesApiStrategiesGet;
+    }>;
+    "/api/strategies/visibility": OpenApiPathItem<{
+        get: OpenApiOperationGetStrategyVisibilityApiStrategiesVisibilityGet;
+        post: OpenApiOperationSetStrategyVisibilityApiStrategiesVisibilityPost;
     }>;
     "/api/wallets": OpenApiPathItem<{
         get: OpenApiOperationListWalletsApiWalletsGet;
@@ -699,9 +705,11 @@ export type Components = {
             side: string;
             size: number;
             entry_price: number;
-            mark_price: number;
+            mark_price?: number | null | undefined;
+            mark_source?: string | null | undefined;
+            mark_as_of?: string | null | undefined;
             unrealized_pnl: number;
-            unrealized_funding: number;
+            unrealized_funding?: number | null | undefined;
             timestamp: string;
         };
         AdminAiReviewItem: {
@@ -744,6 +752,7 @@ export type Components = {
         };
         AiAgentUsageOverview: {
             generated_at: string;
+            status: Status2;
             pools: Components["schemas"]["AiAgentUsagePoolStatus"][];
         };
         AiAgentUsagePoolStatus: {
@@ -3750,6 +3759,26 @@ export type Components = {
             pid?: number | null | undefined;
             uptime?: string | null | undefined;
         };
+        StrategyVisibilityRead: {
+            type: "strategy_visibility";
+            sequence_id: number;
+            public_id: string;
+            timestamp: string;
+            session_id: string;
+            topic?: string | null | undefined;
+            show_builtin: boolean;
+            hidden_strategy_names?: string[];
+            hidden_template_names?: string[];
+        };
+        StrategyVisibilityResponse: {
+            type: "strategy_visibility_response";
+            sequence_id: number;
+            public_id: string;
+            timestamp: string;
+            session_id: string;
+            topic?: string | null | undefined;
+            payload: Components["schemas"]["StrategyVisibilityRead"];
+        };
         SubscriptionsStats: {
             per_topic: {
                 [key: string]: number;
@@ -4839,6 +4868,18 @@ export type Components = {
         };
         RevokeScopeGrantBody: {
             reason?: string | null;
+        };
+        UpdateStrategyVisibilityCommand: {
+            type?: "update_strategy_visibility_command";
+            sequence_id: number;
+            public_id: string;
+            timestamp: string;
+            session_id: string;
+            topic?: string | null;
+            payload: Components["schemas"]["StrategyVisibilityBody"];
+        };
+        StrategyVisibilityBody: {
+            show_builtin: boolean;
         };
         TrailingStopCreateCommand: {
             type?: "create_trailing_stop_command";
@@ -6089,7 +6130,9 @@ export interface Operations {
     };
     list_available_processes_api_processes_available_get: {
         parameters: {
-            query?: never;
+            query?: {
+                include_hidden?: boolean;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -6102,6 +6145,14 @@ export interface Operations {
                 };
                 content: {
                     "application/json": Components["schemas"]["AvailableProcessesResponse"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -6444,7 +6495,9 @@ export interface Operations {
     };
     list_strategies_api_strategies_get: {
         parameters: {
-            query?: never;
+            query?: {
+                include_hidden?: boolean;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -6457,6 +6510,56 @@ export interface Operations {
                 };
                 content: {
                     "application/json": Components["schemas"]["StrategyListResponse"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_strategy_visibility_api_strategies_visibility_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["StrategyVisibilityResponse"];
+                };
+            };
+        };
+    };
+    set_strategy_visibility_api_strategies_visibility_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": Components["schemas"]["UpdateStrategyVisibilityCommand"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["StrategyVisibilityResponse"];
                 };
             };
         };
@@ -9411,6 +9514,7 @@ export interface Operations {
             query?: {
                 operator_public_id?: string | null | undefined;
                 wallet_public_id?: string | null | undefined;
+                include_optional_position_marks?: boolean;
             };
             header?: never;
             path?: never;

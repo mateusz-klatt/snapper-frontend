@@ -163,13 +163,27 @@
       "pricePositive": "Pris måste vara ett positivt tal",
       "stopPriceRequired": "Stoppris krävs för denna ordertyp",
       "stopPricePositive": "Stoppris måste vara ett positivt tal",
-      "createFailed": "Det gick inte att skapa order"
+      "createFailed": "Det gick inte att skapa order",
+      "closeWalletUnavailable": "Positionens live-plånbok är inte tillgänglig. Ladda om plånböcker innan stängning.",
+      "closePositionUnavailable": "Den här positionen är inte längre öppen för stängning.",
+      "closeSizeChanged": "Positionsstorleken har ändrats. Granska den uppdaterade mängden innan du bekräftar.",
+      "closeExceedsPosition": "Stängningsmängden får inte överstiga den öppna positionens storlek."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Detta instrument är endast för observation — lägg ordrar på ett instrument med orderutförande.",
       "unknownInstrument": "Instrumentet känns inte igen. Ladda om listan och försök igen.",
       "capsViolation": "Den här ordern skulle överskrida kontots säkerhetslimiter. Granska riskinställningarna och försök igen.",
-      "idempotencyKeyReused": "Den här ordern har redan skickats. Kontrollera Ordrar innan du försöker igen."
-    }
+      "idempotencyKeyReused": "Den här ordern har redan skickats. Kontrollera Ordrar innan du försöker igen.",
+      "orderFlagsUnsupported": "Snapper skickar inte den ordermodifieraren till den här börsen. Ta bort modifieraren eller byt till en börs som stöds.",
+      "leverageNotAnOrderParameter": "Kraken Futures tar inte hävstång på enskilda ordrar. Skicka igen utan hävstång för att använda kontots hävstångsinställning för symbolen.",
+      "postOnlyOrderTypeUnsupported": "«Endast maker» gäller bara för vilande ordertyper på den här börsen. Byt till en limitorder eller stäng av «Endast maker».",
+      "reduceOnlyRequiresMargin": "«Reduce-only» på Kraken Spot gäller bara för belånade marginalordrar. Välj 2x hävstång eller stäng av «Reduce-only».",
+      "tokenizedCashOrderOnly": "Tokeniserade spottillgångar stöder endast kontantordrar. Ta bort hävstång och «Reduce-only» för att lägga ordern."
+    },
+    "leverageOptions": {
+      "none": "Ingen hävstång"
+    },
+    "fullValueLimitNote": "Plånboksgränser räknar orderns fulla värde.",
+    "fullCloseNote": "Förifylld för hela den öppna positionens storlek."
   }
 }

@@ -99,6 +99,18 @@
       "notAssigned": "Metode belum ditentukan",
       "unknown": "Metode tidak diketahui"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Menunggu pembacaan akun berikutnya",
+      "borrowingVerification": "Halaman pinjaman di Kraken perlu diperiksa terlebih dahulu",
+      "leveragedActivity": "Transaksi dengan leverage belum dibandingkan",
+      "unsupportedLedgerEntry": "Satu entri di Kraken belum tercakup",
+      "incompleteLedgerHistory": "Riwayat di Kraken belum lengkap",
+      "creditOrLoanActivity": "Aktivitas kredit atau pinjaman akun belum tercakup",
+      "openActivityNotFlat": "Belum dapat memastikan tidak ada pesanan atau posisi terbuka",
+      "ledgerEvidenceConflict": "Catatan buku besar dan saldo Kraken belum cocok",
+      "startingPointMismatch": "Titik awal yang tercatat tidak cocok dengan pemeriksaan akun ini",
+      "checkIncomplete": "Pemeriksaan belum dapat diselesaikan dengan pembacaan saat ini"
+    },
     "statusTooltip": {
       "reconciled": "Metode: {{method}}. Bukti rekonsiliasi yang otoritatif cocok.",
       "driftDetected": "Metode: {{method}}. Bukti rekonsiliasi yang otoritatif menemukan ketidakcocokan.",

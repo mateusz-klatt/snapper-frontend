@@ -235,7 +235,9 @@
     "realizedPnl": "Na-realize na P&L",
     "updated": "Na-update {{timestamp}}",
     "mark": "Presyong batayan",
-    "noValue": "Hindi available"
+    "noValue": "Hindi available",
+    "closePositionButton": "Isara ang posisyon",
+    "leveragedLongCloseHint": "Upang isara ang leveraged Kraken Spot long, buksan ang Bagong Manual Order na may Magbenta, 2x leverage, at «Reduce-only»."
   },
   "empty": {
     "title": "Walang open posisyon",

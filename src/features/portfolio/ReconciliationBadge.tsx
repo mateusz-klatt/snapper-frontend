@@ -19,18 +19,23 @@ export const ReconciliationBadge: React.FC<Readonly<ReconciliationBadgeProps>> =
   const tone = reconciliationTone(presentation.displayStatus)
   const count = presentation.openDriftMismatchCount ?? 0
   const method = t(`reconciliation.method.${presentation.method}`)
-  const label = t(`reconciliation.status.${presentation.displayStatus}`, { count })
-  const tooltip = t(`reconciliation.statusTooltip.${presentation.displayStatus}`, {
+  const reason = presentation.incompleteReason
+    ? t(`reconciliation.incompleteReasons.${presentation.incompleteReason}`)
+    : undefined
+  const label = reason ?? t(`reconciliation.status.${presentation.displayStatus}`, { count })
+  const statusTooltip = t(`reconciliation.statusTooltip.${presentation.displayStatus}`, {
     method,
     count,
   })
+  const tooltip = reason ? `${statusTooltip} ${reason}` : statusTooltip
+  const wrapping = reason ? 'whitespace-normal' : 'whitespace-nowrap'
 
   return (
     <span
       title={tooltip}
       aria-label={tooltip}
       data-testid={`reconciliation-badge-${presentation.displayStatus}`}
-      className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-1 text-xs font-medium ${LABEL_TONES[tone]}`}
+      className={`inline-flex items-center ${wrapping} rounded-md border px-2 py-1 text-xs font-medium ${LABEL_TONES[tone]}`}
     >
       {label}
     </span>

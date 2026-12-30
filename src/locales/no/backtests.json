@@ -8,7 +8,8 @@
     "running": "Kjører",
     "completed": "Fullført",
     "failed": "Mislyktes",
-    "cancelled": "Kansellert"
+    "cancelled": "Kansellert",
+    "cancel_requested": "Avbrytelse forespurt"
   },
   "list": {
     "title": "Backtester",
@@ -37,7 +38,7 @@
     },
     "empty": {
       "title": "Ingen backtests",
-      "message": "Kjør en backtest via CLI eller API for å se resultater her."
+      "message": "Bruk Ny backtest eller kjør en backtest via CLI eller API for å se resultater her."
     },
     "noWallet": {
       "title": "Velg en lommebok"
@@ -58,6 +59,39 @@
       "invalidRunId": "Ugyldig run-ID — må være en UUID7 (fikk \"{{id}}\").",
       "loadFailed": "Kunne ikke laste kjøring: {{message}}",
       "notFound": "ikke funnet"
+    },
+    "results": {
+      "title": "Resultater",
+      "missing": "Ingen resultatmålinger ble registrert for denne kjøringen.",
+      "noTrades": "Ingen handler ble lukket under denne kjøringen.",
+      "incompleteMetrics": "Noen målinger er ikke tilgjengelige for denne kjøringen.",
+      "metrics": {
+        "totalPnl": "Realisert PnL",
+        "finalEquity": "Sluttegenkapital",
+        "maxEquity": "Maks egenkapital",
+        "maxDrawdown": "Maks nedgang",
+        "totalTrades": "Lukkede handler",
+        "winningTrades": "Vinnende handler",
+        "losingTrades": "Tapende handler",
+        "winRate": "Gevinstrate",
+        "sharpeRatio": "Sharpe-ratio",
+        "profitFactor": "Profittfaktor",
+        "sortinoRatio": "Sortino-ratio",
+        "cagr": "CAGR",
+        "calmarRatio": "Calmar-ratio"
+      }
+    },
+    "failure": {
+      "title": "Backtest mislyktes",
+      "unknownReason": "Ingen feilårsak ble registrert."
+    },
+    "cancelled": {
+      "title": "Backtest avbrutt",
+      "message": "Denne backtesten ble avbrutt før den var ferdig."
+    },
+    "actions": {
+      "refresh": "Oppdater",
+      "refreshHint": "Oppdateres automatisk mens den er aktiv; oppdater manuelt hvis statusen virker utdatert."
     }
   },
   "compare": {

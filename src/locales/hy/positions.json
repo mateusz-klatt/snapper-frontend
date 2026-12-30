@@ -235,7 +235,9 @@
     "realizedPnl": "Իրացված P&L",
     "updated": "Թարմացվել է {{timestamp}}",
     "mark": "Հաշվարկային գին",
-    "noValue": "Հասանելի չէ"
+    "noValue": "Հասանելի չէ",
+    "closePositionButton": "Փակել դիրքը",
+    "leveragedLongCloseHint": "Kraken Spot-ում լծակով long դիրք փակելու համար բացեք Նոր ձեռքով հանձնարարական՝ Վաճառք, 2x լծակ և «Միայն նվազեցնել» ընտրանքով։"
   },
   "empty": {
     "title": "Բաց դիրքեր չկան",

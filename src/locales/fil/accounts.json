@@ -99,6 +99,18 @@
       "notAssigned": "Walang nakatalagang paraan",
       "unknown": "Hindi kilalang paraan"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Naghihintay para sa susunod na pagbasa ng account",
+      "borrowingVerification": "Kailangang tingnan muna ang pahina ng mga loan sa Kraken",
+      "leveragedActivity": "Hindi pa pinaghahambing ang mga trade na may leverage",
+      "unsupportedLedgerEntry": "May isang tala sa Kraken na hindi pa sakop",
+      "incompleteLedgerHistory": "Hindi pa kumpleto ang mga nakaraang tala sa Kraken",
+      "creditOrLoanActivity": "Hindi pa saklaw ang aktibidad ng credit o pautang sa account",
+      "openActivityNotFlat": "Hindi pa maisantabi kung may mga bukas na order o posisyon",
+      "ledgerEvidenceConflict": "Hindi pa nagtutugma ang ledger at mga tala ng balanse mula sa Kraken",
+      "startingPointMismatch": "Hindi tugma ang naitalang panimulang punto sa pagsusuring ito ng account",
+      "checkIncomplete": "Hindi matapos ang pagsusuri gamit ang kasalukuyang mga tala"
+    },
     "statusTooltip": {
       "reconciled": "Paraan: {{method}}. Tumugma ang mapagkakatiwalaang ebidensya ng reconciliation.",
       "driftDetected": "Paraan: {{method}}. Nakahanap ng hindi pagkakatugma sa mapagkakatiwalaang ebidensya ng reconciliation.",

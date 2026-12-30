@@ -163,13 +163,27 @@
       "pricePositive": "Az árnak pozitív számnak kell lennie",
       "stopPriceRequired": "Ehhez a megbízástípushoz Stop ár megadása kötelező",
       "stopPricePositive": "A Stop árnak pozitív számnak kell lennie",
-      "createFailed": "A megbízás létrehozása sikertelen"
+      "createFailed": "A megbízás létrehozása sikertelen",
+      "closeWalletUnavailable": "A pozíció élő tárcája nem érhető el. Zárás előtt töltse újra a tárcákat.",
+      "closePositionUnavailable": "Ez a pozíció már nincs nyitva a záráshoz.",
+      "closeSizeChanged": "A pozíció mérete megváltozott. Megerősítés előtt ellenőrizze a frissített mennyiséget.",
+      "closeExceedsPosition": "A zárási mennyiség nem haladhatja meg a nyitott pozíció méretét."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Ez az instrumentum csak megfigyelésre szolgál — megbízást végrehajtásra alkalmas instrumentumon helyezzen el.",
       "unknownInstrument": "Ez az instrumentum nem ismert. Töltse újra a listát, majd próbálja újra.",
       "capsViolation": "Ez a megbízás túllépné a fiók biztonsági limitjeit. Ellenőrizze a kockázati beállításokat, majd próbálja újra.",
-      "idempotencyKeyReused": "Ezt a megbízást már elküldték. Ellenőrizze a Megbízásokat, mielőtt újra próbálkozik."
-    }
+      "idempotencyKeyReused": "Ezt a megbízást már elküldték. Ellenőrizze a Megbízásokat, mielőtt újra próbálkozik.",
+      "orderFlagsUnsupported": "A Snapper nem küldi el ezt a megbízásmódosítót erre a tőzsdére. Távolítsa el a módosítót, vagy váltson támogatott tőzsdére.",
+      "leverageNotAnOrderParameter": "A Kraken Futures nem fogad el tőkeáttételt egyedi megbízásokon. Küldje el tőkeáttétel nélkül a szimbólum fiókszintű beállításának használatához.",
+      "postOnlyOrderTypeUnsupported": "A «Csak maker» ezen a tőzsdén csak ajánlati könyvben maradó megbízásokra érvényes. Váltson limit megbízásra, vagy kapcsolja ki a «Csak maker» opciót.",
+      "reduceOnlyRequiresMargin": "A «Csak csökkentés» a Kraken Spoton csak tőkeáttételes margin megbízásoknál működik. Válasszon 2x tőkeáttételt, vagy kapcsolja ki a «Csak csökkentés» opciót.",
+      "tokenizedCashOrderOnly": "A tokenizált spot eszközök csak készpénzes megbízásokat támogatnak. A megbízás leadásához távolítsa el a tőkeáttételt és a «Csak csökkentés» opciót."
+    },
+    "leverageOptions": {
+      "none": "Tőkeáttétel nélkül"
+    },
+    "fullValueLimitNote": "A tárcakorlátok a megbízás teljes értékét számolják.",
+    "fullCloseNote": "A teljes nyitott pozíció méretére előre kitöltve."
   }
 }

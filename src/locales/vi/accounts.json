@@ -99,6 +99,18 @@
       "notAssigned": "Chưa chỉ định phương pháp",
       "unknown": "Phương pháp không xác định"
     },
+    "incompleteReasons": {
+      "awaitingClosingCapture": "Đang chờ lần đọc tài khoản tiếp theo",
+      "borrowingVerification": "Cần kiểm tra trang khoản vay của Kraken trước",
+      "leveragedActivity": "Chưa đối chiếu các giao dịch dùng đòn bẩy",
+      "unsupportedLedgerEntry": "Một mục trên Kraken chưa được đưa vào đối chiếu",
+      "incompleteLedgerHistory": "Lịch sử trên Kraken chưa đầy đủ",
+      "creditOrLoanActivity": "Hoạt động tín dụng hoặc vay của tài khoản chưa được hỗ trợ",
+      "openActivityNotFlat": "Chưa thể loại trừ khả năng còn lệnh hoặc vị thế đang mở",
+      "ledgerEvidenceConflict": "Sổ cái và số dư đọc từ Kraken vẫn chưa khớp nhau",
+      "startingPointMismatch": "Điểm bắt đầu đã ghi không khớp với lần kiểm tra tài khoản này",
+      "checkIncomplete": "Chưa thể hoàn tất việc kiểm tra với các bản đọc hiện tại"
+    },
     "statusTooltip": {
       "reconciled": "Phương pháp: {{method}}. Bằng chứng đối soát đáng tin cậy đã khớp.",
       "driftDetected": "Phương pháp: {{method}}. Bằng chứng đối soát đáng tin cậy đã phát hiện sự không khớp.",

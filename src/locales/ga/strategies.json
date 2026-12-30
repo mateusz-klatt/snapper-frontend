@@ -16,7 +16,10 @@
     "clearFilters": "Glan scagairí",
     "emptyTitle": "Níl aon straitéis cumraithe",
     "emptyCanManage": "Cláraigh straitéis chun trádáil algartamach a thosú",
-    "emptyViewer": "Níl aon straitéis cumraithe fós"
+    "emptyViewer": "Níl aon straitéis cumraithe fós",
+    "showBuiltin": "Taispeáin straitéisí ionsuite",
+    "showBuiltinHiddenCount": "Taispeáin straitéisí ionsuite ({{count}} i bhfolach)",
+    "visibilityUpdateFailed": "Theip ar infheictheacht na straitéisí a nuashonrú: {{message}}"
   },
   "confirm": {
     "startTitle": "Tosaigh {{name}}",

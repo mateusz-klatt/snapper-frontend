@@ -1,52 +1,67 @@
-import React, { Suspense, lazy } from 'react'
+import React, { Suspense, lazy, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import ErrorBoundary from './ErrorBoundary'
 import ProtectedRoute from './auth/ProtectedRoute'
 import { useHashSubpath } from '../hooks/useHashRouting'
+import { loadRoute } from '../lib/recoverRoute'
 
-const Overview = lazy(() =>
+function lazyRoute<Component extends Exclude<React.ElementType, string>>(
+  load: () => Promise<{ default: Component }>
+) {
+  return function Route(props: React.ComponentPropsWithRef<Component>) {
+    const [Page] = useState(() => lazy(() => loadRoute(load)))
+
+    return <Suspense fallback={<RouteFallback />}>{React.createElement(Page, props)}</Suspense>
+  }
+}
+
+const Overview = lazyRoute(() =>
   import('../features/overview/Overview').then(m => ({ default: m.Overview }))
 )
-const MarketData = lazy(() =>
+const MarketData = lazyRoute(() =>
   import('../features/market/MarketData').then(m => ({ default: m.MarketData }))
 )
-const Processes = lazy(() =>
+const Processes = lazyRoute(() =>
   import('../features/processes/Processes').then(m => ({ default: m.Processes }))
 )
-const Strategies = lazy(() =>
+const Strategies = lazyRoute(() =>
   import('../features/strategies/Strategies').then(m => ({ default: m.Strategies }))
 )
-const Orders = lazy(() => import('../features/orders/Orders').then(m => ({ default: m.Orders })))
-const Positions = lazy(() =>
+const Orders = lazyRoute(() =>
+  import('../features/orders/Orders').then(m => ({ default: m.Orders }))
+)
+const Positions = lazyRoute(() =>
   import('../features/positions/Positions').then(m => ({ default: m.Positions }))
 )
-const Accounts = lazy(() =>
+const Accounts = lazyRoute(() =>
   import('../features/portfolio/Accounts').then(m => ({ default: m.Accounts }))
 )
-const Signals = lazy(() =>
+const Signals = lazyRoute(() =>
   import('../features/signals/Signals').then(m => ({ default: m.Signals }))
 )
-const Backtests = lazy(() =>
+const Backtests = lazyRoute(() =>
   import('../features/backtests/Backtests').then(m => ({ default: m.Backtests }))
 )
-const BacktestDetailPage = lazy(() =>
+const BacktestDetailPage = lazyRoute(() =>
   import('../features/backtests/BacktestDetailPage').then(m => ({ default: m.BacktestDetailPage }))
 )
-const ComparePage = lazy(() =>
+const ComparePage = lazyRoute(() =>
   import('../features/backtests/ComparePage').then(m => ({ default: m.ComparePage }))
 )
-const Health = lazy(() => import('../features/health/Health').then(m => ({ default: m.Health })))
-const Admin = lazy(() => import('../features/admin/Admin').then(m => ({ default: m.Admin })))
-const AIIntegration = lazy(() =>
+const Health = lazyRoute(() =>
+  import('../features/health/Health').then(m => ({ default: m.Health }))
+)
+const Admin = lazyRoute(() => import('../features/admin/Admin').then(m => ({ default: m.Admin })))
+const AIIntegration = lazyRoute(() =>
   import('../features/ai-integration/AIIntegration').then(m => ({ default: m.AIIntegration }))
 )
-const AiReviewInbox = lazy(() =>
+const AiReviewInbox = lazyRoute(() =>
   import('../features/ai-reviews/AiReviewInbox').then(m => ({ default: m.AiReviewInbox }))
 )
-const Settings = lazy(() =>
+const Settings = lazyRoute(() =>
   import('../features/settings/Settings').then(m => ({ default: m.Settings }))
 )
-const Notifications = lazy(() =>
+const Notifications = lazyRoute(() =>
   import('../features/notifications/Notifications').then(m => ({ default: m.Notifications }))
 )
 
@@ -220,5 +235,9 @@ function renderRoute(activeTab: string): React.ReactElement {
 }
 
 export function AppRoutes({ activeTab }: Readonly<AppRoutesProps>): React.ReactElement {
-  return <Suspense fallback={<RouteFallback />}>{renderRoute(activeTab)}</Suspense>
+  return (
+    <Suspense key={activeTab} fallback={<RouteFallback />}>
+      {renderRoute(activeTab)}
+    </Suspense>
+  )
 }

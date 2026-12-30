@@ -163,13 +163,27 @@
       "pricePositive": "Preis muss eine positive Zahl sein",
       "stopPriceRequired": "Stop-Preis ist für diesen Ordertyp erforderlich",
       "stopPricePositive": "Stop-Preis muss eine positive Zahl sein",
-      "createFailed": "Ordererstellung fehlgeschlagen"
+      "createFailed": "Ordererstellung fehlgeschlagen",
+      "closeWalletUnavailable": "Die Live-Wallet der Position ist nicht verfügbar. Laden Sie die Wallets vor dem Schließen neu.",
+      "closePositionUnavailable": "Diese Position ist nicht mehr offen und kann nicht geschlossen werden.",
+      "closeSizeChanged": "Die Positionsgröße hat sich geändert. Prüfen Sie die aktualisierte Menge vor der Bestätigung.",
+      "closeExceedsPosition": "Die Schließungsmenge darf die offene Positionsgröße nicht überschreiten."
     },
     "errorCodes": {
       "instrumentMarketDataOnly": "Dieses Instrument dient nur zur Beobachtung — platzieren Sie Orders auf einem ausführungsfähigen Instrument.",
       "unknownInstrument": "Dieses Instrument wird nicht erkannt. Liste neu laden und erneut versuchen.",
       "capsViolation": "Diese Order würde die Sicherheitslimits Ihres Kontos überschreiten. Prüfen Sie Ihre Risikoeinstellungen und versuchen Sie es erneut.",
-      "idempotencyKeyReused": "Diese Order wurde bereits übermittelt. Prüfen Sie Orders, bevor Sie es erneut versuchen."
-    }
+      "idempotencyKeyReused": "Diese Order wurde bereits übermittelt. Prüfen Sie Orders, bevor Sie es erneut versuchen.",
+      "orderFlagsUnsupported": "Snapper sendet diesen Order-Modifikator nicht an diese Börse. Entfernen Sie den Modifikator oder wechseln Sie zu einer unterstützten Börse.",
+      "leverageNotAnOrderParameter": "Kraken Futures unterstützt keinen Hebel pro Einzelorder. Senden Sie die Order ohne Hebel erneut, um die Konto-Hebeleinstellung des Symbols zu nutzen.",
+      "postOnlyOrderTypeUnsupported": "«Nur Maker» gilt an dieser Börse nur für ruhende Ordertypen. Wechseln Sie zu einer Limit-Order oder deaktivieren Sie «Nur Maker».",
+      "reduceOnlyRequiresMargin": "«Nur Reduktion» gilt auf Kraken Spot nur für gehebelte Margin-Orders. Wählen Sie 2x Hebel oder deaktivieren Sie «Nur Reduktion».",
+      "tokenizedCashOrderOnly": "Tokenisierte Spot-Assets unterstützen nur Barorders. Entfernen Sie Hebel und «Nur Reduktion», um diese Order aufzugeben."
+    },
+    "leverageOptions": {
+      "none": "Kein Hebel"
+    },
+    "fullValueLimitNote": "Wallet-Limits zählen den vollen Wert der Order.",
+    "fullCloseNote": "Für die gesamte offene Positionsgröße vorausgefüllt."
   }
 }

@@ -8,7 +8,8 @@
     "running": "Tumatakbo",
     "completed": "Tapos na",
     "failed": "Nabigo",
-    "cancelled": "Kinansela"
+    "cancelled": "Kinansela",
+    "cancel_requested": "Hiniling ang kanselasyon"
   },
   "list": {
     "title": "Mga Backtest",
@@ -37,7 +38,7 @@
     },
     "empty": {
       "title": "Walang backtests",
-      "message": "Mag-run ng backtest sa CLI o API para makita dito ang results."
+      "message": "Gamitin ang Bagong backtest o mag-run ng backtest sa CLI o API para makita dito ang results."
     },
     "noWallet": {
       "title": "Pumili ng pitaka"
@@ -58,6 +59,39 @@
       "invalidRunId": "Invalid ang run id — dapat UUID7 (nakuha \"{{id}}\").",
       "loadFailed": "Hindi na-load ang run: {{message}}",
       "notFound": "hindi nakita"
+    },
+    "results": {
+      "title": "Mga Resulta",
+      "missing": "Walang naitalang metrics ng resulta para sa run na ito.",
+      "noTrades": "Walang trade na naisara sa run na ito.",
+      "incompleteMetrics": "May ilang metrics na hindi available para sa run na ito.",
+      "metrics": {
+        "totalPnl": "Natupad na PnL",
+        "finalEquity": "Huling equity",
+        "maxEquity": "Pinakamataas na equity",
+        "maxDrawdown": "Pinakamalaking drawdown",
+        "totalTrades": "Mga isinarang trade",
+        "winningTrades": "Panalong trades",
+        "losingTrades": "Talong trades",
+        "winRate": "Win rate",
+        "sharpeRatio": "Sharpe ratio",
+        "profitFactor": "Profit factor",
+        "sortinoRatio": "Sortino ratio",
+        "cagr": "CAGR",
+        "calmarRatio": "Calmar ratio"
+      }
+    },
+    "failure": {
+      "title": "Nabigo ang backtest",
+      "unknownReason": "Walang naitalang dahilan ng pagkabigo."
+    },
+    "cancelled": {
+      "title": "Kinansela ang backtest",
+      "message": "Kinansela ang backtest na ito bago matapos."
+    },
+    "actions": {
+      "refresh": "I-refresh",
+      "refreshHint": "Kusang nag-a-update habang aktibo; i-refresh nang manu-mano kung luma na ang status."
     }
   },
   "compare": {
