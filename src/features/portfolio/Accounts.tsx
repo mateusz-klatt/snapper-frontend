@@ -24,7 +24,6 @@ import {
   signedTone,
 } from '../../lib/numberFormat'
 import { quoteCurrency } from '../positions/instrumentQuote'
-import type { AppLocale } from '../../i18n/types'
 import { Permission } from '../../types/permissions.generated'
 import { AccountTruthBadge } from './AccountTruthBadge'
 import { ReconciliationBadge } from './ReconciliationBadge'
@@ -46,7 +45,7 @@ const accountKey = (account: PortfolioAccountState): string =>
  * Format an ISO timestamp string, falling back to the raw value if it is not a
  * parseable date (defensive — a malformed timestamp must never crash the row).
  */
-const formatTimestamp = (value: string, locale: AppLocale): string => {
+const formatTimestamp = (value: string, locale: string): string => {
   const date = new Date(value)
 
   return Number.isNaN(date.getTime()) ? value : formatDateTime(date, locale)
@@ -149,8 +148,10 @@ const PositionsTable: React.FC<Readonly<PositionsTableProps>> = ({
   suffix,
   exchange,
 }) => {
-  const { t, i18n } = useTranslation('accounts')
+  const { t, i18n } = useTranslation(['accounts', 'positions', 'common'])
   const locale = intlLocaleFromLanguage(i18n.language)
+  const noValue = t('noValue')
+  const markUnavailableLabel = t('positions:timeline.incompleteness.reasons.mark_unavailable')
 
   if (positions == null || positions.length === 0) {
     return (
@@ -189,11 +190,15 @@ const PositionsTable: React.FC<Readonly<PositionsTableProps>> = ({
             positions.flatMap(row => {
               const rowDisplay = readDisplayFields(row)
 
-              return [row.entry_price, row.mark_price].map(price =>
-                priceFractionDigits(price, {
-                  priceDecimals: rowDisplay.priceDecimals,
-                  exchange,
-                })
+              return [row.entry_price, row.mark_price].flatMap(price =>
+                price == null
+                  ? []
+                  : [
+                      priceFractionDigits(price, {
+                        priceDecimals: rowDisplay.priceDecimals,
+                        exchange,
+                      }),
+                    ]
               )
             })
           )
@@ -208,22 +213,28 @@ const PositionsTable: React.FC<Readonly<PositionsTableProps>> = ({
             priceDecimals: display.priceDecimals,
             fractionDigits: priceDigits,
           })
-          const markPrice = formatPrice(entry.mark_price, {
-            locale,
-            exchange,
-            priceDecimals: display.priceDecimals,
-            fractionDigits: priceDigits,
-          })
+          const markPrice =
+            entry.mark_price == null
+              ? null
+              : formatPrice(entry.mark_price, {
+                  locale,
+                  exchange,
+                  priceDecimals: display.priceDecimals,
+                  fractionDigits: priceDigits,
+                })
           const unrealized = formatMoney(entry.unrealized_pnl, {
             locale,
             currency: quote,
             signDisplay: 'exceptZero',
           })
-          const funding = formatMoney(entry.unrealized_funding, {
-            locale,
-            currency: quote,
-            signDisplay: 'exceptZero',
-          })
+          const funding =
+            entry.unrealized_funding == null
+              ? null
+              : formatMoney(entry.unrealized_funding, {
+                  locale,
+                  currency: quote,
+                  signDisplay: 'exceptZero',
+                })
 
           return (
             <tr key={entry.symbol} data-testid={`account-position-${suffix}-${entry.symbol}`}>
@@ -235,14 +246,41 @@ const PositionsTable: React.FC<Readonly<PositionsTableProps>> = ({
               <td className='py-1 pr-4'>
                 <NumericValue formatted={entryPrice} />
               </td>
-              <td className='py-1 pr-4'>
-                <NumericValue formatted={markPrice} />
+              <td className='py-1 pr-4' data-mark-source={entry.mark_source ?? 'unavailable'}>
+                {markPrice == null ? (
+                  <span className='font-sans text-muted-600'>{markUnavailableLabel}</span>
+                ) : (
+                  <>
+                    <NumericValue formatted={markPrice} />
+                    {entry.mark_source === 'futures_ticker' && (
+                      <span
+                        className='ml-1.5 rounded bg-muted-500/15 px-1.5 py-0.5 font-sans text-[11px] font-medium text-muted-600'
+                        data-testid={`account-position-mark-source-${suffix}-${entry.symbol}`}
+                      >
+                        {entry.mark_as_of == null
+                          ? t('common:nav.market')
+                          : `${t('common:nav.market')} · ${t('positions:markStatus.asOf', {
+                              time: formatTimestamp(entry.mark_as_of, locale),
+                            })}`}
+                      </span>
+                    )}
+                  </>
+                )}
               </td>
               <td className={clsx('py-1 pr-4', TONE_CLASS[signedTone(unrealized)])}>
                 <NumericValue formatted={unrealized} />
               </td>
-              <td className={clsx('py-1', TONE_CLASS[signedTone(funding)])}>
-                <NumericValue formatted={funding} />
+              <td
+                className={clsx(
+                  'py-1',
+                  funding == null ? 'text-muted-500' : TONE_CLASS[signedTone(funding)]
+                )}
+              >
+                {funding == null ? (
+                  <span className='font-sans'>{noValue}</span>
+                ) : (
+                  <NumericValue formatted={funding} />
+                )}
               </td>
             </tr>
           )
@@ -264,7 +302,7 @@ const AccountCard: React.FC<Readonly<AccountCardProps>> = ({
   isClientAuthoritative,
 }) => {
   const { t, i18n } = useTranslation('accounts')
-  const locale = i18n.language as AppLocale
+  const locale = i18n.language
   const suffix = accountKey(account)
   const { hasPermission } = useAuthStore()
   const [classifyOpen, setClassifyOpen] = useState(false)
