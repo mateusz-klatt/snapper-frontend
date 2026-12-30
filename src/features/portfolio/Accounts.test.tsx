@@ -491,4 +491,54 @@ describe('Accounts', () => {
     expect(inheritedCells[2]).toHaveTextContent(/^N\/A$/)
     expect(inheritedCells[3]).toHaveTextContent(/^N\/A$/)
   })
+
+  it('keeps open positions visible when mark_price or funding is null and formats ticker marks', () => {
+    mockAccounts(
+      [
+        makeState({
+          exchange: 'kraken_futures',
+          position_status: 'observed',
+          open_positions: [
+            {
+              symbol: 'ETH-USD-PERP',
+              side: 'sell',
+              size: 0.001,
+              entry_price: 1536.1,
+              mark_price: null,
+              mark_source: null,
+              unrealized_pnl: -0.0012,
+              unrealized_funding: null,
+              timestamp: '2026-12-30T01:17:00Z',
+            },
+            {
+              symbol: 'BTC-USD-PERP',
+              side: 'buy',
+              size: 0.002,
+              entry_price: 60000,
+              mark_price: 60500,
+              mark_source: 'futures_ticker',
+              unrealized_pnl: 1,
+              unrealized_funding: 0,
+              timestamp: '2026-12-30T01:17:00Z',
+            },
+          ],
+          position_observed_at: '2026-12-30T01:17:00Z',
+        }),
+      ],
+      false,
+      FIXED_NOW
+    )
+    render(<Accounts />)
+
+    const ethRow = screen.getByTestId('account-position-w-1-kraken_futures-live-ETH-USD-PERP')
+    const btcRow = screen.getByTestId('account-position-w-1-kraken_futures-live-BTC-USD-PERP')
+    const ethCells = ethRow.querySelectorAll('td')
+    const btcCells = btcRow.querySelectorAll('td')
+
+    expect(ethCells[4]).toHaveTextContent('Mark unavailable')
+    expect(ethCells[4]).toHaveAttribute('data-mark-source', 'unavailable')
+    expect(ethCells[6]).toHaveTextContent('N/A')
+    expect(btcCells[4]).toHaveAttribute('data-mark-source', 'futures_ticker')
+    expect(btcCells[4]).toHaveTextContent('60,500')
+  })
 })

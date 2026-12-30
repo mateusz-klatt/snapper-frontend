@@ -693,9 +693,10 @@ export type Components = {
             side: string;
             size: number;
             entry_price: number;
-            mark_price: number;
+            mark_price?: number | null | undefined;
+            mark_source?: string | null | undefined;
             unrealized_pnl: number;
-            unrealized_funding: number;
+            unrealized_funding?: number | null | undefined;
             timestamp: string;
         };
         AdminAiReviewItem: {

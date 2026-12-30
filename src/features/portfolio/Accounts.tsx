@@ -149,8 +149,10 @@ const PositionsTable: React.FC<Readonly<PositionsTableProps>> = ({
   suffix,
   exchange,
 }) => {
-  const { t, i18n } = useTranslation('accounts')
+  const { t, i18n } = useTranslation(['accounts', 'positions'])
   const locale = intlLocaleFromLanguage(i18n.language)
+  const noValue = t('noValue')
+  const markUnavailableLabel = t('positions:timeline.incompleteness.reasons.mark_unavailable')
 
   if (positions == null || positions.length === 0) {
     return (
@@ -189,11 +191,15 @@ const PositionsTable: React.FC<Readonly<PositionsTableProps>> = ({
             positions.flatMap(row => {
               const rowDisplay = readDisplayFields(row)
 
-              return [row.entry_price, row.mark_price].map(price =>
-                priceFractionDigits(price, {
-                  priceDecimals: rowDisplay.priceDecimals,
-                  exchange,
-                })
+              return [row.entry_price, row.mark_price].flatMap(price =>
+                price == null
+                  ? []
+                  : [
+                      priceFractionDigits(price, {
+                        priceDecimals: rowDisplay.priceDecimals,
+                        exchange,
+                      }),
+                    ]
               )
             })
           )
@@ -208,22 +214,28 @@ const PositionsTable: React.FC<Readonly<PositionsTableProps>> = ({
             priceDecimals: display.priceDecimals,
             fractionDigits: priceDigits,
           })
-          const markPrice = formatPrice(entry.mark_price, {
-            locale,
-            exchange,
-            priceDecimals: display.priceDecimals,
-            fractionDigits: priceDigits,
-          })
+          const markPrice =
+            entry.mark_price == null
+              ? null
+              : formatPrice(entry.mark_price, {
+                  locale,
+                  exchange,
+                  priceDecimals: display.priceDecimals,
+                  fractionDigits: priceDigits,
+                })
           const unrealized = formatMoney(entry.unrealized_pnl, {
             locale,
             currency: quote,
             signDisplay: 'exceptZero',
           })
-          const funding = formatMoney(entry.unrealized_funding, {
-            locale,
-            currency: quote,
-            signDisplay: 'exceptZero',
-          })
+          const funding =
+            entry.unrealized_funding == null
+              ? null
+              : formatMoney(entry.unrealized_funding, {
+                  locale,
+                  currency: quote,
+                  signDisplay: 'exceptZero',
+                })
 
           return (
             <tr key={entry.symbol} data-testid={`account-position-${suffix}-${entry.symbol}`}>
@@ -235,14 +247,27 @@ const PositionsTable: React.FC<Readonly<PositionsTableProps>> = ({
               <td className='py-1 pr-4'>
                 <NumericValue formatted={entryPrice} />
               </td>
-              <td className='py-1 pr-4'>
-                <NumericValue formatted={markPrice} />
+              <td className='py-1 pr-4' data-mark-source={entry.mark_source ?? 'unavailable'}>
+                {markPrice == null ? (
+                  <span className='font-sans text-muted-600'>{markUnavailableLabel}</span>
+                ) : (
+                  <NumericValue formatted={markPrice} />
+                )}
               </td>
               <td className={clsx('py-1 pr-4', TONE_CLASS[signedTone(unrealized)])}>
                 <NumericValue formatted={unrealized} />
               </td>
-              <td className={clsx('py-1', TONE_CLASS[signedTone(funding)])}>
-                <NumericValue formatted={funding} />
+              <td
+                className={clsx(
+                  'py-1',
+                  funding == null ? 'text-muted-500' : TONE_CLASS[signedTone(funding)]
+                )}
+              >
+                {funding == null ? (
+                  <span className='font-sans'>{noValue}</span>
+                ) : (
+                  <NumericValue formatted={funding} />
+                )}
               </td>
             </tr>
           )
