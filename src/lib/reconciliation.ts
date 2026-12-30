@@ -39,8 +39,11 @@ type MarginIncompleteReason =
   | 'incompleteLedgerHistory'
   | 'checkIncomplete'
   | 'ledgerEvidenceConflict'
+  | 'tradeBalanceUnavailable'
 
+const tradeBalanceUnavailableError = 'trade_balance_unavailable'
 const marginIncompleteReasons = new Map<string, MarginIncompleteReason>([
+  [tradeBalanceUnavailableError, 'tradeBalanceUnavailable'],
   ['awaiting_closing_capture', 'awaitingClosingCapture'],
   ['cash_loan_baseline_missing', 'borrowingVerification'],
   ['cash_loan_observation_expired', 'borrowingVerification'],
@@ -189,8 +192,19 @@ export const deriveReconciliation = (
           return { displayStatus: 'unverified', method, openDriftMismatchCount: null }
       }
 
-    case 'stale':
-      return { displayStatus: 'stale', method, openDriftMismatchCount: null }
+    case 'stale': {
+      const tradeBalanceUnavailable =
+        reconciliation.method === 'margin_ledger_replay' &&
+        reconciliation.error === tradeBalanceUnavailableError
+
+      return {
+        displayStatus: 'stale',
+        method,
+        openDriftMismatchCount: null,
+        ...(tradeBalanceUnavailable ? { incompleteReason: 'tradeBalanceUnavailable' } : {}),
+      }
+    }
+
     case 'clock_error':
       return { displayStatus: 'clockError', method, openDriftMismatchCount: null }
     case 'corrupt':
