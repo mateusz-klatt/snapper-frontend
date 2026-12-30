@@ -15,8 +15,16 @@ import {
   type ClassifiedFuturesKeeperError,
 } from '../../lib/api/futures-keeper'
 import { formatDateTime } from '../../lib/dateFormat'
+import {
+  isLookupOnlyOpenReplay,
+  matchesKeeperAccount,
+  openLookupAvailableAt,
+  useFuturesKeeperCloseAttempt,
+  useFuturesKeeperOpenAttempt,
+} from '../../lib/futuresKeeperAttempt'
 import { LABEL_TONES } from '../../lib/labelTones'
 import { canOperateFuturesKeeperLive } from '../../lib/liveSafetyTruth'
+import { useAppStore } from '../../stores/app'
 import { useAuth } from '../../stores/auth'
 import type { AppLocale } from '../../i18n/types'
 import type {
@@ -133,6 +141,7 @@ const BindingSummary: React.FC<{
 }
 
 interface ScopedCloseCardProps {
+  readonly ownerId: string
   readonly openRequest: FuturesKeeperRequestView
   readonly binding: FuturesKeeperBindingView | null
   readonly webEnabled: boolean
@@ -141,6 +150,7 @@ interface ScopedCloseCardProps {
 }
 
 const ScopedCloseCard: React.FC<ScopedCloseCardProps> = ({
+  ownerId,
   openRequest,
   binding,
   webEnabled,
@@ -149,40 +159,54 @@ const ScopedCloseCard: React.FC<ScopedCloseCardProps> = ({
 }) => {
   const { t } = useTranslation('orders')
   const closeMutation = useSubmitFuturesKeeperLiveClose()
+  const closeJournal = useFuturesKeeperCloseAttempt(ownerId, openRequest.public_id)
   const pinSignature = `${bindingKey(binding)}:${openRequest.public_id}`
   const [confirmSignature, setConfirmSignature] = useState<string | null>(null)
-  const [idempotencyKey, setIdempotencyKey] = useState<string>(() => uuidv4())
   const [feedback, setFeedback] = useState<{
     readonly tone: 'status' | 'alert'
     readonly text: string
   } | null>(null)
 
   const confirmedClose = confirmSignature === pinSignature
-  const activeBinding =
+  const canConfirmClose =
     webEnabled &&
     binding !== null &&
-    !hasActiveCloseChild &&
-    confirmedClose &&
+    closeJournal.available &&
+    (closeJournal.attempt === null ||
+      matchesKeeperAccount(closeJournal.attempt.binding, binding)) &&
     !closeMutation.isPending
-      ? binding
-      : null
+  const activeBinding = canConfirmClose && !hasActiveCloseChild && confirmedClose ? binding : null
 
   const handleCloseSubmit = async (pinnedBinding: FuturesKeeperBindingView) => {
-    setFeedback(null)
-
-    try {
-      const receipt = await closeMutation.mutateAsync({
+    const previous = closeJournal.attempt
+    const attempt = previous ?? {
+      binding: pinnedBinding,
+      body: {
         wallet_public_id: pinnedBinding.wallet_public_id,
         credential_public_id: pinnedBinding.credential_public_id,
         credential_timestamp: pinnedBinding.credential_timestamp,
         identity_proof_public_id: pinnedBinding.identity_proof_public_id,
         parent_open_public_id: openRequest.public_id,
-        idempotency_key: idempotencyKey,
-        confirmed_close: true,
+        idempotency_key: uuidv4(),
+        confirmed_close: true as const,
+      },
+    }
+
+    if (!closeJournal.begin(attempt)) return
+
+    setFeedback(null)
+    let resolved = false
+
+    try {
+      const receipt = await closeMutation.mutateAsync({
+        ...attempt.body,
+        credential_public_id: pinnedBinding.credential_public_id,
+        credential_timestamp: pinnedBinding.credential_timestamp,
+        identity_proof_public_id: pinnedBinding.identity_proof_public_id,
       })
 
+      resolved = true
       setConfirmSignature(null)
-      setIdempotencyKey(uuidv4())
       setFeedback({
         tone: 'status',
         text: t('futuresKeeper.close.accepted', {
@@ -194,17 +218,23 @@ const ScopedCloseCard: React.FC<ScopedCloseCardProps> = ({
     } catch (error: unknown) {
       const classified = classifyFuturesKeeperError(error)
 
-      if (classified.kind !== 'unknown_outcome') {
-        setIdempotencyKey(uuidv4())
-      }
+      resolved = previous === null && classified.kind !== 'unknown_outcome'
 
       setConfirmSignature(null)
       setFeedback({
         tone: 'alert',
         text: formatActionError(classified, t),
       })
+    } finally {
+      closeJournal.end(attempt, resolved)
     }
   }
+
+  const closeFeedback =
+    feedback ??
+    ((!closeJournal.available || closeJournal.attempt !== null) && !closeMutation.isPending
+      ? { tone: 'alert' as const, text: t('futuresKeeper.errors.unknown_outcome') }
+      : null)
 
   return (
     <div className='mt-3 space-y-2 rounded-lg border border-dark-600 bg-alpine-50 p-3'>
@@ -216,7 +246,7 @@ const ScopedCloseCard: React.FC<ScopedCloseCardProps> = ({
             <input
               type='checkbox'
               checked={confirmedClose}
-              disabled={!webEnabled || binding === null || closeMutation.isPending}
+              disabled={!canConfirmClose}
               onChange={event => setConfirmSignature(event.target.checked ? pinSignature : null)}
               className='mt-0.5'
             />
@@ -242,15 +272,15 @@ const ScopedCloseCard: React.FC<ScopedCloseCardProps> = ({
           </button>
         </>
       )}
-      {feedback !== null && (
+      {closeFeedback !== null && (
         <p
-          role={feedback.tone}
+          role={closeFeedback.tone}
           className={clsx(
             'text-xs font-medium',
-            feedback.tone === 'alert' ? 'text-loss-700' : 'text-alpine-900'
+            closeFeedback.tone === 'alert' ? 'text-loss-700' : 'text-alpine-900'
           )}
         >
-          {feedback.text}
+          {closeFeedback.text}
         </p>
       )}
     </div>
@@ -258,13 +288,14 @@ const ScopedCloseCard: React.FC<ScopedCloseCardProps> = ({
 }
 
 const RequestRowCard: React.FC<{
+  readonly ownerId: string
   readonly request: FuturesKeeperRequestView
   readonly binding: FuturesKeeperBindingView | null
   readonly webEnabled: boolean
   readonly activeCloseParents: ReadonlySet<string>
   readonly onTrack: (publicId: string) => void
   readonly onSubmitted: (request: FuturesKeeperRequestView) => void
-}> = ({ request, binding, webEnabled, activeCloseParents, onTrack, onSubmitted }) => {
+}> = ({ ownerId, request, binding, webEnabled, activeCloseParents, onTrack, onSubmitted }) => {
   const { t, i18n } = useTranslation('orders')
   const locale = i18n.language as AppLocale
 
@@ -324,6 +355,7 @@ const RequestRowCard: React.FC<{
       </div>
       {request.action === 'open' && request.status === 'open' && (
         <ScopedCloseCard
+          ownerId={ownerId}
           openRequest={request}
           binding={binding}
           webEnabled={webEnabled}
@@ -340,29 +372,66 @@ const RequestRowCard: React.FC<{
  * view exclusively for an active human owner outside time travel.
  */
 export const FuturesKeeperLivePanel: React.FC = () => {
-  const { t, i18n } = useTranslation('orders')
   const { isAuthenticated, user } = useAuth()
   const readOnly = useIsReadOnly()
-  const canOperate = !readOnly && canOperateFuturesKeeperLive(isAuthenticated, user)
+  const walletPublicId = useAppStore(state => state.currentWalletPublicId)
 
-  const stateQuery = useFuturesKeeperOwnerState()
+  if (readOnly || user === null || !canOperateFuturesKeeperLive(isAuthenticated, user)) {
+    return null
+  }
+
+  return (
+    <OwnerPanel
+      key={`${user.public_id}:${walletPublicId ?? 'auto'}`}
+      ownerId={user.public_id}
+      walletPublicId={walletPublicId}
+    />
+  )
+}
+
+const OwnerPanel: React.FC<{
+  readonly ownerId: string
+  readonly walletPublicId: string | null
+}> = ({ ownerId, walletPublicId }) => {
+  const { t, i18n } = useTranslation('orders')
+  const stateQuery = useFuturesKeeperOwnerState(walletPublicId)
   const openMutation = useSubmitFuturesKeeperLiveOpen()
+  const openJournal = useFuturesKeeperOpenAttempt(ownerId)
+  const pendingOpen = openJournal.attempt
+  const scopedPendingOpen =
+    walletPublicId === null || pendingOpen?.binding.wallet_public_id === walletPublicId
+      ? pendingOpen
+      : null
   const [trackedRequestId, setTrackedRequestId] = useState<string | null>(null)
   const trackedQuery = useFuturesKeeperLiveRequest(trackedRequestId)
 
-  const [selectedInstrument, setSelectedInstrument] = useState<KeeperInstrument>('BTC-USD-PERP')
-  const [side, setSide] = useState<KeeperSide>('buy')
-  const [sizeText, setSizeText] = useState<string | null>(null)
-  const [referencePriceText, setReferencePriceText] = useState<string>('')
-  const [validForSecondsText, setValidForSecondsText] = useState<string>('300')
+  const [selectedInstrument, setSelectedInstrument] = useState<KeeperInstrument>(
+    () => scopedPendingOpen?.body.instrument ?? 'BTC-USD-PERP'
+  )
+  const [side, setSide] = useState<KeeperSide>(() => scopedPendingOpen?.body.side ?? 'buy')
+  const [sizeText, setSizeText] = useState<string | null>(
+    () => scopedPendingOpen?.body.size ?? null
+  )
+  const [referencePriceText, setReferencePriceText] = useState<string>(
+    () => scopedPendingOpen?.body.reference_price ?? ''
+  )
+  const [validForSecondsText, setValidForSecondsText] = useState<string>(() =>
+    String(scopedPendingOpen?.body.valid_for_seconds ?? 300)
+  )
   const [confirmSignature, setConfirmSignature] = useState<string | null>(null)
-  const [openIdempotencyKey, setOpenIdempotencyKey] = useState<string>(() => uuidv4())
   const [openFeedback, setOpenFeedback] = useState<{
     readonly tone: 'status' | 'alert'
     readonly text: string
   } | null>(null)
 
-  const state = stateQuery.data
+  const returnedState = stateQuery.data
+  const returnedBinding = returnedState?.binding ?? null
+  const state =
+    walletPublicId !== null &&
+    returnedBinding !== null &&
+    returnedBinding.wallet_public_id !== walletPublicId
+      ? undefined
+      : returnedState
   const contracts = state?.contracts ?? []
   const selectedContract =
     contracts.find(item => item.instrument === selectedInstrument) ?? contracts[0] ?? null
@@ -421,11 +490,17 @@ export const FuturesKeeperLivePanel: React.FC = () => {
     return ids
   }, [state])
 
-  if (!canOperate) {
-    return null
-  }
-
   const openStateReady = stateQuery.isSuccess && stateQuery.fetchStatus === 'idle'
+  const openEditable = openJournal.available && pendingOpen === null && !openMutation.isPending
+  const recoverableOpen =
+    pendingOpen !== null &&
+    openStateReady &&
+    state?.web_enabled &&
+    matchesKeeperAccount(pendingOpen.binding, binding) &&
+    isLookupOnlyOpenReplay(pendingOpen, state.server_time) &&
+    !openMutation.isPending
+      ? pendingOpen
+      : null
   const openBlockedByContract =
     selectedContract === null ||
     !selectedContract.configured ||
@@ -433,6 +508,7 @@ export const FuturesKeeperLivePanel: React.FC = () => {
     selectedContract.has_open_round ||
     selectedContract.loss_limit_reached
   const activeOpenBinding =
+    openEditable &&
     openStateReady &&
     state !== undefined &&
     state.web_enabled &&
@@ -445,45 +521,53 @@ export const FuturesKeeperLivePanel: React.FC = () => {
     parsedPrice !== null &&
     !notionalExceedsCap &&
     validForOk &&
-    confirmedRealMoney &&
-    !openMutation.isPending
+    confirmedRealMoney
       ? { binding, contract: selectedContract }
       : null
 
   const onEditOpenPayload = (apply: () => void) => {
+    if (!openEditable) return
+
     apply()
     setConfirmSignature(null)
-    setOpenIdempotencyKey(uuidv4())
     setOpenFeedback(null)
   }
 
   const handleOpenSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
 
-    if (activeOpenBinding === null) {
-      return
-    }
+    const newAttempt =
+      activeOpenBinding === null
+        ? null
+        : {
+            binding: activeOpenBinding.binding,
+            body: {
+              wallet_public_id: activeOpenBinding.binding.wallet_public_id,
+              credential_public_id: activeOpenBinding.binding.credential_public_id,
+              credential_timestamp: activeOpenBinding.binding.credential_timestamp,
+              identity_proof_public_id: activeOpenBinding.binding.identity_proof_public_id,
+              instrument: activeOpenBinding.contract.instrument,
+              side,
+              size: effectiveSize.trim(),
+              reference_price: referencePriceText.trim(),
+              reference_price_at: new Date().toISOString(),
+              idempotency_key: uuidv4(),
+              valid_for_seconds: parsedValidFor,
+              confirmed_real_money: true as const,
+            },
+          }
+    const attempt = recoverableOpen ?? newAttempt
+
+    if (attempt === null || !openJournal.begin(attempt)) return
 
     setOpenFeedback(null)
+    let resolved = false
 
     try {
-      const receipt = await openMutation.mutateAsync({
-        wallet_public_id: activeOpenBinding.binding.wallet_public_id,
-        credential_public_id: activeOpenBinding.binding.credential_public_id,
-        credential_timestamp: activeOpenBinding.binding.credential_timestamp,
-        identity_proof_public_id: activeOpenBinding.binding.identity_proof_public_id,
-        instrument: activeOpenBinding.contract.instrument,
-        side,
-        size: effectiveSize.trim(),
-        reference_price: referencePriceText.trim(),
-        reference_price_at: new Date().toISOString(),
-        idempotency_key: openIdempotencyKey,
-        valid_for_seconds: parsedValidFor,
-        confirmed_real_money: true,
-      })
+      const receipt = await openMutation.mutateAsync(attempt.body)
 
+      resolved = true
       setConfirmSignature(null)
-      setOpenIdempotencyKey(uuidv4())
       setTrackedRequestId(receipt.request.public_id)
       setOpenFeedback({
         tone: 'status',
@@ -495,18 +579,26 @@ export const FuturesKeeperLivePanel: React.FC = () => {
     } catch (error: unknown) {
       const classified = classifyFuturesKeeperError(error)
 
-      if (classified.kind !== 'unknown_outcome') {
-        setOpenIdempotencyKey(uuidv4())
-      }
+      resolved =
+        recoverableOpen === null
+          ? classified.kind !== 'unknown_outcome'
+          : classified.kind === 'stale_reference_price' || classified.kind === 'binding_stale'
 
       setConfirmSignature(null)
       setOpenFeedback({
         tone: 'alert',
         text: formatActionError(classified, t),
       })
+    } finally {
+      openJournal.end(attempt, resolved)
     }
   }
 
+  const visibleOpenFeedback =
+    openFeedback ??
+    ((!openJournal.available || pendingOpen !== null) && !openMutation.isPending
+      ? { tone: 'alert' as const, text: t('futuresKeeper.errors.unknown_outcome') }
+      : null)
   const locale = i18n.language as AppLocale
 
   return (
@@ -645,7 +737,10 @@ export const FuturesKeeperLivePanel: React.FC = () => {
                 )}
 
               <form onSubmit={event => void handleOpenSubmit(event)} className='space-y-3 pt-1'>
-                <div className='grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5'>
+                <fieldset
+                  disabled={!openEditable}
+                  className='grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5'
+                >
                   <label className='space-y-1 text-xs'>
                     <span className='block text-muted-500'>{t('futuresKeeper.open.contract')}</span>
                     <select
@@ -721,7 +816,7 @@ export const FuturesKeeperLivePanel: React.FC = () => {
                       className='w-full rounded-lg border border-dark-600 bg-alpine-50 px-2.5 py-1.5 font-mono text-xs text-alpine-900'
                     />
                   </label>
-                </div>
+                </fieldset>
 
                 {estimatedNotional !== null && (
                   <p
@@ -746,10 +841,7 @@ export const FuturesKeeperLivePanel: React.FC = () => {
                     type='checkbox'
                     checked={confirmedRealMoney}
                     disabled={
-                      !openStateReady ||
-                      !state.web_enabled ||
-                      binding === null ||
-                      openMutation.isPending
+                      !openEditable || !openStateReady || !state.web_enabled || binding === null
                     }
                     onChange={event =>
                       setConfirmSignature(event.target.checked ? openSignature : null)
@@ -761,26 +853,40 @@ export const FuturesKeeperLivePanel: React.FC = () => {
 
                 <button
                   type='submit'
-                  disabled={activeOpenBinding === null}
+                  disabled={activeOpenBinding === null && recoverableOpen === null}
                   data-testid='futures-keeper-open-submit'
                   className='rounded-lg bg-primary-600 px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-50'
                 >
                   {openMutation.isPending
                     ? t('futuresKeeper.open.submitting')
-                    : t('futuresKeeper.open.submit')}
+                    : pendingOpen === null
+                      ? t('futuresKeeper.open.submit')
+                      : t('futuresKeeper.requests.checkStatus')}
                 </button>
 
-                {openFeedback !== null && (
+                {visibleOpenFeedback !== null && (
                   <p
-                    role={openFeedback.tone}
+                    role={visibleOpenFeedback.tone}
                     className={clsx(
                       'text-xs font-medium',
-                      openFeedback.tone === 'alert' ? 'text-loss-700' : 'text-alpine-900'
+                      visibleOpenFeedback.tone === 'alert' ? 'text-loss-700' : 'text-alpine-900'
                     )}
                   >
-                    {openFeedback.text}
+                    {visibleOpenFeedback.text}
                   </p>
                 )}
+
+                {pendingOpen !== null &&
+                  matchesKeeperAccount(pendingOpen.binding, binding) &&
+                  !isLookupOnlyOpenReplay(pendingOpen, state.server_time) && (
+                    <p className='text-xs text-muted-500'>
+                      {t('futuresKeeper.requests.checkStatus')}
+                      {' · '}
+                      <time dateTime={openLookupAvailableAt(pendingOpen).toISOString()}>
+                        {formatDateTime(openLookupAvailableAt(pendingOpen), locale)}
+                      </time>
+                    </p>
+                  )}
               </form>
             </div>
           )}
@@ -807,6 +913,7 @@ export const FuturesKeeperLivePanel: React.FC = () => {
                 {displayedRequests.map(item => (
                   <RequestRowCard
                     key={item.public_id}
+                    ownerId={ownerId}
                     request={item}
                     binding={binding}
                     webEnabled={state.web_enabled}

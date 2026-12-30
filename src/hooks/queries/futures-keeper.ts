@@ -38,7 +38,7 @@ export const useFuturesKeeperOwnerState = (walletPublicId?: string | null) => {
   const authorized = !readOnly && canOperateFuturesKeeperLive(isAuthenticated, user)
 
   const query = useQuery({
-    queryKey: queryKeys.futuresKeeperOwnerState(walletPublicId),
+    queryKey: [...queryKeys.futuresKeeperOwnerState(walletPublicId), user?.public_id ?? null],
     queryFn: ({ signal }) => getFuturesKeeperOwnerState(walletPublicId, signal),
     enabled: authorized,
     networkMode: 'always',
@@ -72,7 +72,7 @@ export const useFuturesKeeperLiveRequest = (requestPublicId: string | null) => {
     !readOnly && canOperateFuturesKeeperLive(isAuthenticated, user) && requestPublicId !== null
 
   const query = useQuery({
-    queryKey: queryKeys.futuresKeeperRequest(requestPublicId),
+    queryKey: [...queryKeys.futuresKeeperRequest(requestPublicId), user?.public_id ?? null],
     queryFn: ({ signal }) => getFuturesKeeperLiveRequest(requestPublicId as string, signal),
     enabled: authorized,
     networkMode: 'always',

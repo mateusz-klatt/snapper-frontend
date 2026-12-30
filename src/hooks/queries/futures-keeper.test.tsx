@@ -178,6 +178,21 @@ describe('futures-keeper query hooks', () => {
 
     expect(delegateResult.current.authorized).toBe(false)
     expect(stateSpy).not.toHaveBeenCalled()
+
+    authState.user = null
+    const requestSpy = vi.spyOn(keeperApi, 'getFuturesKeeperLiveRequest')
+    const { result: signedOut } = renderHook(
+      () => ({
+        state: useFuturesKeeperOwnerState(),
+        request: useFuturesKeeperLiveRequest(REQUEST_ID),
+      }),
+      { wrapper }
+    )
+
+    expect(signedOut.current.state.authorized).toBe(false)
+    expect(signedOut.current.request.authorized).toBe(false)
+    expect(stateSpy).not.toHaveBeenCalled()
+    expect(requestSpy).not.toHaveBeenCalled()
   })
 
   it('loads owner state and adapts polling cadence to active requests', async () => {
@@ -191,10 +206,10 @@ describe('futures-keeper query hooks', () => {
     await waitFor(() => expect(result.current.isSuccess).toBe(true))
     expect(spy).toHaveBeenCalledTimes(1)
 
-    const idleInterval = readRefetchInterval(
-      queryClient,
-      queryKeys.futuresKeeperOwnerState(undefined)
-    )
+    const idleInterval = readRefetchInterval(queryClient, [
+      ...queryKeys.futuresKeeperOwnerState(undefined),
+      OWNER_USER.public_id,
+    ])
 
     expect(idleInterval({ state: { data: makeState(0) } })).toBe(FUTURES_KEEPER_IDLE_POLL_MS)
     expect(idleInterval({ state: { data: makeState(1) } })).toBe(FUTURES_KEEPER_ACTIVE_POLL_MS)
@@ -204,10 +219,10 @@ describe('futures-keeper query hooks', () => {
     const { queryClient: disabledClient, wrapper: disabledWrapper } = createWrapper()
 
     renderHook(() => useFuturesKeeperOwnerState(), { wrapper: disabledWrapper })
-    const disabledInterval = readRefetchInterval(
-      disabledClient,
-      queryKeys.futuresKeeperOwnerState(undefined)
-    )
+    const disabledInterval = readRefetchInterval(disabledClient, [
+      ...queryKeys.futuresKeeperOwnerState(undefined),
+      OWNER_USER.public_id,
+    ])
 
     expect(disabledInterval({ state: { data: makeState(1) } })).toBe(false)
   })
@@ -218,7 +233,10 @@ describe('futures-keeper query hooks', () => {
     const { result } = renderHook(() => useFuturesKeeperLiveRequest(REQUEST_ID), { wrapper })
 
     await waitFor(() => expect(result.current.data?.request.status).toBe('open'))
-    const reqInterval = readRefetchInterval(queryClient, queryKeys.futuresKeeperRequest(REQUEST_ID))
+    const reqInterval = readRefetchInterval(queryClient, [
+      ...queryKeys.futuresKeeperRequest(REQUEST_ID),
+      OWNER_USER.public_id,
+    ])
 
     expect(reqInterval({ state: { data: makeReceipt('open') } })).toBe(
       FUTURES_KEEPER_ACTIVE_POLL_MS
@@ -228,7 +246,10 @@ describe('futures-keeper query hooks', () => {
     const { queryClient: nullClient, wrapper: nullWrapper } = createWrapper()
 
     renderHook(() => useFuturesKeeperLiveRequest(null), { wrapper: nullWrapper })
-    const nullInterval = readRefetchInterval(nullClient, queryKeys.futuresKeeperRequest(null))
+    const nullInterval = readRefetchInterval(nullClient, [
+      ...queryKeys.futuresKeeperRequest(null),
+      OWNER_USER.public_id,
+    ])
 
     expect(nullInterval({ state: { data: makeReceipt('open') } })).toBe(false)
   })
