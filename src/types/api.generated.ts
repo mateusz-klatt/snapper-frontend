@@ -9355,7 +9355,7 @@ export interface Operations {
             query?: {
                 operator_public_id?: string | null | undefined;
                 wallet_public_id?: string | null | undefined;
-                include_optional_position_marks?: boolean | undefined;
+                include_optional_position_marks?: boolean;
             };
             header?: never;
             path?: never;

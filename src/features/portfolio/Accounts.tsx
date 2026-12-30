@@ -24,7 +24,6 @@ import {
   signedTone,
 } from '../../lib/numberFormat'
 import { quoteCurrency } from '../positions/instrumentQuote'
-import type { AppLocale } from '../../i18n/types'
 import { Permission } from '../../types/permissions.generated'
 import { AccountTruthBadge } from './AccountTruthBadge'
 import { ReconciliationBadge } from './ReconciliationBadge'
@@ -46,7 +45,7 @@ const accountKey = (account: PortfolioAccountState): string =>
  * Format an ISO timestamp string, falling back to the raw value if it is not a
  * parseable date (defensive — a malformed timestamp must never crash the row).
  */
-const formatTimestamp = (value: string, locale: AppLocale): string => {
+const formatTimestamp = (value: string, locale: string): string => {
   const date = new Date(value)
 
   return Number.isNaN(date.getTime()) ? value : formatDateTime(date, locale)
@@ -303,7 +302,7 @@ const AccountCard: React.FC<Readonly<AccountCardProps>> = ({
   isClientAuthoritative,
 }) => {
   const { t, i18n } = useTranslation('accounts')
-  const locale = i18n.language as AppLocale
+  const locale = i18n.language
   const suffix = accountKey(account)
   const { hasPermission } = useAuthStore()
   const [classifyOpen, setClassifyOpen] = useState(false)

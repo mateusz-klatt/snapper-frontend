@@ -523,6 +523,18 @@ describe('Accounts', () => {
               unrealized_funding: 0,
               timestamp: '2026-12-30T01:17:00Z',
             },
+            {
+              symbol: 'SOL-USD-PERP',
+              side: 'buy',
+              size: 0.1,
+              entry_price: 150,
+              mark_price: 150,
+              mark_source: 'futures_ticker',
+              mark_as_of: null,
+              unrealized_pnl: 0,
+              unrealized_funding: 0,
+              timestamp: '2026-12-30T01:17:00Z',
+            },
           ],
           position_observed_at: '2026-12-30T01:17:00Z',
         }),
@@ -546,7 +558,11 @@ describe('Accounts', () => {
     const badge = screen.getByTestId(
       'account-position-mark-source-w-1-kraken_futures-live-BTC-USD-PERP'
     )
+
     expect(badge).toHaveTextContent('Market Data')
     expect(badge).toHaveTextContent('Mark as of')
+    expect(
+      screen.getByTestId('account-position-mark-source-w-1-kraken_futures-live-SOL-USD-PERP')
+    ).toHaveTextContent(/^Market Data$/)
   })
 })
