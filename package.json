@@ -55,7 +55,7 @@
   "dependencies": {
     "@radix-ui/react-popover": "^1.5.1",
     "@radix-ui/react-select": "^2.5.3",
-    "@tanstack/react-query": "^5.108.11",
+    "@tanstack/react-query": "^5.109.0",
     "clsx": "^2.1.1",
     "country-flag-emoji-polyfill": "^0.1.10",
     "i18next": "^27.2.17",
@@ -93,14 +93,14 @@
     "jsdom": "^31.3.0",
     "json-schema-to-typescript": "^17.0.2",
     "json-schema-to-zod": "^2.8.1",
-    "knip": "^6.58.0",
+    "knip": "^6.59.0",
     "openapi-typescript": "^7.13.0",
     "postcss": "^8.5.35",
     "prettier": "^3.10.3",
     "puppeteer": "^26.3.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.77.0",
+    "typescript-eslint": "^8.78.0",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"
   }
