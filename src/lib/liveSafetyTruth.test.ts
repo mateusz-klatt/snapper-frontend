@@ -707,12 +707,18 @@ describe('liveSafetyTruth', () => {
       effective_permissions: [...ROLE_PERMISSIONS.admin],
     })
 
-    it('permits only an active human admin holding operate:futures_keeper_live', () => {
+    it('permits only an active human holding operate:futures_keeper_live', () => {
       expect(canOperateFuturesKeeperLive(true, owner)).toBe(true)
       expect(canOperateFuturesKeeperLive(false, owner)).toBe(false)
       expect(canOperateFuturesKeeperLive(true, null)).toBe(false)
       expect(canOperateFuturesKeeperLive(true, { ...owner, is_active: false })).toBe(false)
-      expect(canOperateFuturesKeeperLive(true, { ...owner, role: 'operator' })).toBe(false)
+      expect(
+        canOperateFuturesKeeperLive(true, {
+          ...owner,
+          role: 'operator',
+          effective_permissions: [...ROLE_PERMISSIONS.operator],
+        })
+      ).toBe(false)
       expect(canOperateFuturesKeeperLive(true, { ...owner, delegate_public_id: 'del-1' })).toBe(
         false
       )

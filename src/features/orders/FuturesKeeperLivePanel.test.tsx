@@ -11,7 +11,7 @@ import type {
   FuturesKeeperRequestView,
   UserProfile,
 } from '../../types/api'
-import { Permission } from '../../types/permissions.generated'
+import { Permission, ROLE_PERMISSIONS } from '../../types/permissions.generated'
 
 const authState: { isAuthenticated: boolean; user: UserProfile | null } = {
   isAuthenticated: true,
@@ -170,7 +170,11 @@ describe('FuturesKeeperLivePanel', () => {
   it('renders nothing for non-owner, delegate, or time-travel sessions', () => {
     const spy = vi.spyOn(keeperApi, 'getFuturesKeeperOwnerState')
 
-    authState.user = { ...OWNER_USER, role: 'operator' }
+    authState.user = {
+      ...OWNER_USER,
+      role: 'operator',
+      effective_permissions: [...ROLE_PERMISSIONS.operator],
+    }
     const { container, unmount } = renderPanel()
 
     expect(container).toBeEmptyDOMElement()
