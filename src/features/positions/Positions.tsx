@@ -198,10 +198,15 @@ const PositionRow: React.FC<PositionRowProps> = ({
   const canAttach = showLiveProtectiveState && canCreateOrders
   const attachable = position.averagePrice != null
   const liveKrakenSpot = isLiveKrakenSpot(position)
-  const canCloseShortSpot =
-    canCreateOrders && !isTimeTraveling && liveKrakenSpot && side === 'SHORT'
-  const showLeveragedLongHint =
-    canCreateOrders && !isTimeTraveling && liveKrakenSpot && side === 'LONG'
+  const financing = liveKrakenSpot ? (position.financing ?? 'unknown') : 'unknown'
+  const showSpotHints = canCreateOrders && !isTimeTraveling && liveKrakenSpot
+  const canCloseShortSpot = showSpotHints && financing === 'leverage' && side === 'SHORT'
+  const showLeveragedLongHint = showSpotHints && financing === 'leverage' && side === 'LONG'
+  const showCashLongHint = showSpotHints && financing === 'cash' && side === 'LONG'
+  let financingLabel: string | null = null
+
+  if (financing === 'cash') financingLabel = t('row.financingCash')
+  if (financing === 'leverage') financingLabel = t('row.financingMargin')
 
   return (
     <div
@@ -219,6 +224,14 @@ const PositionRow: React.FC<PositionRowProps> = ({
           >
             {side}
           </span>
+          {financingLabel !== null && (
+            <span
+              className={clsx('rounded-full px-2 py-1 text-xs font-medium', LABEL_TONES.neutral)}
+              data-testid={`position-financing-${suffix}`}
+            >
+              {financingLabel}
+            </span>
+          )}
           {showLiveProtectiveState && (
             <TrailingStopBadge
               cyclePublicId={position.positionCyclePublicId as string}
@@ -349,6 +362,11 @@ const PositionRow: React.FC<PositionRowProps> = ({
       {showLeveragedLongHint && (
         <p className='mt-3 text-xs text-muted-500' data-testid={`leveraged-long-note-${suffix}`}>
           {t('row.leveragedLongCloseHint')}
+        </p>
+      )}
+      {showCashLongHint && (
+        <p className='mt-3 text-xs text-muted-500' data-testid={`cash-long-note-${suffix}`}>
+          {t('row.cashLongCloseHint')}
         </p>
       )}
       {position.timestamp && (

@@ -237,7 +237,10 @@
     "mark": "Precio de marca",
     "noValue": "N/D",
     "closePositionButton": "Cerrar posición",
-    "leveragedLongCloseHint": "Para cerrar una posición larga con apalancamiento en Kraken Spot, abre Nueva orden manual con Venta, apalancamiento 2x y «Solo reducción»."
+    "leveragedLongCloseHint": "Para cerrar una posición larga con apalancamiento en Kraken Spot, abre Nueva orden manual con Venta, apalancamiento 2x y «Solo reducción».",
+    "cashLongCloseHint": "Esta es una tenencia en Kraken Spot sin apalancamiento. Para venderla, abre Nueva orden manual con Venta, sin apalancamiento y sin «Solo reducción».",
+    "financingCash": "Efectivo",
+    "financingMargin": "Margen"
   },
   "empty": {
     "title": "Sin posiciones abiertas",

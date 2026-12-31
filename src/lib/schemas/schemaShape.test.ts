@@ -54,6 +54,7 @@ const position = (publicId: string, instrument: string) => ({
   quantity: publicId === 'btc' ? 0.3 : 1,
   realized_pnl: 0,
   wallet_public_id: 'wallet',
+  financing: 'unknown' as const,
 })
 
 describe('schema path stability', () => {

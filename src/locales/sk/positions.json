@@ -237,7 +237,10 @@
     "mark": "Referenčná cena",
     "noValue": "Nie je k dispozícii",
     "closePositionButton": "Uzavrieť pozíciu",
-    "leveragedLongCloseHint": "Na uzavretie dlhej pozície s pákou na Kraken Spot otvorte Nový manuálny pokyn so stranou Predaj, pákou 2x a «Iba redukcia»."
+    "leveragedLongCloseHint": "Na uzavretie dlhej pozície s pákou na Kraken Spot otvorte Nový manuálny pokyn so stranou Predaj, pákou 2x a «Iba redukcia».",
+    "cashLongCloseHint": "Toto je držba na Kraken Spot bez páky. Na predaj otvorte Nový manuálny pokyn so stranou Predaj, bez páky a bez «Iba redukcia».",
+    "financingCash": "Hotovosť",
+    "financingMargin": "Marža"
   },
   "empty": {
     "title": "Žiadne otvorené pozície",

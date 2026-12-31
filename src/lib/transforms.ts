@@ -317,6 +317,7 @@ export function positionFromAPI(api: PositionData): Position {
       markStale: api.mark_stale ?? false,
       sourceVenueEventId: api.source_venue_event_id ?? null,
       positionCyclePublicId: api.position_cycle_public_id ?? null,
+      financing: api.financing,
     },
     api
   )

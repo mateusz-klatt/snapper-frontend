@@ -237,7 +237,10 @@
     "mark": "Markpris",
     "noValue": "saknas",
     "closePositionButton": "Stäng position",
-    "leveragedLongCloseHint": "För att stänga en belånad lång Kraken Spot-position öppnar du Ny manuell order med Sälj, 2x hävstång och «Reduce-only»."
+    "leveragedLongCloseHint": "För att stänga en belånad lång Kraken Spot-position öppnar du Ny manuell order med Sälj, 2x hävstång och «Reduce-only».",
+    "cashLongCloseHint": "Detta är ett Kraken Spot-innehav utan hävstång. För att sälja det öppnar du Ny manuell order med Sälj, utan hävstång och utan «Reduce-only».",
+    "financingCash": "Kontant",
+    "financingMargin": "Marginal"
   },
   "empty": {
     "title": "Inga öppna positioner",

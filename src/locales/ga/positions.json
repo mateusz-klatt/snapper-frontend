@@ -237,7 +237,10 @@
     "mark": "Praghas marcála",
     "noValue": "Níl ar fáil",
     "closePositionButton": "Dún suíomh",
-    "leveragedLongCloseHint": "Chun suíomh fada giaráilte Kraken Spot a dhúnadh, oscail Ordú Láimhe Nua le Díol, giaráil 2x, agus «Laghdú Amháin»."
+    "leveragedLongCloseHint": "Chun suíomh fada giaráilte Kraken Spot a dhúnadh, oscail Ordú Láimhe Nua le Díol, giaráil 2x, agus «Laghdú Amháin».",
+    "cashLongCloseHint": "Is sealúchas Kraken Spot gan giaráil é seo. Chun é a dhíol, oscail Ordú Láimhe Nua le Díol, gan giaráil, agus gan «Laghdú Amháin».",
+    "financingCash": "Airgead",
+    "financingMargin": "Corrlach"
   },
   "empty": {
     "title": "Níl aon suíomh oscailte",

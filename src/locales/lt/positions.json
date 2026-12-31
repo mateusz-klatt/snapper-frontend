@@ -237,7 +237,10 @@
     "mark": "Orientacinė kaina",
     "noValue": "Nėra duomenų",
     "closePositionButton": "Uždaryti poziciją",
-    "leveragedLongCloseHint": "Norėdami uždaryti ilgąją Kraken Spot poziciją su svertu, atidarykite Naujas rankinis pavedimas su Pardavimas, 2x svertu ir «Tik mažinimas»."
+    "leveragedLongCloseHint": "Norėdami uždaryti ilgąją Kraken Spot poziciją su svertu, atidarykite Naujas rankinis pavedimas su Pardavimas, 2x svertu ir «Tik mažinimas».",
+    "cashLongCloseHint": "Tai Kraken Spot turtas be sverto. Norėdami jį parduoti, atidarykite Naujas rankinis pavedimas su Pardavimas, be sverto ir be «Tik mažinimas».",
+    "financingCash": "Grynieji",
+    "financingMargin": "Marža"
   },
   "empty": {
     "title": "Atvirų pozicijų nėra",
