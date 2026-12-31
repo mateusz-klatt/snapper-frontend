@@ -63,6 +63,38 @@
   "unplaced": {
     "title": "過去24小時內未提交成功的訂單"
   },
+  "futuresRounds": {
+    "title": "期貨循環輪次",
+    "notice": "唯讀。這些訂單由期貨循環自行下達，因此不能像手動訂單那樣取消。",
+    "readOnly": "唯讀",
+    "loading": "正在載入期貨循環輪次…",
+    "error": "無法載入期貨循環輪次。",
+    "empty": "過去 30 天內沒有期貨循環輪次。",
+    "initiator": {
+      "strategy": "策略",
+      "operator": "操作員"
+    },
+    "mode": {
+      "live": "實盤",
+      "dry_run": "演練"
+    },
+    "outcome": {
+      "in_progress": "進行中",
+      "closed": "已平倉",
+      "unknown": "結果未知",
+      "not_opened": "未開倉"
+    },
+    "size": "數量",
+    "entry": "開倉價",
+    "exit": "平倉價",
+    "fee": "手續費",
+    "feeEstimated": "估算",
+    "result": "結果",
+    "unknown": "未知",
+    "opened": "開始",
+    "finished": "結束",
+    "updated": "更新"
+  },
   "executionCard": {
     "orderNumber": "訂單 #{{orderId}}",
     "filled": "已成交",

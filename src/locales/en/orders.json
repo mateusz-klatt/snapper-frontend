@@ -63,6 +63,38 @@
   "unplaced": {
     "title": "Not placed in the last 24 hours"
   },
+  "futuresRounds": {
+    "title": "Futures loop rounds",
+    "notice": "Read only. The futures loop placed these orders itself, so they can't be canceled like manual orders.",
+    "readOnly": "Read only",
+    "loading": "Loading futures loop rounds…",
+    "error": "Futures loop rounds could not be loaded.",
+    "empty": "No futures loop rounds in the last 30 days.",
+    "initiator": {
+      "strategy": "Strategy",
+      "operator": "Operator"
+    },
+    "mode": {
+      "live": "Live",
+      "dry_run": "Rehearsal"
+    },
+    "outcome": {
+      "in_progress": "In progress",
+      "closed": "Closed",
+      "unknown": "Result unknown",
+      "not_opened": "Not opened"
+    },
+    "size": "Size",
+    "entry": "Entry",
+    "exit": "Exit",
+    "fee": "Fee",
+    "feeEstimated": "estimated",
+    "result": "Result",
+    "unknown": "Unknown",
+    "opened": "Opened",
+    "finished": "Finished",
+    "updated": "Updated"
+  },
   "executionCard": {
     "orderNumber": "Order #{{orderId}}",
     "filled": "FILLED",

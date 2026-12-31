@@ -5,6 +5,7 @@ import { useOrders, useExecutions, useCancelOrder } from '../../hooks/queries/or
 import { NewOrderModal } from './NewOrderModal'
 import { OrderProposals } from './OrderProposals'
 import { UnplacedOrders } from './UnplacedOrders'
+import { FuturesKeeperRounds } from './FuturesKeeperRounds'
 import { canonicalOrderStatus } from './orderStatus'
 import type { Order, Execution } from '../../types/entities'
 import { OrderCardSkeleton } from '../../components/Skeleton'
@@ -477,6 +478,7 @@ export const Orders: React.FC = () => {
           <>
             <OrderProposals />
             <UnplacedOrders />
+            <FuturesKeeperRounds />
             {ordersLoading && (
               <div className='space-y-3'>
                 <OrderCardSkeleton />

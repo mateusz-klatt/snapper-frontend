@@ -7,6 +7,7 @@ import {
   OrderProposalListResponseSchema,
   OrderProposalResponseSchema,
   UnplacedOrderListResponseSchema,
+  FuturesKeeperRoundListResponseSchema,
 } from '../schemas/api.generated.zod'
 import type {
   OrderListResponse,
@@ -15,6 +16,7 @@ import type {
   OrderProposalListResponse,
   OrderProposalResponse,
   UnplacedOrderListResponse,
+  FuturesKeeperRoundListResponse,
 } from '../../types/api'
 
 export async function getOrders(
@@ -46,6 +48,17 @@ export async function getUnplacedOrders(): Promise<UnplacedOrderListResponse> {
   const data = await apiClient.getJSON('/api/orders/not-placed')
 
   return validateResponse(data, UnplacedOrderListResponseSchema, '/orders/not-placed')
+}
+
+/** Read-only rounds of the futures loop, which keeps its own journal outside the order list. */
+export async function getFuturesKeeperRounds(): Promise<FuturesKeeperRoundListResponse> {
+  const data = await apiClient.getJSON('/api/orders/futures-keeper-rounds')
+
+  return validateResponse(
+    data,
+    FuturesKeeperRoundListResponseSchema,
+    '/orders/futures-keeper-rounds'
+  )
 }
 
 export async function getOrderProposals(): Promise<OrderProposalListResponse> {

@@ -63,6 +63,38 @@
   "unplaced": {
     "title": "過去24時間に発注されなかった注文"
   },
+  "futuresRounds": {
+    "title": "先物ループのラウンド",
+    "notice": "閲覧のみ。これらの注文は先物ループ自身が発注したため、手動注文のようにキャンセルできません。",
+    "readOnly": "閲覧のみ",
+    "loading": "先物ループのラウンドを読み込み中…",
+    "error": "先物ループのラウンドを読み込めませんでした。",
+    "empty": "過去30日間に先物ループのラウンドはありません。",
+    "initiator": {
+      "strategy": "戦略",
+      "operator": "オペレーター"
+    },
+    "mode": {
+      "live": "ライブ",
+      "dry_run": "リハーサル"
+    },
+    "outcome": {
+      "in_progress": "進行中",
+      "closed": "決済済み",
+      "unknown": "結果不明",
+      "not_opened": "未建玉"
+    },
+    "size": "数量",
+    "entry": "エントリー",
+    "exit": "エグジット",
+    "fee": "手数料",
+    "feeEstimated": "推定",
+    "result": "結果",
+    "unknown": "不明",
+    "opened": "開始",
+    "finished": "終了",
+    "updated": "更新"
+  },
   "executionCard": {
     "orderNumber": "注文 #{{orderId}}",
     "filled": "約定済み",

@@ -63,6 +63,38 @@
   "unplaced": {
     "title": "Neplasate în ultimele 24 de ore"
   },
+  "futuresRounds": {
+    "title": "Rundele buclei de futures",
+    "notice": "Doar citire. Bucla de futures a plasat singură aceste ordine, așa că nu pot fi anulate ca ordinele manuale.",
+    "readOnly": "Doar citire",
+    "loading": "Se încarcă rundele buclei de futures…",
+    "error": "Rundele buclei de futures nu au putut fi încărcate.",
+    "empty": "Nicio rundă a buclei de futures în ultimele 30 de zile.",
+    "initiator": {
+      "strategy": "Strategie",
+      "operator": "Operator"
+    },
+    "mode": {
+      "live": "Real",
+      "dry_run": "Repetiție"
+    },
+    "outcome": {
+      "in_progress": "În desfășurare",
+      "closed": "Închisă",
+      "unknown": "Rezultat necunoscut",
+      "not_opened": "Nedeschisă"
+    },
+    "size": "Mărime",
+    "entry": "Intrare",
+    "exit": "Ieșire",
+    "fee": "Comision",
+    "feeEstimated": "estimat",
+    "result": "Rezultat",
+    "unknown": "Necunoscut",
+    "opened": "Deschisă",
+    "finished": "Încheiată",
+    "updated": "Actualizată"
+  },
   "executionCard": {
     "orderNumber": "Ordin #{{orderId}}",
     "filled": "EXECUTAT",

@@ -839,6 +839,44 @@ export const FreshnessFailureReasonSchema =
     Components['schemas']['FreshnessFailureReason']
   >
 
+const _FuturesKeeperRoundRawSchema = z
+  .object({
+    source: z.literal('futures_keeper'),
+    cancelable: z.boolean(),
+    exchange: z.literal('kraken_futures'),
+    round_public_id: z.string(),
+    wallet_public_id: z.string(),
+    mode: z.enum(['live', 'dry_run']),
+    instrument: z.string(),
+    trading_day: z.string(),
+    round_number: z.number().int(),
+    initiator: z.enum(['strategy', 'operator']),
+    side: z.enum(['buy', 'sell']),
+    size: z.string(),
+    opened_size: z.string(),
+    closed_size: z.string(),
+    held_size: z.string(),
+    entry_price: z.string().nullable(),
+    exit_price: z.string().nullable(),
+    fee_usd: z.string(),
+    fee_source: z.enum(['recorded', 'estimated', 'none']),
+    result_usd: z.string().nullable(),
+    outcome: z.enum(['in_progress', 'closed', 'unknown', 'not_opened']),
+    opened_at: z.iso.datetime(),
+    ends_at: z.iso.datetime(),
+    last_order_at: z.iso.datetime(),
+    finished_at: z.iso.datetime().nullable(),
+    updated_at: z.iso.datetime(),
+    opening_orders: z.number().int(),
+    closing_orders: z.number().int(),
+    is_overdue: z.boolean(),
+  })
+  .strict()
+
+export const FuturesKeeperRoundSchema = _FuturesKeeperRoundRawSchema as unknown as z.ZodType<
+  Components['schemas']['FuturesKeeperRound']
+>
+
 const _FxExclusionReasonRawSchema = z.literal('fx_venue_not_selected')
 
 export const FxExclusionReasonSchema = _FxExclusionReasonRawSchema as unknown as z.ZodType<
@@ -3410,6 +3448,24 @@ const _FrontMonthResponseRawSchema = z
 export const FrontMonthResponseSchema = _FrontMonthResponseRawSchema as unknown as z.ZodType<
   Components['schemas']['FrontMonthResponse']
 >
+
+const _FuturesKeeperRoundListResponseRawSchema = z
+  .object({
+    type: z.literal('futures_keeper_round_list'),
+    sequence_id: z.number().int(),
+    public_id: z.string(),
+    timestamp: z.iso.datetime(),
+    session_id: z.string(),
+    topic: z.string().nullable().optional(),
+    payload: z.array(FuturesKeeperRoundSchema),
+    count: z.number().int(),
+  })
+  .strict()
+
+export const FuturesKeeperRoundListResponseSchema =
+  _FuturesKeeperRoundListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['FuturesKeeperRoundListResponse']
+  >
 
 const _ExcludedMarketSnapshotFxInstrumentRawSchema = z
   .object({
@@ -7274,6 +7330,7 @@ export type ExecutionPlanData = Components['schemas']['ExecutionPlanData']
 export type FeatureFlagsPayload = Components['schemas']['FeatureFlagsPayload']
 export type FreshnessFailureReason = Components['schemas']['FreshnessFailureReason']
 export type FrontMonthData = Components['schemas']['FrontMonthData']
+export type FuturesKeeperRound = Components['schemas']['FuturesKeeperRound']
 export type FxExclusionReason = Components['schemas']['FxExclusionReason']
 export type FxShadowPinMetrics = Components['schemas']['FxShadowPinMetrics']
 export type GapStats = Components['schemas']['GapStats']
@@ -7456,6 +7513,7 @@ export type ExecutionPlanResponse = Components['schemas']['ExecutionPlanResponse
 export type FeatureFlagsResponse = Components['schemas']['FeatureFlagsResponse']
 export type MarketSnapshotFreshnessItem = Components['schemas']['MarketSnapshotFreshnessItem']
 export type FrontMonthResponse = Components['schemas']['FrontMonthResponse']
+export type FuturesKeeperRoundListResponse = Components['schemas']['FuturesKeeperRoundListResponse']
 export type ExcludedMarketSnapshotFxInstrument =
   Components['schemas']['ExcludedMarketSnapshotFxInstrument']
 export type GapDetectionStats = Components['schemas']['GapDetectionStats']

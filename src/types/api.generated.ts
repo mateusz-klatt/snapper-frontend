@@ -81,6 +81,7 @@ type OpenApiOperationGetExchangeInstrumentsDetailApiExchangesExchangeInstruments
 type OpenApiOperationGetExchangesApiExchangesGet = Operations["get_exchanges_api_exchanges_get"];
 type OpenApiOperationGetExecutionsApiExecutionsGet = Operations["get_executions_api_executions_get"];
 type OpenApiOperationGetFrontMonthApiUnderlyingsTickerFrontMonthGet = Operations["_get_front_month_api_underlyings__ticker__front_month_get"];
+type OpenApiOperationGetFuturesKeeperRoundsApiOrdersFuturesKeeperRoundsGet = Operations["get_futures_keeper_rounds_api_orders_futures_keeper_rounds_get"];
 type OpenApiOperationGetInstrumentCapabilitiesApiInstrumentCapabilitiesGet = Operations["get_instrument_capabilities_api_instrument_capabilities_get"];
 type OpenApiOperationGetLiveHaltStatusApiLiveHaltStatusGet = Operations["get_live_halt_status_api_live_halt_status_get"];
 type OpenApiOperationGetLiveLossStatusApiLiveLossStatusGet = Operations["get_live_loss_status_api_live_loss_status_get"];
@@ -408,6 +409,9 @@ export type Paths = {
     }>;
     "/api/orders/not-placed": OpenApiPathItem<{
         get: OpenApiOperationGetUnplacedOrdersApiOrdersNotPlacedGet;
+    }>;
+    "/api/orders/futures-keeper-rounds": OpenApiPathItem<{
+        get: OpenApiOperationGetFuturesKeeperRoundsApiOrdersFuturesKeeperRoundsGet;
     }>;
     "/api/orders": OpenApiPathItem<{
         get: OpenApiOperationGetOrdersApiOrdersGet;
@@ -2042,6 +2046,47 @@ export type Components = {
             session_id: string;
             topic?: string | null | undefined;
             payload: Components["schemas"]["FrontMonthData"];
+        };
+        FuturesKeeperRound: {
+            source: "futures_keeper";
+            cancelable: false;
+            exchange: "kraken_futures";
+            round_public_id: string;
+            wallet_public_id: string;
+            mode: "live" | "dry_run";
+            instrument: string;
+            trading_day: string;
+            round_number: number;
+            initiator: "strategy" | "operator";
+            side: Side;
+            size: string;
+            opened_size: string;
+            closed_size: string;
+            held_size: string;
+            entry_price: string | null;
+            exit_price: string | null;
+            fee_usd: string;
+            fee_source: "recorded" | "estimated" | "none";
+            result_usd: string | null;
+            outcome: "in_progress" | "closed" | "unknown" | "not_opened";
+            opened_at: string;
+            ends_at: string;
+            last_order_at: string;
+            finished_at: string | null;
+            updated_at: string;
+            opening_orders: number;
+            closing_orders: number;
+            is_overdue: boolean;
+        };
+        FuturesKeeperRoundListResponse: {
+            type: "futures_keeper_round_list";
+            sequence_id: number;
+            public_id: string;
+            timestamp: string;
+            session_id: string;
+            topic?: string | null | undefined;
+            payload: Components["schemas"]["FuturesKeeperRound"][];
+            count: number;
         };
         FxExclusionReason: "fx_venue_not_selected";
         FxShadowPinMetrics: {
@@ -7095,6 +7140,39 @@ export interface Operations {
                 };
                 content: {
                     "application/json": Components["schemas"]["UnplacedOrderListResponse"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_futures_keeper_rounds_api_orders_futures_keeper_rounds_get: {
+        parameters: {
+            query?: {
+                operator_public_id?: string | null | undefined;
+                wallet_public_id?: string | null | undefined;
+                mode?: ("live" | "dry_run") | null | undefined;
+                days?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["FuturesKeeperRoundListResponse"];
                 };
             };
             422: {

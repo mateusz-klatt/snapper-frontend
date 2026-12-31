@@ -63,6 +63,38 @@
   "unplaced": {
     "title": "Niezłożone w ciągu ostatnich 24 godzin"
   },
+  "futuresRounds": {
+    "title": "Rundy pętli kontraktów terminowych",
+    "notice": "Tylko do odczytu. Te zlecenia złożyła sama pętla kontraktów terminowych, więc nie można ich anulować jak zleceń ręcznych.",
+    "readOnly": "Tylko odczyt",
+    "loading": "Wczytywanie rund pętli kontraktów terminowych…",
+    "error": "Nie udało się wczytać rund pętli kontraktów terminowych.",
+    "empty": "Brak rund pętli kontraktów terminowych w ostatnich 30 dniach.",
+    "initiator": {
+      "strategy": "Strategia",
+      "operator": "Operator"
+    },
+    "mode": {
+      "live": "Na żywo",
+      "dry_run": "Próba"
+    },
+    "outcome": {
+      "in_progress": "W toku",
+      "closed": "Zamknięta",
+      "unknown": "Wynik nieznany",
+      "not_opened": "Nie otwarta"
+    },
+    "size": "Wielkość",
+    "entry": "Wejście",
+    "exit": "Wyjście",
+    "fee": "Opłata",
+    "feeEstimated": "szacunkowa",
+    "result": "Wynik",
+    "unknown": "Nieznane",
+    "opened": "Otwarta",
+    "finished": "Zakończona",
+    "updated": "Zaktualizowana"
+  },
   "executionCard": {
     "orderNumber": "Zlecenie #{{orderId}}",
     "filled": "ZREALIZOWANE",
