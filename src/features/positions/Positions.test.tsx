@@ -989,6 +989,7 @@ describe('Positions', () => {
       exchange: 'kraken',
       mode: 'live',
       quantity: -0.0025,
+      financing: 'leverage',
     })
     const spotLong = makePosition({
       publicId: 'pos-long',
@@ -996,6 +997,7 @@ describe('Positions', () => {
       exchange: 'kraken',
       mode: 'live',
       quantity: 0.5,
+      financing: 'leverage',
     })
     const paperShort = makePosition({
       publicId: 'pos-paper',
@@ -1066,6 +1068,7 @@ describe('Positions', () => {
       exchange: 'kraken',
       mode: 'live',
       quantity: -0.5,
+      financing: 'leverage',
     })
     const spotLong = makePosition({
       publicId: 'pos-long',
@@ -1073,6 +1076,7 @@ describe('Positions', () => {
       exchange: 'kraken',
       mode: 'live',
       quantity: 1,
+      financing: 'leverage',
     })
     const { usePositions } = await import('../../hooks/queries/positions')
 
@@ -1094,6 +1098,7 @@ describe('Positions', () => {
       exchange: 'kraken',
       mode: 'live',
       quantity: -0.5,
+      financing: 'leverage',
     })
     const { usePositions } = await import('../../hooks/queries/positions')
 
@@ -1108,5 +1113,143 @@ describe('Positions', () => {
     mockHasPermission.mockReturnValue(false)
     fireEvent.click(closeBtn)
     expect(screen.queryByTestId('mock-close-position-modal')).not.toBeInTheDocument()
+  })
+
+  it('shows the cash note and a Cash label, never the 2x note, on a cash Kraken Spot long', async () => {
+    const cashLong = makePosition({
+      instrument: 'BTC-EUR',
+      exchange: 'kraken',
+      mode: 'live',
+      quantity: 0.01,
+      financing: 'cash',
+    })
+    const { usePositions } = await import('../../hooks/queries/positions')
+
+    vi.mocked(usePositions).mockReturnValue({ data: [cashLong], isLoading: false } as never)
+
+    renderWithProviders(<Positions />)
+
+    expect(screen.getByTestId('cash-long-note-BTC-EUR-kraken-live')).toHaveTextContent(
+      'This is a Kraken Spot holding without leverage. To sell it, open New Order with Sell, no leverage, and without Reduce Only.'
+    )
+    expect(screen.getByTestId('position-financing-BTC-EUR-kraken-live')).toHaveTextContent('Cash')
+    expect(screen.queryByTestId('leveraged-long-note-BTC-EUR-kraken-live')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('close-position-BTC-EUR-kraken-live')).not.toBeInTheDocument()
+  })
+
+  it('shows the 2x note and a Margin label, never the cash note, on a leveraged Kraken Spot long', async () => {
+    const marginLong = makePosition({
+      instrument: 'BTC-EUR',
+      exchange: 'kraken',
+      mode: 'live',
+      quantity: 0.01,
+      financing: 'leverage',
+    })
+    const { usePositions } = await import('../../hooks/queries/positions')
+
+    vi.mocked(usePositions).mockReturnValue({ data: [marginLong], isLoading: false } as never)
+
+    renderWithProviders(<Positions />)
+
+    expect(screen.getByTestId('leveraged-long-note-BTC-EUR-kraken-live')).toHaveTextContent(
+      /2x leverage, and Reduce Only/i
+    )
+    expect(screen.getByTestId('position-financing-BTC-EUR-kraken-live')).toHaveTextContent('Margin')
+    expect(screen.queryByTestId('cash-long-note-BTC-EUR-kraken-live')).not.toBeInTheDocument()
+  })
+
+  it('shows no note, no label, and no Close position when financing is unknown or absent', async () => {
+    const unknownLong = makePosition({
+      instrument: 'BTC-EUR',
+      exchange: 'kraken',
+      mode: 'live',
+      quantity: 0.01,
+      financing: 'unknown',
+    })
+    const absentLong = makePosition({
+      publicId: 'pos-absent',
+      instrument: 'ETH-EUR',
+      exchange: 'kraken',
+      mode: 'live',
+      quantity: 0.5,
+    })
+    const unknownShort = makePosition({
+      publicId: 'pos-short',
+      instrument: 'SOL-EUR',
+      exchange: 'kraken',
+      mode: 'live',
+      quantity: -2,
+      financing: 'unknown',
+    })
+    const { usePositions } = await import('../../hooks/queries/positions')
+
+    vi.mocked(usePositions).mockReturnValue({
+      data: [unknownLong, absentLong, unknownShort],
+      isLoading: false,
+    } as never)
+
+    renderWithProviders(<Positions />)
+
+    for (const suffix of ['BTC-EUR-kraken-live', 'ETH-EUR-kraken-live', 'SOL-EUR-kraken-live']) {
+      expect(screen.queryByTestId(`leveraged-long-note-${suffix}`)).not.toBeInTheDocument()
+      expect(screen.queryByTestId(`cash-long-note-${suffix}`)).not.toBeInTheDocument()
+      expect(screen.queryByTestId(`position-financing-${suffix}`)).not.toBeInTheDocument()
+      expect(screen.queryByTestId(`close-position-${suffix}`)).not.toBeInTheDocument()
+    }
+  })
+
+  it('ignores financing outside live Kraken Spot and hides notes but keeps the label without order permission', async () => {
+    const paperLong = makePosition({
+      instrument: 'BTC-EUR',
+      exchange: 'kraken',
+      mode: 'paper',
+      quantity: 0.01,
+      financing: 'cash',
+    })
+    const cashLong = makePosition({
+      publicId: 'pos-cash',
+      instrument: 'ETH-EUR',
+      exchange: 'kraken',
+      mode: 'live',
+      quantity: 0.5,
+      financing: 'cash',
+    })
+    const { usePositions } = await import('../../hooks/queries/positions')
+
+    vi.mocked(usePositions).mockReturnValue({
+      data: [paperLong, cashLong],
+      isLoading: false,
+    } as never)
+    mockHasPermission.mockReturnValue(false)
+
+    renderWithProviders(<Positions />)
+
+    expect(screen.queryByTestId('position-financing-BTC-EUR-kraken-paper')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('cash-long-note-BTC-EUR-kraken-paper')).not.toBeInTheDocument()
+    expect(screen.getByTestId('position-financing-ETH-EUR-kraken-live')).toHaveTextContent('Cash')
+    expect(screen.queryByTestId('cash-long-note-ETH-EUR-kraken-live')).not.toBeInTheDocument()
+  })
+
+  it('renders the cash note and label in Polish', async () => {
+    await i18n.changeLanguage('pl')
+    const cashLong = makePosition({
+      instrument: 'BTC-EUR',
+      exchange: 'kraken',
+      mode: 'live',
+      quantity: 0.01,
+      financing: 'cash',
+    })
+    const { usePositions } = await import('../../hooks/queries/positions')
+
+    vi.mocked(usePositions).mockReturnValue({ data: [cashLong], isLoading: false } as never)
+
+    renderWithProviders(<Positions />)
+
+    expect(screen.getByTestId('cash-long-note-BTC-EUR-kraken-live')).toHaveTextContent(
+      'bez dźwigni i bez opcji Tylko redukcja'
+    )
+    expect(screen.getByTestId('position-financing-BTC-EUR-kraken-live')).toHaveTextContent(
+      'Gotówka'
+    )
   })
 })

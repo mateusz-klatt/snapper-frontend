@@ -237,7 +237,10 @@
     "mark": "Referentna cena",
     "noValue": "Nije dostupno",
     "closePositionButton": "Zatvori poziciju",
-    "leveragedLongCloseHint": "Za zatvaranje duge pozicije sa polugom na Kraken Spotu otvorite Novi ručni nalog sa Prodaja, polugom 2x i «Samo smanjenje»."
+    "leveragedLongCloseHint": "Za zatvaranje duge pozicije sa polugom na Kraken Spotu otvorite Novi ručni nalog sa Prodaja, polugom 2x i «Samo smanjenje».",
+    "cashLongCloseHint": "Ovo je imovina na Kraken Spotu bez poluge. Da je prodate, otvorite Novi ručni nalog sa Prodaja, bez poluge i bez «Samo smanjenje».",
+    "financingCash": "Gotovina",
+    "financingMargin": "Marža"
   },
   "empty": {
     "title": "Nema otvorenih pozicija",

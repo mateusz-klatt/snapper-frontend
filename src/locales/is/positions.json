@@ -237,7 +237,10 @@
     "mark": "Viðmiðunarverð",
     "noValue": "Ekki tiltækt",
     "closePositionButton": "Loka stöðu",
-    "leveragedLongCloseHint": "Til að loka vogaðri Kraken Spot long-stöðu skaltu opna Ný handvirk fyrirmæli með Sala, 2x vogun og «Aðeins minnka»."
+    "leveragedLongCloseHint": "Til að loka vogaðri Kraken Spot long-stöðu skaltu opna Ný handvirk fyrirmæli með Sala, 2x vogun og «Aðeins minnka».",
+    "cashLongCloseHint": "Þetta er Kraken Spot-eign án vogunar. Til að selja hana skaltu opna Ný handvirk fyrirmæli með Sala, án vogunar og án «Aðeins minnka».",
+    "financingCash": "Reiðufé",
+    "financingMargin": "Framlegð"
   },
   "empty": {
     "title": "Engar opnar stöður",

@@ -3134,6 +3134,7 @@ export type Components = {
             position_cycle_public_id?: string | null | undefined;
             wallet_public_id: string;
             can_protect?: boolean | null | undefined;
+            financing: "cash" | "leverage" | "unknown";
         };
         PositionDisplayFields: {
             is_dust?: boolean;

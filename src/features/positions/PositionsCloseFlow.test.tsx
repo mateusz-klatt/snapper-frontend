@@ -120,6 +120,7 @@ const apiShortPosition = (overrides: Partial<PositionData> = {}): PositionData =
   unrealized_pnl: 40,
   realized_pnl: 0,
   wallet_public_id: 'wallet-live-2',
+  financing: 'leverage',
   ...overrides,
 })
 

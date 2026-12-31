@@ -237,7 +237,10 @@
     "mark": "Çmim reference",
     "noValue": "Nuk ka të dhëna",
     "closePositionButton": "Mbyll pozicionin",
-    "leveragedLongCloseHint": "Për të mbyllur një pozicion të gjatë me levë në Kraken Spot, hap Urdhër manual i ri me Shitje, levë 2x dhe «Vetëm reduktim»."
+    "leveragedLongCloseHint": "Për të mbyllur një pozicion të gjatë me levë në Kraken Spot, hap Urdhër manual i ri me Shitje, levë 2x dhe «Vetëm reduktim».",
+    "cashLongCloseHint": "Ky është një zotërim në Kraken Spot pa levë. Për ta shitur, hap Urdhër manual i ri me Shitje, pa levë dhe pa «Vetëm reduktim».",
+    "financingCash": "Para në dorë",
+    "financingMargin": "Marzh"
   },
   "empty": {
     "title": "Nuk ka pozicione të hapura",

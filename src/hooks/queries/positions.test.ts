@@ -83,6 +83,7 @@ const positionFixture = (overrides: Partial<PositionData> = {}): PositionData =>
   exchange: 'kraken',
   mode: 'paper',
   wallet_public_id: 'wallet-1',
+  financing: 'unknown',
   quantity: 1,
   average_price: 100,
   mark_price: 120,

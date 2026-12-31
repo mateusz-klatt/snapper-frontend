@@ -237,7 +237,10 @@
     "mark": "Mark-hinta",
     "noValue": "ei tietoa",
     "closePositionButton": "Sulje positio",
-    "leveragedLongCloseHint": "Sulje vivutettu Kraken Spot -long-positio avaamalla Uusi manuaalinen toimeksianto: Myynti, 2x vipuvaikutus ja «Vain pienennys»."
+    "leveragedLongCloseHint": "Sulje vivutettu Kraken Spot -long-positio avaamalla Uusi manuaalinen toimeksianto: Myynti, 2x vipuvaikutus ja «Vain pienennys».",
+    "cashLongCloseHint": "Tämä on Kraken Spot -omistus ilman vipuvaikutusta. Myy se avaamalla Uusi manuaalinen toimeksianto: Myynti, ilman vipuvaikutusta ja ilman «Vain pienennys».",
+    "financingCash": "Käteinen",
+    "financingMargin": "Marginaali"
   },
   "empty": {
     "title": "Ei avoimia positioita",

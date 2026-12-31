@@ -237,7 +237,10 @@
     "mark": "マーク価格",
     "noValue": "なし",
     "closePositionButton": "ポジションを決済",
-    "leveragedLongCloseHint": "Kraken Spot のレバレッジ付きロングを決済するには、新規手動注文で「売り」、2x レバレッジ、「決済専用」を指定してください。"
+    "leveragedLongCloseHint": "Kraken Spot のレバレッジ付きロングを決済するには、新規手動注文で「売り」、2x レバレッジ、「決済専用」を指定してください。",
+    "cashLongCloseHint": "これはレバレッジなしの Kraken Spot 保有資産です。売却するには、新規手動注文で「売り」を指定し、レバレッジと「決済専用」は指定しないでください。",
+    "financingCash": "現物",
+    "financingMargin": "証拠金"
   },
   "empty": {
     "title": "オープンポジションはありません",

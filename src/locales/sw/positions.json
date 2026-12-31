@@ -237,7 +237,10 @@
     "mark": "Bei ya marejeleo",
     "noValue": "Haipatikani",
     "closePositionButton": "Funga nafasi",
-    "leveragedLongCloseHint": "Kufunga nafasi ndefu yenye kiinua mtaji kwenye Kraken Spot, fungua Oda Mpya ya Manual ukiwa na Uza, kiinua mtaji 2x, na «Punguza Tu»."
+    "leveragedLongCloseHint": "Kufunga nafasi ndefu yenye kiinua mtaji kwenye Kraken Spot, fungua Oda Mpya ya Manual ukiwa na Uza, kiinua mtaji 2x, na «Punguza Tu».",
+    "cashLongCloseHint": "Hiki ni kiasi kinachoshikiliwa kwenye Kraken Spot bila kiinua mtaji. Kukiuza, fungua Oda Mpya ya Manual ukiwa na Uza, bila kiinua mtaji, na bila «Punguza Tu».",
+    "financingCash": "Pesa taslimu",
+    "financingMargin": "Margin"
   },
   "empty": {
     "title": "Hakuna nafasi zilizo wazi",

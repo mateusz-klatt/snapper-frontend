@@ -720,6 +720,7 @@ export interface Position {
   positionCyclePublicId?: string | null
   walletPublicId?: string
   canProtect?: boolean | null
+  financing?: 'cash' | 'leverage' | 'unknown'
   isDust?: boolean
   quantityDecimals?: number | null
   priceDecimals?: number | null

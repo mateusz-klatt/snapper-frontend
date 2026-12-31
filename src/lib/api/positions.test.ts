@@ -70,6 +70,7 @@ describe('positions API methods', () => {
             unrealized_pnl: 100,
             realized_pnl: 50,
             wallet_public_id: 'wallet-uuid-test',
+            financing: 'unknown',
           },
         ],
         count: 1,

@@ -237,7 +237,10 @@
     "mark": "Markpris",
     "noValue": "mangler",
     "closePositionButton": "Luk position",
-    "leveragedLongCloseHint": "For at lukke en gearet lang position på Kraken Spot skal du åbne Ny manuel ordre med Salg, 2x gearing og «Kun reduktion»."
+    "leveragedLongCloseHint": "For at lukke en gearet lang position på Kraken Spot skal du åbne Ny manuel ordre med Salg, 2x gearing og «Kun reduktion».",
+    "cashLongCloseHint": "Dette er en beholdning på Kraken Spot uden gearing. For at sælge den skal du åbne Ny manuel ordre med Salg, uden gearing og uden «Kun reduktion».",
+    "financingCash": "Kontant",
+    "financingMargin": "Margin"
   },
   "empty": {
     "title": "Ingen åbne positioner",

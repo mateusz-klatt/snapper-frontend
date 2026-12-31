@@ -237,7 +237,10 @@
     "mark": "Referenční cena",
     "noValue": "Není k dispozici",
     "closePositionButton": "Uzavřít pozici",
-    "leveragedLongCloseHint": "Pro uzavření dlouhé pozice s pákou na Kraken Spot otevřete Nový ruční pokyn se stranou Prodej, pákou 2x a «Pouze redukce»."
+    "leveragedLongCloseHint": "Pro uzavření dlouhé pozice s pákou na Kraken Spot otevřete Nový ruční pokyn se stranou Prodej, pákou 2x a «Pouze redukce».",
+    "cashLongCloseHint": "Toto je držba na Kraken Spot bez páky. Pro prodej otevřete Nový ruční pokyn se stranou Prodej, bez páky a bez «Pouze redukce».",
+    "financingCash": "Hotovost",
+    "financingMargin": "Marže"
   },
   "empty": {
     "title": "Žádné otevřené pozice",

@@ -237,7 +237,10 @@
     "mark": "מחיר ייחוס",
     "noValue": "לא זמין",
     "closePositionButton": "סגור פוזיציה",
-    "leveragedLongCloseHint": "כדי לסגור פוזיציית לונג ממונפת ב-Kraken Spot, פתח פקודה ידנית חדשה עם מכירה, מינוף 2x ו«הפחתה בלבד»."
+    "leveragedLongCloseHint": "כדי לסגור פוזיציית לונג ממונפת ב-Kraken Spot, פתח פקודה ידנית חדשה עם מכירה, מינוף 2x ו«הפחתה בלבד».",
+    "cashLongCloseHint": "זוהי אחזקה ב-Kraken Spot ללא מינוף. כדי למכור אותה, פתח פקודה ידנית חדשה עם מכירה, ללא מינוף וללא «הפחתה בלבד».",
+    "financingCash": "מזומן",
+    "financingMargin": "מרג'ין"
   },
   "empty": {
     "title": "אין פוזיציות פתוחות",

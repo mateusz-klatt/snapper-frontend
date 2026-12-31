@@ -237,7 +237,10 @@
     "mark": "Prix de référence",
     "noValue": "N/D",
     "closePositionButton": "Clôturer la position",
-    "leveragedLongCloseHint": "Pour clôturer une position longue avec levier sur Kraken Spot, ouvrez Nouvel ordre manuel avec Vente, levier 2x et «Réduction seule»."
+    "leveragedLongCloseHint": "Pour clôturer une position longue avec levier sur Kraken Spot, ouvrez Nouvel ordre manuel avec Vente, levier 2x et «Réduction seule».",
+    "cashLongCloseHint": "Il s'agit d'une détention sur Kraken Spot sans levier. Pour la vendre, ouvrez Nouvel ordre manuel avec Vente, sans levier et sans «Réduction seule».",
+    "financingCash": "Comptant",
+    "financingMargin": "Marge"
   },
   "empty": {
     "title": "Aucune position ouverte",

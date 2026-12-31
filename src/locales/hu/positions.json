@@ -237,7 +237,10 @@
     "mark": "Referenciaár",
     "noValue": "Nem érhető el",
     "closePositionButton": "Pozíció zárása",
-    "leveragedLongCloseHint": "Tőkeáttételes Kraken Spot long pozíció zárásához nyissa meg az Új kézi megbízást Eladás, 2x tőkeáttétel és «Csak csökkentés» opcióval."
+    "leveragedLongCloseHint": "Tőkeáttételes Kraken Spot long pozíció zárásához nyissa meg az Új kézi megbízást Eladás, 2x tőkeáttétel és «Csak csökkentés» opcióval.",
+    "cashLongCloseHint": "Ez egy tőkeáttétel nélküli Kraken Spot állomány. Eladásához nyissa meg az Új kézi megbízást Eladás opcióval, tőkeáttétel és «Csak csökkentés» nélkül.",
+    "financingCash": "Készpénz",
+    "financingMargin": "Margin"
   },
   "empty": {
     "title": "Nincsenek nyitott pozíciók",

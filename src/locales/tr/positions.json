@@ -237,7 +237,10 @@
     "mark": "Mark fiyatı",
     "noValue": "yok",
     "closePositionButton": "Pozisyonu kapat",
-    "leveragedLongCloseHint": "Kaldıraçlı bir Kraken Spot uzun pozisyonunu kapatmak için Yeni Manuel Emir'i Satım, 2x kaldıraç ve «Sadece azalt» ile açın."
+    "leveragedLongCloseHint": "Kaldıraçlı bir Kraken Spot uzun pozisyonunu kapatmak için Yeni Manuel Emir'i Satım, 2x kaldıraç ve «Sadece azalt» ile açın.",
+    "cashLongCloseHint": "Bu, kaldıraçsız bir Kraken Spot varlığıdır. Satmak için Yeni Manuel Emir'i Satım ile, kaldıraçsız ve «Sadece azalt» olmadan açın.",
+    "financingCash": "Nakit",
+    "financingMargin": "Marjin"
   },
   "empty": {
     "title": "Açık pozisyon yok",

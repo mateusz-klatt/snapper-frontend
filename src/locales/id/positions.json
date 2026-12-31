@@ -237,7 +237,10 @@
     "mark": "Harga mark",
     "noValue": "Tidak tersedia",
     "closePositionButton": "Tutup posisi",
-    "leveragedLongCloseHint": "Untuk menutup posisi long ber-leverage di Kraken Spot, buka Pesanan Manual Baru dengan Jual, leverage 2x, dan «Hanya mengurangi posisi»."
+    "leveragedLongCloseHint": "Untuk menutup posisi long ber-leverage di Kraken Spot, buka Pesanan Manual Baru dengan Jual, leverage 2x, dan «Hanya mengurangi posisi».",
+    "cashLongCloseHint": "Ini adalah kepemilikan di Kraken Spot tanpa leverage. Untuk menjualnya, buka Pesanan Manual Baru dengan Jual, tanpa leverage, dan tanpa «Hanya mengurangi posisi».",
+    "financingCash": "Tunai",
+    "financingMargin": "Margin"
   },
   "empty": {
     "title": "Tidak ada posisi terbuka",

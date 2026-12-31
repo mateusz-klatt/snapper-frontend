@@ -237,7 +237,10 @@
     "mark": "標記價格",
     "noValue": "無",
     "closePositionButton": "平倉",
-    "leveragedLongCloseHint": "若要平掉 Kraken Spot 槓桿多頭持倉，請開啟新增手動訂單並選擇賣出、2x 槓桿與「僅減倉」。"
+    "leveragedLongCloseHint": "若要平掉 Kraken Spot 槓桿多頭持倉，請開啟新增手動訂單並選擇賣出、2x 槓桿與「僅減倉」。",
+    "cashLongCloseHint": "這是無槓桿的 Kraken Spot 持有資產。如需賣出，請開啟新增手動訂單並選擇賣出，不使用槓桿，也不勾選「僅減倉」。",
+    "financingCash": "現貨",
+    "financingMargin": "保證金"
   },
   "empty": {
     "title": "沒有未平倉位",

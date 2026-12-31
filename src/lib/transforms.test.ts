@@ -539,6 +539,7 @@ describe('Position Transformers', () => {
       mark_stale: true,
       source_venue_event_id: 42,
       wallet_public_id: 'wal-uuid-1',
+      financing: 'unknown',
     }
     const withMark = positionFromAPI(marked)
 
@@ -562,6 +563,7 @@ describe('Position Transformers', () => {
       unrealized_pnl: null,
       realized_pnl: 500,
       wallet_public_id: 'wal-uuid-1',
+      financing: 'unknown',
     }
     const honest = positionFromAPI(bare)
 
@@ -589,6 +591,7 @@ describe('Position Transformers', () => {
       unrealized_pnl: 3000,
       realized_pnl: 500,
       wallet_public_id: 'wal-uuid-1',
+      financing: 'unknown',
     }
     const result = positionFromAPI(apiPosition)
 
@@ -620,6 +623,7 @@ describe('Position Transformers', () => {
       unrealized_pnl: 0,
       realized_pnl: 0,
       wallet_public_id: 'wal-uuid-2',
+      financing: 'unknown',
     }
     const result = positionFromAPI(apiPosition)
 
@@ -1076,6 +1080,7 @@ describe('Batch Transformers', () => {
         unrealized_pnl: 3000,
         realized_pnl: 500,
         wallet_public_id: 'wal-test-pid',
+        financing: 'unknown',
       },
     ]
     const result = positionsFromAPI(apiPositions)
