@@ -63,6 +63,38 @@
   "unplaced": {
     "title": "Nezadané za posledních 24 hodin"
   },
+  "futuresRounds": {
+    "title": "Kola smyčky futures",
+    "notice": "Pouze pro čtení. Tyto pokyny zadala sama smyčka futures, proto je nelze zrušit jako ruční pokyny.",
+    "readOnly": "Pouze čtení",
+    "loading": "Načítání kol smyčky futures…",
+    "error": "Kola smyčky futures se nepodařilo načíst.",
+    "empty": "Za posledních 30 dní žádná kola smyčky futures.",
+    "initiator": {
+      "strategy": "Strategie",
+      "operator": "Operátor"
+    },
+    "mode": {
+      "live": "Živě",
+      "dry_run": "Zkouška"
+    },
+    "outcome": {
+      "in_progress": "Probíhá",
+      "closed": "Uzavřeno",
+      "unknown": "Výsledek neznámý",
+      "not_opened": "Neotevřeno"
+    },
+    "size": "Velikost",
+    "entry": "Vstup",
+    "exit": "Výstup",
+    "fee": "Poplatek",
+    "feeEstimated": "odhad",
+    "result": "Výsledek",
+    "unknown": "Neznámé",
+    "opened": "Otevřeno",
+    "finished": "Dokončeno",
+    "updated": "Aktualizováno"
+  },
   "executionCard": {
     "orderNumber": "Pokyn #{{orderId}}",
     "filled": "PROVEDENO",

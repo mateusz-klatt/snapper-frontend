@@ -63,6 +63,38 @@
   "unplaced": {
     "title": "Nár cuireadh isteach le 24 uair an chloig anuas"
   },
+  "futuresRounds": {
+    "title": "Babhtaí an lúb todhchaíochtaí",
+    "notice": "Léamh amháin. Chuir an lúb todhchaíochtaí na horduithe seo isteach í féin, mar sin ní féidir iad a chealú cosúil le horduithe láimhe.",
+    "readOnly": "Léamh amháin",
+    "loading": "Babhtaí an lúb todhchaíochtaí á lódáil…",
+    "error": "Níorbh fhéidir babhtaí an lúb todhchaíochtaí a lódáil.",
+    "empty": "Níl aon bhabhta den lúb todhchaíochtaí sna 30 lá deiridh.",
+    "initiator": {
+      "strategy": "Straitéis",
+      "operator": "Oibreoir"
+    },
+    "mode": {
+      "live": "Beo",
+      "dry_run": "Cleachtadh"
+    },
+    "outcome": {
+      "in_progress": "Ar siúl",
+      "closed": "Dúnta",
+      "unknown": "Toradh anaithnid",
+      "not_opened": "Gan oscailt"
+    },
+    "size": "Méid",
+    "entry": "Iontráil",
+    "exit": "Imeacht",
+    "fee": "Táille",
+    "feeEstimated": "measta",
+    "result": "Toradh",
+    "unknown": "Anaithnid",
+    "opened": "Oscailte",
+    "finished": "Críochnaithe",
+    "updated": "Nuashonraithe"
+  },
   "executionCard": {
     "orderNumber": "Ordú #{{orderId}}",
     "filled": "FORGHNÍOMHAITHE",

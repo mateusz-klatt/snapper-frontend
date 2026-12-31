@@ -63,6 +63,38 @@
   "unplaced": {
     "title": "Ei asetettu viimeisten 24 tunnin aikana"
   },
+  "futuresRounds": {
+    "title": "Futuurisilmukan kierrokset",
+    "notice": "Vain luku. Futuurisilmukka teki nämä toimeksiannot itse, joten niitä ei voi peruuttaa kuten manuaalisia toimeksiantoja.",
+    "readOnly": "Vain luku",
+    "loading": "Ladataan futuurisilmukan kierroksia…",
+    "error": "Futuurisilmukan kierroksia ei voitu ladata.",
+    "empty": "Ei futuurisilmukan kierroksia viimeisten 30 päivän aikana.",
+    "initiator": {
+      "strategy": "Strategia",
+      "operator": "Operaattori"
+    },
+    "mode": {
+      "live": "Live",
+      "dry_run": "Harjoitus"
+    },
+    "outcome": {
+      "in_progress": "Käynnissä",
+      "closed": "Suljettu",
+      "unknown": "Tulos tuntematon",
+      "not_opened": "Ei avattu"
+    },
+    "size": "Koko",
+    "entry": "Sisääntulo",
+    "exit": "Ulostulo",
+    "fee": "Palkkio",
+    "feeEstimated": "arvio",
+    "result": "Tulos",
+    "unknown": "Tuntematon",
+    "opened": "Avattu",
+    "finished": "Päättynyt",
+    "updated": "Päivitetty"
+  },
   "executionCard": {
     "orderNumber": "Toimeksianto #{{orderId}}",
     "filled": "TOTEUTUNUT",

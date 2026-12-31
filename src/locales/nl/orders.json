@@ -63,6 +63,38 @@
   "unplaced": {
     "title": "Niet geplaatst in de afgelopen 24 uur"
   },
+  "futuresRounds": {
+    "title": "Rondes van de futureslus",
+    "notice": "Alleen lezen. De futureslus heeft deze orders zelf geplaatst, dus ze kunnen niet worden geannuleerd zoals handmatige orders.",
+    "readOnly": "Alleen lezen",
+    "loading": "Rondes van de futureslus laden…",
+    "error": "De rondes van de futureslus konden niet worden geladen.",
+    "empty": "Geen rondes van de futureslus in de afgelopen 30 dagen.",
+    "initiator": {
+      "strategy": "Strategie",
+      "operator": "Operator"
+    },
+    "mode": {
+      "live": "Live",
+      "dry_run": "Proefrun"
+    },
+    "outcome": {
+      "in_progress": "Bezig",
+      "closed": "Gesloten",
+      "unknown": "Resultaat onbekend",
+      "not_opened": "Niet geopend"
+    },
+    "size": "Grootte",
+    "entry": "Instap",
+    "exit": "Uitstap",
+    "fee": "Kosten",
+    "feeEstimated": "geschat",
+    "result": "Resultaat",
+    "unknown": "Onbekend",
+    "opened": "Geopend",
+    "finished": "Afgerond",
+    "updated": "Bijgewerkt"
+  },
   "executionCard": {
     "orderNumber": "Ordernr. {{orderId}}",
     "filled": "UITGEVOERD",

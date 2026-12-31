@@ -63,6 +63,38 @@
   "unplaced": {
     "title": "Non inseriti nelle ultime 24 ore"
   },
+  "futuresRounds": {
+    "title": "Round del ciclo futures",
+    "notice": "Sola lettura. Il ciclo futures ha inserito questi ordini da solo, quindi non possono essere annullati come gli ordini manuali.",
+    "readOnly": "Sola lettura",
+    "loading": "Caricamento dei round del ciclo futures…",
+    "error": "Impossibile caricare i round del ciclo futures.",
+    "empty": "Nessun round del ciclo futures negli ultimi 30 giorni.",
+    "initiator": {
+      "strategy": "Strategia",
+      "operator": "Operatore"
+    },
+    "mode": {
+      "live": "Reale",
+      "dry_run": "Prova"
+    },
+    "outcome": {
+      "in_progress": "In corso",
+      "closed": "Chiuso",
+      "unknown": "Risultato sconosciuto",
+      "not_opened": "Non aperto"
+    },
+    "size": "Dimensione",
+    "entry": "Ingresso",
+    "exit": "Uscita",
+    "fee": "Commissione",
+    "feeEstimated": "stimata",
+    "result": "Risultato",
+    "unknown": "Sconosciuto",
+    "opened": "Aperto",
+    "finished": "Terminato",
+    "updated": "Aggiornato"
+  },
   "executionCard": {
     "orderNumber": "Ordine #{{orderId}}",
     "filled": "ESEGUITO",

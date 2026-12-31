@@ -63,6 +63,38 @@
   "unplaced": {
     "title": "Ekki lagðar inn síðustu 24 klukkustundir"
   },
+  "futuresRounds": {
+    "title": "Umferðir framvirku lykkjunnar",
+    "notice": "Aðeins lestur. Framvirka lykkjan lagði þessar pantanir inn sjálf, svo ekki er hægt að hætta við þær eins og handvirkar pantanir.",
+    "readOnly": "Aðeins lestur",
+    "loading": "Hleð umferðum framvirku lykkjunnar…",
+    "error": "Ekki tókst að hlaða umferðum framvirku lykkjunnar.",
+    "empty": "Engar umferðir framvirku lykkjunnar síðustu 30 daga.",
+    "initiator": {
+      "strategy": "Stefna",
+      "operator": "Rekstraraðili"
+    },
+    "mode": {
+      "live": "Raunverulegt",
+      "dry_run": "Æfing"
+    },
+    "outcome": {
+      "in_progress": "Í gangi",
+      "closed": "Lokuð",
+      "unknown": "Niðurstaða óþekkt",
+      "not_opened": "Ekki opnuð"
+    },
+    "size": "Stærð",
+    "entry": "Inngangur",
+    "exit": "Útgangur",
+    "fee": "Gjald",
+    "feeEstimated": "áætlað",
+    "result": "Niðurstaða",
+    "unknown": "Óþekkt",
+    "opened": "Opnuð",
+    "finished": "Lokið",
+    "updated": "Uppfært"
+  },
   "executionCard": {
     "orderNumber": "Fyrirmæli #{{orderId}}",
     "filled": "FRAMKVÆMD",

@@ -63,6 +63,38 @@
   "unplaced": {
     "title": "Tidak ditempatkan dalam 24 jam terakhir"
   },
+  "futuresRounds": {
+    "title": "Putaran loop berjangka",
+    "notice": "Hanya baca. Loop berjangka menempatkan order ini sendiri, jadi order ini tidak dapat dibatalkan seperti order manual.",
+    "readOnly": "Hanya baca",
+    "loading": "Memuat putaran loop berjangka…",
+    "error": "Putaran loop berjangka tidak dapat dimuat.",
+    "empty": "Tidak ada putaran loop berjangka dalam 30 hari terakhir.",
+    "initiator": {
+      "strategy": "Strategi",
+      "operator": "Operator"
+    },
+    "mode": {
+      "live": "Live",
+      "dry_run": "Gladi"
+    },
+    "outcome": {
+      "in_progress": "Berlangsung",
+      "closed": "Ditutup",
+      "unknown": "Hasil tidak diketahui",
+      "not_opened": "Tidak dibuka"
+    },
+    "size": "Ukuran",
+    "entry": "Masuk",
+    "exit": "Keluar",
+    "fee": "Biaya",
+    "feeEstimated": "perkiraan",
+    "result": "Hasil",
+    "unknown": "Tidak diketahui",
+    "opened": "Dibuka",
+    "finished": "Selesai",
+    "updated": "Diperbarui"
+  },
   "executionCard": {
     "orderNumber": "Pesanan #{{orderId}}",
     "filled": "TERISI",

@@ -29,6 +29,9 @@ vi.mock('./OrderProposals', () => ({
 vi.mock('./UnplacedOrders', () => ({
   UnplacedOrders: () => <div data-testid='unplaced-orders' />,
 }))
+vi.mock('./FuturesKeeperRounds', () => ({
+  FuturesKeeperRounds: () => <div data-testid='futures-keeper-rounds' />,
+}))
 
 vi.mock('./NewOrderModal', () => ({
   NewOrderModal: ({ open, onClose }: { open: boolean; onClose: () => void }) =>
@@ -115,9 +118,11 @@ describe('Orders', () => {
   it('shows the orders that were not placed only on the orders tab', async () => {
     renderWithProviders(<Orders />)
     expect(screen.getByTestId('unplaced-orders')).toBeInTheDocument()
+    expect(screen.getByTestId('futures-keeper-rounds')).toBeInTheDocument()
     expect(screen.getByTestId('order-proposals')).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: /^Executions/ }))
     expect(screen.queryByTestId('unplaced-orders')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('futures-keeper-rounds')).not.toBeInTheDocument()
     expect(screen.queryByTestId('order-proposals')).not.toBeInTheDocument()
   })
   it('displays orders tab', async () => {

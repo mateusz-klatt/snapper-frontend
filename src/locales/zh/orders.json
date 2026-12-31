@@ -63,6 +63,38 @@
   "unplaced": {
     "title": "过去24小时内未提交成功的订单"
   },
+  "futuresRounds": {
+    "title": "期货循环轮次",
+    "notice": "只读。这些订单由期货循环自行下达，因此不能像手动订单那样取消。",
+    "readOnly": "只读",
+    "loading": "正在加载期货循环轮次…",
+    "error": "无法加载期货循环轮次。",
+    "empty": "过去 30 天内没有期货循环轮次。",
+    "initiator": {
+      "strategy": "策略",
+      "operator": "操作员"
+    },
+    "mode": {
+      "live": "实盘",
+      "dry_run": "演练"
+    },
+    "outcome": {
+      "in_progress": "进行中",
+      "closed": "已平仓",
+      "unknown": "结果未知",
+      "not_opened": "未开仓"
+    },
+    "size": "数量",
+    "entry": "开仓价",
+    "exit": "平仓价",
+    "fee": "手续费",
+    "feeEstimated": "估算",
+    "result": "结果",
+    "unknown": "未知",
+    "opened": "开始",
+    "finished": "结束",
+    "updated": "更新"
+  },
   "executionCard": {
     "orderNumber": "订单 #{{orderId}}",
     "filled": "已成交",
