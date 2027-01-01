@@ -53,6 +53,10 @@ Returning from Time Travel marks cached P&L windows stale without refetching the
 historical observer. The Live window fetches fresh data when its scope becomes active; other
 active reads continue to refresh.
 
+While the page is in the foreground, current orders and executions refresh every five seconds.
+This lets a fill appear even when the first read after submission was too early. These refreshes
+only read the lists. They stop when you select a historical time.
+
 ## What it is
 
 The browser-side dashboard for Snapper — a role-, wallet-, and operator-scoped portfolio + execution platform that talks to crypto, futures, equities, and forex venues over WebSocket and REST. This repo contains only the UI; the backend (FastAPI + SQLAlchemy + ZMQ) lives in the parent repo.
