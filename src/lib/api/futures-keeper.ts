@@ -335,9 +335,14 @@ export type FuturesKeeperActionErrorKind =
   | 'bad_settings'
   | 'strategy_conflict'
   | 'loss_limit_reached'
+  | 'loss_account_mismatch'
+  | 'loss_foreign_position'
+  | 'loss_result_unknown'
+  | 'instructions_unreadable'
   | 'stale_reference_price'
   | 'idempotency_conflict'
   | 'refused'
+  | 'never_accepted'
   | 'unknown_outcome'
 
 export interface ClassifiedFuturesKeeperError {
@@ -353,6 +358,10 @@ const CONFLICT_CODES: ReadonlyMap<string, FuturesKeeperActionErrorKind> = new Ma
   ['bad_settings', 'bad_settings'],
   ['strategy_conflict', 'strategy_conflict'],
   ['loss_limit_reached', 'loss_limit_reached'],
+  ['loss_account_mismatch', 'loss_account_mismatch'],
+  ['loss_foreign_position', 'loss_foreign_position'],
+  ['loss_result_unknown', 'loss_result_unknown'],
+  ['instructions_unreadable', 'instructions_unreadable'],
   ['stale_reference_price', 'stale_reference_price'],
   ['request_idempotency_conflict', 'idempotency_conflict'],
 ])
@@ -367,13 +376,34 @@ const readErrorCode = (details: unknown): string | null => {
   return typeof raw === 'string' && raw.length > 0 ? raw : null
 }
 
+const classifyConflict = (errorCode: string | null): ClassifiedFuturesKeeperError => ({
+  kind: errorCode === null ? 'refused' : (CONFLICT_CODES.get(errorCode) ?? 'refused'),
+  errorCode,
+})
+
+/**
+ * Name what blocks every live opening of the wallet now, or return null when
+ * nothing does. The server uses the same codes as for a refused opening.
+ */
+export const classifyFuturesKeeperObstacle = (
+  state: Pick<FuturesKeeperOwnerStateResponse, 'live_obstacle' | 'live_obstacle_code'>
+): ClassifiedFuturesKeeperError | null => {
+  const errorCode = state.live_obstacle_code ?? null
+
+  return errorCode === null && (state.live_obstacle ?? null) === null
+    ? null
+    : classifyConflict(errorCode)
+}
+
 /**
  * Classify a failed live futures keeper open or close submission fail-closed.
  *
  * Confirmed pre-commit refusals (offline, 401/403, 409, 422) map to explicit
- * refusal kinds; HTTP 503 ``request_outcome_unknown``, 5xx, timeouts, and
- * transport failures always classify as ``unknown_outcome`` so the UI never
- * falsely claims a request was refused.
+ * refusal kinds. HTTP 410 ``request_never_accepted`` is the server's final
+ * answer that no request with this key exists or can still arrive. A plain 404,
+ * HTTP 503 ``request_outcome_unknown``, other 5xx, timeouts, and transport
+ * failures always classify as ``unknown_outcome`` so the UI never falsely
+ * claims a request was refused.
  */
 export const classifyFuturesKeeperError = (error: unknown): ClassifiedFuturesKeeperError => {
   if (error instanceof OfflineFuturesKeeperError) {
@@ -396,10 +426,11 @@ export const classifyFuturesKeeperError = (error: unknown): ClassifiedFuturesKee
     }
 
     if (error.status === 409) {
-      return {
-        kind: errorCode !== null ? (CONFLICT_CODES.get(errorCode) ?? 'refused') : 'refused',
-        errorCode,
-      }
+      return classifyConflict(errorCode)
+    }
+
+    if (error.status === 410 && errorCode === 'request_never_accepted') {
+      return { kind: 'never_accepted', errorCode }
     }
 
     return { kind: 'unknown_outcome', errorCode }
@@ -407,3 +438,15 @@ export const classifyFuturesKeeperError = (error: unknown): ClassifiedFuturesKee
 
   return { kind: 'unknown_outcome', errorCode: null }
 }
+
+/**
+ * Tell whether a failure ends an attempt for good, so the owner may start a new one.
+ *
+ * A refused submission was not stored. A later lookup that is refused or finds
+ * nothing says nothing about the submission, which may still arrive. So there
+ * only the server's explicit final answer ends the attempt.
+ */
+export const endsFuturesKeeperAttempt = (
+  { kind }: ClassifiedFuturesKeeperError,
+  recovering: boolean
+): boolean => (recovering ? kind === 'never_accepted' : kind !== 'unknown_outcome')

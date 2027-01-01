@@ -13,7 +13,10 @@ type KeeperBody = OpenAttemptBody | CloseAttemptBody
 type Attempt<Body extends KeeperBody> = Readonly<{
   binding: FuturesKeeperBindingView
   body: Body
+  expires_at: string
 }>
+
+export type FuturesKeeperOpenAttempt = Attempt<OpenAttemptBody>
 type Journal<Body extends KeeperBody> =
   | { readonly available: true; readonly attempt: Attempt<Body> | null }
   | { readonly available: false; readonly attempt: null }
@@ -55,6 +58,7 @@ const openSchema = z
       idempotency_key: z.string().min(1),
       confirmed_real_money: z.literal(true),
     }),
+    expires_at: z.iso.datetime(),
   })
   .refine(({ body, binding }) => matchesPin(body, binding))
 
@@ -67,6 +71,7 @@ const closeSchema = z
       idempotency_key: z.string().min(1),
       confirmed_close: z.literal(true),
     }),
+    expires_at: z.iso.datetime(),
   })
   .refine(({ body, binding }) => body.wallet_public_id === binding.wallet_public_id)
 

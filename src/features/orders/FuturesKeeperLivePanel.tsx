@@ -11,6 +11,8 @@ import {
 import { useIsReadOnly } from '../../hooks/useIsReadOnly'
 import {
   classifyFuturesKeeperError,
+  classifyFuturesKeeperObstacle,
+  endsFuturesKeeperAttempt,
   prepareFuturesKeeperLiveClose,
   prepareFuturesKeeperLiveOpen,
   recoverFuturesKeeperReceipt,
@@ -21,6 +23,7 @@ import {
   matchesKeeperAccount,
   useFuturesKeeperCloseAttempt,
   useFuturesKeeperOpenAttempt,
+  type FuturesKeeperOpenAttempt,
 } from '../../lib/futuresKeeperAttempt'
 import { LABEL_TONES } from '../../lib/labelTones'
 import { canOperateFuturesKeeperLive } from '../../lib/liveSafetyTruth'
@@ -36,8 +39,35 @@ import type {
 type KeeperInstrument = FuturesKeeperContractPreview['instrument']
 type KeeperSide = 'buy' | 'sell'
 
+interface OpenDraft {
+  readonly instrument: KeeperInstrument
+  readonly side: KeeperSide
+  readonly size: string | null
+  readonly price: string
+  readonly priceEnteredAt: string | null
+  readonly validForSeconds: string
+}
+
 const MAX_REFERENCE_AGE_MS = 5 * 60 * 1000
+const FINAL_ANSWER_DELAY_MS = 60 * 1000
 const POSITIVE_DECIMAL_RE = /^(?:\d+(?:\.\d+)?|\.\d+)$/
+const EMPTY_DRAFT: OpenDraft = {
+  instrument: 'BTC-USD-PERP',
+  side: 'buy',
+  size: null,
+  price: '',
+  priceEnteredAt: null,
+  validForSeconds: '300',
+}
+
+const draftOf = ({ body }: FuturesKeeperOpenAttempt): OpenDraft => ({
+  instrument: body.instrument,
+  side: body.side,
+  size: body.size,
+  price: body.reference_price,
+  priceEnteredAt: body.reference_price_at,
+  validForSeconds: String(body.valid_for_seconds),
+})
 
 const parsePositiveDecimal = (raw: string): number | null => {
   const trimmed = raw.trim()
@@ -91,6 +121,22 @@ const formatActionError = (
   }
 
   return t(`futuresKeeper.errors.${classified.kind}`)
+}
+
+const FinalAnswerTime: React.FC<{ readonly expiresAt: string }> = ({ expiresAt }) => {
+  const { t, i18n } = useTranslation('orders')
+
+  return (
+    <p className='text-xs text-muted-500'>
+      {t('futuresKeeper.requests.finalAnswerAfter', {
+        time: formatDateTime(
+          new Date(Date.parse(expiresAt) + FINAL_ANSWER_DELAY_MS),
+          i18n.language as AppLocale,
+          { dateStyle: 'medium', timeStyle: 'medium' }
+        ),
+      })}
+    </p>
+  )
 }
 
 const BindingSummary: React.FC<{
@@ -212,7 +258,8 @@ const ScopedCloseCard: React.FC<ScopedCloseCardProps> = ({
           parent_open_public_id: openRequest.public_id,
         }
         const activeWalletId = useAppStore.getState().currentWalletPublicId
-        const { idempotency_key, confirmation_proof } = await prepareFuturesKeeperLiveClose(terms)
+        const { idempotency_key, confirmation_proof, expires_at } =
+          await prepareFuturesKeeperLiveClose(terms)
 
         if (
           !ownerStillCurrent(ownerId) ||
@@ -223,6 +270,7 @@ const ScopedCloseCard: React.FC<ScopedCloseCardProps> = ({
         const attempt = {
           binding: command,
           body: { ...terms, idempotency_key, confirmed_close: true as const },
+          expires_at,
         }
 
         if (!closeJournal.begin(attempt)) return
@@ -243,7 +291,7 @@ const ScopedCloseCard: React.FC<ScopedCloseCardProps> = ({
     } catch (error: unknown) {
       const classified = classifyFuturesKeeperError(error)
 
-      resolved = pendingClose === null && classified.kind !== 'unknown_outcome'
+      resolved = endsFuturesKeeperAttempt(classified, pendingClose !== null)
       setFeedback({ tone: 'alert', text: formatActionError(classified, t) })
     } finally {
       if (started !== null) closeJournal.end(started, resolved)
@@ -318,6 +366,9 @@ const ScopedCloseCard: React.FC<ScopedCloseCardProps> = ({
         >
           {closeFeedback.text}
         </p>
+      )}
+      {pendingClose !== null && !closeBusy && (
+        <FinalAnswerTime expiresAt={pendingClose.expires_at} />
       )}
     </div>
   )
@@ -444,20 +495,9 @@ const OwnerPanel: React.FC<{
   const [trackedRequestId, setTrackedRequestId] = useState<string | null>(null)
   const trackedQuery = useFuturesKeeperLiveRequest(trackedRequestId)
 
-  const [selectedInstrument, setSelectedInstrument] = useState<KeeperInstrument>(
-    () => scopedPendingOpen?.body.instrument ?? 'BTC-USD-PERP'
-  )
-  const [side, setSide] = useState<KeeperSide>(() => scopedPendingOpen?.body.side ?? 'buy')
-  const [sizeText, setSizeText] = useState<string | null>(
-    () => scopedPendingOpen?.body.size ?? null
-  )
-  const [referencePrice, setReferencePrice] = useState(() => ({
-    text: scopedPendingOpen?.body.reference_price ?? '',
-    enteredAt: scopedPendingOpen?.body.reference_price_at ?? null,
-  }))
-  const [validForSecondsText, setValidForSecondsText] = useState<string>(() =>
-    String(scopedPendingOpen?.body.valid_for_seconds ?? 300)
-  )
+  const pendingDraft = scopedPendingOpen === null ? null : draftOf(scopedPendingOpen)
+  const [ownDraft, setOwnDraft] = useState(pendingDraft ?? EMPTY_DRAFT)
+  const draft = pendingDraft ?? ownDraft
   const [confirmSignature, setConfirmSignature] = useState<string | null>(null)
   const [openFeedback, setOpenFeedback] = useState<{
     readonly tone: 'status' | 'alert'
@@ -472,14 +512,18 @@ const OwnerPanel: React.FC<{
     returnedBinding.wallet_public_id !== walletPublicId
       ? undefined
       : returnedState
+  const obstacle = state === undefined ? null : classifyFuturesKeeperObstacle(state)
   const contracts = state?.contracts ?? []
   const selectedContract =
-    contracts.find(item => item.instrument === selectedInstrument) ?? contracts[0] ?? null
+    contracts.find(item => item.instrument === draft.instrument) ?? contracts[0] ?? null
+  const directions =
+    pendingDraft === null ? (selectedContract?.allowable_directions ?? []) : [pendingDraft.side]
+  const sideOffered = directions.includes(draft.side)
   const binding = state?.binding ?? null
-  const effectiveSize = sizeText ?? selectedContract?.step_size ?? ''
+  const effectiveSize = draft.size ?? selectedContract?.step_size ?? ''
   const parsedSize = parsePositiveDecimal(effectiveSize)
-  const parsedPrice = parsePositiveDecimal(referencePrice.text)
-  const parsedValidFor = Number(validForSecondsText)
+  const parsedPrice = parsePositiveDecimal(draft.price)
+  const parsedValidFor = Number(draft.validForSeconds)
   const validForOk =
     Number.isInteger(parsedValidFor) &&
     parsedValidFor >= 15 &&
@@ -493,7 +537,7 @@ const OwnerPanel: React.FC<{
     selectedContract !== null ? Number(selectedContract.max_notional_usd) : Number.POSITIVE_INFINITY
   const notionalExceedsCap = estimatedNotional !== null && estimatedNotional > maxNotional
 
-  const openSignature = `${bindingKey(binding)}:${selectedContract?.instrument ?? selectedInstrument}:${side}:${effectiveSize.trim()}:${referencePrice.text.trim()}:${referencePrice.enteredAt}:${validForSecondsText.trim()}`
+  const openSignature = `${bindingKey(binding)}:${selectedContract?.instrument ?? draft.instrument}:${draft.side}:${effectiveSize.trim()}:${draft.price.trim()}:${draft.priceEnteredAt}:${draft.validForSeconds.trim()}`
   const confirmedRealMoney = confirmSignature === openSignature
 
   const displayedRequests = useMemo(() => {
@@ -547,23 +591,24 @@ const OwnerPanel: React.FC<{
     state !== undefined &&
     state.web_enabled &&
     state.switch === 'on' &&
-    (state.live_obstacle === null || state.live_obstacle === undefined) &&
+    obstacle === null &&
     binding !== null &&
     !openBlockedByContract &&
+    sideOffered &&
     parsedSize !== null &&
     !sizeExceedsMax &&
     parsedPrice !== null &&
-    referencePrice.enteredAt !== null &&
+    draft.priceEnteredAt !== null &&
     !notionalExceedsCap &&
     validForOk &&
     confirmedRealMoney
-      ? { binding, contract: selectedContract, priceEnteredAt: referencePrice.enteredAt }
+      ? { binding, contract: selectedContract, priceEnteredAt: draft.priceEnteredAt }
       : null
 
-  const onEditOpenPayload = (apply: () => void) => {
+  const editDraft = (changes: Partial<OpenDraft>) => {
     if (!openEditable) return
 
-    apply()
+    setOwnDraft(current => ({ ...current, ...changes }))
     setConfirmSignature(null)
     setOpenFeedback(null)
   }
@@ -599,9 +644,9 @@ const OwnerPanel: React.FC<{
           credential_timestamp: pin.credential_timestamp,
           identity_proof_public_id: pin.identity_proof_public_id,
           instrument: command.contract.instrument,
-          side,
+          side: draft.side,
           size: effectiveSize.trim(),
-          reference_price: referencePrice.text.trim(),
+          reference_price: draft.price.trim(),
           reference_price_at: command.priceEnteredAt,
           valid_for_seconds: parsedValidFor,
         }
@@ -612,7 +657,8 @@ const OwnerPanel: React.FC<{
           return
         }
 
-        const { idempotency_key, confirmation_proof } = await prepareFuturesKeeperLiveOpen(terms)
+        const { idempotency_key, confirmation_proof, expires_at } =
+          await prepareFuturesKeeperLiveOpen(terms)
 
         if (
           !ownerStillCurrent(ownerId) ||
@@ -623,6 +669,7 @@ const OwnerPanel: React.FC<{
         const attempt = {
           binding: pin,
           body: { ...terms, idempotency_key, confirmed_real_money: true as const },
+          expires_at,
         }
 
         if (!openJournal.begin(attempt)) return
@@ -642,7 +689,7 @@ const OwnerPanel: React.FC<{
     } catch (error: unknown) {
       const classified = classifyFuturesKeeperError(error)
 
-      resolved = recoverableOpen === null && classified.kind !== 'unknown_outcome'
+      resolved = endsFuturesKeeperAttempt(classified, recoverableOpen !== null)
       setOpenFeedback({ tone: 'alert', text: formatActionError(classified, t) })
     } finally {
       if (started !== null) openJournal.end(started, resolved)
@@ -718,19 +765,13 @@ const OwnerPanel: React.FC<{
             </div>
           )}
 
-          {state.live_obstacle !== null && state.live_obstacle !== undefined && (
+          {obstacle !== null && (
             <div
               role='alert'
               data-testid='futures-keeper-obstacle'
               className='rounded-xl border border-loss-500/40 bg-loss-900/10 p-3 text-xs text-loss-700'
             >
-              {t(
-                state.live_obstacle === 'the stop is set'
-                  ? 'futuresKeeper.errors.live_halt_active'
-                  : state.switch !== 'on'
-                    ? 'futuresKeeper.errors.switch_off'
-                    : 'futuresKeeper.errors.live_trading_disabled'
-              )}
+              {formatActionError(obstacle, t)}
             </div>
           )}
 
@@ -806,9 +847,9 @@ const OwnerPanel: React.FC<{
                     <select
                       value={selectedContract.instrument}
                       onChange={event =>
-                        onEditOpenPayload(() => {
-                          setSelectedInstrument(event.target.value as KeeperInstrument)
-                          setSizeText(null)
+                        editDraft({
+                          instrument: event.target.value as KeeperInstrument,
+                          size: null,
                         })
                       }
                       className='w-full rounded-lg border border-dark-600 bg-alpine-50 px-2.5 py-1.5 text-xs text-alpine-900'
@@ -824,14 +865,20 @@ const OwnerPanel: React.FC<{
                   <label className='space-y-1 text-xs'>
                     <span className='block text-muted-500'>{t('futuresKeeper.open.side')}</span>
                     <select
-                      value={side}
-                      onChange={event =>
-                        onEditOpenPayload(() => setSide(event.target.value as KeeperSide))
-                      }
+                      value={sideOffered ? draft.side : ''}
+                      onChange={event => editDraft({ side: event.target.value as KeeperSide })}
                       className='w-full rounded-lg border border-dark-600 bg-alpine-50 px-2.5 py-1.5 text-xs text-alpine-900'
                     >
-                      <option value='buy'>{t('newOrderModal.sideOptions.buy')}</option>
-                      <option value='sell'>{t('newOrderModal.sideOptions.sell')}</option>
+                      {!sideOffered && (
+                        <option value='' disabled>
+                          {t('futuresKeeper.common.none')}
+                        </option>
+                      )}
+                      {directions.map(direction => (
+                        <option key={direction} value={direction}>
+                          {t(`newOrderModal.sideOptions.${direction}`)}
+                        </option>
+                      ))}
                     </select>
                   </label>
 
@@ -841,7 +888,7 @@ const OwnerPanel: React.FC<{
                       type='text'
                       inputMode='decimal'
                       value={effectiveSize}
-                      onChange={event => onEditOpenPayload(() => setSizeText(event.target.value))}
+                      onChange={event => editDraft({ size: event.target.value })}
                       className='w-full rounded-lg border border-dark-600 bg-alpine-50 px-2.5 py-1.5 font-mono text-xs text-alpine-900'
                     />
                   </label>
@@ -853,14 +900,12 @@ const OwnerPanel: React.FC<{
                     <input
                       type='text'
                       inputMode='decimal'
-                      value={referencePrice.text}
+                      value={draft.price}
                       onChange={event =>
-                        onEditOpenPayload(() =>
-                          setReferencePrice({
-                            text: event.target.value,
-                            enteredAt: new Date(Date.now()).toISOString(),
-                          })
-                        )
+                        editDraft({
+                          price: event.target.value,
+                          priceEnteredAt: new Date(Date.now()).toISOString(),
+                        })
                       }
                       className='w-full rounded-lg border border-dark-600 bg-alpine-50 px-2.5 py-1.5 font-mono text-xs text-alpine-900'
                     />
@@ -874,10 +919,8 @@ const OwnerPanel: React.FC<{
                       type='number'
                       min={15}
                       max={selectedContract.max_valid_seconds}
-                      value={validForSecondsText}
-                      onChange={event =>
-                        onEditOpenPayload(() => setValidForSecondsText(event.target.value))
-                      }
+                      value={draft.validForSeconds}
+                      onChange={event => editDraft({ validForSeconds: event.target.value })}
                       className='w-full rounded-lg border border-dark-600 bg-alpine-50 px-2.5 py-1.5 font-mono text-xs text-alpine-900'
                     />
                   </label>
@@ -939,6 +982,9 @@ const OwnerPanel: React.FC<{
                   >
                     {visibleOpenFeedback.text}
                   </p>
+                )}
+                {recoverableOpen !== null && (
+                  <FinalAnswerTime expiresAt={recoverableOpen.expires_at} />
                 )}
               </form>
             </div>

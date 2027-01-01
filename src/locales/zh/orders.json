@@ -224,7 +224,6 @@
     "refresh": "Refresh",
     "loading": "Loading verified live binding…",
     "webDisabledBanner": "已禁用在浏览器中开立新仓位。",
-    "liveObstacleBanner": "Live opens are currently blocked ({{obstacle}}). Scoped reduce-only close of an already open round remains available when web controls are enabled.",
     "switch": {
       "off": "Keeper switch: Off",
       "dry_run": "Keeper switch: Dry Run",
@@ -291,6 +290,7 @@
     "requests": {
       "title": "Live Manual Requests",
       "checkStatus": "Check status",
+      "finalAnswerAfter": "服务器可在 {{time}} 之后给出最终答复。",
       "created": "Created {{time}}",
       "refusalReason": "Refusal: {{code}}",
       "trackedSummary": "Tracked request {{id}}: {{status}}"
@@ -307,10 +307,15 @@
       "bad_settings": "Contract keeper settings are missing or invalid.",
       "strategy_conflict": "Strategy priority window or an active round blocks manual opens right now.",
       "loss_limit_reached": "Futures keeper live loss limit has been reached.",
+      "loss_account_mismatch": "仓位管理器的亏损限额属于另一个 Kraken 账户。已禁止开立新仓位。",
+      "loss_foreign_position": "有一个期货仓位在仓位管理器之外开立。已禁止开立新仓位。",
+      "loss_result_unknown": "目前无法确定仓位管理器的累计盈亏。已禁止开立新仓位。",
+      "instructions_unreadable": "目前无法读取仓位管理器的设置。已禁止开立新仓位。",
       "stale_reference_price": "Reference price timestamp is stale or in the future. Try again.",
       "idempotency_conflict": "This idempotency key was already used with different request terms.",
       "refused": "Request refused ({{code}}).",
       "unknownCode": "unknown",
+      "never_accepted": "服务器从未接受此请求，也不会再接受。您可以重新开始。",
       "unknown_outcome": "Request outcome is uncertain. Refresh and check request status before retrying."
     }
   }

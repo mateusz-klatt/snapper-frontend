@@ -224,7 +224,6 @@
     "refresh": "Refresh",
     "loading": "Loading verified live binding…",
     "webDisabledBanner": "Открытие новых позиций из браузера отключено.",
-    "liveObstacleBanner": "Live opens are currently blocked ({{obstacle}}). Scoped reduce-only close of an already open round remains available when web controls are enabled.",
     "switch": {
       "off": "Keeper switch: Off",
       "dry_run": "Keeper switch: Dry Run",
@@ -291,6 +290,7 @@
     "requests": {
       "title": "Live Manual Requests",
       "checkStatus": "Check status",
+      "finalAnswerAfter": "Сервер сможет дать окончательный ответ после {{time}}.",
       "created": "Created {{time}}",
       "refusalReason": "Refusal: {{code}}",
       "trackedSummary": "Tracked request {{id}}: {{status}}"
@@ -307,10 +307,15 @@
       "bad_settings": "Contract keeper settings are missing or invalid.",
       "strategy_conflict": "Strategy priority window or an active round blocks manual opens right now.",
       "loss_limit_reached": "Futures keeper live loss limit has been reached.",
+      "loss_account_mismatch": "Лимит убытков управляющего процесса относится к другому аккаунту Kraken. Открытие новых позиций заблокировано.",
+      "loss_foreign_position": "Фьючерсная позиция открыта вне управляющего процесса. Открытие новых позиций заблокировано.",
+      "loss_result_unknown": "Сейчас невозможно определить общий результат управляющего процесса. Открытие новых позиций заблокировано.",
+      "instructions_unreadable": "Сейчас невозможно прочитать настройки управляющего процесса. Открытие новых позиций заблокировано.",
       "stale_reference_price": "Reference price timestamp is stale or in the future. Try again.",
       "idempotency_conflict": "This idempotency key was already used with different request terms.",
       "refused": "Request refused ({{code}}).",
       "unknownCode": "unknown",
+      "never_accepted": "Сервер не принял этот запрос и уже не может его принять. Можно начать заново.",
       "unknown_outcome": "Request outcome is uncertain. Refresh and check request status before retrying."
     }
   }

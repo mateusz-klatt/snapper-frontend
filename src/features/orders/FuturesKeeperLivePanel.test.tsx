@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { FuturesKeeperLivePanel } from './FuturesKeeperLivePanel'
@@ -161,6 +161,61 @@ const renderPanel = () => {
   return { queryClient, ...rendered, rerenderPanel: () => rendered.rerender(panel()) }
 }
 
+type KeeperAction = 'open' | 'close'
+
+const RECEIPTS: Record<KeeperAction, FuturesKeeperRequestView> = {
+  open: makeRequest({ public_id: LATEST_ID, status: 'queued' }),
+  close: makeRequest({
+    public_id: CLOSE_ID,
+    action: 'close',
+    parent_open_public_id: OPEN_ID,
+    side: null,
+    size: null,
+    status: 'queued',
+  }),
+}
+
+const uncertain = () => new APIError('uncertain', 503, 'Service Unavailable')
+const absent = () => new APIError('absent', 404, 'Not Found')
+const neverAccepted = () =>
+  new APIError('final', 410, 'Gone', { error_code: 'request_never_accepted' })
+
+const spyOnSubmit = (action: KeeperAction) =>
+  vi.spyOn(
+    keeperApi,
+    action === 'open' ? 'submitFuturesKeeperLiveOpen' : 'submitFuturesKeeperLiveClose'
+  )
+
+const submitFresh = async (action: KeeperAction, tab: HTMLElement, price = '3000') => {
+  const view = within(tab)
+
+  if (action === 'open') {
+    fireEvent.change(await view.findByLabelText('Reference Price (USD)'), {
+      target: { value: price },
+    })
+    await userEvent.click(view.getByLabelText(/real-money live Kraken Futures order/i))
+    await userEvent.click(view.getByTestId('futures-keeper-open-submit'))
+  } else {
+    await userEvent.click(await view.findByLabelText(new RegExp(`closing open .* ${OPEN_ID}`)))
+    await userEvent.click(view.getByTestId(`futures-keeper-close-${OPEN_ID}`))
+  }
+}
+
+const findStatusCheck = (action: KeeperAction, tab: HTMLElement) =>
+  action === 'open'
+    ? within(tab).findByRole('button', { name: 'Check status' })
+    : within(tab).findByTestId(`futures-keeper-recover-close-${OPEN_ID}`)
+
+const expectSubmittable = async (action: KeeperAction, tab: HTMLElement) => {
+  await waitFor(() =>
+    expect(
+      action === 'open'
+        ? within(tab).getByLabelText('Reference Price (USD)')
+        : within(tab).getByLabelText(new RegExp(`closing open .* ${OPEN_ID}`))
+    ).toBeEnabled()
+  )
+}
+
 describe('FuturesKeeperLivePanel', () => {
   beforeEach(() => {
     vi.restoreAllMocks()
@@ -206,7 +261,8 @@ describe('FuturesKeeperLivePanel', () => {
       makeState({
         web_enabled: false,
         switch: 'dry_run',
-        live_obstacle: 'the stop is set',
+        live_obstacle: 'Live trading halt is currently latched',
+        live_obstacle_code: 'live_halt_latched',
         wallet_result_usd: null,
         active_requests: [makeRequest({ status: 'open' })],
       })
@@ -677,7 +733,8 @@ describe('FuturesKeeperLivePanel', () => {
       makeState({
         web_enabled: false,
         switch: 'off',
-        live_obstacle: 'the switch is off',
+        live_obstacle: 'Futures keeper live switch is not enabled',
+        live_obstacle_code: 'switch_off',
         binding: null,
         active_requests: [makeRequest({ status: 'closing' }), close],
       })
@@ -695,16 +752,170 @@ describe('FuturesKeeperLivePanel', () => {
     expect(screen.getByTestId('futures-keeper-open-submit')).toBeDisabled()
   })
 
-  it('reports the live trading obstacle with the keeper switch still on', async () => {
+  it.each([
+    ['live_trading_disabled', 'Live trading is currently disabled.'],
+    ['loss_limit_reached', 'Futures keeper live loss limit has been reached.'],
+    ['loss_account_mismatch', "The keeper's loss limit belongs to a different Kraken account."],
+    ['loss_foreign_position', 'A futures position was opened outside the keeper.'],
+    ['loss_result_unknown', "The keeper's total result can't be determined right now."],
+    ['instructions_unreadable', "The keeper's settings can't be read right now."],
+    ['a_later_code', 'Request refused (a_later_code).'],
+  ])('blocks a confirmed open and says why for the obstacle %s', async (code, text) => {
     vi.spyOn(keeperApi, 'getFuturesKeeperOwnerState').mockResolvedValue(
-      makeState({ live_obstacle: 'live trading is not enabled' })
+      makeState({ live_obstacle: 'text for operators', live_obstacle_code: code })
     )
     renderPanel()
 
-    expect(await screen.findByTestId('futures-keeper-obstacle')).toHaveTextContent(
-      'Live trading is currently disabled.'
+    expect(await screen.findByTestId('futures-keeper-obstacle')).toHaveTextContent(text)
+    fireEvent.change(screen.getByLabelText('Reference Price (USD)'), { target: { value: '3000' } })
+    await userEvent.click(screen.getByLabelText(/real-money live Kraken Futures order/i))
+    expect(screen.getByTestId('futures-keeper-open-submit')).toBeDisabled()
+  })
+
+  it('offers only the directions of the contract and never sends another one', async () => {
+    vi.spyOn(keeperApi, 'getFuturesKeeperOwnerState').mockResolvedValue(
+      makeState({
+        contracts: [
+          makeContract({ allowable_directions: ['sell'] }),
+          makeContract({ instrument: 'ETH-USD-PERP', allowable_directions: ['buy'] }),
+        ],
+      })
+    )
+    const open = spyOnSubmit('open').mockResolvedValue({ request: RECEIPTS.open })
+
+    vi.spyOn(keeperApi, 'getFuturesKeeperLiveRequest').mockResolvedValue({
+      request: RECEIPTS.open,
+    })
+    renderPanel()
+
+    const direction = await screen.findByLabelText('Direction')
+    const offered = () =>
+      within(direction)
+        .getAllByRole<HTMLOptionElement>('option')
+        .filter(option => !option.disabled)
+        .map(option => option.value)
+    const submit = screen.getByTestId('futures-keeper-open-submit')
+
+    expect(offered()).toEqual(['sell'])
+    expect(direction).toHaveValue('')
+    fireEvent.change(screen.getByLabelText('Reference Price (USD)'), { target: { value: '3000' } })
+    await userEvent.click(screen.getByLabelText(/real-money live Kraken Futures order/i))
+    expect(submit).toBeDisabled()
+    fireEvent.submit(submit.closest('form') as HTMLFormElement)
+    expect(keeperApi.prepareFuturesKeeperLiveOpen).not.toHaveBeenCalled()
+
+    await userEvent.selectOptions(direction, 'sell')
+    await userEvent.selectOptions(screen.getByLabelText('Contract'), 'ETH-USD-PERP')
+    expect(offered()).toEqual(['buy'])
+    expect(direction).toHaveValue('')
+    await userEvent.selectOptions(screen.getByLabelText('Contract'), 'BTC-USD-PERP')
+    expect(direction).toHaveValue('sell')
+    await userEvent.click(screen.getByLabelText(/real-money live Kraken Futures order/i))
+    await userEvent.click(submit)
+
+    await waitFor(() =>
+      expect(open).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({ instrument: 'BTC-USD-PERP', side: 'sell' })
+      )
     )
   })
+
+  it.each<KeeperAction>(['open', 'close'])(
+    'blocks a new %s through a reload until the server says that the lost one was never accepted',
+    async action => {
+      vi.spyOn(keeperApi, 'getFuturesKeeperOwnerState').mockResolvedValue(
+        makeState({ active_requests: action === 'close' ? [makeRequest()] : [] })
+      )
+      vi.spyOn(keeperApi, 'getFuturesKeeperLiveRequest').mockResolvedValue({
+        request: RECEIPTS[action],
+      })
+      const submit = spyOnSubmit(action)
+        .mockRejectedValueOnce(uncertain())
+        .mockResolvedValueOnce({ request: RECEIPTS[action] })
+      const recover = vi
+        .spyOn(keeperApi, 'recoverFuturesKeeperReceipt')
+        .mockRejectedValueOnce(absent())
+        .mockRejectedValueOnce(new APIError('denied', 403, 'Forbidden'))
+        .mockRejectedValueOnce(new APIError('a proxy', 410, 'Gone'))
+        .mockRejectedValueOnce(neverAccepted())
+      const first = renderPanel()
+
+      await submitFresh(action, first.container)
+      const lostKey = submit.mock.calls[0]?.[0].idempotency_key
+
+      await userEvent.click(await findStatusCheck(action, first.container))
+      await waitFor(() => expect(recover).toHaveBeenCalledTimes(1))
+      expect(await findStatusCheck(action, first.container)).toBeEnabled()
+      expect(
+        screen.getByText(/The server can give its final answer after .*2099/)
+      ).toBeInTheDocument()
+
+      first.unmount()
+      const reloaded = renderPanel()
+
+      for (const lookups of [2, 3]) {
+        await userEvent.click(await findStatusCheck(action, reloaded.container))
+        await waitFor(() => expect(recover).toHaveBeenCalledTimes(lookups))
+        expect(await findStatusCheck(action, reloaded.container)).toBeEnabled()
+      }
+
+      expect(localStorage.length).toBe(1)
+      await userEvent.click(await findStatusCheck(action, reloaded.container))
+
+      expect(await screen.findByText(/server never accepted this request/i)).toBeInTheDocument()
+      expect(screen.queryByText(/final answer after/)).not.toBeInTheDocument()
+      expect(localStorage.length).toBe(0)
+      expect(recover.mock.calls).toEqual(Array(4).fill([WALLET_ID, lostKey]))
+      expect(submit).toHaveBeenCalledTimes(1)
+
+      await submitFresh(action, reloaded.container)
+      await waitFor(() => expect(submit).toHaveBeenCalledTimes(2))
+      expect(submit.mock.calls[1]?.[0].idempotency_key).not.toBe(lostKey)
+    }
+  )
+
+  it.each<KeeperAction>(['open', 'close'])(
+    'shares an unanswered %s with a second tab, which sends nothing of its own',
+    async action => {
+      vi.spyOn(keeperApi, 'getFuturesKeeperOwnerState').mockResolvedValue(
+        makeState({ active_requests: action === 'close' ? [makeRequest()] : [] })
+      )
+      const submit = spyOnSubmit(action).mockRejectedValueOnce(uncertain())
+      const recover = vi
+        .spyOn(keeperApi, 'recoverFuturesKeeperReceipt')
+        .mockRejectedValueOnce(neverAccepted())
+      const first = renderPanel()
+      const second = renderPanel()
+
+      await expectSubmittable(action, second.container)
+      await submitFresh(action, first.container, '3000')
+      await findStatusCheck(action, first.container)
+      await submitFresh(action, second.container, '2000')
+      const check = await findStatusCheck(action, second.container)
+
+      expect(submit).toHaveBeenCalledTimes(1)
+
+      if (action === 'open') {
+        expect(within(second.container).getByLabelText('Reference Price (USD)')).toHaveValue('3000')
+      }
+
+      await userEvent.click(check)
+      await expectSubmittable(action, second.container)
+      expect(recover).toHaveBeenCalledExactlyOnceWith(
+        WALLET_ID,
+        submit.mock.calls[0]?.[0].idempotency_key
+      )
+
+      if (action === 'open') {
+        expect(within(second.container).getByLabelText('Reference Price (USD)')).toHaveValue('2000')
+      }
+
+      await userEvent.click(await findStatusCheck(action, first.container))
+      await expectSubmittable(action, first.container)
+      expect(recover).toHaveBeenCalledTimes(1)
+      expect(submit).toHaveBeenCalledTimes(1)
+    }
+  )
 
   it('skips close recovery when another tab already cleared the attempt', async () => {
     vi.spyOn(keeperApi, 'getFuturesKeeperOwnerState').mockResolvedValue(
@@ -777,7 +988,8 @@ describe('FuturesKeeperLivePanel', () => {
 
     const ownerState = makeState({
       web_enabled: false,
-      live_obstacle: 'the stop is set',
+      live_obstacle: 'Live trading halt is currently latched',
+      live_obstacle_code: 'live_halt_latched',
       active_requests: [openRow, alreadyClosingRow, closeChild],
       latest_request: makeRequest({
         public_id: '01950000-0000-7000-8000-000000000007',

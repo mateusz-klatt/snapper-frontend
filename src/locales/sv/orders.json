@@ -224,7 +224,6 @@
     "refresh": "Refresh",
     "loading": "Loading verified live binding…",
     "webDisabledBanner": "Det går inte att öppna nya positioner från webbläsaren.",
-    "liveObstacleBanner": "Live opens are currently blocked ({{obstacle}}). Scoped reduce-only close of an already open round remains available when web controls are enabled.",
     "switch": {
       "off": "Keeper switch: Off",
       "dry_run": "Keeper switch: Dry Run",
@@ -291,6 +290,7 @@
     "requests": {
       "title": "Live Manual Requests",
       "checkStatus": "Check status",
+      "finalAnswerAfter": "Servern kan ge sitt slutliga svar efter {{time}}.",
       "created": "Created {{time}}",
       "refusalReason": "Refusal: {{code}}",
       "trackedSummary": "Tracked request {{id}}: {{status}}"
@@ -307,10 +307,15 @@
       "bad_settings": "Contract keeper settings are missing or invalid.",
       "strategy_conflict": "Strategy priority window or an active round blocks manual opens right now.",
       "loss_limit_reached": "Futures keeper live loss limit has been reached.",
+      "loss_account_mismatch": "Hanterarens förlustgräns tillhör ett annat Kraken-konto. Det går inte att öppna nya positioner.",
+      "loss_foreign_position": "En futuresposition öppnades utanför hanteraren. Det går inte att öppna nya positioner.",
+      "loss_result_unknown": "Hanterarens totala resultat kan inte fastställas just nu. Det går inte att öppna nya positioner.",
+      "instructions_unreadable": "Hanterarens inställningar kan inte läsas just nu. Det går inte att öppna nya positioner.",
       "stale_reference_price": "Reference price timestamp is stale or in the future. Try again.",
       "idempotency_conflict": "This idempotency key was already used with different request terms.",
       "refused": "Request refused ({{code}}).",
       "unknownCode": "unknown",
+      "never_accepted": "Servern accepterade aldrig denna begäran och kan inte längre acceptera den. Du kan börja om.",
       "unknown_outcome": "Request outcome is uncertain. Refresh and check request status before retrying."
     }
   }

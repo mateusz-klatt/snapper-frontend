@@ -224,7 +224,6 @@
     "refresh": "Refresh",
     "loading": "Loading verified live binding…",
     "webDisabledBanner": "ဘရောက်ဇာမှ ပို့ဇစ်ရှင်အသစ်ဖွင့်ခြင်းကို ပိတ်ထားသည်။",
-    "liveObstacleBanner": "Live opens are currently blocked ({{obstacle}}). Scoped reduce-only close of an already open round remains available when web controls are enabled.",
     "switch": {
       "off": "Keeper switch: Off",
       "dry_run": "Keeper switch: Dry Run",
@@ -291,6 +290,7 @@
     "requests": {
       "title": "Live Manual Requests",
       "checkStatus": "Check status",
+      "finalAnswerAfter": "{{time}} နောက်ပိုင်းတွင် ဆာဗာက နောက်ဆုံးအဖြေကို ပေးနိုင်သည်။",
       "created": "Created {{time}}",
       "refusalReason": "Refusal: {{code}}",
       "trackedSummary": "Tracked request {{id}}: {{status}}"
@@ -307,10 +307,15 @@
       "bad_settings": "Contract keeper settings are missing or invalid.",
       "strategy_conflict": "Strategy priority window or an active round blocks manual opens right now.",
       "loss_limit_reached": "Futures keeper live loss limit has been reached.",
+      "loss_account_mismatch": "ထိန်းချုပ်စနစ်၏ အရှုံးကန့်သတ်ချက်သည် အခြား Kraken အကောင့်တစ်ခု၏ ဖြစ်သည်။ ပို့ဇစ်ရှင်အသစ်ဖွင့်ခြင်းကို ပိတ်ဆို့ထားသည်။",
+      "loss_foreign_position": "ဖျူးချားပို့ဇစ်ရှင်တစ်ခုကို ထိန်းချုပ်စနစ်ပြင်ပတွင် ဖွင့်ထားသည်။ ပို့ဇစ်ရှင်အသစ်ဖွင့်ခြင်းကို ပိတ်ဆို့ထားသည်။",
+      "loss_result_unknown": "ထိန်းချုပ်စနစ်၏ စုစုပေါင်းရလဒ်ကို ယခု မသတ်မှတ်နိုင်ပါ။ ပို့ဇစ်ရှင်အသစ်ဖွင့်ခြင်းကို ပိတ်ဆို့ထားသည်။",
+      "instructions_unreadable": "ထိန်းချုပ်စနစ်၏ ဆက်တင်များကို ယခု မဖတ်နိုင်ပါ။ ပို့ဇစ်ရှင်အသစ်ဖွင့်ခြင်းကို ပိတ်ဆို့ထားသည်။",
       "stale_reference_price": "Reference price timestamp is stale or in the future. Try again.",
       "idempotency_conflict": "This idempotency key was already used with different request terms.",
       "refused": "Request refused ({{code}}).",
       "unknownCode": "unknown",
+      "never_accepted": "ဆာဗာသည် ဤတောင်းဆိုမှုကို လုံးဝ လက်မခံခဲ့ပါ၊ နောက်ထပ်လည်း လက်ခံနိုင်တော့မည် မဟုတ်ပါ။ ပြန်စနိုင်ပါသည်။",
       "unknown_outcome": "Request outcome is uncertain. Refresh and check request status before retrying."
     }
   }

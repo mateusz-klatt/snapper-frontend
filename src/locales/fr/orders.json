@@ -224,7 +224,6 @@
     "refresh": "Refresh",
     "loading": "Loading verified live binding…",
     "webDisabledBanner": "L’ouverture de nouvelles positions depuis le navigateur est désactivée.",
-    "liveObstacleBanner": "Live opens are currently blocked ({{obstacle}}). Scoped reduce-only close of an already open round remains available when web controls are enabled.",
     "switch": {
       "off": "Keeper switch: Off",
       "dry_run": "Keeper switch: Dry Run",
@@ -291,6 +290,7 @@
     "requests": {
       "title": "Live Manual Requests",
       "checkStatus": "Check status",
+      "finalAnswerAfter": "Le serveur pourra donner sa réponse définitive après le {{time}}.",
       "created": "Created {{time}}",
       "refusalReason": "Refusal: {{code}}",
       "trackedSummary": "Tracked request {{id}}: {{status}}"
@@ -307,10 +307,15 @@
       "bad_settings": "Contract keeper settings are missing or invalid.",
       "strategy_conflict": "Strategy priority window or an active round blocks manual opens right now.",
       "loss_limit_reached": "Futures keeper live loss limit has been reached.",
+      "loss_account_mismatch": "La limite de perte du gestionnaire appartient à un autre compte Kraken. L’ouverture de nouvelles positions est bloquée.",
+      "loss_foreign_position": "Une position futures a été ouverte en dehors du gestionnaire. L’ouverture de nouvelles positions est bloquée.",
+      "loss_result_unknown": "Le résultat total du gestionnaire ne peut pas être déterminé pour le moment. L’ouverture de nouvelles positions est bloquée.",
+      "instructions_unreadable": "Les paramètres du gestionnaire ne peuvent pas être lus pour le moment. L’ouverture de nouvelles positions est bloquée.",
       "stale_reference_price": "Reference price timestamp is stale or in the future. Try again.",
       "idempotency_conflict": "This idempotency key was already used with different request terms.",
       "refused": "Request refused ({{code}}).",
       "unknownCode": "unknown",
+      "never_accepted": "Le serveur n’a jamais accepté cette demande et ne peut plus l’accepter. Vous pouvez recommencer.",
       "unknown_outcome": "Request outcome is uncertain. Refresh and check request status before retrying."
     }
   }

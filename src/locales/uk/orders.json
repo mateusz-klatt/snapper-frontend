@@ -224,7 +224,6 @@
     "refresh": "Refresh",
     "loading": "Loading verified live binding…",
     "webDisabledBanner": "Відкриття нових позицій із браузера вимкнено.",
-    "liveObstacleBanner": "Live opens are currently blocked ({{obstacle}}). Scoped reduce-only close of an already open round remains available when web controls are enabled.",
     "switch": {
       "off": "Keeper switch: Off",
       "dry_run": "Keeper switch: Dry Run",
@@ -291,6 +290,7 @@
     "requests": {
       "title": "Live Manual Requests",
       "checkStatus": "Check status",
+      "finalAnswerAfter": "Сервер зможе дати остаточну відповідь після {{time}}.",
       "created": "Created {{time}}",
       "refusalReason": "Refusal: {{code}}",
       "trackedSummary": "Tracked request {{id}}: {{status}}"
@@ -307,10 +307,15 @@
       "bad_settings": "Contract keeper settings are missing or invalid.",
       "strategy_conflict": "Strategy priority window or an active round blocks manual opens right now.",
       "loss_limit_reached": "Futures keeper live loss limit has been reached.",
+      "loss_account_mismatch": "Ліміт збитків керівного процесу належить іншому рахунку Kraken. Відкриття нових позицій заблоковано.",
+      "loss_foreign_position": "Ф’ючерсну позицію відкрито поза керівним процесом. Відкриття нових позицій заблоковано.",
+      "loss_result_unknown": "Зараз неможливо визначити загальний результат керівного процесу. Відкриття нових позицій заблоковано.",
+      "instructions_unreadable": "Зараз неможливо прочитати налаштування керівного процесу. Відкриття нових позицій заблоковано.",
       "stale_reference_price": "Reference price timestamp is stale or in the future. Try again.",
       "idempotency_conflict": "This idempotency key was already used with different request terms.",
       "refused": "Request refused ({{code}}).",
       "unknownCode": "unknown",
+      "never_accepted": "Сервер не прийняв цей запит і вже не може його прийняти. Можна почати знову.",
       "unknown_outcome": "Request outcome is uncertain. Refresh and check request status before retrying."
     }
   }

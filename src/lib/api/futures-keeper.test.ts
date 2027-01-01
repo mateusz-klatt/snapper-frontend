@@ -4,6 +4,8 @@ import {
   FUTURES_KEEPER_REQUEST_TIMEOUT_MS,
   OfflineFuturesKeeperError,
   classifyFuturesKeeperError,
+  classifyFuturesKeeperObstacle,
+  endsFuturesKeeperAttempt,
   getFuturesKeeperLiveRequest,
   getFuturesKeeperOwnerState,
   isTerminalFuturesKeeperStatus,
@@ -423,6 +425,61 @@ describe('futures-keeper API client', () => {
     ).toEqual({ kind: 'unknown_outcome', errorCode: 'request_outcome_unknown' })
     expect(classifyFuturesKeeperError(new Error('timeout'))).toEqual({
       kind: 'unknown_outcome',
+      errorCode: null,
+    })
+  })
+
+  it.each([
+    [404, undefined, 'unknown_outcome'],
+    [404, 'request_never_accepted', 'unknown_outcome'],
+    [410, undefined, 'unknown_outcome'],
+    [410, 'gone', 'unknown_outcome'],
+    [410, 'request_never_accepted', 'never_accepted'],
+  ])('reads a lookup answer of %i with the code %s as %s', (status, errorCode, kind) => {
+    const answer = classifyFuturesKeeperError(
+      new APIError('answer', status, 'Answer', { error_code: errorCode })
+    )
+
+    expect(answer).toEqual({ kind, errorCode: errorCode ?? null })
+    expect(endsFuturesKeeperAttempt(answer, true)).toBe(kind === 'never_accepted')
+  })
+
+  it('ends a refused submission, but no lookup that is merely refused', () => {
+    const refused = classifyFuturesKeeperError(new APIError('denied', 403, 'Forbidden'))
+    const unknown = classifyFuturesKeeperError(new APIError('down', 503, 'Service Unavailable'))
+
+    expect(endsFuturesKeeperAttempt(refused, false)).toBe(true)
+    expect(endsFuturesKeeperAttempt(refused, true)).toBe(false)
+    expect(endsFuturesKeeperAttempt(unknown, false)).toBe(false)
+  })
+
+  it.each([
+    ['live_halt_latched', 'live_halt_active'],
+    ['switch_off', 'switch_off'],
+    ['live_trading_disabled', 'live_trading_disabled'],
+    ['instructions_unreadable', 'instructions_unreadable'],
+    ['bad_settings', 'bad_settings'],
+    ['loss_limit_reached', 'loss_limit_reached'],
+    ['loss_account_mismatch', 'loss_account_mismatch'],
+    ['loss_foreign_position', 'loss_foreign_position'],
+    ['loss_result_unknown', 'loss_result_unknown'],
+    ['a_later_code', 'refused'],
+  ])('names the obstacle %s like a refused opening', (errorCode, kind) => {
+    const obstacle = { live_obstacle: 'text', live_obstacle_code: errorCode }
+
+    expect(classifyFuturesKeeperObstacle(obstacle)).toEqual({ kind, errorCode })
+    expect(
+      classifyFuturesKeeperError(new APIError('no', 409, 'Conflict', { error_code: errorCode }))
+    ).toEqual({ kind, errorCode })
+  })
+
+  it('reports no obstacle only when the server names neither a text nor a code', () => {
+    expect(classifyFuturesKeeperObstacle({})).toBeNull()
+    expect(
+      classifyFuturesKeeperObstacle({ live_obstacle: null, live_obstacle_code: null })
+    ).toBeNull()
+    expect(classifyFuturesKeeperObstacle({ live_obstacle: 'text' })).toEqual({
+      kind: 'refused',
       errorCode: null,
     })
   })

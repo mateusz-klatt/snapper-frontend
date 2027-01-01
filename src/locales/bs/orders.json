@@ -224,7 +224,6 @@
     "refresh": "Refresh",
     "loading": "Loading verified live binding…",
     "webDisabledBanner": "Otvaranje novih pozicija iz preglednika je isključeno.",
-    "liveObstacleBanner": "Live opens are currently blocked ({{obstacle}}). Scoped reduce-only close of an already open round remains available when web controls are enabled.",
     "switch": {
       "off": "Keeper switch: Off",
       "dry_run": "Keeper switch: Dry Run",
@@ -291,6 +290,7 @@
     "requests": {
       "title": "Live Manual Requests",
       "checkStatus": "Check status",
+      "finalAnswerAfter": "Server može dati konačan odgovor nakon {{time}}.",
       "created": "Created {{time}}",
       "refusalReason": "Refusal: {{code}}",
       "trackedSummary": "Tracked request {{id}}: {{status}}"
@@ -307,10 +307,15 @@
       "bad_settings": "Contract keeper settings are missing or invalid.",
       "strategy_conflict": "Strategy priority window or an active round blocks manual opens right now.",
       "loss_limit_reached": "Futures keeper live loss limit has been reached.",
+      "loss_account_mismatch": "Ograničenje gubitka čuvara pripada drugom Kraken računu. Otvaranje novih pozicija je blokirano.",
+      "loss_foreign_position": "Futures pozicija je otvorena izvan čuvara. Otvaranje novih pozicija je blokirano.",
+      "loss_result_unknown": "Ukupni rezultat čuvara trenutno se ne može utvrditi. Otvaranje novih pozicija je blokirano.",
+      "instructions_unreadable": "Postavke čuvara trenutno se ne mogu pročitati. Otvaranje novih pozicija je blokirano.",
       "stale_reference_price": "Reference price timestamp is stale or in the future. Try again.",
       "idempotency_conflict": "This idempotency key was already used with different request terms.",
       "refused": "Request refused ({{code}}).",
       "unknownCode": "unknown",
+      "never_accepted": "Server nikada nije prihvatio ovaj zahtjev i više ga ne može prihvatiti. Možete početi ponovo.",
       "unknown_outcome": "Request outcome is uncertain. Refresh and check request status before retrying."
     }
   }

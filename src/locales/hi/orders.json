@@ -224,7 +224,6 @@
     "refresh": "Refresh",
     "loading": "Loading verified live binding…",
     "webDisabledBanner": "ब्राउज़र से नई पोज़िशन खोलना बंद है।",
-    "liveObstacleBanner": "Live opens are currently blocked ({{obstacle}}). Scoped reduce-only close of an already open round remains available when web controls are enabled.",
     "switch": {
       "off": "Keeper switch: Off",
       "dry_run": "Keeper switch: Dry Run",
@@ -291,6 +290,7 @@
     "requests": {
       "title": "Live Manual Requests",
       "checkStatus": "Check status",
+      "finalAnswerAfter": "सर्वर {{time}} के बाद अपना अंतिम उत्तर दे सकता है।",
       "created": "Created {{time}}",
       "refusalReason": "Refusal: {{code}}",
       "trackedSummary": "Tracked request {{id}}: {{status}}"
@@ -307,10 +307,15 @@
       "bad_settings": "Contract keeper settings are missing or invalid.",
       "strategy_conflict": "Strategy priority window or an active round blocks manual opens right now.",
       "loss_limit_reached": "Futures keeper live loss limit has been reached.",
+      "loss_account_mismatch": "कीपर की हानि सीमा किसी दूसरे Kraken खाते की है। नई पोज़िशन खोलना रोका गया है।",
+      "loss_foreign_position": "कीपर के बाहर एक फ़्यूचर्स पोज़िशन खोली गई है। नई पोज़िशन खोलना रोका गया है।",
+      "loss_result_unknown": "कीपर का कुल परिणाम अभी पता नहीं किया जा सकता। नई पोज़िशन खोलना रोका गया है।",
+      "instructions_unreadable": "कीपर की सेटिंग्स अभी पढ़ी नहीं जा सकतीं। नई पोज़िशन खोलना रोका गया है।",
       "stale_reference_price": "Reference price timestamp is stale or in the future. Try again.",
       "idempotency_conflict": "This idempotency key was already used with different request terms.",
       "refused": "Request refused ({{code}}).",
       "unknownCode": "unknown",
+      "never_accepted": "सर्वर ने यह अनुरोध कभी स्वीकार नहीं किया और अब कर भी नहीं सकता। आप फिर से शुरू कर सकते हैं।",
       "unknown_outcome": "Request outcome is uncertain. Refresh and check request status before retrying."
     }
   }

@@ -26,7 +26,7 @@ const body: Omit<FuturesKeeperLiveOpenBody, 'confirmation_proof'> = {
   valid_for_seconds: 30,
   confirmed_real_money: true,
 }
-const attempt = { binding, body }
+const attempt = { binding, body, expires_at: '2026-12-29T04:02:00Z' }
 
 describe('the Futures keeper attempt journal', () => {
   beforeEach(() => {
@@ -63,13 +63,29 @@ describe('the Futures keeper attempt journal', () => {
     act(() => {
       expect(
         other.result.current.begin({
-          binding,
+          ...attempt,
           body: { ...body, size: '0.002' },
         })
       ).toBe(false)
     })
     expect(other.result.current.attempt).toEqual(attempt)
   })
+
+  it.each([undefined, 'soon'])(
+    'blocks dispatch on a stored attempt whose expiry is %s',
+    expires_at => {
+      localStorage.setItem(
+        `snapper:futures-keeper:attempt:v1:${OWNER}:open`,
+        JSON.stringify({ ...attempt, expires_at })
+      )
+      const { result } = renderHook(() => useFuturesKeeperOpenAttempt(OWNER))
+
+      expect(result.current.available).toBe(false)
+      act(() => {
+        expect(result.current.begin(attempt)).toBe(false)
+      })
+    }
+  )
 
   it('blocks dispatch on a malformed journal and on failure to remove a resolved entry', () => {
     vi.spyOn(localStorage, 'getItem').mockReturnValueOnce('{malformed')

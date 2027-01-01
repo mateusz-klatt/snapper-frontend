@@ -224,7 +224,6 @@
     "refresh": "Odśwież",
     "loading": "Ładowanie zweryfikowanego powiązania live…",
     "webDisabledBanner": "Otwieranie nowych pozycji w przeglądarce jest wyłączone.",
-    "liveObstacleBanner": "Nowe otwarcia live są obecnie zablokowane ({{obstacle}}). Zamykanie otwartej rundy zleceniem tylko-redukcja pozostaje dostępne, gdy panel web jest włączony.",
     "switch": {
       "off": "Przełącznik keepera: Wyłączony",
       "dry_run": "Przełącznik keepera: Dry Run",
@@ -291,6 +290,7 @@
     "requests": {
       "title": "Ręczne żądania live",
       "checkStatus": "Sprawdź status",
+      "finalAnswerAfter": "Serwer może podać ostateczną odpowiedź po {{time}}.",
       "created": "Utworzono {{time}}",
       "refusalReason": "Odrzucenie: {{code}}",
       "trackedSummary": "Śledzone żądanie {{id}}: {{status}}"
@@ -307,10 +307,15 @@
       "bad_settings": "Brakuje konfiguracji kontraktu lub jest ona nieprawidłowa.",
       "strategy_conflict": "Okno priorytetu strategii lub aktywna runda blokuje teraz ręczne otwarcia.",
       "loss_limit_reached": "Osiągnięto limit strat live keepera futures.",
+      "loss_account_mismatch": "Limit strat keepera dotyczy innego konta Kraken. Nowe otwarcia są zablokowane.",
+      "loss_foreign_position": "Pozycję futures otwarto poza keeperem. Nowe otwarcia są zablokowane.",
+      "loss_result_unknown": "Nie można teraz ustalić łącznego wyniku keepera. Nowe otwarcia są zablokowane.",
+      "instructions_unreadable": "Nie można teraz odczytać ustawień keepera. Nowe otwarcia są zablokowane.",
       "stale_reference_price": "Znacznik czasu ceny referencyjnej jest nieaktualny lub z przyszłości. Spróbuj ponownie.",
       "idempotency_conflict": "Ten klucz idempotencji został już użyty z innymi parametrami żądania.",
       "refused": "Żądanie odrzucone ({{code}}).",
       "unknownCode": "nieznany",
+      "never_accepted": "Serwer nigdy nie przyjął tego żądania i nie może go już przyjąć. Możesz zacząć od nowa.",
       "unknown_outcome": "Wynik żądania jest niepewny. Odśwież i sprawdź status żądania przed ponowną próbą."
     }
   }

@@ -224,7 +224,6 @@
     "refresh": "Refresh",
     "loading": "Loading verified live binding…",
     "webDisabledBanner": "Deschiderea de poziții noi din browser este dezactivată.",
-    "liveObstacleBanner": "Live opens are currently blocked ({{obstacle}}). Scoped reduce-only close of an already open round remains available when web controls are enabled.",
     "switch": {
       "off": "Keeper switch: Off",
       "dry_run": "Keeper switch: Dry Run",
@@ -291,6 +290,7 @@
     "requests": {
       "title": "Live Manual Requests",
       "checkStatus": "Check status",
+      "finalAnswerAfter": "Serverul poate da răspunsul final după {{time}}.",
       "created": "Created {{time}}",
       "refusalReason": "Refusal: {{code}}",
       "trackedSummary": "Tracked request {{id}}: {{status}}"
@@ -307,10 +307,15 @@
       "bad_settings": "Contract keeper settings are missing or invalid.",
       "strategy_conflict": "Strategy priority window or an active round blocks manual opens right now.",
       "loss_limit_reached": "Futures keeper live loss limit has been reached.",
+      "loss_account_mismatch": "Limita de pierdere a gestionarului aparține altui cont Kraken. Deschiderea de poziții noi este blocată.",
+      "loss_foreign_position": "O poziție futures a fost deschisă în afara gestionarului. Deschiderea de poziții noi este blocată.",
+      "loss_result_unknown": "Rezultatul total al gestionarului nu poate fi stabilit acum. Deschiderea de poziții noi este blocată.",
+      "instructions_unreadable": "Setările gestionarului nu pot fi citite acum. Deschiderea de poziții noi este blocată.",
       "stale_reference_price": "Reference price timestamp is stale or in the future. Try again.",
       "idempotency_conflict": "This idempotency key was already used with different request terms.",
       "refused": "Request refused ({{code}}).",
       "unknownCode": "unknown",
+      "never_accepted": "Serverul nu a acceptat niciodată această cerere și nu o mai poate accepta. Se poate începe din nou.",
       "unknown_outcome": "Request outcome is uncertain. Refresh and check request status before retrying."
     }
   }

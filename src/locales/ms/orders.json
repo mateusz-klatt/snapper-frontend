@@ -224,7 +224,6 @@
     "refresh": "Refresh",
     "loading": "Loading verified live binding…",
     "webDisabledBanner": "Pembukaan kedudukan baharu melalui pelayar dinyahdayakan.",
-    "liveObstacleBanner": "Live opens are currently blocked ({{obstacle}}). Scoped reduce-only close of an already open round remains available when web controls are enabled.",
     "switch": {
       "off": "Keeper switch: Off",
       "dry_run": "Keeper switch: Dry Run",
@@ -291,6 +290,7 @@
     "requests": {
       "title": "Live Manual Requests",
       "checkStatus": "Check status",
+      "finalAnswerAfter": "Pelayan boleh memberikan jawapan muktamad selepas {{time}}.",
       "created": "Created {{time}}",
       "refusalReason": "Refusal: {{code}}",
       "trackedSummary": "Tracked request {{id}}: {{status}}"
@@ -307,10 +307,15 @@
       "bad_settings": "Contract keeper settings are missing or invalid.",
       "strategy_conflict": "Strategy priority window or an active round blocks manual opens right now.",
       "loss_limit_reached": "Futures keeper live loss limit has been reached.",
+      "loss_account_mismatch": "Had kerugian penjaga adalah milik akaun Kraken lain. Pembukaan kedudukan baharu disekat.",
+      "loss_foreign_position": "Satu kedudukan niaga hadapan dibuka di luar penjaga. Pembukaan kedudukan baharu disekat.",
+      "loss_result_unknown": "Jumlah keputusan penjaga tidak dapat ditentukan sekarang. Pembukaan kedudukan baharu disekat.",
+      "instructions_unreadable": "Tetapan penjaga tidak dapat dibaca sekarang. Pembukaan kedudukan baharu disekat.",
       "stale_reference_price": "Reference price timestamp is stale or in the future. Try again.",
       "idempotency_conflict": "This idempotency key was already used with different request terms.",
       "refused": "Request refused ({{code}}).",
       "unknownCode": "unknown",
+      "never_accepted": "Pelayan tidak pernah menerima permintaan ini dan tidak boleh lagi menerimanya. Anda boleh bermula semula.",
       "unknown_outcome": "Request outcome is uncertain. Refresh and check request status before retrying."
     }
   }

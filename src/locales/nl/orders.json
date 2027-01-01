@@ -224,7 +224,6 @@
     "refresh": "Refresh",
     "loading": "Loading verified live binding…",
     "webDisabledBanner": "Nieuwe posities openen via de browser is uitgeschakeld.",
-    "liveObstacleBanner": "Live opens are currently blocked ({{obstacle}}). Scoped reduce-only close of an already open round remains available when web controls are enabled.",
     "switch": {
       "off": "Keeper switch: Off",
       "dry_run": "Keeper switch: Dry Run",
@@ -291,6 +290,7 @@
     "requests": {
       "title": "Live Manual Requests",
       "checkStatus": "Check status",
+      "finalAnswerAfter": "De server kan zijn definitieve antwoord geven na {{time}}.",
       "created": "Created {{time}}",
       "refusalReason": "Refusal: {{code}}",
       "trackedSummary": "Tracked request {{id}}: {{status}}"
@@ -307,10 +307,15 @@
       "bad_settings": "Contract keeper settings are missing or invalid.",
       "strategy_conflict": "Strategy priority window or an active round blocks manual opens right now.",
       "loss_limit_reached": "Futures keeper live loss limit has been reached.",
+      "loss_account_mismatch": "De verlieslimiet van de beheerder hoort bij een andere Kraken-account. Nieuwe posities openen is geblokkeerd.",
+      "loss_foreign_position": "Er is een futurespositie buiten de beheerder om geopend. Nieuwe posities openen is geblokkeerd.",
+      "loss_result_unknown": "Het totale resultaat van de beheerder kan nu niet worden bepaald. Nieuwe posities openen is geblokkeerd.",
+      "instructions_unreadable": "De instellingen van de beheerder kunnen nu niet worden gelezen. Nieuwe posities openen is geblokkeerd.",
       "stale_reference_price": "Reference price timestamp is stale or in the future. Try again.",
       "idempotency_conflict": "This idempotency key was already used with different request terms.",
       "refused": "Request refused ({{code}}).",
       "unknownCode": "unknown",
+      "never_accepted": "De server heeft dit verzoek nooit geaccepteerd en kan het niet meer accepteren. Opnieuw beginnen kan.",
       "unknown_outcome": "Request outcome is uncertain. Refresh and check request status before retrying."
     }
   }
