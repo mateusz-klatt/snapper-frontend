@@ -10,6 +10,9 @@ import {
   useOrdersGrouped,
 } from './orders'
 import { cancelOrder, createOrder, getExecutions, getOrders } from '../../lib/api/orders'
+import { useAppStore } from '../../stores/app'
+
+const access = vi.hoisted(() => ({ permissions: ['read:orders'] }))
 
 const ENV = {
   seq: 0,
@@ -40,6 +43,7 @@ vi.mock('../../lib/api/orders', () => ({
 vi.mock('../../stores/auth', () => ({
   useAuth: vi.fn(() => ({
     isAuthenticated: true,
+    hasPermission: (permission: string) => access.permissions.includes(permission),
     user: { public_id: 'user-default', role: 'admin' },
   })),
 }))
@@ -77,6 +81,92 @@ const createWrapper = () => {
 describe('orders queries', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+  })
+
+  it('picks up a delayed order and its fill without submitting a second time', async () => {
+    vi.useFakeTimers()
+
+    try {
+      const { result } = renderHook(
+        () => ({
+          orders: useOrders({ limit: 50, offset: 0 }),
+          executions: useExecutions({ limit: 50 }),
+          submit: useCreateOrder(),
+        }),
+        { wrapper: createWrapper() }
+      )
+
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(10)
+        await result.current.submit.mutateAsync({ type: 'create_order_command' })
+        await vi.advanceTimersByTimeAsync(10)
+      })
+      expect(getOrders).toHaveBeenCalledTimes(2)
+      expect(result.current.orders.data).toEqual([])
+      expect(result.current.executions.data).toEqual([])
+
+      const order = { public_id: 'order-1', client_order_id: 'test-1', status: 'filled' }
+      const fill = { public_id: 'fill-1', client_order_id: 'test-1' }
+
+      vi.mocked(getOrders).mockResolvedValueOnce(
+        envelope('order_list', { payload: [order], count: 1 }) as never
+      )
+      vi.mocked(getExecutions).mockResolvedValueOnce(
+        envelope('execution_list', { payload: [fill], count: 1 }) as never
+      )
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(5_000)
+      })
+      expect(result.current.orders.data).toEqual([order])
+      expect(result.current.executions.data).toEqual([fill])
+      expect(createOrder).toHaveBeenCalledTimes(1)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('does not request orders or executions on Overview without read:orders', async () => {
+    vi.useFakeTimers()
+    const previous = access.permissions
+
+    try {
+      access.permissions = ['read:market_data']
+      const { unmount } = renderHook(() => [useOrdersGrouped({ limit: 50 }), useExecutions()], {
+        wrapper: createWrapper(),
+      })
+
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(12_000)
+      })
+      expect(getOrders).not.toHaveBeenCalled()
+      expect(getExecutions).not.toHaveBeenCalled()
+      unmount()
+    } finally {
+      vi.useRealTimers()
+      access.permissions = previous
+    }
+  })
+
+  it('keeps orders and executions fixed while viewing a historical instant', async () => {
+    vi.useFakeTimers()
+    const previous = useAppStore.getState().asOf
+
+    try {
+      useAppStore.setState({ asOf: ENV.ts })
+      const { unmount } = renderHook(() => [useOrders(), useExecutions()], {
+        wrapper: createWrapper(),
+      })
+
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(12_000)
+      })
+      expect(getOrders).toHaveBeenCalledTimes(1)
+      expect(getExecutions).toHaveBeenCalledTimes(1)
+      unmount()
+    } finally {
+      vi.useRealTimers()
+      useAppStore.setState({ asOf: previous })
+    }
   })
 
   describe('useOrders', () => {
