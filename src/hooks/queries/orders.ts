@@ -48,7 +48,7 @@ function createEmptyOrderGroups(): GroupedOrders {
 }
 
 export const useOrders = (filters?: { symbol?: string; limit?: number; offset?: number }) => {
-  const { isAuthenticated } = useAuth()
+  const { isAuthenticated, hasPermission } = useAuth()
   const asOf = useAppStore(s => s.asOf)
   const opId = useAppStore(s => s.currentOperatorPublicId)
   const walletId = useAppStore(s => s.currentWalletPublicId)
@@ -62,7 +62,7 @@ export const useOrders = (filters?: { symbol?: string; limit?: number; offset?: 
     queryKey: queryKeys.orders(filters, asOf, opId, walletId),
     queryFn: () => getOrders(filters?.symbol, filters?.limit, filters?.offset),
     select: selectOrders,
-    enabled: isAuthenticated,
+    enabled: isAuthenticated && hasPermission(Permission.READ_ORDERS),
     refetchInterval: asOf ? false : 5_000,
     throwOnError: false,
   })
@@ -141,7 +141,7 @@ export const useDecideOrderProposal = () => {
 }
 
 export const useExecutions = (filters?: { limit?: number }) => {
-  const { isAuthenticated } = useAuth()
+  const { isAuthenticated, hasPermission } = useAuth()
   const asOf = useAppStore(s => s.asOf)
   const opId = useAppStore(s => s.currentOperatorPublicId)
   const walletId = useAppStore(s => s.currentWalletPublicId)
@@ -155,7 +155,7 @@ export const useExecutions = (filters?: { limit?: number }) => {
     queryKey: queryKeys.executions(filters, asOf, opId, walletId),
     queryFn: () => getExecutions(filters?.limit),
     select: selectExecutions,
-    enabled: isAuthenticated,
+    enabled: isAuthenticated && hasPermission(Permission.READ_ORDERS),
     refetchInterval: asOf ? false : 5_000,
     throwOnError: false,
   })

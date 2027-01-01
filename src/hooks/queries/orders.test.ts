@@ -12,6 +12,8 @@ import {
 import { cancelOrder, createOrder, getExecutions, getOrders } from '../../lib/api/orders'
 import { useAppStore } from '../../stores/app'
 
+const access = vi.hoisted(() => ({ permissions: ['read:orders'] }))
+
 const ENV = {
   seq: 0,
   pid: 'test-pid',
@@ -41,6 +43,7 @@ vi.mock('../../lib/api/orders', () => ({
 vi.mock('../../stores/auth', () => ({
   useAuth: vi.fn(() => ({
     isAuthenticated: true,
+    hasPermission: (permission: string) => access.permissions.includes(permission),
     user: { public_id: 'user-default', role: 'admin' },
   })),
 }))
@@ -119,6 +122,28 @@ describe('orders queries', () => {
       expect(createOrder).toHaveBeenCalledTimes(1)
     } finally {
       vi.useRealTimers()
+    }
+  })
+
+  it('does not request orders or executions on Overview without read:orders', async () => {
+    vi.useFakeTimers()
+    const previous = access.permissions
+
+    try {
+      access.permissions = ['read:market_data']
+      const { unmount } = renderHook(() => [useOrdersGrouped({ limit: 50 }), useExecutions()], {
+        wrapper: createWrapper(),
+      })
+
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(12_000)
+      })
+      expect(getOrders).not.toHaveBeenCalled()
+      expect(getExecutions).not.toHaveBeenCalled()
+      unmount()
+    } finally {
+      vi.useRealTimers()
+      access.permissions = previous
     }
   })
 
