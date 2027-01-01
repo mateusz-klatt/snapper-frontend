@@ -89,7 +89,15 @@
     "exit": "خروج",
     "fee": "کارمزد",
     "feeEstimated": "تخمینی",
+    "funding": "تامین مالی",
+    "fundingStatus": {
+      "partial": "تاکنون",
+      "unknown": "هنوز خوانده نشده",
+      "unassigned": "به این دور قابل انتساب نیست"
+    },
     "result": "نتیجه",
+    "resultWithFunding": "نتیجه پس از کارمزد و تامین مالی",
+    "resultWithoutFunding": "نتیجه بدون تامین مالی",
     "unknown": "نامعلوم",
     "opened": "باز شده",
     "finished": "پایان یافته",

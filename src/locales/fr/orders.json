@@ -89,7 +89,15 @@
     "exit": "Sortie",
     "fee": "Frais",
     "feeEstimated": "estimés",
+    "funding": "Financement",
+    "fundingStatus": {
+      "partial": "jusqu’à présent",
+      "unknown": "Pas encore lu",
+      "unassigned": "Impossible à attribuer à ce tour"
+    },
     "result": "Résultat",
+    "resultWithFunding": "Résultat après frais et financement",
+    "resultWithoutFunding": "Résultat hors financement",
     "unknown": "Inconnu",
     "opened": "Ouvert",
     "finished": "Terminé",

@@ -89,7 +89,15 @@
     "exit": "निकास",
     "fee": "शुल्क",
     "feeEstimated": "अनुमानित",
+    "funding": "फंडिंग",
+    "fundingStatus": {
+      "partial": "अब तक",
+      "unknown": "अभी तक पढ़ी नहीं गई",
+      "unassigned": "इस राउंड से जोड़ी नहीं जा सकती"
+    },
     "result": "परिणाम",
+    "resultWithFunding": "शुल्क और फंडिंग के बाद परिणाम",
+    "resultWithoutFunding": "फंडिंग के बिना परिणाम",
     "unknown": "अज्ञात",
     "opened": "खुला",
     "finished": "समाप्त",

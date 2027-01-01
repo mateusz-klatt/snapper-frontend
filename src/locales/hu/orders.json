@@ -89,7 +89,15 @@
     "exit": "Kilépés",
     "fee": "Díj",
     "feeEstimated": "becsült",
+    "funding": "Finanszírozás",
+    "fundingStatus": {
+      "partial": "eddig",
+      "unknown": "Még nincs beolvasva",
+      "unassigned": "Nem rendelhető ehhez a körhöz"
+    },
     "result": "Eredmény",
+    "resultWithFunding": "Eredmény díjak és finanszírozás után",
+    "resultWithoutFunding": "Eredmény finanszírozás nélkül",
     "unknown": "Ismeretlen",
     "opened": "Megnyitva",
     "finished": "Befejezve",

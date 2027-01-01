@@ -89,7 +89,15 @@
     "exit": "Uscita",
     "fee": "Commissione",
     "feeEstimated": "stimata",
+    "funding": "Finanziamento",
+    "fundingStatus": {
+      "partial": "finora",
+      "unknown": "Non ancora letto",
+      "unassigned": "Non attribuibile a questo round"
+    },
     "result": "Risultato",
+    "resultWithFunding": "Risultato dopo commissioni e finanziamento",
+    "resultWithoutFunding": "Risultato senza finanziamento",
     "unknown": "Sconosciuto",
     "opened": "Aperto",
     "finished": "Terminato",

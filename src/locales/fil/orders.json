@@ -89,7 +89,15 @@
     "exit": "Labas",
     "fee": "Bayad",
     "feeEstimated": "tantiya",
+    "funding": "Pagpopondo",
+    "fundingStatus": {
+      "partial": "sa ngayon",
+      "unknown": "Hindi pa nababasa",
+      "unassigned": "Hindi maitalaga sa round na ito"
+    },
     "result": "Resulta",
+    "resultWithFunding": "Resulta pagkatapos ng bayad at pagpopondo",
+    "resultWithoutFunding": "Resulta nang walang pagpopondo",
     "unknown": "Hindi alam",
     "opened": "Binuksan",
     "finished": "Natapos",

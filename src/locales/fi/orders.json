@@ -89,7 +89,15 @@
     "exit": "Ulostulo",
     "fee": "Palkkio",
     "feeEstimated": "arvio",
+    "funding": "Rahoitus",
+    "fundingStatus": {
+      "partial": "tähän mennessä",
+      "unknown": "Ei vielä luettu",
+      "unassigned": "Ei voida kohdistaa tähän kierrokseen"
+    },
     "result": "Tulos",
+    "resultWithFunding": "Tulos palkkioiden ja rahoituksen jälkeen",
+    "resultWithoutFunding": "Tulos ilman rahoitusta",
     "unknown": "Tuntematon",
     "opened": "Avattu",
     "finished": "Päättynyt",

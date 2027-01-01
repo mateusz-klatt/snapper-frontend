@@ -31,6 +31,9 @@ const round = (id: string, changes: Partial<FuturesKeeperRound> = {}): FuturesKe
   fee_usd: '0.0283',
   fee_source: 'recorded',
   result_usd: '0.0017',
+  funding_usd: '-0.0004',
+  funding_status: 'complete',
+  result_with_funding_usd: '0.0013',
   outcome: 'closed',
   opened_at: '2026-12-31T02:14:00Z',
   ends_at: '2026-12-31T03:14:00Z',
@@ -64,6 +67,9 @@ const show = () =>
     </QueryClientProvider>
   )
 
+const fieldValue = (item: HTMLElement, label: string): Element | null =>
+  within(item).getByText(label).nextElementSibling
+
 describe('FuturesKeeperRounds', () => {
   beforeEach(() => {
     vi.clearAllMocks()
@@ -82,6 +88,9 @@ describe('FuturesKeeperRounds', () => {
         exit_price: null,
         fee_source: 'estimated',
         result_usd: null,
+        funding_usd: null,
+        funding_status: 'none',
+        result_with_funding_usd: null,
         outcome: 'in_progress',
         finished_at: null,
       }),
@@ -101,7 +110,7 @@ describe('FuturesKeeperRounds', () => {
     expect(closed).toHaveTextContent('Live')
     expect(closed).toHaveTextContent('Closed')
     expect(closed).toHaveTextContent('94,000')
-    expect(closed).toHaveTextContent('0.0017 USD')
+    expect(closed).toHaveTextContent('0.0013 USD')
     expect(closed).not.toHaveTextContent('estimated')
     expect(open).toHaveTextContent('Operator')
     expect(open).toHaveTextContent('Rehearsal')
@@ -113,13 +122,98 @@ describe('FuturesKeeperRounds', () => {
   })
 
   it('says so when a finished round has no known result', async () => {
-    answer([round('unknown', { outcome: 'unknown', result_usd: null, entry_price: null })])
+    answer([
+      round('unknown', {
+        outcome: 'unknown',
+        result_usd: null,
+        result_with_funding_usd: null,
+        entry_price: null,
+      }),
+    ])
     show()
 
     const item = await screen.findByRole('listitem')
 
     expect(item).toHaveTextContent('Result unknown')
     expect(within(item).getAllByText('Unknown')).toHaveLength(2)
+    expect(fieldValue(item, 'Result')).toHaveTextContent('Unknown')
+  })
+
+  it.each([
+    ['paid', '-0.0004', '0.0013', '-0.0004 USD', '0.0013 USD'],
+    ['received', '0.0006', '0.0023', '+0.0006 USD', '0.0023 USD'],
+    ['not charged', '0', '0.0017', '0.0000 USD', '0.0017 USD'],
+  ])(
+    'shows %s funding with its sign and counts it in the result',
+    async (_, funding, total, shownFunding, shownResult) => {
+      answer([round('closed', { funding_usd: funding, result_with_funding_usd: total })])
+      show()
+
+      const item = await screen.findByRole('listitem')
+
+      expect(fieldValue(item, 'Funding')?.textContent).toBe(shownFunding)
+      expect(fieldValue(item, 'Result after fees and funding')?.textContent).toBe(shownResult)
+      expect(within(item).queryByText('Result')).not.toBeInTheDocument()
+    }
+  )
+
+  it.each([
+    ['partial', '-0.0002', '-0.0002 USD (so far)'],
+    ['partial', null, 'Not read yet'],
+    ['unknown', null, 'Not read yet'],
+    ['unassigned', null, "Can't be assigned to this round"],
+  ] as const)(
+    'names the result without funding while the funding is %s with %s',
+    async (status, funding, shownFunding) => {
+      answer([
+        round('closed', {
+          funding_usd: funding,
+          funding_status: status,
+          result_with_funding_usd: null,
+        }),
+      ])
+      show()
+
+      const item = await screen.findByRole('listitem')
+
+      expect(fieldValue(item, 'Funding')?.textContent).toBe(shownFunding)
+      expect(fieldValue(item, 'Result without funding')?.textContent).toBe('0.0017 USD')
+    }
+  )
+
+  it('shows the funding so far while a round is open', async () => {
+    answer([
+      round('open', {
+        outcome: 'in_progress',
+        result_usd: null,
+        funding_usd: '0.0003',
+        funding_status: 'partial',
+        result_with_funding_usd: null,
+      }),
+    ])
+    show()
+
+    const item = await screen.findByRole('listitem')
+
+    expect(fieldValue(item, 'Funding')?.textContent).toBe('+0.0003 USD (so far)')
+    expect(fieldValue(item, 'Result')?.textContent).toBe('Unknown')
+  })
+
+  it('leaves funding out when a round cannot have any', async () => {
+    answer([
+      round('rehearsal', {
+        mode: 'dry_run',
+        funding_usd: null,
+        funding_status: 'none',
+        result_with_funding_usd: null,
+      }),
+    ])
+    show()
+
+    const item = await screen.findByRole('listitem')
+
+    expect(within(item).queryByText('Funding')).not.toBeInTheDocument()
+    expect(fieldValue(item, 'Result')?.textContent).toBe('0.0017 USD')
   })
 
   it('shows an empty state when the loop traded nothing', async () => {

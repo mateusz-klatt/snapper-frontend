@@ -89,7 +89,15 @@
     "exit": "平倉價",
     "fee": "手續費",
     "feeEstimated": "估算",
+    "funding": "資金費用",
+    "fundingStatus": {
+      "partial": "截至目前",
+      "unknown": "尚未讀取",
+      "unassigned": "無法歸入此輪次"
+    },
     "result": "結果",
+    "resultWithFunding": "計入手續費和資金費用後的結果",
+    "resultWithoutFunding": "不含資金費用的結果",
     "unknown": "未知",
     "opened": "開始",
     "finished": "結束",
