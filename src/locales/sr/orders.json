@@ -89,7 +89,15 @@
     "exit": "Излаз",
     "fee": "Накнада",
     "feeEstimated": "процена",
+    "funding": "Финансирање",
+    "fundingStatus": {
+      "partial": "до сада",
+      "unknown": "Још није очитано",
+      "unassigned": "Не може се приписати овој рунди"
+    },
     "result": "Резултат",
+    "resultWithFunding": "Резултат након накнада и финансирања",
+    "resultWithoutFunding": "Резултат без финансирања",
     "unknown": "Непознато",
     "opened": "Отворена",
     "finished": "Завршена",

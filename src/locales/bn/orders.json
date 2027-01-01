@@ -89,7 +89,15 @@
     "exit": "প্রস্থান",
     "fee": "ফি",
     "feeEstimated": "আনুমানিক",
+    "funding": "ফান্ডিং",
+    "fundingStatus": {
+      "partial": "এখন পর্যন্ত",
+      "unknown": "এখনও পড়া হয়নি",
+      "unassigned": "এই রাউন্ডের সঙ্গে মেলানো যায় না"
+    },
     "result": "ফলাফল",
+    "resultWithFunding": "ফি ও ফান্ডিংয়ের পর ফলাফল",
+    "resultWithoutFunding": "ফান্ডিং ছাড়া ফলাফল",
     "unknown": "অজানা",
     "opened": "খোলা হয়েছে",
     "finished": "শেষ হয়েছে",

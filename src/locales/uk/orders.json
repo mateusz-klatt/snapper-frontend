@@ -89,7 +89,15 @@
     "exit": "Вихід",
     "fee": "Комісія",
     "feeEstimated": "оцінка",
+    "funding": "Фандинг",
+    "fundingStatus": {
+      "partial": "наразі",
+      "unknown": "Ще не зчитано",
+      "unassigned": "Не можна віднести до цього раунду"
+    },
     "result": "Результат",
+    "resultWithFunding": "Результат після комісій і фандингу",
+    "resultWithoutFunding": "Результат без фандингу",
     "unknown": "Невідомо",
     "opened": "Відкрито",
     "finished": "Завершено",

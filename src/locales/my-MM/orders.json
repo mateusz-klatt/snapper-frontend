@@ -89,7 +89,15 @@
     "exit": "ထွက်ဈေး",
     "fee": "အခကြေးငွေ",
     "feeEstimated": "ခန့်မှန်း",
+    "funding": "ရန်ပုံငွေကြေး",
+    "fundingStatus": {
+      "partial": "ယခုအထိ",
+      "unknown": "မဖတ်ရသေးပါ",
+      "unassigned": "ဤအလှည့်နှင့် ချိတ်ဆက်၍ မရပါ"
+    },
     "result": "ရလဒ်",
+    "resultWithFunding": "အခကြေးငွေနှင့် ရန်ပုံငွေကြေး ထည့်တွက်ပြီး ရလဒ်",
+    "resultWithoutFunding": "ရန်ပုံငွေကြေး မပါသော ရလဒ်",
     "unknown": "မသိရ",
     "opened": "ဖွင့်ချိန်",
     "finished": "ပြီးဆုံးချိန်",

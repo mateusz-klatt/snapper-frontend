@@ -89,7 +89,15 @@
     "exit": "ออก",
     "fee": "ค่าธรรมเนียม",
     "feeEstimated": "โดยประมาณ",
+    "funding": "ค่าฟันดิง",
+    "fundingStatus": {
+      "partial": "จนถึงตอนนี้",
+      "unknown": "ยังไม่ได้ดึงข้อมูล",
+      "unassigned": "ไม่สามารถระบุว่าเป็นของรอบนี้ได้"
+    },
     "result": "ผลลัพธ์",
+    "resultWithFunding": "ผลลัพธ์หลังรวมค่าธรรมเนียมและค่าฟันดิง",
+    "resultWithoutFunding": "ผลลัพธ์ที่ไม่รวมค่าฟันดิง",
     "unknown": "ไม่ทราบ",
     "opened": "เปิดเมื่อ",
     "finished": "เสร็จสิ้น",

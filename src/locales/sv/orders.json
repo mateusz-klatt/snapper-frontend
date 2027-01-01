@@ -89,7 +89,15 @@
     "exit": "Utgång",
     "fee": "Avgift",
     "feeEstimated": "uppskattad",
+    "funding": "Finansiering",
+    "fundingStatus": {
+      "partial": "hittills",
+      "unknown": "Inte inläst ännu",
+      "unassigned": "Kan inte knytas till den här rundan"
+    },
     "result": "Resultat",
+    "resultWithFunding": "Resultat efter avgifter och finansiering",
+    "resultWithoutFunding": "Resultat utan finansiering",
     "unknown": "Okänt",
     "opened": "Öppnad",
     "finished": "Avslutad",

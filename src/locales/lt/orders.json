@@ -89,7 +89,15 @@
     "exit": "Išėjimas",
     "fee": "Mokestis",
     "feeEstimated": "apytikslis",
+    "funding": "Finansavimas",
+    "fundingStatus": {
+      "partial": "kol kas",
+      "unknown": "Dar nenuskaityta",
+      "unassigned": "Negalima priskirti šiam raundui"
+    },
     "result": "Rezultatas",
+    "resultWithFunding": "Rezultatas po mokesčių ir finansavimo",
+    "resultWithoutFunding": "Rezultatas be finansavimo",
     "unknown": "Nežinoma",
     "opened": "Atidarytas",
     "finished": "Baigtas",

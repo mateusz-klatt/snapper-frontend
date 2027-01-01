@@ -89,7 +89,15 @@
     "exit": "Keluar",
     "fee": "Yuran",
     "feeEstimated": "anggaran",
+    "funding": "Pembiayaan",
+    "fundingStatus": {
+      "partial": "setakat ini",
+      "unknown": "Belum dimuatkan",
+      "unassigned": "Tidak dapat dikaitkan dengan pusingan ini"
+    },
     "result": "Keputusan",
+    "resultWithFunding": "Keputusan selepas yuran dan pembiayaan",
+    "resultWithoutFunding": "Keputusan tanpa pembiayaan",
     "unknown": "Tidak diketahui",
     "opened": "Dibuka",
     "finished": "Selesai",

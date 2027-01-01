@@ -89,7 +89,15 @@
     "exit": "Výstup",
     "fee": "Poplatok",
     "feeEstimated": "odhad",
+    "funding": "Financovanie",
+    "fundingStatus": {
+      "partial": "zatiaľ",
+      "unknown": "Zatiaľ nenačítané",
+      "unassigned": "Nedá sa priradiť k tomuto kolu"
+    },
     "result": "Výsledok",
+    "resultWithFunding": "Výsledok po poplatkoch a financovaní",
+    "resultWithoutFunding": "Výsledok bez financovania",
     "unknown": "Neznáme",
     "opened": "Otvorené",
     "finished": "Dokončené",

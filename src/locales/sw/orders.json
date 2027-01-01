@@ -89,7 +89,15 @@
     "exit": "Kutoka",
     "fee": "Ada",
     "feeEstimated": "makadirio",
+    "funding": "Ada ya ufadhili",
+    "fundingStatus": {
+      "partial": "hadi sasa",
+      "unknown": "Bado haijasomwa",
+      "unassigned": "Haiwezi kuhusishwa na mzunguko huu"
+    },
     "result": "Matokeo",
+    "resultWithFunding": "Matokeo baada ya ada na ufadhili",
+    "resultWithoutFunding": "Matokeo bila ada ya ufadhili",
     "unknown": "Haijulikani",
     "opened": "Ilifunguliwa",
     "finished": "Imekamilika",
