@@ -176,6 +176,66 @@ export const AccountPositionEntrySchema = _AccountPositionEntryRawSchema as unkn
   Components['schemas']['AccountPositionEntry']
 >
 
+const _AiAgentUsageAgentStatusRawSchema = z
+  .object({
+    role: z.enum(['review', 'research']),
+    agent_public_id: z.string(),
+    status: z.enum(['known', 'unknown']),
+    model: z.string().nullable(),
+    effort: z.string().nullable(),
+    observed_at: z.iso.datetime().nullable(),
+    waiting_signals: z.number().int().nullable(),
+    last_answered_at: z.iso.datetime().nullable(),
+  })
+  .strict()
+
+export const AiAgentUsageAgentStatusSchema =
+  _AiAgentUsageAgentStatusRawSchema as unknown as z.ZodType<
+    Components['schemas']['AiAgentUsageAgentStatus']
+  >
+
+const _AiAgentUsageReportReceiptRawSchema = z
+  .object({
+    report_public_id: z.string().uuid(),
+    recorded: z.boolean(),
+  })
+  .strict()
+
+export const AiAgentUsageReportReceiptSchema =
+  _AiAgentUsageReportReceiptRawSchema as unknown as z.ZodType<
+    Components['schemas']['AiAgentUsageReportReceipt']
+  >
+
+const _AiAgentUsageWindowReadingRawSchema = z
+  .object({
+    duration_minutes: z.number().int(),
+    used_percent: z.number(),
+    resets_at: z.iso.datetime(),
+  })
+  .strict()
+
+export const AiAgentUsageWindowReadingSchema =
+  _AiAgentUsageWindowReadingRawSchema as unknown as z.ZodType<
+    Components['schemas']['AiAgentUsageWindowReading']
+  >
+
+const _AiAgentUsageWindowStatusRawSchema = z
+  .object({
+    duration_minutes: z.number().int(),
+    status: z.enum(['known', 'unknown']),
+    used_percent: z.number().nullable(),
+    free_percent: z.number().nullable(),
+    resets_at: z.iso.datetime().nullable(),
+    observed_at: z.iso.datetime().nullable(),
+    forecast_used_percent: z.number().nullable(),
+  })
+  .strict()
+
+export const AiAgentUsageWindowStatusSchema =
+  _AiAgentUsageWindowStatusRawSchema as unknown as z.ZodType<
+    Components['schemas']['AiAgentUsageWindowStatus']
+  >
+
 const _AiResearchRoundItemRawSchema = z
   .object({
     public_id: z.string(),
@@ -971,6 +1031,44 @@ export const FuturesKeeperRequestViewSchema =
   _FuturesKeeperRequestViewRawSchema as unknown as z.ZodType<
     Components['schemas']['FuturesKeeperRequestView']
   >
+
+const _FuturesKeeperRoundRawSchema = z
+  .object({
+    source: z.literal('futures_keeper'),
+    cancelable: z.boolean(),
+    exchange: z.literal('kraken_futures'),
+    round_public_id: z.string(),
+    wallet_public_id: z.string(),
+    mode: z.enum(['live', 'dry_run']),
+    instrument: z.string(),
+    trading_day: z.string(),
+    round_number: z.number().int(),
+    initiator: z.enum(['strategy', 'operator']),
+    side: z.enum(['buy', 'sell']),
+    size: z.string(),
+    opened_size: z.string(),
+    closed_size: z.string(),
+    held_size: z.string(),
+    entry_price: z.string().nullable(),
+    exit_price: z.string().nullable(),
+    fee_usd: z.string(),
+    fee_source: z.enum(['recorded', 'estimated', 'none']),
+    result_usd: z.string().nullable(),
+    outcome: z.enum(['in_progress', 'closed', 'unknown', 'not_opened']),
+    opened_at: z.iso.datetime(),
+    ends_at: z.iso.datetime(),
+    last_order_at: z.iso.datetime(),
+    finished_at: z.iso.datetime().nullable(),
+    updated_at: z.iso.datetime(),
+    opening_orders: z.number().int(),
+    closing_orders: z.number().int(),
+    is_overdue: z.boolean(),
+  })
+  .strict()
+
+export const FuturesKeeperRoundSchema = _FuturesKeeperRoundRawSchema as unknown as z.ZodType<
+  Components['schemas']['FuturesKeeperRound']
+>
 
 const _FxExclusionReasonRawSchema = z.literal('fx_venue_not_selected')
 
@@ -2971,6 +3069,92 @@ export const CreateWalletBodySchema = _CreateWalletBodyRawSchema as unknown as z
   Components['schemas']['CreateWalletBody']
 >
 
+const _AiAgentUsageReadingRawSchema = z
+  .object({
+    report_public_id: z.string().uuid(),
+    observed_at: z.iso.datetime(),
+    provider: z.string(),
+    limit_id: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(128)),
+    pool_id: z.string().nullable().optional(),
+    model: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(128))
+      .nullable()
+      .optional(),
+    effort: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(128))
+      .nullable()
+      .optional(),
+    duration_seconds: z.number().nullable().optional(),
+    waiting_signals: z.number().int().nullable().optional(),
+    answer_public_id: z.string().uuid().nullable().optional(),
+    windows: z.array(AiAgentUsageWindowReadingSchema).optional(),
+    role: z.enum(['review', 'research']),
+    agent_public_id: z.string(),
+    answered_at: z.iso.datetime().nullable().optional(),
+  })
+  .strict()
+
+export const AiAgentUsageReadingSchema = _AiAgentUsageReadingRawSchema as unknown as z.ZodType<
+  Components['schemas']['AiAgentUsageReading']
+>
+
+const _AiAgentUsageReportRawSchema = z
+  .object({
+    report_public_id: z.string().uuid(),
+    observed_at: z.iso.datetime(),
+    provider: z.string(),
+    limit_id: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(128)),
+    pool_id: z.string().nullable().optional(),
+    model: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(128))
+      .nullable()
+      .optional(),
+    effort: z
+      .string()
+      .refine(hasAtLeastUnicodeCodePoints(1))
+      .refine(hasAtMostUnicodeCodePoints(128))
+      .nullable()
+      .optional(),
+    duration_seconds: z.number().nullable().optional(),
+    waiting_signals: z.number().int().nullable().optional(),
+    answer_public_id: z.string().uuid().nullable().optional(),
+    windows: z.array(AiAgentUsageWindowReadingSchema).optional(),
+  })
+  .strict()
+
+export const AiAgentUsageReportSchema = _AiAgentUsageReportRawSchema as unknown as z.ZodType<
+  Components['schemas']['AiAgentUsageReport']
+>
+
+const _AiAgentUsagePoolStatusRawSchema = z
+  .object({
+    provider: z.string(),
+    limit_id: z.string(),
+    pool_id: z.string().nullable(),
+    agents: z.array(AiAgentUsageAgentStatusSchema),
+    windows: z.array(AiAgentUsageWindowStatusSchema),
+    hint: z.enum(['room_for_stronger_model', 'fits', 'choose_lighter_model', 'unknown']),
+    cost_percent_per_answer: z.number().nullable().optional(),
+  })
+  .strict()
+
+export const AiAgentUsagePoolStatusSchema =
+  _AiAgentUsagePoolStatusRawSchema as unknown as z.ZodType<
+    Components['schemas']['AiAgentUsagePoolStatus']
+  >
+
 const _AndroidDeviceListResponseRawSchema = z
   .object({
     type: z.literal('android_device_list_response'),
@@ -3464,6 +3648,7 @@ const _FuturesKeeperOwnerStateResponseRawSchema = z
     web_enabled: z.boolean(),
     switch: z.enum(['off', 'dry_run', 'on']),
     live_obstacle: z.string().nullable().optional(),
+    live_obstacle_code: z.string().nullable().optional(),
     binding: FuturesKeeperBindingViewSchema.nullable().optional(),
     binding_error: z.string().nullable().optional(),
     wallet_result_usd: z.string().nullable().optional(),
@@ -3488,6 +3673,24 @@ const _FuturesKeeperRequestReceiptResponseRawSchema = z
 export const FuturesKeeperRequestReceiptResponseSchema =
   _FuturesKeeperRequestReceiptResponseRawSchema as unknown as z.ZodType<
     Components['schemas']['FuturesKeeperRequestReceiptResponse']
+  >
+
+const _FuturesKeeperRoundListResponseRawSchema = z
+  .object({
+    type: z.literal('futures_keeper_round_list'),
+    sequence_id: z.number().int(),
+    public_id: z.string(),
+    timestamp: z.iso.datetime(),
+    session_id: z.string(),
+    topic: z.string().nullable().optional(),
+    payload: z.array(FuturesKeeperRoundSchema),
+    count: z.number().int(),
+  })
+  .strict()
+
+export const FuturesKeeperRoundListResponseSchema =
+  _FuturesKeeperRoundListResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['FuturesKeeperRoundListResponse']
   >
 
 const _ExcludedMarketSnapshotFxInstrumentRawSchema = z
@@ -5350,6 +5553,30 @@ const _CreateWalletCommandRawSchema = z
 
 export const CreateWalletCommandSchema = _CreateWalletCommandRawSchema as unknown as z.ZodType<
   Components['schemas']['CreateWalletCommand']
+>
+
+const _AiAgentUsageAnswerResponseRawSchema = z
+  .object({
+    status: z.enum(['known', 'unknown']),
+    reading: AiAgentUsageReadingSchema.nullable(),
+  })
+  .strict()
+
+export const AiAgentUsageAnswerResponseSchema =
+  _AiAgentUsageAnswerResponseRawSchema as unknown as z.ZodType<
+    Components['schemas']['AiAgentUsageAnswerResponse']
+  >
+
+const _AiAgentUsageOverviewRawSchema = z
+  .object({
+    generated_at: z.iso.datetime(),
+    status: z.enum(['known', 'unknown']),
+    pools: z.array(AiAgentUsagePoolStatusSchema),
+  })
+  .strict()
+
+export const AiAgentUsageOverviewSchema = _AiAgentUsageOverviewRawSchema as unknown as z.ZodType<
+  Components['schemas']['AiAgentUsageOverview']
 >
 
 const _AndroidPushConfigResponseRawSchema = z
@@ -7281,6 +7508,10 @@ export const DelegateCreatedResponseSchema =
 // Type exports
 export type AccountBalanceEntry = Components['schemas']['AccountBalanceEntry']
 export type AccountPositionEntry = Components['schemas']['AccountPositionEntry']
+export type AiAgentUsageAgentStatus = Components['schemas']['AiAgentUsageAgentStatus']
+export type AiAgentUsageReportReceipt = Components['schemas']['AiAgentUsageReportReceipt']
+export type AiAgentUsageWindowReading = Components['schemas']['AiAgentUsageWindowReading']
+export type AiAgentUsageWindowStatus = Components['schemas']['AiAgentUsageWindowStatus']
 export type AiResearchRoundItem = Components['schemas']['AiResearchRoundItem']
 export type AiReviewAftermathExecution = Components['schemas']['AiReviewAftermathExecution']
 export type AiReviewAftermathOrder = Components['schemas']['AiReviewAftermathOrder']
@@ -7333,6 +7564,7 @@ export type FuturesKeeperLiveCloseTerms = Components['schemas']['FuturesKeeperLi
 export type FuturesKeeperLiveOpenBody = Components['schemas']['FuturesKeeperLiveOpenBody']
 export type FuturesKeeperLiveOpenTerms = Components['schemas']['FuturesKeeperLiveOpenTerms']
 export type FuturesKeeperRequestView = Components['schemas']['FuturesKeeperRequestView']
+export type FuturesKeeperRound = Components['schemas']['FuturesKeeperRound']
 export type FxExclusionReason = Components['schemas']['FxExclusionReason']
 export type FxShadowPinMetrics = Components['schemas']['FxShadowPinMetrics']
 export type GapStats = Components['schemas']['GapStats']
@@ -7480,6 +7712,9 @@ export type StrategyVisibilityBody = Components['schemas']['StrategyVisibilityBo
 export type TrailingStopCreateBody = Components['schemas']['TrailingStopCreateBody']
 export type TrailingStopCancelBody = Components['schemas']['TrailingStopCancelBody']
 export type CreateWalletBody = Components['schemas']['CreateWalletBody']
+export type AiAgentUsageReading = Components['schemas']['AiAgentUsageReading']
+export type AiAgentUsageReport = Components['schemas']['AiAgentUsageReport']
+export type AiAgentUsagePoolStatus = Components['schemas']['AiAgentUsagePoolStatus']
 export type AndroidDeviceListResponse = Components['schemas']['AndroidDeviceListResponse']
 export type AndroidDeviceResponse = Components['schemas']['AndroidDeviceResponse']
 export type AndroidPushConfigInfo = Components['schemas']['AndroidPushConfigInfo']
@@ -7516,6 +7751,7 @@ export type FuturesKeeperOwnerStateResponse =
   Components['schemas']['FuturesKeeperOwnerStateResponse']
 export type FuturesKeeperRequestReceiptResponse =
   Components['schemas']['FuturesKeeperRequestReceiptResponse']
+export type FuturesKeeperRoundListResponse = Components['schemas']['FuturesKeeperRoundListResponse']
 export type ExcludedMarketSnapshotFxInstrument =
   Components['schemas']['ExcludedMarketSnapshotFxInstrument']
 export type GapDetectionStats = Components['schemas']['GapDetectionStats']
@@ -7635,6 +7871,8 @@ export type UpdateStrategyVisibilityCommand =
 export type TrailingStopCreateCommand = Components['schemas']['TrailingStopCreateCommand']
 export type TrailingStopCancelCommand = Components['schemas']['TrailingStopCancelCommand']
 export type CreateWalletCommand = Components['schemas']['CreateWalletCommand']
+export type AiAgentUsageAnswerResponse = Components['schemas']['AiAgentUsageAnswerResponse']
+export type AiAgentUsageOverview = Components['schemas']['AiAgentUsageOverview']
 export type AndroidPushConfigResponse = Components['schemas']['AndroidPushConfigResponse']
 export type CachedCandlesResponse = Components['schemas']['CachedCandlesResponse']
 export type ListedCachedStatsResponse = Components['schemas']['ListedCachedStatsResponse']

@@ -206,6 +206,7 @@ describe('parseWsMessage', () => {
       quantity: 1e-8,
       realized_pnl: 0,
       wallet_public_id: 'wallet',
+      financing: 'unknown',
       quantity_decimals: 8,
       price_decimals: 5,
       is_dust: true,

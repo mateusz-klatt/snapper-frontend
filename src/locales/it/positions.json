@@ -232,12 +232,15 @@
     "quantity": "Quantità",
     "averageEntry": "Prezzo medio di ingresso",
     "unrealizedPnl": "Profitti o perdite non realizzati (rispetto al prezzo medio di ingresso)",
-    "realizedPnl": "P&L realizzato",
+    "realizedPnl": "P&L realizzato (cumulativo)",
     "updated": "Aggiornato {{timestamp}}",
     "mark": "Prezzo di riferimento",
     "noValue": "N/D",
     "closePositionButton": "Chiudi posizione",
-    "leveragedLongCloseHint": "Per chiudere una posizione long con leva su Kraken Spot, apri Nuovo ordine manuale con Vendita, leva 2x e «Solo riduzione»."
+    "leveragedLongCloseHint": "Per chiudere una posizione long con leva su Kraken Spot, apri Nuovo ordine manuale con Vendita, leva 2x e «Solo riduzione».",
+    "cashLongCloseHint": "Questa è una detenzione su Kraken Spot senza leva. Per venderla, apri Nuovo ordine manuale con Vendita, senza leva e senza «Solo riduzione».",
+    "financingCash": "Contanti",
+    "financingMargin": "Margine"
   },
   "empty": {
     "title": "Nessuna posizione aperta",

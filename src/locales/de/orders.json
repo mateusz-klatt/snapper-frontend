@@ -63,6 +63,38 @@
   "unplaced": {
     "title": "In den letzten 24 Stunden nicht platziert"
   },
+  "futuresRounds": {
+    "title": "Runden der Futures-Schleife",
+    "notice": "Nur lesbar. Die Futures-Schleife hat diese Orders selbst platziert, daher lassen sie sich nicht wie manuelle Orders stornieren.",
+    "readOnly": "Nur lesbar",
+    "loading": "Runden der Futures-Schleife werden geladen…",
+    "error": "Die Runden der Futures-Schleife konnten nicht geladen werden.",
+    "empty": "Keine Runden der Futures-Schleife in den letzten 30 Tagen.",
+    "initiator": {
+      "strategy": "Strategie",
+      "operator": "Operator"
+    },
+    "mode": {
+      "live": "Live",
+      "dry_run": "Probelauf"
+    },
+    "outcome": {
+      "in_progress": "Läuft",
+      "closed": "Geschlossen",
+      "unknown": "Ergebnis unbekannt",
+      "not_opened": "Nicht eröffnet"
+    },
+    "size": "Größe",
+    "entry": "Einstieg",
+    "exit": "Ausstieg",
+    "fee": "Gebühr",
+    "feeEstimated": "geschätzt",
+    "result": "Ergebnis",
+    "unknown": "Unbekannt",
+    "opened": "Eröffnet",
+    "finished": "Beendet",
+    "updated": "Aktualisiert"
+  },
   "executionCard": {
     "orderNumber": "Order #{{orderId}}",
     "filled": "AUSGEFÜHRT",

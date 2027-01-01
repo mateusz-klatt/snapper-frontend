@@ -232,12 +232,15 @@
     "quantity": "Quantidade",
     "averageEntry": "Entrada média",
     "unrealizedPnl": "Lucro ou prejuízo não realizado (em relação ao preço médio de entrada)",
-    "realizedPnl": "P&L realizado",
+    "realizedPnl": "P&L realizado (acumulado)",
     "updated": "Atualizado {{timestamp}}",
     "mark": "Preço de referência",
     "noValue": "N/D",
     "closePositionButton": "Fechar posição",
-    "leveragedLongCloseHint": "Para fechar uma posição comprada alavancada na Kraken Spot, abra Nova ordem manual com Venda, alavancagem 2x e «Somente redução»."
+    "leveragedLongCloseHint": "Para fechar uma posição comprada alavancada na Kraken Spot, abra Nova ordem manual com Venda, alavancagem 2x e «Somente redução».",
+    "cashLongCloseHint": "Esta é uma posição em carteira na Kraken Spot sem alavancagem. Para vendê-la, abra Nova ordem manual com Venda, sem alavancagem e sem «Somente redução».",
+    "financingCash": "Caixa",
+    "financingMargin": "Margem"
   },
   "empty": {
     "title": "Nenhuma posição aberta",

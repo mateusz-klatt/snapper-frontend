@@ -6,6 +6,7 @@ import { NewOrderModal } from './NewOrderModal'
 import { FuturesKeeperLivePanel } from './FuturesKeeperLivePanel'
 import { OrderProposals } from './OrderProposals'
 import { UnplacedOrders } from './UnplacedOrders'
+import { FuturesKeeperRounds } from './FuturesKeeperRounds'
 import { canonicalOrderStatus } from './orderStatus'
 import type { Order, Execution } from '../../types/entities'
 import { OrderCardSkeleton } from '../../components/Skeleton'
@@ -479,6 +480,7 @@ export const Orders: React.FC = () => {
             <FuturesKeeperLivePanel />
             <OrderProposals />
             <UnplacedOrders />
+            <FuturesKeeperRounds />
             {ordersLoading && (
               <div className='space-y-3'>
                 <OrderCardSkeleton />

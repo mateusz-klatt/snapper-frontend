@@ -63,6 +63,38 @@
   "unplaced": {
     "title": "Nije postavljeno u posljednja 24 sata"
   },
+  "futuresRounds": {
+    "title": "Runde petlje za ročnice",
+    "notice": "Samo za čitanje. Ove je naloge postavila sama petlja za ročnice, pa se ne mogu otkazati kao ručni nalozi.",
+    "readOnly": "Samo čitanje",
+    "loading": "Učitavanje rundi petlje za ročnice…",
+    "error": "Runde petlje za ročnice nije moguće učitati.",
+    "empty": "Nema rundi petlje za ročnice u posljednjih 30 dana.",
+    "initiator": {
+      "strategy": "Strategija",
+      "operator": "Operater"
+    },
+    "mode": {
+      "live": "Uživo",
+      "dry_run": "Proba"
+    },
+    "outcome": {
+      "in_progress": "U tijeku",
+      "closed": "Zatvorena",
+      "unknown": "Rezultat nepoznat",
+      "not_opened": "Nije otvorena"
+    },
+    "size": "Veličina",
+    "entry": "Ulaz",
+    "exit": "Izlaz",
+    "fee": "Naknada",
+    "feeEstimated": "procjena",
+    "result": "Rezultat",
+    "unknown": "Nepoznato",
+    "opened": "Otvorena",
+    "finished": "Završena",
+    "updated": "Ažurirana"
+  },
   "executionCard": {
     "orderNumber": "Nalog #{{orderId}}",
     "filled": "IZVRŠENO",

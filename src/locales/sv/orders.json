@@ -63,6 +63,38 @@
   "unplaced": {
     "title": "Inte lagda under de senaste 24 timmarna"
   },
+  "futuresRounds": {
+    "title": "Rundor i terminsloopen",
+    "notice": "Skrivskyddad. Terminsloopen lade dessa order själv, så de kan inte avbrytas som manuella order.",
+    "readOnly": "Skrivskyddad",
+    "loading": "Läser in rundor i terminsloopen…",
+    "error": "Rundorna i terminsloopen kunde inte läsas in.",
+    "empty": "Inga rundor i terminsloopen de senaste 30 dagarna.",
+    "initiator": {
+      "strategy": "Strategi",
+      "operator": "Operatör"
+    },
+    "mode": {
+      "live": "Live",
+      "dry_run": "Provkörning"
+    },
+    "outcome": {
+      "in_progress": "Pågår",
+      "closed": "Stängd",
+      "unknown": "Resultat okänt",
+      "not_opened": "Inte öppnad"
+    },
+    "size": "Storlek",
+    "entry": "Ingång",
+    "exit": "Utgång",
+    "fee": "Avgift",
+    "feeEstimated": "uppskattad",
+    "result": "Resultat",
+    "unknown": "Okänt",
+    "opened": "Öppnad",
+    "finished": "Avslutad",
+    "updated": "Uppdaterad"
+  },
   "executionCard": {
     "orderNumber": "Order nr {{orderId}}",
     "filled": "UTFÖRD",

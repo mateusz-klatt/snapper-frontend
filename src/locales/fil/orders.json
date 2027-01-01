@@ -63,6 +63,38 @@
   "unplaced": {
     "title": "Hindi nailagay sa nakalipas na 24 na oras"
   },
+  "futuresRounds": {
+    "title": "Mga round ng futures loop",
+    "notice": "Basahin lamang. Ang futures loop mismo ang naglagay ng mga order na ito, kaya hindi ito maaaring kanselahin tulad ng mga manual na order.",
+    "readOnly": "Basahin lamang",
+    "loading": "Nilo-load ang mga round ng futures loop…",
+    "error": "Hindi ma-load ang mga round ng futures loop.",
+    "empty": "Walang round ng futures loop sa nakalipas na 30 araw.",
+    "initiator": {
+      "strategy": "Estratehiya",
+      "operator": "Operator"
+    },
+    "mode": {
+      "live": "Live",
+      "dry_run": "Ensayo"
+    },
+    "outcome": {
+      "in_progress": "Isinasagawa",
+      "closed": "Sarado",
+      "unknown": "Hindi alam ang resulta",
+      "not_opened": "Hindi nabuksan"
+    },
+    "size": "Laki",
+    "entry": "Pasok",
+    "exit": "Labas",
+    "fee": "Bayad",
+    "feeEstimated": "tantiya",
+    "result": "Resulta",
+    "unknown": "Hindi alam",
+    "opened": "Binuksan",
+    "finished": "Natapos",
+    "updated": "Na-update"
+  },
   "executionCard": {
     "orderNumber": "Order blg. {{orderId}}",
     "filled": "NAISAGAWA",

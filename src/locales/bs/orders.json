@@ -63,6 +63,38 @@
   "unplaced": {
     "title": "Nije postavljeno u posljednja 24 sata"
   },
+  "futuresRounds": {
+    "title": "Runde fjučers petlje",
+    "notice": "Samo za čitanje. Ove naloge je sama fjučers petlja postavila, pa se ne mogu otkazati kao ručni nalozi.",
+    "readOnly": "Samo čitanje",
+    "loading": "Učitavanje rundi fjučers petlje…",
+    "error": "Runde fjučers petlje nije moguće učitati.",
+    "empty": "Nema rundi fjučers petlje u posljednjih 30 dana.",
+    "initiator": {
+      "strategy": "Strategija",
+      "operator": "Operater"
+    },
+    "mode": {
+      "live": "Uživo",
+      "dry_run": "Proba"
+    },
+    "outcome": {
+      "in_progress": "U toku",
+      "closed": "Zatvorena",
+      "unknown": "Rezultat nepoznat",
+      "not_opened": "Nije otvorena"
+    },
+    "size": "Veličina",
+    "entry": "Ulaz",
+    "exit": "Izlaz",
+    "fee": "Naknada",
+    "feeEstimated": "procjena",
+    "result": "Rezultat",
+    "unknown": "Nepoznato",
+    "opened": "Otvorena",
+    "finished": "Završena",
+    "updated": "Ažurirana"
+  },
   "executionCard": {
     "orderNumber": "Nalog #{{orderId}}",
     "filled": "IZVRŠENO",

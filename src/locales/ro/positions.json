@@ -232,12 +232,15 @@
     "quantity": "Cantitate",
     "averageEntry": "Intrare medie",
     "unrealizedPnl": "Profit sau pierdere nerealizată (față de prețul mediu de intrare)",
-    "realizedPnl": "P&L realizat",
+    "realizedPnl": "P&L realizat (cumulat)",
     "updated": "Actualizat {{timestamp}}",
     "mark": "Preț de referință",
     "noValue": "Indisponibil",
     "closePositionButton": "Închide poziția",
-    "leveragedLongCloseHint": "Pentru a închide o poziție long cu levier pe Kraken Spot, deschide Ordin manual nou cu Vânzare, levier 2x și «Doar reducere»."
+    "leveragedLongCloseHint": "Pentru a închide o poziție long cu levier pe Kraken Spot, deschide Ordin manual nou cu Vânzare, levier 2x și «Doar reducere».",
+    "cashLongCloseHint": "Aceasta este o deținere pe Kraken Spot fără levier. Pentru a o vinde, deschide Ordin manual nou cu Vânzare, fără levier și fără «Doar reducere».",
+    "financingCash": "Numerar",
+    "financingMargin": "Marjă"
   },
   "empty": {
     "title": "Nu există poziții deschise",

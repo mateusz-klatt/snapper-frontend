@@ -97,6 +97,8 @@ export const queryKeys = {
   orderProposals: ['order-proposals'] as const,
   unplacedOrders: (opId?: string | null, walletId?: string | null) =>
     ['unplaced-orders', opId, walletId] as const,
+  futuresKeeperRounds: (opId?: string | null, walletId?: string | null) =>
+    ['futures-keeper-rounds', opId, walletId] as const,
   executions: (
     filters?: { limit?: number },
     asOf?: string | null,

@@ -63,6 +63,38 @@
   "unplaced": {
     "title": "Hazikuwekwa katika saa 24 zilizopita"
   },
+  "futuresRounds": {
+    "title": "Mizunguko ya kitanzi cha mikataba ya baadaye",
+    "notice": "Kusoma tu. Kitanzi cha mikataba ya baadaye kiliweka maagizo haya chenyewe, kwa hivyo hayawezi kughairiwa kama maagizo ya mkono.",
+    "readOnly": "Kusoma tu",
+    "loading": "Inapakia mizunguko ya kitanzi cha mikataba ya baadaye…",
+    "error": "Mizunguko ya kitanzi cha mikataba ya baadaye haikuweza kupakiwa.",
+    "empty": "Hakuna mizunguko ya kitanzi cha mikataba ya baadaye katika siku 30 zilizopita.",
+    "initiator": {
+      "strategy": "Mkakati",
+      "operator": "Mwendeshaji"
+    },
+    "mode": {
+      "live": "Halisi",
+      "dry_run": "Mazoezi"
+    },
+    "outcome": {
+      "in_progress": "Inaendelea",
+      "closed": "Imefungwa",
+      "unknown": "Matokeo hayajulikani",
+      "not_opened": "Haikufunguliwa"
+    },
+    "size": "Ukubwa",
+    "entry": "Kuingia",
+    "exit": "Kutoka",
+    "fee": "Ada",
+    "feeEstimated": "makadirio",
+    "result": "Matokeo",
+    "unknown": "Haijulikani",
+    "opened": "Ilifunguliwa",
+    "finished": "Imekamilika",
+    "updated": "Imesasishwa"
+  },
   "executionCard": {
     "orderNumber": "Oda #{{orderId}}",
     "filled": "IMETEKELEZWA",

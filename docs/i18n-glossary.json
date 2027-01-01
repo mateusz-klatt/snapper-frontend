@@ -1219,7 +1219,7 @@
         "zh": "已实现盈亏",
         "zh-Hant": "已實現盈虧"
       },
-      "notes": "P&L/PnL may replace the profit-and-loss noun in compact labels. Inflect the realized qualifier naturally; do not confuse realized with executed."
+      "notes": "P&L/PnL may replace the profit-and-loss noun in compact labels. Inflect the realized qualifier naturally and keep realized amounts distinct from executed quantities. For cumulative realized P&L on position cards, use বাস্তবায়িত P&L (ক্রমসঞ্চিত) in Bengali and प्राप्त P&L (संचयी) in Hindi."
     },
     "reconciliation": {
       "definition": "Comparison of Snapper records with authoritative venue evidence to identify mismatches.",

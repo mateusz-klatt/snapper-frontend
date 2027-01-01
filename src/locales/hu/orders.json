@@ -63,6 +63,38 @@
   "unplaced": {
     "title": "Az elmúlt 24 órában nem leadott megbízások"
   },
+  "futuresRounds": {
+    "title": "A határidős ciklus körei",
+    "notice": "Csak olvasható. Ezeket a megbízásokat maga a határidős ciklus adta le, ezért nem törölhetők úgy, mint a kézi megbízások.",
+    "readOnly": "Csak olvasható",
+    "loading": "A határidős ciklus köreinek betöltése…",
+    "error": "A határidős ciklus köreit nem sikerült betölteni.",
+    "empty": "Az elmúlt 30 napban nem volt köre a határidős ciklusnak.",
+    "initiator": {
+      "strategy": "Stratégia",
+      "operator": "Operátor"
+    },
+    "mode": {
+      "live": "Éles",
+      "dry_run": "Próba"
+    },
+    "outcome": {
+      "in_progress": "Folyamatban",
+      "closed": "Lezárva",
+      "unknown": "Eredmény ismeretlen",
+      "not_opened": "Nem nyílt meg"
+    },
+    "size": "Méret",
+    "entry": "Belépés",
+    "exit": "Kilépés",
+    "fee": "Díj",
+    "feeEstimated": "becsült",
+    "result": "Eredmény",
+    "unknown": "Ismeretlen",
+    "opened": "Megnyitva",
+    "finished": "Befejezve",
+    "updated": "Frissítve"
+  },
   "executionCard": {
     "orderNumber": "Megbízás #{{orderId}}",
     "filled": "TELJESÜLT",

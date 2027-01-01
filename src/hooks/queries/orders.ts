@@ -4,6 +4,7 @@ import {
   getOrders,
   getExecutions,
   getUnplacedOrders,
+  getFuturesKeeperRounds,
   getOrderProposals,
   decideOrderProposal,
   createOrder,
@@ -79,6 +80,26 @@ export const useUnplacedOrders = () => {
   return useQuery({
     queryKey: queryKeys.unplacedOrders(opId, walletId),
     queryFn: getUnplacedOrders,
+    select: data => data.payload,
+    enabled: isAuthenticated && !asOf,
+    refetchInterval: 30_000,
+    throwOnError: false,
+  })
+}
+
+/**
+ * Read-only rounds of the futures loop. Like the unplaced orders they show the state of
+ * this moment only, so the read stays off while the user looks at an earlier time.
+ */
+export const useFuturesKeeperRounds = () => {
+  const { isAuthenticated } = useAuth()
+  const asOf = useAppStore(s => s.asOf)
+  const opId = useAppStore(s => s.currentOperatorPublicId)
+  const walletId = useAppStore(s => s.currentWalletPublicId)
+
+  return useQuery({
+    queryKey: queryKeys.futuresKeeperRounds(opId, walletId),
+    queryFn: getFuturesKeeperRounds,
     select: data => data.payload,
     enabled: isAuthenticated && !asOf,
     refetchInterval: 30_000,

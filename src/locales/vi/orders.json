@@ -63,6 +63,38 @@
   "unplaced": {
     "title": "Không được đặt trong 24 giờ qua"
   },
+  "futuresRounds": {
+    "title": "Các vòng của vòng lặp hợp đồng tương lai",
+    "notice": "Chỉ đọc. Vòng lặp hợp đồng tương lai tự đặt các lệnh này, nên không thể hủy chúng như lệnh thủ công.",
+    "readOnly": "Chỉ đọc",
+    "loading": "Đang tải các vòng của vòng lặp hợp đồng tương lai…",
+    "error": "Không thể tải các vòng của vòng lặp hợp đồng tương lai.",
+    "empty": "Không có vòng nào của vòng lặp hợp đồng tương lai trong 30 ngày qua.",
+    "initiator": {
+      "strategy": "Chiến lược",
+      "operator": "Người vận hành"
+    },
+    "mode": {
+      "live": "Thực",
+      "dry_run": "Diễn tập"
+    },
+    "outcome": {
+      "in_progress": "Đang diễn ra",
+      "closed": "Đã đóng",
+      "unknown": "Kết quả không rõ",
+      "not_opened": "Chưa mở"
+    },
+    "size": "Khối lượng",
+    "entry": "Vào",
+    "exit": "Ra",
+    "fee": "Phí",
+    "feeEstimated": "ước tính",
+    "result": "Kết quả",
+    "unknown": "Không rõ",
+    "opened": "Đã mở",
+    "finished": "Đã kết thúc",
+    "updated": "Đã cập nhật"
+  },
   "executionCard": {
     "orderNumber": "Lệnh #{{orderId}}",
     "filled": "ĐÃ KHỚP",

@@ -63,6 +63,38 @@
   "unplaced": {
     "title": "Non passés au cours des dernières 24 heures"
   },
+  "futuresRounds": {
+    "title": "Tours de la boucle futures",
+    "notice": "Lecture seule. La boucle futures a passé ces ordres elle-même, ils ne peuvent donc pas être annulés comme des ordres manuels.",
+    "readOnly": "Lecture seule",
+    "loading": "Chargement des tours de la boucle futures…",
+    "error": "Impossible de charger les tours de la boucle futures.",
+    "empty": "Aucun tour de la boucle futures au cours des 30 derniers jours.",
+    "initiator": {
+      "strategy": "Stratégie",
+      "operator": "Opérateur"
+    },
+    "mode": {
+      "live": "Réel",
+      "dry_run": "Répétition"
+    },
+    "outcome": {
+      "in_progress": "En cours",
+      "closed": "Clôturé",
+      "unknown": "Résultat inconnu",
+      "not_opened": "Non ouvert"
+    },
+    "size": "Taille",
+    "entry": "Entrée",
+    "exit": "Sortie",
+    "fee": "Frais",
+    "feeEstimated": "estimés",
+    "result": "Résultat",
+    "unknown": "Inconnu",
+    "opened": "Ouvert",
+    "finished": "Terminé",
+    "updated": "Mis à jour"
+  },
   "executionCard": {
     "orderNumber": "Ordre #{{orderId}}",
     "filled": "EXÉCUTÉ",

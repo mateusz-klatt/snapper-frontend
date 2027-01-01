@@ -63,6 +63,38 @@
   "unplaced": {
     "title": "Të pavendosura në 24 orët e fundit"
   },
+  "futuresRounds": {
+    "title": "Raundet e ciklit të së ardhmeve",
+    "notice": "Vetëm për lexim. Këto urdhra i vendosi vetë cikli i së ardhmeve, prandaj nuk mund të anulohen si urdhrat manualë.",
+    "readOnly": "Vetëm lexim",
+    "loading": "Po ngarkohen raundet e ciklit të së ardhmeve…",
+    "error": "Raundet e ciklit të së ardhmeve nuk u ngarkuan.",
+    "empty": "Asnjë raund i ciklit të së ardhmeve në 30 ditët e fundit.",
+    "initiator": {
+      "strategy": "Strategji",
+      "operator": "Operator"
+    },
+    "mode": {
+      "live": "Real",
+      "dry_run": "Provë"
+    },
+    "outcome": {
+      "in_progress": "Në vazhdim",
+      "closed": "Mbyllur",
+      "unknown": "Rezultat i panjohur",
+      "not_opened": "I pahapur"
+    },
+    "size": "Madhësia",
+    "entry": "Hyrja",
+    "exit": "Dalja",
+    "fee": "Tarifa",
+    "feeEstimated": "e vlerësuar",
+    "result": "Rezultati",
+    "unknown": "I panjohur",
+    "opened": "Hapur",
+    "finished": "Përfunduar",
+    "updated": "Përditësuar"
+  },
   "executionCard": {
     "orderNumber": "Urdhri #{{orderId}}",
     "filled": "EKZEKUTUAR",

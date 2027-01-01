@@ -232,12 +232,15 @@
     "quantity": "الكمية",
     "averageEntry": "متوسط الدخول",
     "unrealizedPnl": "الأرباح أو الخسائر غير المحققة (مقارنةً بمتوسط سعر الدخول)",
-    "realizedPnl": "P&L محقق",
+    "realizedPnl": "P&L محقق (تراكمي)",
     "updated": "تم التحديث {{timestamp}}",
     "mark": "السعر المرجعي",
     "noValue": "غير متاح",
     "closePositionButton": "إغلاق الصفقة",
-    "leveragedLongCloseHint": "لإغلاق صفقة شراء برافعة على Kraken Spot، افتح أمر يدوي جديد باختيار بيع ورافعة 2x و«تقليل فقط»."
+    "leveragedLongCloseHint": "لإغلاق صفقة شراء برافعة على Kraken Spot، افتح أمر يدوي جديد باختيار بيع ورافعة 2x و«تقليل فقط».",
+    "cashLongCloseHint": "هذا رصيد على Kraken Spot بدون رافعة. لبيعه، افتح أمر يدوي جديد باختيار بيع، بدون رافعة وبدون «تقليل فقط».",
+    "financingCash": "نقدي",
+    "financingMargin": "هامش"
   },
   "empty": {
     "title": "لا توجد مراكز مفتوحة",

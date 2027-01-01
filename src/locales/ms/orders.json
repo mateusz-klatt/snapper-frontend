@@ -63,6 +63,38 @@
   "unplaced": {
     "title": "Tidak dibuat dalam 24 jam yang lalu"
   },
+  "futuresRounds": {
+    "title": "Pusingan gelung niaga hadapan",
+    "notice": "Baca sahaja. Gelung niaga hadapan meletakkan pesanan ini sendiri, jadi pesanan ini tidak boleh dibatalkan seperti pesanan manual.",
+    "readOnly": "Baca sahaja",
+    "loading": "Memuatkan pusingan gelung niaga hadapan…",
+    "error": "Pusingan gelung niaga hadapan tidak dapat dimuatkan.",
+    "empty": "Tiada pusingan gelung niaga hadapan dalam 30 hari lalu.",
+    "initiator": {
+      "strategy": "Strategi",
+      "operator": "Pengendali"
+    },
+    "mode": {
+      "live": "Langsung",
+      "dry_run": "Latihan"
+    },
+    "outcome": {
+      "in_progress": "Sedang berjalan",
+      "closed": "Ditutup",
+      "unknown": "Keputusan tidak diketahui",
+      "not_opened": "Tidak dibuka"
+    },
+    "size": "Saiz",
+    "entry": "Masuk",
+    "exit": "Keluar",
+    "fee": "Yuran",
+    "feeEstimated": "anggaran",
+    "result": "Keputusan",
+    "unknown": "Tidak diketahui",
+    "opened": "Dibuka",
+    "finished": "Selesai",
+    "updated": "Dikemas kini"
+  },
   "executionCard": {
     "orderNumber": "Pesanan #{{orderId}}",
     "filled": "DILAKSANAKAN",

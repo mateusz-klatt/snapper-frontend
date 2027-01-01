@@ -232,12 +232,15 @@
     "quantity": "Ilość",
     "averageEntry": "Średnia cena wejścia",
     "unrealizedPnl": "Niezrealizowany P&L (względem średniej ceny wejścia)",
-    "realizedPnl": "Zrealizowany P&L",
+    "realizedPnl": "Zrealizowany P&L (skumulowany)",
     "updated": "Zaktualizowano {{timestamp}}",
     "mark": "Cena referencyjna",
     "noValue": "brak",
     "closePositionButton": "Zamknij pozycję",
-    "leveragedLongCloseHint": "Aby zamknąć długą pozycję z dźwignią na Kraken Spot, użyj Nowego zlecenia ze stroną Sprzedaj, dźwignią 2x i opcją Tylko redukcja."
+    "leveragedLongCloseHint": "Aby zamknąć długą pozycję z dźwignią na Kraken Spot, użyj Nowego zlecenia ze stroną Sprzedaj, dźwignią 2x i opcją Tylko redukcja.",
+    "cashLongCloseHint": "To jest aktywo na Kraken Spot bez dźwigni. Aby je sprzedać, użyj Nowego zlecenia ze stroną Sprzedaj, bez dźwigni i bez opcji Tylko redukcja.",
+    "financingCash": "Gotówka",
+    "financingMargin": "Margin"
   },
   "empty": {
     "title": "Brak otwartych pozycji",

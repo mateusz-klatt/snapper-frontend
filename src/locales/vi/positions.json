@@ -232,12 +232,15 @@
     "quantity": "Số lượng",
     "averageEntry": "Giá vào TB",
     "unrealizedPnl": "Lãi/lỗ chưa thực hiện (so với giá vào lệnh trung bình)",
-    "realizedPnl": "P&L đã thực hiện",
+    "realizedPnl": "P&L đã thực hiện (tích lũy)",
     "updated": "Cập nhật {{timestamp}}",
     "mark": "Giá đánh dấu",
     "noValue": "Không có dữ liệu",
     "closePositionButton": "Đóng vị thế",
-    "leveragedLongCloseHint": "Để đóng vị thế mua có đòn bẩy trên Kraken Spot, mở Lệnh thủ công mới với Bán, đòn bẩy 2x và «Chỉ giảm vị thế»."
+    "leveragedLongCloseHint": "Để đóng vị thế mua có đòn bẩy trên Kraken Spot, mở Lệnh thủ công mới với Bán, đòn bẩy 2x và «Chỉ giảm vị thế».",
+    "cashLongCloseHint": "Đây là tài sản nắm giữ trên Kraken Spot không có đòn bẩy. Để bán, mở Lệnh thủ công mới với Bán, không đòn bẩy và không chọn «Chỉ giảm vị thế».",
+    "financingCash": "Tiền mặt",
+    "financingMargin": "Ký quỹ"
   },
   "empty": {
     "title": "Không có vị thế đang mở",

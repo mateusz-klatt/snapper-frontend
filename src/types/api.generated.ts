@@ -6,10 +6,12 @@
 type Side = "buy" | "sell";
 type Role = "core" | "task" | "strategy" | "backtest";
 type Status = "healthy" | "warning" | "error";
+type Status2 = "known" | "unknown";
 type MarketDataExchange = "kraken" | "kraken_futures" | "kraken_equities" | "walutomat" | "polygon";
 type Mode = "live" | "paper";
 type Lifecycle = "long_running" | "one_shot";
 type Exchange = "paper" | "kraken" | "kraken_futures" | "walutomat";
+type Role2 = "review" | "research";
 type Mode2 = "thread" | "process";
 
 type OpenApiOperationAdminResetUserPasswordApiAuthUsersUserIdAdminResetPasswordPost = Operations["admin_reset_user_password_api_auth_users__user_id__admin_reset_password_post"];
@@ -49,6 +51,8 @@ type OpenApiOperationDeactivateUserApiAuthUsersUserIdDeactivatePost = Operations
 type OpenApiOperationDeleteDeviceApiDevicesDevicePublicIdDelete = Operations["delete_device_api_devices__device_public_id__delete"];
 type OpenApiOperationDenyConsentApiMcpOauthConsentDenyPost = Operations["deny_consent_api_mcp_oauth_consent_deny_post"];
 type OpenApiOperationDetachViewerFromDeskApiAuthDesksOperatorPublicIdMembersUsernameDelete = Operations["detach_viewer_from_desk_api_auth_desks__operator_public_id__members__username__delete"];
+type OpenApiOperationGetAiAgentUsageAnswerRouteApiAiReviewsAgentUsageAnswersRoleAnswerPublicIdGet = Operations["get_ai_agent_usage_answer_route_api_ai_reviews_agent_usage_answers__role___answer_public_id__get"];
+type OpenApiOperationGetAiAgentUsageOverviewRouteApiAiReviewsAgentUsageGet = Operations["get_ai_agent_usage_overview_route_api_ai_reviews_agent_usage_get"];
 type OpenApiOperationGetAiReviewAftermathRouteApiAiReviewsReviewPublicIdAftermathGet = Operations["get_ai_review_aftermath_route_api_ai_reviews__review_public_id__aftermath_get"];
 type OpenApiOperationGetAiReviewDetailRouteApiAiReviewsReviewPublicIdDetailGet = Operations["get_ai_review_detail_route_api_ai_reviews__review_public_id__detail_get"];
 type OpenApiOperationGetAlertEventApiAlertsAlertPublicIdGet = Operations["get_alert_event_api_alerts__alert_public_id__get"];
@@ -79,6 +83,7 @@ type OpenApiOperationGetExecutionsApiExecutionsGet = Operations["get_executions_
 type OpenApiOperationGetFrontMonthApiUnderlyingsTickerFrontMonthGet = Operations["_get_front_month_api_underlyings__ticker__front_month_get"];
 type OpenApiOperationGetFuturesKeeperLiveRequestStatusApiFuturesKeeperLiveRequestsRequestPublicIdGet = Operations["get_futures_keeper_live_request_status_api_futures_keeper_live_requests__request_public_id__get"];
 type OpenApiOperationGetFuturesKeeperOwnerStateApiFuturesKeeperLiveStateGet = Operations["get_futures_keeper_owner_state_api_futures_keeper_live_state_get"];
+type OpenApiOperationGetFuturesKeeperRoundsApiOrdersFuturesKeeperRoundsGet = Operations["get_futures_keeper_rounds_api_orders_futures_keeper_rounds_get"];
 type OpenApiOperationGetInstrumentCapabilitiesApiInstrumentCapabilitiesGet = Operations["get_instrument_capabilities_api_instrument_capabilities_get"];
 type OpenApiOperationGetLiveHaltStatusApiLiveHaltStatusGet = Operations["get_live_halt_status_api_live_halt_status_get"];
 type OpenApiOperationGetLiveLossStatusApiLiveLossStatusGet = Operations["get_live_loss_status_api_live_loss_status_get"];
@@ -149,6 +154,7 @@ type OpenApiOperationPrepareFuturesKeeperLiveCloseApiFuturesKeeperLiveCloseConfi
 type OpenApiOperationPrepareFuturesKeeperLiveOpenApiFuturesKeeperLiveOpenConfirmationPost = Operations["prepare_futures_keeper_live_open_api_futures_keeper_live_open_confirmation_post"];
 type OpenApiOperationProtectedResourceMetadataApiMcpWellKnownOauthProtectedResourceGet = Operations["protected_resource_metadata_api_mcp__well_known_oauth_protected_resource_get"];
 type OpenApiOperationProtectedResourceMetadataWellKnownOauthProtectedResourceApiMcpGet = Operations["protected_resource_metadata__well_known_oauth_protected_resource_api_mcp_get"];
+type OpenApiOperationRecordAiAgentUsageRouteApiAiReviewsAgentUsagePost = Operations["record_ai_agent_usage_route_api_ai_reviews_agent_usage_post"];
 type OpenApiOperationRecoverFuturesKeeperLiveReceiptApiFuturesKeeperLiveRequestsByIdempotencyKeyGet = Operations["recover_futures_keeper_live_receipt_api_futures_keeper_live_requests_by_idempotency_key_get"];
 type OpenApiOperationRefreshTokenApiAuthRefreshPost = Operations["refresh_token_api_auth_refresh_post"];
 type OpenApiOperationRegisterAndroidDeviceApiDevicesAndroidPost = Operations["register_android_device_api_devices_android_post"];
@@ -312,6 +318,13 @@ export type Paths = {
     "/api/ai-reviews": OpenApiPathItem<{
         get: OpenApiOperationListAiReviewsRouteApiAiReviewsGet;
     }>;
+    "/api/ai-reviews/agent-usage": OpenApiPathItem<{
+        get: OpenApiOperationGetAiAgentUsageOverviewRouteApiAiReviewsAgentUsageGet;
+        post: OpenApiOperationRecordAiAgentUsageRouteApiAiReviewsAgentUsagePost;
+    }>;
+    "/api/ai-reviews/agent-usage/answers/{role}/{answer_public_id}": OpenApiPathItem<{
+        get: OpenApiOperationGetAiAgentUsageAnswerRouteApiAiReviewsAgentUsageAnswersRoleAnswerPublicIdGet;
+    }>;
     "/api/market-views": OpenApiPathItem<{
         get: OpenApiOperationListMarketViewsOverviewRouteApiMarketViewsGet;
     }>;
@@ -403,6 +416,9 @@ export type Paths = {
     }>;
     "/api/orders/not-placed": OpenApiPathItem<{
         get: OpenApiOperationGetUnplacedOrdersApiOrdersNotPlacedGet;
+    }>;
+    "/api/orders/futures-keeper-rounds": OpenApiPathItem<{
+        get: OpenApiOperationGetFuturesKeeperRoundsApiOrdersFuturesKeeperRoundsGet;
     }>;
     "/api/orders": OpenApiPathItem<{
         get: OpenApiOperationGetOrdersApiOrdersGet;
@@ -751,6 +767,68 @@ export type Components = {
         AdminAiReviewListResponse: {
             items: Components["schemas"]["AdminAiReviewItem"][];
             count: number;
+        };
+        AiAgentUsageAgentStatus: {
+            role: Role2;
+            agent_public_id: string;
+            status: Status2;
+            model: string | null;
+            effort: string | null;
+            observed_at: string | null;
+            waiting_signals: number | null;
+            last_answered_at: string | null;
+        };
+        AiAgentUsageAnswerResponse: {
+            status: Status2;
+            reading: Components["schemas"]["AiAgentUsageReading"] | null;
+        };
+        AiAgentUsageOverview: {
+            generated_at: string;
+            status: Status2;
+            pools: Components["schemas"]["AiAgentUsagePoolStatus"][];
+        };
+        AiAgentUsagePoolStatus: {
+            provider: string;
+            limit_id: string;
+            pool_id: string | null;
+            agents: Components["schemas"]["AiAgentUsageAgentStatus"][];
+            windows: Components["schemas"]["AiAgentUsageWindowStatus"][];
+            hint: "room_for_stronger_model" | "fits" | "choose_lighter_model" | "unknown";
+            cost_percent_per_answer?: number | null | undefined;
+        };
+        AiAgentUsageReading: {
+            report_public_id: string;
+            observed_at: string;
+            provider: string;
+            limit_id: string;
+            pool_id?: string | null | undefined;
+            model?: string | null | undefined;
+            effort?: string | null | undefined;
+            duration_seconds?: number | null | undefined;
+            waiting_signals?: number | null | undefined;
+            answer_public_id?: string | null | undefined;
+            windows?: Components["schemas"]["AiAgentUsageWindowReading"][];
+            role: Role2;
+            agent_public_id: string;
+            answered_at?: string | null | undefined;
+        };
+        AiAgentUsageReportReceipt: {
+            report_public_id: string;
+            recorded: boolean;
+        };
+        AiAgentUsageWindowReading: {
+            duration_minutes: number;
+            used_percent: number;
+            resets_at: string;
+        };
+        AiAgentUsageWindowStatus: {
+            duration_minutes: number;
+            status: Status2;
+            used_percent: number | null;
+            free_percent: number | null;
+            resets_at: string | null;
+            observed_at: string | null;
+            forecast_used_percent: number | null;
         };
         AiResearchRoundItem: {
             public_id: string;
@@ -2070,6 +2148,7 @@ export type Components = {
             web_enabled: boolean;
             switch: "off" | "dry_run" | "on";
             live_obstacle?: string | null | undefined;
+            live_obstacle_code?: string | null | undefined;
             binding?: Components["schemas"]["FuturesKeeperBindingView"] | null | undefined;
             binding_error?: string | null | undefined;
             wallet_result_usd?: string | null | undefined;
@@ -2107,6 +2186,47 @@ export type Components = {
             claimed_at?: string | null | undefined;
             opened_at?: string | null | undefined;
             resolved_at?: string | null | undefined;
+        };
+        FuturesKeeperRound: {
+            source: "futures_keeper";
+            cancelable: false;
+            exchange: "kraken_futures";
+            round_public_id: string;
+            wallet_public_id: string;
+            mode: "live" | "dry_run";
+            instrument: string;
+            trading_day: string;
+            round_number: number;
+            initiator: "strategy" | "operator";
+            side: Side;
+            size: string;
+            opened_size: string;
+            closed_size: string;
+            held_size: string;
+            entry_price: string | null;
+            exit_price: string | null;
+            fee_usd: string;
+            fee_source: "recorded" | "estimated" | "none";
+            result_usd: string | null;
+            outcome: "in_progress" | "closed" | "unknown" | "not_opened";
+            opened_at: string;
+            ends_at: string;
+            last_order_at: string;
+            finished_at: string | null;
+            updated_at: string;
+            opening_orders: number;
+            closing_orders: number;
+            is_overdue: boolean;
+        };
+        FuturesKeeperRoundListResponse: {
+            type: "futures_keeper_round_list";
+            sequence_id: number;
+            public_id: string;
+            timestamp: string;
+            session_id: string;
+            topic?: string | null | undefined;
+            payload: Components["schemas"]["FuturesKeeperRound"][];
+            count: number;
         };
         FxExclusionReason: "fx_venue_not_selected";
         FxShadowPinMetrics: {
@@ -3199,6 +3319,7 @@ export type Components = {
             position_cycle_public_id?: string | null | undefined;
             wallet_public_id: string;
             can_protect?: boolean | null | undefined;
+            financing: "cash" | "leverage" | "unknown";
         };
         PositionDisplayFields: {
             is_dust?: boolean;
@@ -4457,6 +4578,19 @@ export type Components = {
             payload: Components["schemas"]["RemoveSettingBody"];
         };
         RemoveSettingBody: Record<string, never>;
+        AiAgentUsageReport: {
+            report_public_id: string;
+            observed_at: string;
+            provider: string;
+            limit_id: string;
+            pool_id?: string | null;
+            model?: string | null;
+            effort?: string | null;
+            duration_seconds?: number | null;
+            waiting_signals?: number | null;
+            answer_public_id?: string | null;
+            windows?: Components["schemas"]["AiAgentUsageWindowReading"][];
+        };
         DelegateCreateRequest: {
             type?: "delegate_create_request";
             sequence_id: number;
@@ -6073,6 +6207,78 @@ export interface Operations {
             };
         };
     };
+    get_ai_agent_usage_overview_route_api_ai_reviews_agent_usage_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["AiAgentUsageOverview"];
+                };
+            };
+        };
+    };
+    record_ai_agent_usage_route_api_ai_reviews_agent_usage_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": Components["schemas"]["AiAgentUsageReport"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["AiAgentUsageReportReceipt"];
+                };
+            };
+        };
+    };
+    get_ai_agent_usage_answer_route_api_ai_reviews_agent_usage_answers__role___answer_public_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                role: Role2;
+                answer_public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["AiAgentUsageAnswerResponse"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_market_views_overview_route_api_market_views_get: {
         parameters: {
             query?: {
@@ -7086,6 +7292,39 @@ export interface Operations {
             };
         };
     };
+    get_futures_keeper_rounds_api_orders_futures_keeper_rounds_get: {
+        parameters: {
+            query?: {
+                operator_public_id?: string | null | undefined;
+                wallet_public_id?: string | null | undefined;
+                mode?: ("live" | "dry_run") | null | undefined;
+                days?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["FuturesKeeperRoundListResponse"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_orders_api_orders_get: {
         parameters: {
             query?: {
@@ -8028,6 +8267,12 @@ export interface Operations {
                 };
                 content?: never;
             };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -8314,6 +8559,12 @@ export interface Operations {
                 content?: never;
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

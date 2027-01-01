@@ -232,12 +232,15 @@
     "quantity": "मात्रा",
     "averageEntry": "औसत एंट्री",
     "unrealizedPnl": "अप्राप्त लाभ या हानि (औसत प्रवेश मूल्य की तुलना में)",
-    "realizedPnl": "वास्तविक P&L",
+    "realizedPnl": "प्राप्त P&L (संचयी)",
     "updated": "अपडेट किया गया {{timestamp}}",
     "mark": "मार्क प्राइस",
     "noValue": "उपलब्ध नहीं",
     "closePositionButton": "पोज़िशन बंद करें",
-    "leveragedLongCloseHint": "Kraken Spot पर लीवरेज्ड लॉन्ग पोज़िशन बंद करने के लिए नया मैनुअल ऑर्डर में बिक्री, 2x लीवरेज और «केवल कमी» चुनें।"
+    "leveragedLongCloseHint": "Kraken Spot पर लीवरेज्ड लॉन्ग पोज़िशन बंद करने के लिए नया मैनुअल ऑर्डर में बिक्री, 2x लीवरेज और «केवल कमी» चुनें।",
+    "cashLongCloseHint": "यह Kraken Spot पर बिना लीवरेज की होल्डिंग है। इसे बेचने के लिए नया मैनुअल ऑर्डर में बिक्री चुनें, बिना लीवरेज और बिना «केवल कमी» के।",
+    "financingCash": "नकद",
+    "financingMargin": "मार्जिन"
   },
   "empty": {
     "title": "कोई खुली पोजीशन नहीं",

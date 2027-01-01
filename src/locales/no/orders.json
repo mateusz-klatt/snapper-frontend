@@ -63,6 +63,38 @@
   "unplaced": {
     "title": "Ikke plassert de siste 24 timene"
   },
+  "futuresRounds": {
+    "title": "Runder i futures-løkken",
+    "notice": "Skrivebeskyttet. Futures-løkken la inn disse ordrene selv, så de kan ikke kanselleres som manuelle ordrer.",
+    "readOnly": "Skrivebeskyttet",
+    "loading": "Laster inn runder i futures-løkken…",
+    "error": "Rundene i futures-løkken kunne ikke lastes inn.",
+    "empty": "Ingen runder i futures-løkken de siste 30 dagene.",
+    "initiator": {
+      "strategy": "Strategi",
+      "operator": "Operatør"
+    },
+    "mode": {
+      "live": "Live",
+      "dry_run": "Prøvekjøring"
+    },
+    "outcome": {
+      "in_progress": "Pågår",
+      "closed": "Lukket",
+      "unknown": "Resultat ukjent",
+      "not_opened": "Ikke åpnet"
+    },
+    "size": "Størrelse",
+    "entry": "Inngang",
+    "exit": "Utgang",
+    "fee": "Gebyr",
+    "feeEstimated": "anslått",
+    "result": "Resultat",
+    "unknown": "Ukjent",
+    "opened": "Åpnet",
+    "finished": "Fullført",
+    "updated": "Oppdatert"
+  },
   "executionCard": {
     "orderNumber": "Ordre #{{orderId}}",
     "filled": "UTFØRT",

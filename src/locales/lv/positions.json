@@ -232,12 +232,15 @@
     "quantity": "Daudzums",
     "averageEntry": "Vid. ieeja",
     "unrealizedPnl": "Nerealizētā peļņa vai zaudējumi (salīdzinot ar vidējo pozīcijas atvēršanas cenu)",
-    "realizedPnl": "Realizētais P&L",
+    "realizedPnl": "Realizētais P&L (uzkrātais)",
     "updated": "Atjaunināts {{timestamp}}",
     "mark": "Atsauces cena",
     "noValue": "Nav datu",
     "closePositionButton": "Slēgt pozīciju",
-    "leveragedLongCloseHint": "Lai slēgtu Kraken Spot garo pozīciju ar sviras efektu, atveriet Jauns manuāls rīkojums ar Pārdošana, 2x sviru un «Tikai samazināt»."
+    "leveragedLongCloseHint": "Lai slēgtu Kraken Spot garo pozīciju ar sviras efektu, atveriet Jauns manuāls rīkojums ar Pārdošana, 2x sviru un «Tikai samazināt».",
+    "cashLongCloseHint": "Šis ir Kraken Spot turējums bez sviras. Lai to pārdotu, atveriet Jauns manuāls rīkojums ar Pārdošana, bez sviras un bez «Tikai samazināt».",
+    "financingCash": "Skaidra nauda",
+    "financingMargin": "Marža"
   },
   "empty": {
     "title": "Atvērtu pozīciju nav",

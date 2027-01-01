@@ -63,6 +63,38 @@
   "unplaced": {
     "title": "No colocadas en las últimas 24 horas"
   },
+  "futuresRounds": {
+    "title": "Rondas del bucle de futuros",
+    "notice": "Solo lectura. El bucle de futuros colocó estas órdenes por sí mismo, por lo que no se pueden cancelar como las órdenes manuales.",
+    "readOnly": "Solo lectura",
+    "loading": "Cargando rondas del bucle de futuros…",
+    "error": "No se pudieron cargar las rondas del bucle de futuros.",
+    "empty": "No hay rondas del bucle de futuros en los últimos 30 días.",
+    "initiator": {
+      "strategy": "Estrategia",
+      "operator": "Operador"
+    },
+    "mode": {
+      "live": "Real",
+      "dry_run": "Ensayo"
+    },
+    "outcome": {
+      "in_progress": "En curso",
+      "closed": "Cerrada",
+      "unknown": "Resultado desconocido",
+      "not_opened": "No abierta"
+    },
+    "size": "Tamaño",
+    "entry": "Entrada",
+    "exit": "Salida",
+    "fee": "Comisión",
+    "feeEstimated": "estimada",
+    "result": "Resultado",
+    "unknown": "Desconocido",
+    "opened": "Abierta",
+    "finished": "Finalizada",
+    "updated": "Actualizada"
+  },
   "executionCard": {
     "orderNumber": "Orden #{{orderId}}",
     "filled": "EJECUTADA",

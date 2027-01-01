@@ -63,6 +63,38 @@
   "unplaced": {
     "title": "Son 24 saatte verilemeyen emirler"
   },
+  "futuresRounds": {
+    "title": "Vadeli işlem döngüsü turları",
+    "notice": "Salt okunur. Bu emirleri vadeli işlem döngüsü kendisi verdi, bu yüzden manuel emirler gibi iptal edilemezler.",
+    "readOnly": "Salt okunur",
+    "loading": "Vadeli işlem döngüsü turları yükleniyor…",
+    "error": "Vadeli işlem döngüsü turları yüklenemedi.",
+    "empty": "Son 30 günde vadeli işlem döngüsü turu yok.",
+    "initiator": {
+      "strategy": "Strateji",
+      "operator": "Operatör"
+    },
+    "mode": {
+      "live": "Canlı",
+      "dry_run": "Prova"
+    },
+    "outcome": {
+      "in_progress": "Sürüyor",
+      "closed": "Kapandı",
+      "unknown": "Sonuç bilinmiyor",
+      "not_opened": "Açılmadı"
+    },
+    "size": "Boyut",
+    "entry": "Giriş",
+    "exit": "Çıkış",
+    "fee": "Ücret",
+    "feeEstimated": "tahmini",
+    "result": "Sonuç",
+    "unknown": "Bilinmiyor",
+    "opened": "Açıldı",
+    "finished": "Bitti",
+    "updated": "Güncellendi"
+  },
   "executionCard": {
     "orderNumber": "Emir #{{orderId}}",
     "filled": "GERÇEKLEŞTİ",

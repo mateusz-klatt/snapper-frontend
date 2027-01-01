@@ -232,12 +232,15 @@
     "quantity": "Aantal",
     "averageEntry": "Gem. instap",
     "unrealizedPnl": "Ongerealiseerde winst of verlies (ten opzichte van de gemiddelde instapprijs)",
-    "realizedPnl": "Gerealiseerde P&L",
+    "realizedPnl": "Gerealiseerde P&L (cumulatief)",
     "updated": "Bijgewerkt {{timestamp}}",
     "mark": "Markprijs",
     "noValue": "n.v.t.",
     "closePositionButton": "Positie sluiten",
-    "leveragedLongCloseHint": "Open Nieuwe handmatige order met Verkopen, 2x hefboom en «Alleen reduceren» om een Kraken Spot-longpositie met hefboom te sluiten."
+    "leveragedLongCloseHint": "Open Nieuwe handmatige order met Verkopen, 2x hefboom en «Alleen reduceren» om een Kraken Spot-longpositie met hefboom te sluiten.",
+    "cashLongCloseHint": "Dit is een Kraken Spot-bezit zonder hefboom. Open Nieuwe handmatige order met Verkopen, zonder hefboom en zonder «Alleen reduceren» om het te verkopen.",
+    "financingCash": "Contant",
+    "financingMargin": "Marge"
   },
   "empty": {
     "title": "Geen open posities",

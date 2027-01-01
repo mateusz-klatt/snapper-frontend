@@ -63,6 +63,38 @@
   "unplaced": {
     "title": "Nezadané za posledných 24 hodín"
   },
+  "futuresRounds": {
+    "title": "Kolá slučky futures",
+    "notice": "Iba na čítanie. Tieto pokyny zadala sama slučka futures, preto ich nemožno zrušiť ako ručné pokyny.",
+    "readOnly": "Iba čítanie",
+    "loading": "Načítavajú sa kolá slučky futures…",
+    "error": "Kolá slučky futures sa nepodarilo načítať.",
+    "empty": "Za posledných 30 dní žiadne kolá slučky futures.",
+    "initiator": {
+      "strategy": "Stratégia",
+      "operator": "Operátor"
+    },
+    "mode": {
+      "live": "Naživo",
+      "dry_run": "Skúška"
+    },
+    "outcome": {
+      "in_progress": "Prebieha",
+      "closed": "Uzavreté",
+      "unknown": "Výsledok neznámy",
+      "not_opened": "Neotvorené"
+    },
+    "size": "Veľkosť",
+    "entry": "Vstup",
+    "exit": "Výstup",
+    "fee": "Poplatok",
+    "feeEstimated": "odhad",
+    "result": "Výsledok",
+    "unknown": "Neznáme",
+    "opened": "Otvorené",
+    "finished": "Dokončené",
+    "updated": "Aktualizované"
+  },
   "executionCard": {
     "orderNumber": "Pokyn #{{orderId}}",
     "filled": "SPLNENÉ",

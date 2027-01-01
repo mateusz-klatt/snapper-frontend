@@ -232,12 +232,15 @@
     "quantity": "Dami",
     "averageEntry": "Avg entry",
     "unrealizedPnl": "Hindi pa natatamong kita o pagkalugi (kumpara sa average na presyo ng pagpasok)",
-    "realizedPnl": "Na-realize na P&L",
+    "realizedPnl": "Na-realize na P&L (pinagsama-sama)",
     "updated": "Na-update {{timestamp}}",
     "mark": "Presyong batayan",
     "noValue": "Hindi available",
     "closePositionButton": "Isara ang posisyon",
-    "leveragedLongCloseHint": "Upang isara ang leveraged Kraken Spot long, buksan ang Bagong Manual Order na may Magbenta, 2x leverage, at «Reduce-only»."
+    "leveragedLongCloseHint": "Upang isara ang leveraged Kraken Spot long, buksan ang Bagong Manual Order na may Magbenta, 2x leverage, at «Reduce-only».",
+    "cashLongCloseHint": "Ito ay hawak sa Kraken Spot na walang leverage. Upang ibenta ito, buksan ang Bagong Manual Order na may Magbenta, walang leverage, at walang «Reduce-only».",
+    "financingCash": "Cash",
+    "financingMargin": "Margin"
   },
   "empty": {
     "title": "Walang open posisyon",

@@ -63,6 +63,38 @@
   "unplaced": {
     "title": "Nepateikti per pastarąsias 24 valandas"
   },
+  "futuresRounds": {
+    "title": "Ateities sandorių ciklo raundai",
+    "notice": "Tik skaityti. Šiuos pavedimus pateikė pats ateities sandorių ciklas, todėl jų negalima atšaukti kaip rankinių pavedimų.",
+    "readOnly": "Tik skaityti",
+    "loading": "Įkeliami ateities sandorių ciklo raundai…",
+    "error": "Nepavyko įkelti ateities sandorių ciklo raundų.",
+    "empty": "Per pastarąsias 30 dienų ateities sandorių ciklo raundų nebuvo.",
+    "initiator": {
+      "strategy": "Strategija",
+      "operator": "Operatorius"
+    },
+    "mode": {
+      "live": "Tikra",
+      "dry_run": "Repeticija"
+    },
+    "outcome": {
+      "in_progress": "Vykdoma",
+      "closed": "Uždarytas",
+      "unknown": "Rezultatas nežinomas",
+      "not_opened": "Neatidarytas"
+    },
+    "size": "Dydis",
+    "entry": "Įėjimas",
+    "exit": "Išėjimas",
+    "fee": "Mokestis",
+    "feeEstimated": "apytikslis",
+    "result": "Rezultatas",
+    "unknown": "Nežinoma",
+    "opened": "Atidarytas",
+    "finished": "Baigtas",
+    "updated": "Atnaujintas"
+  },
   "executionCard": {
     "orderNumber": "Pavedimas #{{orderId}}",
     "filled": "ĮVYKDYTA",

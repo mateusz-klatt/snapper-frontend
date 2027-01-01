@@ -63,6 +63,38 @@
   "unplaced": {
     "title": "ပြီးခဲ့သော ၂၄ နာရီအတွင်း မတင်နိုင်ခဲ့သော အော်ဒါများ"
   },
+  "futuresRounds": {
+    "title": "Futures loop အလှည့်များ",
+    "notice": "ဖတ်ရန်သာ။ ဤအော်ဒါများကို futures loop ကိုယ်တိုင် တင်ခဲ့သဖြင့် လက်ဖြင့်တင်သော အော်ဒါများကဲ့သို့ ပယ်ဖျက်၍ မရပါ။",
+    "readOnly": "ဖတ်ရန်သာ",
+    "loading": "Futures loop အလှည့်များကို ဖွင့်နေသည်…",
+    "error": "Futures loop အလှည့်များကို ဖွင့်၍ မရပါ။",
+    "empty": "ပြီးခဲ့သော ရက် ၃၀ အတွင်း futures loop အလှည့် မရှိပါ။",
+    "initiator": {
+      "strategy": "ဗျူဟာ",
+      "operator": "အော်ပရေတာ"
+    },
+    "mode": {
+      "live": "အစစ်",
+      "dry_run": "အစမ်း"
+    },
+    "outcome": {
+      "in_progress": "ဆောင်ရွက်ဆဲ",
+      "closed": "ပိတ်ပြီး",
+      "unknown": "ရလဒ် မသိရ",
+      "not_opened": "မဖွင့်ခဲ့"
+    },
+    "size": "ပမာဏ",
+    "entry": "ဝင်ဈေး",
+    "exit": "ထွက်ဈေး",
+    "fee": "အခကြေးငွေ",
+    "feeEstimated": "ခန့်မှန်း",
+    "result": "ရလဒ်",
+    "unknown": "မသိရ",
+    "opened": "ဖွင့်ချိန်",
+    "finished": "ပြီးဆုံးချိန်",
+    "updated": "အပ်ဒိတ်"
+  },
   "executionCard": {
     "orderNumber": "အော်ဒါ #{{orderId}}",
     "filled": "ဖြည့်ပြီး",

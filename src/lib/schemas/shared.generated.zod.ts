@@ -454,6 +454,7 @@ export const PositionDataSchema = z
     position_cycle_public_id: z.string().nullable().optional(),
     wallet_public_id: z.string(),
     can_protect: z.boolean().nullable().optional(),
+    financing: z.enum(['cash', 'leverage', 'unknown']),
   })
   .extend(PositionDisplayFieldsSchema.shape)
   .strict()

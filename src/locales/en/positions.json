@@ -232,12 +232,15 @@
     "quantity": "Quantity",
     "averageEntry": "Avg Entry",
     "unrealizedPnl": "Unrealized P&L (vs. average entry price)",
-    "realizedPnl": "Realized P&L",
+    "realizedPnl": "Realized P&L (cumulative)",
     "updated": "Updated {{timestamp}}",
     "mark": "Mark",
     "noValue": "N/A",
     "closePositionButton": "Close position",
-    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only."
+    "leveragedLongCloseHint": "To close a leveraged Kraken Spot long, open New Order with Sell, 2x leverage, and Reduce Only.",
+    "cashLongCloseHint": "This is a Kraken Spot holding without leverage. To sell it, open New Order with Sell, no leverage, and without Reduce Only.",
+    "financingCash": "Cash",
+    "financingMargin": "Margin"
   },
   "empty": {
     "title": "No open positions",

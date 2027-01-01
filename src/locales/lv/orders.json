@@ -63,6 +63,38 @@
   "unplaced": {
     "title": "Nav iesniegti pēdējo 24 stundu laikā"
   },
+  "futuresRounds": {
+    "title": "Nākotnes līgumu cikla raundi",
+    "notice": "Tikai lasāms. Šos rīkojumus iesniedza pats nākotnes līgumu cikls, tāpēc tos nevar atcelt kā manuālus rīkojumus.",
+    "readOnly": "Tikai lasāms",
+    "loading": "Ielādē nākotnes līgumu cikla raundus…",
+    "error": "Nākotnes līgumu cikla raundus neizdevās ielādēt.",
+    "empty": "Pēdējās 30 dienās nav nākotnes līgumu cikla raundu.",
+    "initiator": {
+      "strategy": "Stratēģija",
+      "operator": "Operators"
+    },
+    "mode": {
+      "live": "Reāls",
+      "dry_run": "Mēģinājums"
+    },
+    "outcome": {
+      "in_progress": "Notiek",
+      "closed": "Slēgts",
+      "unknown": "Rezultāts nezināms",
+      "not_opened": "Nav atvērts"
+    },
+    "size": "Apjoms",
+    "entry": "Ieeja",
+    "exit": "Izeja",
+    "fee": "Komisija",
+    "feeEstimated": "aplēsta",
+    "result": "Rezultāts",
+    "unknown": "Nezināms",
+    "opened": "Atvērts",
+    "finished": "Pabeigts",
+    "updated": "Atjaunināts"
+  },
   "executionCard": {
     "orderNumber": "Rīkojums #{{orderId}}",
     "filled": "IZPILDĪTS",

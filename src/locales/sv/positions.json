@@ -232,12 +232,15 @@
     "quantity": "Kvantitet",
     "averageEntry": "Snittinträde",
     "unrealizedPnl": "Orealiserad vinst eller förlust (jämfört med genomsnittligt ingångspris)",
-    "realizedPnl": "Realiserad P&L",
+    "realizedPnl": "Realiserad P&L (ackumulerad)",
     "updated": "Uppdaterad {{timestamp}}",
     "mark": "Markpris",
     "noValue": "saknas",
     "closePositionButton": "Stäng position",
-    "leveragedLongCloseHint": "För att stänga en belånad lång Kraken Spot-position öppnar du Ny manuell order med Sälj, 2x hävstång och «Reduce-only»."
+    "leveragedLongCloseHint": "För att stänga en belånad lång Kraken Spot-position öppnar du Ny manuell order med Sälj, 2x hävstång och «Reduce-only».",
+    "cashLongCloseHint": "Detta är ett Kraken Spot-innehav utan hävstång. För att sälja det öppnar du Ny manuell order med Sälj, utan hävstång och utan «Reduce-only».",
+    "financingCash": "Kontant",
+    "financingMargin": "Marginal"
   },
   "empty": {
     "title": "Inga öppna positioner",

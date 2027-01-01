@@ -232,12 +232,15 @@
     "quantity": "Antall",
     "averageEntry": "Snitt inngang",
     "unrealizedPnl": "Urealisert gevinst eller tap (mot gjennomsnittlig inngangspris)",
-    "realizedPnl": "Realisert P&L",
+    "realizedPnl": "Realisert P&L (akkumulert)",
     "updated": "Oppdatert {{timestamp}}",
     "mark": "Markpris",
     "noValue": "mangler",
     "closePositionButton": "Lukk posisjon",
-    "leveragedLongCloseHint": "For å lukke en giret Kraken Spot long-posisjon åpner du Ny manuell ordre med Salg, 2x giring og «Kun posisjonsreduksjon»."
+    "leveragedLongCloseHint": "For å lukke en giret Kraken Spot long-posisjon åpner du Ny manuell ordre med Salg, 2x giring og «Kun posisjonsreduksjon».",
+    "cashLongCloseHint": "Dette er en Kraken Spot-beholdning uten giring. For å selge den åpner du Ny manuell ordre med Salg, uten giring og uten «Kun posisjonsreduksjon».",
+    "financingCash": "Kontant",
+    "financingMargin": "Margin"
   },
   "empty": {
     "title": "Ingen åpne posisjoner",

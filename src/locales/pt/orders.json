@@ -63,6 +63,38 @@
   "unplaced": {
     "title": "Não colocadas nas últimas 24 horas"
   },
+  "futuresRounds": {
+    "title": "Rodadas do loop de futuros",
+    "notice": "Somente leitura. O loop de futuros colocou estas ordens sozinho, por isso não podem ser canceladas como ordens manuais.",
+    "readOnly": "Somente leitura",
+    "loading": "Carregando rodadas do loop de futuros…",
+    "error": "Não foi possível carregar as rodadas do loop de futuros.",
+    "empty": "Nenhuma rodada do loop de futuros nos últimos 30 dias.",
+    "initiator": {
+      "strategy": "Estratégia",
+      "operator": "Operador"
+    },
+    "mode": {
+      "live": "Real",
+      "dry_run": "Ensaio"
+    },
+    "outcome": {
+      "in_progress": "Em andamento",
+      "closed": "Fechada",
+      "unknown": "Resultado desconhecido",
+      "not_opened": "Não aberta"
+    },
+    "size": "Tamanho",
+    "entry": "Entrada",
+    "exit": "Saída",
+    "fee": "Taxa",
+    "feeEstimated": "estimada",
+    "result": "Resultado",
+    "unknown": "Desconhecido",
+    "opened": "Aberta",
+    "finished": "Concluída",
+    "updated": "Atualizada"
+  },
   "executionCard": {
     "orderNumber": "Ordem #{{orderId}}",
     "filled": "EXECUTADA",

@@ -232,12 +232,15 @@
     "quantity": "Količina",
     "averageEntry": "Prosj. ulaz",
     "unrealizedPnl": "Nerealizirana dobit ili gubitak (u odnosu na prosječnu ulaznu cijenu)",
-    "realizedPnl": "Realizirani P&L",
+    "realizedPnl": "Realizirani P&L (kumulativni)",
     "updated": "Ažurirano {{timestamp}}",
     "mark": "Referentna cijena",
     "noValue": "Nije dostupno",
     "closePositionButton": "Zatvori poziciju",
-    "leveragedLongCloseHint": "Za zatvaranje duge pozicije s polugom na Kraken Spotu otvorite Novi ručni nalog s Prodaja, polugom 2x i «Samo smanjenje»."
+    "leveragedLongCloseHint": "Za zatvaranje duge pozicije s polugom na Kraken Spotu otvorite Novi ručni nalog s Prodaja, polugom 2x i «Samo smanjenje».",
+    "cashLongCloseHint": "Ovo je imovina na Kraken Spotu bez poluge. Da je prodate, otvorite Novi ručni nalog s Prodaja, bez poluge i bez «Samo smanjenje».",
+    "financingCash": "Gotovina",
+    "financingMargin": "Marža"
   },
   "empty": {
     "title": "Nema otvorenih pozicija",

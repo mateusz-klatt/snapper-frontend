@@ -232,12 +232,15 @@
     "quantity": "数量",
     "averageEntry": "平均开仓价",
     "unrealizedPnl": "未实现盈亏（相对于平均建仓价）",
-    "realizedPnl": "已实现 P&L",
+    "realizedPnl": "已实现 P&L（累计）",
     "updated": "更新于 {{timestamp}}",
     "mark": "标记价格",
     "noValue": "无",
     "closePositionButton": "平仓",
-    "leveragedLongCloseHint": "如需平掉 Kraken Spot 杠杆多头持仓，请打开新建手动订单并选择卖出、2x 杠杆和「只减仓」。"
+    "leveragedLongCloseHint": "如需平掉 Kraken Spot 杠杆多头持仓，请打开新建手动订单并选择卖出、2x 杠杆和「只减仓」。",
+    "cashLongCloseHint": "这是无杠杆的 Kraken Spot 持有资产。如需卖出，请打开新建手动订单并选择卖出，不使用杠杆，也不勾选「只减仓」。",
+    "financingCash": "现货",
+    "financingMargin": "保证金"
   },
   "empty": {
     "title": "没有未平持仓",
