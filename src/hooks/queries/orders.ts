@@ -63,6 +63,7 @@ export const useOrders = (filters?: { symbol?: string; limit?: number; offset?: 
     queryFn: () => getOrders(filters?.symbol, filters?.limit, filters?.offset),
     select: selectOrders,
     enabled: isAuthenticated,
+    refetchInterval: asOf ? false : 5_000,
     throwOnError: false,
   })
 }
@@ -155,6 +156,7 @@ export const useExecutions = (filters?: { limit?: number }) => {
     queryFn: () => getExecutions(filters?.limit),
     select: selectExecutions,
     enabled: isAuthenticated,
+    refetchInterval: asOf ? false : 5_000,
     throwOnError: false,
   })
 }
