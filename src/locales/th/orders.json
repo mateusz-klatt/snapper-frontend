@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures ไม่รับเลเวอเรจในคำสั่งรายรายการ ส่งใหม่โดยไม่ระบุเลเวอเรจเพื่อใช้ค่าเลเวอเรจของสัญลักษณ์ในบัญชี",
       "postOnlyOrderTypeUnsupported": "«เฉพาะเมกเกอร์» ใช้ได้เฉพาะกับคำสั่งที่รอจับคู่ในสมุดคำสั่งของกระดานนี้ เปลี่ยนเป็นคำสั่งจำกัดราคาหรือปิด «เฉพาะเมกเกอร์»",
       "reduceOnlyRequiresMargin": "«ลดสถานะการถือครองเท่านั้น» บน Kraken Spot ใช้ได้เฉพาะกับคำสั่งมาร์จินที่มีเลเวอเรจ เลือกเลเวอเรจ 2x หรือปิด «ลดสถานะการถือครองเท่านั้น»",
-      "tokenizedCashOrderOnly": "สินทรัพย์สปอตแบบโทเคนรองรับเฉพาะคำสั่งเงินสด นำเลเวอเรจและ «ลดสถานะการถือครองเท่านั้น» ออกเพื่อส่งคำสั่งนี้"
+      "tokenizedCashOrderOnly": "สินทรัพย์สปอตแบบโทเคนรองรับเฉพาะคำสั่งเงินสด นำเลเวอเรจและ «ลดสถานะการถือครองเท่านั้น» ออกเพื่อส่งคำสั่งนี้",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "ไม่มีเลเวอเรจ"

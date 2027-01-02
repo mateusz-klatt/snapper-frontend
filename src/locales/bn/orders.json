@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures একক অর্ডারে লিভারেজ নেয় না। অ্যাকাউন্টের সিম্বল লিভারেজ সেটিং ব্যবহার করতে লিভারেজ ছাড়া পুনরায় জমা দিন।",
       "postOnlyOrderTypeUnsupported": "এই এক্সচেঞ্জে «শুধুমাত্র মেকার» কেবল রেস্টিং অর্ডারের ক্ষেত্রে প্রযোজ্য। লিমিট অর্ডারে পরিবর্তন করুন বা «শুধুমাত্র মেকার» বন্ধ করুন।",
       "reduceOnlyRequiresMargin": "Kraken Spot-এ «রিডিউস-অনলি» কেবল লিভারেজড মার্জিন অর্ডারের জন্য প্রযোজ্য। 2x লিভারেজ নির্বাচন করুন বা «রিডিউস-অনলি» বন্ধ করুন।",
-      "tokenizedCashOrderOnly": "টোকেনাইজড স্পট সম্পদ কেবল নগদ অর্ডার সমর্থন করে। এই অর্ডার দিতে লিভারেজ ও «রিডিউস-অনলি» সরান।"
+      "tokenizedCashOrderOnly": "টোকেনাইজড স্পট সম্পদ কেবল নগদ অর্ডার সমর্থন করে। এই অর্ডার দিতে লিভারেজ ও «রিডিউস-অনলি» সরান।",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "লিভারেজ নেই"

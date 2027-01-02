@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures не принимает плечо в отдельных заявках. Отправьте без плеча, чтобы использовать настройку плеча символа в аккаунте.",
       "postOnlyOrderTypeUnsupported": "«Только мейкер» на этой бирже действует только для лимитных заявок в стакане. Переключите на лимитную заявку или отключите «Только мейкер».",
       "reduceOnlyRequiresMargin": "«Только сокращение» на Kraken Spot действует только для маржинальных заявок с плечом. Выберите плечо 2x или отключите «Только сокращение».",
-      "tokenizedCashOrderOnly": "Токенизированные спот-активы поддерживают только наличные заявки. Уберите плечо и «Только сокращение», чтобы разместить заявку."
+      "tokenizedCashOrderOnly": "Токенизированные спот-активы поддерживают только наличные заявки. Уберите плечо и «Только сокращение», чтобы разместить заявку.",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "Без плеча"

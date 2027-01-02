@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures 不支持在单个订单上指定杠杆。请在不设置杠杆的情况下重新提交，以使用账户中该交易对的杠杆偏好。",
       "postOnlyOrderTypeUnsupported": "在此交易所，「只做挂单」仅适用于挂入订单簿的订单类型。请切换为限价单或关闭「只做挂单」。",
       "reduceOnlyRequiresMargin": "Kraken Spot 的「只减仓」仅适用于带杠杆的保证金订单。请选择 2x 杠杆或关闭「只减仓」。",
-      "tokenizedCashOrderOnly": "代币化现货资产仅支持现金订单。请移除杠杆和「只减仓」后再提交此订单。"
+      "tokenizedCashOrderOnly": "代币化现货资产仅支持现金订单。请移除杠杆和「只减仓」后再提交此订单。",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "无杠杆"

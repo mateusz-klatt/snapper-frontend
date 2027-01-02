@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures tekur ekki við vogun á stökum pöntunum. Sendu aftur án vogunar til að nota vogunarstillingu reikningsins fyrir táknið.",
       "postOnlyOrderTypeUnsupported": "«Aðeins maker» gildir aðeins um biðpantanir í þessari kauphöll. Skiptu yfir í takmarkapöntun eða slökktu á «Aðeins maker».",
       "reduceOnlyRequiresMargin": "«Aðeins minnka» á Kraken Spot gildir aðeins um vogaðar framlegðarpantanir. Veldu 2x vogun eða slökktu á «Aðeins minnka».",
-      "tokenizedCashOrderOnly": "Tókenaðar spot-eignir styðja eingöngu staðgreiðslupantanir. Fjarlægðu vogun og «Aðeins minnka» til að senda þessa pöntun."
+      "tokenizedCashOrderOnly": "Tókenaðar spot-eignir styðja eingöngu staðgreiðslupantanir. Fjarlægðu vogun og «Aðeins minnka» til að senda þessa pöntun.",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "Engin vogun"

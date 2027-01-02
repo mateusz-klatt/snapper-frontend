@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures אינה מקבלת מינוף בפקודות בודדות. שלח שוב ללא מינוף כדי להשתמש בהעדפת המינוף של הסימול בחשבון.",
       "postOnlyOrderTypeUnsupported": "«Maker בלבד» חל בבורסה זו רק על פקודות נחות בספר. עבור לפקודת לימיט או כבה «Maker בלבד».",
       "reduceOnlyRequiresMargin": "«הפחתה בלבד» ב-Kraken Spot חל רק על פקודות מרג'ין ממונפות. בחר מינוף 2x או כבה «הפחתה בלבד».",
-      "tokenizedCashOrderOnly": "נכסי ספוט מטוקנים תומכים בפקודות מזומן בלבד. הסר מינוף ו«הפחתה בלבד» כדי לשלוח פקודה זו."
+      "tokenizedCashOrderOnly": "נכסי ספוט מטוקנים תומכים בפקודות מזומן בלבד. הסר מינוף ו«הפחתה בלבד» כדי לשלוח פקודה זו.",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "ללא מינוף"

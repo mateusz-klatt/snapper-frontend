@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "A Kraken Futures não aceita alavancagem em ordens individuais. Reenvie sem alavancagem para usar a preferência de alavancagem do símbolo na conta.",
       "postOnlyOrderTypeUnsupported": "«Apenas maker» aplica-se apenas a ordens passivas nesta corretora. Mude para ordem limite ou desative «Apenas maker».",
       "reduceOnlyRequiresMargin": "«Somente redução» na Kraken Spot aplica-se apenas a ordens de margem com alavancagem. Selecione alavancagem 2x ou desative «Somente redução».",
-      "tokenizedCashOrderOnly": "Ativos spot tokenizados suportam apenas ordens à vista. Remova a alavancagem e «Somente redução» para enviar esta ordem."
+      "tokenizedCashOrderOnly": "Ativos spot tokenizados suportam apenas ordens à vista. Remova a alavancagem e «Somente redução» para enviar esta ordem.",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "Sem alavancagem"

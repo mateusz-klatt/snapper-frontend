@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures nu acceptă levier pe ordine individuale. Retrimite fără levier pentru a folosi preferința de levier a simbolului din cont.",
       "postOnlyOrderTypeUnsupported": "«Doar maker» se aplică doar ordinelor pasive pe această bursă. Treci la un ordin limită sau dezactivează «Doar maker».",
       "reduceOnlyRequiresMargin": "«Doar reducere» pe Kraken Spot se aplică doar ordinelor în marjă cu levier. Selectează levier 2x sau dezactivează «Doar reducere».",
-      "tokenizedCashOrderOnly": "Activele spot tokenizate suportă doar ordine cash. Elimină levierul și «Doar reducere» pentru a plasa acest ordin."
+      "tokenizedCashOrderOnly": "Activele spot tokenizate suportă doar ordine cash. Elimină levierul și «Doar reducere» pentru a plasa acest ordin.",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "Fără levier"

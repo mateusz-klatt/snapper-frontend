@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures unterstützt keinen Hebel pro Einzelorder. Senden Sie die Order ohne Hebel erneut, um die Konto-Hebeleinstellung des Symbols zu nutzen.",
       "postOnlyOrderTypeUnsupported": "«Nur Maker» gilt an dieser Börse nur für ruhende Ordertypen. Wechseln Sie zu einer Limit-Order oder deaktivieren Sie «Nur Maker».",
       "reduceOnlyRequiresMargin": "«Nur Reduktion» gilt auf Kraken Spot nur für gehebelte Margin-Orders. Wählen Sie 2x Hebel oder deaktivieren Sie «Nur Reduktion».",
-      "tokenizedCashOrderOnly": "Tokenisierte Spot-Assets unterstützen nur Barorders. Entfernen Sie Hebel und «Nur Reduktion», um diese Order aufzugeben."
+      "tokenizedCashOrderOnly": "Tokenisierte Spot-Assets unterstützen nur Barorders. Entfernen Sie Hebel und «Nur Reduktion», um diese Order aufzugeben.",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "Kein Hebel"

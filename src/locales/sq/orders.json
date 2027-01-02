@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures nuk pranon levë në urdhra individualë. Ridërgo pa levë për të përdorur preferencën e levës së simbolit në llogari.",
       "postOnlyOrderTypeUnsupported": "«Vetëm maker» vlen vetëm për urdhra pasivë në këtë bursë. Kalo në urdhër limit ose çaktivizo «Vetëm maker».",
       "reduceOnlyRequiresMargin": "«Vetëm reduktim» në Kraken Spot vlen vetëm për urdhra marzhi me levë. Zgjidh levë 2x ose çaktivizo «Vetëm reduktim».",
-      "tokenizedCashOrderOnly": "Asetet spot të tokenizuara mbështesin vetëm urdhra me para. Hiq levën dhe «Vetëm reduktim» për të vendosur këtë urdhër."
+      "tokenizedCashOrderOnly": "Asetet spot të tokenizuara mbështesin vetëm urdhra me para. Hiq levën dhe «Vetëm reduktim» për të vendosur këtë urdhër.",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "Pa levë"

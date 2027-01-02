@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures tar inte hävstång på enskilda ordrar. Skicka igen utan hävstång för att använda kontots hävstångsinställning för symbolen.",
       "postOnlyOrderTypeUnsupported": "«Endast maker» gäller bara för vilande ordertyper på den här börsen. Byt till en limitorder eller stäng av «Endast maker».",
       "reduceOnlyRequiresMargin": "«Reduce-only» på Kraken Spot gäller bara för belånade marginalordrar. Välj 2x hävstång eller stäng av «Reduce-only».",
-      "tokenizedCashOrderOnly": "Tokeniserade spottillgångar stöder endast kontantordrar. Ta bort hävstång och «Reduce-only» för att lägga ordern."
+      "tokenizedCashOrderOnly": "Tokeniserade spottillgångar stöder endast kontantordrar. Ta bort hävstång och «Reduce-only» för att lägga ordern.",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "Ingen hävstång"

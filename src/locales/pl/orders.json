@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures nie przyjmuje dźwigni w pojedynczym zleceniu. Wyślij zlecenie bez dźwigni, aby użyć ustawienia dźwigni symbolu na koncie.",
       "postOnlyOrderTypeUnsupported": "Tryb Tylko maker działa tylko dla zleceń oczekujących w arkuszu. Zmień typ na Limit lub wyłącz Tylko maker.",
       "reduceOnlyRequiresMargin": "Tylko redukcja na Kraken Spot działa wyłącznie ze zleceniami z dźwignią. Wybierz dźwignię 2x lub wyłącz Tylko redukcja.",
-      "tokenizedCashOrderOnly": "Tokenizowane aktywa spot obsługują wyłącznie zlecenia gotówkowe. Usuń dźwignię oraz Tylko redukcja, aby złożyć zlecenie."
+      "tokenizedCashOrderOnly": "Tokenizowane aktywa spot obsługują wyłącznie zlecenia gotówkowe. Usuń dźwignię oraz Tylko redukcja, aby złożyć zlecenie.",
+      "orderQuantityBelowMinimum": "Ilość zlecenia jest poniżej minimalnej wielkości dla tego instrumentu. Zwiększ ilość i spróbuj ponownie.",
+      "orderNotionalBelowMinimum": "Wartość zlecenia jest poniżej minimalnej wartości dla tego instrumentu. Zwiększ ilość lub cenę i spróbuj ponownie."
     },
     "leverageOptions": {
       "none": "Bez dźwigni"

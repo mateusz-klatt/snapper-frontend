@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures nepřijímá páku u jednotlivých pokynů. Odešlete bez páky, aby se použilo nastavení páky symbolu na účtu.",
       "postOnlyOrderTypeUnsupported": "«Pouze maker» platí na této burze jen pro čekající pokyny v knize. Přepněte na limitní pokyn nebo vypněte «Pouze maker».",
       "reduceOnlyRequiresMargin": "«Pouze redukce» na Kraken Spot platí jen pro maržové pokyny s pákou. Zvolte páku 2x nebo vypněte «Pouze redukce».",
-      "tokenizedCashOrderOnly": "Tokenizovaná spotová aktiva podporují pouze hotovostní pokyny. Pro zadání pokynu odeberte páku a «Pouze redukce»."
+      "tokenizedCashOrderOnly": "Tokenizovaná spotová aktiva podporují pouze hotovostní pokyny. Pro zadání pokynu odeberte páku a «Pouze redukce».",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "Bez páky"

@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Hindi tumatanggap ang Kraken Futures ng leverage sa bawat indibidwal na order. Isumite muli nang walang leverage upang gamitin ang setting ng leverage ng simbolo sa account.",
       "postOnlyOrderTypeUnsupported": "Ang «Maker lamang» ay para lamang sa mga resting order sa exchange na ito. Lumipat sa limit order o patayin ang «Maker lamang».",
       "reduceOnlyRequiresMargin": "Ang «Reduce-only» sa Kraken Spot ay para lamang sa mga leveraged margin order. Pumili ng 2x leverage o patayin ang «Reduce-only».",
-      "tokenizedCashOrderOnly": "Cash order lamang ang sinusuportahan ng mga tokenized spot asset. Alisin ang leverage at «Reduce-only» upang ilagay ang order na ito."
+      "tokenizedCashOrderOnly": "Cash order lamang ang sinusuportahan ng mga tokenized spot asset. Alisin ang leverage at «Reduce-only» upang ilagay ang order na ito.",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "Walang leverage"

@@ -57,6 +57,25 @@ describe('lookupOrderErrorMessageKey', () => {
     expect(lookupOrderErrorMessageKey({ error_code: 'caps_violation' })).toBe(
       ORDER_ERROR_CODE_KEYS.caps_violation
     )
+    expect(
+      lookupOrderErrorMessageKey({
+        error_code: 'caps_violation',
+        cap_type: 'live_order_notional_cap_exceeded',
+      })
+    ).toBe(ORDER_ERROR_CODE_KEYS.caps_violation)
+    expect(lookupOrderErrorMessageKey({ error_code: 'caps_violation', cap_type: 42 })).toBe(
+      ORDER_ERROR_CODE_KEYS.caps_violation
+    )
+  })
+
+  it.each([
+    ['live_order_quantity_below_minimum', 'orderQuantityBelowMinimum'],
+    ['order_quantity_below_minimum', 'orderQuantityBelowMinimum'],
+    ['order_notional_below_minimum', 'orderNotionalBelowMinimum'],
+  ] as const)('maps caps_violation cap_type %s to %s', (capType, expectedKey) => {
+    expect(lookupOrderErrorMessageKey({ error_code: 'caps_violation', cap_type: capType })).toBe(
+      expectedKey
+    )
   })
 
   it('maps the idempotency_key_reused 409 detail to its message key', () => {
@@ -74,6 +93,9 @@ describe('lookupOrderErrorMessageKey', () => {
     ['post_only_order_type_unsupported', 'postOnlyOrderTypeUnsupported'],
     ['reduce_only_requires_margin', 'reduceOnlyRequiresMargin'],
     ['tokenized_cash_order_only', 'tokenizedCashOrderOnly'],
+    ['order_quantity_below_minimum', 'orderQuantityBelowMinimum'],
+    ['live_order_quantity_below_minimum', 'orderQuantityBelowMinimum'],
+    ['order_notional_below_minimum', 'orderNotionalBelowMinimum'],
   ] as const)('maps modifier refusal code %s to %s', (code, expectedKey) => {
     expect(lookupOrderErrorMessageKey({ error_code: code })).toBe(expectedKey)
   })

@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures accepterer ikke gearing på enkelte ordrer. Send igen uden gearing for at bruge kontoens gearingsindstilling for symbolet.",
       "postOnlyOrderTypeUnsupported": "«Kun maker» gælder kun for hvilende ordretyper på denne børs. Skift til en limitordre eller slå «Kun maker» fra.",
       "reduceOnlyRequiresMargin": "«Kun reduktion» på Kraken Spot gælder kun for gearede marginordrer. Vælg 2x gearing eller slå «Kun reduktion» fra.",
-      "tokenizedCashOrderOnly": "Tokeniserede spotaktiver understøtter kun kontantordrer. Fjern gearing og «Kun reduktion» for at afgive ordren."
+      "tokenizedCashOrderOnly": "Tokeniserede spotaktiver understøtter kun kontantordrer. Fjern gearing og «Kun reduktion» for at afgive ordren.",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "Ingen gearing"

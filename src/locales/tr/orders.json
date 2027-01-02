@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures tekil emirlerde kaldıraç kabul etmez. Sembolün hesap kaldıraç tercihini kullanmak için kaldıraç olmadan yeniden gönderin.",
       "postOnlyOrderTypeUnsupported": "«Yalnızca maker» bu borsada yalnızca emir defterinde bekleyen emir türleri için geçerlidir. Limit emre geçin veya «Yalnızca maker» seçeneğini kapatın.",
       "reduceOnlyRequiresMargin": "Kraken Spot'ta «Sadece azalt» yalnızca kaldıraçlı marjin emirleri için geçerlidir. 2x kaldıraç seçin veya «Sadece azalt» seçeneğini kapatın.",
-      "tokenizedCashOrderOnly": "Tokenize spot varlıklar yalnızca nakit emirleri destekler. Bu emri vermek için kaldıracı ve «Sadece azalt» seçeneğini kaldırın."
+      "tokenizedCashOrderOnly": "Tokenize spot varlıklar yalnızca nakit emirleri destekler. Bu emri vermek için kaldıracı ve «Sadece azalt» seçeneğini kaldırın.",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "Kaldıraç yok"
