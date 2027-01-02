@@ -108,6 +108,28 @@ describe('LoginForm', () => {
     expect(screen.getByText('Invalid credentials')).toBeInTheDocument()
   })
 
+  it('translates origin_forbidden into an actionable WebSocket origin message', (): void => {
+    mockUseAuth.mockReturnValue({
+      login: mockLogin,
+      isLoading: false,
+      error: 'origin_forbidden',
+      clearError: mockClearError,
+      user: null,
+      logout: vi.fn(),
+      silentLogout: vi.fn(),
+      isAuthenticated: false,
+      refreshToken: vi.fn(),
+      hasPermission: vi.fn(),
+      canAccess: vi.fn(),
+    } as never)
+    renderWithMocks(<LoginForm />)
+    const alert = screen.getByRole('alert')
+
+    expect(alert).toHaveTextContent(/origin_forbidden/i)
+    expect(alert).toHaveTextContent(/ui_origin/i)
+    expect(alert).toHaveTextContent(globalThis.location.origin)
+  })
+
   it('shows loading state', () => {
     mockUseAuth.mockReturnValue({
       login: mockLogin,

@@ -13,6 +13,10 @@ const LoginForm: React.FC<Readonly<LoginFormProps>> = ({ onSuccess, className = 
   const [password, setPassword] = useState('')
   const { login, isLoading, error, clearError } = useAuth()
   const { t } = useTranslation(['auth', 'common'])
+  const renderedError =
+    error === 'origin_forbidden'
+      ? t('login.errors.originForbidden', { origin: globalThis.location.origin })
+      : error
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -42,9 +46,12 @@ const LoginForm: React.FC<Readonly<LoginFormProps>> = ({ onSuccess, className = 
         <h2 className='text-center text-2xl font-semibold text-alpine-900'>{t('login.title')}</h2>
         <p className='mt-2 text-center text-sm text-muted-600'>{t('login.subtitle')}</p>
       </div>
-      {error && (
-        <div className='mb-4 rounded-lg border border-loss-200 bg-loss-50 p-3 text-sm text-loss-800'>
-          {error}
+      {renderedError && (
+        <div
+          role='alert'
+          className='mb-4 rounded-lg border border-loss-200 bg-loss-50 p-3 text-sm text-loss-800'
+        >
+          {renderedError}
         </div>
       )}
       <form onSubmit={handleSubmit} className='space-y-4'>
