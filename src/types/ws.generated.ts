@@ -651,6 +651,7 @@ export interface InstrumentDetailData {
   instrument_resolved: boolean
   instrument_kind: string | null
   expiry_at: string | null
+  supports_margin?: boolean | null
 }
 export interface OrderCancelData {
   type: 'order_cancel'

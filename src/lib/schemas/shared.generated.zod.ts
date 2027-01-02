@@ -233,6 +233,7 @@ export const InstrumentDetailDataSchema = z
     instrument_resolved: z.boolean(),
     instrument_kind: z.string().nullable(),
     expiry_at: z.iso.datetime().nullable(),
+    supports_margin: z.boolean().nullable().optional(),
   })
   .strict()
 

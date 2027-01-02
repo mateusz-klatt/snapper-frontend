@@ -403,6 +403,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose, ini
     (selectedWallet === undefined || selectedWallet.is_paper)
   const canCloseSafely = !closeWalletMissing && !closePositionUnavailable
   const modeExchangeSupportsLeverage = mode === 'live' && exchange === 'kraken'
+  const instrumentSupportsMargin = selectedInstrument?.supports_margin === true
   const modeExchangeSupportsPostOnly =
     mode === 'live' &&
     ((exchange === 'kraken' && needsPrice) ||
@@ -410,7 +411,8 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose, ini
   const modeExchangeSupportsReduceOnly =
     mode === 'live' &&
     (exchange === 'kraken_futures' || (modeExchangeSupportsLeverage && leverage === 2))
-  const supportsLeverage = modeExchangeSupportsLeverage && canUseInstrument
+  const supportsLeverage =
+    modeExchangeSupportsLeverage && canUseInstrument && instrumentSupportsMargin
   const effectiveLeverage = supportsLeverage && leverage === 2 ? 2 : null
   const supportsPostOnly = modeExchangeSupportsPostOnly && canUseInstrument
   const supportsReduceOnly =
@@ -485,16 +487,27 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose, ini
       setPostOnly(false)
     }
 
-    if (!isClosingPosition && leverage !== null && !modeExchangeSupportsLeverage) {
+    if (
+      !isClosingPosition &&
+      leverage !== null &&
+      (!modeExchangeSupportsLeverage || (canUseInstrument && !instrumentSupportsMargin))
+    ) {
       setLeverage(null)
     }
 
-    if (!isClosingPosition && reduceOnly && !modeExchangeSupportsReduceOnly) {
+    if (
+      !isClosingPosition &&
+      reduceOnly &&
+      (!modeExchangeSupportsReduceOnly ||
+        (modeExchangeSupportsLeverage && canUseInstrument && !instrumentSupportsMargin))
+    ) {
       setReduceOnly(false)
     }
   }, [
+    canUseInstrument,
     catalogFailed,
     initialValues,
+    instrumentSupportsMargin,
     instruments,
     isClosingPosition,
     leverage,
