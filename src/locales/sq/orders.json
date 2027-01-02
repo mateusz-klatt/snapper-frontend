@@ -89,7 +89,15 @@
     "exit": "Dalja",
     "fee": "Tarifa",
     "feeEstimated": "e vlerësuar",
+    "funding": "Financimi",
+    "fundingStatus": {
+      "partial": "deri tani",
+      "unknown": "Ende i palexuar",
+      "unassigned": "Nuk mund t’i caktohet këtij raundi"
+    },
     "result": "Rezultati",
+    "resultWithFunding": "Rezultati pas tarifave dhe financimit",
+    "resultWithoutFunding": "Rezultati pa financim",
     "unknown": "I panjohur",
     "opened": "Hapur",
     "finished": "Përfunduar",

@@ -89,7 +89,15 @@
     "exit": "الخروج",
     "fee": "الرسوم",
     "feeEstimated": "تقديرية",
+    "funding": "التمويل",
+    "fundingStatus": {
+      "partial": "حتى الآن",
+      "unknown": "لم يُقرأ بعد",
+      "unassigned": "لا يمكن نسبه إلى هذه الجولة"
+    },
     "result": "النتيجة",
+    "resultWithFunding": "النتيجة بعد الرسوم والتمويل",
+    "resultWithoutFunding": "النتيجة دون التمويل",
     "unknown": "غير معروف",
     "opened": "فُتحت",
     "finished": "انتهت",

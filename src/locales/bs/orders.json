@@ -89,7 +89,15 @@
     "exit": "Izlaz",
     "fee": "Naknada",
     "feeEstimated": "procjena",
+    "funding": "Finansiranje",
+    "fundingStatus": {
+      "partial": "do sada",
+      "unknown": "Još nije očitano",
+      "unassigned": "Ne može se pripisati ovoj rundi"
+    },
     "result": "Rezultat",
+    "resultWithFunding": "Rezultat nakon naknada i finansiranja",
+    "resultWithoutFunding": "Rezultat bez finansiranja",
     "unknown": "Nepoznato",
     "opened": "Otvorena",
     "finished": "Završena",

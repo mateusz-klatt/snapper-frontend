@@ -89,7 +89,15 @@
     "exit": "Wyjście",
     "fee": "Opłata",
     "feeEstimated": "szacunkowa",
+    "funding": "Finansowanie",
+    "fundingStatus": {
+      "partial": "dotychczas",
+      "unknown": "Jeszcze nie odczytano",
+      "unassigned": "Nie można przypisać do tej rundy"
+    },
     "result": "Wynik",
+    "resultWithFunding": "Wynik po opłatach i finansowaniu",
+    "resultWithoutFunding": "Wynik bez finansowania",
     "unknown": "Nieznane",
     "opened": "Otwarta",
     "finished": "Zakończona",

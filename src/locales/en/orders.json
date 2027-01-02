@@ -89,7 +89,15 @@
     "exit": "Exit",
     "fee": "Fee",
     "feeEstimated": "estimated",
+    "funding": "Funding",
+    "fundingStatus": {
+      "partial": "so far",
+      "unknown": "Not read yet",
+      "unassigned": "Can't be assigned to this round"
+    },
     "result": "Result",
+    "resultWithFunding": "Result after fees and funding",
+    "resultWithoutFunding": "Result without funding",
     "unknown": "Unknown",
     "opened": "Opened",
     "finished": "Finished",

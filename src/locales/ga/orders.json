@@ -89,7 +89,15 @@
     "exit": "Imeacht",
     "fee": "Táille",
     "feeEstimated": "measta",
+    "funding": "Maoiniú",
+    "fundingStatus": {
+      "partial": "go dtí seo",
+      "unknown": "Gan léamh fós",
+      "unassigned": "Ní féidir é a chur i leith an bhabhta seo"
+    },
     "result": "Toradh",
+    "resultWithFunding": "Toradh tar éis táillí agus maoinithe",
+    "resultWithoutFunding": "Toradh gan mhaoiniú",
     "unknown": "Anaithnid",
     "opened": "Oscailte",
     "finished": "Críochnaithe",

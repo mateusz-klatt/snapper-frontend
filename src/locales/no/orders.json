@@ -89,7 +89,15 @@
     "exit": "Utgang",
     "fee": "Gebyr",
     "feeEstimated": "anslått",
+    "funding": "Finansiering",
+    "fundingStatus": {
+      "partial": "så langt",
+      "unknown": "Ikke lest inn ennå",
+      "unassigned": "Kan ikke knyttes til denne runden"
+    },
     "result": "Resultat",
+    "resultWithFunding": "Resultat etter gebyrer og finansiering",
+    "resultWithoutFunding": "Resultat uten finansiering",
     "unknown": "Ukjent",
     "opened": "Åpnet",
     "finished": "Fullført",

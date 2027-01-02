@@ -89,7 +89,15 @@
     "exit": "Saída",
     "fee": "Taxa",
     "feeEstimated": "estimada",
+    "funding": "Financiamento",
+    "fundingStatus": {
+      "partial": "até agora",
+      "unknown": "Ainda não lido",
+      "unassigned": "Não pode ser atribuído a esta rodada"
+    },
     "result": "Resultado",
+    "resultWithFunding": "Resultado após taxas e financiamento",
+    "resultWithoutFunding": "Resultado sem financiamento",
     "unknown": "Desconhecido",
     "opened": "Aberta",
     "finished": "Concluída",

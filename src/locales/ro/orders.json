@@ -89,7 +89,15 @@
     "exit": "Ieșire",
     "fee": "Comision",
     "feeEstimated": "estimat",
+    "funding": "Finanțare",
+    "fundingStatus": {
+      "partial": "până acum",
+      "unknown": "Încă necitită",
+      "unassigned": "Nu poate fi atribuită acestei runde"
+    },
     "result": "Rezultat",
+    "resultWithFunding": "Rezultat după comisioane și finanțare",
+    "resultWithoutFunding": "Rezultat fără finanțare",
     "unknown": "Necunoscut",
     "opened": "Deschisă",
     "finished": "Încheiată",

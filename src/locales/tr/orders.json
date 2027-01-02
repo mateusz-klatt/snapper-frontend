@@ -89,7 +89,15 @@
     "exit": "Çıkış",
     "fee": "Ücret",
     "feeEstimated": "tahmini",
+    "funding": "Fonlama",
+    "fundingStatus": {
+      "partial": "şu ana kadar",
+      "unknown": "Henüz okunmadı",
+      "unassigned": "Bu tura atanamıyor"
+    },
     "result": "Sonuç",
+    "resultWithFunding": "Ücretler ve fonlama sonrası sonuç",
+    "resultWithoutFunding": "Fonlama hariç sonuç",
     "unknown": "Bilinmiyor",
     "opened": "Açıldı",
     "finished": "Bitti",

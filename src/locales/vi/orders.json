@@ -89,7 +89,15 @@
     "exit": "Ra",
     "fee": "Phí",
     "feeEstimated": "ước tính",
+    "funding": "Phí cấp vốn",
+    "fundingStatus": {
+      "partial": "đến nay",
+      "unknown": "Chưa đọc dữ liệu",
+      "unassigned": "Không thể gán cho vòng này"
+    },
     "result": "Kết quả",
+    "resultWithFunding": "Kết quả sau phí và phí cấp vốn",
+    "resultWithoutFunding": "Kết quả chưa gồm phí cấp vốn",
     "unknown": "Không rõ",
     "opened": "Đã mở",
     "finished": "Đã kết thúc",

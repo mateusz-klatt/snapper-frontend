@@ -89,7 +89,15 @@
     "exit": "エグジット",
     "fee": "手数料",
     "feeEstimated": "推定",
+    "funding": "ファンディング",
+    "fundingStatus": {
+      "partial": "現時点",
+      "unknown": "未取得",
+      "unassigned": "このラウンドに割り当てられません"
+    },
     "result": "結果",
+    "resultWithFunding": "手数料とファンディングを含む結果",
+    "resultWithoutFunding": "ファンディングを除く結果",
     "unknown": "不明",
     "opened": "開始",
     "finished": "終了",

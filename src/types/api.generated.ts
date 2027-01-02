@@ -2208,6 +2208,9 @@ export type Components = {
             fee_usd: string;
             fee_source: "recorded" | "estimated" | "none";
             result_usd: string | null;
+            funding_usd: string | null;
+            funding_status: "complete" | "partial" | "unassigned" | "unknown" | "none";
+            result_with_funding_usd: string | null;
             outcome: "in_progress" | "closed" | "unknown" | "not_opened";
             opened_at: string;
             ends_at: string;

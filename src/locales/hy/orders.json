@@ -89,7 +89,15 @@
     "exit": "Ելք",
     "fee": "Վճար",
     "feeEstimated": "գնահատված",
+    "funding": "Ֆինանսավորում",
+    "fundingStatus": {
+      "partial": "առայժմ",
+      "unknown": "Դեռ չի կարդացվել",
+      "unassigned": "Հնարավոր չէ վերագրել այս ռաունդին"
+    },
     "result": "Արդյունք",
+    "resultWithFunding": "Արդյունքը վճարներից և ֆինանսավորումից հետո",
+    "resultWithoutFunding": "Արդյունքն առանց ֆինանսավորման",
     "unknown": "Անհայտ",
     "opened": "Բացված",
     "finished": "Ավարտված",

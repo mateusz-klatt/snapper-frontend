@@ -89,7 +89,15 @@
     "exit": "Uitstap",
     "fee": "Kosten",
     "feeEstimated": "geschat",
+    "funding": "Financiering",
+    "fundingStatus": {
+      "partial": "tot nu toe",
+      "unknown": "Nog niet ingelezen",
+      "unassigned": "Kan niet aan deze ronde worden toegewezen"
+    },
     "result": "Resultaat",
+    "resultWithFunding": "Resultaat na kosten en financiering",
+    "resultWithoutFunding": "Resultaat zonder financiering",
     "unknown": "Onbekend",
     "opened": "Geopend",
     "finished": "Afgerond",

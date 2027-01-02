@@ -89,7 +89,15 @@
     "exit": "יציאה",
     "fee": "עמלה",
     "feeEstimated": "משוערת",
+    "funding": "מימון",
+    "fundingStatus": {
+      "partial": "עד כה",
+      "unknown": "טרם נקרא",
+      "unassigned": "לא ניתן לשייך לסבב זה"
+    },
     "result": "תוצאה",
+    "resultWithFunding": "תוצאה אחרי עמלות ומימון",
+    "resultWithoutFunding": "תוצאה ללא מימון",
     "unknown": "לא ידוע",
     "opened": "נפתח",
     "finished": "הסתיים",

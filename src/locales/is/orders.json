@@ -89,7 +89,15 @@
     "exit": "Útgangur",
     "fee": "Gjald",
     "feeEstimated": "áætlað",
+    "funding": "Fjármögnun",
+    "fundingStatus": {
+      "partial": "hingað til",
+      "unknown": "Ekki lesið enn",
+      "unassigned": "Ekki hægt að tengja við þessa umferð"
+    },
     "result": "Niðurstaða",
+    "resultWithFunding": "Niðurstaða eftir gjöld og fjármögnun",
+    "resultWithoutFunding": "Niðurstaða án fjármögnunar",
     "unknown": "Óþekkt",
     "opened": "Opnuð",
     "finished": "Lokið",

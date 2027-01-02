@@ -89,7 +89,15 @@
     "exit": "平仓价",
     "fee": "手续费",
     "feeEstimated": "估算",
+    "funding": "资金费用",
+    "fundingStatus": {
+      "partial": "截至目前",
+      "unknown": "尚未读取",
+      "unassigned": "无法归入此轮次"
+    },
     "result": "结果",
+    "resultWithFunding": "计入手续费和资金费用后的结果",
+    "resultWithoutFunding": "不含资金费用的结果",
     "unknown": "未知",
     "opened": "开始",
     "finished": "结束",

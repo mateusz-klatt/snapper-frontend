@@ -10,6 +10,7 @@ import {
   formatPrice,
   formatQuantity,
   intlLocaleFromLanguage,
+  type SignDisplay,
 } from '../../lib/numberFormat'
 import { NumericValue } from '../../components/NumericValue'
 import type { AppLocale } from '../../i18n/types'
@@ -37,6 +38,20 @@ const Field: React.FC<FieldProps> = ({ label, children }) => (
   </div>
 )
 
+/** Which result the card can show, and how to call it. */
+const resultOf = (round: FuturesKeeperRound) => {
+  if (round.result_with_funding_usd !== null) {
+    return { label: 'resultWithFunding', value: round.result_with_funding_usd } as const
+  }
+
+  const hasOpenFunding = round.result_usd !== null && round.funding_status !== 'none'
+
+  return {
+    label: hasOpenFunding ? 'resultWithoutFunding' : 'result',
+    value: round.result_usd,
+  } as const
+}
+
 const RoundCard: React.FC<{ round: FuturesKeeperRound }> = ({ round }) => {
   const { t, i18n } = useTranslation('orders')
   const locale = intlLocaleFromLanguage(i18n.language)
@@ -48,19 +63,22 @@ const RoundCard: React.FC<{ round: FuturesKeeperRound }> = ({ round }) => {
     ) : (
       <NumericValue formatted={formatPrice(Number(value), { locale, exchange: round.exchange })} />
     )
-  const usd = (value: string) => (
+  const usd = (value: string, signDisplay?: SignDisplay) => (
     <>
       <NumericValue
         formatted={formatMoney(Number(value), {
           locale,
           currency: USD,
           fractionDigits: USD_DIGITS,
+          signDisplay,
         })}
       />{' '}
       {USD}
     </>
   )
   const time = (value: string) => formatDateTime(new Date(value), language)
+  const unread = round.funding_status === 'unassigned' ? 'unassigned' : 'unknown'
+  const result = resultOf(round)
 
   return (
     <li className='rounded-xl border border-dark-600 bg-alpine-50 p-4 text-sm'>
@@ -97,8 +115,18 @@ const RoundCard: React.FC<{ round: FuturesKeeperRound }> = ({ round }) => {
           {usd(round.fee_usd)}
           {round.fee_source === 'estimated' ? ` (${t('futuresRounds.feeEstimated')})` : null}
         </Field>
-        <Field label={t('futuresRounds.result')}>
-          {round.result_usd === null ? unknown : usd(round.result_usd)}
+        {round.funding_status === 'none' ? null : (
+          <Field label={t('futuresRounds.funding')}>
+            {round.funding_usd === null
+              ? t(`futuresRounds.fundingStatus.${unread}`)
+              : usd(round.funding_usd, 'exceptZero')}
+            {round.funding_usd !== null && round.funding_status === 'partial'
+              ? ` (${t('futuresRounds.fundingStatus.partial')})`
+              : null}
+          </Field>
+        )}
+        <Field label={t(`futuresRounds.${result.label}`)}>
+          {result.value === null ? unknown : usd(result.value)}
         </Field>
         <Field label={t('futuresRounds.opened')}>{time(round.opened_at)}</Field>
         <Field label={t('futuresRounds.finished')}>

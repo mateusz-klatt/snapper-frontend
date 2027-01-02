@@ -89,7 +89,15 @@
     "exit": "Izeja",
     "fee": "Komisija",
     "feeEstimated": "aplēsta",
+    "funding": "Finansējums",
+    "fundingStatus": {
+      "partial": "līdz šim",
+      "unknown": "Vēl nav nolasīts",
+      "unassigned": "Nevar attiecināt uz šo raundu"
+    },
     "result": "Rezultāts",
+    "resultWithFunding": "Rezultāts pēc komisijām un finansējuma",
+    "resultWithoutFunding": "Rezultāts bez finansējuma",
     "unknown": "Nezināms",
     "opened": "Atvērts",
     "finished": "Pabeigts",
