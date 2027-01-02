@@ -258,7 +258,7 @@
       "strategyWindowActive": "Aktywne okno priorytetu strategii — ręczne otwarcia są zablokowane.",
       "nextStrategyReservation": "Następna rezerwacja priorytetu strategii: {{time}}",
       "lossLimitReached": "Osiągnięto skumulowany limit strat keepera live — nowe otwarcia są zablokowane.",
-      "hasOpenRound": "Dla tego kontraktu istnieje już otwarta runda ręczna."
+      "hasOpenRound": "Dla tego kontraktu istnieje już aktywna runda."
     },
     "open": {
       "contract": "Kontrakt",
@@ -319,7 +319,7 @@
       "loss_foreign_position": "Pozycję futures otwarto poza keeperem. Nowe otwarcia są zablokowane.",
       "loss_result_unknown": "Nie można teraz ustalić łącznego wyniku keepera. Nowe otwarcia są zablokowane.",
       "instructions_unreadable": "Nie można teraz odczytać ustawień keepera. Nowe otwarcia są zablokowane.",
-      "stale_reference_price": "Znacznik czasu ceny referencyjnej jest nieaktualny lub z przyszłości. Spróbuj ponownie.",
+      "stale_reference_price": "Znacznik czasu ceny referencyjnej jest nieaktualny lub z przyszłości. Wpisz cenę referencyjną ponownie i potwierdź.",
       "idempotency_conflict": "Ten klucz idempotencji został już użyty z innymi parametrami żądania.",
       "refused": "Żądanie odrzucone ({{code}}).",
       "unknownCode": "nieznany",

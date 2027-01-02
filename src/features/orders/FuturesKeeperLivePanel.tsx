@@ -15,6 +15,7 @@ import {
   endsFuturesKeeperAttempt,
   prepareFuturesKeeperLiveClose,
   prepareFuturesKeeperLiveOpen,
+  readFuturesKeeperErrorMessage,
   recoverFuturesKeeperReceipt,
   type ClassifiedFuturesKeeperError,
 } from '../../lib/api/futures-keeper'
@@ -110,32 +111,36 @@ const statusTone = (status: FuturesKeeperRequestView['status']): string => {
   }
 }
 
-const formatActionError = (
-  classified: ClassifiedFuturesKeeperError,
+const formatRefusedLabel = (
+  errorCode: string | null,
+  detailMessage: string | null,
   t: ReturnType<typeof useTranslation<'orders'>>['t']
 ): string => {
-  if (classified.kind === 'refused') {
-    return t('futuresKeeper.errors.refused', {
-      code: classified.errorCode ?? t('futuresKeeper.errors.unknownCode'),
-    })
-  }
+  const label = t('futuresKeeper.errors.refused', {
+    code: errorCode ?? t('futuresKeeper.errors.unknownCode'),
+  })
 
-  return t(`futuresKeeper.errors.${classified.kind}`)
+  return detailMessage === null ? label : `${label} ${detailMessage}`
 }
+
+const formatActionError = (
+  classified: ClassifiedFuturesKeeperError,
+  t: ReturnType<typeof useTranslation<'orders'>>['t'],
+  detailMessage: string | null
+): string =>
+  classified.kind === 'refused'
+    ? formatRefusedLabel(classified.errorCode, detailMessage, t)
+    : t(`futuresKeeper.errors.${classified.kind}`)
 
 const formatFailedSubmitError = (
   classified: ClassifiedFuturesKeeperError,
   dispatched: boolean,
-  t: ReturnType<typeof useTranslation<'orders'>>['t']
-): string => {
-  if (!dispatched && classified.kind === 'unknown_outcome') {
-    return t('futuresKeeper.errors.refused', {
-      code: classified.errorCode ?? t('futuresKeeper.errors.unknownCode'),
-    })
-  }
-
-  return formatActionError(classified, t)
-}
+  t: ReturnType<typeof useTranslation<'orders'>>['t'],
+  detailMessage: string | null
+): string =>
+  !dispatched && classified.kind === 'unknown_outcome'
+    ? formatRefusedLabel(classified.errorCode, detailMessage, t)
+    : formatActionError(classified, t, detailMessage)
 
 const bindingFromRequest = (request: FuturesKeeperRequestView): FuturesKeeperBindingView => ({
   wallet_public_id: request.wallet_public_id,
@@ -346,7 +351,15 @@ const ScopedCloseCard: React.FC<ScopedCloseCardProps> = ({
       const classified = classifyFuturesKeeperError(error)
 
       resolved = endsFuturesKeeperAttempt(classified, pendingClose !== null)
-      setFeedback({ tone: 'alert', text: formatFailedSubmitError(classified, dispatched, t) })
+      setFeedback({
+        tone: 'alert',
+        text: formatFailedSubmitError(
+          classified,
+          dispatched,
+          t,
+          readFuturesKeeperErrorMessage(error)
+        ),
+      })
     } finally {
       if (started !== null) closeJournal.end(started, resolved)
       setConfirmSignature(null)
@@ -765,7 +778,15 @@ const OwnerPanel: React.FC<{
       const classified = classifyFuturesKeeperError(error)
 
       resolved = endsFuturesKeeperAttempt(classified, recoverableOpen !== null)
-      setOpenFeedback({ tone: 'alert', text: formatFailedSubmitError(classified, dispatched, t) })
+      setOpenFeedback({
+        tone: 'alert',
+        text: formatFailedSubmitError(
+          classified,
+          dispatched,
+          t,
+          readFuturesKeeperErrorMessage(error)
+        ),
+      })
     } finally {
       if (started !== null) openJournal.end(started, resolved)
       setConfirmSignature(null)
@@ -823,7 +844,11 @@ const OwnerPanel: React.FC<{
 
       {stateQuery.isError && (
         <p role='alert' className='text-xs font-medium text-loss-700'>
-          {formatActionError(classifyFuturesKeeperError(stateQuery.error), t)}
+          {formatActionError(
+            classifyFuturesKeeperError(stateQuery.error),
+            t,
+            readFuturesKeeperErrorMessage(stateQuery.error)
+          )}
         </p>
       )}
 
@@ -846,7 +871,7 @@ const OwnerPanel: React.FC<{
               data-testid='futures-keeper-obstacle'
               className='rounded-xl border border-loss-500/40 bg-loss-900/10 p-3 text-xs text-loss-700'
             >
-              {formatActionError(obstacle, t)}
+              {formatActionError(obstacle, t, state.live_obstacle?.trim() || null)}
             </div>
           )}
 

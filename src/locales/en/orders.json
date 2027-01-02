@@ -258,7 +258,7 @@
       "strategyWindowActive": "Strategy priority window is active now — manual opens are blocked.",
       "nextStrategyReservation": "Next strategy priority reservation: {{time}}",
       "lossLimitReached": "Cumulative live keeper loss limit has been reached — new opens are blocked.",
-      "hasOpenRound": "An active manual round is already open for this contract."
+      "hasOpenRound": "An active round is already open for this contract."
     },
     "open": {
       "contract": "Contract",
@@ -319,7 +319,7 @@
       "loss_foreign_position": "A futures position was opened outside the keeper. New opens are blocked.",
       "loss_result_unknown": "The keeper's total result can't be determined right now. New opens are blocked.",
       "instructions_unreadable": "The keeper's settings can't be read right now. New opens are blocked.",
-      "stale_reference_price": "Reference price timestamp is stale or in the future. Try again.",
+      "stale_reference_price": "Reference price timestamp is stale or in the future. Re-enter the reference price and confirm again.",
       "idempotency_conflict": "This idempotency key was already used with different request terms.",
       "refused": "Request refused ({{code}}).",
       "unknownCode": "unknown",
