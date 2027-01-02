@@ -57,6 +57,10 @@ const makeOwnerState = (): FuturesKeeperOwnerStateResponse => ({
       max_hold_minutes: 60,
       max_valid_seconds: 300,
       plan_value_usd: '10',
+      plan_max_size: '0.0001',
+      stored_reference_price: '100000',
+      stored_reference_price_at: '2026-12-29T03:00:00Z',
+      reference_price_max_deviation_pct: '5',
       equity_floor_usd: '50',
       loss_limit_usd: '15',
       loss_limit_reached: false,
@@ -86,6 +90,7 @@ const makeReceipt = (
     action,
     side: action === 'open' ? 'buy' : null,
     size: action === 'open' ? '0.0001' : null,
+    filled_size: null,
     reference_price: action === 'open' ? '100000' : null,
     reference_price_at: action === 'open' ? '2026-12-29T03:00:00Z' : null,
     trading_day: null,
@@ -464,6 +469,8 @@ describe('futures-keeper API client', () => {
     ['loss_account_mismatch', 'loss_account_mismatch'],
     ['loss_foreign_position', 'loss_foreign_position'],
     ['loss_result_unknown', 'loss_result_unknown'],
+    ['reference_price_unavailable', 'reference_price_unavailable'],
+    ['reference_price_out_of_range', 'reference_price_out_of_range'],
     ['a_later_code', 'refused'],
   ])('names the obstacle %s like a refused opening', (errorCode, kind) => {
     const obstacle = { live_obstacle: 'text', live_obstacle_code: errorCode }

@@ -2101,6 +2101,10 @@ export type Components = {
             max_hold_minutes: number;
             max_valid_seconds: number;
             plan_value_usd?: string | null | undefined;
+            plan_max_size?: string | null | undefined;
+            stored_reference_price?: string | null | undefined;
+            stored_reference_price_at?: string | null | undefined;
+            reference_price_max_deviation_pct: string;
             equity_floor_usd?: string | null | undefined;
             loss_limit_usd?: string | null | undefined;
             loss_limit_reached: boolean;
@@ -2174,6 +2178,7 @@ export type Components = {
             action: "open" | "close";
             side?: ("buy" | "sell") | null | undefined;
             size?: string | null | undefined;
+            filled_size?: string | null | undefined;
             reference_price?: string | null | undefined;
             reference_price_at?: string | null | undefined;
             trading_day?: string | null | undefined;

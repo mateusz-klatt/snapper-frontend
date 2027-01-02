@@ -82,6 +82,7 @@ const makeContract = (
   max_hold_minutes: 60,
   max_valid_seconds: 300,
   plan_value_usd: '10',
+  reference_price_max_deviation_pct: '5',
   equity_floor_usd: '50',
   loss_limit_usd: '15',
   loss_limit_reached: false,
@@ -481,7 +482,7 @@ describe('FuturesKeeperLivePanel', () => {
 
     await userEvent.clear(priceInput)
     await userEvent.type(priceInput, '30000')
-    expect(screen.getByText(/exceeds the \$25 USD cap/i)).toBeInTheDocument()
+    expect(screen.getByText(/exceeds the \$10 USD cap/i)).toBeInTheDocument()
     expect(submitButton).toBeDisabled()
 
     await userEvent.clear(priceInput)
@@ -1358,7 +1359,9 @@ describe('FuturesKeeperLivePanel', () => {
 
   it('enforces the 25 USD notional cap and validity window bounds', async () => {
     vi.spyOn(keeperApi, 'getFuturesKeeperOwnerState').mockResolvedValue(
-      makeState({ contracts: [makeContract({ max_size: '1', max_notional_usd: '25' })] })
+      makeState({
+        contracts: [makeContract({ max_size: '1', max_notional_usd: '25', plan_value_usd: '25' })],
+      })
     )
 
     renderPanel()
@@ -1468,5 +1471,197 @@ describe('FuturesKeeperLivePanel', () => {
         'Request refused (request_outcome_unknown). Database temporarily unavailable'
       )
     ).toBeInTheDocument()
+  })
+
+  it('enforces plan max size, plan notional cap, sub-step plan cap, and renders null fallbacks', async () => {
+    const stateSpy = vi
+      .spyOn(keeperApi, 'getFuturesKeeperOwnerState')
+      .mockResolvedValueOnce(
+        makeState({
+          contracts: [
+            makeContract({
+              instrument: 'ETH-USD-PERP',
+              step_size: '0.001',
+              max_size: '0.01',
+              max_notional_usd: '25',
+              plan_value_usd: '10',
+              plan_max_size: '0.005',
+              stored_reference_price: '1600',
+              stored_reference_price_at: '2026-12-29T02:59:00Z',
+              reference_price_max_deviation_pct: '5',
+              loss_limit_usd: '15',
+              equity_floor_usd: '50',
+            }),
+          ],
+        })
+      )
+      .mockResolvedValueOnce(
+        makeState({
+          contracts: [
+            makeContract({
+              instrument: 'ETH-USD-PERP',
+              step_size: '0.001',
+              max_size: '0.01',
+              max_notional_usd: '25',
+              plan_value_usd: '1',
+              plan_max_size: null,
+              stored_reference_price: null,
+              stored_reference_price_at: null,
+              reference_price_max_deviation_pct: '5',
+              loss_limit_usd: null,
+              equity_floor_usd: null,
+            }),
+          ],
+        })
+      )
+
+    renderPanel()
+
+    expect(await screen.findByText('Plan Max Size')).toBeInTheDocument()
+    expect(screen.getByText('0.005')).toBeInTheDocument()
+    expect(screen.getByText('Plan Limit')).toBeInTheDocument()
+    expect(screen.getByText('$10')).toBeInTheDocument()
+    expect(screen.getByText('$1600')).toBeInTheDocument()
+    expect(screen.getByText('$15')).toBeInTheDocument()
+    expect(screen.getByText('$50')).toBeInTheDocument()
+
+    const confirmLabel = screen.getByLabelText(
+      /real-money live Kraken Futures order \(market order; loss limit: \$15 USD, account floor: \$50 USD\)/i
+    )
+    const sizeInput = screen.getByLabelText('Size')
+    const priceInput = screen.getByLabelText('Reference Price (USD)')
+    const submitButton = screen.getByTestId('futures-keeper-open-submit')
+
+    await userEvent.clear(sizeInput)
+    await userEvent.type(sizeInput, '0.006')
+    await userEvent.type(priceInput, '1600')
+    expect(screen.getByText('Requested size 0.006 exceeds the limit of 0.005.')).toBeInTheDocument()
+    await userEvent.click(confirmLabel)
+    expect(submitButton).toBeDisabled()
+
+    await userEvent.clear(sizeInput)
+    await userEvent.type(sizeInput, '0.005')
+    await userEvent.click(confirmLabel)
+    expect(submitButton).toBeEnabled()
+
+    await userEvent.click(screen.getByRole('button', { name: /Refresh/i }))
+    expect(await screen.findByTestId('futures-keeper-stored-price-unavailable')).toHaveTextContent(
+      /No fresh stored market price is available/i
+    )
+    expect(
+      screen.getByText(
+        'Configured plan limit $1 USD is below one minimum step (0.001) at $1600 USD.'
+      )
+    ).toBeInTheDocument()
+    expect(
+      screen.getByLabelText(
+        /real-money live Kraken Futures order \(market order; loss limit: —, account floor: —\)/i
+      )
+    ).toBeInTheDocument()
+    expect(submitButton).toBeDisabled()
+    expect(stateSpy).toHaveBeenCalledTimes(2)
+  })
+
+  it('rejects reference prices outside the stored market band and handles server market-price errors', async () => {
+    vi.spyOn(keeperApi, 'getFuturesKeeperOwnerState').mockResolvedValue(
+      makeState({
+        contracts: [
+          makeContract({
+            instrument: 'ETH-USD-PERP',
+            step_size: '0.001',
+            max_size: '0.01',
+            max_notional_usd: '25',
+            plan_value_usd: '10',
+            plan_max_size: '0.006',
+            stored_reference_price: '1600',
+            stored_reference_price_at: '2026-12-29T02:59:00Z',
+            reference_price_max_deviation_pct: '5',
+          }),
+        ],
+      })
+    )
+    vi.spyOn(keeperApi, 'prepareFuturesKeeperLiveOpen')
+      .mockRejectedValueOnce(
+        new APIError('No fresh price', 409, 'Conflict', {
+          error_code: 'reference_price_unavailable',
+        })
+      )
+      .mockRejectedValueOnce(
+        new APIError('Out of range', 409, 'Conflict', {
+          error_code: 'reference_price_out_of_range',
+        })
+      )
+
+    renderPanel()
+
+    const priceInput = await screen.findByLabelText('Reference Price (USD)')
+    const confirmCheckbox = screen.getByLabelText(/real-money live Kraken Futures order/i)
+    const submitButton = screen.getByTestId('futures-keeper-open-submit')
+
+    await userEvent.type(priceInput, '0.01')
+    expect(
+      screen.getByText(
+        'Reference price $0.01 USD deviates more than 5% from stored market price $1600 USD.'
+      )
+    ).toBeInTheDocument()
+    await userEvent.click(confirmCheckbox)
+    expect(submitButton).toBeDisabled()
+
+    await userEvent.clear(priceInput)
+    await userEvent.type(priceInput, '1681')
+    expect(
+      screen.getByText(
+        'Reference price $1681 USD deviates more than 5% from stored market price $1600 USD.'
+      )
+    ).toBeInTheDocument()
+    await userEvent.click(confirmCheckbox)
+    expect(submitButton).toBeDisabled()
+
+    await userEvent.clear(priceInput)
+    await userEvent.type(priceInput, '1680')
+    expect(screen.queryByText(/deviates more than/i)).not.toBeInTheDocument()
+    await userEvent.click(confirmCheckbox)
+    expect(submitButton).toBeEnabled()
+    await userEvent.click(submitButton)
+
+    expect(
+      await screen.findByText(/no fresh stored market price is available/i)
+    ).toBeInTheDocument()
+
+    await userEvent.clear(priceInput)
+    await userEvent.type(priceInput, '1520')
+    await userEvent.click(confirmCheckbox)
+    await userEvent.click(submitButton)
+
+    expect(
+      await screen.findByText(/reference price deviates too far from the stored market price/i)
+    ).toBeInTheDocument()
+  })
+
+  it('displays filled size separately from requested size on keeper request rows', async () => {
+    vi.spyOn(keeperApi, 'getFuturesKeeperOwnerState').mockResolvedValue(
+      makeState({
+        active_requests: [
+          makeRequest({
+            public_id: OPEN_ID,
+            size: '0.006',
+            filled_size: '0.005',
+            status: 'open',
+          }),
+        ],
+        latest_request: makeRequest({
+          public_id: LATEST_ID,
+          size: '0.004',
+          filled_size: null,
+          status: 'closed',
+        }),
+      })
+    )
+
+    renderPanel()
+
+    expect(await screen.findByText('0.006')).toBeInTheDocument()
+    expect(screen.getByText('Filled: 0.005')).toBeInTheDocument()
+    expect(screen.getByText('0.004')).toBeInTheDocument()
   })
 })
