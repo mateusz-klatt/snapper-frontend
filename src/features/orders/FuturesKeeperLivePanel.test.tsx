@@ -1085,6 +1085,37 @@ describe('FuturesKeeperLivePanel', () => {
     expect(close.mock.calls[0]?.[0].wallet_public_id).toBe(WALLET_ID)
   })
 
+  it('does not flash restoreBinding under All wallets while a healthy close child is active', async () => {
+    appState.currentWalletPublicId = null
+    vi.spyOn(keeperApi, 'getFuturesKeeperOwnerState').mockResolvedValue(
+      makeState({
+        binding: null,
+        binding_error: 'Multiple verified live futures wallets found',
+        active_requests: [
+          makeRequest({ status: 'closing', close_blocked: false }),
+          makeRequest({
+            public_id: CLOSE_ID,
+            action: 'close',
+            parent_open_public_id: OPEN_ID,
+            side: null,
+            size: null,
+            status: 'queued',
+            close_blocked: false,
+          }),
+        ],
+      })
+    )
+
+    renderPanel()
+
+    expect(
+      await screen.findByText(/reduce-only close request is already active/i)
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByText(/verified credential for the original account and environment/i)
+    ).not.toBeInTheDocument()
+  })
+
   it('keeps close disabled when a non-null binding belongs to a different account', async () => {
     vi.spyOn(keeperApi, 'getFuturesKeeperOwnerState').mockResolvedValue(
       makeState({

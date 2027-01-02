@@ -150,18 +150,13 @@ const resolveCloseBinding = (
   openRequest: FuturesKeeperRequestView,
   binding: FuturesKeeperBindingView | null,
   walletPublicId: string | null,
-  hasActiveCloseChild: boolean
+  hasBlockedCloseChild: boolean
 ): FuturesKeeperBindingView | null => {
   if (binding !== null) {
     return matchesKeeperAccount(openRequest, binding) ? binding : null
   }
 
-  if (
-    walletPublicId === null &&
-    openRequest.status === 'open' &&
-    !hasActiveCloseChild &&
-    openRequest.close_blocked !== true
-  ) {
+  if (walletPublicId === null && openRequest.close_blocked !== true && !hasBlockedCloseChild) {
     return bindingFromRequest(openRequest)
   }
 
@@ -243,6 +238,7 @@ interface ScopedCloseCardProps {
   readonly openRequest: FuturesKeeperRequestView
   readonly binding: FuturesKeeperBindingView | null
   readonly hasActiveCloseChild: boolean
+  readonly hasBlockedCloseChild: boolean
   readonly onSubmitted: (request: FuturesKeeperRequestView) => void
 }
 
@@ -252,6 +248,7 @@ const ScopedCloseCard: React.FC<ScopedCloseCardProps> = ({
   openRequest,
   binding,
   hasActiveCloseChild,
+  hasBlockedCloseChild,
   onSubmitted,
 }) => {
   const { t } = useTranslation('orders')
@@ -261,7 +258,7 @@ const ScopedCloseCard: React.FC<ScopedCloseCardProps> = ({
     openRequest,
     binding,
     walletPublicId,
-    hasActiveCloseChild
+    hasBlockedCloseChild
   )
   const pinSignature = `${bindingKey(effectiveBinding)}:${openRequest.public_id}`
   const [confirmSignature, setConfirmSignature] = useState<string | null>(null)
@@ -437,9 +434,19 @@ const RequestRowCard: React.FC<{
   readonly request: FuturesKeeperRequestView
   readonly binding: FuturesKeeperBindingView | null
   readonly activeCloseParents: ReadonlySet<string>
+  readonly activeCloseBlockedParents: ReadonlySet<string>
   readonly onTrack: (publicId: string) => void
   readonly onSubmitted: (request: FuturesKeeperRequestView) => void
-}> = ({ ownerId, walletPublicId, request, binding, activeCloseParents, onTrack, onSubmitted }) => {
+}> = ({
+  ownerId,
+  walletPublicId,
+  request,
+  binding,
+  activeCloseParents,
+  activeCloseBlockedParents,
+  onTrack,
+  onSubmitted,
+}) => {
   const { t, i18n } = useTranslation('orders')
   const locale = i18n.language as AppLocale
 
@@ -509,6 +516,7 @@ const RequestRowCard: React.FC<{
           openRequest={request}
           binding={binding}
           hasActiveCloseChild={activeCloseParents.has(request.public_id)}
+          hasBlockedCloseChild={activeCloseBlockedParents.has(request.public_id)}
           onSubmitted={onSubmitted}
         />
       )}
@@ -617,8 +625,9 @@ const OwnerPanel: React.FC<{
     return list
   }, [state])
 
-  const activeCloseParents = useMemo(() => {
-    const ids = new Set<string>()
+  const { activeCloseParents, activeCloseBlockedParents } = useMemo(() => {
+    const active = new Set<string>()
+    const blocked = new Set<string>()
 
     for (const item of state?.active_requests ?? []) {
       if (
@@ -626,11 +635,15 @@ const OwnerPanel: React.FC<{
         item.parent_open_public_id !== null &&
         item.parent_open_public_id !== undefined
       ) {
-        ids.add(item.parent_open_public_id)
+        active.add(item.parent_open_public_id)
+
+        if (item.close_blocked === true) {
+          blocked.add(item.parent_open_public_id)
+        }
       }
     }
 
-    return ids
+    return { activeCloseParents: active, activeCloseBlockedParents: blocked }
   }, [state])
 
   const openStateReady = stateQuery.isSuccess && stateQuery.fetchStatus === 'idle'
@@ -1079,6 +1092,7 @@ const OwnerPanel: React.FC<{
                     request={item}
                     binding={binding}
                     activeCloseParents={activeCloseParents}
+                    activeCloseBlockedParents={activeCloseBlockedParents}
                     onTrack={setTrackedRequestId}
                     onSubmitted={submitted => setTrackedRequestId(submitted.public_id)}
                   />
