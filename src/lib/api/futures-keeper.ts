@@ -340,6 +340,8 @@ export type FuturesKeeperActionErrorKind =
   | 'loss_result_unknown'
   | 'instructions_unreadable'
   | 'stale_reference_price'
+  | 'reference_price_unavailable'
+  | 'reference_price_out_of_range'
   | 'idempotency_conflict'
   | 'refused'
   | 'never_accepted'
@@ -363,6 +365,8 @@ const CONFLICT_CODES: ReadonlyMap<string, FuturesKeeperActionErrorKind> = new Ma
   ['loss_result_unknown', 'loss_result_unknown'],
   ['instructions_unreadable', 'instructions_unreadable'],
   ['stale_reference_price', 'stale_reference_price'],
+  ['reference_price_unavailable', 'reference_price_unavailable'],
+  ['reference_price_out_of_range', 'reference_price_out_of_range'],
   ['request_idempotency_conflict', 'idempotency_conflict'],
 ])
 
