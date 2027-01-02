@@ -325,7 +325,7 @@ describe('FuturesKeeperLivePanel', () => {
     ).toBeInTheDocument()
     expect(screen.getByText(/Strategy priority window is active/i)).toBeInTheDocument()
     expect(screen.getByText(/loss limit has been reached/i)).toBeInTheDocument()
-    expect(screen.getByText(/active manual round is already open/i)).toBeInTheDocument()
+    expect(screen.getByText(/active round is already open/i)).toBeInTheDocument()
     expect(screen.getByText(/Refusal: loss_limit_reached/i)).toBeInTheDocument()
     expect(stateSpy).toHaveBeenCalledTimes(2)
   })
@@ -1287,5 +1287,186 @@ describe('FuturesKeeperLivePanel', () => {
     expect(closeCheckbox).toBeChecked()
     await userEvent.click(closeCheckbox)
     expect(closeCheckbox).not.toBeChecked()
+  })
+
+  it('revokes real-money confirmation when size or reference price is edited', async () => {
+    vi.spyOn(keeperApi, 'getFuturesKeeperOwnerState').mockResolvedValue(makeState())
+
+    renderPanel()
+
+    const priceInput = await screen.findByLabelText('Reference Price (USD)')
+    const sizeInput = screen.getByLabelText('Size')
+    const confirmCheckbox = screen.getByLabelText(/real-money live Kraken Futures order/i)
+    const submitButton = screen.getByTestId('futures-keeper-open-submit')
+
+    await userEvent.type(priceInput, '3000')
+    await userEvent.click(confirmCheckbox)
+    expect(confirmCheckbox).toBeChecked()
+    expect(submitButton).toBeEnabled()
+
+    await userEvent.clear(sizeInput)
+    await userEvent.type(sizeInput, '0.0002')
+    expect(confirmCheckbox).not.toBeChecked()
+    expect(submitButton).toBeDisabled()
+
+    await userEvent.click(confirmCheckbox)
+    expect(confirmCheckbox).toBeChecked()
+    expect(submitButton).toBeEnabled()
+
+    await userEvent.type(priceInput, '0')
+    expect(confirmCheckbox).not.toBeChecked()
+    expect(submitButton).toBeDisabled()
+  })
+
+  it('blocks a second open submission while confirmation is already in flight', async () => {
+    let resolvePrepare!: (
+      value: Awaited<ReturnType<typeof keeperApi.prepareFuturesKeeperLiveOpen>>
+    ) => void
+    const prepareSpy = vi.spyOn(keeperApi, 'prepareFuturesKeeperLiveOpen').mockReturnValue(
+      new Promise(resolve => {
+        resolvePrepare = resolve
+      })
+    )
+    const openSpy = vi.spyOn(keeperApi, 'submitFuturesKeeperLiveOpen').mockResolvedValue({
+      request: makeRequest({ status: 'queued' }),
+    })
+
+    vi.spyOn(keeperApi, 'getFuturesKeeperOwnerState').mockResolvedValue(makeState())
+    renderPanel()
+
+    await userEvent.type(await screen.findByLabelText('Reference Price (USD)'), '3000')
+    await userEvent.click(screen.getByLabelText(/real-money live Kraken Futures order/i))
+
+    const submitButton = screen.getByTestId('futures-keeper-open-submit')
+    const form = submitButton.closest('form') as HTMLFormElement
+
+    fireEvent.submit(form)
+    fireEvent.submit(form)
+
+    expect(prepareSpy).toHaveBeenCalledTimes(1)
+
+    await act(async () => {
+      resolvePrepare({
+        idempotency_key: 'double-click-guard-key',
+        confirmation_proof: 'proof-double-click',
+        expires_at: '2026-12-29T04:02:00Z',
+      })
+    })
+
+    await waitFor(() => expect(openSpy).toHaveBeenCalledTimes(1))
+  })
+
+  it('enforces the 25 USD notional cap and validity window bounds', async () => {
+    vi.spyOn(keeperApi, 'getFuturesKeeperOwnerState').mockResolvedValue(
+      makeState({ contracts: [makeContract({ max_size: '1', max_notional_usd: '25' })] })
+    )
+
+    renderPanel()
+
+    const priceInput = await screen.findByLabelText('Reference Price (USD)')
+    const validInput = screen.getByLabelText('Valid For (sec)')
+    const confirmCheckbox = screen.getByLabelText(/real-money live Kraken Futures order/i)
+    const submitButton = screen.getByTestId('futures-keeper-open-submit')
+
+    await userEvent.type(priceInput, '260000')
+    expect(screen.getByText(/exceeds the \$25 USD cap/i)).toBeInTheDocument()
+    await userEvent.click(confirmCheckbox)
+    expect(submitButton).toBeDisabled()
+
+    await userEvent.clear(priceInput)
+    await userEvent.type(priceInput, '100000')
+    await userEvent.clear(validInput)
+    await userEvent.type(validInput, '14')
+    await userEvent.click(confirmCheckbox)
+    expect(submitButton).toBeDisabled()
+
+    await userEvent.clear(validInput)
+    await userEvent.type(validInput, '301')
+    await userEvent.click(confirmCheckbox)
+    expect(submitButton).toBeDisabled()
+
+    await userEvent.clear(validInput)
+    await userEvent.type(validInput, '15')
+    await userEvent.click(confirmCheckbox)
+    expect(submitButton).toBeEnabled()
+
+    await userEvent.clear(validInput)
+    await userEvent.type(validInput, '300')
+    await userEvent.click(confirmCheckbox)
+    expect(submitButton).toBeEnabled()
+  })
+
+  it.each([
+    ['unconfigured', { configured: false }],
+    ['strategy window', { strategy_window_active: true }],
+    ['open round', { has_open_round: true }],
+    ['loss limit reached', { loss_limit_reached: true }],
+  ])('keeps open submit disabled when the contract is blocked by %s', async (_, overrides) => {
+    vi.spyOn(keeperApi, 'getFuturesKeeperOwnerState').mockResolvedValue(
+      makeState({ contracts: [makeContract(overrides)] })
+    )
+
+    renderPanel()
+
+    await userEvent.type(await screen.findByLabelText('Reference Price (USD)'), '3000')
+    await userEvent.click(screen.getByLabelText(/real-money live Kraken Futures order/i))
+
+    expect(screen.getByTestId('futures-keeper-open-submit')).toBeDisabled()
+  })
+
+  it('includes the server explanation alongside raw refusal codes', async () => {
+    vi.spyOn(keeperApi, 'getFuturesKeeperOwnerState').mockResolvedValue(makeState())
+    vi.spyOn(keeperApi, 'prepareFuturesKeeperLiveOpen').mockRejectedValueOnce(
+      new APIError('Payload missing required field', 409, 'Conflict', {
+        error_code: 'request_invalid_payload',
+        message: 'Payload missing required field',
+      })
+    )
+
+    renderPanel()
+
+    await userEvent.type(await screen.findByLabelText('Reference Price (USD)'), '3000')
+    await userEvent.click(screen.getByLabelText(/real-money live Kraken Futures order/i))
+    await userEvent.click(screen.getByTestId('futures-keeper-open-submit'))
+
+    expect(
+      await screen.findByText(
+        'Request refused (request_invalid_payload). Payload missing required field'
+      )
+    ).toBeInTheDocument()
+  })
+
+  it('shows server explanation alongside unknown obstacle codes and leaves blanks clean', async () => {
+    vi.spyOn(keeperApi, 'getFuturesKeeperOwnerState').mockResolvedValue(
+      makeState({ live_obstacle: '   ', live_obstacle_code: 'a_later_code' })
+    )
+
+    renderPanel()
+
+    expect(await screen.findByTestId('futures-keeper-obstacle')).toHaveTextContent(
+      /^Request refused \(a_later_code\)\.$/
+    )
+  })
+
+  it('includes server explanation when confirmation fails with 503 before dispatch', async () => {
+    vi.spyOn(keeperApi, 'getFuturesKeeperOwnerState').mockResolvedValue(makeState())
+    vi.spyOn(keeperApi, 'prepareFuturesKeeperLiveOpen').mockRejectedValueOnce(
+      new APIError('Database temporarily unavailable', 503, 'Service Unavailable', {
+        error_code: 'request_outcome_unknown',
+        message: 'Database temporarily unavailable',
+      })
+    )
+
+    renderPanel()
+
+    await userEvent.type(await screen.findByLabelText('Reference Price (USD)'), '3000')
+    await userEvent.click(screen.getByLabelText(/real-money live Kraken Futures order/i))
+    await userEvent.click(screen.getByTestId('futures-keeper-open-submit'))
+
+    expect(
+      await screen.findByText(
+        'Request refused (request_outcome_unknown). Database temporarily unavailable'
+      )
+    ).toBeInTheDocument()
   })
 })

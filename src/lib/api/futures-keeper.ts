@@ -376,6 +376,32 @@ const readErrorCode = (details: unknown): string | null => {
   return typeof raw === 'string' && raw.length > 0 ? raw : null
 }
 
+/**
+ * Return the server-supplied human explanation inside an ``APIError`` detail
+ * payload when present, so raw refusal codes keep their actionable reason.
+ */
+export const readFuturesKeeperErrorMessage = (error: unknown): string | null => {
+  if (!(error instanceof APIError)) {
+    return null
+  }
+
+  const { details } = error
+
+  if (typeof details !== 'object' || details === null || !('message' in details)) {
+    return null
+  }
+
+  const raw = (details as { message?: unknown }).message
+
+  if (typeof raw !== 'string') {
+    return null
+  }
+
+  const trimmed = raw.trim()
+
+  return trimmed.length > 0 ? trimmed : null
+}
+
 const classifyConflict = (errorCode: string | null): ClassifiedFuturesKeeperError => ({
   kind: errorCode === null ? 'refused' : (CONFLICT_CODES.get(errorCode) ?? 'refused'),
   errorCode,

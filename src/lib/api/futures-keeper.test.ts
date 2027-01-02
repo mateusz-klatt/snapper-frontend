@@ -11,6 +11,7 @@ import {
   isTerminalFuturesKeeperStatus,
   prepareFuturesKeeperLiveOpen,
   prepareFuturesKeeperLiveClose,
+  readFuturesKeeperErrorMessage,
   recoverFuturesKeeperReceipt,
   submitFuturesKeeperLiveClose,
   submitFuturesKeeperLiveOpen,
@@ -482,5 +483,28 @@ describe('futures-keeper API client', () => {
       kind: 'refused',
       errorCode: null,
     })
+  })
+
+  it('extracts trimmed server explanations only from structured APIError details', () => {
+    expect(readFuturesKeeperErrorMessage(new Error('network'))).toBeNull()
+    expect(readFuturesKeeperErrorMessage(new APIError('plain', 409, 'Conflict', 'raw'))).toBeNull()
+    expect(readFuturesKeeperErrorMessage(new APIError('empty', 409, 'Conflict', null))).toBeNull()
+    expect(
+      readFuturesKeeperErrorMessage(new APIError('missing', 409, 'Conflict', { error_code: 'x' }))
+    ).toBeNull()
+    expect(
+      readFuturesKeeperErrorMessage(new APIError('non-str', 409, 'Conflict', { message: 42 }))
+    ).toBeNull()
+    expect(
+      readFuturesKeeperErrorMessage(new APIError('blank', 409, 'Conflict', { message: '   ' }))
+    ).toBeNull()
+    expect(
+      readFuturesKeeperErrorMessage(
+        new APIError('invalid', 409, 'Conflict', {
+          error_code: 'request_invalid_payload',
+          message: '  Size exceeds configured limit  ',
+        })
+      )
+    ).toBe('Size exceeds configured limit')
   })
 })
