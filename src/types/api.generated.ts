@@ -81,6 +81,8 @@ type OpenApiOperationGetExchangeInstrumentsDetailApiExchangesExchangeInstruments
 type OpenApiOperationGetExchangesApiExchangesGet = Operations["get_exchanges_api_exchanges_get"];
 type OpenApiOperationGetExecutionsApiExecutionsGet = Operations["get_executions_api_executions_get"];
 type OpenApiOperationGetFrontMonthApiUnderlyingsTickerFrontMonthGet = Operations["_get_front_month_api_underlyings__ticker__front_month_get"];
+type OpenApiOperationGetFuturesKeeperLiveRequestStatusApiFuturesKeeperLiveRequestsRequestPublicIdGet = Operations["get_futures_keeper_live_request_status_api_futures_keeper_live_requests__request_public_id__get"];
+type OpenApiOperationGetFuturesKeeperOwnerStateApiFuturesKeeperLiveStateGet = Operations["get_futures_keeper_owner_state_api_futures_keeper_live_state_get"];
 type OpenApiOperationGetFuturesKeeperRoundsApiOrdersFuturesKeeperRoundsGet = Operations["get_futures_keeper_rounds_api_orders_futures_keeper_rounds_get"];
 type OpenApiOperationGetInstrumentCapabilitiesApiInstrumentCapabilitiesGet = Operations["get_instrument_capabilities_api_instrument_capabilities_get"];
 type OpenApiOperationGetLiveHaltStatusApiLiveHaltStatusGet = Operations["get_live_halt_status_api_live_halt_status_get"];
@@ -148,9 +150,12 @@ type OpenApiOperationLoginApiAuthLoginPost = Operations["login_api_auth_login_po
 type OpenApiOperationLogoutApiAuthLogoutPost = Operations["logout_api_auth_logout_post"];
 type OpenApiOperationPostSystemMetricsTracemallocStartApiMetricsSystemTracemallocStartPost = Operations["post_system_metrics_tracemalloc_start_api_metrics_system_tracemalloc_start_post"];
 type OpenApiOperationPostSystemMetricsTracemallocStopApiMetricsSystemTracemallocStopPost = Operations["post_system_metrics_tracemalloc_stop_api_metrics_system_tracemalloc_stop_post"];
+type OpenApiOperationPrepareFuturesKeeperLiveCloseApiFuturesKeeperLiveCloseConfirmationPost = Operations["prepare_futures_keeper_live_close_api_futures_keeper_live_close_confirmation_post"];
+type OpenApiOperationPrepareFuturesKeeperLiveOpenApiFuturesKeeperLiveOpenConfirmationPost = Operations["prepare_futures_keeper_live_open_api_futures_keeper_live_open_confirmation_post"];
 type OpenApiOperationProtectedResourceMetadataApiMcpWellKnownOauthProtectedResourceGet = Operations["protected_resource_metadata_api_mcp__well_known_oauth_protected_resource_get"];
 type OpenApiOperationProtectedResourceMetadataWellKnownOauthProtectedResourceApiMcpGet = Operations["protected_resource_metadata__well_known_oauth_protected_resource_api_mcp_get"];
 type OpenApiOperationRecordAiAgentUsageRouteApiAiReviewsAgentUsagePost = Operations["record_ai_agent_usage_route_api_ai_reviews_agent_usage_post"];
+type OpenApiOperationRecoverFuturesKeeperLiveReceiptApiFuturesKeeperLiveRequestsByIdempotencyKeyGet = Operations["recover_futures_keeper_live_receipt_api_futures_keeper_live_requests_by_idempotency_key_get"];
 type OpenApiOperationRefreshTokenApiAuthRefreshPost = Operations["refresh_token_api_auth_refresh_post"];
 type OpenApiOperationRegisterAndroidDeviceApiDevicesAndroidPost = Operations["register_android_device_api_devices_android_post"];
 type OpenApiOperationRegisterDeviceApiDevicesPost = Operations["register_device_api_devices_post"];
@@ -174,6 +179,8 @@ type OpenApiOperationStartProcessApiProcessesNameStartPost = Operations["start_p
 type OpenApiOperationStopLiveOrdersApiLiveHaltStopPost = Operations["stop_live_orders_api_live_halt_stop_post"];
 type OpenApiOperationStopProcessApiProcessesNameStopPost = Operations["stop_process_api_processes__name__stop_post"];
 type OpenApiOperationSubmitAiReviewDecisionRouteApiAiReviewsReviewPublicIdDecisionPost = Operations["submit_ai_review_decision_route_api_ai_reviews__review_public_id__decision_post"];
+type OpenApiOperationSubmitFuturesKeeperLiveCloseApiFuturesKeeperLiveClosePost = Operations["submit_futures_keeper_live_close_api_futures_keeper_live_close_post"];
+type OpenApiOperationSubmitFuturesKeeperLiveOpenApiFuturesKeeperLiveOpenPost = Operations["submit_futures_keeper_live_open_api_futures_keeper_live_open_post"];
 type OpenApiOperationSweepOrphanCyclesApiPositionCyclesSweepOrphansPost = Operations["sweep_orphan_cycles_api_position_cycles_sweep_orphans_post"];
 type OpenApiOperationTerminalizePairedExecutionGroupApiPairedExecutionGroupsGroupPublicIdTerminalizePost = Operations["terminalize_paired_execution_group_api_paired_execution_groups__group_public_id__terminalize_post"];
 type OpenApiOperationTokenApiMcpTokenPost = Operations["token_api_mcp_token_post"];
@@ -431,6 +438,27 @@ export type Paths = {
     }>;
     "/api/order-proposals/{proposal_public_id}/confirm": OpenApiPathItem<{
         post: OpenApiOperationConfirmOrderProposalApiOrderProposalsProposalPublicIdConfirmPost;
+    }>;
+    "/api/futures-keeper/live/state": OpenApiPathItem<{
+        get: OpenApiOperationGetFuturesKeeperOwnerStateApiFuturesKeeperLiveStateGet;
+    }>;
+    "/api/futures-keeper/live/open/confirmation": OpenApiPathItem<{
+        post: OpenApiOperationPrepareFuturesKeeperLiveOpenApiFuturesKeeperLiveOpenConfirmationPost;
+    }>;
+    "/api/futures-keeper/live/close/confirmation": OpenApiPathItem<{
+        post: OpenApiOperationPrepareFuturesKeeperLiveCloseApiFuturesKeeperLiveCloseConfirmationPost;
+    }>;
+    "/api/futures-keeper/live/open": OpenApiPathItem<{
+        post: OpenApiOperationSubmitFuturesKeeperLiveOpenApiFuturesKeeperLiveOpenPost;
+    }>;
+    "/api/futures-keeper/live/close": OpenApiPathItem<{
+        post: OpenApiOperationSubmitFuturesKeeperLiveCloseApiFuturesKeeperLiveClosePost;
+    }>;
+    "/api/futures-keeper/live/requests/by-idempotency-key": OpenApiPathItem<{
+        get: OpenApiOperationRecoverFuturesKeeperLiveReceiptApiFuturesKeeperLiveRequestsByIdempotencyKeyGet;
+    }>;
+    "/api/futures-keeper/live/requests/{request_public_id}": OpenApiPathItem<{
+        get: OpenApiOperationGetFuturesKeeperLiveRequestStatusApiFuturesKeeperLiveRequestsRequestPublicIdGet;
     }>;
     "/api/execution-plans": OpenApiPathItem<{
         post: OpenApiOperationCreateBracketApiExecutionPlansPost;
@@ -2047,6 +2075,118 @@ export type Components = {
             topic?: string | null | undefined;
             payload: Components["schemas"]["FrontMonthData"];
         };
+        FuturesKeeperBindingView: {
+            wallet_public_id: string;
+            native_account_id: string;
+            environment: "production" | "demo";
+            credential_public_id: string;
+            credential_timestamp: string;
+            identity_proof_public_id: string;
+        };
+        FuturesKeeperConfirmation: {
+            idempotency_key: string;
+            confirmation_proof: string;
+            expires_at: string;
+        };
+        FuturesKeeperContractPreview: {
+            instrument: "BTC-USD-PERP" | "ETH-USD-PERP";
+            configured: boolean;
+            strategy_window_active: boolean;
+            next_strategy_reservation_at?: string | null | undefined;
+            has_open_round: boolean;
+            allowable_directions: ("buy" | "sell")[];
+            step_size: string;
+            max_size: string;
+            max_notional_usd: string;
+            max_hold_minutes: number;
+            max_valid_seconds: number;
+            plan_value_usd?: string | null | undefined;
+            equity_floor_usd?: string | null | undefined;
+            loss_limit_usd?: string | null | undefined;
+            loss_limit_reached: boolean;
+            target_error?: string | null | undefined;
+        };
+        FuturesKeeperLiveCloseBody: {
+            wallet_public_id: string;
+            parent_open_public_id: string;
+            idempotency_key: string;
+            confirmation_proof: string;
+            confirmed_close: true;
+        };
+        FuturesKeeperLiveCloseTerms: {
+            wallet_public_id: string;
+            parent_open_public_id: string;
+        };
+        FuturesKeeperLiveOpenBody: {
+            wallet_public_id: string;
+            credential_public_id: string;
+            credential_timestamp: string;
+            identity_proof_public_id: string;
+            instrument: "BTC-USD-PERP" | "ETH-USD-PERP";
+            side: Side;
+            size: string;
+            reference_price: string;
+            reference_price_at: string;
+            valid_for_seconds: number;
+            idempotency_key: string;
+            confirmation_proof: string;
+            confirmed_real_money: true;
+        };
+        FuturesKeeperLiveOpenTerms: {
+            wallet_public_id: string;
+            credential_public_id: string;
+            credential_timestamp: string;
+            identity_proof_public_id: string;
+            instrument: "BTC-USD-PERP" | "ETH-USD-PERP";
+            side: Side;
+            size: string;
+            reference_price: string;
+            reference_price_at: string;
+            valid_for_seconds: number;
+        };
+        FuturesKeeperOwnerStateResponse: {
+            web_enabled: boolean;
+            switch: "off" | "dry_run" | "on";
+            live_obstacle?: string | null | undefined;
+            live_obstacle_code?: string | null | undefined;
+            binding?: Components["schemas"]["FuturesKeeperBindingView"] | null | undefined;
+            binding_error?: string | null | undefined;
+            wallet_result_usd?: string | null | undefined;
+            contracts: Components["schemas"]["FuturesKeeperContractPreview"][];
+            active_requests: Components["schemas"]["FuturesKeeperRequestView"][];
+            latest_request?: Components["schemas"]["FuturesKeeperRequestView"] | null | undefined;
+            server_time: string;
+        };
+        FuturesKeeperRequestReceiptResponse: {
+            request: Components["schemas"]["FuturesKeeperRequestView"];
+        };
+        FuturesKeeperRequestView: {
+            public_id: string;
+            parent_open_public_id?: string | null | undefined;
+            wallet_public_id: string;
+            native_account_id: string;
+            environment: "production" | "demo";
+            credential_public_id: string;
+            credential_timestamp: string;
+            identity_proof_public_id: string;
+            mode: "live" | "dry_run";
+            instrument: "BTC-USD-PERP" | "ETH-USD-PERP";
+            action: "open" | "close";
+            side?: ("buy" | "sell") | null | undefined;
+            size?: string | null | undefined;
+            reference_price?: string | null | undefined;
+            reference_price_at?: string | null | undefined;
+            trading_day?: string | null | undefined;
+            round_number?: number | null | undefined;
+            status: "queued" | "claimed" | "venue_unknown" | "open" | "closing" | "closed" | "expired" | "refused";
+            refusal_code?: string | null | undefined;
+            close_blocked: boolean;
+            created_at: string;
+            expires_at?: string | null | undefined;
+            claimed_at?: string | null | undefined;
+            opened_at?: string | null | undefined;
+            resolved_at?: string | null | undefined;
+        };
         FuturesKeeperRound: {
             source: "futures_keeper";
             cancelable: false;
@@ -2855,7 +2995,7 @@ export type Components = {
             signal_envelope?: Record<string, unknown> | null | undefined;
             can_decide: boolean;
         };
-        Permission: "read:market_data" | "read:market_views" | "submit:market_view" | "submit:ai_review_decision" | "read:orders" | "create:orders" | "cancel:orders" | "propose:orders" | "read:positions" | "manage:positions" | "read:account_state" | "read:strategies" | "read:signals" | "start:strategies" | "stop:strategies" | "configure:strategies" | "read:system_status" | "manage:runtime_diagnostics" | "read:processes" | "manage:processes" | "read:ai_reviews" | "read:ai_integration" | "manage:ai_integration" | "read:system_settings" | "configure:system" | "read:users" | "manage:users" | "manage:self_account" | "read:desk_memberships" | "manage:desk_memberships" | "read:wallet_credentials" | "manage:wallet_credentials" | "read:scope_grants" | "manage:scope_grants" | "read:all_scopes" | "read:position_cycles" | "initialize:pnl_anchors" | "impersonate:operator" | "read:backtests" | "create:backtest_comparisons" | "manage:backtests" | "read:notifications" | "manage:notification_devices" | "manage:paired_execution" | "stop:live_trading" | "reset:live_halt";
+        Permission: "read:market_data" | "read:market_views" | "submit:market_view" | "submit:ai_review_decision" | "read:orders" | "create:orders" | "cancel:orders" | "propose:orders" | "read:positions" | "manage:positions" | "read:account_state" | "read:strategies" | "read:signals" | "start:strategies" | "stop:strategies" | "configure:strategies" | "read:system_status" | "manage:runtime_diagnostics" | "read:processes" | "manage:processes" | "read:ai_reviews" | "read:ai_integration" | "manage:ai_integration" | "read:system_settings" | "configure:system" | "read:users" | "manage:users" | "manage:self_account" | "read:desk_memberships" | "manage:desk_memberships" | "read:wallet_credentials" | "manage:wallet_credentials" | "read:scope_grants" | "manage:scope_grants" | "read:all_scopes" | "read:position_cycles" | "initialize:pnl_anchors" | "impersonate:operator" | "read:backtests" | "create:backtest_comparisons" | "manage:backtests" | "read:notifications" | "manage:notification_devices" | "manage:paired_execution" | "stop:live_trading" | "reset:live_halt" | "operate:futures_keeper_live";
         PnlAiDecisionMarkerData: {
             kind: "ai_decision";
             marker_time: string;
@@ -7390,6 +7530,219 @@ export interface Operations {
                 };
                 content: {
                     "application/json": Components["schemas"]["OrderProposalResponse"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_futures_keeper_owner_state_api_futures_keeper_live_state_get: {
+        parameters: {
+            query?: {
+                wallet_public_id?: string | null | undefined;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["FuturesKeeperOwnerStateResponse"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    prepare_futures_keeper_live_open_api_futures_keeper_live_open_confirmation_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": Components["schemas"]["FuturesKeeperLiveOpenTerms"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["FuturesKeeperConfirmation"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    prepare_futures_keeper_live_close_api_futures_keeper_live_close_confirmation_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": Components["schemas"]["FuturesKeeperLiveCloseTerms"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["FuturesKeeperConfirmation"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    submit_futures_keeper_live_open_api_futures_keeper_live_open_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": Components["schemas"]["FuturesKeeperLiveOpenBody"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["FuturesKeeperRequestReceiptResponse"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    submit_futures_keeper_live_close_api_futures_keeper_live_close_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": Components["schemas"]["FuturesKeeperLiveCloseBody"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["FuturesKeeperRequestReceiptResponse"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    recover_futures_keeper_live_receipt_api_futures_keeper_live_requests_by_idempotency_key_get: {
+        parameters: {
+            query: {
+                wallet_public_id: string;
+            };
+            header: {
+                "Idempotency-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["FuturesKeeperRequestReceiptResponse"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_futures_keeper_live_request_status_api_futures_keeper_live_requests__request_public_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                request_public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Components["schemas"]["FuturesKeeperRequestReceiptResponse"];
                 };
             };
             422: {

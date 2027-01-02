@@ -225,5 +225,106 @@
     },
     "fullValueLimitNote": "वॉलेट सीमाएँ ऑर्डर के पूरे मूल्य को गिनती हैं।",
     "fullCloseNote": "पूरी खुली पोज़िशन के आकार के लिए पहले से भरा हुआ।"
+  },
+  "futuresKeeper": {
+    "title": "Kraken Futures Live Manual Keeper",
+    "subtitle": "Owner-only bounded real-money open and scoped reduce-only close controls",
+    "refresh": "Refresh",
+    "loading": "Loading verified live binding…",
+    "webDisabledBanner": "ब्राउज़र से नई पोज़िशन खोलना बंद है।",
+    "switch": {
+      "off": "Keeper switch: Off",
+      "dry_run": "Keeper switch: Dry Run",
+      "on": "Keeper switch: Live On"
+    },
+    "common": {
+      "none": "—"
+    },
+    "binding": {
+      "unavailable": "Verified live Kraken Futures account binding is unavailable.",
+      "environment": "Environment",
+      "nativeAccount": "Native Account UID",
+      "wallet": "Wallet",
+      "credentialRevision": "Credential Revision",
+      "identityProof": "Identity Proof",
+      "walletResult": "Cumulative Live Result"
+    },
+    "preview": {
+      "stepSize": "Step Size",
+      "maxSize": "Max Size",
+      "maxNotional": "Hard Notional Cap",
+      "maxHold": "Auto-Close Hold Limit",
+      "minutesValue": "{{minutes}} min",
+      "strategyWindowActive": "Strategy priority window is active now — manual opens are blocked.",
+      "nextStrategyReservation": "Next strategy priority reservation: {{time}}",
+      "lossLimitReached": "Cumulative live keeper loss limit has been reached — new opens are blocked.",
+      "hasOpenRound": "An active manual round is already open for this contract."
+    },
+    "open": {
+      "contract": "Contract",
+      "side": "Direction",
+      "size": "Size",
+      "referencePrice": "Reference Price (USD)",
+      "validForSeconds": "Valid For (sec)",
+      "estimatedNotional": "Estimated notional: ${{notional}} USD",
+      "notionalExceedsCap": "Estimated notional ${{notional}} USD exceeds the ${{cap}} USD cap.",
+      "confirmRealMoney": "I confirm submitting a real-money live Kraken Futures order bound to the verified account and credential shown above.",
+      "submit": "Queue Live Manual Open",
+      "submitting": "Queueing…",
+      "accepted": "Request {{id}} accepted ({{status}})."
+    },
+    "close": {
+      "restoreBinding": "मूल खाते और परिवेश के सत्यापित क्रेडेंशियल से कीपर को फिर शुरू करें।",
+      "alreadyClosing": "A reduce-only close request is already active for this open round.",
+      "confirmLabel": "I confirm closing open {{instrument}} round {{id}} with a scoped reduce-only order.",
+      "submit": "Queue Scoped Reduce-Only Close",
+      "submitting": "Queueing close…",
+      "accepted": "Close request {{id}} accepted ({{status}})."
+    },
+    "actions": {
+      "open": "Open",
+      "close": "Close"
+    },
+    "status": {
+      "queued": "Queued",
+      "claimed": "Claimed",
+      "venue_unknown": "Venue Unknown",
+      "open": "Open",
+      "closing": "Closing",
+      "closed": "Closed",
+      "expired": "Expired",
+      "refused": "Refused"
+    },
+    "requests": {
+      "title": "Live Manual Requests",
+      "checkStatus": "Check status",
+      "finalAnswerAfter": "सर्वर {{time}} के बाद अपना अंतिम उत्तर दे सकता है।",
+      "created": "Created {{time}}",
+      "refusalReason": "Refusal: {{code}}",
+      "trackedSummary": "Tracked request {{id}}: {{status}}"
+    },
+    "errors": {
+      "offline": "Cannot submit live futures keeper actions while offline.",
+      "web_disabled": "ब्राउज़र से नई पोज़िशन खोलना बंद है।",
+      "denied": "Owner browser session with operate:futures_keeper_live permission is required.",
+      "validation": "Request fields failed validation. Check decimal size, price, and validity window.",
+      "binding_stale": "Verified live account binding changed since preview. Refresh state and reconfirm before submitting.",
+      "live_halt_active": "Live trading halt is currently latched. New opens are refused.",
+      "switch_off": "Futures keeper live switch is not enabled.",
+      "live_trading_disabled": "Live trading is currently disabled.",
+      "bad_settings": "Contract keeper settings are missing or invalid.",
+      "strategy_conflict": "Strategy priority window or an active round blocks manual opens right now.",
+      "loss_limit_reached": "Futures keeper live loss limit has been reached.",
+      "loss_account_mismatch": "कीपर की हानि सीमा किसी दूसरे Kraken खाते की है। नई पोज़िशन खोलना रोका गया है।",
+      "loss_foreign_position": "कीपर के बाहर एक फ़्यूचर्स पोज़िशन खोली गई है। नई पोज़िशन खोलना रोका गया है।",
+      "loss_result_unknown": "कीपर का कुल परिणाम अभी पता नहीं किया जा सकता। नई पोज़िशन खोलना रोका गया है।",
+      "instructions_unreadable": "कीपर की सेटिंग्स अभी पढ़ी नहीं जा सकतीं। नई पोज़िशन खोलना रोका गया है।",
+      "stale_reference_price": "Reference price timestamp is stale or in the future. Try again.",
+      "idempotency_conflict": "This idempotency key was already used with different request terms.",
+      "refused": "Request refused ({{code}}).",
+      "unknownCode": "unknown",
+      "never_accepted": "सर्वर ने यह अनुरोध कभी स्वीकार नहीं किया और अब कर भी नहीं सकता। आप फिर से शुरू कर सकते हैं।",
+      "unknown_outcome": "Request outcome is uncertain. Refresh and check request status before retrying."
+    }
   }
 }

@@ -225,5 +225,106 @@
     },
     "fullValueLimitNote": "Giới hạn ví tính toàn bộ giá trị của lệnh.",
     "fullCloseNote": "Được điền sẵn cho toàn bộ quy mô vị thế đang mở."
+  },
+  "futuresKeeper": {
+    "title": "Kraken Futures Live Manual Keeper",
+    "subtitle": "Owner-only bounded real-money open and scoped reduce-only close controls",
+    "refresh": "Refresh",
+    "loading": "Loading verified live binding…",
+    "webDisabledBanner": "Tính năng mở vị thế mới từ trình duyệt đã bị tắt.",
+    "switch": {
+      "off": "Keeper switch: Off",
+      "dry_run": "Keeper switch: Dry Run",
+      "on": "Keeper switch: Live On"
+    },
+    "common": {
+      "none": "—"
+    },
+    "binding": {
+      "unavailable": "Verified live Kraken Futures account binding is unavailable.",
+      "environment": "Environment",
+      "nativeAccount": "Native Account UID",
+      "wallet": "Wallet",
+      "credentialRevision": "Credential Revision",
+      "identityProof": "Identity Proof",
+      "walletResult": "Cumulative Live Result"
+    },
+    "preview": {
+      "stepSize": "Step Size",
+      "maxSize": "Max Size",
+      "maxNotional": "Hard Notional Cap",
+      "maxHold": "Auto-Close Hold Limit",
+      "minutesValue": "{{minutes}} min",
+      "strategyWindowActive": "Strategy priority window is active now — manual opens are blocked.",
+      "nextStrategyReservation": "Next strategy priority reservation: {{time}}",
+      "lossLimitReached": "Cumulative live keeper loss limit has been reached — new opens are blocked.",
+      "hasOpenRound": "An active manual round is already open for this contract."
+    },
+    "open": {
+      "contract": "Contract",
+      "side": "Direction",
+      "size": "Size",
+      "referencePrice": "Reference Price (USD)",
+      "validForSeconds": "Valid For (sec)",
+      "estimatedNotional": "Estimated notional: ${{notional}} USD",
+      "notionalExceedsCap": "Estimated notional ${{notional}} USD exceeds the ${{cap}} USD cap.",
+      "confirmRealMoney": "I confirm submitting a real-money live Kraken Futures order bound to the verified account and credential shown above.",
+      "submit": "Queue Live Manual Open",
+      "submitting": "Queueing…",
+      "accepted": "Request {{id}} accepted ({{status}})."
+    },
+    "close": {
+      "restoreBinding": "Khởi động lại trình quản lý bằng thông tin xác thực đã được xác minh cho tài khoản và môi trường ban đầu.",
+      "alreadyClosing": "A reduce-only close request is already active for this open round.",
+      "confirmLabel": "I confirm closing open {{instrument}} round {{id}} with a scoped reduce-only order.",
+      "submit": "Queue Scoped Reduce-Only Close",
+      "submitting": "Queueing close…",
+      "accepted": "Close request {{id}} accepted ({{status}})."
+    },
+    "actions": {
+      "open": "Open",
+      "close": "Close"
+    },
+    "status": {
+      "queued": "Queued",
+      "claimed": "Claimed",
+      "venue_unknown": "Venue Unknown",
+      "open": "Open",
+      "closing": "Closing",
+      "closed": "Closed",
+      "expired": "Expired",
+      "refused": "Refused"
+    },
+    "requests": {
+      "title": "Live Manual Requests",
+      "checkStatus": "Check status",
+      "finalAnswerAfter": "Máy chủ có thể đưa ra câu trả lời cuối cùng sau {{time}}.",
+      "created": "Created {{time}}",
+      "refusalReason": "Refusal: {{code}}",
+      "trackedSummary": "Tracked request {{id}}: {{status}}"
+    },
+    "errors": {
+      "offline": "Cannot submit live futures keeper actions while offline.",
+      "web_disabled": "Tính năng mở vị thế mới từ trình duyệt đã bị tắt.",
+      "denied": "Owner browser session with operate:futures_keeper_live permission is required.",
+      "validation": "Request fields failed validation. Check decimal size, price, and validity window.",
+      "binding_stale": "Verified live account binding changed since preview. Refresh state and reconfirm before submitting.",
+      "live_halt_active": "Live trading halt is currently latched. New opens are refused.",
+      "switch_off": "Futures keeper live switch is not enabled.",
+      "live_trading_disabled": "Live trading is currently disabled.",
+      "bad_settings": "Contract keeper settings are missing or invalid.",
+      "strategy_conflict": "Strategy priority window or an active round blocks manual opens right now.",
+      "loss_limit_reached": "Futures keeper live loss limit has been reached.",
+      "loss_account_mismatch": "Giới hạn lỗ của trình quản lý thuộc về một tài khoản Kraken khác. Việc mở vị thế mới đã bị chặn.",
+      "loss_foreign_position": "Một vị thế futures đã được mở ngoài trình quản lý. Việc mở vị thế mới đã bị chặn.",
+      "loss_result_unknown": "Hiện không thể xác định tổng kết quả của trình quản lý. Việc mở vị thế mới đã bị chặn.",
+      "instructions_unreadable": "Hiện không thể đọc cài đặt của trình quản lý. Việc mở vị thế mới đã bị chặn.",
+      "stale_reference_price": "Reference price timestamp is stale or in the future. Try again.",
+      "idempotency_conflict": "This idempotency key was already used with different request terms.",
+      "refused": "Request refused ({{code}}).",
+      "unknownCode": "unknown",
+      "never_accepted": "Máy chủ chưa từng chấp nhận yêu cầu này và không thể chấp nhận nữa. Bạn có thể bắt đầu lại.",
+      "unknown_outcome": "Request outcome is uncertain. Refresh and check request status before retrying."
+    }
   }
 }

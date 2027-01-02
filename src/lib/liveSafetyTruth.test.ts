@@ -4,6 +4,7 @@ import { OfflineLiveStopError } from './api/live-safety'
 import {
   LIVE_SAFETY_CLOCK_SKEW_TOLERANCE_MS,
   LIVE_SAFETY_STALENESS_MS,
+  canOperateFuturesKeeperLive,
   canReleaseLiveStop,
   canStopLiveTrading,
   classifyReleaseLiveStopError,
@@ -691,6 +692,40 @@ describe('liveSafetyTruth', () => {
       expect(
         canReleaseLiveStop(true, {
           ...admin,
+          effective_permissions: [Permission.STOP_LIVE_TRADING],
+        })
+      ).toBe(false)
+    })
+  })
+
+  describe('canOperateFuturesKeeperLive', () => {
+    const owner = makeUserProfile({
+      username: 'owner',
+      role: 'admin',
+      is_active: true,
+      delegate_public_id: null,
+      effective_permissions: [...ROLE_PERMISSIONS.admin],
+    })
+
+    it('permits only an active human holding operate:futures_keeper_live', () => {
+      expect(canOperateFuturesKeeperLive(true, owner)).toBe(true)
+      expect(canOperateFuturesKeeperLive(false, owner)).toBe(false)
+      expect(canOperateFuturesKeeperLive(true, null)).toBe(false)
+      expect(canOperateFuturesKeeperLive(true, { ...owner, is_active: false })).toBe(false)
+      expect(
+        canOperateFuturesKeeperLive(true, {
+          ...owner,
+          role: 'operator',
+          effective_permissions: [...ROLE_PERMISSIONS.operator],
+        })
+      ).toBe(false)
+      expect(canOperateFuturesKeeperLive(true, { ...owner, delegate_public_id: 'del-1' })).toBe(
+        false
+      )
+      expect(canOperateFuturesKeeperLive(true, { ...owner, role: 'ai_delegate' })).toBe(false)
+      expect(
+        canOperateFuturesKeeperLive(true, {
+          ...owner,
           effective_permissions: [Permission.STOP_LIVE_TRADING],
         })
       ).toBe(false)
