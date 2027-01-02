@@ -2502,7 +2502,21 @@ describe('WebSocketClient secure mode', () => {
     mockWs.onmessage?.({
       data: JSON.stringify(createAuthFailed({ reason: 'Invalid' })),
     })
-    expect(authLogoutCallback).toHaveBeenCalled()
+    expect(authLogoutCallback).toHaveBeenCalledWith('Invalid')
+    delete (window as any).authLogoutCallback
+  })
+  it('forwards fallback reason to authLogoutCallback when auth_failed omits reason', async (): Promise<void> => {
+    const authLogoutCallback = vi.fn()
+
+    ;(window as any).authLogoutCallback = authLogoutCallback
+    client.connect()
+    await vi.advanceTimersByTimeAsync(50)
+    const mockWs = (client as any).ws
+
+    mockWs.onmessage?.({
+      data: JSON.stringify(createAuthFailed({ reason: '' })),
+    })
+    expect(authLogoutCallback).toHaveBeenCalledWith('WebSocket authentication failed')
     delete (window as any).authLogoutCallback
   })
   it('skips closeForAuthFailure when an auth_failed handler already disconnected', async () => {

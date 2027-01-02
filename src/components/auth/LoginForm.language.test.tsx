@@ -69,7 +69,11 @@ const choose = async (locale: AppLocale): Promise<void> => {
   await userEvent.click(flag(locale))
 }
 
-const expectForm = async (auth: typeof enAuth, lang: string, dir: string): Promise<void> => {
+const expectForm = async (
+  auth: { login: Pick<(typeof enAuth)['login'], 'usernameLabel' | 'submit'> },
+  lang: string,
+  dir: string
+): Promise<void> => {
   expect(await screen.findByLabelText(auth.login.usernameLabel)).toBeVisible()
   expect(screen.getByRole('button', { name: auth.login.submit })).toBeVisible()
   expect(document.documentElement).toHaveAttribute('lang', lang)

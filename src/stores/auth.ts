@@ -64,7 +64,7 @@ type RefreshPayload = {
 }
 type RefreshEnvelope = { payload: RefreshPayload }
 type WindowWithCallbacks = typeof globalThis & {
-  authLogoutCallback?: () => void
+  authLogoutCallback?: (reason?: string) => void
   wsDisconnectCallback?: () => void
 }
 interface AuthState {
@@ -75,7 +75,7 @@ interface AuthState {
   csrfToken: string | null
   login: (credentials: LoginBody) => Promise<void>
   logout: () => Promise<void>
-  silentLogout: () => void
+  silentLogout: (reason?: string) => void
   refreshToken: (nextWallet?: RefreshWalletHint) => Promise<void | false>
   clearError: () => void
   setLoading: (loading: boolean) => void
@@ -95,8 +95,8 @@ export const useAuthStore = create<AuthState>()(
     (set, get) => {
       const win = globalThis as WindowWithCallbacks
 
-      win.authLogoutCallback = () => {
-        get().silentLogout()
+      win.authLogoutCallback = (reason?: string) => {
+        get().silentLogout(reason)
       }
 
       return {
@@ -175,7 +175,10 @@ export const useAuthStore = create<AuthState>()(
             })
           }
         },
-        silentLogout: () => {
+        silentLogout: (reason?: string) => {
+          const nextError =
+            typeof reason === 'string' && reason.trim().length > 0 ? reason.trim() : null
+
           apiClient.clearCSRFToken()
           storeWsTicket(null)
           set({ isAuthenticated: false })
@@ -191,7 +194,7 @@ export const useAuthStore = create<AuthState>()(
             isAuthenticated: false,
             csrfToken: null,
             isLoading: false,
-            error: null,
+            error: nextError,
           })
         },
         refreshToken: async (nextWallet?: RefreshWalletHint) => {
