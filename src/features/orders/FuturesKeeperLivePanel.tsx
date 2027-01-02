@@ -93,6 +93,12 @@ const ownerStillCurrent = (ownerId: string): boolean => {
   return user?.public_id === ownerId && canOperateFuturesKeeperLive(isAuthenticated, user)
 }
 
+const formatUsdLimit = (
+  value: string | null | undefined,
+  noneLabel: string,
+  suffix = ''
+): string => (value !== null && value !== undefined ? `$${value}${suffix}` : noneLabel)
+
 const statusTone = (status: FuturesKeeperRequestView['status']): string => {
   switch (status) {
     case 'closed':
@@ -485,6 +491,11 @@ const RequestRowCard: React.FC<{
           {request.size !== null && request.size !== undefined && (
             <span className='font-mono text-alpine-900'>{request.size}</span>
           )}
+          {request.filled_size !== null && request.filled_size !== undefined && (
+            <span className='font-mono text-muted-500'>
+              {t('futuresKeeper.requests.filledSize', { size: request.filled_size })}
+            </span>
+          )}
         </div>
         <div className='flex items-center gap-2'>
           <span
@@ -610,12 +621,41 @@ const OwnerPanel: React.FC<{
     parsedValidFor <= (selectedContract?.max_valid_seconds ?? 300)
   const estimatedNotional =
     parsedSize !== null && parsedPrice !== null ? parsedSize * parsedPrice : null
-  const maxSize =
+  const contractMaxSize =
     selectedContract !== null ? Number(selectedContract.max_size) : Number.POSITIVE_INFINITY
-  const sizeExceedsMax = parsedSize !== null && parsedSize > maxSize
-  const maxNotional =
+  const planMaxSizeValue = selectedContract?.plan_max_size ?? null
+  const planMaxSize =
+    planMaxSizeValue !== null ? Number(planMaxSizeValue) : Number.POSITIVE_INFINITY
+  const usesPlanMaxSize = planMaxSizeValue !== null && planMaxSize < contractMaxSize
+  const effectiveMaxSize = Math.min(contractMaxSize, planMaxSize)
+  const effectiveMaxSizeText = usesPlanMaxSize
+    ? planMaxSizeValue
+    : (selectedContract?.max_size ?? '')
+  const sizeExceedsMax = parsedSize !== null && parsedSize > effectiveMaxSize
+  const hardNotionalCap =
     selectedContract !== null ? Number(selectedContract.max_notional_usd) : Number.POSITIVE_INFINITY
-  const notionalExceedsCap = estimatedNotional !== null && estimatedNotional > maxNotional
+  const planValueText = selectedContract?.plan_value_usd ?? null
+  const planNotionalCap = planValueText !== null ? Number(planValueText) : Number.POSITIVE_INFINITY
+  const usesPlanNotionalCap = planValueText !== null && planNotionalCap < hardNotionalCap
+  const effectiveNotionalCap = Math.min(hardNotionalCap, planNotionalCap)
+  const effectiveNotionalCapText = usesPlanNotionalCap
+    ? planValueText
+    : (selectedContract?.max_notional_usd ?? '')
+  const notionalExceedsCap = estimatedNotional !== null && estimatedNotional > effectiveNotionalCap
+  const stepSize = selectedContract !== null ? Number(selectedContract.step_size) : 0
+  const planBelowOneStep =
+    selectedContract !== null &&
+    parsedPrice !== null &&
+    stepSize * parsedPrice > effectiveNotionalCap
+  const storedMarketPriceText = selectedContract?.stored_reference_price ?? null
+  const storedMarketPrice =
+    storedMarketPriceText !== null ? parsePositiveDecimal(storedMarketPriceText) : null
+  const maxDeviationPct =
+    selectedContract !== null ? Number(selectedContract.reference_price_max_deviation_pct) : 5
+  const priceDeviatesFromMarket =
+    parsedPrice !== null &&
+    storedMarketPrice !== null &&
+    Math.abs(parsedPrice - storedMarketPrice) > storedMarketPrice * (maxDeviationPct / 100)
 
   const openSignature = `${bindingKey(binding)}:${selectedContract?.instrument ?? draft.instrument}:${draft.side}:${effectiveSize.trim()}:${draft.price.trim()}:${draft.priceEnteredAt}:${draft.validForSeconds.trim()}`
   const confirmedRealMoney = confirmSignature === openSignature
@@ -685,6 +725,8 @@ const OwnerPanel: React.FC<{
     parsedPrice !== null &&
     draft.priceEnteredAt !== null &&
     !notionalExceedsCap &&
+    !planBelowOneStep &&
+    !priceDeviatesFromMarket &&
     validForOk &&
     confirmedRealMoney
       ? { binding, contract: selectedContract, priceEnteredAt: draft.priceEnteredAt }
@@ -885,14 +927,20 @@ const OwnerPanel: React.FC<{
                   <div className='font-mono text-alpine-900'>{selectedContract.step_size}</div>
                 </div>
                 <div>
-                  <div className='text-muted-500'>{t('futuresKeeper.preview.maxSize')}</div>
-                  <div className='font-mono text-alpine-900'>{selectedContract.max_size}</div>
+                  <div className='text-muted-500'>
+                    {usesPlanMaxSize
+                      ? t('futuresKeeper.preview.planMaxSize')
+                      : t('futuresKeeper.preview.maxSize')}
+                  </div>
+                  <div className='font-mono text-alpine-900'>{effectiveMaxSizeText}</div>
                 </div>
                 <div>
-                  <div className='text-muted-500'>{t('futuresKeeper.preview.maxNotional')}</div>
-                  <div className='font-mono text-alpine-900'>
-                    ${selectedContract.max_notional_usd}
+                  <div className='text-muted-500'>
+                    {usesPlanNotionalCap
+                      ? t('futuresKeeper.preview.planLimit')
+                      : t('futuresKeeper.preview.maxNotional')}
                   </div>
+                  <div className='font-mono text-alpine-900'>${effectiveNotionalCapText}</div>
                 </div>
                 <div>
                   <div className='text-muted-500'>{t('futuresKeeper.preview.maxHold')}</div>
@@ -900,6 +948,35 @@ const OwnerPanel: React.FC<{
                     {t('futuresKeeper.preview.minutesValue', {
                       minutes: selectedContract.max_hold_minutes,
                     })}
+                  </div>
+                </div>
+                <div>
+                  <div className='text-muted-500'>
+                    {t('futuresKeeper.preview.storedMarketPrice')}
+                  </div>
+                  <div className='font-mono text-alpine-900'>
+                    {formatUsdLimit(
+                      selectedContract.stored_reference_price,
+                      t('futuresKeeper.common.none')
+                    )}
+                  </div>
+                </div>
+                <div>
+                  <div className='text-muted-500'>{t('futuresKeeper.preview.lossLimit')}</div>
+                  <div className='font-mono text-alpine-900'>
+                    {formatUsdLimit(
+                      selectedContract.loss_limit_usd,
+                      t('futuresKeeper.common.none')
+                    )}
+                  </div>
+                </div>
+                <div>
+                  <div className='text-muted-500'>{t('futuresKeeper.preview.equityFloor')}</div>
+                  <div className='font-mono text-alpine-900'>
+                    {formatUsdLimit(
+                      selectedContract.equity_floor_usd,
+                      t('futuresKeeper.common.none')
+                    )}
                   </div>
                 </div>
               </div>
@@ -1026,6 +1103,44 @@ const OwnerPanel: React.FC<{
                   </label>
                 </fieldset>
 
+                {sizeExceedsMax && (
+                  <p role='alert' className='text-xs font-medium text-loss-700'>
+                    {t('futuresKeeper.open.sizeExceedsMax', {
+                      size: effectiveSize.trim(),
+                      max: effectiveMaxSizeText,
+                    })}
+                  </p>
+                )}
+
+                {planBelowOneStep && (
+                  <p role='alert' className='text-xs font-medium text-loss-700'>
+                    {t('futuresKeeper.open.planBelowOneStep', {
+                      cap: effectiveNotionalCapText,
+                      step: selectedContract.step_size,
+                      price: draft.price.trim(),
+                    })}
+                  </p>
+                )}
+
+                {priceDeviatesFromMarket && (
+                  <p role='alert' className='text-xs font-medium text-loss-700'>
+                    {t('futuresKeeper.open.priceDeviatesFromMarket', {
+                      price: draft.price.trim(),
+                      pct: selectedContract.reference_price_max_deviation_pct,
+                      market: storedMarketPriceText,
+                    })}
+                  </p>
+                )}
+
+                {selectedContract.stored_reference_price === null && (
+                  <p
+                    data-testid='futures-keeper-stored-price-unavailable'
+                    className='text-xs font-medium text-warning-700'
+                  >
+                    {t('futuresKeeper.open.storedPriceUnavailable')}
+                  </p>
+                )}
+
                 {estimatedNotional !== null && (
                   <p
                     className={clsx(
@@ -1036,7 +1151,7 @@ const OwnerPanel: React.FC<{
                     {notionalExceedsCap
                       ? t('futuresKeeper.open.notionalExceedsCap', {
                           notional: estimatedNotional.toFixed(2),
-                          cap: selectedContract.max_notional_usd,
+                          cap: effectiveNotionalCapText,
                         })
                       : t('futuresKeeper.open.estimatedNotional', {
                           notional: estimatedNotional.toFixed(2),
@@ -1056,7 +1171,20 @@ const OwnerPanel: React.FC<{
                     }
                     className='mt-0.5'
                   />
-                  <span>{t('futuresKeeper.open.confirmRealMoney')}</span>
+                  <span>
+                    {t('futuresKeeper.open.confirmRealMoney', {
+                      lossLimit: formatUsdLimit(
+                        selectedContract.loss_limit_usd,
+                        t('futuresKeeper.common.none'),
+                        ' USD'
+                      ),
+                      equityFloor: formatUsdLimit(
+                        selectedContract.equity_floor_usd,
+                        t('futuresKeeper.common.none'),
+                        ' USD'
+                      ),
+                    })}
+                  </span>
                 </label>
 
                 <button

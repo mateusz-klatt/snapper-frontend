@@ -252,7 +252,12 @@
     "preview": {
       "stepSize": "Step Size",
       "maxSize": "Max Size",
+      "planMaxSize": "Plan Max Size",
       "maxNotional": "Hard Notional Cap",
+      "planLimit": "Plan Limit",
+      "storedMarketPrice": "Stored Market Price",
+      "equityFloor": "Account Floor",
+      "lossLimit": "Loss Limit",
       "maxHold": "Auto-Close Hold Limit",
       "minutesValue": "{{minutes}} min",
       "strategyWindowActive": "Strategy priority window is active now — manual opens are blocked.",
@@ -268,7 +273,11 @@
       "validForSeconds": "Valid For (sec)",
       "estimatedNotional": "Estimated notional: ${{notional}} USD",
       "notionalExceedsCap": "Estimated notional ${{notional}} USD exceeds the ${{cap}} USD cap.",
-      "confirmRealMoney": "I confirm submitting a real-money live Kraken Futures order bound to the verified account and credential shown above.",
+      "sizeExceedsMax": "Requested size {{size}} exceeds the limit of {{max}}.",
+      "planBelowOneStep": "Configured plan limit ${{cap}} USD is below one minimum step ({{step}}) at ${{price}} USD.",
+      "priceDeviatesFromMarket": "Reference price ${{price}} USD deviates more than {{pct}}% from stored market price ${{market}} USD.",
+      "storedPriceUnavailable": "No fresh stored market price is available — opens will be refused until a fresh price is stored.",
+      "confirmRealMoney": "I confirm submitting a real-money live Kraken Futures order (market order; loss limit: {{lossLimit}}, account floor: {{equityFloor}}) bound to the verified account and credential shown above.",
       "submit": "Queue Live Manual Open",
       "submitting": "Queueing…",
       "accepted": "Request {{id}} accepted ({{status}})."
@@ -300,6 +309,7 @@
       "checkStatus": "Check status",
       "finalAnswerAfter": "Sunucu kesin yanıtını {{time}} sonrasında verebilir.",
       "created": "Created {{time}}",
+      "filledSize": "Filled: {{size}}",
       "refusalReason": "Refusal: {{code}}",
       "trackedSummary": "Tracked request {{id}}: {{status}}"
     },
@@ -324,7 +334,9 @@
       "refused": "Request refused ({{code}}).",
       "unknownCode": "unknown",
       "never_accepted": "Sunucu bu isteği hiç kabul etmedi ve artık kabul edemez. Yeniden başlayabilirsiniz.",
-      "unknown_outcome": "Request outcome is uncertain. Refresh and check request status before retrying."
+      "unknown_outcome": "Request outcome is uncertain. Refresh and check request status before retrying.",
+      "reference_price_unavailable": "No fresh stored market price is available for this contract.",
+      "reference_price_out_of_range": "Reference price deviates too far from the stored market price."
     }
   }
 }
