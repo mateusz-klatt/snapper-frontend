@@ -956,11 +956,20 @@ describe('FuturesKeeperLivePanel', () => {
     expect(open).not.toHaveBeenCalled()
   })
 
-  it('refuses to dispatch a close when the browser cannot persist its exact parent attempt', async () => {
+  it('still dispatches a reduce-only close when the browser cannot persist its attempt', async () => {
     vi.spyOn(keeperApi, 'getFuturesKeeperOwnerState').mockResolvedValue(
       makeState({ active_requests: [makeRequest()] })
     )
-    const close = vi.spyOn(keeperApi, 'submitFuturesKeeperLiveClose')
+    const close = vi.spyOn(keeperApi, 'submitFuturesKeeperLiveClose').mockResolvedValue({
+      request: makeRequest({
+        public_id: CLOSE_ID,
+        action: 'close',
+        parent_open_public_id: OPEN_ID,
+        side: null,
+        size: null,
+        status: 'queued',
+      }),
+    })
 
     renderPanel()
 
@@ -970,7 +979,159 @@ describe('FuturesKeeperLivePanel', () => {
     })
     await userEvent.click(screen.getByTestId(`futures-keeper-close-${OPEN_ID}`))
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(/outcome is uncertain/i)
+    await waitFor(() => expect(close).toHaveBeenCalledTimes(1))
+    expect(await screen.findByRole('status')).toHaveTextContent(
+      new RegExp(`Close request ${CLOSE_ID} accepted`)
+    )
+  })
+
+  it('allows a reduce-only close when the saved close journal is unreadable', async () => {
+    localStorage.setItem(
+      `snapper:futures-keeper:attempt:v1:${OWNER_USER.public_id}:close:${OPEN_ID}`,
+      '{malformed'
+    )
+    vi.spyOn(keeperApi, 'getFuturesKeeperOwnerState').mockResolvedValue(
+      makeState({ active_requests: [makeRequest()] })
+    )
+    const close = vi.spyOn(keeperApi, 'submitFuturesKeeperLiveClose').mockResolvedValue({
+      request: makeRequest({
+        public_id: CLOSE_ID,
+        action: 'close',
+        parent_open_public_id: OPEN_ID,
+        side: null,
+        size: null,
+        status: 'queued',
+      }),
+    })
+
+    renderPanel()
+
+    const checkbox = await screen.findByLabelText(new RegExp(`closing open .* ${OPEN_ID}`))
+
+    expect(checkbox).toBeEnabled()
+    expect(screen.queryByText(/outcome is uncertain/i)).not.toBeInTheDocument()
+    await userEvent.click(checkbox)
+    await userEvent.click(screen.getByTestId(`futures-keeper-close-${OPEN_ID}`))
+
+    await waitFor(() => expect(close).toHaveBeenCalledTimes(1))
+  })
+
+  it('refuses a new close if another readable close attempt appears in storage before dispatch', async () => {
+    vi.spyOn(keeperApi, 'getFuturesKeeperOwnerState').mockResolvedValue(
+      makeState({ active_requests: [makeRequest()] })
+    )
+    const close = vi.spyOn(keeperApi, 'submitFuturesKeeperLiveClose')
+
+    renderPanel()
+
+    await userEvent.click(await screen.findByLabelText(new RegExp(`closing open .* ${OPEN_ID}`)))
+    localStorage.setItem(
+      `snapper:futures-keeper:attempt:v1:${OWNER_USER.public_id}:close:${OPEN_ID}`,
+      JSON.stringify({
+        binding: {
+          wallet_public_id: WALLET_ID,
+          native_account_id: 'kf-native-uid-1',
+          environment: 'production',
+          credential_public_id: CREDENTIAL_ID,
+          credential_timestamp: '2026-12-29T01:00:00Z',
+          identity_proof_public_id: PROOF_ID,
+        },
+        body: {
+          wallet_public_id: WALLET_ID,
+          parent_open_public_id: OPEN_ID,
+          idempotency_key: 'existing-close-key',
+          confirmed_close: true,
+        },
+        expires_at: '2026-12-29T04:02:00Z',
+      })
+    )
+    await userEvent.click(screen.getByTestId(`futures-keeper-close-${OPEN_ID}`))
+
+    await waitFor(() => expect(close).not.toHaveBeenCalled())
+  })
+
+  it('allows closing an open round under All wallets when state leaves binding null', async () => {
+    appState.currentWalletPublicId = null
+    vi.spyOn(keeperApi, 'getFuturesKeeperOwnerState').mockResolvedValue(
+      makeState({
+        binding: null,
+        binding_error: 'Multiple verified live futures wallets found',
+        active_requests: [makeRequest({ status: 'open', close_blocked: false })],
+      })
+    )
+    const close = vi.spyOn(keeperApi, 'submitFuturesKeeperLiveClose').mockResolvedValue({
+      request: makeRequest({
+        public_id: CLOSE_ID,
+        action: 'close',
+        parent_open_public_id: OPEN_ID,
+        side: null,
+        size: null,
+        status: 'queued',
+      }),
+    })
+
+    renderPanel()
+
+    const checkbox = await screen.findByLabelText(new RegExp(`closing open .* ${OPEN_ID}`))
+
+    expect(checkbox).toBeEnabled()
+    expect(
+      screen.queryByText(/verified credential for the original account and environment/i)
+    ).not.toBeInTheDocument()
+    await userEvent.click(checkbox)
+    await userEvent.click(screen.getByTestId(`futures-keeper-close-${OPEN_ID}`))
+
+    await waitFor(() => expect(close).toHaveBeenCalledTimes(1))
+    expect(close.mock.calls[0]?.[0].wallet_public_id).toBe(WALLET_ID)
+  })
+
+  it('keeps close disabled when a non-null binding belongs to a different account', async () => {
+    vi.spyOn(keeperApi, 'getFuturesKeeperOwnerState').mockResolvedValue(
+      makeState({
+        active_requests: [makeRequest({ native_account_id: 'other-native-uid' })],
+      })
+    )
+
+    renderPanel()
+
+    expect(
+      await screen.findByText(/verified credential for the original account and environment/i)
+    ).toBeInTheDocument()
+    expect(screen.getByTestId(`futures-keeper-close-${OPEN_ID}`)).toBeDisabled()
+  })
+
+  it('does not claim outcome is uncertain when open or close fails before dispatch', async () => {
+    vi.spyOn(keeperApi, 'getFuturesKeeperOwnerState').mockResolvedValue(
+      makeState({ active_requests: [makeRequest()] })
+    )
+    vi.spyOn(keeperApi, 'prepareFuturesKeeperLiveOpen').mockRejectedValueOnce(
+      new APIError('unavailable', 503, 'Service Unavailable', {
+        error_code: 'request_outcome_unknown',
+      })
+    )
+    vi.spyOn(keeperApi, 'prepareFuturesKeeperLiveClose').mockRejectedValueOnce(
+      new TypeError('Failed to fetch')
+    )
+    const open = vi.spyOn(keeperApi, 'submitFuturesKeeperLiveOpen')
+    const close = vi.spyOn(keeperApi, 'submitFuturesKeeperLiveClose')
+
+    renderPanel()
+
+    await userEvent.type(await screen.findByLabelText('Reference Price (USD)'), '3000')
+    await userEvent.click(screen.getByLabelText(/real-money live Kraken Futures order/i))
+    await userEvent.click(screen.getByTestId('futures-keeper-open-submit'))
+
+    expect(
+      await screen.findByText('Request refused (request_outcome_unknown).')
+    ).toBeInTheDocument()
+    expect(screen.queryByText(/outcome is uncertain/i)).not.toBeInTheDocument()
+    expect(open).not.toHaveBeenCalled()
+
+    await userEvent.click(screen.getByLabelText(new RegExp(`closing open .* ${OPEN_ID}`)))
+    await userEvent.click(screen.getByTestId(`futures-keeper-close-${OPEN_ID}`))
+
+    expect(await screen.findByText('Request refused (unknown).')).toBeInTheDocument()
+    expect(screen.queryByText(/outcome is uncertain/i)).not.toBeInTheDocument()
     expect(close).not.toHaveBeenCalled()
   })
 

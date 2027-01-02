@@ -57,6 +57,7 @@ describe('the Futures keeper attempt journal', () => {
     act(() => {
       expect(first.result.current.begin(attempt)).toBe(true)
       expect(other.result.current.begin(attempt)).toBe(false)
+      expect(first.result.current.attemptWrite(attempt)).toBe('conflict')
     })
     expect(other.result.current.attempt).toEqual(attempt)
 
@@ -82,6 +83,7 @@ describe('the Futures keeper attempt journal', () => {
 
       expect(result.current.available).toBe(false)
       act(() => {
+        expect(result.current.attemptWrite(attempt)).toBe('unavailable')
         expect(result.current.begin(attempt)).toBe(false)
       })
     }
