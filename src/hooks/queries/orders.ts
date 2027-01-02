@@ -10,6 +10,7 @@ import {
   createOrder,
   cancelOrder,
 } from '../../lib/api/orders'
+import { APIError } from '../../lib/api/error'
 import { useAppStore } from '../../stores/app'
 import { useAuth } from '../../stores/auth'
 import { safeOrderFromAPI, safeExecutionFromAPI } from '../../lib/transforms'
@@ -35,6 +36,11 @@ const ORDER_GROUP_STATUS_SET: ReadonlySet<string> = new Set(ORDER_GROUP_STATUSES
 function isOrderGroupStatus(status: string): status is OrderGroupStatus {
   return ORDER_GROUP_STATUS_SET.has(status)
 }
+
+const ORDERS_FALLBACK_POLL_MS = 30_000
+
+const isForbiddenError = (error: unknown): boolean =>
+  error instanceof APIError && error.status === 403
 
 function createEmptyOrderGroups(): GroupedOrders {
   return {
@@ -63,7 +69,8 @@ export const useOrders = (filters?: { symbol?: string; limit?: number; offset?: 
     queryFn: () => getOrders(filters?.symbol, filters?.limit, filters?.offset),
     select: selectOrders,
     enabled: isAuthenticated && hasPermission(Permission.READ_ORDERS),
-    refetchInterval: asOf ? false : 5_000,
+    refetchInterval: query =>
+      asOf || isForbiddenError(query.state.error) ? false : ORDERS_FALLBACK_POLL_MS,
     throwOnError: false,
   })
 }
@@ -156,7 +163,8 @@ export const useExecutions = (filters?: { limit?: number }) => {
     queryFn: () => getExecutions(filters?.limit),
     select: selectExecutions,
     enabled: isAuthenticated && hasPermission(Permission.READ_ORDERS),
-    refetchInterval: asOf ? false : 5_000,
+    refetchInterval: query =>
+      asOf || isForbiddenError(query.state.error) ? false : ORDERS_FALLBACK_POLL_MS,
     throwOnError: false,
   })
 }

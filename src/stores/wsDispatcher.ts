@@ -44,7 +44,13 @@ import {
   executionDataFromEnvelope,
   signalDataFromEnvelope,
 } from '../lib/transforms'
-import { queryKeys } from '../hooks/queries/keys'
+import {
+  isLiveScopedExecutionsKey,
+  isLiveScopedOrdersKey,
+  isLiveScopedSignalsKey,
+  queryKeys,
+  type ActiveTradeQueryScope,
+} from '../hooks/queries/keys'
 import { fenceLiveHaltReads, syncLiveHaltQueryEpoch } from '../lib/liveSafetyFence'
 
 export type AiReviewActivityFrame =
@@ -134,6 +140,43 @@ interface DispatcherConfig {
 interface ProcessSummarySignatureEntry {
   signature: string
   lastSeenMs: number
+}
+
+type CachedListOrEnvelope<T> = T[] | { payload: T[]; count?: number }
+
+function readActiveTradeQueryScope(): ActiveTradeQueryScope {
+  const state = useAppStore.getState() as {
+    currentOperatorPublicId?: string | null
+    currentWalletPublicId?: string | null
+  }
+
+  return {
+    operatorPublicId: state.currentOperatorPublicId ?? null,
+    walletPublicId: state.currentWalletPublicId ?? null,
+  }
+}
+
+function readCachedListItems<T>(entry: CachedListOrEnvelope<T> | undefined): T[] | null {
+  if (Array.isArray(entry)) return entry
+
+  if (entry !== null && typeof entry === 'object' && Array.isArray(entry.payload)) {
+    return entry.payload
+  }
+
+  return null
+}
+
+function writeCachedListItems<T>(
+  existing: CachedListOrEnvelope<T>,
+  items: T[]
+): CachedListOrEnvelope<T> {
+  if (Array.isArray(existing)) return items
+
+  return {
+    ...existing,
+    payload: items,
+    ...(typeof existing.count === 'number' ? { count: items.length } : {}),
+  }
 }
 
 const DEFAULT_MAX_CANDLES = 100
@@ -445,11 +488,12 @@ export class WSDispatcher {
   }
   private mergeOrderIntoCache(envelope: OrderData): void {
     this.invalidateActive(queryKeys.positionsAll)
+    const scope = readActiveTradeQueryScope()
     const queries = this.queryClient
-      .getQueriesData<OrderData[]>({ queryKey: ['orders'] })
-      .filter(([key]) => key[key.length - 1] === null)
+      .getQueriesData<CachedListOrEnvelope<OrderData>>({ queryKey: ['orders'] })
+      .filter(([key]) => isLiveScopedOrdersKey(key, scope))
 
-    if (queries.every(([, data]) => !data)) {
+    if (queries.every(([, data]) => readCachedListItems(data) === null)) {
       if (this.orderBuffer) {
         this.orderBuffer.push(envelope)
       }
@@ -460,28 +504,35 @@ export class WSDispatcher {
     const data = orderDataFromEnvelope(envelope)
 
     for (const [queryKey, existing] of queries) {
-      if (!existing) continue
+      const items = readCachedListItems(existing)
 
-      const idx = existing.findIndex(o => o.client_order_id === data.client_order_id)
+      if (items === null) continue
+
+      const envelopeOrList = existing as CachedListOrEnvelope<OrderData>
+      const idx = items.findIndex(o => o.client_order_id === data.client_order_id)
 
       if (idx >= 0) {
-        const updated = [...existing]
+        const updated = [...items]
 
         updated[idx] = data
-        this.queryClient.setQueryData<OrderData[]>(queryKey, updated)
+        this.queryClient.setQueryData(queryKey, writeCachedListItems(envelopeOrList, updated))
       } else {
-        this.queryClient.setQueryData<OrderData[]>(queryKey, [data, ...existing])
+        this.queryClient.setQueryData(
+          queryKey,
+          writeCachedListItems(envelopeOrList, [data, ...items])
+        )
       }
     }
   }
   private mergeExecutionIntoCache(envelope: ExecutionData): void {
     this.invalidateActive(queryKeys.positionsAll)
     this.invalidateActive(queryKeys.trailingStopAll)
+    const scope = readActiveTradeQueryScope()
     const queries = this.queryClient
-      .getQueriesData<ExecutionData[]>({ queryKey: ['executions'] })
-      .filter(([key]) => key[key.length - 1] === null)
+      .getQueriesData<CachedListOrEnvelope<ExecutionData>>({ queryKey: ['executions'] })
+      .filter(([key]) => isLiveScopedExecutionsKey(key, scope))
 
-    if (queries.every(([, data]) => !data)) {
+    if (queries.every(([, data]) => readCachedListItems(data) === null)) {
       if (this.executionBuffer) {
         this.executionBuffer.push(envelope)
       }
@@ -492,21 +543,27 @@ export class WSDispatcher {
     const data = executionDataFromEnvelope(envelope)
 
     for (const [queryKey, existing] of queries) {
-      if (!existing) continue
+      const items = readCachedListItems(existing)
 
-      const isDuplicate = existing.some(e => e.public_id === data.public_id)
+      if (items === null) continue
+
+      const isDuplicate = items.some(e => e.public_id === data.public_id)
 
       if (!isDuplicate) {
-        this.queryClient.setQueryData<ExecutionData[]>(queryKey, [data, ...existing])
+        this.queryClient.setQueryData(
+          queryKey,
+          writeCachedListItems(existing as CachedListOrEnvelope<ExecutionData>, [data, ...items])
+        )
       }
     }
   }
   private mergeSignalIntoCache(envelope: SignalData): void {
+    const scope = readActiveTradeQueryScope()
     const queries = this.queryClient
-      .getQueriesData<SignalData[]>({ queryKey: ['signals'] })
-      .filter(([key]) => key[key.length - 1] === null)
+      .getQueriesData<CachedListOrEnvelope<SignalData>>({ queryKey: ['signals'] })
+      .filter(([key]) => isLiveScopedSignalsKey(key, scope))
 
-    if (queries.every(([, data]) => !data)) {
+    if (queries.every(([, data]) => readCachedListItems(data) === null)) {
       if (this.signalBuffer) {
         this.signalBuffer.push(envelope)
       }
@@ -517,9 +574,11 @@ export class WSDispatcher {
     const data = signalDataFromEnvelope(envelope)
 
     for (const [queryKey, existing] of queries) {
-      if (!existing) continue
+      const items = readCachedListItems(existing)
 
-      const isDuplicate = existing.some(
+      if (items === null) continue
+
+      const isDuplicate = items.some(
         s =>
           s.strategy_name === data.strategy_name &&
           s.fired_at === data.fired_at &&
@@ -528,7 +587,10 @@ export class WSDispatcher {
       )
 
       if (!isDuplicate) {
-        this.queryClient.setQueryData<SignalData[]>(queryKey, [data, ...existing])
+        this.queryClient.setQueryData(
+          queryKey,
+          writeCachedListItems(existing as CachedListOrEnvelope<SignalData>, [data, ...items])
+        )
       }
     }
   }
