@@ -98,18 +98,21 @@ const useAttemptJournal = <Body extends KeeperBody>(
   const [journal, setJournal] = useState(() => readJournal(key, schema))
   const submitting = useRef(false)
 
-  const begin = (candidate: Attempt<Body>): boolean => {
-    if (submitting.current) return false
+  const attemptWrite = (candidate: Attempt<Body>): 'started' | 'unavailable' | 'conflict' => {
+    if (submitting.current) return 'conflict'
 
     const existing = readJournal(key, schema)
 
-    if (
-      !existing.available ||
-      existing.attempt?.body.idempotency_key !== journal.attempt?.body.idempotency_key
-    ) {
+    if (!existing.available) {
       setJournal(existing)
 
-      return false
+      return 'unavailable'
+    }
+
+    if (existing.attempt?.body.idempotency_key !== journal.attempt?.body.idempotency_key) {
+      setJournal(existing)
+
+      return 'conflict'
     }
 
     try {
@@ -121,7 +124,7 @@ const useAttemptJournal = <Body extends KeeperBody>(
       ) {
         setJournal(existing)
 
-        return false
+        return 'conflict'
       }
 
       const attempt = existing.attempt ?? validated
@@ -130,13 +133,15 @@ const useAttemptJournal = <Body extends KeeperBody>(
       submitting.current = true
       setJournal({ available: true, attempt })
 
-      return true
+      return 'started'
     } catch {
       setJournal(UNAVAILABLE)
 
-      return false
+      return 'unavailable'
     }
   }
+
+  const begin = (candidate: Attempt<Body>): boolean => attemptWrite(candidate) === 'started'
 
   const end = (candidate: Attempt<Body>, resolved: boolean): void => {
     try {
@@ -154,7 +159,7 @@ const useAttemptJournal = <Body extends KeeperBody>(
     }
   }
 
-  return { ...journal, begin, end }
+  return { ...journal, begin, attemptWrite, end }
 }
 
 export const useFuturesKeeperOpenAttempt = (ownerId: string) =>
