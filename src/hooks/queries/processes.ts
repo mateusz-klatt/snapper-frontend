@@ -84,8 +84,8 @@ export const useStartProcessByName = () => {
         ...(mode === undefined ? {} : { mode }),
         ...(parameters === undefined ? {} : { parameters }),
       }),
-    retry: 2,
-    retryDelay: attemptIndex => Math.min(1000 * 2 ** attemptIndex, 30000),
+    retry: false,
+    networkMode: 'always',
     onSuccess: (_data, variables) => invalidateProcessLifecycle(queryClient, variables),
   })
 }

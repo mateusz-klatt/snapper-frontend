@@ -272,23 +272,37 @@ describe('processes queries', () => {
         parameters: { key: 'value' },
       })
     })
-    it('uses exponential retryDelay', async () => {
+    it('sends a failed start request once without automatic retry or offline replay', async (): Promise<void> => {
+      const wasOnline = onlineManager.isOnline()
+      const failure = new APIError('Gateway Timeout', 504, 'Gateway Timeout')
+      const start = vi.mocked(startProcessByName).mockRejectedValueOnce(failure)
       const { queryClient, wrapper } = createWrapperWithClient()
-      const { result } = renderHook(() => useStartProcessByName(), { wrapper })
 
-      await act(async () => {
-        await result.current.mutateAsync({ name: 'collector' })
-      })
-      const mutation = queryClient.getMutationCache().getAll()[0]
+      onlineManager.setOnline(false)
 
-      expect(mutation).toBeDefined()
-      const retryDelay = mutation?.options.retryDelay
+      try {
+        const { result } = renderHook(() => useStartProcessByName(), { wrapper })
 
-      expect(retryDelay).toEqual(expect.any(Function))
+        await expect(
+          act(async () => {
+            await result.current.mutateAsync({ name: 'collector' })
+          })
+        ).rejects.toBe(failure)
 
-      if (typeof retryDelay === 'function') {
-        expect(retryDelay(0, new Error('test'))).toBe(1000)
-        expect(retryDelay(5, new Error('test'))).toBe(30000)
+        const mutation = queryClient.getMutationCache().getAll()[0]
+
+        expect(mutation?.options.retry).toBe(false)
+        expect(mutation?.options.networkMode).toBe('always')
+        expect(result.current.isPaused).toBe(false)
+        expect(start).toHaveBeenCalledExactlyOnceWith('collector', {})
+
+        await act(async () => {
+          onlineManager.setOnline(true)
+          await queryClient.resumePausedMutations()
+        })
+        expect(start).toHaveBeenCalledTimes(1)
+      } finally {
+        onlineManager.setOnline(wasOnline)
       }
     })
   })
