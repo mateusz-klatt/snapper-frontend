@@ -2378,6 +2378,7 @@ export type Components = {
             instrument_resolved: boolean;
             instrument_kind: string | null;
             expiry_at: string | null;
+            supports_margin?: boolean | null | undefined;
         };
         InstrumentDetailListResponse: {
             type: "instrument_detail_list";

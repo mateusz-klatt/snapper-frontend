@@ -60,6 +60,7 @@ type MockInstrumentRow = {
   instrument_public_id?: string
   instrument_resolved?: boolean
   instrument_kind?: string
+  supports_margin?: boolean | null
 }
 
 type MockInstrumentCatalog = { payload: MockInstrumentRow[]; isError?: boolean }
@@ -73,8 +74,8 @@ const mockHookState: {
   exchanges: { payload: ['kraken', 'walutomat'] },
   instruments: {
     payload: [
-      { symbol: 'BTC-USD', can_trade: true },
-      { symbol: 'ETH-USD', can_trade: true },
+      { symbol: 'BTC-USD', can_trade: true, supports_margin: true },
+      { symbol: 'ETH-USD', can_trade: true, supports_margin: true },
     ],
   },
   instrumentsByExchange: undefined,
@@ -1554,7 +1555,9 @@ describe('NewOrderModal', () => {
   it('does not advertise margin or add leverage fields to an xStock order', async () => {
     const previous = mockHookState.instruments
 
-    mockHookState.instruments = { payload: [{ symbol: 'NVDAx-EUR', can_trade: true }] }
+    mockHookState.instruments = {
+      payload: [{ symbol: 'NVDAx-EUR', can_trade: true, supports_margin: false }],
+    }
 
     try {
       render(<NewOrderModal open={true} onClose={vi.fn()} />, { wrapper: createWrapper() })
@@ -1571,6 +1574,58 @@ describe('NewOrderModal', () => {
       mockHookState.instruments = previous
     }
   })
+
+  it.each([false, null, undefined] as const)(
+    'hides Leverage on live Kraken Spot when supports_margin is %s and clears prefilled modifiers (#788)',
+    async supportsMargin => {
+      const previous = mockHookState.instruments
+
+      mockHookState.instruments = {
+        payload: [
+          {
+            symbol: 'NVDAx-EUR',
+            can_trade: true,
+            instrument_public_id: 'inst-nvdax',
+            instrument_kind: 'spot',
+            ...(supportsMargin === undefined ? {} : { supports_margin: supportsMargin }),
+          },
+        ],
+      }
+      mockMutateAsync.mockResolvedValueOnce({})
+
+      try {
+        render(
+          <NewOrderModal
+            open={true}
+            onClose={vi.fn()}
+            initialValues={{
+              exchange: 'kraken',
+              instrumentSymbol: 'NVDAx-EUR',
+              instrumentPublicId: 'inst-nvdax',
+              walletPublicId: 'wallet-1',
+              side: 'buy',
+              orderType: 'limit',
+              quantity: '1',
+              leverage: 2,
+              reduceOnly: true,
+            }}
+          />,
+          { wrapper: createWrapper() }
+        )
+        expect(screen.queryByLabelText('Leverage')).not.toBeInTheDocument()
+        expect(screen.queryByRole('checkbox', { name: 'Reduce Only' })).not.toBeInTheDocument()
+        fireEvent.change(screen.getByLabelText('Price'), { target: { value: '100' } })
+        await confirmOrder()
+        const body = mockMutateAsync.mock.calls[0]?.[0] as Record<string, unknown>
+
+        expect(body.instrument).toBe('NVDAx-EUR')
+        expect(body).not.toHaveProperty('leverage')
+        expect(body).not.toHaveProperty('reduce_only')
+      } finally {
+        mockHookState.instruments = previous
+      }
+    }
+  )
 
   it('defaults to the active live wallet and live mode on open without an editable mode select', async () => {
     mockMutateAsync.mockResolvedValueOnce({})
@@ -1858,7 +1913,9 @@ describe('NewOrderModal', () => {
         const previous = mockHookState.instruments
 
         mockHookState.instruments = {
-          payload: [{ symbol: 'BTC-USD', can_trade: true, instrument_kind: 'spot' }],
+          payload: [
+            { symbol: 'BTC-USD', can_trade: true, instrument_kind: 'spot', supports_margin: true },
+          ],
         }
         mockMutateAsync.mockResolvedValueOnce({})
 
@@ -1943,8 +2000,13 @@ describe('NewOrderModal', () => {
 
       mockHookState.instruments = {
         payload: [
-          { symbol: 'BTC-USD', can_trade: true, instrument_kind: 'spot' },
-          { symbol: 'NVDAx-USD', can_trade: false, instrument_kind: 'spot' },
+          { symbol: 'BTC-USD', can_trade: true, instrument_kind: 'spot', supports_margin: true },
+          {
+            symbol: 'NVDAx-USD',
+            can_trade: false,
+            instrument_kind: 'spot',
+            supports_margin: false,
+          },
         ],
       }
 
@@ -2040,12 +2102,14 @@ describe('NewOrderModal', () => {
             can_trade: true,
             instrument_public_id: 'inst-btc',
             instrument_kind: 'spot',
+            supports_margin: true,
           },
           {
             symbol: 'ETH-USD',
             can_trade: true,
             instrument_public_id: 'inst-eth',
             instrument_kind: 'spot',
+            supports_margin: true,
           },
         ],
       }
