@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures-ը չի ընդունում լծակ առանձին պատվերների վրա։ Կրկին ուղարկեք առանց լծակի՝ հաշվի լծակի կարգավորումը կիրառելու համար։",
       "postOnlyOrderTypeUnsupported": "«Միայն մեյքեր»-ը այս բորսայում գործում է միայն սպասող պատվերների համար։ Անցեք լիմիտային պատվերի կամ անջատեք «Միայն մեյքեր»-ը։",
       "reduceOnlyRequiresMargin": "Kraken Spot-ում «Միայն նվազեցնել»-ը գործում է միայն լծակով մարժինալ պատվերների համար։ Ընտրեք 2x լծակ կամ անջատեք «Միայն նվազեցնել»-ը։",
-      "tokenizedCashOrderOnly": "Տոկենացված սպոտ ակտիվները աջակցում են միայն կանխիկ պատվերներ։ Այս պատվերը տեղադրելու համար հեռացրեք լծակը և «Միայն նվազեցնել»-ը։"
+      "tokenizedCashOrderOnly": "Տոկենացված սպոտ ակտիվները աջակցում են միայն կանխիկ պատվերներ։ Այս պատվերը տեղադրելու համար հեռացրեք լծակը և «Միայն նվազեցնել»-ը։",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "Առանց լծակի"

@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures は個別注文でのレバレッジ指定に対応していません。アカウントの銘柄レバレッジ設定を使うため、レバレッジなしで再送信してください。",
       "postOnlyOrderTypeUnsupported": "この取引所では「ポストオンリー」は板に乗る注文種別にのみ適用されます。指値注文に切り替えるか、「ポストオンリー」をオフにしてください。",
       "reduceOnlyRequiresMargin": "Kraken Spot の「決済専用」はレバレッジ付き信用注文にのみ適用されます。2x レバレッジを選択するか、「決済専用」をオフにしてください。",
-      "tokenizedCashOrderOnly": "トークン化現物資産は現物注文のみ対応しています。この注文を出すにはレバレッジと「決済専用」を外してください。"
+      "tokenizedCashOrderOnly": "トークン化現物資産は現物注文のみ対応しています。この注文を出すにはレバレッジと「決済専用」を外してください。",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "レバレッジなし"

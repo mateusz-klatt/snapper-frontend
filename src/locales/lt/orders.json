@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures nepriima sverto atskiruose pavedimuose. Pateikite be sverto, kad būtų taikomas paskyros simbolio sverto nustatymas.",
       "postOnlyOrderTypeUnsupported": "«Tik maker» šioje biržoje taikoma tik knygoje laukiantiems pavedimams. Perjunkite į ribinį pavedimą arba išjunkite «Tik maker».",
       "reduceOnlyRequiresMargin": "«Tik mažinimas» Kraken Spot taikoma tik maržos pavedimams su svertu. Pasirinkite 2x svertą arba išjunkite «Tik mažinimas».",
-      "tokenizedCashOrderOnly": "Tokenizuotas spot turtas palaiko tik grynųjų pavedimus. Norėdami pateikti šį pavedimą, pašalinkite svertą ir «Tik mažinimas»."
+      "tokenizedCashOrderOnly": "Tokenizuotas spot turtas palaiko tik grynųjų pavedimus. Norėdami pateikti šį pavedimą, pašalinkite svertą ir «Tik mažinimas».",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "Be sverto"

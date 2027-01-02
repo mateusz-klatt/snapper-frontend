@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures does not take leverage on individual orders. Resubmit without leverage to use the symbol's account leverage preference.",
       "postOnlyOrderTypeUnsupported": "Maker-only applies only to resting order types on this exchange. Switch to a limit order or turn off Maker only.",
       "reduceOnlyRequiresMargin": "Reduce Only on Kraken Spot applies only to leveraged margin orders. Select 2x leverage or turn off Reduce Only.",
-      "tokenizedCashOrderOnly": "Tokenized spot assets support cash orders only. Remove leverage and Reduce Only to place this order."
+      "tokenizedCashOrderOnly": "Tokenized spot assets support cash orders only. Remove leverage and Reduce Only to place this order.",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "No leverage"

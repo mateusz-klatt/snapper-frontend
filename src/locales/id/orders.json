@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures tidak menerima leverage pada pesanan individual. Kirim ulang tanpa leverage untuk memakai preferensi leverage akun simbol tersebut.",
       "postOnlyOrderTypeUnsupported": "«Hanya maker» hanya berlaku untuk jenis pesanan yang menunggu di buku pesanan bursa ini. Beralih ke pesanan limit atau matikan «Hanya maker».",
       "reduceOnlyRequiresMargin": "«Hanya mengurangi posisi» di Kraken Spot hanya berlaku untuk pesanan margin ber-leverage. Pilih leverage 2x atau matikan «Hanya mengurangi posisi».",
-      "tokenizedCashOrderOnly": "Aset spot ter-tokenisasi hanya mendukung pesanan tunai. Hapus leverage dan «Hanya mengurangi posisi» untuk menempatkan pesanan ini."
+      "tokenizedCashOrderOnly": "Aset spot ter-tokenisasi hanya mendukung pesanan tunai. Hapus leverage dan «Hanya mengurangi posisi» untuk menempatkan pesanan ini.",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "Tanpa leverage"

@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures không nhận đòn bẩy trên từng lệnh riêng lẻ. Gửi lại không có đòn bẩy để dùng thiết lập đòn bẩy theo tài khoản của mã đó.",
       "postOnlyOrderTypeUnsupported": "«Chỉ maker» chỉ áp dụng cho các loại lệnh chờ trên sàn này. Chuyển sang lệnh giới hạn hoặc tắt «Chỉ maker».",
       "reduceOnlyRequiresMargin": "«Chỉ giảm vị thế» trên Kraken Spot chỉ áp dụng cho lệnh ký quỹ có đòn bẩy. Chọn đòn bẩy 2x hoặc tắt «Chỉ giảm vị thế».",
-      "tokenizedCashOrderOnly": "Tài sản giao ngay mã hóa chỉ hỗ trợ lệnh tiền mặt. Hãy bỏ đòn bẩy và «Chỉ giảm vị thế» để đặt lệnh này."
+      "tokenizedCashOrderOnly": "Tài sản giao ngay mã hóa chỉ hỗ trợ lệnh tiền mặt. Hãy bỏ đòn bẩy và «Chỉ giảm vị thế» để đặt lệnh này.",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "Không đòn bẩy"

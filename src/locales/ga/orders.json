@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Ní ghlacann Kraken Futures le giaráil ar orduithe aonair. Seol arís gan ghiaráil chun rogha giarála an tsiombail sa chuntas a úsáid.",
       "postOnlyOrderTypeUnsupported": "Ní bhaineann «Orduithe maker amháin» ach le horduithe sa leabhar ar an malartán seo. Athraigh go hordú teorann nó múch «Orduithe maker amháin».",
       "reduceOnlyRequiresMargin": "Ní bhaineann «Laghdú Amháin» ar Kraken Spot ach le horduithe corrlaigh giaráilte. Roghnaigh giaráil 2x nó múch «Laghdú Amháin».",
-      "tokenizedCashOrderOnly": "Ní thacaíonn sócmhainní spot tocanaithe ach le horduithe airgid thirim. Bain giaráil agus «Laghdú Amháin» chun an t-ordú seo a chur."
+      "tokenizedCashOrderOnly": "Ní thacaíonn sócmhainní spot tocanaithe ach le horduithe airgid thirim. Bain giaráil agus «Laghdú Amháin» chun an t-ordú seo a chur.",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "Gan ghiaráil"

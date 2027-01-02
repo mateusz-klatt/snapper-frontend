@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures godtar ikke giring på enkeltordrer. Send inn på nytt uten giring for å bruke kontoens giringsvalg for symbolet.",
       "postOnlyOrderTypeUnsupported": "«Kun maker» gjelder bare for hvilende ordretyper på denne børsen. Bytt til en limitordre eller slå av «Kun maker».",
       "reduceOnlyRequiresMargin": "«Kun posisjonsreduksjon» på Kraken Spot gjelder bare for girede marginordrer. Velg 2x giring eller slå av «Kun posisjonsreduksjon».",
-      "tokenizedCashOrderOnly": "Tokeniserte spot-eiendeler støtter bare kontantordrer. Fjern giring og «Kun posisjonsreduksjon» for å legge inn ordren."
+      "tokenizedCashOrderOnly": "Tokeniserte spot-eiendeler støtter bare kontantordrer. Fjern giring og «Kun posisjonsreduksjon» for å legge inn ordren.",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "Ingen giring"

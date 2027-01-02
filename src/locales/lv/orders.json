@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures nepieņem sviras efektu atsevišķos rīkojumos. Iesniedziet bez sviras efekta, lai izmantotu konta simbola sviras iestatījumu.",
       "postOnlyOrderTypeUnsupported": "«Tikai maker» šajā biržā attiecas tikai uz gaidīšanas rīkojumiem. Pārslēdzieties uz limita rīkojumu vai izslēdziet «Tikai maker».",
       "reduceOnlyRequiresMargin": "«Tikai samazināt» Kraken Spot attiecas tikai uz maržas rīkojumiem ar sviras efektu. Izvēlieties 2x sviru vai izslēdziet «Tikai samazināt».",
-      "tokenizedCashOrderOnly": "Tokenizēti spot aktīvi atbalsta tikai naudas rīkojumus. Lai iesniegtu šo rīkojumu, noņemiet sviras efektu un «Tikai samazināt»."
+      "tokenizedCashOrderOnly": "Tokenizēti spot aktīvi atbalsta tikai naudas rīkojumus. Lai iesniegtu šo rīkojumu, noņemiet sviras efektu un «Tikai samazināt».",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "Bez sviras"

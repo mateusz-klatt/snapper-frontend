@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures haikubali kiinua mtaji kwenye oda za binafsi. Tuma tena bila kiinua mtaji ili kutumia mpangilio wa kiinua mtaji wa akaunti kwa ishara hiyo.",
       "postOnlyOrderTypeUnsupported": "«Maker pekee» inatumika tu kwa oda zinazosubiri kwenye kitabu cha soko hili. Badilisha kwenda oda ya kikomo au zima «Maker pekee».",
       "reduceOnlyRequiresMargin": "«Punguza Tu» kwenye Kraken Spot inatumika tu kwa oda za margin zenye kiinua mtaji. Chagua kiinua mtaji 2x au zima «Punguza Tu».",
-      "tokenizedCashOrderOnly": "Mali za spot zilizotokenishwa zinakubali oda za taslimu pekee. Ondoa kiinua mtaji na «Punguza Tu» ili kuweka oda hii."
+      "tokenizedCashOrderOnly": "Mali za spot zilizotokenishwa zinakubali oda za taslimu pekee. Ondoa kiinua mtaji na «Punguza Tu» ili kuweka oda hii.",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "Hakuna kiinua mtaji"

@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures 不支援在單一訂單上指定槓桿。請在不設定槓桿的情況下重新送出，以使用帳戶中該交易對的槓桿偏好。",
       "postOnlyOrderTypeUnsupported": "在此交易所，「只做掛單」僅適用於掛入委託簿的訂單類型。請切換為限價單或關閉「只做掛單」。",
       "reduceOnlyRequiresMargin": "Kraken Spot 的「僅減倉」僅適用於帶槓桿的保證金訂單。請選擇 2x 槓桿或關閉「僅減倉」。",
-      "tokenizedCashOrderOnly": "代幣化現貨資產僅支援現金訂單。請移除槓桿和「僅減倉」後再送出此訂單。"
+      "tokenizedCashOrderOnly": "代幣化現貨資產僅支援現金訂單。請移除槓桿和「僅減倉」後再送出此訂單。",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "無槓桿"

@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures는 개별 주문에서 레버리지를 받지 않습니다. 계정의 심볼 레버리지 설정을 사용하려면 레버리지 없이 다시 제출하세요.",
       "postOnlyOrderTypeUnsupported": "이 거래소에서 «포스트 온리»는 호가창에 대기하는 주문 유형에만 적용됩니다. 지정가 주문으로 전환하거나 «포스트 온리»를 끄세요.",
       "reduceOnlyRequiresMargin": "Kraken Spot의 «리듀스 온리»는 레버리지 마진 주문에만 적용됩니다. 2x 레버리지를 선택하거나 «리듀스 온리»를 끄세요.",
-      "tokenizedCashOrderOnly": "토큰화 현물 자산은 현물 주문만 지원합니다. 이 주문을 넣으려면 레버리지와 «리듀스 온리»를 해제하세요."
+      "tokenizedCashOrderOnly": "토큰화 현물 자산은 현물 주문만 지원합니다. 이 주문을 넣으려면 레버리지와 «리듀스 온리»를 해제하세요.",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "레버리지 없음"

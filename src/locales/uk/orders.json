@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures не приймає плече в окремих ордерах. Надішліть без плеча, щоб застосувати налаштування плеча символу в акаунті.",
       "postOnlyOrderTypeUnsupported": "«Лише мейкер» на цій біржі діє лише для пасивних ордерів у книзі. Перемкніть на лімітний ордер або вимкніть «Лише мейкер».",
       "reduceOnlyRequiresMargin": "«Лише зменшення» на Kraken Spot діє лише для маржинальних ордерів із плечем. Оберіть плече 2x або вимкніть «Лише зменшення».",
-      "tokenizedCashOrderOnly": "Токенізовані спот-активи підтримують лише готівкові ордери. Приберіть плече та «Лише зменшення», щоб розмістити цей ордер."
+      "tokenizedCashOrderOnly": "Токенізовані спот-активи підтримують лише готівкові ордери. Приберіть плече та «Лише зменшення», щоб розмістити цей ордер.",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "Без плеча"

@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "A Kraken Futures nem fogad el tőkeáttételt egyedi megbízásokon. Küldje el tőkeáttétel nélkül a szimbólum fiókszintű beállításának használatához.",
       "postOnlyOrderTypeUnsupported": "A «Csak maker» ezen a tőzsdén csak ajánlati könyvben maradó megbízásokra érvényes. Váltson limit megbízásra, vagy kapcsolja ki a «Csak maker» opciót.",
       "reduceOnlyRequiresMargin": "A «Csak csökkentés» a Kraken Spoton csak tőkeáttételes margin megbízásoknál működik. Válasszon 2x tőkeáttételt, vagy kapcsolja ki a «Csak csökkentés» opciót.",
-      "tokenizedCashOrderOnly": "A tokenizált spot eszközök csak készpénzes megbízásokat támogatnak. A megbízás leadásához távolítsa el a tőkeáttételt és a «Csak csökkentés» opciót."
+      "tokenizedCashOrderOnly": "A tokenizált spot eszközök csak készpénzes megbízásokat támogatnak. A megbízás leadásához távolítsa el a tőkeáttételt és a «Csak csökkentés» opciót.",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "Tőkeáttétel nélkül"

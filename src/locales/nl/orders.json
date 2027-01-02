@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures accepteert geen hefboom op afzonderlijke orders. Dien opnieuw in zonder hefboom om de hefboomvoorkeur van het symbool op de rekening te gebruiken.",
       "postOnlyOrderTypeUnsupported": "«Alleen maker» geldt op deze beurs alleen voor rustende ordertypes. Schakel over naar een limietorder of zet «Alleen maker» uit.",
       "reduceOnlyRequiresMargin": "«Alleen reduceren» op Kraken Spot geldt alleen voor margeorders met hefboom. Kies 2x hefboom of zet «Alleen reduceren» uit.",
-      "tokenizedCashOrderOnly": "Getokeniseerde spot-activa ondersteunen alleen contante orders. Verwijder hefboom en «Alleen reduceren» om deze order te plaatsen."
+      "tokenizedCashOrderOnly": "Getokeniseerde spot-activa ondersteunen alleen contante orders. Verwijder hefboom en «Alleen reduceren» om deze order te plaatsen.",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "Geen hefboom"

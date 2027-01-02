@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "لا تقبل Kraken Futures الرافعة المالية على الأوامر الفردية. أعد الإرسال بدون رافعة لاستخدام تفضيل رافعة الرمز في الحساب.",
       "postOnlyOrderTypeUnsupported": "ينطبق خيار «صانع سيولة فقط» على الأوامر المعلّقة فقط في هذه المنصة. بدّل إلى أمر محدّد أو أوقف «صانع سيولة فقط».",
       "reduceOnlyRequiresMargin": "ينطبق خيار «تقليل فقط» في Kraken Spot على أوامر الهامش ذات الرافعة فقط. اختر رافعة 2x أو أوقف «تقليل فقط».",
-      "tokenizedCashOrderOnly": "تدعم الأصول الفورية المرمّزة أوامر النقد فقط. أزل الرافعة وخيار «تقليل فقط» لتنفيذ هذا الأمر."
+      "tokenizedCashOrderOnly": "تدعم الأصول الفورية المرمّزة أوامر النقد فقط. أزل الرافعة وخيار «تقليل فقط» لتنفيذ هذا الأمر.",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "بدون رافعة"

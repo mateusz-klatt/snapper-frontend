@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures اهرم را روی سفارش‌های منفرد نمی‌پذیرد. بدون اهرم دوباره ارسال کنید تا تنظیم اهرم نماد در حساب اعمال شود.",
       "postOnlyOrderTypeUnsupported": "گزینه «فقط میکر» در این صرافی فقط برای سفارش‌های ماندگار در دفتر سفارش اعمال می‌شود. نوع را به محدود تغییر دهید یا «فقط میکر» را خاموش کنید.",
       "reduceOnlyRequiresMargin": "گزینه «فقط کاهش» در Kraken Spot فقط برای سفارش‌های مارجین اهرم‌دار اعمال می‌شود. اهرم 2x را انتخاب کنید یا «فقط کاهش» را خاموش کنید.",
-      "tokenizedCashOrderOnly": "دارایی‌های اسپات توکنیزه‌شده فقط سفارش‌های نقدی را پشتیبانی می‌کنند. برای ثبت این سفارش، اهرم و «فقط کاهش» را بردارید."
+      "tokenizedCashOrderOnly": "دارایی‌های اسپات توکنیزه‌شده فقط سفارش‌های نقدی را پشتیبانی می‌کنند. برای ثبت این سفارش، اهرم و «فقط کاهش» را بردارید.",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "بدون اهرم"

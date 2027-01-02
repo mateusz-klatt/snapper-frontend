@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures अलग-अलग ऑर्डर पर लीवरेज स्वीकार नहीं करता। खाते की सिंबल लीवरेज सेटिंग उपयोग करने के लिए बिना लीवरेज के फिर से सबमिट करें।",
       "postOnlyOrderTypeUnsupported": "इस एक्सचेंज पर «केवल मेकर» केवल रेस्टिंग ऑर्डर प्रकारों पर लागू होता है। लिमिट ऑर्डर चुनें या «केवल मेकर» बंद करें।",
       "reduceOnlyRequiresMargin": "Kraken Spot पर «केवल कमी» केवल लीवरेज्ड मार्जिन ऑर्डर पर लागू होती है। 2x लीवरेज चुनें या «केवल कमी» बंद करें।",
-      "tokenizedCashOrderOnly": "टोकनाइज़्ड स्पॉट एसेट केवल कैश ऑर्डर का समर्थन करते हैं। यह ऑर्डर देने के लिए लीवरेज और «केवल कमी» हटाएँ।"
+      "tokenizedCashOrderOnly": "टोकनाइज़्ड स्पॉट एसेट केवल कैश ऑर्डर का समर्थन करते हैं। यह ऑर्डर देने के लिए लीवरेज और «केवल कमी» हटाएँ।",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "कोई लीवरेज नहीं"

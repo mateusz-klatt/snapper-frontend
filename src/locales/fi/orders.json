@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures ei hyväksy vipuvaikutusta yksittäisissä toimeksiannoissa. Lähetä ilman vipuvaikutusta käyttääksesi tilin symbolikohtaista vipuvaikutusta.",
       "postOnlyOrderTypeUnsupported": "«Vain maker» koskee tässä pörssissä vain tarjouskirjaan jääviä toimeksiantotyyppejä. Vaihda rajahintatoimeksiantoon tai poista «Vain maker» käytöstä.",
       "reduceOnlyRequiresMargin": "«Vain pienennys» koskee Kraken Spotissa vain vivutettuja marginaalitoimeksiantoja. Valitse 2x vipuvaikutus tai poista «Vain pienennys» käytöstä.",
-      "tokenizedCashOrderOnly": "Tokenisoidut spot-varat tukevat vain käteistoimeksiantoja. Poista vipuvaikutus ja «Vain pienennys» lähettääksesi toimeksiannon."
+      "tokenizedCashOrderOnly": "Tokenisoidut spot-varat tukevat vain käteistoimeksiantoja. Poista vipuvaikutus ja «Vain pienennys» lähettääksesi toimeksiannon.",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "Ei vipuvaikutusta"

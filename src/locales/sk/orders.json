@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures neprijíma páku pri jednotlivých pokynoch. Odošlite bez páky, aby sa použilo nastavenie páky symbolu na účte.",
       "postOnlyOrderTypeUnsupported": "«Iba maker» platí na tejto burze iba pre čakajúce pokyny v knihe. Prepnite na limitný pokyn alebo vypnite «Iba maker».",
       "reduceOnlyRequiresMargin": "«Iba redukcia» na Kraken Spot platí iba pre maržové pokyny s pákou. Zvoľte páku 2x alebo vypnite «Iba redukcia».",
-      "tokenizedCashOrderOnly": "Tokenizované spotové aktíva podporujú len hotovostné pokyny. Na zadanie pokynu odstráňte páku a «Iba redukcia»."
+      "tokenizedCashOrderOnly": "Tokenizované spotové aktíva podporujú len hotovostné pokyny. Na zadanie pokynu odstráňte páku a «Iba redukcia».",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "Bez páky"

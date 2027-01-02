@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures non accetta la leva sui singoli ordini. Invia di nuovo senza leva per usare la preferenza di leva del simbolo sul conto.",
       "postOnlyOrderTypeUnsupported": "«Solo maker» si applica solo agli ordini passivi su questo exchange. Passa a un ordine limite o disattiva «Solo maker».",
       "reduceOnlyRequiresMargin": "«Solo riduzione» su Kraken Spot si applica solo agli ordini a margine con leva. Seleziona leva 2x o disattiva «Solo riduzione».",
-      "tokenizedCashOrderOnly": "Gli asset spot tokenizzati supportano solo ordini in contanti. Rimuovi leva e «Solo riduzione» per inserire questo ordine."
+      "tokenizedCashOrderOnly": "Gli asset spot tokenizzati supportano solo ordini in contanti. Rimuovi leva e «Solo riduzione» per inserire questo ordine.",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "Senza leva"

@@ -218,7 +218,9 @@
       "leverageNotAnOrderParameter": "Kraken Futures ne prima polugu na pojedinačnim nalozima. Pošaljite ponovno bez poluge kako biste koristili postavku poluge simbola na računu.",
       "postOnlyOrderTypeUnsupported": "«Samo maker» odnosi se samo na naloge u knjizi na ovoj burzi. Prebacite na limit nalog ili isključite «Samo maker».",
       "reduceOnlyRequiresMargin": "«Samo smanjenje» na Kraken Spotu vrijedi samo za margin naloge s polugom. Odaberite polugu 2x ili isključite «Samo smanjenje».",
-      "tokenizedCashOrderOnly": "Tokenizirana spot imovina podržava samo gotovinske naloge. Uklonite polugu i «Samo smanjenje» za slanje ovog naloga."
+      "tokenizedCashOrderOnly": "Tokenizirana spot imovina podržava samo gotovinske naloge. Uklonite polugu i «Samo smanjenje» za slanje ovog naloga.",
+      "orderQuantityBelowMinimum": "Order quantity is below this instrument's minimum order size. Increase the quantity and try again.",
+      "orderNotionalBelowMinimum": "Order value is below this instrument's minimum order size. Increase the quantity or price and try again."
     },
     "leverageOptions": {
       "none": "Bez poluge"
