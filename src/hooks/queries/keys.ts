@@ -28,6 +28,51 @@ export interface BacktestReadScope {
   readonly walletPublicId: string | null
 }
 
+export interface ActiveTradeQueryScope {
+  readonly operatorPublicId: string | null
+  readonly walletPublicId: string | null
+}
+
+const ORDERS_AS_OF_INDEX = 2
+const EXECUTIONS_AS_OF_INDEX = 2
+const SIGNALS_AS_OF_INDEX = 5
+
+const matchesLiveScopeAt = (
+  key: readonly unknown[],
+  asOfIndex: number,
+  scope: ActiveTradeQueryScope
+): boolean => {
+  const asOf = key[asOfIndex]
+
+  if (asOf !== null && asOf !== undefined) {
+    return false
+  }
+
+  if (key.length <= asOfIndex + 1) {
+    return scope.operatorPublicId === null && scope.walletPublicId === null
+  }
+
+  const keyOperatorId = (key[asOfIndex + 1] ?? null) as string | null
+  const keyWalletId = (key[asOfIndex + 2] ?? null) as string | null
+
+  return keyOperatorId === scope.operatorPublicId && keyWalletId === scope.walletPublicId
+}
+
+export const isLiveScopedOrdersKey = (
+  key: readonly unknown[],
+  scope: ActiveTradeQueryScope
+): boolean => key[0] === 'orders' && matchesLiveScopeAt(key, ORDERS_AS_OF_INDEX, scope)
+
+export const isLiveScopedExecutionsKey = (
+  key: readonly unknown[],
+  scope: ActiveTradeQueryScope
+): boolean => key[0] === 'executions' && matchesLiveScopeAt(key, EXECUTIONS_AS_OF_INDEX, scope)
+
+export const isLiveScopedSignalsKey = (
+  key: readonly unknown[],
+  scope: ActiveTradeQueryScope
+): boolean => key[0] === 'signals' && matchesLiveScopeAt(key, SIGNALS_AS_OF_INDEX, scope)
+
 const withBacktestReadScope = <const Key extends readonly unknown[]>(
   key: Key,
   scope?: BacktestReadScope

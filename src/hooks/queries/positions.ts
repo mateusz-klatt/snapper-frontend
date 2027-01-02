@@ -6,6 +6,7 @@ import {
   createTrailingStop,
   getTrailingStopByCycle,
 } from '../../lib/api/positions'
+import { APIError } from '../../lib/api/error'
 import { useAppStore } from '../../stores/app'
 import { useAuth } from '../../stores/auth'
 import { positionFromAPI } from '../../lib/transforms'
@@ -14,7 +15,11 @@ import type {
   BracketCreateBody,
   TrailingStopCreateBody,
 } from '../../types/api'
+import { Permission } from '../../types/permissions.generated'
 import { queryKeys } from './keys'
+
+const isForbiddenError = (error: unknown): boolean =>
+  error instanceof APIError && error.status === 403
 
 /**
  * List wallet positions for the current scope.
@@ -29,7 +34,7 @@ import { queryKeys } from './keys'
  * missed frames.
  */
 export const usePositions = () => {
-  const { isAuthenticated } = useAuth()
+  const { isAuthenticated, hasPermission } = useAuth()
   const asOf = useAppStore(s => s.asOf)
   const opId = useAppStore(s => s.currentOperatorPublicId)
   const walletId = useAppStore(s => s.currentWalletPublicId)
@@ -41,9 +46,9 @@ export const usePositions = () => {
 
       return data.payload.map(positionFromAPI)
     },
-    enabled: isAuthenticated,
+    enabled: isAuthenticated && hasPermission(Permission.READ_POSITIONS),
     staleTime: Infinity,
-    refetchInterval: asOf ? false : 5_000,
+    refetchInterval: query => (asOf || isForbiddenError(query.state.error) ? false : 5_000),
     refetchOnWindowFocus: false,
     refetchOnReconnect: false,
     throwOnError: false,

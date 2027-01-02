@@ -10,9 +10,10 @@ import {
   useOrdersGrouped,
 } from './orders'
 import { cancelOrder, createOrder, getExecutions, getOrders } from '../../lib/api/orders'
+import { APIError } from '../../lib/api/error'
 import { useAppStore } from '../../stores/app'
 
-const access = vi.hoisted(() => ({ permissions: ['read:orders'] }))
+const access = vi.hoisted(() => ({ isAuthenticated: true, permissions: ['read:orders'] }))
 
 const ENV = {
   seq: 0,
@@ -42,9 +43,9 @@ vi.mock('../../lib/api/orders', () => ({
 }))
 vi.mock('../../stores/auth', () => ({
   useAuth: vi.fn(() => ({
-    isAuthenticated: true,
+    isAuthenticated: access.isAuthenticated,
     hasPermission: (permission: string) => access.permissions.includes(permission),
-    user: { public_id: 'user-default', role: 'admin' },
+    user: access.isAuthenticated ? { public_id: 'user-default', role: 'admin' } : null,
   })),
 }))
 vi.mock('../../lib/transforms', () => ({
@@ -115,7 +116,7 @@ describe('orders queries', () => {
         envelope('execution_list', { payload: [fill], count: 1 }) as never
       )
       await act(async () => {
-        await vi.advanceTimersByTimeAsync(5_000)
+        await vi.advanceTimersByTimeAsync(30_000)
       })
       expect(result.current.orders.data).toEqual([order])
       expect(result.current.executions.data).toEqual([fill])
@@ -144,6 +145,69 @@ describe('orders queries', () => {
     } finally {
       vi.useRealTimers()
       access.permissions = previous
+    }
+  })
+
+  it('reacts to signing in, gaining read:orders, losing read:orders, and HTTP 403 refusals', async (): Promise<void> => {
+    vi.useFakeTimers()
+    const prevAuth = access.isAuthenticated
+    const prevPerms = access.permissions
+
+    try {
+      access.isAuthenticated = false
+      access.permissions = ['read:orders']
+      const { rerender, unmount } = renderHook(() => [useOrders(), useExecutions()], {
+        wrapper: createWrapper(),
+      })
+
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(35_000)
+      })
+      expect(getOrders).not.toHaveBeenCalled()
+      expect(getExecutions).not.toHaveBeenCalled()
+
+      access.isAuthenticated = true
+      access.permissions = ['read:market_data']
+      rerender()
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(35_000)
+      })
+      expect(getOrders).not.toHaveBeenCalled()
+
+      access.permissions = ['read:orders']
+      rerender()
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(10)
+      })
+      expect(getOrders).toHaveBeenCalledTimes(1)
+      expect(getExecutions).toHaveBeenCalledTimes(1)
+
+      vi.mocked(getOrders).mockRejectedValueOnce(new APIError('Forbidden', 403, 'Forbidden'))
+      vi.mocked(getExecutions).mockRejectedValueOnce(new APIError('Server Error', 500, 'Error'))
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(30_000)
+      })
+      expect(getOrders).toHaveBeenCalledTimes(2)
+      expect(getExecutions).toHaveBeenCalledTimes(2)
+
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(60_000)
+      })
+      expect(getOrders).toHaveBeenCalledTimes(2)
+      expect(getExecutions).toHaveBeenCalledTimes(4)
+
+      access.permissions = []
+      rerender()
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(60_000)
+      })
+      expect(getOrders).toHaveBeenCalledTimes(2)
+      expect(getExecutions).toHaveBeenCalledTimes(4)
+      unmount()
+    } finally {
+      vi.useRealTimers()
+      access.isAuthenticated = prevAuth
+      access.permissions = prevPerms
     }
   })
 

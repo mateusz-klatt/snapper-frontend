@@ -11,12 +11,15 @@ import {
 import type { PositionData } from '../../types/api'
 import { useAuth } from '../../stores/auth'
 import { useAppStore } from '../../stores/app'
+import { APIError } from '../../lib/api/error'
 import {
   createBracket,
   createTrailingStop,
   getPositions,
   getTrailingStopByCycle,
 } from '../../lib/api/positions'
+
+const access = vi.hoisted(() => ({ isAuthenticated: true, permissions: ['read:positions'] }))
 
 const ENV = {
   seq: 0,
@@ -49,8 +52,9 @@ vi.mock('../../lib/api/positions', () => ({
 }))
 vi.mock('../../stores/auth', () => ({
   useAuth: vi.fn(() => ({
-    isAuthenticated: true,
-    user: { public_id: 'user-default', role: 'admin' },
+    isAuthenticated: access.isAuthenticated,
+    hasPermission: (permission: string) => access.permissions.includes(permission),
+    user: access.isAuthenticated ? { public_id: 'user-default', role: 'admin' } : null,
   })),
 }))
 vi.mock('../../lib/transforms', () => ({
@@ -486,7 +490,59 @@ describe('positions queries', () => {
         expect(result.current.isLoading).toBe(false)
       })
       expect(vi.mocked(getPositions)).not.toHaveBeenCalled()
-      vi.mocked(useAuth).mockReturnValue({ isAuthenticated: true } as ReturnType<typeof useAuth>)
+      vi.mocked(useAuth).mockImplementation(
+        () =>
+          ({
+            isAuthenticated: access.isAuthenticated,
+            hasPermission: (permission: string) => access.permissions.includes(permission),
+            user: access.isAuthenticated ? { public_id: 'user-default', role: 'admin' } : null,
+          }) as ReturnType<typeof useAuth>
+      )
+    })
+
+    it('requires read:positions, reacts to dynamic permission changes, and stops polling on 403', async (): Promise<void> => {
+      vi.useFakeTimers()
+      const prevPerms = access.permissions
+
+      try {
+        access.permissions = ['read:market_data']
+        const { rerender, unmount } = renderHook(() => usePositionsSummary(), {
+          wrapper: createWrapper(),
+        })
+
+        await act(async () => {
+          await vi.advanceTimersByTimeAsync(12_000)
+        })
+        expect(getPositions).not.toHaveBeenCalled()
+
+        access.permissions = ['read:positions']
+        rerender()
+        await act(async () => {
+          await vi.advanceTimersByTimeAsync(0)
+        })
+        expect(getPositions).toHaveBeenCalledTimes(1)
+
+        vi.mocked(getPositions).mockRejectedValueOnce(new APIError('Server Error', 500, 'Error'))
+        await act(async () => {
+          await vi.advanceTimersByTimeAsync(5_000)
+        })
+        expect(getPositions).toHaveBeenCalledTimes(2)
+
+        vi.mocked(getPositions).mockRejectedValueOnce(new APIError('Forbidden', 403, 'Forbidden'))
+        await act(async () => {
+          await vi.advanceTimersByTimeAsync(5_000)
+        })
+        expect(getPositions).toHaveBeenCalledTimes(3)
+
+        await act(async () => {
+          await vi.advanceTimersByTimeAsync(15_000)
+        })
+        expect(getPositions).toHaveBeenCalledTimes(3)
+        unmount()
+      } finally {
+        vi.useRealTimers()
+        access.permissions = prevPerms
+      }
     })
   })
 })

@@ -17,7 +17,12 @@ import { useMarketStore } from './market'
 import { useAppStore } from './app'
 import { useAuthStore } from './auth'
 import { useProcessMetricsStore } from './processMetrics'
-import { queryKeys } from '../hooks/queries/keys'
+import {
+  isLiveScopedExecutionsKey,
+  isLiveScopedOrdersKey,
+  isLiveScopedSignalsKey,
+  queryKeys,
+} from '../hooks/queries/keys'
 import { useLiveHaltFenceStore } from '../lib/liveSafetyFence'
 import type {
   OrderData,
@@ -3214,6 +3219,231 @@ describe('WSDispatcher', () => {
         dispatcher.detach()
         hiddenSpy.mockRestore()
       }
+    })
+  })
+
+  describe('scoped wallet/operator live cache merging (#808)', () => {
+    it('keeps queryKeys layout aligned with live scope matchers', (): void => {
+      const scope = { operatorPublicId: 'op-1', walletPublicId: 'wallet-1' }
+      const defaultScope = { operatorPublicId: null, walletPublicId: null }
+
+      expect(
+        isLiveScopedOrdersKey(queryKeys.orders({ limit: 50 }, null, 'op-1', 'wallet-1'), scope)
+      ).toBe(true)
+      expect(
+        isLiveScopedOrdersKey(queryKeys.orders({ limit: 50 }, null, 'op-2', 'wallet-1'), scope)
+      ).toBe(false)
+      expect(
+        isLiveScopedOrdersKey(
+          queryKeys.orders({ limit: 50 }, '2026-01-01T00:00:00Z', null, null),
+          defaultScope
+        )
+      ).toBe(false)
+      expect(isLiveScopedOrdersKey(queryKeys.orders(undefined), defaultScope)).toBe(true)
+      expect(isLiveScopedOrdersKey(['orders', undefined, null], scope)).toBe(false)
+      expect(
+        isLiveScopedOrdersKey(['orders', undefined, null], {
+          operatorPublicId: null,
+          walletPublicId: 'wallet-1',
+        })
+      ).toBe(false)
+      expect(isLiveScopedOrdersKey(['positions', null, 'op-1', 'wallet-1'], scope)).toBe(false)
+
+      expect(
+        isLiveScopedExecutionsKey(
+          queryKeys.executions({ limit: 50 }, null, 'op-1', 'wallet-1'),
+          scope
+        )
+      ).toBe(true)
+      expect(
+        isLiveScopedExecutionsKey(
+          queryKeys.executions({ limit: 50 }, '2026-01-01T00:00:00Z', 'op-1', 'wallet-1'),
+          scope
+        )
+      ).toBe(false)
+      expect(isLiveScopedExecutionsKey(['orders', undefined, null], defaultScope)).toBe(false)
+
+      expect(
+        isLiveScopedSignalsKey(
+          queryKeys.signals('strat', 50, 'BTC-USD', 24, null, 'op-1', 'wallet-1'),
+          scope
+        )
+      ).toBe(true)
+      expect(
+        isLiveScopedSignalsKey(
+          queryKeys.signals('strat', 50, 'BTC-USD', 24, '2026-01-01T00:00:00Z', null, null),
+          defaultScope
+        )
+      ).toBe(false)
+      expect(isLiveScopedSignalsKey(['orders', undefined, null], defaultScope)).toBe(false)
+    })
+
+    it('merges order, execution, and signal frames into selected-wallet REST envelopes while isolating historical and foreign-wallet caches', (): void => {
+      vi.mocked(useAppStore.getState).mockReturnValue({
+        setConnected: vi.fn(),
+        setConnectionLag: vi.fn(),
+        updateLastUpdate: vi.fn(),
+        setSubscribedTopics: vi.fn(),
+        currentOperatorPublicId: 'op-1',
+        currentWalletPublicId: 'wallet-1',
+      } as never)
+
+      const activeOrdersKey = queryKeys.orders({ limit: 50 }, null, 'op-1', 'wallet-1')
+      const loadingOrdersKey = queryKeys.orders({ limit: 10 }, null, 'op-1', 'wallet-1')
+      const nullOrdersKey = queryKeys.orders({ limit: 25 }, null, 'op-1', 'wallet-1')
+      const foreignOrdersKey = queryKeys.orders({ limit: 50 }, null, 'op-1', 'wallet-2')
+      const historicalOrdersKey = queryKeys.orders(
+        { limit: 50 },
+        '2026-01-01T00:00:00Z',
+        null,
+        null
+      )
+      const activeExecsKey = queryKeys.executions({ limit: 50 }, null, 'op-1', 'wallet-1')
+      const loadingExecsKey = queryKeys.executions({ limit: 10 }, null, 'op-1', 'wallet-1')
+      const activeSignalsKey = queryKeys.signals(
+        undefined,
+        50,
+        undefined,
+        24,
+        null,
+        'op-1',
+        'wallet-1'
+      )
+      const loadingSignalsKey = queryKeys.signals(
+        'other',
+        10,
+        undefined,
+        24,
+        null,
+        'op-1',
+        'wallet-1'
+      )
+
+      const seedOrder = {
+        public_id: 'ord-0',
+        client_order_id: 'cid-0',
+        instrument: 'BTC-USD',
+        exchange: 'kraken' as const,
+        side: 'buy' as const,
+        status: 'open',
+        order_type: 'limit' as const,
+        size: 1,
+        filled_size: 0,
+        created_at: '2026-01-01T00:00:00Z',
+      }
+
+      queryClient.setQueryData(activeOrdersKey, {
+        type: 'order_list',
+        payload: [seedOrder],
+        count: 1,
+      })
+      queryClient.setQueryData(loadingOrdersKey, { malformed: true })
+      queryClient.setQueryData(nullOrdersKey, null)
+      queryClient.setQueryData(foreignOrdersKey, { type: 'order_list', payload: [], count: 0 })
+      queryClient.setQueryData(historicalOrdersKey, { type: 'order_list', payload: [], count: 0 })
+      queryClient.setQueryData(activeExecsKey, { type: 'execution_list', payload: [] })
+      queryClient.setQueryData(loadingExecsKey, { malformed: true })
+      queryClient.setQueryData(activeSignalsKey, { type: 'signal_list', payload: [], count: 0 })
+      queryClient.setQueryData(loadingSignalsKey, { malformed: true })
+
+      const dispatcher = new WSDispatcher({ queryClient })
+
+      dispatcher.attach(mockWsClient)
+
+      messageHandlers.get('order')?.({
+        type: 'order',
+        sequence_id: 1,
+        public_id: 'ord-0',
+        timestamp: '2026-01-02T00:00:00Z',
+        session_id: 'sid',
+        client_order_id: 'cid-0',
+        instrument: 'BTC-USD',
+        exchange: 'kraken',
+        side: 'buy',
+        order_type: 'limit',
+        size: 1,
+        price: 50000,
+        status: 'filled',
+        filled_size: 1,
+        created_at: '2026-01-01T00:00:00Z',
+        updated_at: '2026-01-02T00:00:00Z',
+      } satisfies OrderData)
+      messageHandlers.get('order')?.({
+        type: 'order',
+        sequence_id: 2,
+        public_id: 'ord-2',
+        timestamp: '2026-01-02T00:00:01Z',
+        session_id: 'sid',
+        client_order_id: 'cid-2',
+        instrument: 'ETH-USD',
+        exchange: 'kraken',
+        side: 'sell',
+        order_type: 'market',
+        size: 2,
+        status: 'filled',
+        filled_size: 2,
+        created_at: '2026-01-02T00:00:01Z',
+        updated_at: null,
+      } satisfies OrderData)
+
+      const updatedOrders = queryClient.getQueryData<{
+        payload: Array<{ client_order_id: string; status: string }>
+        count: number
+      }>(activeOrdersKey)
+
+      expect(updatedOrders?.count).toBe(2)
+      expect(updatedOrders?.payload.map(o => [o.client_order_id, o.status])).toEqual([
+        ['cid-2', 'filled'],
+        ['cid-0', 'filled'],
+      ])
+      expect(queryClient.getQueryData<{ payload: unknown[] }>(foreignOrdersKey)?.payload).toEqual(
+        []
+      )
+      expect(
+        queryClient.getQueryData<{ payload: unknown[] }>(historicalOrdersKey)?.payload
+      ).toEqual([])
+
+      messageHandlers.get('execution')?.({
+        type: 'execution',
+        sequence_id: 3,
+        public_id: 'exec-1',
+        timestamp: '2026-01-02T00:00:01Z',
+        session_id: 'sid',
+        client_order_id: 'cid-0',
+        exchange: 'kraken',
+        instrument: 'BTC-USD',
+        side: 'buy',
+        size: 1,
+        price: 50000,
+        last_size: 1,
+        last_price: 50000,
+        fee: 0.1,
+        fee_asset: 'USD',
+        status: 'filled',
+        executed_at: '2026-01-02T00:00:01Z',
+      } satisfies ExecutionData)
+      expect(
+        queryClient.getQueryData<{ payload: Array<{ public_id: string }> }>(activeExecsKey)?.payload
+      ).toHaveLength(1)
+
+      messageHandlers.get('signal')?.({
+        type: 'signal',
+        sequence_id: 4,
+        public_id: 'sig-1',
+        timestamp: '2026-01-02T00:00:02Z',
+        session_id: 'sid',
+        strategy_name: 'orb',
+        instrument: 'BTC-USD',
+        exchange: 'kraken',
+        side: 'buy',
+        strength: 1,
+        reason: 'breakout',
+        price: 50000,
+        fired_at: '2026-01-02T00:00:02Z',
+      } satisfies SignalData)
+      expect(
+        queryClient.getQueryData<{ payload: unknown[]; count: number }>(activeSignalsKey)?.count
+      ).toBe(1)
     })
   })
 })
