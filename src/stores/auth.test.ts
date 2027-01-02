@@ -1380,7 +1380,20 @@ describe('auth store', () => {
 
       expect(state.isAuthenticated).toBe(false)
       expect(state.user).toBeNull()
+      expect(state.error).toBeNull()
       expect(apiClient.post).not.toHaveBeenCalled()
+    })
+    it('preserves trimmed WebSocket rejection reasons across silentLogout and ignores blanks', (): void => {
+      const callback = (window as Window & { authLogoutCallback?: (reason?: string) => void })
+        .authLogoutCallback
+
+      expect(callback).toBeDefined()
+      callback?.('  origin_forbidden  ')
+      expect(useAuthStore.getState().error).toBe('origin_forbidden')
+      expect(useAuthStore.getState().isAuthenticated).toBe(false)
+
+      callback?.('   ')
+      expect(useAuthStore.getState().error).toBeNull()
     })
     it('skips callback registration when window is undefined', async () => {
       vi.stubGlobal('window', undefined)

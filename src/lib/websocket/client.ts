@@ -377,28 +377,32 @@ class WebSocketClient {
   }
   private completeAuthFailure(
     socket: WebSocket | null,
-    terminalError: WebSocketTerminalError
+    terminalError: WebSocketTerminalError,
+    logoutReason?: string
   ): void {
     if (this.ws === socket) this.closeForAuthFailure()
 
     this.notifyTerminalFailure(terminalError)
 
-    const authCallback = (globalThis as { authLogoutCallback?: () => void }).authLogoutCallback
+    const authCallback = (globalThis as { authLogoutCallback?: (reason?: string) => void })
+      .authLogoutCallback
 
     if (authCallback) {
-      authCallback()
+      if (logoutReason === undefined) {
+        authCallback()
+      } else {
+        authCallback(logoutReason)
+      }
     }
   }
   private handleAuthFailure(message: WSAuthFailedResponse): void {
     const socket = this.ws
+    const reason = message.reason || 'WebSocket authentication failed'
 
     console.error('WebSocket authentication failed:', message)
     this.resetAuthFailureState()
     this.notifyHandlers({ ...message, type: 'auth_failed' })
-    this.completeAuthFailure(
-      socket,
-      new WebSocketTerminalError(message.reason || 'WebSocket authentication failed')
-    )
+    this.completeAuthFailure(socket, new WebSocketTerminalError(reason), reason)
   }
   private async handleReauthRequired(message: WSReauthRequiredResponse): Promise<void> {
     if (!this.secure) {
